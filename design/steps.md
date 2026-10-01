@@ -48,7 +48,7 @@
 
 第 1 件与第 2、3 件互不依赖，可以并行。另有一件 5 分钟的补登工作（ARB-5，见步骤 P1），不阻塞任何后续步骤但要在写论文前做掉。
 
-### 0.4 五项必须由你（ARB）裁定的事，不能由 AI 代替
+### 0.4 五项必须由你（ARB）裁定的事 + 三条待你签署的决定
 
 | # | 事项 | 材料在哪 | 为什么只能你定 |
 |---|---|---|---|
@@ -57,6 +57,43 @@
 | ARB-3 | G1 的 P4（难度/逐题结果可得率 0.16，卡在 0.20 阈值） | `gate/G1_summary.md` §2、`gate/G0/post_adjudication_checks.csv` | 决定 RQ4 是做分析还是转为"数据可得性调查"，会改变研究问题的产出形态 |
 | ARB-4 | codebook_v1.0 确认并打 tag | `protocol/codebook_v1.0.md`、`protocol/codebook_changelog.csv` | 冻结编码体系是 protocol 级决定 |
 | ARB-5 | 补登 A-007：`search/sentinel.md` 在冻结后被改过（补 DOI/PMID，12 篇未变），但 `amendments.csv` 里没有记录 | `protocol/amendments.csv`、`git diff search/sentinel.md`、`search/press-review-round2.md` §2.9 | 登记 protocol 冻结后的改动是 protocol 级动作；这件不补，条目 24c 就报不准 |
+
+**另有三条决定已经按它执行、但还没有你的签署**（`protocol/decision-log.md` 的"决策者"列写的是"执行代理提出；待 ARB 确认"）。它们不阻塞后续步骤，但**论文条目 24a/24c 要如实报告偏离，签署前这份决策记录是不完整的**：
+
+| 决定 | 内容 | 已造成的既成事实 | 你要确认的点 |
+|---|---|---|---|
+| D-010 | 采纳 PRESS 的 R1–R11、不采用 R12，检索式升到 v3 | 8 个 v3 检索式已生成并执行 | R12 不采用是否同意 |
+| D-011 | S1 筛选先在 v3 dev 池（5,023 条）上做，正式池靠标识符结转；IEEE/ACM/CNKI 的 v3 运行若无改动即认定为正式运行 | S1/S2/S2b 全部判定已在 dev 池上完成 | 把已完成的浏览器检索直接认定为正式运行、并在 PRISMA-S 写明执行时间早于定版 tag，是否接受 |
+| D-012 | S2b 复核范围从 246 条扩大到 349 条（含两人都凭题名排除的 103 条） | S2b 已按 349 条执行 | 扩大范围是否同意 |
+
+### 0.7 版本库现状：B 线产物全部未进 git
+
+`git status` 里有 **396 个未跟踪文件**，覆盖 B 线几乎全部产物：
+
+| 目录 | 未跟踪文件数 | 里面是什么 |
+|---|---|---|
+| `screening/S2` | 125 | 34 个批次 ×2 评审的判定 + 定稿 + 抽查表 |
+| `gate/G0` | 86 | 25 篇 ×（RA/RB/裁定）编码 + 一致性与汇总 |
+| `screening/S1` | 65 | 20 个批次 ×2 评审的判定 + 合并 |
+| `search/raw` | 24 | 8 个来源的原始检索结果 |
+| `search/strategies` | 20 | **v1/v2/v3 全部检索式** |
+| `screening/S2b`、`search/dedup`、`screening/tools`、`search/formal`、`screening/calibration`、`screening/S3`、`rob/`、`protocol/codebook_v1.0.md` 等 | 其余 | 去重库、全部脚本、codebook 草案 |
+
+同时 `protocol/execution-log.md` 有 296 行新增内容也**未提交**。
+
+**为什么这是个问题（两条，都和论文直接相关）**
+1. 检索式按 protocol §5.4 是"写出即不可变"，但它们现在只存在于工作区，**没有任何版本锚点**。PRISMA-S 要求公开可复现的检索式，哈希/commit 是唯一证据。
+2. 一次误操作（`git clean -fd`、误删目录）就会丢掉 S1/S2/S2b 的全部双人判定和 G0 的 75 份编码 —— 这些是**不可重建**的，重做要重新走双盲流程。
+
+**怎么处理**：先看一眼 `.gitignore`（`screening/fulltext/`、`documents/` 应当继续忽略），然后
+```bash
+git add search/ screening/ gate/ rob/ extraction/ protocol/ analysis/ design/
+git status --short | head -40        # 确认没把大体积全文或 .DS_Store 加进去
+git commit -m "chore: track formal pipeline artifacts (search, screening, gates)"
+```
+`.DS_Store` 应加进 `.gitignore` 而不是提交。
+
+---
 
 ### 0.5 角色约定
 
@@ -777,6 +814,8 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 - [ ] **ARB-3** 裁定 G1 的 P4 情景 A/B（步骤 7.2）
 - [ ] **ARB-4** 确认 codebook_v1.0 并打 tag（步骤 6.3）
 - [ ] **ARB-5** 补登 A-007（`sentinel.md` 冻结后改动未留痕，步骤 P1）
+- [ ] 签署 **D-010 / D-011 / D-012**（已执行但未获你确认，见 §0.4 末尾的表）
+- [ ] `git add` 396 个未跟踪文件（B 线全部产物还没进版本库，见 §0.7）
 - [ ] 申请 OpenAlex API key 或等 UTC 零点额度重置 → 跑 OpenAlex v3 → 判定门禁②（步骤 2.4）
 
 ### 解锁后按序做
