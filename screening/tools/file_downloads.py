@@ -5,11 +5,14 @@ them, leave them in ~/Downloads (or any folder), and run this. For each PDF it r
 pulls out the DOI (or arXiv id / PMID), matches that against the S3 record pool, renames the file to
 the project's convention, extracts the plain text, and updates screening/S3/fulltext_index.csv.
 
-Anything it cannot identify is listed at the end and left untouched, so nothing is lost or guessed at.
+Files it cannot identify are left untouched and only COUNTED, not named: a downloads folder holds
+personal documents, and their filenames do not belong in a transcript or a log. Pass --list-unmatched
+if you want to see them.
 
-Usage: python3 screening/tools/file_downloads.py [folder] [--dry-run] [--copy]
-  folder   where the downloads are (default: ~/Downloads)
-  --copy   copy instead of move, if you want to keep the originals
+Usage: python3 screening/tools/file_downloads.py [folder] [--dry-run] [--copy] [--list-unmatched]
+  folder            where the downloads are (default: ~/Downloads)
+  --copy            copy instead of move, if you want to keep the originals
+  --list-unmatched  print the names of files that were not identified (off by default)
 """
 from __future__ import annotations
 
@@ -31,7 +34,12 @@ INDEX_FIELDS = ["record_id", "status", "route_used", "file", "text_file", "bytes
 DOI_RE = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Za-z0-9]+\b")
 ARXIV_RE = re.compile(r"arXiv[:\s]*(\d{4}\.\d{4,5})", re.I)
 PMID_RE = re.compile(r"PMID[:\s]*(\d{7,8})", re.I)
-HEAD_PAGES = 3                      # identifiers live on the first pages, and this keeps it quick
+HEAD_PAGES = 4                      # identifiers live on the first pages, and this keeps it quick
+
+# Some publishers' own filenames carry the identifier even when the first pages do not.
+FNAME_ARXIV_RE = re.compile(r"^(\d{4}\.\d{4,5})(v\d+)?$")
+FNAME_SPRINGER_RE = re.compile(r"^(s\d{4,6}-\d{3}-\d{4,5}-[a-z0-9])$", re.I)
+FNAME_ELSEVIER_PII_RE = re.compile(r"^1-s2\.0-(S[0-9X]{16,17})(-main)?$", re.I)
 
 
 def sanitise(doi: str) -> str:
@@ -59,6 +67,20 @@ def pool_lookup(pool: dict[str, dict]) -> dict[str, str]:
         for p in rec.get("pmids") or []:
             keys.setdefault("pmid:" + str(p), rid)
     return keys
+
+
+def identify_by_filename(stem: str, keys: dict[str, str]) -> tuple[str | None, str]:
+    """Match on an identifier embedded in the filename, for PDFs whose pages carry none."""
+    m = FNAME_ARXIV_RE.match(stem)
+    if m and "arxiv:" + m.group(1) in keys:
+        return keys["arxiv:" + m.group(1)], "filename arXiv " + m.group(1)
+    m = FNAME_SPRINGER_RE.match(stem)
+    if m:
+        for prefix in ("10.1007/", "10.1186/", "10.1140/"):
+            k = "doi:" + sanitise(prefix + m.group(1)).lower()
+            if k in keys:
+                return keys[k], "filename DOI " + prefix + m.group(1)
+    return None, ""
 
 
 def identify(text: str, keys: dict[str, str]) -> tuple[str | None, str]:
@@ -94,6 +116,9 @@ def main() -> None:
     ap.add_argument("folder", nargs="?", default=str(Path.home() / "Downloads"))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--copy", action="store_true")
+    ap.add_argument("--list-unmatched", action="store_true",
+                    help="print unidentified filenames; off by default because a downloads folder "
+                         "holds personal documents")
     args = ap.parse_args()
 
     folder = Path(args.folder).expanduser()
@@ -109,6 +134,8 @@ def main() -> None:
         if pdf.read_bytes()[:5] != b"%PDF-":
             continue
         rid, matched = identify(first_pages_text(pdf), keys)
+        if rid is None:
+            rid, matched = identify_by_filename(pdf.stem, keys)
         if rid is None:
             unknown.append(pdf.name)
             continue
@@ -141,10 +168,12 @@ def main() -> None:
             w.writerows(rows)
     print(f"\n{'would file' if args.dry_run else 'filed'} {filed}; already present {already}; "
           f"unidentified {len(unknown)}")
-    for n in unknown:
-        print(f"  ? {n}")
-    if unknown:
-        print("\n未能识别的留在原处 —— 多半不是这 771 条里的，或首页没有 DOI。")
+    if unknown and args.list_unmatched:
+        for n in unknown:
+            print(f"  ? {n}")
+    elif unknown:
+        print("未识别的文件原样留在原处，未列出文件名（下载目录含私人文件）。"
+              "要看列表加 --list-unmatched。")
 
 
 if __name__ == "__main__":
