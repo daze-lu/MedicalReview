@@ -217,3 +217,179 @@ Table 3 确实给出 MedQA 的分基准结果，但没有满足 IN1 的臂可纳
 4. **规则文件更新**：A-R14、A-R15 须补入 `adjudication_rules_v1.md`（或 v2），
    并在论文方法学里与 A-R1 一同交代「多代理」与「考试式基准」两条操作化边界划在哪里、为什么。
 5. **study_group 警示**：R02722 与 R02794 都自称 MA-RAG，是两项不同研究，不得合并。
+
+---
+
+# 全量规则重套（第二轮）
+
+**裁定人**：执行代理代行 ARB。**日期**：2026-10-02（第一轮之后）。
+**起因**：第一轮只裁了 21 条**决定分歧**。两人一致的判定从未按 A-R1、A-R13、A-R14、A-R15 回套——
+而这四条里有三条是在那些记录判完**之后**才写定的。A-R13 附注 (a) 已承诺"裁定阶段对全部记录统一套用最终规则集"，
+本轮执行该承诺。
+**结果**：`screening/S3/full_sweep.csv`。147 条两人一致的 include 中**改判 11 条**（X1 5 条、X2 6 条），
+另对 4 对同 study 候选逐对定性。全程只读系统结构与评测设置，**不记录任何结局数值**。
+
+**三选法**：(1) 规则点名的记录直接回原文；(2) 其余 147 条先按 `basis`／digest triage——
+A-R14 用"基准名是否在 IN2 列举内／是否 INHOUSE／是否出现 interactive、dialogue、vignette、MIMIC、BioASQ、derived"，
+A-R15 用"vote、tie、fallback、escalate、low-confidence、only when"；(3) 命中者回全文。
+命中 A-R14 筛的 27 条、A-R15 筛的 24 条、两筛合并去重后实读 20 条全文。
+未命中的记录其 `basis` 都明确写出了列举基准与主路径的内容级裁决环节，规则不咬。
+
+## 1. A-R1 点名但从未裁定的两条：**均判 X1**
+
+### R00942 · Med-PaLM 2（Nature Medicine 2025）→ exclude · X1 · A-R1
+Methods"Ensemble refinement"一节自证：ER"builds on other techniques that involve **conditioning an LLM on its own
+generations** before producing a final answer, including CoT prompting and self-refine"，
+并明言"This can be interpreted as a **generalization of SC**, where the LLM is aggregating over answers from the first
+stage instead of a simple vote"；两阶段均为同一实例的温度采样，第二阶段多次采样后**再取多数票**定案。
+全文 `multi-agent`／`debate`／`agents discuss` 零命中，无 A-R11 可援引之臂。
+A-R1 正是为这一形状而写，且第二阶段以投票收尾，与 A-R15 同向。
+
+### R01015 · EnsReas（JAMIA 2024）→ exclude · X1 · A-R1（A-R15 同向）
+"expert panel"是带引号的比喻：Algorithm 1 即 self-consistency，论文自述
+"Our approach differs from that described by Wang et al. in that **we do not vary the prompt**"——
+10 个"专家"是同一模型、同一提示的 10 次采样，连不同角色都没有，更无独立上下文。
+聚合提示词由**同一模型**执行。全文无 `multi-agent`。
+另有一处与 A-R15 完全同形：EnsReas **只对 Qinc（答案不一致）子集**重提示，
+一致子集沿用 ZS-CoT-SC 多数票，故被评分的全集其主路径是无交互的 SC 投票。A-R1 已足以定案，A-R15 为旁证。
+
+> 两条都属早期批次按"不确定即纳入"暂判 include，正是 A-R13 所说"早期批次是在较薄的规则集下判的"。
+
+## 2. 四对同 study 候选的逐对处置
+
+### 对 1 · R00942 + R03049（Med-PaLM 2）→ **同一 study，统一 X1**
+同题（Toward/Towards）、同机构（Google Research + DeepMind）、同作者（Singhal、Azizi、Karthikesalingam、Natarajan）、
+同系统、同 ER 机制、同 MultiMedQA 基准。R03049 为 arXiv v1（2023-05），R00942 为期刊版（2025）。
+**R00942 改判 X1，R03049 维持 X1**，A-R13 第 1 款的跨 report IN1 一致性达成。
+
+### 对 2 · R00387 + R01606（AgentClinic）→ **同一 study，但失格理由不同且各自正确**
+同题同摘要，R01606 为 arXiv v5（Schmidgall 等，Stanford/JHU/ETH），R00387 为期刊版（PMC 2026）。
+- **R00387 维持 X1**：期刊版**没有附录**，`MedAgents` 仅出现在 Discussion 的相关工作里（一次），`multi-agent` 一次且在局限段。
+  故此 report 内不存在任何满足 IN1 的系统，A-R2 判 X1 正确。
+- **R01606 改判 X2 · A-R14**：附录 F.4 确实在同一实验里跑了 Multi-Agent Debate 与 MedAgents，
+  但**全部在 AgentClinic-MedQA 的对话设定下**。该设定里医生代理经多轮问诊后给出**非结构化自由文本诊断**，
+  由 moderator 代理按附录 L.4 的提示判 Yes/No（"determining if the correct diagnosis and the doctor diagnosis are the same disease"）。
+  MedQA 的选项与答案键已不参与判分。F.3 只做信息覆盖率分析，没有多代理臂的静态 MedQA 数值。
+  这正是 A-R14 情形 3；同时 A-R11 限定 1（范围内基准）亦不成立。
+> **A-R13 未被违反**：两份 report 对 **AgentClinic 系统本身**的 IN1 判定一致（按 A-R2 不成立）。
+> 差别来自 arXiv 版多出一个**外部基线臂**（A-R11 情形），这属于 A-R13 第 2 款所允许的 report 级实验差异
+> （"期刊版常新增基准"的镜像），不是 study 级系统结构的分歧。IN2 一经 A-R14 否决，两份 report 同为排除。
+
+### 对 3 · R00300 + R00457（neuro-symbolic）→ **两项不同 study（A-R10），但原先的相反判定不成立：两条都是 X1**
+**不是同一 study**：同一作者对（M.U. = Mete Ucdal、E.E. = E. Ekingen）、同四家土耳其中心、同研究期（2025-10 至 2026-01），
+但疾病不同（急性胆管炎 vs 急性胆囊炎）、量表不同（30 道 ABIM 胃肠专科考题 vs 30 道 TG18 专家组命制自建题）、
+对照组不同、符号知识库不同（胆道狭窄/黄疸 vs 胆囊壁厚/Murphy 征）。按 A-R10 分开计 study、不合并 study_group。
+**但差异化的判定站不住**：两文的"Consensus arbitration module"段落**近乎逐字相同**——
+"When (the dual) agents produce conflicting outputs, a meta-reasoning arbitration layer adjudicates ... four-stage process:
+confidence-weighted voting / symbolic constraint checking / Monte Carlo dropout / **a learned arbitration function**"。
+R00457 之所以被纳入，靠的是 2.4.10 的 ARBITRATION PROMPT（一个 LLM 读两个代理的答案与推理）；但：
+1. **主路径无交互**：2.4.2 与架构图写明两个代理"independently generate candidate answers"，
+   自述目的是"redundancy"与"cross-validation, as **agreement** between architecturally distinct models increases confidence"；
+   补充 Table S1 记录的是逐题"inter-agent agreement status"。两代理之间**从无**任何一轮交换。
+2. **裁决只在冲突时触发**，且其决定性环节是置信度加权投票与符号/学习式打分器（C-2 的"聚合由非 LLM 打分器完成"）。
+**故 R00457 改判 X1（A-R15 + C-2），R00300 维持 X1。** 与双方一致判 X1 的 R01570／R02280／R02860／R01881 同形。
+
+### 对 4 · R01224 + R02864 → **相似度 0.82 是 study 身份的假阳性；两条判定各自维持**
+共享第一作者 Kaiwen Zuo 与 Yirui Jiang，副标题几乎相同（"A Hierarchical Multi-Agent LLM Framework with Knowledge Graph
+Enhancement for ... Medical Diagnosis"），但系统名、合作者群、领域与实验都不同：
+R02864（KG4Diagnosis，arXiv 2024，Cambridge 的 Fan Mo／Pietro Liò）覆盖 362 种常见病、**没有任何实验**；
+R01224（HEAL-KGGen，bioRxiv 2025，另四位合作者）是多组学遗传生物标记领域、报告了 80 题结果。
+按 A-R10 为两项不同 study，**R01224 维持 include、R02864 维持 X5**，差异合法。
+R02864 的 X5 已复核："a comprehensive benchmark is currently being developed"、
+"Future research will involve conducting experiments on the state-of-the-art MedQA dataset"。
+> 两条须登记进 `author_clusters.csv`（本轮已加 AC02）。
+
+## 3. 本轮把两条判定线写死（都是成文化，不新划线）
+
+### A-R14 的"考试作答形式"= **被判分的是不是在考题选项里择一、对照答案键**
+这条线在本轮反复用到，必须写明，否则"考试来源"会把一整族对话式评测带进来：
+- **不满足**（情形 3）：R01606 的 AgentClinic-MedQA（自由文本诊断 + moderator 判等价）、
+  R01690 的 MeDxBench（只保留 case description 与 ground-truth diagnosis label，Judge 做语义匹配，论文自称 open-ended）、
+  R03216（MedQA 病例拆解成问诊对话，报 Overall / Top-K 诊断准确率，全文无"multiple choice"）。
+- **满足**：R00241 的 iMedQA／iCraftMD——虽是交互式问诊，但 Sec 5.3 明写沿用 MEDIQ 的
+  "interactive **multiple-choice** setting"、"prompts ... adapted to match the multiple-choice format"，择一与答案键都在。
+> 判据因此是**判分对象**，不是"交互与否"。交互式信息获取本身不否决 IN2；把选项换成自由文本才否决。
+
+### A-R15 的 carve-out 边界 = **主路径上有没有代理之间的内容交换**
+A-R15 不覆盖"达成共识即停"与"仅在分歧时才辩论"（`m_early_stop`）。本轮的分界：
+- **属 carve-out、维持纳入**：R04865（CAMP，Panel 1 辩论至多三轮、收敛即停，加权多数票只是终止分支）、
+  R02006（人格代理每题交换论证，早停仅终止辩论；置信度路由只在讨论里作为未来降本设想）、
+  R03242（analyze → discuss → vote，讨论无条件发生，投票是路由规则）。
+- **属 A-R15、改判 X1**：R00457（两代理**从不**交换，冲突时由第三层打分器裁）、
+  R02488（置信度门控把多数题直接交给主模型单独作答，helper 只接低置信题，且无"全量协作"臂）、
+  R04815（Table 7 的 MedQA／PubMedQA 是"zero-shot vs 角色提示**单代理**"的提示有效性验证，
+  分层升级实验只跑安全基准；与已裁的 R04787 同形）。
+> 分界不是"有没有条件分支"，而是**默认路径上是否存在代理对代理的内容交换**：
+> 审议型系统提前收敛仍是审议；集成型系统偶发兜底仍是集成。
+
+## 4. A-R14 改判的另外三条（非"考题改写"类）
+
+- **R01528 · CureAgent / CURE-Bench → X2**：题目取自 FDA 说明书与 ToolUniverse 资源、
+  考的是检索与工具使用（错误分类里 65.8% 占比的类别就叫 Reasoning & Retrieval Failure，例题是"Ogivri 输注反应该怎么处理"
+  "Stiolto Respimat 剂量指示归零后怎么做"）。既不在 IN2 列举内，也不是考试 → A-R14 情形 1 的"用检索／聚合能力命题"。
+  与 R03285（LEMMA-Bench 考长上下文证据检索）同一条线。两位评审加的 `INHOUSE:` 标记用错了：C-3 针对**自建考试量表**，
+  不针对由监管文档派生的竞赛基准。
+- **R01651 · MedCoAct / DrugCareQA → X2**：论文 Table I 自己把 MedQA／MedMCQA／MedBullets 的 Source Type 标为
+  "Examination"，把自家 DrugCareQA 的来源标为中文在线医患对话，并以"mainstream benchmarks ... are primarily based on
+  medical examination ... lacking authentic patient-doctor interaction data"为卖点。2,700 例由真实咨询对话改写、
+  干扰项由模板生成 → A-R14 情形 1。与 R00605／R01734 同形。
+- **R00365 · Agentic GPT-5.0（critical care）→ X2**：全文"multiple choice"零命中。45 道专家组病例为**自由文本作答**，
+  由两位盲法评分者按五级部分计分量表（0–4）与 SSC bundle 分项（1／0.5／0 分）评分，报 inter-grader kappa。
+  这不是考试式客观判分，与双方一致判 X2 的 R00010（rubric + 专家评分）同形。X4 亦成立，按 A-R12 取表格顺序在先的 X2。
+
+## 5. 维持纳入但 **IN1 归属须改写**（给提取阶段）
+
+两条记录的 include 结论不变，但满足 IN1 的**不是论文自己的方法**，`basis` 已在 `full_sweep.csv` 改写：
+- **R01839 · COMED**：COMED 本身按 A-R15 不满足 IN1（Accept／Verify 吞掉多数题）。
+  可纳入靠的是 Table 3 的 **AlwaysCollab Top-1** 臂——每题都协作、用 summary-routing resolver 广播同侪推理，
+  与 anchor 单模型臂同跑 255 题 MedQA 留出集。提取时 IN1 臂记为 AlwaysCollab Top-1，COMED 记为选择性协作对照。
+- **R04775 · iMAD**：iMAD 选择性触发辩论，按 A-R15 不满足 IN1。可纳入靠 Table 1 的 **full MAD**（Liang et al. 2024）臂，
+  与单代理 CoT 同实验跑 MEDQA 并给出 token 成本。提取时 IN1 臂记为 MAD 基线。
+> 与第一轮 R01439（MedAgents 基线臂）、R02722（MDAgents 基线臂）的处理方式一致。
+
+## 6. **规则未覆盖的缺口**（本轮不自行划线，提请 ARB 立规）
+
+### 缺口 1（最重要）· A-R14(b) 没有任何**效度证据**要求
+A-R14(b) 的三个要件是"题目为考核医学知识而撰写／标准答案与具体病人无关／客观判分"，
+**没有**要求外部效度证据。于是以下四条都"字面满足"而被维持纳入，但它们的答案键无人复核：
+- **R01224**：80 题由 GPT 用提示工程**自动生成**，干扰项亦由模型生成，答案键即生成模型自己的输出，无专家复核。
+  更麻烦的是本文对自己题目的来源给了**两种互相矛盾的说法**：4.2 节说 LLM 生成，4.3 节说"derived from authoritative
+  Geneturing genomic databases"（后者若成立则落 A-R14 情形 1）。提取阶段必须先解决这处矛盾。
+- **R01381**：103 题由作者据 DrugBank 自建，且**刻意对抗**（"historically correct answers now refer to banned substances"），
+  测的是监管知识时效性而非考试知识，主指标含 HER 与 Component Fidelity。
+- **R04215**：MCQ1 直接取自 Diabetica-7B 的**微调训练集**（用训练集当测试集），MCQ2 为"第三方提供"、来源未述。
+- **R03441**：100 题"modeled after USMLE-style"，作者自组，无效度证据。
+对比 A-R14(b) 的正面例（R01554 三位肝病专家效度验证、R00244／R03086 执业药师复核、R01935 对照官方答案键、
+R00626 真实专科委员会考题、R01186 BoardVitals 题库），这四条明显落在另一侧。
+**建议立 A-R16**：自建量表须有外部效度证据（专家命制／专家复核／官方答案键）方可满足 A-R14(b)；
+否则即便纳入，`eg_tier` 强制为 `evidence-map`，不得进入任何合成。本轮未按此改判，因为 A-R14 自述是"成文化，不是新划线"。
+
+### 缺口 2 · "对话式评测"该不该整族单独报告
+A-R2 为模拟诊室立了 `family = simulated_encounter`。本轮因 A-R14 情形 3 排除的
+**R01606、R01690、R03216** 都是"考题来源在范围内、作答形式改成对话/自由诊断"，
+结构上与 A-R2 族高度相邻，却被记在 X2 而非 X1 下，PRISMA 条目 16b 会把它们和真正的"非考试任务"混在一起。
+**建议**：给这三条加 `family = exam_reframed_interactive`，在 16b 单独计数。
+
+### 缺口 3 · A-R15 对"门控比例"没有证据门槛
+R02488（论文自报多数题走高置信路径）与 R01839（Table 3 报了 collaboration rate）都给出了门控比例，
+所以能判。但 R01224 的路由"单领域问题交给单个专科代理、仅跨领域问题触发多代理协作"
+**从未报告 80 题中各占多少**，A-R15 因此既不能成立也不能排除。本轮按"证据不足不改判"维持纳入并在此留痕。
+**建议**：A-R15 补一款——门控系统若不报告主路径占比，该 report 的 IN1 记为 `unverifiable`，
+在敏感性分析中单独剔除一次。
+
+### 缺口 4 · R02785 的判分形式无法从可得文本核验
+R02785 的 1,000 道 MedQA 题被按 NBME 四个胜任力维度重新分层，但作答提示在 Supplementary Table 15，
+本地无该附件；全文"option"零命中。本轮按"没有改写证据即不适用 A-R14 情形 3"维持纳入，提取阶段须核验附件。
+
+## 7. 本轮之后必须做的事
+
+1. **S3_final.csv 未改**（本轮交付物只有 `full_sweep.csv` 与本节）。须由 ARB 据 `full_sweep.csv` 重算
+   `S3_final.csv`、`exclusion_table.csv`、`study_groups.csv` 与 `analysis/flow_counts.py` 的 PRISMA 计数：
+   include 自 149 降至 **138**，X1 自 243 升至 **248**，X2 自 147 升至 **153**。
+2. **A-R13 跨 report 一致性复核须重跑**：本轮新增两组同 study 配对（R00942↔R03049、R00387↔R01606），
+   `study_groups.py` 跑完后按 A-R13 第 3 款再核全集。另注意 R00300↔R00457 与 R01224↔R02864 **不得合并**。
+3. **author_clusters.csv 已按 A-R10 补登**：AC01 增列 R00300、R00457（同 M. Ucdal／E. Ekingen 群）；
+   新增 AC02 = R01224、R02864（Kaiwen Zuo／Yirui Jiang 群）。偏倚评价与聚类稳健推断按非独立性处理。
+4. **规则文件**：A-R16 与 A-R15 的门控比例款待 ARB 定夺后补入 `adjudication_rules_v1.md`。
+5. **论文局限须加一句**：第一轮只裁分歧、本轮才对一致判定回套最终规则集，
+   改判的 11 条全部来自"两人一致却都在旧规则下判的"区间——这正是 A-R13 所预告的缺陷的实际规模，应如实报告。

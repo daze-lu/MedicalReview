@@ -67,17 +67,27 @@ def main() -> None:
         if s2 and len(idx) != box["s2_advanced"]:
             problems.append(f"reports sought {len(idx)} != S2 advanced {box['s2_advanced']}")
 
-    merged = S3 / "S3_merged.csv"
-    if merged.exists():
-        rows = read_csv(merged)
+    # S3_final.csv is the settled set (agreed + A-R5 code fixes + adjudication). S3_merged.csv is the
+    # pre-adjudication merge and leaves disagreements with a blank code, so it must not feed the diagram.
+    final, merged = S3 / "S3_final.csv", S3 / "S3_merged.csv"
+    source = final if final.exists() else merged
+    if source.exists():
+        box["s3_source"] = source.name
+        rows = read_csv(source)
         inc = [r for r in rows if r.get("include") == "True"]
         box["s3_assessed_decided"] = len(rows)
         box["s3_included_reports"] = len(inc)
         box["s3_excluded_reports"] = len(rows) - len(inc)
         codes = collections.Counter(r.get("reason_code", "") for r in rows if r.get("include") != "True")
+        if "" in codes:
+            problems.append(f"{codes['']} excluded report(s) carry no reason code")
         box["s3_exclusion_reasons"] = dict(sorted(codes.items()))
-        groups = {r.get("study_group") or r["record_id"] for r in inc}
-        box["studies_included"] = len(groups)
+        # study count comes from the deterministic grouping, not from reviewers' free-text slugs
+        sg = S3 / "study_groups.csv"
+        if sg.exists():
+            box["studies_included"] = len({r["study_id"] for r in read_csv(sg)})
+        else:
+            box["studies_included"] = "pending study_groups.py"
         if box.get("reports_assessed") and len(rows) != box["reports_assessed"]:
             problems.append(f"S3 decided {len(rows)} != reports assessed {box['reports_assessed']}")
     else:

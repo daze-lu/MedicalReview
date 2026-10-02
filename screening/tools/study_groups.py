@@ -28,7 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 S3 = ROOT / "screening" / "S3"
 POOL_SRC = ROOT / "search" / "dedup" / "dev_v3_no_openalex" / "unique_records.jsonl"
-MERGED = S3 / "S3_merged.csv"
+# the settled set, not the pre-adjudication merge
+MERGED = S3 / "S3_final.csv"
 OUT, MERGES = S3 / "study_groups.csv", S3 / "study_merges.csv"
 
 STOP = re.compile(r"\b(a|an|the|of|for|and|or|in|on|to|with|via|using|towards?|through)\b")
@@ -65,7 +66,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if not MERGED.exists():
-        raise SystemExit(f"{MERGED} not found — merge the two reviewers' decisions first")
+        raise SystemExit(f"{MERGED} not found — run s3_finalize.py first")
     included = [r["record_id"] for r in csv.DictReader(MERGED.open(encoding="utf-8"))
                 if r.get("include") == "True"]
     src = {}

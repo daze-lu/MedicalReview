@@ -2,8 +2,13 @@
 
 Three inputs settle every record:
   S3_merged.csv        both reviewers' calls
-  adjudicated.csv      the 21 decision disagreements, resolved under the pre-registered rules
+  adjudicated.csv      the decision disagreements, resolved under the pre-registered rules
   mechanical_fixes.csv the code-only conflicts, resolved by A-R5 (first applicable code in table order)
+  full_sweep.csv       round 2: rules written after early batches (A-R1, A-R13, A-R14, A-R15) applied to
+                       the records both reviewers AGREED on, which the first pass never re-checked
+
+The output is regenerated from these sources every run, so it must never be patched in place — a patch
+is silently lost on the next run. Anything that changes a decision belongs in one of the inputs above.
 pub_status conflicts are resolved by A-R7/A-R9: judge by the DOI / conference record, and pub_status
 describes the REPORT, so a preprint report of a published study stays `preprint`.
 
@@ -37,12 +42,23 @@ def main() -> None:
     merged = {r["record_id"]: r for r in csv.DictReader((S3 / "S3_merged.csv").open(encoding="utf-8"))}
     adj = {r["record_id"]: r for r in csv.DictReader((S3 / "adjudicated.csv").open(encoding="utf-8"))}
     fixes = {r["record_id"]: r for r in csv.DictReader((S3 / "mechanical_fixes.csv").open(encoding="utf-8"))}
+    sweep_path = S3 / "full_sweep.csv"
+    sweep = {r["record_id"]: r for r in csv.DictReader(sweep_path.open(encoding="utf-8"))
+             if r["action"] == "changed"} if sweep_path.exists() else {}
     pool = {json.loads(l)["record_id"]: json.loads(l)
             for l in (S3 / "pool.jsonl").open(encoding="utf-8") if l.strip()}
 
     rows = []
     for rid, m in sorted(merged.items()):
-        if rid in adj:
+        if rid in sweep:                      # round 2 supersedes both agreement and round-1 adjudication
+            w = sweep[rid]
+            inc = w["new_decision"].strip().lower() == "include"
+            rows.append({"record_id": rid, "include": str(inc),
+                         "reason_code": "" if inc else w["new_code"],
+                         "settled_by": "full rule sweep (round 2)", "rule": w["rule_applied"],
+                         "basis": w["basis"], "pub_status": m["pub_status"],
+                         "background_candidate": m["background_candidate"]})
+        elif rid in adj:
             a = adj[rid]
             inc = a["decision"].strip().lower() == "include"
             rows.append({"record_id": rid, "include": str(inc),
