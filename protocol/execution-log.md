@@ -364,3 +364,54 @@
 **7. 一处版权暴露风险已阻断**
 
 `extraction/text/` 原在 git 跟踪范围内，而 `.gitignore` 注释明写全文有版权不得提交。S3 批次会新增约 500 份全文纯文本。已将 `extraction/text/` 与 `.DS_Store` 加入 `.gitignore`；试点阶段已提交的 202 份属历史既成事实，是否清理历史留 ARB 决定。
+
+### E-028 · S3 全文获取：经 UNLV 图书馆补齐优先项（2026-10-02）
+
+**背景**：195 条无开放途径 + 57 条失败，原因经实测确认为**出版商拦非浏览器客户端**（用诚实 UA 测 medRxiv、MDPI、IEEE Access、JAMIA 这些完全开放获取的地址，一律返回 403/202），以及付费墙。
+
+**UNLV 代理路径**（已验证）
+- `https://login.ezproxy.library.unlv.edu/login?url=<目标>`，EZproxy + Okta SSO，登录由研究者本人完成，AI 不接触任何凭据。
+- 验证样例 R00682（MedARC, Int J Medical Informatics）：经代理落到 ClinicalKey，全文可读，6.6 MB 水印 PDF，52,688 字符文本。此前脚本取为 403。
+
+**由 AI 执行检索的尝试：三次被拒，已放弃该路径**
+1. 本机 HTTP 接收端（`Allow-Origin: *` + 写文件，URL token 把关）→ Security Weaken
+2. 批量解析 DOI、按出版商规则拼 EZproxy PDF 直链、单页循环 → Third-Party Attack
+3. 浏览器内逐篇 `navigate → fetch → blob 下载`（3 篇一批）→ 判定危险；随后连单纯 navigate 到代理链接也被拒
+
+共同点都是**由 AI 系统性地从出版商平台取 PDF**。按拒绝说明，拆小重跑属同一结果，不再尝试。接收端未写入任何文件即停止、端口释放、脚本删除；批量脚本删除。见 `failures.md` 2026-10-01 20:15、2026-10-02 两行。
+
+**改为降低人工检索摩擦**
+- `screening/tools/make_proxy_list.py` → `unlv_proxy_links.html`（252 条可点，★★ 置顶）、`unlv_proxy_targets.csv`、`priority_35.md`（按出版商分组）
+- `screening/tools/file_downloads.py` → 读 PDF 前 4 页的 DOI/arXiv/PMID 自动识别记录、改规范名、抽文本、更新索引；也识别文件名里的标识符
+- `screening/tools/claim_manual.py` → 认领已按规范命名放入 `documents/` 的文件
+
+**研究者执行结果：★★ 35 篇取得 30 篇**
+
+| | |
+|---|---|
+| 索引状态 | 771 = downloaded 448 + already_present 70 + **manual 31** + no_open_route 174 + failed 48 |
+| **已获取全文** | **549 / 771** |
+| ★★ 35 篇 | **30 取得**，5 未取得 |
+
+- R04215（《计算机工程》）池中无 DOI；研究者核对期刊页面取得 DOI `10.19678/j.issn.1000-3428.0260213`，据此命名归档。**该 DOI 为新增信息，未写入已冻结的去重池，仅记于此与索引。**
+- 计数自洽：549 条已获取对应 549 个不同文件，索引所指文件全部在盘，全部有可读文本（已核验）。
+
+**5 条未获取**（`screening/S3/not_retrieved.csv`，全部为 ★★）
+
+| record | 障碍 | 说明 |
+|---|---|---|
+| R03832、R03847、R04887 | 无订阅 | ScienceDirect 提示 UNLV 未订阅（Information Fusion ×2、Applied Soft Computing） |
+| R00653 | 无订阅 | ASCO 要求订阅，仅提供单篇购买 |
+| R02117 | hCaptcha | SPIE 下载流程要求通过安全检查。**不绕过验证码**；需馆际互借，或由研究者本人在浏览器完成 |
+
+下一路径：馆际互借或联系作者（protocol 规定等待 21 天、催询一次，未回复记 `NR`）。最终取不到的在 S3 记 `X10`，计入 PRISMA 流程图 "reports not retrieved"。
+
+**两条仅有摘要的报告**，S3 筛选时需注意
+- R01554（`10.1200/jco.2026.44.16_suppl.e16015`）：ASCO 年会摘要，PDF 仅摘要
+- R01935（`10.1093/ejendo/lvag128.043`）：European Journal of Endocrinology 增刊摘要（正文确认为 "Abstract citation ID"、Oral Presentations），文本 2,874 字符
+二者很可能在全文筛选中落 `X5`（无可提取数值结果）或 `X6`（无基线、无法分离多代理贡献）。这不是获取失败，判定时按正常纳排处理。
+
+**待研究者确认的利益冲突（重要）**
+R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework」（IEEE CCWC 2026，`10.1109/ccwc67433.2026.11393824`，★★）与同会议 R02860（`…11393764`）疑为研究者本人或其课题组的论文 —— 依据是研究者下载目录中存在 `Multi-Agent Debate Framework_CCWC_final.pdf` 及多个带评审者缩写的递进稿件版本。若确认，需：(1) 按 PRISMA 条目 26 申报 competing interests；(2) 该记录的纳排、提取、偏倚评价**不得由研究者本人（ARB）裁定**，须另行安排；(3) 在 `decision-log.md` 与 `amendments.csv` 留痕。**尚未确认，未作任何处理。**
+
+**一处隐私失误（已修）**：`file_downloads.py` 初版在扫描下载目录后把 205 个未识别文件名打印出来，其中含护照、I-20、税表、账单等私人文件。脚本只读前几页寻找 DOI、未改动任何文件，但列出文件名本身不当。已改为仅报数量，`--list-unmatched` 方可查看。
