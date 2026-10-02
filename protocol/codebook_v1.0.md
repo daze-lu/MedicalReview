@@ -100,3 +100,72 @@ EG 键为 `benchmark × 变体（语言、选项数） × split × 抽样方式`
 2. §2 的 6 个主对比因子；
 3. §5 的 EG 划分，特别是 MedXpertQA 进入次级组、MedMCQA 按 dev 认定两处；
 4. 约定 C-7，以及 `gate/G1_summary.md` 中关于 P4 的决定。
+
+---
+
+# 门禁③ 冻结决定（2026-10-02，ARB 职能由执行代理代行，见 D-016）
+
+S3 全文筛选（548 条双评、138 份 report 纳入）产生了草案起草时没有的证据，以下四项据此裁定。
+
+## 决定 1 · 保留全部 flag，不并入 `other`
+
+草案拟把 `m_tool`(2)、`m_memory`(2)、`m_finetuned`(2)、`m_abstain`(0) 并入 `other`。**不采纳。**
+
+**理由**：这些计数来自 G0 的 **25 篇**样本，而纳入集是 **137 项 study**。在 n=25 上判定"罕见"并不可靠，
+而合并是**不可逆**的——记录一个 flag 的提取成本近于零，合并后想拆回来就得重读全文。
+`m_recruit` 确认新增为独立 flag。
+
+**冻结清单（13 个机制 flag + 2 个对照标记）**：
+`m_debate`、`m_parallel`、`m_early_stop`、`m_hier`、`m_verify`、`m_role`(+`m_role_type`)、
+`m_hetero`、`m_recruit`、`m_rag`(+`m_rag_source`)、`m_confidence`、`m_selfrefine`、
+`m_tool`、`m_memory`、`m_finetuned`、`m_abstain`；对照标记 `ctl_selfconsistency`、`ctl_adaptive`。
+
+## 决定 2 · 主对比因子取草案的 F1–F6，不变
+
+F1 `m_debate`、F2 `m_role`、F3 `m_hetero`、F4 `m_verify`、F5 `m_early_stop`、F6 `ctl_adaptive`。
+`m_parallel` 不单列：F1 已经承担"有交互 vs 独立作答后聚合"这一区分。
+
+## 决定 3 · C-7 裁定（最重要的一条，直接取自 S3 的判定线）
+
+**问题**：分别调用、各有独立上下文的多角色链（如 SEMA-RAG），算 MAS 臂还是对照臂？
+
+**裁定**：**"分别调用 + 独立上下文"是必要条件，不是充分条件。**
+该臂计为 MAS 臂，当且仅当**存在某个代理对另一个代理的产出做内容层面的裁决**
+（评价、批评、裁定、选择、聚合）——即 S3 判定说明的 C-2 判定线。
+
+- 满足：SEMA-RAG（A-Agent 作为 Evidence Arbiter 调和冲突）、带 Reflector/Critic/Judge 的流水线
+- 不满足 → 对照臂 `pipeline_no_adjudication`：GeneGenie、MA-RAG 式的
+  planner→retriever→synthesizer 链；仅传递检索证据或工具输出的角色分工
+
+**为什么必须这样定**：S3 的 248 条 X1 正是按这条线排除的。若 codebook 用另一条线分类臂，
+**提取阶段的臂归类就会与筛选阶段的纳入判定相互矛盾**——同一个系统在一处算多代理、在另一处不算。
+
+据此补充约定：
+
+| 约定 | 内容 |
+|---|---|
+| C-8 | 单模型自聚合（self-consistency、ensemble refinement、self-refine、单条自辩证轨迹）**一律是对照臂** `ctl_selfconsistency`，不是 MAS 臂。独立状态指分离的模型实例与独立上下文，不是同一实例的不同采样轨迹（A-R1） |
+| C-9 | 若默认路径无交互（独立作答 + 投票或非 LLM 打分器），而内容裁决只是残余兜底（仅平票时启用），该臂按**对照臂**处理（A-R15） |
+| C-10 | 多代理只用于造训练数据、知识图谱、奖励信号或训练期架构，而测试时为单模型推理 → 该臂不是 MAS 臂 |
+| C-11 | 非 LLM 打分器（过程奖励模型、训练出的 reward/action head、conformal prediction、学习型重排、概率电路融合）做的聚合**不构成** MAS 交互；另起一个 LLM 评判推理链**构成** |
+
+## 决定 4 · EG 划分确认，并据 S3 证据补一条
+
+§5 的划分全部确认：MedXpertQA(Text) 进次级组、MedMCQA 按题数认定 dev、MMLU 医学六科目列名。
+
+**补充（由 S3 的基准落差分析得出）**：298 条提到范围内基准名的记录中，**52 条（17.4%）从未用它评测**，
+MMLU 医学科目的落差最高（20%）。因此 EG 归组的判据是**该基准是否真有被评分的结果**，
+不是论文是否提到它。§5 原有的"只报 MMLU 总体、不能分出医学子集的不进本组"即此原则，现扩展到所有基准。
+
+**另**：`eg_tier` 的强制降级见 `screening/S3/eg_tier_overrides.csv`（A-R16，4 条自建量表无效度证据 → `evidence-map`）。
+
+## 决定 5 · G1 的 P4
+
+由证据关闭：`per_item_available` 经核实为 6/25 = 0.24（两种分母一致），**RQ4 保留难度分层分析**，
+不转为数据可得性调查。依据见 `gate/G1_summary.md` §5。
+
+---
+
+**门禁③ 以上决定生效即冻结。** 此后对编码体系的任何改动须经 `protocol/amendments.csv` 登记。
+**`seen_any_result_data = Y`**：A 线试点已见过结局数据，本冻结的决定均不依赖结局数值
+（依据为系统结构、评测设置与筛选判定），但此事实必须在条目 24c 如实报告。
