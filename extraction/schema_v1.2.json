@@ -1,0 +1,625 @@
+{
+ "schema_version": "1.2",
+ "status": "frozen 2026-10-02; revised same day after the 5-paper dual pilot (amendment A-010). Pilot-driven changes are listed in revision_log.",
+ "row_grain": "one row = one COMPARISON: study × MAS arm × backbone × benchmark(EG) × condition × baseline arm. The same MAS arm therefore appears in several rows, one per baseline it can be compared against; exactly one of those carries primary = TRUE, chosen by baseline_selection_level (plan §7.3, outcome-independent). The non-primary rows are what the comparator-gradient analysis and sensitivity analyses S2/S6 run on.",
+ "row_key": {
+  "cond_id": "deterministic: '{study_id}|{arm_id}|{backbone_id}|{eg_id}|{condition_id}' (lower-case, spaces -> '_')",
+  "primary": "exactly one row per (study, comparison, EG) is primary=TRUE, chosen by the hierarchy in extraction_instructions_v1.md §4; never by any outcome value"
+ },
+ "missing_value": "NR = not reported; NA = not applicable; never infer. Derived values carry *_source = derived and the formula in *_note.",
+ "groups": {
+  "A_bibliographic": {
+   "study_id": {
+    "type": "string",
+    "def": "stable study key (arXiv ID, DOI or PMID of the index report)"
+   },
+   "report_ids": {
+    "type": "list[string]",
+    "def": "all reports of the study (arXiv, conference, journal versions), plan §2.4"
+   },
+   "year": {
+    "type": "int",
+    "def": "year of first public version"
+   },
+   "venue_type": {
+    "type": "enum",
+    "values": [
+     "journal",
+     "conference",
+     "workshop",
+     "preprint",
+     "thesis",
+     "other"
+    ]
+   },
+   "pub_status": {
+    "type": "enum",
+    "values": [
+     "peer_reviewed",
+     "preprint"
+    ],
+    "def": "plan IN6/IN7; verified per plan §2.5"
+   },
+   "language": {
+    "type": "enum",
+    "values": [
+     "en",
+     "zh"
+    ]
+   },
+   "funding": {
+    "type": "string",
+    "def": "as stated; NR if absent"
+   },
+   "coi": {
+    "type": "string",
+    "def": "as stated; NR if absent"
+   }
+  },
+  "B_system_structure": {
+   "arm_id": {
+    "type": "string"
+   },
+   "arm_class": {
+    "type": "enum",
+    "values": [
+     "mas_proposed",
+     "mas_comparator_run",
+     "mas_comparator_cited",
+     "control",
+     "single_agent_baseline"
+    ],
+    "def": "classification rules: gate/G0/adjudication_rules_v1.md §1 and codebook C-2, C-7"
+   },
+   "control_type": {
+    "type": "enum",
+    "values": [
+     "NA",
+     "ctl_selfconsistency",
+     "pipeline_no_adjudication",
+     "vote_only",
+     "tiebreak_only",
+     "single_llm_role_play",
+     "training_time_only",
+     "ctl_adaptive",
+     "single_agent_plain",
+     "single_agent_rag",
+     "single_agent_tools",
+     "other"
+    ],
+    "note": "aligned with codebook C-7…C-11 (gate-3 freeze). The earlier enum omitted the frozen control-arm taxonomy, so the cleanest C-7 case in the pilot had to be coded 'other'."
+   },
+   "n_agents": {
+    "type": "int|'dynamic'|NR",
+    "def": "LLM agent instances in the main configuration incl. aggregator/judge (codebook §3)"
+   },
+   "n_expert_agents": {
+    "type": "int|'dynamic'|NR"
+   },
+   "agent_bin": {
+    "type": "enum",
+    "values": [
+     "A0",
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "NR"
+    ],
+    "note": "A0 = 1 agent (a control arm by definition; the old enum started at A1 = 2 and had no slot, so single-agent arms had to be coded NA). A1 = 2, A2 = 3–4, A3 = 5–7, A4 ≥ 8, A5 = dynamic."
+   },
+   "n_rounds": {
+    "type": "string",
+    "def": "number, 'until consensus (max k)', or NR"
+   },
+   "flags": {
+    "type": "object",
+    "def": "codebook v1.0 §1: m_debate, m_parallel, m_early_stop, m_hier, m_verify, ctl_adaptive, m_role, m_role_type, m_hetero, m_recruit, m_rag, m_rag_source, m_confidence, m_selfrefine, m_topology, m_context, m_agg; each true/false/unclear or the listed categories",
+    "m_tool": {
+     "type": "bool_or_unclear"
+    },
+    "m_memory": {
+     "type": "bool_or_unclear"
+    },
+    "m_finetuned": {
+     "type": "bool_or_unclear"
+    },
+    "m_abstain": {
+     "type": "bool_or_unclear"
+    },
+    "ctl_selfconsistency": {
+     "type": "bool_or_unclear"
+    }
+   },
+   "other_mechanisms": {
+    "type": "list[string]",
+    "def": "short labels (codebook §1 'other' list)"
+   },
+   "flags_note": "Gate-3 decision 1 refused to merge m_tool, m_memory, m_finetuned, m_abstain and ctl_selfconsistency into 'other' because that is irreversible, but this schema had been written before that decision and omitted them. Added as columns."
+  },
+  "C_model": {
+   "backbone_id": {
+    "type": "string"
+   },
+   "model_family": {
+    "type": "string"
+   },
+   "model_checkpoint": {
+    "type": "string",
+    "def": "exact version/snapshot as stated; family name only -> record and flag D3"
+   },
+   "is_closed": {
+    "type": "bool"
+   },
+   "total_params_b": {
+    "type": "number|NR"
+   },
+   "active_params_b": {
+    "type": "number|NR",
+    "def": "MoE: active parameters"
+   },
+   "log10_active": {
+    "type": "number|NR",
+    "def": "derived"
+   },
+   "scale_band": {
+    "type": "enum",
+    "values": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6"
+    ],
+    "def": "plan §3.2; closed or undisclosed -> S6"
+   },
+   "is_moe": {
+    "type": "bool|unclear"
+   },
+   "medical_ft": {
+    "type": "bool"
+   },
+   "quantization": {
+    "type": "string|NR"
+   },
+   "is_reasoning_model": {
+    "type": "bool|unclear"
+   },
+   "access_date": {
+    "type": "date|NR",
+    "def": "API call date if stated"
+   },
+   "param_source": {
+    "type": "enum",
+    "values": [
+     "paper",
+     "public",
+     "NR"
+    ],
+    "def": "codebook C-6"
+   },
+   "heterogeneous_arm_convention": "A heterogeneous arm has several backbones. Record composite strings in model order (e.g. '21 / 117'); is_closed = TRUE if ANY component is closed; scale_band = S6 for mixed arms; list every checkpoint in model_checkpoint. match_level can then never be core3 — see match_level_note."
+  },
+  "D_external_augmentation": {
+   "rag_used": {
+    "type": "bool"
+   },
+   "rag_source": {
+    "type": "string|NA"
+   },
+   "tool_used": {
+    "type": "bool"
+   },
+   "baseline_same_access": {
+    "type": "bool|NA",
+    "def": "baseline had the same retrieval/tool access (plan §4.2 rule 3)"
+   }
+  },
+  "E_evaluation_set": {
+   "benchmark": {
+    "type": "string",
+    "def": "canonical name (codebook §5)"
+   },
+   "version": {
+    "type": "string",
+    "def": "language / region / option count, e.g. 'US EN 4-option'"
+   },
+   "split": {
+    "type": "string",
+    "def": "test / dev / validation / custom; MedMCQA 4,183-item set = dev (codebook §5)"
+   },
+   "subset": {
+    "type": "string|NA"
+   },
+   "n_options": {
+    "type": "int|NR"
+   },
+   "n_items": {
+    "type": "int|NR"
+   },
+   "sampled": {
+    "type": "bool"
+   },
+   "sampling_method": {
+    "type": "enum",
+    "values": [
+     "full",
+     "seeded_subsample",
+     "unspecified_subsample",
+     "hard_subset",
+     "NR"
+    ]
+   },
+   "seed": {
+    "type": "string|NR"
+   },
+   "same_items_across_arms": {
+    "type": "enum",
+    "values": [
+     "yes",
+     "no",
+     "unclear"
+    ]
+   },
+   "eg_id": {
+    "type": "string",
+    "def": "benchmark x version x split x sampling_method (plan §2.5; codebook §5)"
+   },
+   "eg_group": {
+    "type": "enum",
+    "values": [
+     "primary",
+     "secondary",
+     "descriptive"
+    ]
+   },
+   "eg_tier": {
+    "type": "enum",
+    "values": [
+     "primary",
+     "secondary",
+     "evidence-map",
+     "background"
+    ],
+    "note": "per codebook §5. Forced overrides in screening/S3/eg_tier_overrides.csv (A-R16: in-house instrument with no external validity evidence -> evidence-map)."
+   },
+   "benchmark_actually_scored": {
+    "type": "bool",
+    "required": true,
+    "note": "TRUE only if this benchmark carries a scored result in this report. 17.4% of records naming an in-scope benchmark never scored anything on it, so a mention is not evidence (codebook CB-013)."
+   }
+  },
+  "F_experimental_condition": {
+   "condition_id": {
+    "type": "string"
+   },
+   "prompt_strategy": {
+    "type": "string"
+   },
+   "cot_used": {
+    "type": "bool|NR"
+   },
+   "n_shots": {
+    "type": "int|NR"
+   },
+   "temperature": {
+    "type": "number|NR"
+   },
+   "n_runs": {
+    "type": "int|NR"
+   },
+   "answer_extraction": {
+    "type": "string|NR"
+   },
+   "parse_failure_handling": {
+    "type": "string|NR"
+   }
+  },
+  "G_results": {
+   "acc_mas": {
+    "type": "number|NR",
+    "def": "accuracy in % as reported for this row's MAS arm; source table/figure recorded in acc_location"
+   },
+   "acc_baseline": {
+    "type": "number|NR"
+   },
+   "delta_acc": {
+    "type": "number|NR",
+    "def": "acc_mas - acc_baseline (pp), derived"
+   },
+   "sd_or_ci": {
+    "type": "string|NR"
+   },
+   "acc_location": {
+    "type": "string",
+    "def": "table/figure/section where the values appear"
+   },
+   "per_item_available": {
+    "type": "bool|unclear"
+   },
+   "paired_counts_available": {
+    "type": "bool"
+   },
+   "difficulty_stratified": {
+    "type": "enum",
+    "values": [
+     "row-is-stratified",
+     "study-reports-stratification",
+     "no",
+     "unclear"
+    ],
+    "note": "the previous boolean conflated 'this row is a stratified result' with 'the study reports stratification somewhere'."
+   },
+   "difficulty_level": {
+    "type": "string|NA",
+    "def": "stratum label for stratified rows"
+   },
+   "difficulty_evidence_level": {
+    "type": "enum",
+    "values": [
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "NA"
+    ],
+    "def": "plan §3.5"
+   },
+   "attribution_flag": {
+    "type": "list_of_enum",
+    "values": [
+     "finetuned-on-benchmark-train-split",
+     "rag-not-in-baseline",
+     "tools-not-in-baseline",
+     "rag-or-tools-ONLY-in-baseline",
+     "budget-mismatch",
+     "baseline-cited-from-other-paper",
+     "items-differ-across-arms",
+     "contamination-suspected"
+    ],
+    "note": "now a LIST: the pilot found rows that are simultaneously baseline-cited-from-other-paper and rag-not-in-baseline. 'rag-or-tools-ONLY-in-baseline' is new — the pilot found a study where the retrieval advantage sits in the BASELINE, so the bias runs the other way and the analysis would read the direction backwards without it."
+   },
+   "table_block_warning": "A-line lesson: in JAMIA arXiv 2606.15419 rows 1-15 are CoT majority voting and rows 16-30 are peer review; mixing blocks of one table produced a published claim that was exactly backwards. Record acc_location to the block, not just the table number.",
+   "acc_source": {
+    "type": "enum",
+    "values": [
+     "table",
+     "text",
+     "figure",
+     "appendix",
+     "repository",
+     "NR"
+    ],
+    "note": "required by extraction_instructions §3. When 'figure', the reading method and reader go in acc_note; figure-read values are double-read by both extractors."
+   },
+   "acc_note": {
+    "type": "string",
+    "note": "free text: derivation formula, figure-reading method, block identification, any contradiction in the source."
+   }
+  },
+  "H_cost": {
+   "n_calls_per_q": {
+    "type": "number|NR"
+   },
+   "tokens_in": {
+    "type": "number|NR"
+   },
+   "tokens_out": {
+    "type": "number|NR"
+   },
+   "usd": {
+    "type": "number|NR",
+    "def": "only compared within the same paper and price date (plan §3.6)"
+   },
+   "price_date": {
+    "type": "date|NR"
+   },
+   "latency_s": {
+    "type": "number|NR",
+    "def": "recorded, never folded into R"
+   },
+   "cost_source": {
+    "type": "enum",
+    "values": [
+     "reported",
+     "derived-from-architecture",
+     "mixed",
+     "NR"
+    ],
+    "note": "A-line lesson: a derived R=5 overwrote MDAgents' own reported 9.3 and 20.3 calls. Prefer the paper's own figure; mark derivation explicitly and never let it override a reported value."
+   },
+   "R": {
+    "type": "number|NR",
+    "def": "MAS cost / baseline cost on the first metric available to both arms (plan §3.6 order)"
+   },
+   "cost_metric_used": {
+    "type": "enum",
+    "values": [
+     "usd",
+     "tokens",
+     "calls_x_context",
+     "calls",
+     "NR"
+    ]
+   },
+   "budget_granularity": {
+    "type": "enum",
+    "values": [
+     "fine",
+     "coarse",
+     "NR"
+    ],
+    "def": "coarse when only call counts are available"
+   },
+   "budget_bin": {
+    "type": "enum",
+    "values": [
+     "B1",
+     "B2",
+     "B3",
+     "B4",
+     "NR"
+    ],
+    "note": "B1 < 4, B2 = 4–9, B3 = 10–29, B4 ≥ 30. Boundaries are now continuous: the old B1 ≤ 3 / B2 = 4–9 left a hole that a derived 3.99 calls/q fell into."
+   },
+   "tokens_total": {
+    "type": "number_or_NR",
+    "note": "some papers report only a combined per-query token figure."
+   }
+  },
+  "I_baseline": {
+   "baseline_exists": {
+    "type": "bool"
+   },
+   "match_level": {
+    "type": "enum",
+    "values": [
+     "core3",
+     "strict",
+     "unmatched"
+    ],
+    "def": "plan §4.1"
+   },
+   "baseline_config": {
+    "type": "string"
+   },
+   "baseline_selection_level": {
+    "type": "enum",
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "required": true,
+    "note": "plan §7.3 outcome-independent hierarchy, applied in order and recorded: 1 = R closest to 1; 2 = the paper's own designated main/default baseline; 3 = prompt/shots matching the MAS arm; 4 = most standard configuration (zero-shot direct > CoT > self-consistency); 5 = lowest cond_id. SELECTING A BASELINE BY ACCURACY IS FORBIDDEN — it changes the estimand and imports winner's curse. No level may reference an outcome value."
+   },
+   "comparison_type": {
+    "type": "enum",
+    "values": [
+     "A",
+     "B",
+     "C"
+    ],
+    "def": "plan §4.2"
+   },
+   "baseline_numbers": {
+    "type": "enum",
+    "values": [
+     "run",
+     "cited",
+     "mixed",
+     "unclear"
+    ]
+   },
+   "baseline_controlled_vocabulary": [
+    "zero-shot-direct",
+    "zero-shot-CoT",
+    "few-shot-direct",
+    "few-shot-CoT",
+    "CoT-self-consistency",
+    "self-refine",
+    "single-agent-RAG",
+    "single-agent-tools",
+    "best-single-agent",
+    "cited-from-other-paper",
+    "none"
+   ],
+   "baseline_vocabulary_note": "A-line used free text and produced 20 values with 3 synonym groups, which made the comparator-gradient statistic sensitive to string spelling. Controlled vocabulary only.",
+   "acc_strongest_single_agent": {
+    "type": "number_or_NR",
+    "note": "The accuracy of the strongest single-agent arm in this study, recorded SEPARATELY so sensitivity analysis S6 ('baseline = highest accuracy') can be computed without re-reading the papers. This value is NOT used for the primary contrast."
+   },
+   "strongest_single_agent_config": {
+    "type": "string",
+    "note": "Which arm that was, from baseline_controlled_vocabulary. Lets S6 be audited."
+   },
+   "pilot_finding": "In 3 of 5 pilot papers the choice of baseline changed the sign of ΔAcc. Recording both the hierarchy-selected baseline and the strongest single-agent arm means the primary estimand stays outcome-independent while S6 still answers 'what if we had taken the best baseline'.",
+   "match_level_note": "core3 requires the same model_checkpoint, which a heterogeneous MAS can never satisfy, so every adaptive-routing and mixed-vendor study would leave the primary analysis on that ground alone. RULING: for heterogeneous arms, core3 is satisfied when the baseline uses the SAME SET of checkpoints (e.g. the strongest member run alone, or each member run alone), and 'unmatched' is reserved for baselines on a different model set. Recorded as amendment A-010."
+  },
+  "J_availability": {
+   "code_url": {
+    "type": "string|NR"
+   },
+   "prompts_available": {
+    "type": "bool|unclear"
+   },
+   "predictions_available": {
+    "type": "bool|unclear"
+   },
+   "contamination_check": {
+    "type": "string|NR"
+   }
+  },
+  "K_bias_notes": {
+   "bias_D1_note": {
+    "type": "string",
+    "def": "verbatim quote + location only, no judgement (plan §7.2 K)"
+   },
+   "bias_D2_note": {
+    "type": "string"
+   },
+   "bias_D3_note": {
+    "type": "string"
+   },
+   "bias_D4_note": {
+    "type": "string"
+   },
+   "bias_D5_note": {
+    "type": "string"
+   },
+   "bias_D6_note": {
+    "type": "string"
+   }
+  }
+ },
+ "arm_classification_rule": {
+  "source": "protocol/codebook_v1.0.md C-7 … C-11 (frozen at gate 3); same line screening used for IN1",
+  "mas_arm": "counts as a multi-agent arm ONLY IF some agent adjudicates another agent's content (evaluate, critique, decide, select, aggregate) before the final answer. Separate calls with independent contexts are necessary but not sufficient.",
+  "control_arm": [
+   "ctl_selfconsistency: one model sampling itself, incl. ensemble refinement, self-refine, a single self-dialectic trajectory (C-8)",
+   "pipeline_no_adjudication: role-split pipeline passing only retrieval or tool output (C-7)",
+   "vote_only: independent answers merged by vote or a non-LLM scorer (C-11)",
+   "tiebreak_only: content adjudication fires only as a residual fallback (C-9)",
+   "single_llm_role_play: one LLM playing several roles in one context (C-7)",
+   "training_time_only: multi-agency only in training; single-model inference (C-10)"
+  ],
+  "why": "If extraction classified arms by a different line than screening used for IN1, the same system would be multi-agent at one stage and not at the other."
+ },
+ "revision_log": [
+  {
+   "version": "1.1",
+   "date": "2026-10-02",
+   "driver": "5-paper dual pilot",
+   "changes": [
+    "REMOVED baseline_is_strongest_single_agent — it contradicted plan §7.3, which forbids choosing a baseline by accuracy because that changes the estimand and imports winner's curse. Replaced by baseline_selection_level (the plan's outcome-independent hierarchy) plus a separate acc_strongest_single_agent column so sensitivity analysis S6 remains computable.",
+    "control_type enum aligned with the frozen codebook taxonomy C-7…C-11.",
+    "Added the five mechanism flags gate-3 decision 1 had refused to merge away.",
+    "attribution_flag is now a list, and gains a value for the case where the advantage sits in the baseline rather than the MAS arm.",
+    "Added acc_source and acc_note; difficulty_stratified made a four-value enum; tokens_total added.",
+    "Heterogeneous-arm conventions and a match_level ruling so adaptive-routing studies are not excluded from primary analysis by a definitional artefact."
+   ]
+  },
+  {
+   "version": "1.2",
+   "date": "2026-10-02",
+   "driver": "both pilot extractors, independently",
+   "changes": [
+    "row_grain redefined as one row per COMPARISON. The pilots produced 97 and 54 rows for the same five papers — neither wrong under the old wording. Explicit rules added for which arms generate rows, since both extractors said the disagreement rate would otherwise be dominated by scope rather than content, making the 10% recalibration trigger meaningless.",
+    "cond_id now joins on '~': it joined on '|' while eg_id contains '|', so the key could not be parsed back.",
+    "agent_bin gains A0 for single-agent arms; budget_bin boundaries made continuous (a derived 3.99 calls/q fell in the gap between B1 ≤ 3 and B2 = 4–9)."
+   ]
+  }
+ ],
+ "row_grain_rules": [
+  "A row exists only if BOTH a MAS arm and a baseline arm are identifiable. A MAS arm with no comparator yields one row with acc_baseline = NR and comparison_type recorded accordingly.",
+  "Control arms named by the codebook (ctl_selfconsistency, pipeline_no_adjudication, vote_only, tiebreak_only, single_llm_role_play, training_time_only) are BASELINES, not MAS arms — they never get their own MAS row. This follows from the gate-3 freeze: they are not multi-agent.",
+  "Plain single-agent prompting configurations are baselines only. Record them through acc_baseline, baseline_config and acc_location; they never generate a row of their own.",
+  "A baseline must not be the row's own arm, nor another condition of that same arm (self-referential).",
+  "cond_id = study_id ~ arm_id ~ backbone_id ~ eg_id ~ condition_id ~ baseline_arm_id, joined with '~' because eg_id itself contains '|' and the key must be parseable back.",
+  "benchmark_actually_scored = FALSE rows: emit ONE stub row per named-but-unscored benchmark, with acc fields NA. This is the only case where a row has no comparison."
+ ]
+}
