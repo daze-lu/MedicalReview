@@ -66,32 +66,14 @@
 | D-011 | S1 筛选先在 v3 dev 池（5,023 条）上做，正式池靠标识符结转；IEEE/ACM/CNKI 的 v3 运行若无改动即认定为正式运行 | S1/S2/S2b 全部判定已在 dev 池上完成 | 把已完成的浏览器检索直接认定为正式运行、并在 PRISMA-S 写明执行时间早于定版 tag，是否接受 |
 | D-012 | S2b 复核范围从 246 条扩大到 349 条（含两人都凭题名排除的 103 条） | S2b 已按 349 条执行 | 扩大范围是否同意 |
 
-### 0.7 版本库现状：B 线产物全部未进 git
+### 0.7 版本库现状（2026-10-01 已解决）
 
-`git status` 里有 **396 个未跟踪文件**，覆盖 B 线几乎全部产物：
+B 线的 396 个产物此前全部未进 git。已在 commit `4947e6e` 一次性提交（414 个文件），包含：全部检索式与原始检索结果、S1/S2/S2b 的双人判定、G0 的 75 份编码、去重库、全部脚本、protocol 各记录。`.git` 现在 81 MB。
 
-| 目录 | 未跟踪文件数 | 里面是什么 |
-|---|---|---|
-| `screening/S2` | 125 | 34 个批次 ×2 评审的判定 + 定稿 + 抽查表 |
-| `gate/G0` | 86 | 25 篇 ×（RA/RB/裁定）编码 + 一致性与汇总 |
-| `screening/S1` | 65 | 20 个批次 ×2 评审的判定 + 合并 |
-| `search/raw` | 24 | 8 个来源的原始检索结果 |
-| `search/strategies` | 20 | **v1/v2/v3 全部检索式** |
-| `screening/S2b`、`search/dedup`、`screening/tools`、`search/formal`、`screening/calibration`、`screening/S3`、`rob/`、`protocol/codebook_v1.0.md` 等 | 其余 | 去重库、全部脚本、codebook 草案 |
+**版权材料已被 `.gitignore` 挡住**（提交前逐条核验过）：`documents/*`、`extraction/text/`、`.DS_Store`。
+提交前另外核查过：无硬编码密钥、**无用户邮箱**（`failures.md` 记过一次邮箱出现在请求头的事故，不得复发）。
 
-同时 `protocol/execution-log.md` 有 296 行新增内容也**未提交**。
-
-**为什么这是个问题（两条，都和论文直接相关）**
-1. 检索式按 protocol §5.4 是"写出即不可变"，但它们现在只存在于工作区，**没有任何版本锚点**。PRISMA-S 要求公开可复现的检索式，哈希/commit 是唯一证据。
-2. 一次误操作（`git clean -fd`、误删目录）就会丢掉 S1/S2/S2b 的全部双人判定和 G0 的 75 份编码 —— 这些是**不可重建**的，重做要重新走双盲流程。
-
-**怎么处理**：先看一眼 `.gitignore`（`screening/fulltext/`、`documents/` 应当继续忽略），然后
-```bash
-git add search/ screening/ gate/ rob/ extraction/ protocol/ analysis/ design/
-git status --short | head -40        # 确认没把大体积全文或 .DS_Store 加进去
-git commit -m "chore: track formal pipeline artifacts (search, screening, gates)"
-```
-`.DS_Store` 应加进 `.gitignore` 而不是提交。
+**唯一遗留**：试点阶段的 202 份全文纯文本在更早的 commit 里已被跟踪。清理历史会改写提交，属 ARB 决定，没有动。
 
 ---
 
@@ -431,57 +413,82 @@ python3 screening/tools/s2_finalize.py
 **结果**：3,315 条 → 放行 **771**、排除 **2,544**（`screening/S2/S2_final.csv`）；仍无摘要的 75 条中 67 条放行、由全文判定
 **S3 名单**：`screening/S3/ids.txt`（771 条）
 
-### 5.5 ★ 下一步动作：S3 全文获取与筛选
+### 5.5 S3 全文获取（2026-10-01 已执行）与全文筛选（★ 下一步）
 
-#### 5.5.1 先看清单
-```bash
-column -s, -t screening/S3/fulltext_manifest.csv | head -20
-awk -F, 'NR>1{print $4}' screening/S3/fulltext_manifest.csv | sort | uniq -c | sort -rn
-```
+#### 5.5.1 获取结果
 
-**771 篇的获取途径分布**
-| 途径 | 篇数 | 说明 |
+ARB 于 2026-10-01 授权下载，落盘目录改为 **`documents/`**（不是原计划的 `screening/fulltext/`），按 `documents/` 既有命名规范存放。
+
+| 状态 | 篇数 | 说明 |
 |---|---|---|
-| arXiv PDF | 401 | 最新版本 |
-| Europe PMC 全文 XML | 66 | PMC 开放获取子集 |
-| ACL Anthology PDF | 10 | 10.18653 DOI |
-| 出版方开放获取链接 | 83 | medRxiv、MDPI、Nature 等 |
-| **暂无开放途径** | **211** | IEEE 67、无 DOI 62（其中 58 条只有题名）、Springer 17、Elsevier 13、Research Square 9、其他 43 |
+| 新下载 | 448 | PDF → `documents/`，文本 → `extraction/text/`；PMC → `documents/fulltext_pmc/<PMCID>.xml\|.txt` |
+| 试点阶段已有、自动认领 | 70 | 按文件名识别，不重复下载 |
+| 经 Chrome 手动取得 | 1 | R02831（VITRUVIUS, medRxiv） |
+| **合计已获取** | **519 / 771** | 456 份 PDF + 63 份 PMC XML |
+| 无开放获取途径 | 195 | 需你用机构权限手动下载 |
+| 有途径但失败 | 57 | 出版商拦截非浏览器客户端 |
 
-预计总量约 **950 MB**，目标目录 `screening/fulltext/`（已在 `.gitignore`，不提交不公开）。
-**至少一位评审判 yes 的 127 条中，有 30 条暂无开放途径** —— 这 30 条优先手动获取。
+**计数自洽**：771 = 70 + 448 + 1 + 195 + 57。索引里每个文件都在磁盘上，每条已获取记录都有可读文本（已核验）。
 
-#### 5.5.2 授权与下载（ARB-1）
+**索引**：`screening/S3/fulltext_index.csv`（`record_id → 文件/文本/字节/SHA-256`）
+**逐次尝试日志**：`screening/S3/retrieval_log.csv`（时间、URL、HTTP 状态、字节、SHA-256）
+**登记表**：`documents_s3.md`，771 条按获取状态分 5 区
 
-这一步需要你明确授权。授权后执行：
+#### 5.5.2 ★ 你要手动下载的部分
+
+打开 **`documents_s3.md` 的 Part 3（195 条）与 Part 4（57 条）**。每条给了：
+- `★★` 两位评审都判 yes（**35 条，最优先**）、`★` 一位判 yes（8 条）
+- 可点的 DOI / PubMed 链接
+- **下载后该存成的确切文件名**
+
+下完之后跑：
 ```bash
-# 先小批试跑，确认命名与落盘正确
-python3 screening/tools/fetch_fulltext.py screening/S3/fulltext_manifest.csv --limit 20
-# 确认无误后跑全量
-python3 screening/tools/fetch_fulltext.py screening/S3/fulltext_manifest.csv
+python3 screening/tools/claim_manual.py --dry-run    # 先看会认领什么
+python3 screening/tools/claim_manual.py
 ```
-脚本按 manifest 每行的 `route` 逐条下载。先只跑开放途径的 560 篇，211 条无开放途径的单独处理。
+它按文件名里的标识符把文件认领到对应记录，自动抽文本、把索引状态改成 `manual`，不覆盖任何已有文件。
 
-**211 条无开放途径的处理**：用机构权限手动下载，命名规则与 manifest 的 `record_id` 对应放入 `screening/fulltext/`；确实取不到的，在 S3 记录里标 `not_retrieved` 并计入 PRISMA 流程图的 "reports not retrieved"。
+**按出版商的缺口**：IEEE 66、**无 DOI 48**（只能按题名找，最费事）、Springer 12、ACM 11、Elsevier 9、MDPI 8。
 
-**补充**：OpenAlex 额度恢复后可再查 `best_oa_location` 给这 211 条补开放版本。
+> **为什么这些拿不到**：不是没权限，而是出版商拦非浏览器客户端。用诚实 UA 实测 5 个**完全开放获取**的地址（medRxiv、MDPI ×2、IEEE Access、JAMIA）全部返回 403/202。脚本不会伪装 UA 绕过（曾试过一次，已撤回，见 `failures.md` 2026-10-01 09:40）。IEEE 付费墙实测返回 302，确需机构权限。
 
-#### 5.5.3 S3 全文筛选
+#### 5.5.3 如果想再榨一轮自动获取
 
-**规则**：`screening/fulltext_instructions_v1.md`
-**要点**：主要看**方法部分**（系统结构、基线、评测集、结果可提取性）；全文阶段**每篇只记一个主要排除理由**。
+```bash
+# OpenAlex / Europe PMC 补开放途径（额度恢复后值得再跑）
+python3 screening/tools/resolve_more_routes.py
 
-R-A、R-B 各自独立判定 → 合并 → 分歧由 ARB 裁定。
+# 用补过途径的清单重试失败项
+python3 screening/tools/fetch_documents.py --manifest screening/S3/fulltext_manifest_v2.csv --retry
 
-**产出**
-- `screening/S3/S3_decisions.csv`（逐条 include/exclude + 唯一理由码）
-- `screening/exclusion_table.csv` —— **"看似合格却被排除"的研究**，逐篇引用 + 理由（PRISMA 条目 16b 强制要求）
-- `screening/flow_counts.csv` —— 流程图计数
-
-**流程图自洽校验**：每层 `in − out = 下一层 in`。当前链条：
+# arXiv 的 406 是 IP 级限流不是拒绝：大批量下载后要放慢
+python3 screening/tools/fetch_documents.py --manifest screening/S3/fulltext_manifest_v2.csv \
+    --retry --route arxiv --slow 30
 ```
-去重后 5,023 → S1 放行 3,315 → S2 放行 771 → S3 待定
+
+#### 5.5.4 ★ 下一步动作：S3 全文筛选
+
+**判定说明**：`screening/fulltext_instructions_v1.md`（已写定，纳入 IN1–IN7、排除码 X1–X10）
+**可读材料**：519 条的文本已在位 —— PDF 的在 `extraction/text/`，PMC 的在 `documents/fulltext_pmc/*.txt`
+
+1. R-A、R-B 各自独立读全文（**主要看方法部分**），判 `include` / `exclude`，排除只记一个主要理由码
+2. 输出 `screening/S3/RA/*.csv`、`RB/*.csv`，字段：
+   `record_id,report_file,decision,reason_code,study_group,pub_status,background_candidate,justification`
+3. **不得在任何字段记录准确率数值** —— 结局数值只在正式提取阶段按冻结的 schema 提取
+4. 合并与 κ：
+```bash
+python3 screening/tools/screen_tools.py merge S3 screening/S3/S3_merged.csv screening/S3/RA screening/S3/RB
 ```
+5. 分歧回原文核对，仍有分歧交 ARB
+
+**拿不到全文的处理**：仍缺的记录判 `X10`（全文无法获取），计入 PRISMA 流程图的 "reports not retrieved"。**这个数字要如实报告**。
+
+#### 5.5.5 流程图计数自查链
+
+```
+去重后 5,023 → S1 放行 3,315 → S2/S2b 放行 771 → S3 已获取 519 / 未获取 252 → S3 纳入 ?
+```
+每一步的差额都要能对上排除表的条数。
 
 ### 5.6 ★ ARB 抽查裁定（ARB-2）
 
