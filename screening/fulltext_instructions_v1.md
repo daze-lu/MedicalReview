@@ -33,6 +33,15 @@
 - X1–X6 中"看似合格却被排除"的研究，要写一句具体理由，供 PRISMA 条目 16b 使用。
 - 同一工作的 arXiv 版、会议版、期刊扩展版是一个 study 的多份 report（plan §2.4）。每份 report 都要判定；在 `study_group` 字段填同一个组标识（标题相似 + 作者重叠 + 系统名一致）。
 
+## 自有研究的标记（D-014）
+
+读到的 report 若作者中有本综述的研究者或其课题组成员，**照常按 IN1–IN7 / X1–X10 判定，标准不变**，
+但要在 `justification` 里加前缀 `COI:`，并把 `record_id` 补入 `protocol/coi_records.csv`。
+
+已知名单（2026-10-02）：**R01364**（研究者本人为第一作者）、**R02860**（同课题组，研究者非作者）。
+
+这些记录的偏倚评价 D1/D5/D6 从严判定，并进敏感性分析 S7（见 `rob/rob_form_v1-draft.md`）。
+
 ## 输出（CSV，每份 report 一行）
 
 `record_id,report_file,decision,reason_code,study_group,pub_status,background_candidate,justification`

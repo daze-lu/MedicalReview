@@ -46,11 +46,11 @@
 2. **完成 ARB 抽查裁定** → 解锁 S1/S2 定稿（见步骤 5.6）
 3. **裁定 G1 的 P4** 与 **确认 codebook_v1.0** → 解锁 P8（见步骤 6.3、7.2）
 
-三件互不依赖，可以并行。另有两件小事：补登 A-007（ARB-5，见步骤 P1）、签署 D-010/D-011/D-012 与 D-013（见 §0.4），都不阻塞后续，但要在写论文前做掉 —— 条目 24a/24c 要如实报告偏离。
+三件互不依赖，可以并行。另有两件小事：补登 A-008（ARB-5，见步骤 P1）、签署 D-010/D-011/D-012 与 D-013（见 §0.4），都不阻塞后续，但要在写论文前做掉 —— 条目 24a/24c 要如实报告偏离。
 
 **不必等你**：S3 全文筛选可以用已取到的 519 条先开始（见步骤 5.5.4），手动下载的那批后补进来，`claim_manual.py` 会认领。
 
-### 0.4 五项必须由你（ARB）裁定的事 + 三条待你签署的决定
+### 0.4 必须由你（ARB）裁定的事 + 待你签署的决定
 
 | # | 事项 | 材料在哪 | 为什么只能你定 |
 |---|---|---|---|
@@ -58,7 +58,7 @@
 | ARB-2 | 排除记录抽查：S2 235 条 + S2b 20 条 + S1 171 条，另 8 项待确认事项 | `screening/S2/arb_spotcheck_S2.csv`、`screening/S2b/arb_spotcheck_S2b.csv`、`screening/S1/arb_spotcheck_S1.csv`；在线页面见 `protocol/execution-log.md` E-026 记录的 artifact 链接 | 排除决定是纳排判断，需人类签署 |
 | ARB-3 | G1 的 P4（难度/逐题结果可得率 0.16，卡在 0.20 阈值） | `gate/G1_summary.md` §2、`gate/G0/post_adjudication_checks.csv` | 决定 RQ4 是做分析还是转为"数据可得性调查"，会改变研究问题的产出形态 |
 | ARB-4 | codebook_v1.0 确认并打 tag | `protocol/codebook_v1.0.md`、`protocol/codebook_changelog.csv` | 冻结编码体系是 protocol 级决定 |
-| ARB-5 | 补登 A-007：`search/sentinel.md` 在冻结后被改过（补 DOI/PMID，12 篇未变），但 `amendments.csv` 里没有记录 | `protocol/amendments.csv`、`git diff search/sentinel.md`、`search/press-review-round2.md` §2.9 | 登记 protocol 冻结后的改动是 protocol 级动作；这件不补，条目 24c 就报不准 |
+| ARB-5 | 补登 A-008：`search/sentinel.md` 在冻结后被改过（补 DOI/PMID，12 篇未变），但 `amendments.csv` 里没有记录 | `protocol/amendments.csv`、`git diff search/sentinel.md`、`search/press-review-round2.md` §2.9 | 登记 protocol 冻结后的改动是 protocol 级动作；这件不补，条目 24c 就报不准 |
 
 **另有三条决定已经按它执行、但还没有你的签署**（`protocol/decision-log.md` 的"决策者"列写的是"执行代理提出；待 ARB 确认"）。它们不阻塞后续步骤，但**论文条目 24a/24c 要如实报告偏离，签署前这份决策记录是不完整的**：
 
@@ -89,7 +89,7 @@ B 线的 396 个产物此前全部未进 git。已在 commit `4947e6e` 一次性
 
 | 门禁 | 内容 | 状态 |
 |---|---|---|
-| ① | protocol 冻结先于正式检索 | ☑（A-002 以"冻结 + SHA-256 锚点"替代前瞻注册）；但 `sentinel.md` 的锚点已失配、待补登 A-007（ARB-5） |
+| ① | protocol 冻结先于正式检索 | ☑（A-002 以"冻结 + SHA-256 锚点"替代前瞻注册）；但 `sentinel.md` 的锚点已失配、待补登 A-008（ARB-5） |
 | ② | sentinel 召回 100% | **☑ 通过**（2026-10-01，12/12 检出、无 MISS(strategy)，记 D-013） |
 | ③ | G0 编码体系冻结先于正式提取 | ◐ 待 ARB-4 |
 | ④ | G1 可行性门禁 | ◐ 待 ARB-3 |
@@ -131,7 +131,7 @@ shasum -a 256 protocol/protocol_v1.0.md design/plan.md search/sentinel.md
 
 **`sentinel.md` 为什么不一致（已查清，见下面 ARB-5）**：2026-09-25 的 PRESS 评议 §2.9 之后，给 SN01/SN04/SN05/SN07 补登了正式版 DOI、给 SN09 补登 PMID、并把 SN03 的 DOI 从 `…101658` 更正为 `…101610`（前者经 Crossref 核实是该文的勘误声明）。改动只是**补全标识符**，`sentinel.md` 末尾也自带了这条补记，**12 篇 sentinel 本身没有增删替换**。
 
-**但这次改动没有在 `protocol/amendments.csv` 里登记**（现有记录只到 A-006），所以按你自己的 protocol，这属于"冻结后改动未留痕"。补登一条 A-007 即可（见 ARB-5）。
+**但这次改动没有在 `protocol/amendments.csv` 里登记**（A-007 已被 2026-10-02 的利益冲突修订占用，补登请用 A-008），所以按你自己的 protocol，这属于"冻结后改动未留痕"。补登一条 A-008 即可（见 ARB-5）。
 
 **以后遇到哈希不一致的通用处理**：先 `git diff <文件>` 看改了什么，再判断是实质修订还是补登信息，**两种都必须在 `protocol/amendments.csv` 登记**（含 `seen_any_result_data` 列）才能继续。
 
@@ -720,6 +720,10 @@ A 书目与版本 / B 系统结构 / C 模型 / D 外部增强 / E 评测集（�
 | D6 归因可分离性 | 能否把 MAS 贡献与 RAG/工具/采样/额外预算分离 | ★ |
 
 **流程**：先在 3–5 篇上校准 → R-A、R-B 独立评价 → 分歧讨论/ARB 裁定
+
+**自有研究从严判定（D-014）**：`protocol/coi_records.csv` 里的记录（R01364 研究者本人第一作者、R02860 同课题组），
+D1/D5/D6 三个关键领域证据不足时**不得判 `low`**，判 `low` 必须给出节号或表号；理由里注明 `coi_record = yes`。
+这些记录另进敏感性分析 S7。纳排标准不变。
 **禁止**：把 6 个域折算成总分
 **必须**：预先写明评价结果如何进入综合 —— D1→敏感性分析 S1、D5→S3、D6→S4
 
@@ -751,7 +755,7 @@ python3 analysis/figs.py             # 4 张图重绘到 paper/latex/figs/
 - **RQ2**：每 EG 三张矩阵（代理档 × 规模带）—— 表 A ΔAcc、表 B R、表 C CEI 并标 Pareto 非受支配格；调用预算为横轴的拐点
 - **RQ3**：各主对比因子"有/无"两组的 ΔAcc 与 R 差，优先 Type B；机制 ΔAcc–ΔR 散点四象限
 - **RQ4**：按 G1 的 P4 裁定决定 —— 情景 A 做数据可得性调查、情景 B 做难度分层
-- **敏感性分析 6 项**：S1 排除 D1=high / S2 仅严格匹配 / S3 排除 D5=high / S4 排除用 RAG 工具的行 / S5 每 study 只留一个主要比较 / S6 基线改取准确率最高者
+- **敏感性分析 7 项**：S1 排除 D1=high / S2 仅严格匹配 / S3 排除 D5=high / S4 排除用 RAG 工具的行 / S5 每 study 只留一个主要比较 / S6 基线改取准确率最高者 / **S7 排除研究者本人或其课题组的研究**（`protocol/coi_records.csv`）
 - **亚组 4 个**：机制主因子、模型规模带、代理数档、难度档（k ≥5 才做交互作用检验）
 - **balance 专项**：每 EG 一张 Acc–R Pareto 前沿；ICAR 排序表；**推荐矩阵（难度 × 预算 → 推荐配置）**
 
@@ -798,6 +802,7 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 - 偏倚判断
 - 分析代码
 - protocol 与偏离说明（`protocol/amendments.csv`）
+- **利益冲突申报（条目 26）**：R01364 第一作者为研究者本人、R02860 同课题组（`protocol/coi_records.csv`）；须同时写明按所选方案，这两条的评审分歧仍由 ARB 本人裁定、裁定独立性未隔离，以及 S7 的结果
 - **OSF 回顾性注册定稿**（`protocol/registration/osf_registration_draft.md` → 提交）
 
 ---
@@ -890,7 +895,7 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 - [ ] **ARB-2** 完成 255 条排除抽查 + 8 项待确认事项（步骤 5.6）
 - [ ] **ARB-3** 裁定 G1 的 P4 情景 A/B（步骤 7.2）
 - [ ] **ARB-4** 确认 codebook_v1.0 并打 tag（步骤 6.3）
-- [ ] **ARB-5** 补登 A-007（`sentinel.md` 冻结后改动未留痕，步骤 P1）
+- [ ] **ARB-5** 补登 A-008（`sentinel.md` 冻结后改动未留痕，步骤 P1）
 - [ ] 签署 **D-010 / D-011 / D-012 / D-013**（都已执行但未获你确认；D-013 是门禁② 的通过判定）
 - [x] ~~`git add` 396 个未跟踪文件~~ → 已提交 `4947e6e`（§0.7）
 
