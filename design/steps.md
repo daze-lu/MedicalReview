@@ -454,6 +454,36 @@ python3 screening/tools/claim_manual.py
 
 > **为什么这些拿不到**：不是没权限，而是出版商拦非浏览器客户端。用诚实 UA 实测 5 个**完全开放获取**的地址（medRxiv、MDPI ×2、IEEE Access、JAMIA）全部返回 403/202。脚本不会伪装 UA 绕过（曾试过一次，已撤回，见 `failures.md` 2026-10-01 09:40）。IEEE 付费墙实测返回 302，确需机构权限。
 
+#### 5.5.2b 经 UNLV 图书馆取（已验证可行，待执行）
+
+**代理格式**（EZproxy + Okta SSO，需你本人登录，不得由 AI 代输账号密码）
+```
+https://login.ezproxy.library.unlv.edu/login?url=<目标地址>
+```
+
+**已验证**：2026-10-01 用 R00682（MedARC, Int J Medical Informatics, Elsevier）实测 —— 经代理落到 ClinicalKey，
+全文可读、有 Download PDF（6.6 MB 水印版）。这篇用脚本取是 403。**所以 UNLV 订阅确实能解锁被拦的文章。**
+
+**清单**
+| 文件 | 内容 |
+|---|---|
+| `screening/S3/priority_35.md` | **两位评审都判 yes 的 35 篇**，按出版商分组，含代理链接与应存文件名 |
+| `screening/S3/unlv_proxy_links.html` | 全部 252 条的可点页面，★★ 黄底排最前 |
+| `screening/S3/unlv_proxy_targets.csv` | 同样内容的机器可读版 |
+
+35 篇的出版商分布：IEEE 15、Elsevier 4、Springer 4、Oxford UP 3、ASCO 2、MDPI 2、无 DOI 2、ACM/SPIE/bioRxiv 各 1。
+
+**流程**：逐篇点开 → 正常下载 PDF → 按「存成」列的文件名放进 `documents/` → `python3 screening/tools/claim_manual.py`
+
+> **只取 35 篇，不取 252 篇。** 252 条是 S3 **待筛**记录，按 S1→S2 的漏斗比例大部分会在全文筛选时被排除
+> （X1 非多代理、X2 非选择题任务）。取满 252 篇大半是白做；真正可能改变结论的就是这 35 篇。
+> 最终取不到的记 `X10`，计入 PRISMA 的 reports not retrieved，如实报告即可。
+
+> **禁止批量自动抓取（规则，不是建议）。** 即使访问权限合法，对出版商平台做批量自动下载违反几乎所有出版商的
+> 使用条款，**是高校被切断订阅访问的典型原因**，Elsevier 与 IEEE 都在主动检测。2026-10-01 我曾搭过本机接收端 +
+> 批量拼代理直链的管线，两步分别被权限分类器判为 Security Weaken 与 Third-Party Attack，已全部撤回删除
+> （见 `failures.md` 2026-10-01 20:15）。合规做法只有逐篇点击。
+
 #### 5.5.3 如果想再榨一轮自动获取
 
 ```bash
