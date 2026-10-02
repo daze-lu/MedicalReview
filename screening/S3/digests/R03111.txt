@@ -75,12 +75,18 @@ Despite these promising capabilities, the deployment of LLMs in
 === SECTION HEADINGS ===
 Abstract | Introduction | framework for collecting realistic hallucination examples and using | Methods | Experiment Setup | 3 Results | evaluation pipeline, where GPT-4o performs the primary evaluation | approach suggested by the Rogan-Gladen estimator [39], which | Discussion | Results. | results. While models with stronger reasoning capabilities, such | Conclusion | evaluation and hallucination-aware prompting. Our experiments | approach to question answering. BMC bioinformatics 20, 1 (2019), 511. | framework, while datasets such as MedCaseReasoning, VeriFact,
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Datasets such as MedHalu [3] and MedHallu [37] draw questions from structured knowledge bases including PubMedQA [22], LiveQA [6], USMLE [21], and MedicationQA [1].
 - Pubmedqa: A dataset for biomedical research question answering.
 - Proprietary models including Med-PaLM [41], MedPaLM 2 [42], and other large commercial models demonstrate strong performance on medical benchmarks such as USMLE-style examinations [21].
 
-=== BASELINE (44 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
+- Flagged answers are regenerated with a concise prompt that includes the critic’s error diagnosis, and a retrieved correct example with the most similar discharge note.
+- Judge Reviewer A Reviewer B Reviewer C GPT-4o 4 Agreement 89.0% 87.0% 80.0% 94.0% Discussion This work introduces Med-HEAL, a framework for systematically collecting clinically realistic hallucination cases and mitigating them through a self-critique regeneration pipeline.
+- Our experiments across five open-source models on the EHRNoteQA benchmark (962 questions, 5-fold CV) reveal several critical patterns.
+- MIMIC-III, a freely accessible critical care database.
+
+=== BASELINE (first 12 of 44 sentences) ===
 - CCS Concepts • Computing methodologies → Few-shot learning; Natural language processing; • Applied computing → Bioinformatics.
 - Our experiments show that while RA-ICL alone provides limited benefits, the self-critique mechanism consistently improves performance over zero-shot answers across multiple models with statistical significance.
 - • Through experiments across five open-source LLMs, we demonstrate that self-critique consistently improves clinical question answering accuracy on EHRNoteQA, outperforming retrieval-based ICL and chain-of-thoughts prompting.
@@ -94,22 +100,16 @@ Abstract | Introduction | framework for collecting realistic hallucination examp
 - To mitigate this variance, we resolved conflicts via majority vote across a randomly sampled 100-item subset to establish a gold standard for comparison.
 - TPR − FPR (1) The calibrated results (Table 7) are more reliable and less biased, indicating true performance improvements between Med-HEAL and zero-shot across models.
 
-=== ARCHITECTURE (4 sentences, first 12) ===
-- Flagged answers are regenerated with a concise prompt that includes the critic’s error diagnosis, and a retrieved correct example with the most similar discharge note.
-- Judge Reviewer A Reviewer B Reviewer C GPT-4o 4 Agreement 89.0% 87.0% 80.0% 94.0% Discussion This work introduces Med-HEAL, a framework for systematically collecting clinically realistic hallucination cases and mitigating them through a self-critique regeneration pipeline.
+=== SAMPLE_SIZE (4 sentences) ===
+- For this reason, we have limited the current human validation set to 100 samples.
+- In-context learning: We evaluate Qwen2.5-7B [50], Qwen3-8B, LLaMA-3-8B [12], and DeepSeek-R1-Distill-LLaMA-8B [10], served via vLLM (temperature=0.1, maxtokens=8,096), under 5-fold crossvalidation on 962 questions from EHRNoteQA.
+- GPT-4o Judge × Incorrect — “The model falsely claims that the patient’s hemoglobin levels did not improve, despite the data showing an increase from 9.0 to 11.6.” Table 4: BioMistral-7B zero-shot performance judged by GPT4o on EHRNoteQA (962 questions).
 - Our experiments across five open-source models on the EHRNoteQA benchmark (962 questions, 5-fold CV) reveal several critical patterns.
-- MIMIC-III, a freely accessible critical care database.
 
-=== COST (6 sentences, first 12) ===
+=== COST (6 sentences) ===
 - To better understand and mitigate hallucinations in clinical reasoning tasks, we introduce Med-HEAL, a framework for collecting realistic hallucination examples and using them to improve model reliability at inference time.
 - Human-as-a-Judge to balance the judgment cost and accuracy.
 - All GPT-4o API calls for the dual-judge evaluation were made through the official OpenAI API.
 - In-context learning: We evaluate Qwen2.5-7B [50], Qwen3-8B, LLaMA-3-8B [12], and DeepSeek-R1-Distill-LLaMA-8B [10], served via vLLM (temperature=0.1, maxtokens=8,096), under 5-fold crossvalidation on 962 questions from EHRNoteQA.
 - First, BioMistral has a maximum context window of 4K tokens because its base model, Mistral-7BInstruct-v0.1, can largely exhaust lengthy discharge notes, leaving insufficient capacity for additional instructions and hallucination examples.
 - B.5 Per-item Runtime Cost Analysis Table 9 summarizes the average runtime per item for the zero-shot baseline compared to the Med-HEAL pipeline.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- For this reason, we have limited the current human validation set to 100 samples.
-- In-context learning: We evaluate Qwen2.5-7B [50], Qwen3-8B, LLaMA-3-8B [12], and DeepSeek-R1-Distill-LLaMA-8B [10], served via vLLM (temperature=0.1, maxtokens=8,096), under 5-fold crossvalidation on 962 questions from EHRNoteQA.
-- GPT-4o Judge × Incorrect — “The model falsely claims that the patient’s hemoglobin levels did not improve, despite the data showing an increase from 9.0 to 11.6.” Table 4: BioMistral-7B zero-shot performance judged by GPT4o on EHRNoteQA (962 questions).
-- Our experiments across five open-source models on the EHRNoteQA benchmark (962 questions, 5-fold CV) reveal several critical patterns.

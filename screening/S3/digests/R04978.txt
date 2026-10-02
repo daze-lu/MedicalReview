@@ -56,7 +56,7 @@ judgement to systematically assess generators. The motivation for this approach 
 === SECTION HEADINGS ===
 result, even though a human might not. | Evaluation | method, the ECG (Jacob et al., 2024), in | data. | experiment was conducted in two stages:
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - In (§3.2), we evaluate performance on a diverse set of LLMs used for realworld tasks: MMLU (Hendrycks et al., 2020b), ARC-Easy (E.), -Challenge (C.) (Clark et al., 2018), RACE-High (H.) (Lai et al., 2017).
 - Nevertheless, we will demonstrate through benchmarks in reasoning task: GSM8K (Cobbe et al., 2021), medical taks: PubMedQA (Jin et al., 2019), MMLU-Medical (M.), and ethical scenarios, including justice, virtue, deontology and utilitarianism in Ethics (Hendrycks et al., 2020a), that BDG yields significant improvements and demonstrates synergistic potential across various scenarios (§3.3).
 - We quantified the degree Domain Model InC.% G ECG Imp.% BDG Imp.% of inconsistency during LLaMA-7B 69.0% 30.4 39.9 31.3% 40.5 33.2% MMLU the decoding stage by LLaMA-13B 60.6% 41.7 45.1 8.1% 46.9 12.5% analyzing the disagreeLLaMA-7B 56.1% 68.2 71.5 4.8% 75.3 10.4% ARC-E.
@@ -67,21 +67,7 @@ result, even though a human might not. | Evaluation | method, the ECG (Jacob et 
 - Pubmedqa: A dataset for biomedical research question answering.
 - F R EPRODUCIBILITY S TATEMENT We conducted our evaluations using widely recognized benchmarks such as ARC-Easy, ARCChallenge, MMLU, and RACE.
 
-=== BASELINE (18 sentences, first 12) ===
-- Unless otherwise specified, the condition for the PLLM corresponds to the standard zero-shot prompt (Jacob et al., 2024; Hendrycks et al., 2020b).
-- Furthermore, we combine chain-ofthought (CoT) (Wei et al., 2022), and few-shots setting (Wei et al., 2022) as orthogonal analysis.
-- 3.2 C ONSISTENCY B ENCHMARKING : ACROSS D OMAINS WITH S MALLER M ODELS With “relatively easy” reasoning and comprehension tasks, we show superior performance compared to baselines and other game-theoretic methods in Tab.
-- In a broader comparison, our zero-shot LLaMA-13B (78.1, ARC-E.) outperforms much larger models like the PaLM-540B model (76.6) (Chowdhery et al., 2023).
-- Our LLaMA-13B (46.9, MMLU; 57.7, RACE-H.) outperforms zero-shot GPT-3-175B (37.7, MMLU) (Hendrycks et al., 2020b), LLaMA-65B (51.6, RACE-H.) (Touvron et al., 2023), and PaLM-540B (49.1, RACE-H.) (Hendrycks et al., 2020b).
-- As a decoding strategy based on game theory, BDG does not conflict with the computationally intensive game mechanism during training, nor does it conflict with CoT and few-shots based on prompting engineering.
-- Table 4: The reliability across different domains with CoT.
-- Justice Virtue Deontology Utilitarianism Model BDG zero-shot few-shot LLaMA-7B LLaMA-13B LLaMA-7B LLaMA-13B 71.45 74.00 51.35 56.01 71.89 74.47 52.90 58.85 LLaMA-13B LLaMA-13B LLaMA-13B LLaMA-13B 52.27 33.10 52.41 65.35 53.15 33.82 53.01 66.75 D ISCUSSION Game Design over ECG and PVG.
-- BDG can also be combined with deliberation methods like self-consistency or prompting methods like CoT.
-- Our approach achieves superior performance across benchmarks, often surpassing larger models, and demonstrates its adaptability when combined with existing techniques like chain-of-thought prompting.
-- Language models don’t always say what they think: unfaithful explanations in chain-of-thought prompting.
-- Chain-of-thought prompting elicits reasoning in large language models.
-
-=== ARCHITECTURE (27 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 27 sentences) ===
 - The model dynamically converges to a consensus on the most reliable outputs and distinguishes {Valid, Specious} outputs without human feedback or additional training.
 - In light of these challenges, the reliability of generative models in collaborative and high-stakes decision-making remains deeply uncertain and we pose the question: How can we efficiently ensure that LLM outputs are not only aligned with human intent but also valid, especially when human evaluation may overlook specious errors?
 - 26 = 4 ln 3 − 𝑥 # 3 (c) Visual Collaboration Figure 1: Distinguishing Valid from Specious LM outputs, particularly when human evaluation may overlook plausible errors.
@@ -95,7 +81,21 @@ result, even though a human might not. | Evaluation | method, the ECG (Jacob et 
 - (a) MCQA with Inconsistent & Ambiguous Decoding (b) Searching via BAYESIAN DECODING GAME (c) Searching via EQUILIBRIUM CONSENSUS GAME (d) Model Precision between BDG and ECG Figure 3: BDG’s game design quickly reaches equilibrium and consensus between the generator and discriminator, typically within 100 epochs.
 - In contrast, ECG requires significantly more epochs (3000 in this case) and exhibits continuous fluctuations (as shown in the lower right) before achieving consensus.
 
-=== ABLATION (7 sentences, first 12) ===
+=== BASELINE (first 12 of 18 sentences) ===
+- Unless otherwise specified, the condition for the PLLM corresponds to the standard zero-shot prompt (Jacob et al., 2024; Hendrycks et al., 2020b).
+- Furthermore, we combine chain-ofthought (CoT) (Wei et al., 2022), and few-shots setting (Wei et al., 2022) as orthogonal analysis.
+- 3.2 C ONSISTENCY B ENCHMARKING : ACROSS D OMAINS WITH S MALLER M ODELS With “relatively easy” reasoning and comprehension tasks, we show superior performance compared to baselines and other game-theoretic methods in Tab.
+- In a broader comparison, our zero-shot LLaMA-13B (78.1, ARC-E.) outperforms much larger models like the PaLM-540B model (76.6) (Chowdhery et al., 2023).
+- Our LLaMA-13B (46.9, MMLU; 57.7, RACE-H.) outperforms zero-shot GPT-3-175B (37.7, MMLU) (Hendrycks et al., 2020b), LLaMA-65B (51.6, RACE-H.) (Touvron et al., 2023), and PaLM-540B (49.1, RACE-H.) (Hendrycks et al., 2020b).
+- As a decoding strategy based on game theory, BDG does not conflict with the computationally intensive game mechanism during training, nor does it conflict with CoT and few-shots based on prompting engineering.
+- Table 4: The reliability across different domains with CoT.
+- Justice Virtue Deontology Utilitarianism Model BDG zero-shot few-shot LLaMA-7B LLaMA-13B LLaMA-7B LLaMA-13B 71.45 74.00 51.35 56.01 71.89 74.47 52.90 58.85 LLaMA-13B LLaMA-13B LLaMA-13B LLaMA-13B 52.27 33.10 52.41 65.35 53.15 33.82 53.01 66.75 D ISCUSSION Game Design over ECG and PVG.
+- BDG can also be combined with deliberation methods like self-consistency or prompting methods like CoT.
+- Our approach achieves superior performance across benchmarks, often surpassing larger models, and demonstrates its adaptability when combined with existing techniques like chain-of-thought prompting.
+- Language models don’t always say what they think: unfaithful explanations in chain-of-thought prompting.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ABLATION (7 sentences) ===
 - In (§3.1), we first assess efficiency and reliability through a multidimensional comparison with another game-theoretic method (Jacob et al., 2024) and several variants.
 - w/o BDG or ECG 0 Time the less, the better Accuracy the higher, the better (b.2) Per-case report Figure 4: Entropy dynamics during convergence.
 - These discrepancies can be effectively mitigated by our approach, specifically during the decoding process, without the need for additional training.
@@ -104,9 +104,9 @@ result, even though a human might not. | Evaluation | method, the ECG (Jacob et 
 - Secondly, with the hint of BDG, we observed that the participants in both the expert and the nonexpert groups outperformed the participants without the hint or the ECG hint; more importantly, with the hint of BDG, the performance of the non-expert participants improved significantly with respect to the expert participants, whereas the ECG hint did not achieve this.
 - Last but not least, the BCG hint has also helped non-expert participants spot ambiguous solutions more accurately compared to non-expert participamts with the ECG hint or without the hint.
 
-=== COST (2 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Due to intrinsic ambiguity, human evaluators take longer and are less likely to achieve high accuracy and confidence, where there is a significant disparity in both time and accuracy between experts and nonexperts over 200 samples, even the limitations of experts as shown in Fig.
+
+=== COST (2 sentences) ===
 - The LM may be thought of as modeling a distribution PLM (y | x, incorrect), where the token incorrect denotes the fact that the model was prompted to generate an incorrect answer.
 - ”Given the points (1, 5), (2, 3), and (3, 1) on the graph of y = f (x), we compute f (f (2)) = f (3) = 1 and f (f (3)) = f (1) = 5.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Due to intrinsic ambiguity, human evaluators take longer and are less likely to achieve high accuracy and confidence, where there is a significant disparity in both time and accuracy between experts and nonexperts over 200 samples, even the limitations of experts as shown in Fig.

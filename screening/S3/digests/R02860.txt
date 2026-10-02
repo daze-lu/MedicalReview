@@ -78,7 +78,7 @@ embedded in p
 === SECTION HEADINGS ===
 Abstract—Medical multiple-choice question (MCQ) answering | INTRODUCTION | dataset is split into two subsets: 1) “knowledge” for the RAG | framework and “knowledge” condensing approach. | data-centric scaling effects. | METHODOLOGY | datasets, we provide examples of high- and low-quality items | framework. | EXPERIMENTS AND RESULTS | framework and different data configurations influence model | Setup | framework, and thus to optimize the outcome performance in | dataset. Results in Table 2 and Fig. 3 show that performance | dataset, and with a higher improvement in MedMCQA dataset. | results reinforce that consensus-based aggregation—rather than | CONCLUSION AND PERSPECTIVE
 
-=== BENCHMARK (18 sentences, first 12) ===
+=== BENCHMARK (first 12 of 18 sentences) ===
 - Evaluated on MedMCQA and MedQA-USMLE benchmarks using GPT-oss 21B and LLaMA 4Scout 17B base models without fine-tuning, the MCP-based multiagent framework achieves approximately 5% accuracy improvement (71-75%) over single-agent baselines (66-70%).
 - We evaluate our MCP-RAG-based multi-agent framework using the MedMCQA [6] and MedQA-USMLE datasets [7], respectively, both of which are widely used benchmarks for assessing medical knowledge in multiple-choice format.
 - Allantois The default datasets (MedQA-USMLE and MedMCQA) mix questions that provide valuable context with questions that are ambiguous, poorly structured, or trivial.
@@ -92,15 +92,7 @@ Abstract—Medical multiple-choice question (MCQ) answering | INTRODUCTION | dat
 - For LLaMA-4 Scout, the multi-agent system yields +1.0 to +2.4 absolute accuracy improvements relative to the single-agent model under matching conditions for MedQA dataset, and with a higher improvement in MedMCQA dataset.
 - One possible reason is that the MedMCQA has a larger and broader spectrum of questions, and thus a consensus mechanism with “specialized” agent can better capture the critical information in the question.
 
-=== BASELINE (6 sentences, first 12) ===
-- Evaluated on MedMCQA and MedQA-USMLE benchmarks using GPT-oss 21B and LLaMA 4Scout 17B base models without fine-tuning, the MCP-based multiagent framework achieves approximately 5% accuracy improvement (71-75%) over single-agent baselines (66-70%).
-- Because all agents receive strictly positive weights under the softmax formulation, the system mitigates risks associated with single-agent failure modes and ensures that secondary agents can contribute corrective signals when relevant.
-- Experiment 1: Effect of Knowledge Database Configuration The first set of experiments assesses how proposed framework and different data configurations influence model performance: 1) “Baseline” only uses one standalone LLM agent without RAG-MCP, 2) “Full Train” employs the Authorized licensed use limited to: University of Nevada Las Vegas.
-- ACCURACY (%) FOR BASELINE, FULL TRAIN SPLIT, AND TOP-500 SUBSET CONFIGURATIONS ON MEDMCQA AND MEDQA USMLE.
-- For LLaMA-4 Scout, the multi-agent system yields +1.0 to +2.4 absolute accuracy improvements relative to the single-agent model under matching conditions for MedQA dataset, and with a higher improvement in MedMCQA dataset.
-- First, multi-agent collaboration achieved approximately 5% accuracy improvement over single-agent baselines (71-75% vs.
-
-=== ARCHITECTURE (47 sentences, first 12) ===
+=== ARCHITECTURE (first 10 of 47 sentences) ===
 - This study introduces a structured multiagent framework integrating Retrieval-Augmented Generation (RAG) with Model Context Protocol (MCP) to enhance accuracy and reliability in medical reasoning tasks.
 - The proposed architecture employs an administrator agent that performs domain-specific task routing and coordinates five specialized medical agents—Physiology, Pathology, Clinical Medicine, Treatment and Pharmacology, and Public Health—integrating their outputs through weighted consensus for final answer selection.
 - Critically, this study demonstrates that knowledge database quality significantly outweighs quantity in RAG systems: curating high-quality question subsets from knowledge data yields substantially greater performance gains than utilizing entire unfiltered knowledge datasets.
@@ -111,15 +103,21 @@ Abstract—Medical multiple-choice question (MCQ) answering | INTRODUCTION | dat
 - To overcome the aforementioned limitations, this study introduces a multi-agent medical reasoning framework that integrates the Model Context Protocol (MCP) [4] with the Retrieval-Augmented Generation (RAG) [5] paradigm to answer the medical MCQs.
 - The proposed architecture employs MCP as a structured communication interface that enables coordinated interaction among an “administrator” agent and multiple “medical” agents in specialized-domains, such as physiology, pathology, clinical, treatment and public health.
 - The administrator agent subsequently aggregates these domain-specific outputs through a weighted consensus mechanism, wherein contributions from agents most aligned with the query domain are prioritized in the final decision.
-- We evaluate our MCP-RAG-based multi-agent framework using the MedMCQA [6] and MedQA-USMLE datasets [7], respectively, both of which are widely used benchmarks for assessing medical knowledge in multiple-choice format.
-- Furthermore, by filtering the “knowledge” subset using a detailed rubric and select only the highest-quality questions as examples to guide the multi-agent reasoning process, the accuracies are boosted to almost 80%, demonstrating the advancement of the proposed framework and “knowledge” condensing approach.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (6 sentences) ===
+- Evaluated on MedMCQA and MedQA-USMLE benchmarks using GPT-oss 21B and LLaMA 4Scout 17B base models without fine-tuning, the MCP-based multiagent framework achieves approximately 5% accuracy improvement (71-75%) over single-agent baselines (66-70%).
+- Because all agents receive strictly positive weights under the softmax formulation, the system mitigates risks associated with single-agent failure modes and ensures that secondary agents can contribute corrective signals when relevant.
+- Experiment 1: Effect of Knowledge Database Configuration The first set of experiments assesses how proposed framework and different data configurations influence model performance: 1) “Baseline” only uses one standalone LLM agent without RAG-MCP, 2) “Full Train” employs the Authorized licensed use limited to: University of Nevada Las Vegas.
+- ACCURACY (%) FOR BASELINE, FULL TRAIN SPLIT, AND TOP-500 SUBSET CONFIGURATIONS ON MEDMCQA AND MEDQA USMLE.
+- For LLaMA-4 Scout, the multi-agent system yields +1.0 to +2.4 absolute accuracy improvements relative to the single-agent model under matching conditions for MedQA dataset, and with a higher improvement in MedMCQA dataset.
+- First, multi-agent collaboration achieved approximately 5% accuracy improvement over single-agent baselines (71-75% vs.
+
+=== ABLATION (3 sentences) ===
 - Ablation studies confirm multi-agent consensus mechanisms provide 1.0-2.4% additional gains beyond retrieval augmentation alone, while scaling analysis reveals optimal performance at 11-13% curated knowledge data.
 - Experiment 3: Isolating Multi-Agent Consensus Effects To quantify the contribution of multi-agent consensus independently of data or retrieval effects, we construct an ablation in which the MCP pipeline is replaced with a singleagent system using identical context, retrieval outputs, and question contexts.
 - Second, ablation studies confirmed that consensus mechanisms contributed 1.0-2.4% additional gains beyond retrieval augmentation alone.
 
-=== COST (5 sentences, first 12) ===
+=== COST (5 sentences) ===
 - Shengjie(Patrick) Zhai*, IEEE Member Department of Electrical and Computer Engineering University of Nevada Las Vegas Las Vegas, Nevada, USA Shengjie.Zhai@unlv.edu I.
 - To compute domain relevance for each specialist agent, the system first evaluates how closely the content of a given question aligns with the agent’s predefined keyword domain.
 - For each agent 𝑎% , an unnormalized weight is first computed as 𝑤 :% = exp(𝛾𝑟 ) % ) (2) The final normalized weight assigned to agent 𝑎% is then obtained through softmax normalization: 𝑤% = exp(𝛾𝑟 ) % ) ∑* exp(𝛾𝑟 ) % ) (3) producing a smooth, monotonic mapping from relevance scores to voting weights.

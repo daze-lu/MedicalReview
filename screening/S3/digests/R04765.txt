@@ -53,7 +53,7 @@ are primarily trained
 === SECTION HEADINGS ===
 Abstract | Introduction | Methods | Dataset Construction | Results | Method | Ablation Studies | Discussion and Conclusion | method based on large language models. Natl Sci Rev 12:nwaf169. | Data and Code Availability
 
-=== BENCHMARK (24 sentences, first 12) ===
+=== BENCHMARK (first 12 of 24 sentences) ===
 - We also examined Queryome's instruction-following ability through its performance on PubMedQA [28], where we evaluated whether the system could adapt its evidence synthesis strategy based on taskspecific requirements.
 - questions from Indian medical entrance exams, PubMedQA [28], which is biomedical research questions with yes/no/maybe answers, and BioASQ-Y/N [32], which includes 618 yes/no questions from biomedical research spanning 2019-2023.
 - On MMLU-Med, Queryome 11 bioRxiv preprint doi: https://doi.org/10.64898/2025.12.22.696019; this version posted December 24, 2025.
@@ -67,19 +67,7 @@ Abstract | Introduction | Methods | Dataset Construction | Results | Method | Ab
 - Further investigation of the PubMedQA benchmark clarified the source of this discrepancy.
 - To reflect the way questions and answers are crafted in PubMedQA, we ran the experiment with a modified instruction prompt (Supplementary Information 2).
 
-=== BASELINE (10 sentences, first 12) ===
-- The authors of BiomedRAG report a 9.95% improvement on average on their dataset, and even outperform baseline LLMs by 4.97% [12].
-- Dataset Construction We constructed a comprehensive biomedical literature database by processing the complete PubMed [1] Baseline collection distributed as XML files from the National Library of Medicine.
-- Simple factual questions may be resolved by a single agent executing a limited retrieval cycle, whereas open-ended biomedical inquiries can trigger the autonomous creation of multiple planner–critic teams operating in parallel.
-- We compared Queryome with five other approaches reported as state-of-the-art methods in the MIRAGE paper: GPT-4 + MedRAG, Llama-3 + MedRAG, Llama-3 + CoT, SimRAG-8B, and SimRAG-27B [13].
-- To contextualize Queryome’s performance, we constructed baselines using state-ofthe-art reasoning models evaluated without access to our specialized paper retrieval pipeline.
-- The o3 model, which serves as the reasoning core for Queryome's PI agent, had a baseline accuracy of 14.6 ± 2.3% with a calibration error of 53.8%.
-- Among the baseline systems, OpenAI Deep Research and Perplexity Deep Research came the second (≈ 50 ± 1–4), and Gemini Deep Research followed closely (48.1 ± 2.9).
-- Standard models can perform multi-step tasks but are not explicitly trained to improve chain-of-thought reasoning.
-- empirically it turns out that these noises influenced the inherent memorization of our PI model, as without the literature grounding the PI model, i.e., the vanilla o3 model could answer them correctly.
-- Rather than overloading a single model with raw text, it distributes analysis into smaller, well-defined reasoning tasks under critic supervision.
-
-=== ARCHITECTURE (44 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 44 sentences) ===
 - Here, we developed Queryome, a deep research system consisting of specialized large language model (LLM) agents that can adapt their orchestration dynamically to a wide range of queries.
 - They may lack access to curated, comprehensive biomedical corpora and often perform a high-level synthesis without reasoning deeply over the full context of every single retrieved document, potentially missing critical details or conflicting evidence.
 - To bridge this gap, we introduce Queryome, a multi-agent deep research system designed specifically for end-to-end biomedical literature analysis.
@@ -93,7 +81,19 @@ Abstract | Introduction | Methods | Dataset Construction | Results | Method | Ab
 - Comparative questions trigger multiple planner–critic loops that search in parallel and return a nuanced synthesis.
 - Agent roles: PI (GPT-o3) for reasoning, planner and critic (GPT-4o) for retrieval and evaluation, and synthesizer (GPT-o4-mini) for final assembly.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (10 sentences) ===
+- The authors of BiomedRAG report a 9.95% improvement on average on their dataset, and even outperform baseline LLMs by 4.97% [12].
+- Dataset Construction We constructed a comprehensive biomedical literature database by processing the complete PubMed [1] Baseline collection distributed as XML files from the National Library of Medicine.
+- Simple factual questions may be resolved by a single agent executing a limited retrieval cycle, whereas open-ended biomedical inquiries can trigger the autonomous creation of multiple planner–critic teams operating in parallel.
+- We compared Queryome with five other approaches reported as state-of-the-art methods in the MIRAGE paper: GPT-4 + MedRAG, Llama-3 + MedRAG, Llama-3 + CoT, SimRAG-8B, and SimRAG-27B [13].
+- To contextualize Queryome’s performance, we constructed baselines using state-ofthe-art reasoning models evaluated without access to our specialized paper retrieval pipeline.
+- The o3 model, which serves as the reasoning core for Queryome's PI agent, had a baseline accuracy of 14.6 ± 2.3% with a calibration error of 53.8%.
+- Among the baseline systems, OpenAI Deep Research and Perplexity Deep Research came the second (≈ 50 ± 1–4), and Gemini Deep Research followed closely (48.1 ± 2.9).
+- Standard models can perform multi-step tasks but are not explicitly trained to improve chain-of-thought reasoning.
+- empirically it turns out that these noises influenced the inherent memorization of our PI model, as without the literature grounding the PI model, i.e., the vanilla o3 model could answer them correctly.
+- Rather than overloading a single model with raw text, it distributes analysis into smaller, well-defined reasoning tasks under critic supervision.
+
+=== ABLATION (6 sentences) ===
 - While these substantial improvements on medical licensing examination questions may be attributable to the enhanced reasoning capabilities of the o3 model underlying our Primary Investigator agent, the gains extend beyond pure reasoning ability as we discuss later in the Ablation studies section.
 - Ablation Studies We conducted ablations on MIRAGE to evaluate how model choice affects performance (Fig.
 - Additionally, we included Queryome and its two variants.
@@ -101,7 +101,11 @@ Abstract | Introduction | Methods | Dataset Construction | Results | Method | Ab
 - empirically it turns out that these noises influenced the inherent memorization of our PI model, as without the literature grounding the PI model, i.e., the vanilla o3 model could answer them correctly.
 - Particularly, NI analyzed and wrote the Ablation studies section.
 
-=== COST (9 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- First, we tested Queryome on MIRAGE (Medical Information RetrievalAugmented Generation Evaluation), a large-scale biomedical question-answering benchmark comprising 7,663 questions from five established datasets [13].
+- This resulted in a benchmark consisting of 222 questions.
+
+=== COST (9 sentences) ===
 - key and maps each embedding to its corresponding paper, enabling retrieval of full article metadata at inference time when the system identifies relevant documents.
 - Dense vector representations were computed for all 28.3 million articles to enable semantic retrieval.
 - Given 28.3 million 4,096-dimensional embeddings, exact nearest-neighbor search would require computing distances to all vectors for each query, resulting in prohibitive computational costs.
@@ -111,7 +115,3 @@ Abstract | Introduction | Methods | Dataset Construction | Results | Method | Ab
 - By retrieving literature on post-infectious glomerulonephritis in immunocompromised adults (PMID 2006561, PMID 23691638), the system recognized that the three-week latency between the throat infection and renal decline was characteristic of a superimposed streptococcal infection rather than a lupus flare, demonstrating the value of precise, context-aware retrieval.
 - van Exel NJA, Scholte op Reimer WJM, Koopmanschap MA (2004) Assessment of post-stroke quality of life in cost-effectiveness studies: the usefulness of the Barthel Index and the EuroQoL-5D.
 - NI computed embeddings provided technical guidance.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- First, we tested Queryome on MIRAGE (Medical Information RetrievalAugmented Generation Evaluation), a large-scale biomedical question-answering benchmark comprising 7,663 questions from five established datasets [13].
-- This resulted in a benchmark consisting of 222 questions.

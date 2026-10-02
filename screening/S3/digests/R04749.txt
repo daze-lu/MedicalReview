@@ -66,7 +66,7 @@ but it is also not free-form pe
 === SECTION HEADINGS ===
 Introduction | Related Work | Methodology | Experiment | Experiments on Heterogeneous Agents | Method | Ablation Study | Conclusion | Setup and Notation | Framework | Experimental Setup | Data Splits and Online Evaluation Protocol | Ablation
 
-=== BENCHMARK (6 sentences, first 12) ===
+=== BENCHMARK (6 sentences) ===
 - We further study cost–accuracy trade-offs on MedQA using three cost axes: average token consumption, end-to-end latency, and estimated dollar cost.
 - Cost–accuracy Pareto frontier on MedQA across five LLM backbones.
 - • MedicalQA is based on MedQA-USMLE-style clinical reasoning questions and evaluates domainspecific medical knowledge and decision making Jin et al.
@@ -74,7 +74,19 @@ Introduction | Related Work | Methodology | Experiment | Experiments on Heteroge
 - We compare AutoGen, MetaGPT, AFLOW, and Symphony-Coord on MedQA across five LLM backbones: DeepSeek, GPT-OSS-120B, Qwen-2.5-7B, Gemini-2.5-flash-lite, and Grok-4.1-fast.
 - Raw cost and efficiency statistics on MedQA across five LLM backbones.
 
-=== BASELINE (33 sentences, first 12) ===
+=== ARCHITECTURE (first 10 of 52 sentences) ===
+- Multi-agent large language model systems can tackle complex multi-step tasks by decomposing work and coordinating specialized behaviors.
+- Early multi-agent frameworks such as AutoGen and CrewAI enable building LLM applications via multiple agents that converse and collaborate, typically instantiated through an explicit orchestration structure (e.g., manager/controller patterns) to coordinate interaction and execution [Wu et al., 2024, crewAI Inc., 2024].
+- Related LLM-agent software engineering systems similarly employ structured multi-agent communication and coordination pipelines [Qian et al., 2024, Hong et al., 2024].
+- However, as the agent pool grows and agent heterogeneity increases, orchestration can face engineering and systems challenges (e.g., communication overhead, coordination complexity, and robustness concerns), which are widely discussed as open challenges in LLM-based multi-agent systems [Guo et al., 2024].
+- For example, role-specialized agents are a common design choice in multi-agent software development and collaboration frameworks [Qian et al., 2024, Hong et al., 2024].
+- Symphony-Coord Overview Some dialogue-based frameworks (e.g., CAMEL) attempt to soften the rigidity of static roles via promptbased “role playing” mechanisms (e.g., inception prompting) for autonomous cooperation among communicative agents [Li et al., 2023].
+- More importantly, such approaches often lack a principled decision mechanism: the system does not learn from experience which agent is most suitable for a subtask under the current context and system state, which remains a central challenge for scalable LLM multi-agent design [Guo et al., 2024].
+- Based on this idea, we propose Symphony-Coord, a decentralized multi-agent framework that models agent selection as an online contextual bandit problem [Li et al., 2010, Lattimore and Szepesvári, 2020].
+- In Stage 1, the system issues lightweight Beacon queries and performs Top-L candidate filtering using prior capability signals and constraints, sharply reducing the candidate set to control communication and compute costs (a concern emphasized in multi-agent surveys) [Guo et al., 2024].
+- After task completion, corresponding feedback of these signals is used to update the LinUCB statistics [Li et al., 2010], enabling adaptive routing that remains robust under task distribution shifts and agent failures/degradation (motivated by multi-agent challenges and robustness considerations) [Guo et al., 2024].
+
+=== BASELINE (first 12 of 33 sentences) ===
 - 4 Experiment 4.1 Main Results Table 1 compares Symphony-Coord with single-agent and multi-agent baselines on GSM8K, BBH, and MedicalQA.
 - Green cells mark the best method within each backbone–benchmark column.Overall, Symphony-Coord consistently improves over single-agent baselines across all backbones, with gains of 8.5–22.0 on GSM8K, 16.5–23.5 on BBH, and 27.0–33.0 on MedicalQA.
 - Against multi-agent baselines, it achieves the best average accuracy under every backbone, outperforming the strongest competitor by 1.0–4.7 points on average.
@@ -88,21 +100,7 @@ Introduction | Related Work | Methodology | Experiment | Experiments on Heteroge
 - The theorem above provides a clean baseline showing graceful degradation with the number of regime shifts M.
 - B.1 Execution and Voting: Multi-Path CoT with Post-Vote Updates We expose two orthogonal controls for robustness and modularity: (i) whether to decompose an incoming task into a sequence of subtasks using Plan-K, and (ii) how many independent executions to run for each subtask using CoT.
 
-=== ARCHITECTURE (52 sentences, first 12) ===
-- Multi-agent large language model systems can tackle complex multi-step tasks by decomposing work and coordinating specialized behaviors.
-- Early multi-agent frameworks such as AutoGen and CrewAI enable building LLM applications via multiple agents that converse and collaborate, typically instantiated through an explicit orchestration structure (e.g., manager/controller patterns) to coordinate interaction and execution [Wu et al., 2024, crewAI Inc., 2024].
-- Related LLM-agent software engineering systems similarly employ structured multi-agent communication and coordination pipelines [Qian et al., 2024, Hong et al., 2024].
-- However, as the agent pool grows and agent heterogeneity increases, orchestration can face engineering and systems challenges (e.g., communication overhead, coordination complexity, and robustness concerns), which are widely discussed as open challenges in LLM-based multi-agent systems [Guo et al., 2024].
-- For example, role-specialized agents are a common design choice in multi-agent software development and collaboration frameworks [Qian et al., 2024, Hong et al., 2024].
-- Symphony-Coord Overview Some dialogue-based frameworks (e.g., CAMEL) attempt to soften the rigidity of static roles via promptbased “role playing” mechanisms (e.g., inception prompting) for autonomous cooperation among communicative agents [Li et al., 2023].
-- More importantly, such approaches often lack a principled decision mechanism: the system does not learn from experience which agent is most suitable for a subtask under the current context and system state, which remains a central challenge for scalable LLM multi-agent design [Guo et al., 2024].
-- Based on this idea, we propose Symphony-Coord, a decentralized multi-agent framework that models agent selection as an online contextual bandit problem [Li et al., 2010, Lattimore and Szepesvári, 2020].
-- In Stage 1, the system issues lightweight Beacon queries and performs Top-L candidate filtering using prior capability signals and constraints, sharply reducing the candidate set to control communication and compute costs (a concern emphasized in multi-agent surveys) [Guo et al., 2024].
-- After task completion, corresponding feedback of these signals is used to update the LinUCB statistics [Li et al., 2010], enabling adaptive routing that remains robust under task distribution shifts and agent failures/degradation (motivated by multi-agent challenges and robustness considerations) [Guo et al., 2024].
-- We propose a practical routing pipeline: Top-L candidate filtering reduces communication and inference overhead (a key systems challenge in LLM multi-agent settings), while LinUCB performs adaptive selection within the retained candidate set with an explicit exploration bonus.
-- We evaluate Symphony-Coord in simulation, real LLM benchmarks, matchedbudget routing controls, component ablations, and routing diagnostics, following the common evaluation emphasis in LLM-based multi-agent research.
-
-=== ABLATION (24 sentences, first 12) ===
+=== ABLATION (first 12 of 24 sentences) ===
 - Candidate agents may differ ex ante through backbones, capability tags, or prompt-conditioned variants, but Symphony-Coord does not bind these candidates to a fixed task-to-role map.
 - We evaluate Symphony-Coord in simulation, real LLM benchmarks, matchedbudget routing controls, component ablations, and routing diagnostics, following the common evaluation emphasis in LLM-based multi-agent research.
 - 4.3 Ablation Study Component-wise Ablation of Symphony-Coord.
@@ -116,7 +114,14 @@ Introduction | Related Work | Methodology | Experiment | Experiments on Heteroge
 - For MedicalQA ablations, we use the same 200/300/100 cold-start, pre-train, and test protocol as in the main ablation study.
 - The frozen LinUCB variant degrades because it cannot incorporate new feedback, confirming the importance of continual online updates.
 
-=== COST (83 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
+- We evaluate scalability by increasing the candidate pool from N = 5 to N = 100 while fixing Symphony-Coord’s shortlist size to Top-L = 3, keeping its online routing budget constant.
+- As shown in Figure 3, Symphony-Coord remains stable as the pool grows and reaches its best accuracy at N = 20.
+- Efficiency metrics show the same pattern: baseline routing overhead increases rapidly with N, reaching hundreds of milliseconds at N = 100, whereas Symphony-Coord stays below 100 ms by selecting only from three shortlisted candidates.
+- When an experiment changes the candidate-pool size, such as the scalability stress test from N = 5 to N = 100, this change is stated explicitly and is used only to study scaling behavior.
+- Panel (a) compares cumulative accuracy over T = 1000 instances.
+
+=== COST (first 11 of 83 sentences) ===
 - This paradigm reduces the risk of repeatedly assigning tasks to degraded agents due to inertia, while also avoiding long-term budget waste on persistently suboptimal candidates [Bubeck et al., 2012, Lattimore and Szepesvári, 2020].
 - In Stage 1, the system issues lightweight Beacon queries and performs Top-L candidate filtering using prior capability signals and constraints, sharply reducing the candidate set to control communication and compute costs (a concern emphasized in multi-agent surveys) [Guo et al., 2024].
 - Concretely, Symphony-Coord constructs a context vector for each candidate by fusing task requirement features, the agent’s static capability representation, and dynamic runtime signals (i.e., latency, load, reliability, availability, cost, throughput, and quota / rate limit).
@@ -126,4 +131,5 @@ Introduction | Related Work | Methodology | Experiment | Experiments on Heteroge
 - The winner bonus is therefore an agreement-based proxy rather than a correctness oracle: it is capped, combined with validity and latency signals, and further examined in the reward-sensitivity study in Section B.2.
 - (1) t =1 During held-out test evaluation, the selector is frozen: no bandit update is performed on test samples, and gold labels are used only offline to compute reported accuracy.
 - We therefore first compute a lightweight composite score for each available agent j ∈ At : s j,t = w1 match_score( j, t) + w2 prior_success( j) + w3 reliability( j, t).
-- W
+- We then compute cosine similarity between their embeddings and rescale it to [0, 1].
+- When embeddings are disabled or unavailable, match_score( j, t) falls back to a lexical similarity computed between the subtask requirement and the agent capability text.

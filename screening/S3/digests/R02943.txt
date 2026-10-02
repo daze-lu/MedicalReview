@@ -65,7 +65,7 @@ metrics have been proposed to measure the selection bias such as the Choice Kull
 === SECTION HEADINGS ===
 Abstract | methods require validation sets and often fail | Introduction | Related Work | datasets and can compromise generalization. In | Methodology | method trained using our unsupervised bias metric | Results | Datasets and Models : For our experiments, we | dataset process in Figure 1b. | approach by training a model on a single dataset | datasets. The average performance across each | Method | Conclusion | datasets and models demonstrate that these tech- | Limitations | Dataset Description | Dataset
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - We experiment with these models on four diverse datasets across different domains: TeleQnA (Maatouk et al., 2023), MedMCQA (Pal et al., 2022), QASC(Khot et al., 2020) and ARC Challenge(Clark et al., 2018).
 - ARC Challenge and MedMCQA have 4 options and TeleQnA has 2-5 options, while QASC has 8.
 - Across all models, the bias is seen to be highest with the MedMCQA benchmark due to its difficulty (having the lowest accuracy).
@@ -76,7 +76,13 @@ Abstract | methods require validation sets and often fail | Introduction | Relat
 - MedMCQA comprises 194,000 medical-entrance exam questions across 21 subjects and over 2,400 topics.
 - We also used the validation set as our test, similar to the MedMCQA.
 
-=== BASELINE (22 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
+- Prior mitigation strategies like majority voting (Zong et al., 2023) that aggregates predictions across all permutations of answer choices - has been shown to reduce bias.
+- Majority voting aggregates predictions over option permutations to reduce bias (Zong et al., 2023; Wei et al., 2024b).
+- BaQCKV, an efficient majority voting variant that enforces permutation invariance (zero bias) with reduced compute via batched inference, ideal for critical evaluations requiring strict consistency; and LoRA-1, a lightweight adaptation method trained using our unsupervised bias metric to debias models for single-pass inference, suitable for large-scale deployments.
+- 5 Conclusion In this work, we address a critical yet underexplored challenge in Multiple-Choice (MCQ) Question Answering—selection bias in Large Language Models (LLMs).
+
+=== BASELINE (first 12 of 22 sentences) ===
 - Existing selection bias mitigation strategies have notable limitations: majority voting, though effective, is computationally prohibitive; calibration-based methods require validation sets and often fail to generalize across datasets.
 - Prior mitigation strategies like majority voting (Zong et al., 2023) that aggregates predictions across all permutations of answer choices - has been shown to reduce bias.
 - We therefore propose Batch Question-Context KV caching (BaQCKV), an efficient implementation of majority voting that reduces computational cost considering all permutations.
@@ -90,13 +96,7 @@ Abstract | methods require validation sets and often fail | Introduction | Relat
 - For k permutations of the options, the original formulation of majority voting (Guda et al., 2024) requires k passes through the LLM, resulting in an additional overhead of (k − 1) × |Questions ⊕ Context ⊕ Options| tokens per question.
 - First, we demonstrate that majority voting not only reduces or eliminates selection bias (quantified by PBM) but also improves model accuracy.
 
-=== ARCHITECTURE (4 sentences, first 12) ===
-- Prior mitigation strategies like majority voting (Zong et al., 2023) that aggregates predictions across all permutations of answer choices - has been shown to reduce bias.
-- Majority voting aggregates predictions over option permutations to reduce bias (Zong et al., 2023; Wei et al., 2024b).
-- BaQCKV, an efficient majority voting variant that enforces permutation invariance (zero bias) with reduced compute via batched inference, ideal for critical evaluations requiring strict consistency; and LoRA-1, a lightweight adaptation method trained using our unsupervised bias metric to debias models for single-pass inference, suitable for large-scale deployments.
-- 5 Conclusion In this work, we address a critical yet underexplored challenge in Multiple-Choice (MCQ) Question Answering—selection bias in Large Language Models (LLMs).
-
-=== ABLATION (7 sentences, first 12) ===
+=== ABLATION (7 sentences) ===
 - • We introduce BaQCKV (Batch QuestionContext KV caching), a computationally efficient variant of majority voting that significantly reduces the overhead associated with evaluating all permutations of multiple-choice questions.
 - • We develop a LoRA-based fine-tuning strategy that leverages our proposed bias metric as a differentiable objective, enabling parameterefficient debiasing without the need for labeled data or full model retraining.
 - BaQCKV is particularly well-suited for evaluation or deployment scenarios where deterministic and fully permutation-invariant responses are required, as it can achieve 0 bias but with additional compute and latency.
@@ -105,7 +105,10 @@ Abstract | methods require validation sets and often fail | Introduction | Relat
 - When a question and its permuted-option variant are provided as input, the set of unique tokens remains unchanged.
 - BaQCKV, an efficient majority voting variant that enforces permutation invariance (zero bias) with reduced compute via batched inference, ideal for critical evaluations requiring strict consistency; and LoRA-1, a lightweight adaptation method trained using our unsupervised bias metric to debias models for single-pass inference, suitable for large-scale deployments.
 
-=== COST (54 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Please generate only answer choice (1, 2, 3, 4, 5, 6, 7 or 8) without any explanations {question} context: {context} {options} Output: C.2 Hyper-Parameter Configurations Unsupervised LoRA Finetuning: During each iteration we randomly sample 64 samples every epoch from the train split of the dataset and use it for training.
+
+=== COST (first 12 of 54 sentences) ===
 - Experiments across multiple MCQ benchmarks demonstrate that our approaches reduce bias, increasing consistency in accuracy while minimizing computational costs.
 - However, its computational cost increases factorially with the number of choices, making it impractical for real-time inference.
 - We therefore propose Batch Question-Context KV caching (BaQCKV), an efficient implementation of majority voting that reduces computational cost considering all permutations.
@@ -118,6 +121,3 @@ Abstract | methods require validation sets and often fail | Introduction | Relat
 - This causal attention mechanism ensures that predictions are conditioned only on previously generated tokens.
 - When a question and its permuted-option variant are provided as input, the set of unique tokens remains unchanged.
 - However, the reordering alters the positional encodings assigned to each option token.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Please generate only answer choice (1, 2, 3, 4, 5, 6, 7 or 8) without any explanations {question} context: {context} {options} Output: C.2 Hyper-Parameter Configurations Unsupervised LoRA Finetuning: During each iteration we randomly sample 64 samples every epoch from the train split of the dataset and use it for training.

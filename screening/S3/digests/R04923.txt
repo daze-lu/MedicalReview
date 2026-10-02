@@ -58,10 +58,17 @@ with sentence-level evidence alignments. Th
 === SECTION HEADINGS ===
 Abstract | Introduction | results suggest that answer-first ordering offers a | Method | Data | abstract. | Results | results. | Discussion | dataset. | Conclusion | evaluation metrics. Despite prompt engineering | Limitations | experiments.
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - PubMedQA: A dataset for biomedical research question answering.
 
-=== BASELINE (15 sentences, first 12) ===
+=== ARCHITECTURE (5 sentences) ===
+- In safety-critical domains such as clinical question answering, grounding is a reliability requirement: an answer that cannot be verified against the source text cannot be trusted for medical decisions.
+- For Subtask 4, we applied self-consistency voting over multiple independent model calls, aggregating link predictions by vote count and selecting a threshold that balanced precision and recall on the development set.
+- We designed a self-consistency voting pipeline for Subtask 4 in which N = 5 independent model calls per case were aggregated by vote count to produce the final set of answer-sentence to note-sentence link predictions.
+- Discussion Main Findings LLMs equipped with answer-grounded evidence classification, iterative constraint enforcement, and self-consistency voting can achieve competitive performance on grounded EHR question answering.
+- Interpreting this result requires caution because the official overall score aggregates nine heterogeneous metrics (lexical overlap, semantic similarity, medical concept coverage, and simplification quality) that may partially conflict.
+
+=== BASELINE (first 12 of 15 sentences) ===
 - For Subtask 4, we apply self-consistency voting over five independent model calls, retaining links by vote threshold.
 - For Subtask 4, we applied self-consistency voting over multiple independent model calls, aggregating link predictions by vote count and selecting a threshold that balanced precision and recall on the development set.
 - Systems We designed two systems building on our prior work (Arvan et al., 2025): an answer-first pipeline for Subtasks 2 and 3, and a self-consistency voting pipeline for Subtask 4.
@@ -75,21 +82,20 @@ Abstract | Introduction | results suggest that answer-first ordering offers a | 
 - Ensemble diversity, spanning both model versions and multiple k settings, was the primary driver of the test-set gain over single-run baselines.
 - Answer-Evidence Alignment (Subtask 4) Self-consistency voting with N = 5 samples per case and a fixed threshold of t = 3 achieved test F1 79.81 on Subtask 4.
 
-=== ARCHITECTURE (5 sentences, first 12) ===
-- In safety-critical domains such as clinical question answering, grounding is a reliability requirement: an answer that cannot be verified against the source text cannot be trusted for medical decisions.
-- For Subtask 4, we applied self-consistency voting over multiple independent model calls, aggregating link predictions by vote count and selecting a threshold that balanced precision and recall on the development set.
-- We designed a self-consistency voting pipeline for Subtask 4 in which N = 5 independent model calls per case were aggregated by vote count to produce the final set of answer-sentence to note-sentence link predictions.
-- Discussion Main Findings LLMs equipped with answer-grounded evidence classification, iterative constraint enforcement, and self-consistency voting can achieve competitive performance on grounded EHR question answering.
-- Interpreting this result requires caution because the official overall score aggregates nine heterogeneous metrics (lexical overlap, semantic similarity, medical concept coverage, and simplification quality) that may partially conflict.
-
-=== ABLATION (5 sentences, first 12) ===
+=== ABLATION (5 sentences) ===
 - We applied this analysis to two configurations: the submitted two-step pipeline and the exploratory three-step rewrite variant.
 - Sensitivity Analyses Task decomposition ablation.
 - To test whether separating these objectives narrows the gap, we compared the submitted pipeline against a three-stage rewrite variant that (1) generates an unconstrained answer, (2) rewrites it for clinical register, and (3) enforces the 75-word limit as a separate call.
 - The rewrite variant was implemented after the submission deadline.
 - The three-step rewrite variant increases latency by a factor of 9.5, which may preclude deployment in time-sensitive clinical settings.
 
-=== COST (12 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
+- The test set for Subtasks 2 and 3 contains 47 cases; the test set for Subtask 4 contains 147 cases.
+- The 6.2-point development-to-test F1 drop (86.0 to 79.8) reflects the larger and more diverse test set (147 cases, including 127 cases from the 2025 dataset).
+- Constraint Violations by Type Word count 87.8% API content filter 3.6% Citation 3.0% Model refusal 2.6% Schema error 2.6% Pipeline failure 0.3% Figure 1: Distribution of first-attempt error types on the development (n = 129 errors) and test (n = 177 errors) sets.
+- Linguistic Feature Analysis After attempt 1 After attempt 2 After attempt 3 After attempt 4 After attempt 5 Final Dev (n = 701) 85.9% 90.9% 96.1% 98.1% 99.4% 100.0% Test (n = 470) 64.3% 72.8% 86.2% 91.1% 98.1% 100.0% Table 5: Cumulative constraint compliance by correction attempt across 35 development and 10 test experiments.
+
+=== COST (12 sentences) ===
 - We computed 45 linguistic features across six categories (lexical, syntactic, readability, stylistic, clinical, and sentiment) and compared them with paired Wilcoxon signed-rank tests.
 - Statistical and Analytic Methods To characterize how closely model outputs matched the stylistic register of clinician-authored reference answers, we computed 45 linguistic features for each of the 20 development cases and compared them against the clinician references.
 - We additionally computed Cohen’s d for each feature, a standardized effect size that expresses the mean paired difference in units of the within-case standard deviation, to distinguish statistically significant differences from practically large ones.
@@ -102,9 +108,3 @@ Abstract | Introduction | results suggest that answer-first ordering offers a | 
 - Developing efficient alternatives to multi-stage decomposition that reduce the latency cost of register correction remains an open problem.
 - The multi-stage pipeline requires at least three sequential API calls per case.
 - The three-step rewrite variant increases latency by a factor of 9.5, which may preclude deployment in time-sensitive clinical settings.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- The test set for Subtasks 2 and 3 contains 47 cases; the test set for Subtask 4 contains 147 cases.
-- The 6.2-point development-to-test F1 drop (86.0 to 79.8) reflects the larger and more diverse test set (147 cases, including 127 cases from the 2025 dataset).
-- Constraint Violations by Type Word count 87.8% API content filter 3.6% Citation 3.0% Model refusal 2.6% Schema error 2.6% Pipeline failure 0.3% Figure 1: Distribution of first-attempt error types on the development (n = 129 errors) and test (n = 177 errors) sets.
-- Linguistic Feature Analysis After attempt 1 After attempt 2 After attempt 3 After attempt 4 After attempt 5 Final Dev (n = 701) 85.9% 90.9% 96.1% 98.1% 99.4% 100.0% Test (n = 470) 64.3% 72.8% 86.2% 91.1% 98.1% 100.0% Table 5: Cumulative constraint compliance by correction attempt across 35 development and 10 test experiments.

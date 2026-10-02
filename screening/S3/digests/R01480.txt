@@ -107,7 +107,7 @@ where PubMed and MeSH (Medical Subject Headi
 === SECTION HEADINGS ===
 Abstract | Methods | Introduction | 4.1 Evaluation Metrics | Experiments | method, self-reflection agents, and human performance. | Method | method | results demonstrate that PubMed Reasoner offers a | Method / Config. | Ablation Study | Ablation Setup. We ablate two components: (1) | methods typically require a separate reward model | framework preserves critical information and yields | Related Work | Conclusion | Limitations | evaluation set and is used to ensure comparability | Evaluation Metrics | experiments, which are designed to assess not only | Abstract Only | Ablation Study on Early-Stopping
 
-=== BENCHMARK (36 sentences, first 12) ===
+=== BENCHMARK (first 12 of 36 sentences) ===
 - PubMed Reasoner with a GPT-4o backbone achieves 78.32% accuracy on PubMedQA, slightly surpassing human experts, and showing consistent gains on MMLU Clinical Knowledge.
 - • We demonstrate consistent improvements in accuracy, explanation quality, and computational efficiency on PubMedQA and MMLU Clinical Knowledge, outperforming strong LLM, RAG and self-reflection baselines.
 - PubMedQA additionally provides supporting context for each question; in our setting, we restrict retrieval to articles published within the official dataset’s specified year range to ensure consistency.
@@ -121,21 +121,7 @@ Abstract | Methods | Introduction | 4.1 Evaluation Metrics | Experiments | metho
 - On MMLU-CK, PubMed Reasoner consistently surpasses Gemini-2.5 Pro across all LLM-judge dimensions (Table 2).
 - Average Likert scores also increase by 6–12% across dimensions, indicating clearer logic, 6 Table 2: Explanation quality evaluation on PubMedQA (left) and MMLU-CK (right) test sets: Gemini w/o retrieval vs.
 
-=== BASELINE (26 sentences, first 12) ===
-- 1 Few-shot Knowledge Examples Injection User Question User Question Query Generation q Search with Self-Critic Search Article Retrieval No EvidenceResponse Grounded Generation Response Generation Evidence-Grounded Response Generation (a) Retrieval-augmented Methods (b) Self-reflection Agent Consistent?
-- (a) RAG baselines: uses few-shot exemplars or custom databases but lack retrieval feedback.
-- 1a): (i) Few-shot prompting retrieves a few in-distribution exemplars (few-shot samples) and prompt the LLM to imitate them (Nori et al., 2023b,a).
-- • We demonstrate consistent improvements in accuracy, explanation quality, and computational efficiency on PubMedQA and MMLU Clinical Knowledge, outperforming strong LLM, RAG and self-reflection baselines.
-- 4 4.2 Baselines We compare PubMed Reasoner with the following representative baselines: • LLM Baseline: A strong LLM that answers questions without explicit retrieval or search planning.
-- • Self-reflection Agent: A reasoning-based baseline that combines retrieval with self-reflection to gradually refine the final answer.
-- Detailed configuration of each baseline can be found in App.
-- As shown in Table 3, PubMed Reasoner achieves substantial reductions in computational overhead compared to the self-reflection baseline.
-- Although the overall cost of PubMed Reasoner remains higher than that of the one-shot LLM baseline, it produces citation-grounded and verifiable responses, offering substantially stronger reliability than direct generation.
-- Compared to the RAG baseline, which often yields shallow or weakly aligned search results, PubMed Reasoner performs more targeted retrieval and accumulates higher-quality evidence.
-- With a GPT backbone, recall improves by 20.99% over the GPT baseline and by 7.6% over the self-reflection agent.
-- With a Gemini backbone, recall improves by 17.18% over the baseline and also surpasses the self-reflection agent.
-
-=== ARCHITECTURE (43 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 43 sentences) ===
 - By orchestrating retrieval-first reasoning over authoritative sources, our approach provides practical assistance to clinicians and biomedical researchers while controlling compute and token costs.
 - 1 Few-shot Knowledge Examples Injection User Question User Question Query Generation q Search with Self-Critic Search Article Retrieval No EvidenceResponse Grounded Generation Response Generation Evidence-Grounded Response Generation (a) Retrieval-augmented Methods (b) Self-reflection Agent Consistent?
 - (c) PubMed Reasoner: a search-first approach that performs self-critic query refinement, reflective article retrieval in batches w/ early stopping once evidence is sufficient, and evidencegrounded response generation with explicit citations.
@@ -149,7 +135,21 @@ Abstract | Methods | Introduction | 4.1 Evaluation Metrics | Experiments | metho
 - (1) Search with Self-Critic Query Refinement.
 - Self-critic evaluates each term for coverage, alignment, and redundancy, iteratively refining the query.
 
-=== ABLATION (19 sentences, first 12) ===
+=== BASELINE (first 12 of 26 sentences) ===
+- 1 Few-shot Knowledge Examples Injection User Question User Question Query Generation q Search with Self-Critic Search Article Retrieval No EvidenceResponse Grounded Generation Response Generation Evidence-Grounded Response Generation (a) Retrieval-augmented Methods (b) Self-reflection Agent Consistent?
+- (a) RAG baselines: uses few-shot exemplars or custom databases but lack retrieval feedback.
+- 1a): (i) Few-shot prompting retrieves a few in-distribution exemplars (few-shot samples) and prompt the LLM to imitate them (Nori et al., 2023b,a).
+- • We demonstrate consistent improvements in accuracy, explanation quality, and computational efficiency on PubMedQA and MMLU Clinical Knowledge, outperforming strong LLM, RAG and self-reflection baselines.
+- 4 4.2 Baselines We compare PubMed Reasoner with the following representative baselines: • LLM Baseline: A strong LLM that answers questions without explicit retrieval or search planning.
+- • Self-reflection Agent: A reasoning-based baseline that combines retrieval with self-reflection to gradually refine the final answer.
+- Detailed configuration of each baseline can be found in App.
+- As shown in Table 3, PubMed Reasoner achieves substantial reductions in computational overhead compared to the self-reflection baseline.
+- Although the overall cost of PubMed Reasoner remains higher than that of the one-shot LLM baseline, it produces citation-grounded and verifiable responses, offering substantially stronger reliability than direct generation.
+- Compared to the RAG baseline, which often yields shallow or weakly aligned search results, PubMed Reasoner performs more targeted retrieval and accumulates higher-quality evidence.
+- With a GPT backbone, recall improves by 20.99% over the GPT baseline and by 7.6% over the self-reflection agent.
+- With a Gemini backbone, recall improves by 17.18% over the baseline and also surpasses the self-reflection agent.
+
+=== ABLATION (first 12 of 19 sentences) ===
 - For each dataset, we report both prediction accuracy and explanation quality, and conduct ablation studies to quantify the contribution of each component of PubMed Reasoner to 5 Table 1: Accuracy on PubMedQA and MMLU-CK test sets for PubMed Reasoner variants, strong LLMs, RAG method, self-reflection agents, and human performance.
 - Additional results for PubMed Reasoner with Qwen variants are provided in App.
 - Average Likert scores also increase by 6–12% across dimensions, indicating clearer logic, 6 Table 2: Explanation quality evaluation on PubMedQA (left) and MMLU-CK (right) test sets: Gemini w/o retrieval vs.
@@ -163,11 +163,16 @@ Abstract | Methods | Introduction | 4.1 Evaluation Metrics | Experiments | metho
 - Raw Sources: {raw_sources} Output: 14 Table 7: Accuracy on PubMedQA and MMLU-CK test sets for PubMed Reasoner Qwen2.5 variants, strong LLMs, and self-reflection agents.
 - Our analysis is based on mispredicted examples from the PubMedQA dataset using the PubMed Reasoner (GPT) variant.
 
-=== COST (32 sentences, first 12) ===
+=== COST (first 12 of 32 sentences) ===
 - By orchestrating retrieval-first reasoning over authoritative sources, our approach provides practical assistance to clinicians and biomedical researchers while controlling compute and token costs.
 - However, reflection occurs only after retrieval and response generation are complete, making the process computationally costly and unable to correct poor upstream retrieval or query formulation.
 - The refined query is then issued to PubMed, where a reflective retriever processes articles in small batches and halts once sufficient evidence is gathered, controlling token usage.
 - PubMed Reasoner queries PubMed, filters results by title/abstract, and extracts supporting evidence in batches, checking whether accumulated evidence sufficiently covers the question; if so, retrieval is terminated early to save tokens and avoid unnecessary processing.
 - (4) Rather than analyzing full texts which would incur substantial computational and token costs, the self-critic operates solely on St .
 - The self-critic loop then repeats with qt until a stopping rule is met (e.g., no gain in coverage/alignment or a budget limit).
-- Accordingly, PubMed Reasoner enforces an earlystopping rule: once sufficient
+- Accordingly, PubMed Reasoner enforces an earlystopping rule: once sufficient supporting evidence has been accumulated, retrieval halts to avoid further token consumption.
+- To control retrieval cost, coarse filtering is applied only to the top Mmax ranked articles, the maximum budget of articles allowed for downstream processing.
+- Additional details regarding Mmax and token budget T are provided in App.
+- To reduce token costs, we process the ranked results in batches.
+- 4.1 Evaluation Metrics We assess model performance along several dimensions: prediction accuracy, explanation quality, cost analysis and evidence sufficiency depth.
+- • Cost Analysis: To quantify the computational efficiency of each method, we measure four complementary cost indicators: (1) input token usage, (2) output token usage, (3) number of LLM API calls, and (4) number of PubMed search calls issued during retrieval.

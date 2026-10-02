@@ -55,24 +55,10 @@ Clinical diagnosi
 === SECTION HEADINGS ===
 1 Introduction | Results | 3 Results | 3.1 Evaluation for DiagGym | 3.2 Evaluation for DiagAgent | dataset. | 3.3 Ablation Study | Method | 4 Discussion | Limitations and Future Work | 5 Methods | Data Construction | evaluation. | framework. | data construction | 6 Data Availability | results. | evaluation final score is binary 1/0, indicating yes/no. | Data Construction & Filtering | Evaluation (LLM-as-a-Judge) | Results"? | result and ground truth examination result | Evaluation: Check for: | abstract, non-clinical text), output only: "Insufficient".
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - 1 Introduction Large language models (LLMs) have made tremendous progress in advancing medical AI, achieving strong performance on rigorous benchmarks, including USMLE-style examinations, and across diverse clinical tasks [1, 2, 3, 4, 5].
 
-=== BASELINE (40 sentences, first 12) ===
-- Each case comprises two components: (i) patient profile: baseline information including chief complaint, present and past medical history, social history, allergies, family history, and the final diagnosis; (ii) examination chain: the chronological sequence of actual examination results, serving as ground truth.
-- It significantly outperforms competitive baselines, for example, achieving a similarity score of 3.565 compared to 2.576 for DeepSeek-v3 and 2.495 for Qwen2.5-72B.
-- In contrast, baselines exhibit polarized behaviors: models like DeepSeek-v3-671B and MedGemma-27B show high diversity but suffer from large distribution gaps (poor fidelity), whereas Qwen2.5-72B produces overly deterministic outputs with minimal diversity.
-- Computational Efficiency Existing large-scale baselines trade performance for heavy resource demands.
-- Physician Evaluation As shown in Table 2, DiagGym consistently outperforms baselines, achieving the highest average similarity score (4.49) and a dominant majority-vote consistency of 95%, whereas baselines fluctuate between 44% and 74%.
-- Qualitatively, physicians noted that DiagGym effectively avoids common baseline failure modes, such as over-extrapolation and logical inconsistencies, maintaining balanced coverage and strict alignment with the case context.
-- It is reliable and well-suited to serve as a virtual clinical environment for dynamic diagnostic agent training with Reinforcement Learning, substantially outperforming current open-source baselines.
-- 3.2 Evaluation for DiagAgent We next evaluate our diagnostic model, DiagAgent, against leading LLMs and agentic systems (baselines described in Section 5.4), focusing on its ability to manage complete multi-turn diagnostic trajectories.
-- As shown in Table 3, the benchmark comprises a total |7 Table 2 | Human ratings comparing DiagGym with baseline models.
-- Score Physician 1 Physician 2 Physician 3 Majority Vote DeepSeek-v3-671B 4.66 4.49 3.11 4.09 54.00 58.00 42.00 54.00 Qwen2.5-72B 4.50 4.37 3.04 3.97 46.00 44.00 32.00 44.00 MedGemma-27B 4.56 4.28 2.82 3.89 73.00 75.00 56.00 74.00 DiagGym 4.71 4.70 4.05 4.49 96.00 94.00 92.00 95.00 Table 3 | Data Statistics of DiagBench.
-- This performance establishes a massive margin over baselines: it improves examination recommendation by over 40% compared to the strongest medical LLM (MedGemma) and exceeds general-purpose models like DeepSeek-v3 by nearly 48%.
-- This significantly outperforms both the strongest open-source baseline (Llama3.3-70B) and proprietary SOTA models (GPT-4o).
-
-=== ARCHITECTURE (39 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 39 sentences) ===
 - These rubrics specify critical interactive diagnostic steps and rules, each assigned a weighted score, providing a rigorous standard for measuring the validity of the agent’s interactive decision-making process.
 - This order-of-magnitude acceleration, achieved without compromising generative quality, is critical for the rapid interactions required in diagnostic agent reinforcement learning.
 - These rubrics delineate critical diagnostic interaction logic and necessary examinations within the diagnostic process.
@@ -86,7 +72,21 @@ Clinical diagnosi
 - The agent exhibits high coherence and dynamic strategy adjustment: it orders a CBC and, upon receiving a result showing an elevated but non-critical neutrophil count, appropriately requests a wound culture to identify the causative organism.
 - While the agent’s diagnostic reasoning is highly |15 effective—it correctly orders hCG and subsequent pelvic ultrasound based on the patient’s unstable presentation, rapidly confirming the diagnosis—the evaluation reveals critical omissions in immediate emergency care.
 
-=== ABLATION (10 sentences, first 12) ===
+=== BASELINE (first 12 of 40 sentences) ===
+- Each case comprises two components: (i) patient profile: baseline information including chief complaint, present and past medical history, social history, allergies, family history, and the final diagnosis; (ii) examination chain: the chronological sequence of actual examination results, serving as ground truth.
+- It significantly outperforms competitive baselines, for example, achieving a similarity score of 3.565 compared to 2.576 for DeepSeek-v3 and 2.495 for Qwen2.5-72B.
+- In contrast, baselines exhibit polarized behaviors: models like DeepSeek-v3-671B and MedGemma-27B show high diversity but suffer from large distribution gaps (poor fidelity), whereas Qwen2.5-72B produces overly deterministic outputs with minimal diversity.
+- Computational Efficiency Existing large-scale baselines trade performance for heavy resource demands.
+- Physician Evaluation As shown in Table 2, DiagGym consistently outperforms baselines, achieving the highest average similarity score (4.49) and a dominant majority-vote consistency of 95%, whereas baselines fluctuate between 44% and 74%.
+- Qualitatively, physicians noted that DiagGym effectively avoids common baseline failure modes, such as over-extrapolation and logical inconsistencies, maintaining balanced coverage and strict alignment with the case context.
+- It is reliable and well-suited to serve as a virtual clinical environment for dynamic diagnostic agent training with Reinforcement Learning, substantially outperforming current open-source baselines.
+- 3.2 Evaluation for DiagAgent We next evaluate our diagnostic model, DiagAgent, against leading LLMs and agentic systems (baselines described in Section 5.4), focusing on its ability to manage complete multi-turn diagnostic trajectories.
+- As shown in Table 3, the benchmark comprises a total |7 Table 2 | Human ratings comparing DiagGym with baseline models.
+- Score Physician 1 Physician 2 Physician 3 Majority Vote DeepSeek-v3-671B 4.66 4.49 3.11 4.09 54.00 58.00 42.00 54.00 Qwen2.5-72B 4.50 4.37 3.04 3.97 46.00 44.00 32.00 44.00 MedGemma-27B 4.56 4.28 2.82 3.89 73.00 75.00 56.00 74.00 DiagGym 4.71 4.70 4.05 4.49 96.00 94.00 92.00 95.00 Table 3 | Data Statistics of DiagBench.
+- This performance establishes a massive margin over baselines: it improves examination recommendation by over 40% compared to the strongest medical LLM (MedGemma) and exceeds general-purpose models like DeepSeek-v3 by nearly 48%.
+- This significantly outperforms both the strongest open-source baseline (Llama3.3-70B) and proprietary SOTA models (GPT-4o).
+
+=== ABLATION (10 sentences) ===
 - Then, we carry out ablation studies to |4 investigate the effectiveness of our approach design.
 - Models are grouped into three categories: basic LLMs, agentic systems, and our DiagAgent variants.
 - DiagAgent variants deliver substantial gains across all metrics.
@@ -98,7 +98,21 @@ Clinical diagnosi
 - Epoch Epoch Supplementary Figure 1 | Ablation study on the impact of training epochs (FLOPs) for Supervised Fine-tuning (SFT).
 - For textual-type examinations, only radiology examinations with more than 100 occurrences were considered, yielding five types: “LIVER OR GALLBLADDER US (SINGLE ORGAN)”, “CT HEAD W/O CONTRAST”, “CT HEAD W/O CONTRAST Q111 CT HEAD”, “CHEST (PA AND LAT)”, and “CHEST (PORTABLE AP)”.
 
-=== COST (20 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 15 sentences) ===
+- Furthermore, to enable fine-grained qualitative evaluation, we engaged senior physicians to author 3.3K weighted evaluation rubrics for a subset of 399 cases.
+- Due to cost constraints, the physician evaluation utilized a random sample of 100 instances.
+- For example, for the 750 cases sourced from MIMIC-IV, this expanding into 4,485 turns for evaluation, consisting 3,735 intermediate turns for examination recommendation and 750 final turns for diagnosis.
+- DiagGym Data Construction MIMIC-IV discharge note MIMIC-IV labevents MIMIC-IV microbiologyevents MIMIC-IV radiology N = 331,794 N = 118,171,368 N = 3,228,714 N = 66,542,177 Mapping examinations to each admission (Select examinations conducted 24 hours before admission) Physical examination performed?
+- 97.42 per case N=319,244 Discharge Notes 5.36 per case 1.67 per case Remove duplicate examination for each admission (Only keep the first occurrence of each examination for each note) Diagnosis not in current/past medical history?
+- 26.48 per case N=114,239 Discharge Notes Reformat physical examination into Json format 2.12 per case 1.09 per case Merge sub-events for each admission Merge according to admission ID 114,239 verified discharge notes, with 8.82 physical examinations, 24.82 lab events, 1.97 microbiology events, 0.99 radiology per note.
+- The remaining 4,239 cases are reserved for evaluation, covering 863 distinct diseases.
+- Specifically, we selected one representative case for each disease, resulting in a balanced test set of 863 cases, with each case corresponding to a unique disease.
+- DiagAgent Data Construction Final Case Example DiagGym Trainset N = 110, 000 cases Initial inquiry: Random Sample Diagnosis occur in case summary?
+- Patient Information: Female Chief Complaint: Right lower abdominal pain … Multi-turn diagnostic trajectories: No 41,245 Cases Current diagnosis: RLQ abdominal pain Examination Query: CBC Reason: Assess for infection 17,180 cases Structure into diagnostic trajectories Yes Examination results: neutrophil count (83.6%) Adhere to data format?
+- 41,245 generated cases Final diagnosis: 16,270 cases, Train/Test: 15,324 / 946 Right hemorrhagic cyst b.
+- 497 cases are selected for the final benchmark.
+
+=== COST (first 12 of 20 sentences) ===
 - It is inherently an interactive long-term decision-making process under uncertainty: clinicians must synthesize partial information, decide which examination to recommend, or whether to commit to a diagnosis, that balance informativeness, timeliness, cost, and safety.
 - Due to cost constraints, the physician evaluation utilized a random sample of 100 instances.
 - In sharp contrast, DiagGym operates on a single A100 GPU with sub-second latency (≈0.5s).
@@ -111,9 +125,3 @@ Clinical diagnosi
 - All models share the same hyperparameters: a maximum sequence length of 8192 tokens, a learning rate of 1 × 10−5 , and training on eight NVIDIA A100 GPUs.
 - We set the training batch size to 512, the maximum response length to 8192 tokens, the learning rate to 1 × 10−6 , and the rollout number to 5.
 - We exclude closed-source API-based LLMs due to their high latency and cost, which make them impractical for scalable RL training.
-
-=== SAMPLE_SIZE (15 sentences, first 12) ===
-- Furthermore, to enable fine-grained qualitative evaluation, we engaged senior physicians to author 3.3K weighted evaluation rubrics for a subset of 399 cases.
-- Due to cost constraints, the physician evaluation utilized a random sample of 100 instances.
-- For example, for the 750 cases sourced from MIMIC-IV, this expanding into 4,485 turns for evaluation, consisting 3,735 intermediate turns for examination recommendation and 750 final turns for diagnosis.
-- DiagGym Data Construction MIMIC-IV discharge note MIMIC-IV labevents MIMIC-IV microbiologyevents MIMIC-IV radiology N = 331,794 N = 118,171,368 N = 3,228,714 N = 66,542,177 Mapping examinations to each admission (Select examinations conducted 24 hours before admissio

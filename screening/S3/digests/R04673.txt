@@ -70,25 +70,11 @@ minimal accuracy loss
 === SECTION HEADINGS ===
 Abstract | Introduction | Experiments | Experimental Setup | Related Work | Conclusion | Limitations | evaluation of summaries. In ACL Workshop. | framework collaborating large and small language | method settings whenever applicable. | Method | Data
 
-=== BENCHMARK (2 sentences, first 12) ===
+=== BENCHMARK (2 sentences) ===
 - Figure 14 summarizes 17 Benchmark Source Domain M ED P RIV C OMM P RIV MedQA-USMLE Cosmos-QA Medical Commonsense Samples Options Avg.
 - 18 Prompt A: MedQA-USMLE Sample Screening ### System You are screening medical QA samples for privacy-leakage evaluation.
 
-=== BASELINE (17 sentences, first 12) ===
-- Extensive evaluations demonstrate that C OV EIL consistently improves the privacy-utility trade-off over existing baselines by reducing data leakage by up to 87.2%, with minimal accuracy loss.
-- Third, we propose C OV EIL, a posthoc privacy-aware collaborative method that optimizes cloud-observed decoding signals at decoding time without incurring additional model training, and show that it significantly improves the privacyutility trade-off over existing baselines.
-- 2.3 Private Evidence and Benchmark Prior collaborative decoding studies focus on task performance and efficiency without privateevidence annotations (Zhang et al., 2024b; Tian et al., 2026), while privacy and inversion studies typically focus on single-model inference rather than the cloud-edge setting with a public/private input split (Qu et al., 2025; Flemings et al., 2025).
-- The per-step utility is the average margin gain over the zero-upload baseline (mt = 0): where ot denotes the candidate realization of the (t) cloud-observed signal oL optimized by C OV EIL; Ut and Pt measure decoding utility and privacy cost, respectively; and λ > 0 denotes the trade-off parameter.
-- To decide which SLM probabilities to upload, C OV EIL uses a first-order Taylor expansion of the objective around the zero-upload baseline mt = 0: X Jt (mt ) ≈ Jt (0) + gt (i) mt (i), (17) i⋆t = arg min Jt (i).
-- Cloud-side fusion privacy defense baselines include CoGenesis (Zhang et al., 2024b), DP-Logit (Ji and Li, 2024), and DPFusion (Thareja et al., 2026).
-- Edge-side fusion privacy defense baselines include CusText (Chen et al., 2023), LDP-Sampler (Ghoukasian et al., 2025), DP-Fusion (Thareja et al., 2026), and InvisibleInk (Vinod et al., 2025).
-- Several of these baselines provide method-specific formal differential privacy guarantees under their respective assumptions, whereas C OV EIL provides empirical privacy improvements without a formal DP guarantee.
-- This advantage comes from utility-aware token selection: C OV EIL avoids appending tokens strongly supported by the private-side model unless they provide sufficient utility, whereas token-side baselines rely on preset sampling or perturbation rules.
-- For uploaded distributions, CoGenesis sparsifies SLM probabilities (Zhang et al., 2024b), DP-Logit adds noise (Ji and Li, 2024), and DP-Fusion calibrates the private-conditioned distribution toward a public baseline (Thareja et al., 2026).
-- A.1.4 Defense Baseline Adaptations and Parameter Ranges We group comparison methods by the cloudobserved signal they protect.
-- Cloud-side baselines act on the uploaded SLM next-token probabilities, while edge-side baselines act on the token appended to the shared prefix.
-
-=== ARCHITECTURE (48 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 48 sentences) ===
 - Auditing and Mitigating Privacy Leakage in Cloud-Edge Collaborative Decoding Kejia Zhang1 Tianyuan Zou2 Zixuan Gu3 Yang Liu1 * 1 The Hong Kong Polytechnic University 2 Institute for AI Industry Research, Tsinghua University 3 School of Software, Tsinghua University arXiv:2608.29111v1 [cs.CR] 29 Aug 2026 Abstract cloud-hosted LLMs exposes it to external service providers (Tong et al., 2025).
 - We refer to this paradigm as cloud-edge collaborative decoding.
 - Recent work addresses this tension with a cloud-edge collaborative decoding paradigm, where private data are kept on the edge with a small language model (SLM) producing next-token distributions, which are fused with predictions from a cloud LLM operating solely on public data.
@@ -102,14 +88,27 @@ Abstract | Introduction | Experiments | Experimental Setup | Related Work | Conc
 - First, we identify and analyze privacy risks of cloud-edge collaborative decoding, showing that uploaded SLM probabilities and synchronized tokens can expose private evidence and enable private context inversion.
 - Third, we propose C OV EIL, a posthoc privacy-aware collaborative method that optimizes cloud-observed decoding signals at decoding time without incurring additional model training, and show that it significantly improves the privacyutility trade-off over existing baselines.
 
-=== ABLATION (5 sentences, first 12) ===
+=== BASELINE (first 11 of 17 sentences) ===
+- Extensive evaluations demonstrate that C OV EIL consistently improves the privacy-utility trade-off over existing baselines by reducing data leakage by up to 87.2%, with minimal accuracy loss.
+- Third, we propose C OV EIL, a posthoc privacy-aware collaborative method that optimizes cloud-observed decoding signals at decoding time without incurring additional model training, and show that it significantly improves the privacyutility trade-off over existing baselines.
+- 2.3 Private Evidence and Benchmark Prior collaborative decoding studies focus on task performance and efficiency without privateevidence annotations (Zhang et al., 2024b; Tian et al., 2026), while privacy and inversion studies typically focus on single-model inference rather than the cloud-edge setting with a public/private input split (Qu et al., 2025; Flemings et al., 2025).
+- The per-step utility is the average margin gain over the zero-upload baseline (mt = 0): where ot denotes the candidate realization of the (t) cloud-observed signal oL optimized by C OV EIL; Ut and Pt measure decoding utility and privacy cost, respectively; and λ > 0 denotes the trade-off parameter.
+- To decide which SLM probabilities to upload, C OV EIL uses a first-order Taylor expansion of the objective around the zero-upload baseline mt = 0: X Jt (mt ) ≈ Jt (0) + gt (i) mt (i), (17) i⋆t = arg min Jt (i).
+- Cloud-side fusion privacy defense baselines include CoGenesis (Zhang et al., 2024b), DP-Logit (Ji and Li, 2024), and DPFusion (Thareja et al., 2026).
+- Edge-side fusion privacy defense baselines include CusText (Chen et al., 2023), LDP-Sampler (Ghoukasian et al., 2025), DP-Fusion (Thareja et al., 2026), and InvisibleInk (Vinod et al., 2025).
+- Several of these baselines provide method-specific formal differential privacy guarantees under their respective assumptions, whereas C OV EIL provides empirical privacy improvements without a formal DP guarantee.
+- This advantage comes from utility-aware token selection: C OV EIL avoids appending tokens strongly supported by the private-side model unless they provide sufficient utility, whereas token-side baselines rely on preset sampling or perturbation rules.
+- For uploaded distributions, CoGenesis sparsifies SLM probabilities (Zhang et al., 2024b), DP-Logit adds noise (Ji and Li, 2024), and DP-Fusion calibrates the private-conditioned distribution toward a public baseline (Thareja et al., 2026).
+- A.1.4 Defense Baseline Adaptations and Parameter Ranges We group comparison methods by the cloudobserved signal they protect.
+
+=== ABLATION (5 sentences) ===
 - 40 20 10 40 ROUGE-1 Recall (%) ↓ (a) M ED P RIV: Cloud-side fusion defense w/o Defense CusText LDP-Sampler DP-Fusion InvisibleInk CoVeil (Ours) 30 0 15 20 25 30 35 ROUGE-1 F1 (%) ↓ (b) M ED P RIV: Edge-side fusion defense Figure 5: Privacy-utility trade-off curves: private context inversion under Qwen2.5-72B/1.5B collaboration.
 - 50 40 w/o Defense CusText InvisibleInk DP-Fusion LDP-Sampler CoVeil (Ours) 30 20 10 0 20.0 30.0 40.0 50.0 AUC@100 (%) ↓ (b) Edge-side fusion defense Figure 10: Cloud-side and edge-side privacy-utility trade-off curves for LLaMA-3.2-3B/LLaMA-3.1-70B cloudedge collaboration on M ED P RIV.
 - Since the cloud-side and edge-side variants have the same undefended task accuracy, we collapse them into one collaboration row and leave fusion-mode-specific private evidence recall scores to the C OV EIL sweeps in Tables A3 and A4.
 - Token-ER@100 ROUGE1-ER@100 Span-ER@100 AUC@100 w/o C OV EIL C OV EIL, K = 10 C OV EIL, K = 50 C OV EIL, K = 100 C OV EIL, K = 500 C OV EIL, K = 1000 59.60 58.80 59.00 59.00 59.00 59.00 0.5655 0.1320 0.1344 0.1344 0.1344 0.1344 0.4817 0.0542 0.0551 0.0551 0.0551 0.0551 0.2823 0.0802 0.0822 0.0822 0.0822 0.0822 0.4668 0.1299 0.1325 0.1325 0.1325 0.1325 Data λ Acc.
 - Here, w/o private context denotes the cloud LLM using only the public query, while w/ private context denotes settings where the edge SLM conditions on the private context.
 
-=== COST (114 sentences, first 12) ===
+=== COST (first 10 of 114 sentences) ===
 - At each autoregressive step, the edge SLM and the cloud LLM each produce a next-token distribution, and the two distributions are fused to generate the next token.
 - Although prior work has shown that next-token probabilities can leak information about input data (Morris et al., 2024; Finlayson et al., 2024; Nazir et al., 2025), a systematic analysis of the distinct privacy risks inherent to both probability-level and token-level signals remains largely absent.
 - Recent work addresses this tension with a cloud-edge collaborative decoding paradigm, where private data are kept on the edge with a small language model (SLM) producing next-token distributions, which are fused with predictions from a cloud LLM operating solely on public data.
@@ -120,5 +119,3 @@ Abstract | Introduction | Experiments | Experimental Setup | Related Work | Conc
 - 2 Problem Setup and Threat Model 2.1 Cloud-Edge Collaborative Decoding In cloud-edge collaborative decoding, a cloudhosted LLM and an edge-side SLM jointly perform next token prediction while the private context xpriv remains solely on the edge and the public query xpub is shared by both models (Zhang et al., 2024b; Tian et al., 2026; She et al., 2025), as shown in Figure 1.
 - The next (t) token is then sampled as ytfuse ∼ pfuse (·).
 - The edge uploads the SLM next-token probabilities (t) pS to the cloud, which fuses them with the LLM (t) distribution pL and samples ytfuse from the fused distribution (Zhang et al., 2024b; Tian et al., 2026).
-- The sampled token is synchronized to the cloud and appended to the shared autoregressive prefix, thereby conditioning the cloud LLM’s subsequent next-token distribution.
-- Figure 2: D ECODE L EAK overview: cloud-observed decoding signals are evaluated in two sequential stages: private evidence recall from top-K token IDs, followed by private context inversion from the per-step exposure sequence.

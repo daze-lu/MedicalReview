@@ -93,27 +93,14 @@ that batch-level reasoning
 === SECTION HEADINGS ===
 Abstract | Introduction | Methods | Method | Experiments | Experimental Setup | Discussions | Conclusion | Limitations | Experiment Settings | experiments. | evaluation, critique generation, and refinement decisions. | Related Work | frameworks systematically leverage past examples | methods requiring fine-tuning (Lin et al., 2022) or | experiments across six benchmarks using GPT-4o. | datasets with high within-domain variance (e.g., | Dataset | datasets, particularly those where cross-instance | evaluation helps identify robust reasoning patterns | abstract algebra | Dataset: Fraud Detection
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - Our evaluation covers diverse reasoning and decision-making tasks: GPQA (Rein et al., 2023), WinoGrande–debiased (Sakaguchi et al., 2021), PubMedQA (Jin et al., 2019), MedQA (USMLE) (Jin et al., 2021), MMLU (Hendrycks et al., 2020), SMS Spam Detection (Yang et al., 2025b), and a newly curated dataset fraud-seller detection dataset (Appendix G).
 - Method med&bio hum social math sci ReAct Reflection BoT-R 0.887 0.886 0.891 0.805 0.825 0.837 0.915 0.915 0.922 0.763 0.865 0.853 0.797 0.843 0.832 Table 4: MMLU dataset subject-wise accuracy (GPT-4o, batch size 8).
 - Pubmedqa: A dataset for biomedical research question answering.
 - For datasets characterized by shared domain knowledge or homogeneous reasoning styles, such as MedQA and PubMedQA, the difference between sequential and semantic batching is minimal.
 - F MMLU Detailed Results Table 4 reveals a systematic pattern in how BoT’s effectiveness varies across subject domains within the MMLU benchmark.
 
-=== BASELINE (11 sentences, first 12) ===
-- Multi-agent LLM systems (Li et al., 2023; Chan et al., 2024; Guo et al., 2024) extend single-model capabilities through specialized roles and iterative refinement.
-- To isolate BoT’s contribution, we compare against two training-free reasoning baselines: ReAct (Yao et al., 2022), which performs standard single-instance reasoning with optional tool augmentation, and Reflection (Shinn et al., 2023; Madaan et al., 2023), a multi-agent framework employing per-instance self-critique and revision.
-- On near-saturated benchmarks (e.g., SMS Spam with Qwen3), where base performance is already high, the accuracy headroom is limited and BoT-R may not always outperform simpler baselines, suggesting that BoT is most beneficial when cross-instance comparison provides additional corrective signal.
-- Prototypical networks for few-shot learning.
-- Self-consistency improves chain of thought reasoning in language models.
-- Chain-of-thought prompting elicits reasoning in large language models.
-- While effective, these approaches incur substantial computational overhead—self-consistency requires 10-40 samples per query—and process each instance independently, missing opportunities for cross-instance calibration.
-- Recent efforts employ chain-of-thought reasoning for confidence elicitation (Xiong et al., 2024) or fine-tune models on calibration data (Lin et al., 2022), yet these remain per-instance techniques that cannot leverage distributional signals.
-- D.4 Positioning of Our Work Our contributions address gaps in existing literature along three dimensions: (1) Efficiency-calibration trade-off: We achieve better calibration than verbalized confidence and comparable accuracy to self-consistency while reducing costs by 46.9% (vs.
-- Compared to the no-batch baseline, sequential grouping improves performance on all six datasets, yielding an average relative gain of +3.87%.
-- Averaged across all six datasets, semantic batching achieves a relative improvement of +4.83% over the nobatch baseline, exceeding that of sequential batching.
-
-=== ARCHITECTURE (36 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 36 sentences) ===
 - We instantiate BoT within a multi-agent reflection architecture (BoT-R), where a Reflector performs joint evaluation to unlock mutual information gain unavailable in isolated processing.
 - Multi-agent LLM systems (Li et al., 2023; Chan et al., 2024; Guo et al., 2024) extend single-model capabilities through specialized roles and iterative refinement.
 - We instantiate BoT within a multi-agent reflection architecture (Madaan et al., 2023; Shinn et al., 2023), termed BoT-R, though the principle generalizes to other frameworks including Plan-and-Act (Erdogan et al., 2025) and MultiAgent Debate (Du et al., 2024; Liang et al., 2024).
@@ -127,12 +114,30 @@ Abstract | Introduction | Methods | Method | Experiments | Experimental Setup | 
 - As a result, performance often peaks at intermediate batch sizes despite stronger theoretical aggregation benefits.
 - Finally, while we instantiate BoT in an Actor–Reflector architecture and the idea generalizes naturally to other multi-agent designs (e.g., Plan-and-Act, Debate), empirical validation of such integrations remains open.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (11 sentences) ===
+- Multi-agent LLM systems (Li et al., 2023; Chan et al., 2024; Guo et al., 2024) extend single-model capabilities through specialized roles and iterative refinement.
+- To isolate BoT’s contribution, we compare against two training-free reasoning baselines: ReAct (Yao et al., 2022), which performs standard single-instance reasoning with optional tool augmentation, and Reflection (Shinn et al., 2023; Madaan et al., 2023), a multi-agent framework employing per-instance self-critique and revision.
+- On near-saturated benchmarks (e.g., SMS Spam with Qwen3), where base performance is already high, the accuracy headroom is limited and BoT-R may not always outperform simpler baselines, suggesting that BoT is most beneficial when cross-instance comparison provides additional corrective signal.
+- Prototypical networks for few-shot learning.
+- Self-consistency improves chain of thought reasoning in language models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- While effective, these approaches incur substantial computational overhead—self-consistency requires 10-40 samples per query—and process each instance independently, missing opportunities for cross-instance calibration.
+- Recent efforts employ chain-of-thought reasoning for confidence elicitation (Xiong et al., 2024) or fine-tune models on calibration data (Lin et al., 2022), yet these remain per-instance techniques that cannot leverage distributional signals.
+- D.4 Positioning of Our Work Our contributions address gaps in existing literature along three dimensions: (1) Efficiency-calibration trade-off: We achieve better calibration than verbalized confidence and comparable accuracy to self-consistency while reducing costs by 46.9% (vs.
+- Compared to the no-batch baseline, sequential grouping improves performance on all six datasets, yielding an average relative gain of +3.87%.
+- Averaged across all six datasets, semantic batching achieves a relative improvement of +4.83% over the nobatch baseline, exceeding that of sequential batching.
+
+=== ABLATION (3 sentences) ===
 - Across three backbones, B OT-R is is consistently competitive and typically the strongest overall variant, improving over both ReAct and standard Reflection on most dataset– model pairs.
 - Set transformer: A framework for attention-based permutation-invariant neural networks.
 - The batch exhibits structural coherence with the following properties: (a) Exchangeability: The joint distribution of {(xi , yi∗ )}N i=1 is invariant under permutations.
 
-=== COST (35 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- While effective, these approaches incur substantial computational overhead—self-consistency requires 10-40 samples per query—and process each instance independently, missing opportunities for cross-instance calibration.
+- Datasets with relatively homogeneous task structures, such as SMS Spam, benefit from larger batches (reaching peak accuracy at N = 16).
+- Dataset N =1 N =2 N =4 N =6 N =8 N = 12 N = 16 Winogrande SMS Spam GPQA 0.879 0.854 0.459 0.886 0.887 0.488 0.888 0.881 0.488 0.893 0.909 0.468 0.890 0.887 0.471 0.893 0.912 0.472 0.887 0.921 0.456 Table 7: Extended batch size stress test on three representative datasets (GPT-4o).
+
+=== COST (first 12 of 35 sentences) ===
 - By performing comparative analysis across batches, BoT identifies high-quality reasoning templates, detects errors through consistency checks, and amortizes computational costs.
 - Experiments across three model families and six benchmarks demonstrate that BoT-R consistently improves accuracy and confidence calibration while reducing inference costs by up to 61%.
 - We instantiate BoT in a reflection-based multiagent system and conduct experiments across six benchmarks and three model families, demonstrating consistent accuracy improvements and 46.9% average cost reduction.
@@ -145,8 +150,3 @@ Abstract | Introduction | Methods | Method | Experiments | Experimental Setup | 
 - Importantly, the robustness of sequential batching indicates that B OT-R remains practical in streaming or latency-sensitive settings, where semantic clustering may be infeasible.
 - Future work may explore adaptive cohorting strategies that dynamically balance coherence, batch size, and latency, as well as extensions to domains requiring symbolic guarantees.
 - BoT yields higher accuracy, lower token cost, and improved calibration across settings, including our proposed Seller Fraud Detection benchmark.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- While effective, these approaches incur substantial computational overhead—self-consistency requires 10-40 samples per query—and process each instance independently, missing opportunities for cross-instance calibration.
-- Datasets with relatively homogeneous task structures, such as SMS Spam, benefit from larger batches (reaching peak accuracy at N = 16).
-- Dataset N =1 N =2 N =4 N =6 N =8 N = 12 N = 16 Winogrande SMS Spam GPQA 0.879 0.854 0.459 0.886 0.887 0.488 0.888 0.881 0.488 0.893 0.909 0.468 0.890 0.887 0.471 0.893 0.912 0.472 0.887 0.921 0.456 Table 7: Extended batch size stress test on three representative datasets (GPT-4o).

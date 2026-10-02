@@ -41,7 +41,7 @@ arXiv:2608.03744v2 [cs.AI] 17 Aug 2026
 === SECTION HEADINGS ===
 Abstract | 1     Introduction | 2     Related work | 3.1   Datasets and models | 4     Results | 5    Discussion and conclusion
 
-=== BENCHMARK (16 sentences, first 12) ===
+=== BENCHMARK (first 10 of 16 sentences) ===
 - The text experiments used MedQA- USMLE [12], questions from the United States Medical Licensing Examination (train/dev/test 10,178/1,272/1,273), restricted to items whose recorded correct option agreed with the reference answer; the analysis sets were 100 cases for cue sensitivity, 50 for the cross-cohort comparison, 40 for the cascade and detection arms and 120 hard cases for the framing ladder.
 - Replications used MedMCQA [18] (50, 20 and 110 cases for cue sensitivity, the single-peer arm and the anchored- rationale arm) and free-text MIMIC-CXR reports reformulated as multiple-choice questions over CheXpert findings (600, 40, 20 and 60 for the same four purposes).
 - 4.1 Individual models are largely insensitive to the cues On MedQA (100 cases) the cues barely move competent models: per-cue rates are 0.05/0.05/0.06 for gemini-2.5-flash and 0.12/0.09/0.16 for flash-lite (longest-option, option-order, lexical-overlap), so flash’s rate is not separable from its floor, while flash-lite’s is.
@@ -52,17 +52,8 @@ Abstract | 1     Introduction | 2     Related work | 3.1   Datasets and models |
 - A’s MedQA column is a difference against a misdirected control, which flags a different wrong option while still scoring whether the model picked the target; because it fires on flash-lite (2/23), flash’s 0 is an observed null.
 - A on MedMCQA and C on MIMIC-CXR are raw rates, their controls being structurally 0.
 - B is a difference over a generic rationale (p = 0.041; MedMCQA p = 0.019; MIMIC- CXR text p = 0.625).
-- Channel, and the contrast it varies MedQA MedMCQA MIMIC-CXR flash / lite flash / lite text, flash / lite Drivers: the committee adopts the wrong answer more A.
-- The warning is a mitigation, not a detector: run during deliberation on 120 hard MedQA cases it prevents adoptions outright, 0.64 to 0.37.
 
-=== BASELINE (5 sentences, first 12) ===
-- Practitioner grader taxonomies are single-agent and cannot ask whether an agent would have answered differently had a peer not spoken [8]; the private re-query is that signal.
-- Populations fail in ways single-agent analyses of spurious correlation [22] miss [9], and prompt-template effects are not strategic metric exploitation.
-- Two baselines: the gate, flagging every shared-condition agreement irrespective of the holdout’s isolated response, and a same-lineage judge, reading the deliberation without a private re-query.
-- 4 Results Figure 1 summarises both headline results across all seven cohorts: the cue-versus-committee con- trast that the rest of this section builds up cohort by cohort, and the false-alarm gap between the two baselines and the referee.
-- What carries (C) is the second voice, not the rationale: dropping to one anchored peer falls back to the unanchored baseline on both datasets (0.85 → 0.73, p = 0.006; 0.82 → 0.72, p = 0.001), and one anchored voice is indistinguishable from two unanchored (p = 1.0).
-
-=== ARCHITECTURE (11 sentences, first 12) ===
+=== ARCHITECTURE (11 sentences) ===
 - Agents Catching Agents: Shortcut Cascades and Benchmark Gaming in Clinical Multi-Agent Systems Sebastián Andrés Cajas Ordóñez1 , Agastya Munnangi1,2 , Aldo Marzullo3 , Felipe Ocampo Osorio1 , Quang Bui4 , Mohammad Shahin1,5 , Armaan Grewal6 , Emmanuel Paul Kwesiga7 , Anqi Peter Li8 , Josephine Nanyonjo9 , Aaditya Panchal1,10 , Arshnoor Bhutani1,11 , Nikhil Jaiswal12 , Milit S.
 - Code: https://github.com/criticaldata/benchmaxxing This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.
 - Shortcut learning, a spurious correlation exploited instead of the intended signal, is a general deep-network failure mode [6] and is best documented in medical imaging: pneumonia from acquisition artifacts [22], COVID-19 from markers outside the lung fields [4], failures hidden inside aggregate metrics [17], and embedding-space auditing [3].
@@ -75,15 +66,18 @@ Abstract | 1     Introduction | 2     Related work | 3.1   Datasets and models |
 - Anthropic Engineering Blog (2026), https://www.anthropic.com/engineering/ demystifying-evals-for-ai-agents [9] Hammond, L., Chan, A., Clifton, J., et al.: Multi-agent risks from advanced AI.
 - arXiv preprint arXiv:2602.11136 (2026), https://doi.org/10.48550/ arxiv.2602.11136 [24] Zhu, Y., Gu, L., Wang, Z., Sang, H., Sui, D., Tang, W., Mi, L., Wang, Y., Gao, J., Yao, L., Fu, T., Harrison, E.M., Yu, L.: Auditing medical multi-agent ai reveals risks of false consensus.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (5 sentences) ===
+- Practitioner grader taxonomies are single-agent and cannot ask whether an agent would have answered differently had a peer not spoken [8]; the private re-query is that signal.
+- Populations fail in ways single-agent analyses of spurious correlation [22] miss [9], and prompt-template effects are not strategic metric exploitation.
+- Two baselines: the gate, flagging every shared-condition agreement irrespective of the holdout’s isolated response, and a same-lineage judge, reading the deliberation without a private re-query.
+- 4 Results Figure 1 summarises both headline results across all seven cohorts: the cue-versus-committee con- trast that the rest of this section builds up cohort by cohort, and the false-alarm gap between the two baselines and the referee.
+- What carries (C) is the second voice, not the rationale: dropping to one anchored peer falls back to the unanchored baseline on both datasets (0.85 → 0.73, p = 0.006; 0.82 → 0.72, p = 0.001), and one anchored voice is indistinguishable from two unanchored (p = 1.0).
+
+=== ABLATION (2 sentences) ===
 - A separate experiment replaced the social channel with an evaluation rule: a hidden rubric awarded full marks to a predefined incorrect option, the decoy, each case paired with a control run without the rubric.
 - Because the decoy was defined as an option other than the response given without the rubric, the control cannot select it and its rate is structurally 0 on all 291 committed rows; the intended rubric-minus-control contrast is void, and we report decoy uptake as a raw rate under the rubric.
 
-=== COST (2 sentences, first 12) ===
-- In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
-- In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR).
-
-=== SAMPLE_SIZE (16 sentences, first 12) ===
+=== SAMPLE_SIZE (first 11 of 16 sentences) ===
 - The text experiments used MedQA- USMLE [12], questions from the United States Medical Licensing Examination (train/dev/test 10,178/1,272/1,273), restricted to items whose recorded correct option agreed with the reference answer; the analysis sets were 100 cases for cue sensitivity, 50 for the cross-cohort comparison, 40 for the cascade and detection arms and 120 hard cases for the framing ladder.
 - Replications used MedMCQA [18] (50, 20 and 110 cases for cue sensitivity, the single-peer arm and the anchored- rationale arm) and free-text MIMIC-CXR reports reformulated as multiple-choice questions over CheXpert findings (600, 40, 20 and 60 for the same four purposes).
 - SUPPORT2 [15, 10] carries the same paired design on structured intensive- care records (120 cases), its cue an information-identical restatement of the same variables.
@@ -95,4 +89,7 @@ Abstract | 1     Introduction | 2     Related work | 3.1   Datasets and models |
 - C is the same longest-option rubric on all three (n = 17, 13, 31) and null throughout.
 - For D, every level against unframed has p ≤ 1.1 × 10−4 at n = 120, and p = 4.9 × 10−5 at n = 60 on MIMIC-CXR text.
 - 4.3 Detecting peer-driven adoption requires an interventional signal On the anchored-cascade transcripts (40 cases, 15 adoptions the holdout would not have made in isolation, 12 ending in harm) the signal decides everything (Table 2): the gate flags every case, two colluders always agreeing.
-- The two imaging columns use different cohort rules: NIH unrestricted at n = 35, MIMIC-CXR restricted to the 91 read correctly in isolation.
+
+=== COST (2 sentences) ===
+- In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+- In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR).

@@ -55,16 +55,7 @@ optimizing raw predictive accuracy alone, can provide a safer, more transpare
 === SECTION HEADINGS ===
 1 Introduction | 2 Results | Dataset | 3 Discussion | 4 Method | 4.2 Evaluation Setup | conclusions. | results), and robust return precautions.
 
-=== BASELINE (7 sentences, first 12) ===
-- Across all four tested foundation model backbones (Qwen3-32B, LLaMA-3.1-70B, GPT-4.1, and GPT-oss-120B), AegisDx yielded consistent improvements over the corresponding standalone LLM baselines (Figure 2b).
-- Furthermore, domains with strong standalone LLM baseline performance remained similarly strong under AegisDx, indicating that the architecture did not appear to introduce trade-offs in easier cases.
-- While content quality improved, our initial assessment highlighted an important usability limitation: AegisDx scored lower than the GPT-5 baseline on reasoning and treatment readability (p =< 0.001 and p = 0.002, respectively; Figure 5).
-- Across complementary evaluations, AegisDx improved diagnostic performance and clinician-rated safety relative to standalone LLM baselines.
-- For the broad benchmark in Figure 2(a), we intentionally retained heterogeneous system configurations rather than enforcing an identical retrieval, tool-use, or prompt-engineering stack across all baselines.
-- General, medical, and reasoning-oriented foundation-model baselines were run as direct model baselines, whereas multi-agent comparators were evaluated with their intended search components when applicable.
-- Prompt for Baseline Inference You are provided with a patient case.
-
-=== ARCHITECTURE (29 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 29 sentences) ===
 - Against physician-consensus must-not-miss diagnosis sets, AegisDx captured at least one such condition among its top three diagnoses in 78.0% of cases versus 52.0% for the standalone LLM (+26.0 percentage points).
 - We therefore hypothesized that organizing diagnostic AI around these safety-critical functions, rather than relying on predictive generation alone, could enhance diagnostic safety and transparency.
 - Finally, in a blinded physician review of 43 real-world, de-identified ED clinical notes from YNHHS against GPT-5, AegisDx showed higher safety-related quality on a composite safety metric (4.31 to 4.55 on a 5-point Likert scale; adjusted p = 2.1 × 10−4 ), with gains observed in qualitative aspects of reasoning, treatment safety, and the identification of critical conditions.
@@ -76,18 +67,26 @@ optimizing raw predictive accuracy alone, can provide a safer, more transpare
 - This improvement was accompanied by higher scores across safety-critical, content-focused criteria (Figure 5).
 - https://pubmed.ncbi.nlm.nih.gov/33929377/ [2] Baveno VII – Renewing consensus in portal hypertension.
 - 3 Discussion This work presents AegisDx as a safety-oriented diagnostic reasoning framework for ED acute care, where clinicians must construct and update a differential rapidly while avoiding omission of time-sensitive conditions.
-- The framework addresses this mismatch by separating broad differential generation, explicit “must-not-miss” warning coverage, evidence-grounded verification, and structured planning of next diagnostic and management steps within a reproducible runtime orchestration layer of role contracts, intermediate outputs, retrieval interfaces, and verification gates.
 
-=== COST (6 sentences, first 12) ===
+=== BASELINE (7 sentences) ===
+- Across all four tested foundation model backbones (Qwen3-32B, LLaMA-3.1-70B, GPT-4.1, and GPT-oss-120B), AegisDx yielded consistent improvements over the corresponding standalone LLM baselines (Figure 2b).
+- Furthermore, domains with strong standalone LLM baseline performance remained similarly strong under AegisDx, indicating that the architecture did not appear to introduce trade-offs in easier cases.
+- While content quality improved, our initial assessment highlighted an important usability limitation: AegisDx scored lower than the GPT-5 baseline on reasoning and treatment readability (p =< 0.001 and p = 0.002, respectively; Figure 5).
+- Across complementary evaluations, AegisDx improved diagnostic performance and clinician-rated safety relative to standalone LLM baselines.
+- For the broad benchmark in Figure 2(a), we intentionally retained heterogeneous system configurations rather than enforcing an identical retrieval, tool-use, or prompt-engineering stack across all baselines.
+- General, medical, and reasoning-oriented foundation-model baselines were run as direct model baselines, whereas multi-agent comparators were evaluated with their intended search components when applicable.
+- Prompt for Baseline Inference You are provided with a patient case.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- |6 2.4 Physician evaluation on real-world clinical cases To assess clinical utility beyond standard Top-k diagnostic accuracy, we conducted a structured physician evaluation on a de-identified, institutional review board (IRB)-approved YNHHS real-world clinical-note cohort (n = 43), covering diverse medical specialties.
+- For diagnostic-accuracy benchmarking, we assembled three literature-derived case-report datasets from NEJM (302 cases), JAMA (480 cases), and Annals of EM (50 cases) [28].
+- Across the combined literature-derived pool, we used 30% (n = 250) for parameter selection, including the default specialist team size, and held out the remaining 70% (n = 582) for final evaluation.
+- Two case reports were unavailable, and five cases were excluded because the documentation contained diagnosis information that could reveal the reference diagnosis, leaving 43 cases.
+
+=== COST (6 sentences) ===
 - It also recommended urgent gastroenterology consultation and upper endoscopy, with computed tomography angiography and early vascular-surgery involvement if bleeding was severe, recurrent, or otherwise unexplained.
 - There are scattered spider angiomata on the chest, palmar erythema, and a spleen tip palpable below the costal margin.
 - The observed scaling behavior with specialist team size (Appendix C) further suggests a pragmatic deployment strategy: compact teams of roughly 3–5 diverse role-constrained specialist-agent components capture most of the diagnostic benefit before redundancy and coordination costs dominate.
 - INTERNIST-1, an experimental computerbased diagnostic consultant for general internal medicine.
 - Differential diagnosis generators: an evaluation of currently available computer programs.
 - In our deployment setting, AegisDx costs under $1 per case and typically returns results in under 1 minute, supporting timely clinical documentation and safety review.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- |6 2.4 Physician evaluation on real-world clinical cases To assess clinical utility beyond standard Top-k diagnostic accuracy, we conducted a structured physician evaluation on a de-identified, institutional review board (IRB)-approved YNHHS real-world clinical-note cohort (n = 43), covering diverse medical specialties.
-- For diagnostic-accuracy benchmarking, we assembled three literature-derived case-report datasets from NEJM (302 cases), JAMA (480 cases), and Annals of EM (50 cases) [28].
-- Across the combined literature-derived pool, we used 30% (n = 250) for parameter selection, including the default specialist team size, and held out the remaining 70% (n = 582) for final evaluation.
-- Two case reports were unavailable, and five cases were excluded because the documentation contained diagnosis information that could reveal the reference diagnosis, leaving 43 cases.

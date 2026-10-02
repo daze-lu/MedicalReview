@@ -105,7 +105,7 @@ and computational resources—much like how human experts naturally specialize i
 === SECTION HEADINGS ===
 Abstract | Method | Introduction | Related Work | Experiments | Experimental Setup | Datasets. We select five benchmark datasets: GSM8K | dataset, Qwen2.5-7B improves from baseline CoT’s 51.8% | Dataset | datasets. Left: simpler tasks (e.g., GSM8K) activate more | datasets. MoT achieves optimal cost-effectiveness through | Ablation Studies | Conclusion | framework that combines sparse expert activation with
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - Experiments across five benchmarks (GSM8K, MATH, AIME 2024, MMLU, HotpotQA) show that MoT achieves 2-7 percentage point accuracy improvements while reducing LLM calls by 37-40% compared to existing multi-path methods.
 - 2021), AIME 2024 (Zhang 2025), MMLU (Hendrycks et al.
 - Dataset GSM8K MMLU Method ToT (b=5) FoT (n=4) MoT (Ours) ToT (b=5) FoT (n=4) MoT (Ours) LLM Calls 13.74 32.32 19.21 15.21 28.67 18.05 Acc(%) 91.8% 95.5% 96.2% 84.5% 91.6% 93.9% Table 3: Cost-performance trade-off † Efficiency Score (ES) = Accuracy / Cost.
@@ -116,7 +116,20 @@ Abstract | Method | Introduction | Related Work | Experiments | Experimental Set
 - After 33859 Figure 3: Accuracy Gains and Controlled Token Costs with Increasing Expert Scale in MoT across GSM8K, MATH, and MMLU Accuracy improves steadily as expert scale increases, with diminishing returns beyond 32 experts, while token costs rise only slightly due to MoT’s sparse activation, demonstrating efficient scalability.
 - As expert scale increases from 8 to 64, accuracy on three tasks (GSM8K, MATH, MMLU) steadily rises but with gradually diminishing improvements, showing typical diminishing marginal returns.
 
-=== BASELINE (25 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 36 sentences) ===
+- The framework features three key innovations: (1) sparse expert activation through unified gating networks, (2) specialized expert trees that leverage domain-specific expertise while optimizing the quality-efficiency trade-off, and (3) collaborative debate mechanisms for conflicting solutions.
+- MAD ToT FoT GoT BoT XoT MoT Specialized Reasoning ✔ ✗ ✔ ✗ ✗ ✗ ✔ Multi-Expert Collaboration ✔ ✗ ✗ ✗ ✗ ✗ ✔ Efficiency Optimization ✗ ✗ ✗ ✗ ✗ ✗ ✔ Complexity Adaptivity ✗ ✗ ✗ ✔ ✗ ✔ ✔ Table 1: Comparison among different reasoning techniques.
+- The key insight lies in recognizing that different types of problems may benefit from different reasoning strategies, expert knowledge domains, and computational resources—much like how human experts naturally specialize in specific domains while collaborating on complex interdisciplinary challenges.
+- vote Validate output output output (a) CoT (b) Tree-of-Thought (ToT) (c) Forest-of-Thought (FoT) … … … … Expert Collaborative Debate … …… … *W2 （ > > … … Gate [W1,W2,W3,…Wn] topk base prompt0 … Step 2 Step n Input2 *W1+ *W3） *Wn output (d)Mixture-of-Trees (MoT) Figure 1: Overview of LLM reasoning paradigms.
+- (d) MoT (ours): introduces sparse expert activation via gating, heterogeneous expert trees, a shared baseline tree with early stopping, and expert debate, achieving improved accuracy and efficiency.
+- Collaborative Debate Mechanism: When multiple experts produce conflicting solutions, MoT facilitates structured multi-round debates where experts can examine each other’s reasoning and identify potential flaws.
+- Despite these advances, existing reasoning frameworks face three critical limitations that hinder their practical deployment.
+- Third, limited collaboration mechanisms: While some methods explore multiple reasoning paths, they lack sophisticated mechanisms for experts to learn from each other’s insights and converge toward higherquality solutions through structured collaboration.
+- As shown in Table 1, MoT stands out from existing techniques (e.g., ToT, FoT, GoT) by uniquely combining specialized reasoning, multi-expert collaboration, efficiency optimization, and complexity adaptivity.
+- Input Enhancement Mechanism: Expert-specific input enhancement is performed during the activation phase, with customized enhancement strategies tailored to each expert’s role characteristics: Multi-Agent Systems and Collaborative Reasoning Recent years have witnessed significant advantages of multiagent systems in complex reasoning tasks.
+- Multi-Agent Debate frameworks such as MAD (Liang et al.
+
+=== BASELINE (first 12 of 25 sentences) ===
 - Additionally, MoT includes a shared baseline tree with early stopping—activated experts perform lightweight validation and terminate early when confidence is high.
 - vote Validate output output output (a) CoT (b) Tree-of-Thought (ToT) (c) Forest-of-Thought (FoT) … … … … Expert Collaborative Debate … …… … *W2 （ > > … … Gate [W1,W2,W3,…Wn] topk base prompt0 … Step 2 Step n Input2 *W1+ *W3） *Wn output (d)Mixture-of-Trees (MoT) Figure 1: Overview of LLM reasoning paradigms.
 - (a) CoT: single sequential reasoning path.
@@ -130,25 +143,11 @@ Abstract | Method | Introduction | Related Work | Experiments | Experimental Set
 - 33856 Activation Probability Computation: Given problem input x and expert role set R = {r1 , r2 , ..., rn }, the gating network computes activation probabilities for each expert: pi = Gateθ (x, ri ) = σ(MLPθ ([embed(x), embed(ri )])), This shared tree uses general reasoning strategies and original input, providing reasonable baseline answers for most problems.
 - All activated experts i ∈ A perform quick evaluation of the baseline answer rather than complete rereasoning.
 
-=== ARCHITECTURE (36 sentences, first 12) ===
-- The framework features three key innovations: (1) sparse expert activation through unified gating networks, (2) specialized expert trees that leverage domain-specific expertise while optimizing the quality-efficiency trade-off, and (3) collaborative debate mechanisms for conflicting solutions.
-- MAD ToT FoT GoT BoT XoT MoT Specialized Reasoning ✔ ✗ ✔ ✗ ✗ ✗ ✔ Multi-Expert Collaboration ✔ ✗ ✗ ✗ ✗ ✗ ✔ Efficiency Optimization ✗ ✗ ✗ ✗ ✗ ✗ ✔ Complexity Adaptivity ✗ ✗ ✗ ✔ ✗ ✔ ✔ Table 1: Comparison among different reasoning techniques.
-- The key insight lies in recognizing that different types of problems may benefit from different reasoning strategies, expert knowledge domains, and computational resources—much like how human experts naturally specialize in specific domains while collaborating on complex interdisciplinary challenges.
-- vote Validate output output output (a) CoT (b) Tree-of-Thought (ToT) (c) Forest-of-Thought (FoT) … … … … Expert Collaborative Debate … …… … *W2 （ > > … … Gate [W1,W2,W3,…Wn] topk base prompt0 … Step 2 Step n Input2 *W1+ *W3） *Wn output (d)Mixture-of-Trees (MoT) Figure 1: Overview of LLM reasoning paradigms.
-- (d) MoT (ours): introduces sparse expert activation via gating, heterogeneous expert trees, a shared baseline tree with early stopping, and expert debate, achieving improved accuracy and efficiency.
-- Collaborative Debate Mechanism: When multiple experts produce conflicting solutions, MoT facilitates structured multi-round debates where experts can examine each other’s reasoning and identify potential flaws.
-- Despite these advances, existing reasoning frameworks face three critical limitations that hinder their practical deployment.
-- Third, limited collaboration mechanisms: While some methods explore multiple reasoning paths, they lack sophisticated mechanisms for experts to learn from each other’s insights and converge toward higherquality solutions through structured collaboration.
-- As shown in Table 1, MoT stands out from existing techniques (e.g., ToT, FoT, GoT) by uniquely combining specialized reasoning, multi-expert collaboration, efficiency optimization, and complexity adaptivity.
-- Input Enhancement Mechanism: Expert-specific input enhancement is performed during the activation phase, with customized enhancement strategies tailored to each expert’s role characteristics: Multi-Agent Systems and Collaborative Reasoning Recent years have witnessed significant advantages of multiagent systems in complex reasoning tasks.
-- Multi-Agent Debate frameworks such as MAD (Liang et al.
-- 2023) effectively improve answer consistency through interaction and critical feedback mechanisms between model agents.
-
-=== ABLATION (2 sentences, first 12) ===
+=== ABLATION (2 sentences) ===
 - Acc (%) 82.8 81.4 79.2 81.1 LLM Invoked 98.45 33.67 23.91 20.23 Table 4: Ablation study of MoT components on HotpotQA.
 - Ablation Studies We conduct systematic ablation experiments on the HotpotQA dataset to analyze the contribution of each core component in the MoT framework.
 
-=== COST (29 sentences, first 12) ===
+=== COST (first 12 of 29 sentences) ===
 - This onesize-fits-all paradigm becomes particularly problematic in large-scale deployments, where computational costs grow exponentially with the number of explored paths, making such approaches prohibitively expensive for practical applications (Chen et al.
 - (b) ToT: tree-structured multi-path search with higher cost.
 - However, these approaches typically employ homogeneous models without differentiating resource allocation based on model complexity and task difficulty, leading to rapidly escalating costs when confronting challenging tasks.

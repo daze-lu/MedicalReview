@@ -27,8 +27,10 @@ POOL_SRC = ROOT / "search" / "dedup" / "dev_v3_no_openalex" / "unique_records.js
 OUT_POOL, DIGEST_DIR = S3 / "pool.jsonl", S3 / "digests"
 
 HELD = {"downloaded", "already_present", "manual"}
-MAX_DIGEST_CHARS = 14000
+MAX_DIGEST_CHARS = 24000               # a global cap alone truncated 22% of digests (see below)
 HEAD_CHARS = 3500                      # title page + abstract live here
+PER_BLOCK_CHARS = 2600                 # each block gets its own budget, so a long early block
+                                       # cannot push a later one out of the digest entirely
 
 BENCH = (r"MedQA|MedMCQA|MMLU|PubMedQA|MedBullets|CMExam|MedXpertQA|MedExQA|HeadQA|HEAD-QA|CMB\b|"
          r"USMLE|NBME|JAMA.?Clinical|MedQA-USMLE|MedBench|CMMLU|MultiMedQA")
@@ -44,8 +46,11 @@ SECTION = r"^\s*(?:\d+\.?\d*\s+)?(abstract|introduction|related work|method|meth
           r"framework|experiment|experimental setup|setup|dataset|data|result|evaluation|discussion|" \
           r"ablation|conclusion|limitation)s?\b"
 
-PATTERNS = [("BENCHMARK", BENCH), ("BASELINE", BASELINE), ("ARCHITECTURE", ARCH),
-            ("ABLATION", ABLATION), ("COST", COST), ("SAMPLE_SIZE", NITEMS)]
+# Ordered by how decisive the block is for a screening decision, so that if anything is ever
+# dropped it is the least decisive: IN2 (benchmark) and IN1 (architecture) first, then the
+# evidence for X6 (baseline/ablation) and IN3 (sample size), with cost last.
+PATTERNS = [("BENCHMARK", BENCH), ("ARCHITECTURE", ARCH), ("BASELINE", BASELINE),
+            ("ABLATION", ABLATION), ("SAMPLE_SIZE", NITEMS), ("COST", COST)]
 
 
 def sentences(text: str) -> list[str]:
@@ -79,11 +84,20 @@ def digest(text: str) -> str:
                 seen.add(key)
                 uniq.append(h)
         if uniq:
-            parts += [f"=== {label} ({len(uniq)} sentences, first 12) ==="]
-            parts += [f"- {h}" for h in uniq[:12]]
+            kept, used = [], 0
+            for h in uniq[:12]:
+                if used + len(h) > PER_BLOCK_CHARS and kept:
+                    break
+                kept.append(h)
+                used += len(h)
+            note = f"first {len(kept)} of {len(uniq)}" if len(kept) < len(uniq) else f"{len(uniq)}"
+            parts += [f"=== {label} ({note} sentences) ==="]
+            parts += [f"- {h}" for h in kept]
             parts.append("")
     out = "\n".join(parts)
-    return out[:MAX_DIGEST_CHARS]
+    if len(out) > MAX_DIGEST_CHARS:                     # should not happen; record it if it does
+        out = out[:MAX_DIGEST_CHARS] + "\n=== DIGEST TRUNCATED — READ text_file ==="
+    return out
 
 
 def main() -> None:

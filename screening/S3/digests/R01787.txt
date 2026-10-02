@@ -59,7 +59,7 @@ resource, or a human
 === SECTION HEADINGS ===
 Abstract | Introduction | methods in both accuracy and detection power. | Method | evaluation tasks, where the result can only be pass or fail. | 2.3 Data Cleaning with Model Ensemble | Experiments | Dataset | Data Cleaning | Limitations and Conclusion | Method 1: Top-1 Disagreement (Sec. 2.3.1). | Method 2: High-Confidence Disagreement (Sec. 2.3.2). | Method 3: CLEANLAB-inspired Averaging (Sec. 2.3.3).
 
-=== BENCHMARK (22 sentences, first 12) ===
+=== BENCHMARK (first 12 of 22 sentences) ===
 - Leveraging multiple experts and their calibrated confidences, we design a simple yet effective data-cleaning method that balances precision and detection rate to identify mislabeled samples in ImageNet and Massive Multitask Language Understanding (MMLU) datasets.
 - On tasks spanning image classification (ImageNet-1K [23]), code generation (Mostly Basic Python Problems (MBPP) [2], and BigCodeBench [33]), reasoning and math task(ARC-Challenage [4], GSM8K [5]) , and knowledge-intensive QA (MMLU) [13], we show that this method achieves an effective balance of accuracy and efficiency.
 - We apply it to ImageNet-1K and MMLU test sets, and through large-scale manual verification on ImageNet, we show that it outperforms prior methods in both accuracy and detection power.
@@ -73,7 +73,13 @@ Abstract | Introduction | methods in both accuracy and detection power. | Method
 - Dataset ImageNet MMLU Validation ECE (↓) Test ECE (↓) Before After Before After 0.2617 0.1902 0.0271 0.0913 0.2624 0.1830 0.0296 0.0901 adopt equal-count binning to partition predictions, reporting bin-wise accuracy and confidence for both validation and test sets.
 - Specifically, we use calibrated confidence scores from LLaMA-8B-Instruct[7] and validate them on the MMLU benchmark.
 
-=== BASELINE (14 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
+- Similarly, on the MMLU dataset, pairing Qwen-32B with LLaMA-70B yields further performance gains as show in figure 3(f), demonstrating that calibrated confidence not only guides efficient routing but also facilitates effective collaboration between high-capacity models.
+- However, it is essential to consider the model predictions, as comparing the different labels is often critical for making an accurate judgment.
+- • Hierarchical/Aspectual Labels: The model prediction(s) and the GT label describe the image at different levels of specificity or from different perspectives, but both are technically correct (e.g., “off-road vehicle” vs.
+- This includes cases where the label is too broad (super-class) or too specific (sub-class) compared to the true category, as well as sibling-class mismatches within the same hierarchy.
+
+=== BASELINE (first 12 of 14 sentences) ===
 - We first highlight two key empirical observations: higher confidence corresponds to higher accuracy within a single model, and models calibrated on the validation set remain calibrated on a held-out test set.
 - We highlight two core observations about confidence and calibration: (1) For a single model, confidence functions defined as likelihoods from logits exhibit an approximate monotonic relation, where higher-confidence samples tend to have higher accuracy, even without calibration.
 - Since even calibrated single models may still err, we introduce an ensemble approach for data cleaning, where calibrated confidence provides a tunable trade-off between precision and detection rate.
@@ -87,16 +93,10 @@ Abstract | Introduction | methods in both accuracy and detection power. | Method
 - On language tasks, cascading performance is likewise substantially better than the random baseline, demonstrating the robustness and generalization ability of the CC method.
 - However, even at the most severe corruption level (severity = 5), the cascading performance remains well above the random baseline (0.5), demonstrating the robustness of the proposed cascading method.
 
-=== ARCHITECTURE (4 sentences, first 12) ===
-- Similarly, on the MMLU dataset, pairing Qwen-32B with LLaMA-70B yields further performance gains as show in figure 3(f), demonstrating that calibrated confidence not only guides efficient routing but also facilitates effective collaboration between high-capacity models.
-- However, it is essential to consider the model predictions, as comparing the different labels is often critical for making an accurate judgment.
-- • Hierarchical/Aspectual Labels: The model prediction(s) and the GT label describe the image at different levels of specificity or from different perspectives, but both are technically correct (e.g., “off-road vehicle” vs.
-- This includes cases where the label is too broad (super-class) or too specific (sub-class) compared to the true category, as well as sibling-class mismatches within the same hierarchy.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - Label: stopwatchTrue: digital watch Label: projectileTrue: warplane Label: water jugTrue: water bottle (2) Multi-Object: images containing multiple objects where only one was labeled, leading to incomplete annotations (e.g., “phone” without lamp, “screen” without desk, or “shovel” without the tent).
 
-=== COST (26 sentences, first 12) ===
+=== COST (first 12 of 26 sentences) ===
 - A promising approach is to use confidence, computed from the model’s internal signals, to reflect its ignorance.
 - Confidence, computed from intrinsic model signals, offers a promising path to estimate such ignorance.
 - For image classification model, 2 X is input image, Y is a class, z is logits over the label set Y; for language model, X is prompt, Y is a possible answer sequence and z is logits over sequence and token space.

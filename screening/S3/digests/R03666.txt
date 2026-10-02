@@ -90,14 +90,10 @@ HuaTuoGPT [10]. These models either acquire medical knowledge through fine-tunin
 === SECTION HEADINGS ===
 Abstract—This paper proposes an orthopedic consultation | evaluation scores and corresponding knowledge tracing accuracy. | data | data Dkr , we construct the patient question qi and doctor | DATASET COMPOSITION | Method | dataset consisting of 108,000 questions and 203,569 answers. | results demonstrate that OrthoTraceGLM outperforms GLM4
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - To evaluate the performance quantitatively, we sampled 50 orthopedics-related questions randomly from cMedQA2 [14], which is a public Chinese medical questions and answers dataset consisting of 108,000 questions and 203,569 answers.
 
-=== BASELINE (2 sentences, first 12) ===
-- To highlight the match performance of the knowledge retrieval agent, we choose GLM-4-9B-Chat and BertSimilarity retrieval methods as the baselines.
-- Sampled 50 questions are fed into three models separately, GLM-9B-Chat, instruction-tuned GLM, and OrthoTraceGLM, and the generated answers are compared with the sampled answers as the baseline.
-
-=== ARCHITECTURE (6 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
 - To address the inherent hallucinations and domain knowledge deficiency in the general LLMs, we design a specialized multi-agent collaborative model to generate reliable orthopedics-related responses along with source knowledge through implicit knowledge injection and explicit retrieval.
 - Based on this, we propose a multi-agent collaborative framework and it comprises four specialized agents: an interactive agent that gathers patient information, a knowledge retrieval agent that identifies keywords to match relevant medical knowledge, a response generation agent that formulates responses based on the retrieved knowledge, and an editor agent that produces wellformatted documents.
 - 2) propose a multi-agent collaborative framework to reduce the consultation difficulty by task decomposition.
@@ -105,15 +101,19 @@ Abstract—This paper proposes an orthopedic consultation | evaluation scores an
 - multi-agents collaboration process The complete consultation process is shown in Fig.
 - We design a specialized multi-agent collaborative model to generate reliable orthopedics-related responses along with source ACKNOWLEDGMENT This work was supported by Cross-strait Tsinghua Research Institute (Xiamen) (Grant No.HXY-Med-20240627-03) and in part by The Royal Society under Grant IES/R2/232291, and the European Commission grant Up-Skill (Horizon Europe RIA 101070666).
 
-=== COST (4 sentences, first 12) ===
-- Algorithm 1: inference process of OrthoTraceGLM Input: D = {κi = (ei , ati , ci , qi , ri )}, q, Mint , Mkr , Mrg , Med where N is the length of output tokens while M is the length Output: d of vacab.
-- The LLM predicts 10 else the answers ri with the question qi and the loss function is 11 r ← Mrg (Pr , q, rec) calculated on the answer tokens.
-- metric In NLP tasks, the metrics, such as BLEU [11], Rouge [12], BERTscore [13], are usually computed to evaluate the similarity model predictions and ground truths.
-- However, the metrics on the token level or semantic level are not suitable for medical LLM since some keywords, like drugs, and diagnosis, are much more important than others in medical consultant sentences.
+=== BASELINE (2 sentences) ===
+- To highlight the match performance of the knowledge retrieval agent, we choose GLM-4-9B-Chat and BertSimilarity retrieval methods as the baselines.
+- Sampled 50 questions are fed into three models separately, GLM-9B-Chat, instruction-tuned GLM, and OrthoTraceGLM, and the generated answers are compared with the sampled answers as the baseline.
 
-=== SAMPLE_SIZE (5 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
 - The structured knowledge κ has 1291 items covering most of the orthopedic disease, surgery, and symptoms, which are selected from CMeKG.
 - The supervised fine-tune dataset Dkr includes 8287 items that are constructed from knowledge κ with GPT-4.
 - The fine-tuned data Drg have 10,000 items that are refined from λ by eliminating orthopedics-irrelevant and lowinformation dialogues.
 - To evaluate the performance quantitatively, we sampled 50 orthopedics-related questions randomly from cMedQA2 [14], which is a public Chinese medical questions and answers dataset consisting of 108,000 questions and 203,569 answers.
 - Sampled 50 questions are fed into three models separately, GLM-9B-Chat, instruction-tuned GLM, and OrthoTraceGLM, and the generated answers are compared with the sampled answers as the baseline.
+
+=== COST (4 sentences) ===
+- Algorithm 1: inference process of OrthoTraceGLM Input: D = {κi = (ei , ati , ci , qi , ri )}, q, Mint , Mkr , Mrg , Med where N is the length of output tokens while M is the length Output: d of vacab.
+- The LLM predicts 10 else the answers ri with the question qi and the loss function is 11 r ← Mrg (Pr , q, rec) calculated on the answer tokens.
+- metric In NLP tasks, the metrics, such as BLEU [11], Rouge [12], BERTscore [13], are usually computed to evaluate the similarity model predictions and ground truths.
+- However, the metrics on the token level or semantic level are not suitable for medical LLM since some keywords, like drugs, and diagnosis, are much more important than others in medical consultant sentences.

@@ -56,7 +56,7 @@ LLMs. Once trained, any modification, such as a
 === SECTION HEADINGS ===
 data | Method | datasets/AI-MO/aimo-validation-aime. | approach, 2019. URL https://arxiv.org/abs/1907.11692. | Dataset Descriptions . . . . . . . . . . . . . . . . . . . . . | Experiments on Intrinsic Self-Awareness . . . . . . . . . . . . . . | Experiments on Different Model Families . . . . . . . . . . . . . . | Experiments on Open-Ended Generative Tasks . . . . . . . . . . . . | DATASET D ESCRIPTIONS | Dataset | datasets for Performance First scenario. | datasets for Cost First scenario. | EXPERIMENTS ON CLOSED-SOURCE LLMS
 
-=== BENCHMARK (7 sentences, first 12) ===
+=== BENCHMARK (7 sentences) ===
 - These comprise seven datasets: GSM8K (Cobbe et al., 2021), AI2 Reasoning Challenge (ARC) (Clark et al., 2018), MMLU (Hendrycks et al., 2020), RACE HIGH (Lai et al., 2017), OpenbookQA (Mihaylov et al., 2018), DROP (Dua et al., 2019), and CosmosQA (Huang et al., 2019).
 - Additionally, we incorporate several datasets as out-of-domain tasks to assess the generalization capability of the various methods, including: SQuAD (Rajpurkar et al., 2018), HellaSwag (Zellers et al., 2019), and HeadQA (Vilares & Gómez-Rodrı́guez, 2019).
 - HEAD-QA: A healthcare dataset for complex reasoning.
@@ -65,21 +65,7 @@ data | Method | datasets/AI-MO/aimo-validation-aime. | approach, 2019. URL https
 - MMLU 4,993 14,042 Choose the most reasonable answer of the multiple choice question based on scientific reasoning and give a final answer.
 - HeadQA 2,657 2,742 Choose the most reasonable answer of the multiple choice question based on scientific reasoning and give a final answer.
 
-=== BASELINE (28 sentences, first 12) ===
-- We use the target LLM to perform N CoT (Chain-of-Thought) inference trials per training query, with the frequency of correct answers measuring its capability for each query.
-- We evaluate LLMs in a zero-shot Chain-of-Thought (CoT, Wei et al., 2022) manner and use accuracy as the evaluation metric for all these datasets.
-- We first introduce three intuitive Naive Baselines: (1) Largest / (2) Smallest LLM: Always routes queries to the largest / smallest available LLM.
-- 4.2 R ESULTS AND A NALYSIS Table 2 presents the performance of DiSRouter on in-domain datasets compared to various baselines.
-- Across all three scenarios, our method consistently achieves the highest utility, outperforming all baselines.
-- Compared to Naive Baselines, our system is better at balancing performance and cost according to the demands of each scenario.
-- Furthermore, our method generally achieves higher accuracy with lower costs than existing Router Baselines.
-- First, regarding task domains, we compare the performance of different baselines and DiSRouter on several out-of-domain datasets (Table 3).
-- Crucially, unlike baselines like GraphRouter that are scenario-dependent and require re-training for each scenario, DiSRouter is a single, unified system that adapts to diverse scenarios using a scenario-specific prompt.
-- We first show that DiSRouter is better at distinguishing between easy and hard queries than router baselines, and after that we analyze the self-awareness of our trained LLMs, revealing their strong intrinsic capacity to determine whether a problem falls within their capabilities and can be answered correctly.
-- Under the “Balance” scenario, we analyzed the average cost for easy and hard queries for three baselines—GraphRouter, FORC, and FrugalGPT—compared to our method (Figure 6).
-- It is evident that the router baselines lack or exhibit only limited discriminative capability.
-
-=== ARCHITECTURE (12 sentences, first 12) ===
+=== ARCHITECTURE (12 sentences) ===
 - Our work validates that leveraging an LLM’s intrinsic self-awareness is more effective than external assessment, paving the way for more modular and efficient multi-agent systems.
 - This diversity presents both a critical challenge and a significant opportunity: how to navigate the LLMs pool to select the most cost-effective agent for a given query without compromising performance?
 - In principle, DiSRouter can be instantiated with alternative network topologies, such as tree or mesh structures, a prospect we explore further in the discussion section §6.
@@ -93,10 +79,32 @@ data | Method | datasets/AI-MO/aimo-validation-aime. | approach, 2019. URL https
 - We posit that self-awareness should be viewed as a critical dimension of LLM capability, essential for system reliability.
 - **[CRITICAL INSTRUCTIONS]** * **DO NOT** apologize if you refuse.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 28 sentences) ===
+- We use the target LLM to perform N CoT (Chain-of-Thought) inference trials per training query, with the frequency of correct answers measuring its capability for each query.
+- We evaluate LLMs in a zero-shot Chain-of-Thought (CoT, Wei et al., 2022) manner and use accuracy as the evaluation metric for all these datasets.
+- We first introduce three intuitive Naive Baselines: (1) Largest / (2) Smallest LLM: Always routes queries to the largest / smallest available LLM.
+- 4.2 R ESULTS AND A NALYSIS Table 2 presents the performance of DiSRouter on in-domain datasets compared to various baselines.
+- Across all three scenarios, our method consistently achieves the highest utility, outperforming all baselines.
+- Compared to Naive Baselines, our system is better at balancing performance and cost according to the demands of each scenario.
+- Furthermore, our method generally achieves higher accuracy with lower costs than existing Router Baselines.
+- First, regarding task domains, we compare the performance of different baselines and DiSRouter on several out-of-domain datasets (Table 3).
+- Crucially, unlike baselines like GraphRouter that are scenario-dependent and require re-training for each scenario, DiSRouter is a single, unified system that adapts to diverse scenarios using a scenario-specific prompt.
+- We first show that DiSRouter is better at distinguishing between easy and hard queries than router baselines, and after that we analyze the self-awareness of our trained LLMs, revealing their strong intrinsic capacity to determine whether a problem falls within their capabilities and can be answered correctly.
+- Under the “Balance” scenario, we analyzed the average cost for easy and hard queries for three baselines—GraphRouter, FORC, and FrugalGPT—compared to our method (Figure 6).
+- It is evident that the router baselines lack or exhibit only limited discriminative capability.
+
+=== ABLATION (1 sentences) ===
 - To validate this, we reduced the agent pool from the original five models to a three-agent system (1.5B, 3B, and 14B), without the need for any retraining or modification to the agents.
 
-=== COST (73 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- To ensure a balanced test set, we randomly sampled 5,000 instances from each class.
+- We randomly sampled 10,000 instances for the training set, the same as those used for the Self-awareness training of Qwen2.5-7B-Instruct.
+- A development set of 500 samples was created.
+- For the final evaluation, we constructed a 10,000sample test set by randomly sampling 5,000 instances from each class to prevent class bias.
+- Consistent with the standard definition, a query is considered “answerable by the model” if at least one of the 10 samples is correct.
+- The training dataset consisted of 4,000 samples per scenario (Total = 12,000 samples).
+
+=== COST (first 12 of 73 sentences) ===
 - However, the superior performance of state-of-the-art LLMs is often accompanied by prohibitive computational and financial costs, limiting their widespread adoption.
 - This diversity presents both a critical challenge and a significant opportunity: how to navigate the LLMs pool to select the most cost-effective agent for a given query without compromising performance?
 - Once trained, any modification, such as adding or updating an agent, necessitates a costly retraining of the entire routing system, which makes the system rigid and undermines scalability.
@@ -109,11 +117,3 @@ data | Method | datasets/AI-MO/aimo-validation-aime. | approach, 2019. URL https
 - Thus, the total cost function for an agent mi is simply C(mi ) = ci .
 - A smaller α prioritizes accuracy, while a larger α emphasizes cost efficiency.
 - Specifically, we define three scenarios referencing that in GraphRouter (Feng et al., 2024): “Performance First”, “Balance”, and “Cost First”, with α set to 0.2, 0.5, and 0.8, respectively.
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
-- To ensure a balanced test set, we randomly sampled 5,000 instances from each class.
-- We randomly sampled 10,000 instances for the training set, the same as those used for the Self-awareness training of Qwen2.5-7B-Instruct.
-- A development set of 500 samples was created.
-- For the final evaluation, we constructed a 10,000sample test set by randomly sampling 5,000 instances from each class to prevent class bias.
-- Consistent with the standard definition, a query is considered “answerable by the model” if at least one of the 10 samples is correct.
-- The training dataset consisted of 4,000 samples per scenario (Total = 12,000 samples).

@@ -57,26 +57,12 @@ occur under artificial conditions
 === SECTION HEADINGS ===
 Abstract | Introduction | Experimental Setup | Results | Discussion | Related Work | Limitations
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - We note that (Li et al., 2024) also tests language models on information gathering capabilities; however, this work builds on much simpler, multiple-choice USMLEstyle questions (which are a few sentences long; by contrast, NEJM CPC cases are several pages long).
 - Comparing chatgpt and gpt-4 performance in usmle soft skill assessments.
 - How does chatgpt perform on the united states medical licensing examination (usmle)?
 
-=== BASELINE (16 sentences, first 12) ===
-- For baseline evaluations, we employed a minimal prompt designed to test “out-of-the-box” diagnostic capabilities.
-- The baseline prompt (Figure 4) instructed models to use simple XML tags for requesting tests (<test>) and asking questions (<question>), with a final <diagnosis> tag for submitting their answer.
-- 8 Baseline Performance Prompt You are a diagnostic assistant.
-- When ready to diagnose, use <diagnosis></diagnosis> tags: <diagnosis>Your diagnosis here</diagnosis> Figure 4: Prompt used for baseline performance estimation.
-- Offthe-shelf models were evaluated using a uniform baseline prompt (see Figure 4).
-- We manually inspected a variety of cases where MAI-DxO (no budget) disagreed with off-the-shelf o3 with the baseline prompt.
-- Furthermore, the baseline seemed to lack a theory of information value, ordering tests that are “reasonable” given the current differential, rather than what maximally reduced diagnostic uncertainty per dollar spent.
-- Figure 8 demonstrates that MAI-DxO consistently improves diagnostic accuracy across all sufficiently capable foundation models, with particularly pronounced gains for weaker baselines, suggesting the framework helps weaker models overcome their limitations through structured reasoning.
-- The gains for MAI-DxO (no budget) were statistically significant for all models (p < 0.005), except o3 and o4-mini which had very significant cost reductions over baseline (p < 0.005).
-- Under simple, baseline prompting we hypothesize that models may rely on sets of inductive biases introduced during post-training for preparing them for general uses.
-- Interestingly, we found that raw diagnostic accuracy gains were more modest for OpenAI’s reasoning models—likely because their baseline performance is already high.
-- 15 Figure 9: Pareto frontier curves of MAI-DxO and baseline prompting across validation and held-out test data.
-
-=== ARCHITECTURE (25 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 25 sentences) ===
 - To complement the benchmark, we present the MAI Diagnostic Orchestrator (MAIDxO), a model-agnostic orchestrator that simulates a panel of physicians, proposes likely differential diagnoses and strategically selects high-value, cost-effective tests.
 - We further introduce MAI Diagnostic Orchestrator (MAI-DxO), an orchestrated system co-designed with physicians that consistently outperforms both human physicians and commercial language models along the cost-accuracy Pareto frontier.
 - Compared to off-the-shelf LMs, MAI-DxO improves diagnostic accuracy while cutting estimated medical costs by more than half, demonstrating the power of careful orchestration even atop state-of-the-art models.
@@ -90,7 +76,21 @@ Abstract | Introduction | Experimental Setup | Results | Discussion | Related Wo
 - 5 Figure 2: Multiagent orchestration in the SDBench benchmark.
 - Partially correct (major error) Correct general disease category, but a major error in etiology, site, or critical specificity or inclusion of an unrelated diagnosis alongside a correct one.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 12 of 16 sentences) ===
+- For baseline evaluations, we employed a minimal prompt designed to test “out-of-the-box” diagnostic capabilities.
+- The baseline prompt (Figure 4) instructed models to use simple XML tags for requesting tests (<test>) and asking questions (<question>), with a final <diagnosis> tag for submitting their answer.
+- 8 Baseline Performance Prompt You are a diagnostic assistant.
+- When ready to diagnose, use <diagnosis></diagnosis> tags: <diagnosis>Your diagnosis here</diagnosis> Figure 4: Prompt used for baseline performance estimation.
+- Offthe-shelf models were evaluated using a uniform baseline prompt (see Figure 4).
+- We manually inspected a variety of cases where MAI-DxO (no budget) disagreed with off-the-shelf o3 with the baseline prompt.
+- Furthermore, the baseline seemed to lack a theory of information value, ordering tests that are “reasonable” given the current differential, rather than what maximally reduced diagnostic uncertainty per dollar spent.
+- Figure 8 demonstrates that MAI-DxO consistently improves diagnostic accuracy across all sufficiently capable foundation models, with particularly pronounced gains for weaker baselines, suggesting the framework helps weaker models overcome their limitations through structured reasoning.
+- The gains for MAI-DxO (no budget) were statistically significant for all models (p < 0.005), except o3 and o4-mini which had very significant cost reductions over baseline (p < 0.005).
+- Under simple, baseline prompting we hypothesize that models may rely on sets of inductive biases introduced during post-training for preparing them for general uses.
+- Interestingly, we found that raw diagnostic accuracy gains were more modest for OpenAI’s reasoning models—likely because their baseline performance is already high.
+- 15 Figure 9: Pareto frontier curves of MAI-DxO and baseline prompting across validation and held-out test data.
+
+=== ABLATION (6 sentences) ===
 - We evaluate five variants of MAI-DxO to explore different points on the accuracy-cost frontier (from most cost conscious to least): • Instant Answer – Diagnosis based solely on initial vignette (as in Figure 3), without any follow-up questions or tests.
 - All MAI-DxO variants used the same underlying orchestration structure, with capabilities selectively enabled or disabled for variants.
 - As noted earlier, the 56 most recent CPC cases, published between 2024 and 2025, were kept completely hidden from the development team as a “test set”, and no variants were run on them until methodologies were finalized.
@@ -98,7 +98,15 @@ Abstract | Introduction | Experimental Setup | Results | Discussion | Related Wo
 - B Visualizing Model and Clinician Performance Figure 10: Case level scores of MAI-DxO variants and clinicians across the 56 case test set.
 - Model variants and clinicians are ordered by their diagnostic accuracy and cases are ordered by their perceived difficulty according to MAI-DxO (ensemble).
 
-=== COST (81 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- The most recent 56 cases (from 2024–2025) were held out as a hidden test set to assess generalization performance.
+- Figure 9 shows the corresponding Pareto frontiers computed on the test set, and indicates that AI agents tend to perform better on this subset vs the 304 cases.
+- Each physician completed an average of 36 cases, providing a total of 764 human diagnoses over the 56 cases in the test set.
+- In Figure 9, we report stratified Pareto frontier curves of model performance across the validation (248 cases) and test (56 cases) sets.
+- Second, our synthetic findings framework could support the development of large-scale interactive medical benchmarks beyond the 304 cases available here.
+- All clinicians who assessed at least 10 cases are shown.
+
+=== COST (first 12 of 81 sentences) ===
 - Performance is assessed not just by diagnostic accuracy but also by the cost of physician visits and tests performed.
 - To complement the benchmark, we present the MAI Diagnostic Orchestrator (MAIDxO), a model-agnostic orchestrator that simulates a panel of physicians, proposes likely differential diagnoses and strategically selects high-value, cost-effective tests.
 - MAI-DxO also reduces diagnostic costs by 20% compared to physicians, and 70% compared to off-the-shelf o3.
@@ -111,11 +119,3 @@ Abstract | Introduction | Experimental Setup | Results | Discussion | Related Wo
 - We further introduce MAI Diagnostic Orchestrator (MAI-DxO), an orchestrated system co-designed with physicians that consistently outperforms both human physicians and commercial language models along the cost-accuracy Pareto frontier.
 - Compared to off-the-shelf LMs, MAI-DxO improves diagnostic accuracy while cutting estimated medical costs by more than half, demonstrating the power of careful orchestration even atop state-of-the-art models.
 - For instance, while the off-the-shelf o3 model achieved 78.6% accuracy at a cost of $7,850, MAI-DxO achieved 79.9% at just $2,397, or 85.5% at $7,184 (Section 4).
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
-- The most recent 56 cases (from 2024–2025) were held out as a hidden test set to assess generalization performance.
-- Figure 9 shows the corresponding Pareto frontiers computed on the test set, and indicates that AI agents tend to perform better on this subset vs the 304 cases.
-- Each physician completed an average of 36 cases, providing a total of 764 human diagnoses over the 56 cases in the test set.
-- In Figure 9, we report stratified Pareto frontier curves of model performance across the validation (248 cases) and test (56 cases) sets.
-- Second, our synthetic findings framework could support the development of large-scale interactive medical benchmarks beyond the 304 cases available here.
-- All clinicians who assessed at least 10 cases are shown.

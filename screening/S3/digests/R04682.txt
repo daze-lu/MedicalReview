@@ -58,7 +58,7 @@ Prior work addresses this mismatch in two ways. Key-value (KV)-cache transfer me
 === SECTION HEADINGS ===
 Abstract | Introduction | Related work | Method | Experimental setup | Results | Ablation study | Conclusion | Methods in Natural Language Processing, pp. 17889–17904, 2024. | Dataset descriptions | Evaluation protocol
 
-=== BENCHMARK (10 sentences, first 12) ===
+=== BENCHMARK (10 sentences) ===
 - We use eight benchmarks from three task categories: mathematical reasoning (GSM8K (Cobbe et al., 2021), AIME24 (Maxwell-Jia, 2024), and AIME25 (Zhang & Math-AI, 2025)), question answering (GPQA-Diamond (Rein et al., 2024), ARC-Challenge (Clark et al., 2018), and MedQA (Jin et al., 2021)), and code generation (MBPP+ and HumanEval+ (Liu et al., 2023)).
 - StateBridge helps most on the more challenging benchmarks, including MedQA, GPQA, AIME24/25, and the code generation tasks.
 - 7 Published as a conference paper at COLM 2026 ARC-C MedQA GSM8K MBPP+ HE+ Avg.
@@ -70,18 +70,7 @@ Abstract | Introduction | Related work | Method | Experimental setup | Results |
 - Multiple-choice QA (GPQA-Diamond, MedQA, ARC-Challenge).
 - 16 Published as a conference paper at COLM 2026 StateBridge Prompts for Multiple-Choice Tasks (ARC-C / GPQA / MedQA) System Prompt for All Agents: You are Qwen/Olmo.
 
-=== BASELINE (9 sentences, first 12) ===
-- StateBridge achieves the best or tied-best score on 22 out of 26 model–task pairs, consistently outperforming the strongest baseline.1 1 Introduction Modern Multi-Agent (MA) systems consist of Large Language Model (LLM) agents that collaborate for tackling complex tasks requiring planning, critique, and verification (Wu et al., 2024; Li et al., 2023).
-- (3) Across four models from two families, StateBridge outperforms both existing text-based and KV-cache transfer baselines.
-- For models like Qwen3 (Yang et al., 2025) that generate intermediate reasoning (e.g., chain-of-thought delimited by ⟨think⟩ and ⟨/think⟩ tokens before the response), we discard hidden states from this section and retain the segment intended for the receiver.
-- We compare StateBridge against three baselines: (i) Single, standard single-agent generation; (ii) TextMAS, text-based sequential communication (Zhang et al., 2024); and (iii) LatentMAS (Zou et al., 2026), which injects the sender’s KV cache into the receiver.
-- StateBridge achieves the best average score in all four model settings, improving over the best baseline by 2.4 to 2.9 points.
-- the best baseline (green = gain, red = loss).
-- On GSM8K for Qwen3 models, StateBridge trails the best baseline, likely because continuous prefixes affect output formatting under exact-match evaluation (Li & Liang, 2021; Tam et al., 2024).
-- Across four model settings and eight benchmarks, StateBridge consistently outperforms both text-based and KV-cache baselines.
-- Each problem must be decomposed into structured arithmetic steps, making it a standard testbed for chain-of-thought reasoning.
-
-=== ARCHITECTURE (29 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 29 sentences) ===
 - StateBridge achieves the best or tied-best score on 22 out of 26 model–task pairs, consistently outperforming the strongest baseline.1 1 Introduction Modern Multi-Agent (MA) systems consist of Large Language Model (LLM) agents that collaborate for tackling complex tasks requiring planning, critique, and verification (Wu et al., 2024; Li et al., 2023).
 - LLM MA systems extend classical multi-agent coordination (Park et al., 2023; Yang et al., 2024) to modern language model settings, enabling autonomous agents to collaborate on reasoning, planning, and problem-solving (Tao et al., 2024; Wang et al., 2025; Zhao et al., 2025; Fang et al., 2025).
 - 3.2 Message extraction In autoregressive models, subsequent hidden states aggregate information from the preceding context.
@@ -95,7 +84,18 @@ Abstract | Introduction | Related work | Method | Experimental setup | Results |
 - Large language model based multi-agents: A survey of progress and challenges.
 - Encouraging divergent thinking in large language models through multi-agent debate.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (9 sentences) ===
+- StateBridge achieves the best or tied-best score on 22 out of 26 model–task pairs, consistently outperforming the strongest baseline.1 1 Introduction Modern Multi-Agent (MA) systems consist of Large Language Model (LLM) agents that collaborate for tackling complex tasks requiring planning, critique, and verification (Wu et al., 2024; Li et al., 2023).
+- (3) Across four models from two families, StateBridge outperforms both existing text-based and KV-cache transfer baselines.
+- For models like Qwen3 (Yang et al., 2025) that generate intermediate reasoning (e.g., chain-of-thought delimited by ⟨think⟩ and ⟨/think⟩ tokens before the response), we discard hidden states from this section and retain the segment intended for the receiver.
+- We compare StateBridge against three baselines: (i) Single, standard single-agent generation; (ii) TextMAS, text-based sequential communication (Zhang et al., 2024); and (iii) LatentMAS (Zou et al., 2026), which injects the sender’s KV cache into the receiver.
+- StateBridge achieves the best average score in all four model settings, improving over the best baseline by 2.4 to 2.9 points.
+- the best baseline (green = gain, red = loss).
+- On GSM8K for Qwen3 models, StateBridge trails the best baseline, likely because continuous prefixes affect output formatting under exact-match evaluation (Li & Liang, 2021; Tam et al., 2024).
+- Across four model settings and eight benchmarks, StateBridge consistently outperforms both text-based and KV-cache baselines.
+- Each problem must be decomposed into structured arithmetic steps, making it a standard testbed for chain-of-thought reasoning.
+
+=== ABLATION (8 sentences) ===
 - Ablations confirm that each component contributes, with geometry preservation providing the largest effect.
 - interface transforms message hidden We first remove the global offset of each set by cen- states S into the aligned prefix S̄ for receiver using reference embeddings tering: R.
 - Centering and whitening together remove the global offset and equalize the principal directions.
@@ -105,7 +105,7 @@ Abstract | Introduction | Related work | Method | Experimental setup | Results |
 - Together with the ablations and case study, these results point to a key insight.
 - The combination of Propositions A.1 and A.3 provides a geometric rationale for the ablation results in Section 6: ridge regression distorts the pairwise structure of the sender’s representation during alignment, while the orthogonal Procrustes step preserves it.
 
-=== COST (49 sentences, first 12) ===
+=== COST (first 12 of 49 sentences) ===
 - Converting the sender’s continuous hidden states into discrete tokens discards information that token identities alone cannot capture.
 - The sender must transform its continuous internal state into tokens before transmission.
 - This compression discards continuous information from the latent representation that discrete tokens alone do not capture (Zou et al., 2026; Du et al., 2026), impairing inter-agent coordination (Cemri et al., 2025).

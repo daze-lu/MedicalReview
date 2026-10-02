@@ -46,13 +46,7 @@ congll18@mails.jlu.ed
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | data into actionable and explainable diagnostic insights. | 2. Related Work | framework that dynamically emulates hepatology MDT | 3. Methodology | 4. Experiments | Data and code availability | 6. Conclusion
 
-=== BASELINE (4 sentences, first 12) ===
-- Early multiagent frameworks established role-based clinical collaboration through zero-shot role playing [11], argumentation-driven explainability [18], or simulated clinical environments [15, 30].
-- Analysis We compare MedCoRAG against a comprehensive set of baselines spanning model scale and reasoning architecture, all evaluated on the same test set using identical clinical narratives.
-- Evaluated on real-world hepatic cases from MIMIC-IV, MedCoRAG outperforms a wide range of baselines, demonstrating superior diagnostic performance and reasoning explainability.
-- Gerstein, Medagents: Large language models as collaborators for zero-shot medical reasoning, in: Findings of the Association for Computational Linguistics: ACL 2024, 2024, pp.
-
-=== ARCHITECTURE (45 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 45 sentences) ===
 - Recent efforts have leveraged large language models (LLMs), retrieval-augmented generation (RAG), and multi-agent collaboration.
 - To address this, we propose MedCoRAG (i.e., Medical Collaborative RAG), an end-to-end framework that generates diagnostic hypotheses from standardized abnormal findings and constructs a patient-specific evidence package by jointly retrieving and pruning UMLS knowledge graph paths and clinical guidelines.
 - It then performs Multi-Agent Collaborative Reasoning: a Router Agent dynamically dispatches Specialist Agents based on case complexity; these agents iteratively reason over the evidence and trigger targeted re-retrievals when needed, while a Generalist Agent synthesizes all deliberations into a traceable consensus diagnosis that emulates multidisciplinary consultation.
@@ -64,14 +58,19 @@ Abstract | 1. Introduction | data into actionable and explainable diagnostic ins
 - In complex cases, the system dynamically dispatches relevant specialist agents such as Hepatology or Oncology based on clinical context; these specialists perform iterative reasoning over the evidence package and trigger targeted retrievals whenever current evidence is insufficient.
 - The Generalist Agent ultimately produces a single, traceable consensus diagnosis through holistic adjudication of all specialist inputs, deliberation history, and unresolved uncertainties.
 - To summarize, our contributions are as follows: Multi-Agent Systems for Clinical Collaboration.
-- Early multiagent frameworks established role-based clinical collaboration through zero-shot role playing [11], argumentation-driven explainability [18], or simulated clinical environments [15, 30].
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (4 sentences) ===
+- Early multiagent frameworks established role-based clinical collaboration through zero-shot role playing [11], argumentation-driven explainability [18], or simulated clinical environments [15, 30].
+- Analysis We compare MedCoRAG against a comprehensive set of baselines spanning model scale and reasoning architecture, all evaluated on the same test set using identical clinical narratives.
+- Evaluated on real-world hepatic cases from MIMIC-IV, MedCoRAG outperforms a wide range of baselines, demonstrating superior diagnostic performance and reasoning explainability.
+- Gerstein, Medagents: Large language models as collaborators for zero-shot medical reasoning, in: Findings of the Association for Computational Linguistics: ACL 2024, 2024, pp.
+
+=== ABLATION (3 sentences) ===
 - Notably, disabling multi-agent deliberation (w/o MA) reduces F1 by 9.42 points compared to the full model, indicating that agent interaction plays a critical role in refining diagnostic hypotheses.
 - Similarly, omitting clinical guides (w/o CG) or the knowledge graph (w/o KG) results in F1 scores below 74, suggesting that structured external evidence is essential for accurate reasoning.
 - The relatively stronger performance of w/o TD (F1: 74.48) implies that while teacher-guided distillation further enhances performance, the core gains stem from the integration of authoritative knowledge and collaborative agent 5.3.
 
-=== COST (6 sentences, first 12) ===
+=== COST (6 sentences) ===
 - In the first stage, a bi-encoder computes dense embeddings for queries and guideline segments, and uses cosine similarity to retrieve the Top-K most relevant segments (K = 8).
 - The calibrated confidence score s(t) i , which quantifies diagnostic plausibility, is computed as: s(t) i =  1 X (i) I oa = S , |Ai | a∈A 4.
 - The student model is fine-tuned via supervised learning with LoRA [54] for three epochs, using a cosine-decayed learning rate initialized at 5 × 10−5 , an effective batch size of 8 via gradient accumulation, and a maximum sequence length of 11,000 tokens, all in bf16 precision on a single A800 GPU.

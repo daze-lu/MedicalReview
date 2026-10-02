@@ -54,7 +54,7 @@ begun to explore adaptive te
 === SECTION HEADINGS ===
 Abstract | Introduction | Methodology | Experiment I: Code Generation (MBPP) | Experiment II: Mathematical Reasoning (GSM8K/MMLU) | Related Work | Discussion & Conclusion
 
-=== BENCHMARK (7 sentences, first 12) ===
+=== BENCHMARK (7 sentences) ===
 - On the GSM8K/MMLU mathematical reasoning benchmark, the system nearly matches the Oracle baseline of 68.1% accuracy at the near break-even operating point, and achieves 42.9% compute savings in economy mode with a modest accuracy trade-off (63.2%).
 - The framework adapts its behavior to task difficulty: enabling substantial cost savings on benchmarks where SLMs are strong (up to 42.9% on GSM8K/MMLU) while preserving Oracle-level accuracy on difficult out-of-distribution benchmarks (MATH 500, HumanEval).
 - 3.2 Experiment II: Mathematical Reasoning (GSM8K/MMLU) For convergent mathematical tasks, we deployed the Anytime Router (XGBoost), utilizing intrinsic token log-probabilities (avg_logprob, min_prob) as the primary routing signal.
@@ -63,7 +63,19 @@ Abstract | Introduction | Methodology | Experiment I: Code Generation (MBPP) | E
 - MBPP (Code) HumanEval (Code, OOD) GSM8K/MMLU (Math) MATH 500 (Math, OOD) 0.558 0.561 0.271 0.110 0.379 0.696 0.632 0.145 0.690 0.804 0.768 0.582 +0.311 +0.109 +0.137 +0.436 +17.3% +6.1% +3.7% +4.8% ✓ ✓ ✓ ✓ The table reveals how router quality and task difficulty interact.
 - Empirically, the framework demonstrates dynamic range across task difficulty: the Consensus Router achieves 81.6% bug recall on MBPP and transfers zero-shot to HumanEval with 62.7% cost savings; the Anytime Router nearly matches the 68.1% Oracle baseline on GSM8K/MMLU with up to 42.9% compute savings in economy mode, and transfers to MATH 500, preserving the 58.0% accuracy ceiling.
 
-=== BASELINE (17 sentences, first 12) ===
+=== ARCHITECTURE (10 sentences) ===
+- In this work, we formalize this connection and propose “Pyramid MoA”, a hierarchical Mixture-of-Agents architecture governed by a decision-theoretic router that dynamically escalates queries only when necessary.
+- On the MBPP code generation benchmark, the Consensus Router intercepts 81.6% of bugs.
+- We further reveal a context-conditioned anchoring effect in hierarchical MoA, consistent across four benchmarks and two task domains: passing incorrect SLM reasoning to the Oracle degrades its accuracy by 14.9 to 18.0 percentage points, validating the routing-based design as a necessary safeguard.
+- Feature importance analysis (Figure 2b) validates the “Consensus” hypothesis: Self-Reported Confidence was the least predictive feature, while Output Length Variance and Semantic Agreement were dominant predictors.
+- 3.1.1 Zero-Shot Transfer: HumanEval To test generalizability, we applied the MBPP-trained Consensus Router zero-shot to the HumanEval benchmark.
+- On HumanEval, the MBPP-trained router transfers zero-shot with a +10.9pp gap, demonstrating that the learned consensus signal generalizes across code generation tasks.
+- 3.4 Context-Aware Escalation: Anchoring in Hierarchical MoA The current framework employs routing-based mixture: the Oracle generates its answer independently without access to Layer 1 outputs.
+- Mixture-of-Agents (MoA): Collaborative layers of LLMs can outperform individual state-of-the-art models [4].
+- 5 Discussion & Conclusion We presented Pyramid MoA, a framework that bridges classical anytime computation theory and modern multi-model LLM inference.
+- Empirically, the framework demonstrates dynamic range across task difficulty: the Consensus Router achieves 81.6% bug recall on MBPP and transfers zero-shot to HumanEval with 62.7% cost savings; the Anytime Router nearly matches the 68.1% Oracle baseline on GSM8K/MMLU with up to 42.9% compute savings in economy mode, and transfers to MATH 500, preserving the 58.0% accuracy ceiling.
+
+=== BASELINE (first 12 of 17 sentences) ===
 - On the GSM8K/MMLU mathematical reasoning benchmark, the system nearly matches the Oracle baseline of 68.1% accuracy at the near break-even operating point, and achieves 42.9% compute savings in economy mode with a modest accuracy trade-off (63.2%).
 - Crucially, the router transfers zero-shot to unseen benchmarks: on HumanEval it matches the Oracle baseline of 81.1% accuracy, and achieves 62.7% cost savings in economy mode (73.2% accuracy).
 - Recent Mixture-of-Agents (MoA) approaches [4] demonstrate that layering multiple models—leveraging the principle that an ensemble of weaker learners can outperform any individual model—produces stronger outputs than single-model inference.
@@ -77,22 +89,13 @@ Abstract | Introduction | Methodology | Experiment I: Code Generation (MBPP) | E
 - On HumanEval, the MBPP-trained router transfers zero-shot with a +10.9pp gap, demonstrating that the learned consensus signal generalizes across code generation tasks.
 - We evaluate this across four benchmarks by providing the Oracle with all available Layer 1 outputs (chain-of-thought and final answers from up to three SLMs) alongside the original query, with instructions to review, reconcile, and correct the candidates.
 
-=== ARCHITECTURE (10 sentences, first 12) ===
-- In this work, we formalize this connection and propose “Pyramid MoA”, a hierarchical Mixture-of-Agents architecture governed by a decision-theoretic router that dynamically escalates queries only when necessary.
-- On the MBPP code generation benchmark, the Consensus Router intercepts 81.6% of bugs.
-- We further reveal a context-conditioned anchoring effect in hierarchical MoA, consistent across four benchmarks and two task domains: passing incorrect SLM reasoning to the Oracle degrades its accuracy by 14.9 to 18.0 percentage points, validating the routing-based design as a necessary safeguard.
-- Feature importance analysis (Figure 2b) validates the “Consensus” hypothesis: Self-Reported Confidence was the least predictive feature, while Output Length Variance and Semantic Agreement were dominant predictors.
-- 3.1.1 Zero-Shot Transfer: HumanEval To test generalizability, we applied the MBPP-trained Consensus Router zero-shot to the HumanEval benchmark.
-- On HumanEval, the MBPP-trained router transfers zero-shot with a +10.9pp gap, demonstrating that the learned consensus signal generalizes across code generation tasks.
-- 3.4 Context-Aware Escalation: Anchoring in Hierarchical MoA The current framework employs routing-based mixture: the Oracle generates its answer independently without access to Layer 1 outputs.
-- Mixture-of-Agents (MoA): Collaborative layers of LLMs can outperform individual state-of-the-art models [4].
-- 5 Discussion & Conclusion We presented Pyramid MoA, a framework that bridges classical anytime computation theory and modern multi-model LLM inference.
-- Empirically, the framework demonstrates dynamic range across task difficulty: the Consensus Router achieves 81.6% bug recall on MBPP and transfers zero-shot to HumanEval with 62.7% cost savings; the Anytime Router nearly matches the 68.1% Oracle baseline on GSM8K/MMLU with up to 42.9% compute savings in economy mode, and transfers to MATH 500, preserving the 58.0% accuracy ceiling.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - The LLM routing community has been independently reinventing these concepts—early exit strategies, cascade thresholds, confidence-based routing [8, 11, 9]—without the formal toolkit to analyze them.
 
-=== COST (34 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- On the MBPP holdout set (N = 156, threshold t = 0.4), the router achieved a Recall of 81.6%, intercepting 62 out of 76 erroneous code snippets (Figure 2a).
+
+=== COST (first 12 of 34 sentences) ===
 - Pyramid MoA: A Probabilistic Framework for Cost-Optimized Anytime Inference Arindam Khaled Independent Researcher arindamkhaled@gmail.com arXiv:2602.19509v3 [cs.CL] 12 Apr 2026 April 12, 2026 Abstract Large Language Models (LLMs) face a persistent trade-off between inference cost and reasoning capability.
 - Smaller, cost-effective models often struggle with complex tasks.
 - On the GSM8K/MMLU mathematical reasoning benchmark, the system nearly matches the Oracle baseline of 68.1% accuracy at the near break-even operating point, and achieves 42.9% compute savings in economy mode with a modest accuracy trade-off (63.2%).
@@ -105,6 +108,3 @@ Abstract | Introduction | Methodology | Experiment I: Code Generation (MBPP) | E
 - This property is formalized through a performance profile—a mapping from computation time to solution quality—and a monitoring problem—determining when the marginal gain from further computation no longer justifies its cost [3].
 - Layer 1 (The Crowd): An ensemble of cost-effective models: Llama-3.1-8B-Instruct, Qwen2.57B-Instruct, and Gemma-2-9B.
 - The ensemble’s collective signal is used to calibrate the escalation decision rather than to generate the output token sequence.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- On the MBPP holdout set (N = 156, threshold t = 0.4), the router achieved a Recall of 81.6%, intercepting 62 out of 76 erroneous code snippets (Figure 2a).

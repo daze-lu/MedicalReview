@@ -45,7 +45,7 @@ lies in the complexity of decision m
 === SECTION HEADINGS ===
 ABSTRACT | 1 Introduction | 2 Results | limitations of outcome-supervised baselines. | Data Efficiency. | 3 Discussion | dataset splits. | 4.8 Data and Code availability | evaluations, and applications. arXiv preprint arXiv:2510.16724 (2025).
 
-=== BENCHMARK (20 sentences, first 12) ===
+=== BENCHMARK (first 12 of 20 sentences) ===
 - We evaluate our approach on four knowledge-intensive benchmarks: HotpotQA39 , 2WikiMultihopQA40 , Bamboogle15 , and MedQA41 .
 - For the first three, we report Exact Match (EM) and F1, and for MedQA, we report accuracy.
 - Unless otherwise noted, process-reward data for actor and critic training consists of 1,000 questions sampled from HotpotQA or MedQA.
@@ -59,21 +59,7 @@ ABSTRACT | 1 Introduction | 2 Results | limitations of outcome-supervised baseli
 - Beyond this range, returns diminish and, in some cases such as MedQA, performance declines.
 - General-domain tasks (HotpotQA, 2WikiMultihopQA, Bamboogle) show performance gains over the ZSL baseline (dashed line) with as few as 250 samples, while the medical-domain task (MedQA) requires larger datasets to converge.
 
-=== BASELINE (35 sentences, first 12) ===
-- Re2 Search++ surpasses robust outcome-supervised baselines33, 34 , especially in out-of-domain evaluations.
-- This modularity allows us to isolate the contributions of each component and move beyond the limitations of outcome-supervised baselines.
-- CoT Answer: no outcome reward = 1.0 Search-o1 Re Search Parameter Optimization Action Evaluation + Zero-Shot Learning Supervised Fine-Tuning Inference with Critic Direct Preference Optimization Proximal Policy Optimization Inference without Critic Figure 1.
-- 2d show that Re2 Search, represented by the red contour, consistently achieves the highest performance compared to five baselines.
-- This dominance is observed across all training regimes, from Zero-Shot Learning (ZSL) to Proximal Policy Optimization (PPO), indicating that the Reasoning Reflection module provides a robust inductive bias that persists even after extensive parameter optimization.
-- We compare Zero-Shot Learning (ZSL) with three optimization regimes: Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Proximal Policy Optimization (PPO), as illustrated in Fig.
-- 3b, process supervision consistently improves performance over zero-shot baselines.
-- For single-step agents such as Direct, CoT, and standard RAG, SFT is sufficient to reach peak performance, and DPO or PPO provide little additional benefit.
-- DPO in particular yields the largest improvements for Re2 Search, increasing F1 scores by an average of 3.92% over baselines.
-- Agents trained with process supervision generate a higher volume of targeted queries during inference compared to their zero-shot counterparts, as shown in Fig.
-- On general-domain benchmarks, critic guidance improves F1 scores for reasoning-enhanced architectures such as CoT, RAG, ReAct, Search-o1, and Re2 Search, as shown in Fig.
-- In contrast, simple Direct prompting does not benefit from this intervention.
-
-=== ARCHITECTURE (51 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 51 sentences) ===
 - With RAG-Gym, we systematically investigate architecture design, parameter optimization, and action evaluation, identifying reasoning reflection as a critical capability for search agents.
 - Performance gains are driven primarily by higher-quality search queries rather than answer optimization alone, and the learned search critics transfer across models, including proprietary LLMs.
 - We also find that the search heuristics learned through process supervision transfer well, enabling critics trained on open-source trajectories to guide proprietary models effectively.
@@ -87,7 +73,32 @@ ABSTRACT | 1 Introduction | 2 Results | limitations of outcome-supervised baseli
 - 4d, we deploy a critic trained solely on trajectories from Llama-3.1-8B to guide both a DPO-tuned Llama-3.1-8B actor and a distinct GPT-4o-mini actor.
 - The Llama-trained critic improves the performance of the proprietary GPT-4o-mini model, for example increasing MedQA accuracy from 76.8% to 78.1%.
 
-=== COST (15 sentences, first 12) ===
+=== BASELINE (first 12 of 35 sentences) ===
+- Re2 Search++ surpasses robust outcome-supervised baselines33, 34 , especially in out-of-domain evaluations.
+- This modularity allows us to isolate the contributions of each component and move beyond the limitations of outcome-supervised baselines.
+- CoT Answer: no outcome reward = 1.0 Search-o1 Re Search Parameter Optimization Action Evaluation + Zero-Shot Learning Supervised Fine-Tuning Inference with Critic Direct Preference Optimization Proximal Policy Optimization Inference without Critic Figure 1.
+- 2d show that Re2 Search, represented by the red contour, consistently achieves the highest performance compared to five baselines.
+- This dominance is observed across all training regimes, from Zero-Shot Learning (ZSL) to Proximal Policy Optimization (PPO), indicating that the Reasoning Reflection module provides a robust inductive bias that persists even after extensive parameter optimization.
+- We compare Zero-Shot Learning (ZSL) with three optimization regimes: Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Proximal Policy Optimization (PPO), as illustrated in Fig.
+- 3b, process supervision consistently improves performance over zero-shot baselines.
+- For single-step agents such as Direct, CoT, and standard RAG, SFT is sufficient to reach peak performance, and DPO or PPO provide little additional benefit.
+- DPO in particular yields the largest improvements for Re2 Search, increasing F1 scores by an average of 3.92% over baselines.
+- Agents trained with process supervision generate a higher volume of targeted queries during inference compared to their zero-shot counterparts, as shown in Fig.
+- On general-domain benchmarks, critic guidance improves F1 scores for reasoning-enhanced architectures such as CoT, RAG, ReAct, Search-o1, and Re2 Search, as shown in Fig.
+- In contrast, simple Direct prompting does not benefit from this intervention.
+
+=== SAMPLE_SIZE (9 sentences) ===
+- Unless otherwise noted, process-reward data for actor and critic training consists of 1,000 questions sampled from HotpotQA or MedQA.
+- Substantial F1 improvements over the Zero-Shot Learning (ZSL) baseline are achieved with as few as 250 samples.
+- Performance at 250 samples initially falls below the baseline, then recovers and peaks at 1,000 samples.
+- 6f, increasing the candidate pool size N leads to consistent performance gains up to a saturation point, typically between N = 15 and N = 20.
+- For example, accuracy drops from 72.8% at N = 15 to 71.2% at N = 20.
+- General-domain tasks (HotpotQA, 2WikiMultihopQA, Bamboogle) show performance gains over the ZSL baseline (dashed line) with as few as 250 samples, while the medical-domain task (MedQA) requires larger datasets to converge.
+- 2WikiMultihopQA contains multi-hop questions with systematically curated reasoning chains, and we evaluate on the last 1,000 questions from the development set.
+- For process supervision, we sample 1,000 questions from the MedQA training set to construct process-reward trajectories, mirroring the approach used for HotpotQA.
+- If it is a final answer, the episode terminates Unless otherwise specified, we use N = 10 samples per step.
+
+=== COST (first 12 of 15 sentences) ===
 - 2 Results 2.1 A framework for supervising the search process We conceptualize agentic search as a high-level Markov Decision Process (MDP) rather than a standard token-by-token generation task.
 - Macro averages are computed by treating accuracy as EM and F1 in the multi-choice setting.
 - Such transferability suggests a cost-effective deployment paradigm in which lightweight, open-source critics can govern the reasoning processes of larger, black-box systems without requiring access to their internal weights.
@@ -100,14 +111,3 @@ ABSTRACT | 1 Introduction | 2 Results | limitations of outcome-supervised baseli
 - In addition, critic-guided Best-of-N inference increases computational cost, although moderate candidate pool sizes provide a favorable trade-off between accuracy and efficiency.
 - For HotpotQA, 2WikiMultihopQA, and Bamboogle, we report Exact Match (EM) and token-level F1.
 - At inference time, when critic guidance is enabled, we use a Best-of-N strategy.
-
-=== SAMPLE_SIZE (9 sentences, first 12) ===
-- Unless otherwise noted, process-reward data for actor and critic training consists of 1,000 questions sampled from HotpotQA or MedQA.
-- Substantial F1 improvements over the Zero-Shot Learning (ZSL) baseline are achieved with as few as 250 samples.
-- Performance at 250 samples initially falls below the baseline, then recovers and peaks at 1,000 samples.
-- 6f, increasing the candidate pool size N leads to consistent performance gains up to a saturation point, typically between N = 15 and N = 20.
-- For example, accuracy drops from 72.8% at N = 15 to 71.2% at N = 20.
-- General-domain tasks (HotpotQA, 2WikiMultihopQA, Bamboogle) show performance gains over the ZSL baseline (dashed line) with as few as 250 samples, while the medical-domain task (MedQA) requires larger datasets to converge.
-- 2WikiMultihopQA contains multi-hop questions with systematically curated reasoning chains, and we evaluate on the last 1,000 questions from the development set.
-- For process supervision, we sample 1,000 questions from the MedQA training set to construct process-reward trajectories, mirroring the approach used for HotpotQA.
-- If it is a final answer, the episode terminates Unless otherwise specified, we use N = 10 samples per step.

@@ -55,12 +55,21 @@ Despite the importance of CDRs, clinicians often face significant challenges re
 === SECTION HEADINGS ===
 1. Introduction | Abstract | dataset derived from Pediatric Emergency Care Applied | datasets are released with code and detailed documentation, | 3. Methods | framework to further improve the CDR selection accuracy. | experiments with automated evaluation settings, this feature | 4. Dataset Construction | dataset sizes. | datasets by an order of magnitude. | approach where an LLM is directly queried using the clinical | approach easily encounters maximum token limitations due | results, we also evaluate CDR-Agent, particularly its CDR | dataset. See Figure 4 for a detailed breakdown of CDR label | data sources in CDR-Bench. | 5. Experimental Setup | 6. Results and Findings | 7. Related Work | 8. Conclusion | Data), pp. 2523–2532, 2022. | framework for clinical workflow integration. European
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Dataset Construction CDR-Bench CDR-Bench is constructed using real-world clinical notes from three well-established public datasets: MIMIC-IV (Johnson et al., 2023), MedQA (Jin et al., 2020), and Augmented Clinical Notes (ACN) (Bonnet, 2023), each featuring diverse writing styles.
 - After notes with incomplete information to label were removed, following the clinicians’ feedback, the final CDRBench consists of 144 samples (MIMIC-IV: 47, MedQA: 47, ACN: 50).
 - MIMIC-IV notes are significantly longer than those from MedQA and ACN, often containing more noise and distracting information.
 
-=== BASELINE (17 sentences, first 12) ===
+=== ARCHITECTURE (7 sentences) ===
+- This challenge is even more pronounced in high-stakes trauma care, where rapid and accurate decisions are essential to avoid the harms associated with missed critical injuries or unnecessary imaging and interventions (Neumann et al., 2024).
+- Whether in prehospital, outpatient, or inpatient medicine, clinicians must balance efficiency with accuracy, making real-time access to relevant CDRs critically important.
+- trauma surgery, orthopedics, critical care, radiology, etc.).
+- Finally, our in-depth case studies underscore the potential to foster collaboration between clinicians and technicians in this field.
+- Second, some critical information may be incomplete, particularly in cases involving unconscious, disabled, or pediatric patients.
+- Once all valid CDRs have been executed, their decisions are aggregated into a final list as the next-step management for the patient.
+- Differing from these studies, our research specifically focuses on a unique clinical decision-making scenario, trauma-related CDR selection and execution in emergency rooms, where both the accuracy and efficiency of the decision-making process are critical.
+
+=== BASELINE (first 12 of 17 sentences) ===
 - CDR-Agent improves CDR selection accuracy by 56.3% on the synthetic dataset and 8.7% on CDR-Bench compared with a standalone LLM baseline, while also reducing computational overhead.
 - This absence of clear rationale undermines clinical trust, as emergency clinicians rely heavily on transparent, interpretable decisionmaking to manage rapid, accurate patient care amidst in- We evaluate CDR-Agent on the two datasets against a baseline approach that directly queries the same LLM for CDR execution results using the clinical notes and a list of available CDRs.
 - Moreover, the entire proce- 2 CDR-Agent dure of CDR selection and execution costs 1.22 and 1.16 seconds on the synthetic data and CDR-Bench, respectively, much faster than the baseline with 4.12 and 8.7 seconds on the two datasets.
@@ -74,19 +83,13 @@ Despite the importance of CDRs, clinicians often face significant challenges re
 - Table 1: Evaluation results for CDR-Agent on the synthetic data and CDR-Bench, compared with the baseline approach purely based on LLM querying.
 - Synthetic Data CDR-Bench Baseline CDR-Agent Baseline CDR-Agent CDR Selection EA Accuracy F1-Score 0.420 0.735 0.983 0.994 0.426 0.608 0.513 0.592 the synthetic dataset, where diagnosis labels are directly available, CDR-Agent achieves high sensitivity (0.983) and decent specificity (0.687), indicating strong performance in identifying true positive diagnoses.
 
-=== ARCHITECTURE (7 sentences, first 12) ===
-- This challenge is even more pronounced in high-stakes trauma care, where rapid and accurate decisions are essential to avoid the harms associated with missed critical injuries or unnecessary imaging and interventions (Neumann et al., 2024).
-- Whether in prehospital, outpatient, or inpatient medicine, clinicians must balance efficiency with accuracy, making real-time access to relevant CDRs critically important.
-- trauma surgery, orthopedics, critical care, radiology, etc.).
-- Finally, our in-depth case studies underscore the potential to foster collaboration between clinicians and technicians in this field.
-- Second, some critical information may be incomplete, particularly in cases involving unconscious, disabled, or pediatric patients.
-- Once all valid CDRs have been executed, their decisions are aggregated into a final list as the next-step management for the patient.
-- Differing from these studies, our research specifically focuses on a unique clinical decision-making scenario, trauma-related CDR selection and execution in emergency rooms, where both the accuracy and efficiency of the decision-making process are critical.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - However, our CDR-Agent is not affected by this issue as it leverages an embedding model to generate embedding vectors to compute similarity scores for CDR selection, without the need of squeezing all CDR information in-context in a query.
 
-=== COST (22 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- After notes with incomplete information to label were removed, following the clinicians’ feedback, the final CDRBench consists of 144 samples (MIMIC-IV: 47, MedQA: 47, ACN: 50).
+
+=== COST (first 12 of 22 sentences) ===
 - Moreover, the entire proce- 2 CDR-Agent dure of CDR selection and execution costs 1.22 and 1.16 seconds on the synthetic data and CDR-Bench, respectively, much faster than the baseline with 4.12 and 8.7 seconds on the two datasets.
 - Formally, for each CDR ci , we compute an embedding1 vector E(x) for the clinical note x and an embedding vector E(ti ) for the textual description ti of the CDR, respectively.
 - A straightforward approach to select CDRs would be to compute the cosine similarity s(i) = cosim(E(x), E(ti )) for each CDR and select the top-k CDRs with the highest similarity scores for a predefined k.
@@ -99,6 +102,3 @@ Despite the importance of CDRs, clinicians often face significant challenges re
 - See Figure 4 for a detailed breakdown of CDR label composition and token length variations across different data sources in CDR-Bench.
 - Note again that efficiency here refers to the computational time cost of the system.
 - We evaluate CDR selection using three metrics: 1) exact match (EA) accuracy, which measures the proportion of clinical notes where the selected CDR(s) exactly match the labeled CDR(s); 2) F1-score, which jointly assesses the precision and recall for CDR selection2 ; and 3) selection time, which quantifies the computational cost of CDR selection in seconds.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- After notes with incomplete information to label were removed, following the clinicians’ feedback, the final CDRBench consists of 144 samples (MIMIC-IV: 47, MedQA: 47, ACN: 50).

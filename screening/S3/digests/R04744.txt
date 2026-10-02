@@ -69,7 +69,7 @@ Lisa is part of a choir that has
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Methodology | Dataset | Dataset D, policies πstruct , πprompt , buffer B = ∅ | Experiments | Experimental Setup | evaluation. More details are provided in Appendix F. | Method | Method Model | Ablation Studies | Conclusion | Ablation: Identifying the Best Embedding for State Representation | Ablation: Identifying the Best Prompt Generator | datasets. Cumulative and smoothed rewards | dataset. ARC quickly learns sparse tool usage | Dataset by workflow
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - On MedQA, GEPA performs best (87.1%), while ARC reaches 58.4%, still improving over the base model by 15.5 points.
 - 8% GSM8K RL post-train GSM8k (↑) GAIA (↑) Avg (↑) Qwen Gemini 87.6% 85.5% 5.0% 3.0% 46.3% 44.2% GRPO Qwen Gemini 82.3% 88.9% 3.0% 2.0% 42.6% 45.4% SFT Qwen Gemini 88.6% 88.5% 6.0% 4.0% DPO Qwen Gemini 85.7% 80.1% 4.0% 2.0% PPO 14% 24% DROP 76% 9% MedQA Method Model 77% 89% 98% HotpotQA 9% GAIA 0 84% 25 Policy Config.
 - ARC trained on HotpotQA transfer reasonably to MedQA (57.0% vs.
@@ -80,21 +80,7 @@ Abstract | Introduction | Related Work | Methodology | Dataset | Dataset D, poli
 - 18 GAIA GSM8K HOTPOTQA DROP MEDQA Direct Reason+Ans Reason+Verify+Ans Routing Parallel-Sectioning Parallel-Voting Orchestrator-Workers Evaluator-Optimizer Autonomous-Agent 100 Workflow % 80 60 40 20 0 0 5 10 15 0 5 10 15 0 5 10 15 0 5 10 15 0 5 10 15 Training Progress (binned) Figure 10: Evolution of workflow selection during training.
 - Dataset 100% DROP GAIA GSM8K HOTPOTQA MEDQA Accuracy 80% 60% 40% 20% 0% s ou m no to Au re Di ct r im to ra st pt -O l va E Or e ch io t ec l-S lle a r Pa ot l-V le Pa l ra s s e n An An y→ n→ o as Re g in ut Ro → on as Re rif Ve Figure 11: Accuracy by workflow and dataset.
 
-=== BASELINE (18 sentences, first 12) ===
-- For instance, consider a system that must answer questions of varying difficulty: Should it invoke a single-shot Chain-of-Thought?
-- (c) Across reasoning, tool-use, and agentic benchmarks, ARC improves performance over budget-matched base models and strong baselines for Qwen 2.5 7B.
-- For instance, a simple inference strategy, such as direct prompting, consumes a single LLM invocation.
-- We demonstrate through extensive experiments across reasoning, tool-use, and agentic benchmarks that our method achieves significant gains while optimizing cost over static, flat RL-policies and configuration optimization baselines (see Figure 1c).
-- Workflows are drawn from established agentic patterns [Anthropic, 2024], spanning direct, sequential (Chain-of-Thought), parallel (Voting), and iterative (Evaluator-Optimizer) topologies.
-- For example, the Direct workflow employs a single agent, yet O permits allocation of tools and budgets to a second agent dimension.
-- We compare our approach (ARC and ARC w/o SFT) against base models with tools, search-based methods (Grid/Greedy Search), optimization frameworks (AutoGen, DSPy, GEPA, LLM as a policy (LAP)), and flat PPO policy baselines (RL Bandits, RL Episodes).
-- [2025], and LLM as A Policy (LAP); and (4) RL baselines, which treat configuration as either a bandit problem (RL Bandits) or a sequential decision process (RL Episodes) optimized via PPO.
-- We observe consistent improvements with ARC over baseline methods.
-- theless, ARC still outperforms RL and search baselines, supporting the value of hierarchical decisionAirline Task (↑) making; combining structural optimization with Method Pass^1 Pass^2 Pass^3 domain-specific prompts is a promising direction.
-- On HotpotQA, ARC achieves 34.1% with Qwen, matching AutoGen (34.1%) and outperforming the strongest RL baseline by 6.3%.
-- for different configuration transferring to zero-shot accuracy on new dataset; strategies.
-
-=== ARCHITECTURE (24 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 24 sentences) ===
 - To address this, we formulate agent configuration as a semi-Markov decision process (SMDP) where each configuration acts as a temporally extended option that determines how an agent system processes a query, and introduce ARC (Agentic Resource & Configuration learner), a lightweight hierarchical policy that dynamically selects query-specific agent configurations.
 - Codebase: Github 1 Introduction Large Language Models (LLMs) have evolved from simple answer predictors to being the backbone of complex multi-agent systems capable of iterative planning, tool usage, and multi-step reasoning.
 - We formulate agent configuration as SMDP (see Figure 1b), and introduce ARC, a Hierarchical Reinforcement Learning (HRL) framework where a high-level policy selects workflows, tools and, budget while a low-level policy composes prompt instructions.
@@ -108,7 +94,21 @@ Abstract | Introduction | Related Work | Methodology | Dataset | Dataset D, poli
 - A key advantage of ARC is resource allocation: our policy can deploy expensive workflows (e.g., multi-agent verification, iterative refinement) when necessary, while using lightweight strategies for simpler queries.
 - Critically, policy configuration errors remain below 10% across all benchmarks, indicating the learned policy effectively adapts to query requirements.
 
-=== ABLATION (13 sentences, first 12) ===
+=== BASELINE (first 12 of 18 sentences) ===
+- For instance, consider a system that must answer questions of varying difficulty: Should it invoke a single-shot Chain-of-Thought?
+- (c) Across reasoning, tool-use, and agentic benchmarks, ARC improves performance over budget-matched base models and strong baselines for Qwen 2.5 7B.
+- For instance, a simple inference strategy, such as direct prompting, consumes a single LLM invocation.
+- We demonstrate through extensive experiments across reasoning, tool-use, and agentic benchmarks that our method achieves significant gains while optimizing cost over static, flat RL-policies and configuration optimization baselines (see Figure 1c).
+- Workflows are drawn from established agentic patterns [Anthropic, 2024], spanning direct, sequential (Chain-of-Thought), parallel (Voting), and iterative (Evaluator-Optimizer) topologies.
+- For example, the Direct workflow employs a single agent, yet O permits allocation of tools and budgets to a second agent dimension.
+- We compare our approach (ARC and ARC w/o SFT) against base models with tools, search-based methods (Grid/Greedy Search), optimization frameworks (AutoGen, DSPy, GEPA, LLM as a policy (LAP)), and flat PPO policy baselines (RL Bandits, RL Episodes).
+- [2025], and LLM as A Policy (LAP); and (4) RL baselines, which treat configuration as either a bandit problem (RL Bandits) or a sequential decision process (RL Episodes) optimized via PPO.
+- We observe consistent improvements with ARC over baseline methods.
+- theless, ARC still outperforms RL and search baselines, supporting the value of hierarchical decisionAirline Task (↑) making; combining structural optimization with Method Pass^1 Pass^2 Pass^3 domain-specific prompts is a promising direction.
+- On HotpotQA, ARC achieves 34.1% with Qwen, matching AutoGen (34.1%) and outperforming the strongest RL baseline by 6.3%.
+- for different configuration transferring to zero-shot accuracy on new dataset; strategies.
+
+=== ABLATION (first 12 of 13 sentences) ===
 - See Appendix D for the embedding selection ablation.
 - Our ablations (Appendix E) demonstrate that generation using GPT-5.2 outperforms other language models.
 - We compare our approach (ARC and ARC w/o SFT) against base models with tools, search-based methods (Grid/Greedy Search), optimization frameworks (AutoGen, DSPy, GEPA, LLM as a policy (LAP)), and flat PPO policy baselines (RL Bandits, RL Episodes).
@@ -122,7 +122,10 @@ Abstract | Introduction | Related Work | Methodology | Dataset | Dataset D, poli
 - This ablation identifies the optimal LLM for generating these prompts.
 - We generate atoms for 5 datasets (GSM8k, HotpotQA, GAIA, MedQA, AIME) using 12 models spanning OpenAI (GPT-4o, GPT-4 Turbo, GPT-5.2), Anthropic (Claude 3.5 Haiku/Sonnet), Meta 16 Table 7: Ablation study comparing LLM models for generating prompt atoms.
 
-=== COST (59 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- For GAIA, we partitioned the validation set, using the first 65 samples for training and the rest for evaluation.
+
+=== COST (first 12 of 59 sentences) ===
 - Across reasoning, tooluse, and agentic benchmarks, ARC consistently improves over budget-matched tool-augmented LLMs, increasing average reasoning accuracy by 31.3%, tool-use accuracy by 13.95%, and doubling τ -Bench (Airline) Pass^1 success from 9.0% to 18.0%.
 - This “one-size-fits-all” approach leads to wasted compute and unnecessary latency by applying the same heavy resources to trivial and complex inputs.
 - Allocate a generous token budget, or conserve compute with a minimal response?
@@ -133,4 +136,5 @@ Abstract | Introduction | Related Work | Methodology | Dataset | Dataset D, poli
 - (c) Performance Improvement by ARC Δ Budget Δ Δ Δ Figure 1: Overview of ARC.
 - (c) Across reasoning, tool-use, and agentic benchmarks, ARC improves performance over budget-matched base models and strong baselines for Qwen 2.5 7B.
 - [2023] may require multiple sequential calls and variable cost.
-- This formulation naturally handles actions with variable durations and costs, and ultimately enables a lightweight controller on top of a frozen agent system to jointly re
+- This formulation naturally handles actions with variable durations and costs, and ultimately enables a lightweight controller on top of a frozen agent system to jointly reason about what to deploy and how much compute it will consume, balancing task accuracy against efficiency in a principled way.
+- We formulate agent configuration as SMDP (see Figure 1b), and introduce ARC, a Hierarchical Reinforcement Learning (HRL) framework where a high-level policy selects workflows, tools and, budget while a low-level policy composes prompt instructions.

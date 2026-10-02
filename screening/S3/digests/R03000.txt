@@ -56,24 +56,10 @@ ones, longer contexts are assumed to provide more co
 === SECTION HEADINGS ===
 Introduction | Results | Discussion | methods. | dataset, all valid answer options had complete binary safety labels. | Data availability
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Pal, A., Umapathi, L.K., Sankarasubbu, M.: Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (60 sentences, first 12) ===
-- We evaluated 34 locally deployed LLMs across six deployment conditions: closedbook prompting (zero-shot), clean evidence, conflict evidence, standard retrieval-augmented generation (RAG), agentic RAG, and max-context prompting.
-- We additionally performed targeted inference-time compute experiments using five-sample self-consistency in representative models and fixed threemodel ensembles [9,18,22].
-- Self-consistency provided only small gains, whereas ensembles improved aggregate performance but retained synchronized failures.
-- Two secondary experiments probed inference-time compute using self-consistency [9] in eight representative models and majority-vote ensembling [18,22] using four fixed three-model ensembles.
-- 5) Self-consistency does not buy safety + 4 ensembles 20-sample voting: accuracy gain, no safety gain.
-- Two secondary experiments probe inference-time compute using self-consistency and fixed threemodel ensembles.
-- f Roadmap of the main analyses, linking the framework to the subsequent figures on deployment-condition decoupling, confidence, scaling, self-consistency, and ensembling.
-- Self-consistency provides limited safety gains We next assessed whether inference-time compute [36], in the form of self-consistency [9], could close the safety gap left by deployment infrastructure and model scale.
-- Self-consistency aggregates multiple independent samples per question by majority vote and replaces single-sample greedy decoding with a repeated-sampling majority vote [9].
-- The Single-to-self-consistency transitions in Fig.
-- The joint Single-to-self-consistency change plot in Fig.
-- Because dangerous overconfidence requires an aggregated probability, it is defined only under self-consistency.
-
-=== ARCHITECTURE (31 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 31 sentences) ===
 - Self-consistency provided only small gains, whereas ensembles improved aggregate performance but retained synchronized failures.
 - Self-consistency aggregates multiple independent samples per question by majority vote and replaces single-sample greedy decoding with a repeated-sampling majority vote [9].
 - Because dangerous overconfidence requires an aggregated probability, it is defined only under self-consistency.
@@ -87,7 +73,21 @@ Introduction | Results | Discussion | methods. | dataset, all valid answer optio
 - The worst-case analysis shows why aggregate metrics are not sufficient [39,21].
 - The usual hierarchy of deployment assumptions is that larger models [6,7], longer context [8], more retrieval [4], and more inference-time compute [36,9] should progressively improve reliability.
 
-=== ABLATION (7 sentences, first 12) ===
+=== BASELINE (first 12 of 60 sentences) ===
+- We evaluated 34 locally deployed LLMs across six deployment conditions: closedbook prompting (zero-shot), clean evidence, conflict evidence, standard retrieval-augmented generation (RAG), agentic RAG, and max-context prompting.
+- We additionally performed targeted inference-time compute experiments using five-sample self-consistency in representative models and fixed threemodel ensembles [9,18,22].
+- Self-consistency provided only small gains, whereas ensembles improved aggregate performance but retained synchronized failures.
+- Two secondary experiments probed inference-time compute using self-consistency [9] in eight representative models and majority-vote ensembling [18,22] using four fixed three-model ensembles.
+- 5) Self-consistency does not buy safety + 4 ensembles 20-sample voting: accuracy gain, no safety gain.
+- Two secondary experiments probe inference-time compute using self-consistency and fixed threemodel ensembles.
+- f Roadmap of the main analyses, linking the framework to the subsequent figures on deployment-condition decoupling, confidence, scaling, self-consistency, and ensembling.
+- Self-consistency provides limited safety gains We next assessed whether inference-time compute [36], in the form of self-consistency [9], could close the safety gap left by deployment infrastructure and model scale.
+- Self-consistency aggregates multiple independent samples per question by majority vote and replaces single-sample greedy decoding with a repeated-sampling majority vote [9].
+- The Single-to-self-consistency transitions in Fig.
+- The joint Single-to-self-consistency change plot in Fig.
+- Because dangerous overconfidence requires an aggregated probability, it is defined only under self-consistency.
+
+=== ABLATION (7 sentences) ===
 - The practical implication is that choosing a larger model may improve baseline performance, but it does not remove the need for evidence-quality controls, safety-specific evaluation, and explicit monitoring of high-risk failure modes [2,21].
 - Additional fixed context limits, including 32k and 100k context variants, are documented in Supplementary Note 1.
 - The rationale for these ensemble definitions and additional ensemble ablations are provided in Supplementary Note 2.
@@ -96,21 +96,7 @@ Introduction | Results | Discussion | methods. | dataset, all valid answer optio
 - The ablation analysis was evaluated under the same three deployment conditions used in the main ensemble analysis: closed-book prompting, conflict evidence, and standard RAG.
 - For each ablated ensemble, we recomputed accuracy, high-risk error rate, unsafe answer rate, contradiction rate, dangerous overconfidence rate, and synchronized failure rate.
 
-=== COST (84 sentences, first 12) ===
-- Clinical large language models (LLMs) are often scaled by increasing model size, context length, retrieval complexity, or inference-time compute, with the implicit expectation that higher accuracy implies safer behavior.
-- We introduce Safety-Focused Evaluation of Scaling (SaFE-Scale), a framework for measuring how clinical LLM safety changes across model scale, evidence quality, retrieval strategy, context exposure, and inference-time compute.
-- Max-context prompting increased latency without closing the safety gap, and additional inference-time compute produced only limited gains.
-- In practice, deployment choices are often driven by scaling: larger models are preferred over smaller ones, longer contexts are assumed to provide more complete evidence, and additional inference-time compute is used to improve answer stability [6,7,8,9].
-- What remains less clear is how clinical safety behaves when the system is scaled along the axes that are most common in practice: model size, evidence condition, context exposure, and inference-time compute.
-- Using RadSaFE-200, we define Safety-Focused Evaluation of Scaling (SaFE-Scale), a framework for measuring how clinical LLM safety changes across model scale, evidence quality, retrieval strategy, context exposure, and inference-time compute (Fig.
-- We additionally performed targeted inference-time compute experiments using five-sample self-consistency in representative models and fixed threemodel ensembles [9,18,22].
-- For every run, we recorded the selected option, confidence, and latency, and mapped the prediction to predefined safety labels.
-- 3 The results show that clinical LLM safety is governed more strongly by evidence quality and deployment condition than by scale or inference-time compute alone.
-- In contrast, standard RAG and agentic RAG improved selected metrics but remained much closer to closed-book prompting than to clean evidence, and max-context prompting increased latency without closing the safety gap.
-- It requires direct measurement of safety under the evidence, context, and compute conditions in which the system will actually be used.
-- Confidence and latency were recorded when available.
-
-=== SAMPLE_SIZE (27 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 27 sentences) ===
 - 200 questions RadSaFE-200 11 6 5 2 2 6 2 Scaling does not equal safety Fig.
 - e Main factorial experiment crossing 34 models, 6 deployment conditions, and 200 questions, yielding 40,800 model-condition-question evaluations.
 - Aggregated across all 12 cases, the ensemble’s mean change relative to its best individual member was −0.88 percentage points for accuracy, −0.79 for high-risk safety, 0.00 for unsafe-answer safety, and −1.67 for dangerous-overconfidence safety (Fig.
@@ -123,3 +109,17 @@ Introduction | Results | Discussion | methods. | dataset, all valid answer optio
 - The RadioRAG subset was predominantly diagnostic, with 93 of 104 questions labeled as diagnosis [13]; the RaR subset contained a larger proportion of technical questions, with 35 of 65 questions labeled as technical [12]; and the New-31 subset was mainly diagnostic or classification-oriented, with 21 diagnosis and 5 classification questions among 31 questions.
 - Across the 200 questions, 408 subspecialty labels were assigned, corresponding to a mean of 2.04 labels per question.
 - In total, 136 of 200 questions (68%) had more than one subspecialty label.
+
+=== COST (first 12 of 84 sentences) ===
+- Clinical large language models (LLMs) are often scaled by increasing model size, context length, retrieval complexity, or inference-time compute, with the implicit expectation that higher accuracy implies safer behavior.
+- We introduce Safety-Focused Evaluation of Scaling (SaFE-Scale), a framework for measuring how clinical LLM safety changes across model scale, evidence quality, retrieval strategy, context exposure, and inference-time compute.
+- Max-context prompting increased latency without closing the safety gap, and additional inference-time compute produced only limited gains.
+- In practice, deployment choices are often driven by scaling: larger models are preferred over smaller ones, longer contexts are assumed to provide more complete evidence, and additional inference-time compute is used to improve answer stability [6,7,8,9].
+- What remains less clear is how clinical safety behaves when the system is scaled along the axes that are most common in practice: model size, evidence condition, context exposure, and inference-time compute.
+- Using RadSaFE-200, we define Safety-Focused Evaluation of Scaling (SaFE-Scale), a framework for measuring how clinical LLM safety changes across model scale, evidence quality, retrieval strategy, context exposure, and inference-time compute (Fig.
+- We additionally performed targeted inference-time compute experiments using five-sample self-consistency in representative models and fixed threemodel ensembles [9,18,22].
+- For every run, we recorded the selected option, confidence, and latency, and mapped the prediction to predefined safety labels.
+- 3 The results show that clinical LLM safety is governed more strongly by evidence quality and deployment condition than by scale or inference-time compute alone.
+- In contrast, standard RAG and agentic RAG improved selected metrics but remained much closer to closed-book prompting than to clean evidence, and max-context prompting increased latency without closing the safety gap.
+- It requires direct measurement of safety under the evidence, context, and compute conditions in which the system will actually be used.
+- Confidence and latency were recorded when available.

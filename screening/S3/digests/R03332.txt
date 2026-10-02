@@ -73,7 +73,7 @@ tasks. Two
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | setup (typically a single tool call) for four trials, | Experiments | Ablation Study | datasets: OE Monitor (OEM) trigger counts and the | Conclusion | Limitations | Evaluation Setup | Dataset | data from medical literature and clinical records. | Experiments Details | Evaluation Criteria
 
-=== BENCHMARK (22 sentences, first 12) ===
+=== BENCHMARK (first 12 of 22 sentences) ===
 - 4.2.1 Challenging Medical QA Filter Following prior work (Liu et al., 2025b; Huang et al., 2025), we curate a hard subset from the training split of existing datasets (e.g., MedQAUSMLE).
 - 48.4% 33.4% 20.4% 15.7% 16.6% PubMedQA Visited URLs 3.8% 1.6% MedXpert Medical Literature (29.2%) Clinical Reference (24.0%) Other (21.6%) Medical Education (13.4%) Public Health (7.1%) Community (4.7%) 80 59.2% Percentage 60 40 20 Figure 6: Distribution of website categories visited by DeepMed via the Visit tool.
 - 40.8% 41.8% 29.0% 15.7% 10.6% 1.7% MedMCQA 1.2% MedQA-USMLE Figure 5: Answer outcome breakdown: most correct predictions stem from tool use and self-correction, while errors caused by later tool use or reasoning are rare.
@@ -87,7 +87,15 @@ Abstract | Introduction | Related Work | setup (typically a single tool call) fo
 - Benchmarking large language models on cmexam–a comprehensive chinese medical exam dataset.
 - Medmcqa : A large-scale multisubject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (9 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- 4.1 ASFT with Multi-hop Med-Search QA Agentic SFT is a critical stage in training DeepResearch models.
+- We hope to collaborate with medical institutions in future work to incorporate more stable and authoritative information sources and to enable more realistic evaluations.
+- For web-based evidence retrieval, we only access publicly available content and report aggregated findings; we encourage compliance with website terms and applicable data policies.
+- This highlights the advantage of our web-based synthesis method, which aggregates evidence across multiple authoritative sources.
+- However, by iteratively refining its search queries to specifically investigate complications of posterior duodenal ulcers, the model retrieved critical evidence identifying the gastroduodenal artery as the structure most susceptible to erosion.
+- Case Discussion: The gastroduodenal artery is located just behind the posterior wall of the first part of the duodenum.
+
+=== BASELINE (9 sentences) ===
 - 2.2 Medical Reasoning Models LLMs are widely used in medicine (Liu et al., 2024; Wu et al., 2024; Qiu et al., 2024), and stronger chain-of-thought reasoning often brings substantial performance gains.
 - 3 Preliminaries DeepResearch Paradigm Standard “thinking” models implement slow thinking by first producing a chain of thought (CoT) (Jaech et al., 2024; Guo et al., 2025) wrapped in <think> tags to analyze the input problem x, and then output the final answer y.
 - The resulting trace can be written as T = ⟨x, (CoT), y⟩.
@@ -98,22 +106,24 @@ Abstract | Introduction | Related Work | setup (typically a single tool call) fo
 - Experiments show consistent gains over the base model on seven medical benchmarks and improvements over several larger or more data-trained baselines.
 - We compare DeepMed against three categories of strong baselines.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- 4.1 ASFT with Multi-hop Med-Search QA Agentic SFT is a critical stage in training DeepResearch models.
-- We hope to collaborate with medical institutions in future work to incorporate more stable and authoritative information sources and to enable more realistic evaluations.
-- For web-based evidence retrieval, we only access publicly available content and report aggregated findings; we encourage compliance with website terms and applicable data policies.
-- This highlights the advantage of our web-based synthesis method, which aggregates evidence across multiple authoritative sources.
-- However, by iteratively refining its search queries to specifically investigate complications of posterior duodenal ulcers, the model retrieved critical evidence identifying the gastroduodenal artery as the structure most susceptible to erosion.
-- Case Discussion: The gastroduodenal artery is located just behind the posterior wall of the first part of the duodenum.
-
-=== ABLATION (5 sentences, first 12) ===
+=== ABLATION (5 sentences) ===
 - Following prior work (Lu et al., 2025; Yu et al., 2025b), we remove the KL-divergence regularization term.
 - So we have three variants: (i) a model using open-source general multi-hop data from Deepdive (Lu et al., 2025) for SFT; (ii) an RL model without turn-penalty; and (iii) removing the OE Monitor from the RL model.
 - w/o OE CMExam 400 100 Numbers 11 MedMCQA 6 5.7 20 300 80 60 200 40 100 20 OE ACC.
 - w/o OE Figure 7: An illustration of D EEP M ED-SFT/RL on four datasets: OE Monitor (OEM) trigger counts and the number of correct predictions with OEM versus correct predictions continued inference without OEM.
 - This protein is distinct from a less common variant found in roughly 20% of cases.
 
-=== COST (12 sentences, first 12) ===
+=== SAMPLE_SIZE (8 sentences) ===
+- On HLE-Med (149 questions), the trigger counts are 32/149 and Evidence and Logical Completeness Analysis To more directly assess how D EEP M ED benefits from the DeepResearch paradigm—particularly in evidence seeking and hallucination reduction—we compare it with its base model on instances where both models answer correctly (MedXpert, MMLUPro, MedMCQA, and MedQA-USMLE).
+- We evaluate the model on the Biology/Medicine text subset 1 with 149 questions.
+- In our experiments, we utilize the text subset that contains 2,450 questions.
+- We employ the biology and health subsets, totaling 1535 questions.
+- • PubMedQA (Jin et al., 2019) contains 500 questions to evaluate the model’s ability of answering clinical inquiries based on medical articles.
+- We intentionally encourage the inclusion of numerical attributes in the synthesis prompt, since numbers such as prevalence rates and medication dosages are common sources of hallucination compared to entity • MedMCQA (Pal et al., 2022) includes 4,183 questions designed to address real-world medical entrance exam questions.
+- We focus on the USMLE subset, comprising 1,273 questions.
+- https://huggingface.co/datasets/futurehouse/ hle-gold-bio-chem 1 • CMExam (Liu et al., 2023) consists of 6,811 questions sourced from the Chinese National Medical Licensing Examination.
+
+=== COST (12 sentences) ===
 - For training, a multi-turn dialogue-style formulation is used: the loss on nonmodel-generated segments (i.e., Toolres ) is masked out, and the standard SFT objective is applied to all remaining tokens, as defined in Eq.
 - LSFT (θ) = − |T | X Mt · log πθ (at | a<t , x) , (2) t=1 a denotes the tokens of the trajectory and Mt ∈ {0, 1} is a binary mask.
 - Specifically, M1 = 0 if token at falls within x or Toolres , and Mt = 1 for tokens within CoT and ToolCall .
@@ -126,13 +136,3 @@ Abstract | Introduction | Related Work | setup (typically a single tool call) fo
 - The maximum sequence length is set to 40K tokens.
 - The maximum sequence length remains 40K tokens, the clipping range ϵ is set to 0.2, and the learning rate is set to 1 × 10−6 .
 - Subsequently, we segment the webpage content into chunks of 100k tokens.
-
-=== SAMPLE_SIZE (8 sentences, first 12) ===
-- On HLE-Med (149 questions), the trigger counts are 32/149 and Evidence and Logical Completeness Analysis To more directly assess how D EEP M ED benefits from the DeepResearch paradigm—particularly in evidence seeking and hallucination reduction—we compare it with its base model on instances where both models answer correctly (MedXpert, MMLUPro, MedMCQA, and MedQA-USMLE).
-- We evaluate the model on the Biology/Medicine text subset 1 with 149 questions.
-- In our experiments, we utilize the text subset that contains 2,450 questions.
-- We employ the biology and health subsets, totaling 1535 questions.
-- • PubMedQA (Jin et al., 2019) contains 500 questions to evaluate the model’s ability of answering clinical inquiries based on medical articles.
-- We intentionally encourage the inclusion of numerical attributes in the synthesis prompt, since numbers such as prevalence rates and medication dosages are common sources of hallucination compared to entity • MedMCQA (Pal et al., 2022) includes 4,183 questions designed to address real-world medical entrance exam questions.
-- We focus on the USMLE subset, comprising 1,273 questions.
-- https://huggingface.co/datasets/futurehouse/ hle-gold-bio-chem 1 • CMExam (Liu et al., 2023) consists of 6,811 questions sourced from the Chinese National Medical Licensing Examination.

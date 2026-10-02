@@ -57,7 +57,7 @@ applications like tutoring systems, engineering assistants, o
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | experiments | 2. Related Works | methods achieve deeper procedural and conceptual mastery | Setup. We train the selector with REINFORCE on | 5. Experiments and results | dataset (Hendrycks et al., 2021b), a benchmark known | 7. Ablation Study | ablation experiments, systematically removing or modifying | 6. Conclusion and discussion | introduction. MIT Press, 1998. | Approach: <perspective_name>
 
-=== BENCHMARK (14 sentences, first 12) ===
+=== BENCHMARK (first 12 of 14 sentences) ===
 - Tested on GSM8K, MATH500, MMLU-Pro, and Gameof-24 benchmarks, MIRAGE consistently outperforms methods like Chain-of-Thought and diverse prompting ensembles, significantly boosting accuracy with minimal inference overhead, providing a scalable solution for practical applications.
 - • Across GSM8K, MATH500, MMLU-Pro, and Gameof-24, MIRAGE lifts accuracy by up to +24.7 pp over CoT while using at most 2× the cost of a single call and up to 5× less cost than DIPPER (n=5).
 - We train the selector with REINFORCE on 5700 MMLU(Hendrycks et al., 2021a) questions (one hundred samples per subject, shuffled).
@@ -71,21 +71,7 @@ Abstract | 1. Introduction | experiments | 2. Related Works | methods achieve de
 - Training the Selector model (Qwen2.5-7B) requires fine-tuning on solved examples from MMLU using outputs from the Qwen2.5-14B model as a Reasoner.
 - Comprehensive experiments on GSM8K, MATH500, MMLU-Pro, and Game-of-24, spanning five base models, show that MIRAGE delivers up to +24.7 pp absolute accuracy over Chain-of-Thought while using as little as 15 the computational budget of DIPPER (n=5).
 
-=== BASELINE (37 sentences, first 12) ===
-- Decoding strategies such as Self-Consistency (Wang et al., 2023), ensemble methods like Reflexion and DIPPER sample multiple reasoning paths and vote on an answer (Shinn et al., 2023; Lau et al., 2024), while tool-augmented frameworks call external calculators or verifiers to patch errors (Schick et al., 2023).
-- Tested on GSM8K, MATH500, MMLU-Pro, and Gameof-24 benchmarks, MIRAGE consistently outperforms methods like Chain-of-Thought and diverse prompting ensembles, significantly boosting accuracy with minimal inference overhead, providing a scalable solution for practical applications.
-- Fragile prompting—CoT variants depend on carefully crafted exemplars; minor edits can derail generation (Kojima et al., 2022).
-- To close this gap, researchers have explored ever richer prompting and inference-time techniques: Chain-of-Thought (CoT) Addressing the reasoning challenge using inspiration from cognitive science, we introduce MIRAGE, an creative multiperspective inference-time reasoning framework inspired by the human cognitive strategy of problem re-representation to discover insightful solutions.
-- Second, searchbased and self-verification methods improve reliability by exploring multiple reasoning paths: Self-Consistency aggregates sampled solutions (Wang et al., 2023), verifier models prune incorrect chains (Cobbe et al., 2021a), and reflection loops iteratively repair errors (Shinn et al., 2023).
-- This yields a single-call, multi-perspective solution that matches or surpasses the accuracy–cost Pareto front of tree search, verifier, and modular-tool baselines while requiring no additional model fine-tuning.
-- • Across GSM8K, MATH500, MMLU-Pro, and Gameof-24, MIRAGE lifts accuracy by up to +24.7 pp over CoT while using at most 2× the cost of a single call and up to 5× less cost than DIPPER (n=5).
-- First, prompt–engineering techniques expose latent chain-of-thought abilities.
-- Chain-of-Thought (CoT) prompting (Wei et al., 2022) and its zero-shot variant “Let’s think step by step” (Kojima et al., 2022) showed that Cognitive Flexibility Theory, as articulated by Spiro et 2 4.1.
-- The Reasoner attempts the problem under each selected perspective, and a majority vote produces the final answer.
-- We compare our method against standard inference strategies, including simple prompting, Chain-of-Thought (CoT) (Wei et al., 2022), and DIPPER (Lau et al., 2024) with 3 and 5 diverse prompts per problem.
-- Our evaluation considers various powerful baseline LLMs, including DeepSeekv3(Team, 2024a), ChatGPT-4o(OpenAI, 2024), Claude 3.7sonnet(Anthropic, 2025), Gemini 2.0 Flash 001(Google, 2025), and Qwen2.5-7B(Team, 2024c).
-
-=== ARCHITECTURE (20 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 20 sentences) ===
 - MIRAGE includes a Selector that prioritizes effective conceptual perspectives (e.g., algebraic, probabilistic) and a Reasoner that sequentially solves tasks until a confident solution emerges, otherwise aggregating multiple perspectives.
 - Accepted at the ICML 2025 Workshop on Multi-Agent Systems in the Era of Foundation Models: Opportunities, Challenges and Futures (MAS-2025).
 - 1 supplying intermediate steps can dramatically lift arithmetic and logical accuracy; later extensions introduced scratchpads to reveal hidden computations (Nye et al., 2022), Least-to-Most decomposition for hierarchical problem solving (Zhou et al., 2023), and self-training with generated rationales in STaR (Zelikman et al., 2022).
@@ -99,7 +85,20 @@ Abstract | 1. Introduction | experiments | 2. Related Works | methods achieve de
 - Despite these strong individual performances, none of the single perspectives alone achieve accuracy comparable to aggregating predictions across all perspectives (88.4%).
 - However, our Selector-driven aggregation method surpasses all these techniques, achieving the highest accuracy (89.0%) while utilizing a minimal average of only 1.97 queried perspectives per problem.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (first 11 of 37 sentences) ===
+- Decoding strategies such as Self-Consistency (Wang et al., 2023), ensemble methods like Reflexion and DIPPER sample multiple reasoning paths and vote on an answer (Shinn et al., 2023; Lau et al., 2024), while tool-augmented frameworks call external calculators or verifiers to patch errors (Schick et al., 2023).
+- Tested on GSM8K, MATH500, MMLU-Pro, and Gameof-24 benchmarks, MIRAGE consistently outperforms methods like Chain-of-Thought and diverse prompting ensembles, significantly boosting accuracy with minimal inference overhead, providing a scalable solution for practical applications.
+- Fragile prompting—CoT variants depend on carefully crafted exemplars; minor edits can derail generation (Kojima et al., 2022).
+- To close this gap, researchers have explored ever richer prompting and inference-time techniques: Chain-of-Thought (CoT) Addressing the reasoning challenge using inspiration from cognitive science, we introduce MIRAGE, an creative multiperspective inference-time reasoning framework inspired by the human cognitive strategy of problem re-representation to discover insightful solutions.
+- Second, searchbased and self-verification methods improve reliability by exploring multiple reasoning paths: Self-Consistency aggregates sampled solutions (Wang et al., 2023), verifier models prune incorrect chains (Cobbe et al., 2021a), and reflection loops iteratively repair errors (Shinn et al., 2023).
+- This yields a single-call, multi-perspective solution that matches or surpasses the accuracy–cost Pareto front of tree search, verifier, and modular-tool baselines while requiring no additional model fine-tuning.
+- • Across GSM8K, MATH500, MMLU-Pro, and Gameof-24, MIRAGE lifts accuracy by up to +24.7 pp over CoT while using at most 2× the cost of a single call and up to 5× less cost than DIPPER (n=5).
+- First, prompt–engineering techniques expose latent chain-of-thought abilities.
+- Chain-of-Thought (CoT) prompting (Wei et al., 2022) and its zero-shot variant “Let’s think step by step” (Kojima et al., 2022) showed that Cognitive Flexibility Theory, as articulated by Spiro et 2 4.1.
+- The Reasoner attempts the problem under each selected perspective, and a majority vote produces the final answer.
+- We compare our method against standard inference strategies, including simple prompting, Chain-of-Thought (CoT) (Wei et al., 2022), and DIPPER (Lau et al., 2024) with 3 and 5 diverse prompts per problem.
+
+=== ABLATION (8 sentences) ===
 - Fragile prompting—CoT variants depend on carefully crafted exemplars; minor edits can derail generation (Kojima et al., 2022).
 - Chain-of-Thought (CoT) prompting (Wei et al., 2022) and its zero-shot variant “Let’s think step by step” (Kojima et al., 2022) showed that Cognitive Flexibility Theory, as articulated by Spiro et 2 4.1.
 - Ablation Study During inference, the computational cost is dominated by the Reasoner model, which is queried conditionally based on the Selector output.
@@ -109,9 +108,19 @@ Abstract | 1. Introduction | experiments | 2. Related Works | methods achieve de
 - Ablation Study Effect of Dynamic perspective Selection.
 - We evaluate the contribution of our aggregation mechanism by comparing our approach against a variant where aggregation is removed entirely—relying exclusively on the first high-confidence single-perspective solution.
 
-=== COST (31 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- For our evaluation, we used the test set and selected four subjects—math, physics, chemistry, and engineering—taking the first 100 questions from each domain.
+
+=== COST (first 12 of 31 sentences) ===
 - Costly ensembling—sampling three to five reasoning paths per query boosts accuracy but inflates latency and API cost by up to 5× (Wang et al., 2023; Lau et al., 2024).
 - Remarkably, MIRAGE requires no parameter updates to the base LLM and averages fewer than two forward passes on three of four benchmarks, achieving superior accuracy–cost trade-offs (Figure 4).
 - Instead of sampling many chains or invoking external APIs, we maintain a human-interpretable library of twenty conceptual perspectives (algebraic, probabilistic, networkflow, etc.) and train a lightweight selector—once, on solved examples—to choose the most promising perspective at inference time.
 - This yields a single-call, multi-perspective solution that matches or surpasses the accuracy–cost Pareto front of tree search, verifier, and modular-tool baselines while requiring no additional model fine-tuning.
-- • Acr
+- • Across GSM8K, MATH500, MMLU-Pro, and Gameof-24, MIRAGE lifts accuracy by up to +24.7 pp over CoT while using at most 2× the cost of a single call and up to 5× less cost than DIPPER (n=5).
+- • Extensive experiments on five base models—DeepSeek-v3, ChatGPT-4o, Claude 3.7Sonnet, Gemini-Flash 2.0, and Qwen2.5-7B—confirm consistent gains and detailed accuracy-vs-cost analysis 2.
+- This emergent sparsity demonstrates the selector’s ability to learn compact yet effective subspaces of reasoning, achieving a 2.5× reduction in reasoning cost compared to querying all 20 perspectives.
+- Our policy matches the Full-20 method accuracy while cutting inference cost by 60%.
+- k Accuracy (%) Inference cost Random-8 Full-20 RL (ours) 8 20 8.1 63.1 74.5 74.0 1.0× 2.5× 1.0× 5.1.
+- Computational Cost Analysis To evaluate the overall performance of our method across diverse reasoning tasks, we visualize accuracy against computational cost (measured in terms of average inference calls per sample) for four representative benchmarks: GSM8K, MATH500, MMLU-Pro, and Game-of-24 (Figure 4).
+- computational cost across four benchmarks (GSM8K, MATH500, MMLU-Pro, and Game-of-24).
+- Our method consistently achieves high accuracy with minimal computational cost (Top-Left is better).

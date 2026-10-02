@@ -59,21 +59,7 @@ calibrated (i.e., pretested) qu
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Methodology | Dataset of | Datasets | Experimental Setup | Evaluation Metrics | experiments, we identify the best-performing con- | Results and Analysis | experiments. This might also be due to the fact that | Conclusion | datasets of synthetic student-question interactions | Limitations | evaluation. arXiv preprint arXiv:2208.12651.
 
-=== BASELINE (12 sentences, first 12) ===
-- Prior studies focused on zero-shot role-playing, prompting one LLM to imitate students of different levels, but showed limited alignment with response patterns of real students.
-- Prior work merely adopted zero-shot prompting, thereby avoiding reliance on real question–answer records that may be unavailable in practice.
-- Conversely, zero-shot role-playing with a single LLM is more efficient but exhibits very limited alignment with real students, reducing its reliability for practical use.
-- Rather than relying solely on zero-shot prompting, our approach uses authentic question–answer records to provide the LLM with rich information about relevant student skills and misconceptions, thus enabling a more accurate replication of realistic response patterns.
-- Studies focusing on role-playing consistently adopt zero-shot prompting and generally express skepticism regarding its feasibility for high-stakes applications.
-- Collectively, this line of work highlights the need to move beyond zero-shot prompting and to enrich LLM simulations with student-specific contextual information.
-- Notably, while our methodology fits within the broader paradigm of in-context learning for prompt engineering (Dong et al., 2024), it differs from conventional few-shot prompting.
-- As a primary baseline, we adopt the zero-shot LLM simulation, reflecting the dominant setup in prior role-playing studies (§2).
-- For llama3.1–3.2, the effect of merging is more noticeable: combining simulations narrows the performance gap with the qwen3 family and improves over the corresponding single-model results.
-- As in the student role-play task, non-contextual models serve as baselines.
-- The others barely exceed baseline performance, with the best of them (qwen3:8B non-contextual) reaching 0.561.
-- Large language models are students at various levels: Zero-shot question difficulty estimation.
-
-=== ARCHITECTURE (43 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 43 sentences) ===
 - Prior studies focused on zero-shot role-playing, prompting one LLM to imitate students of different levels, but showed limited alignment with response patterns of real students.
 - (i) Multi-LLM simulation: exploiting the natural variation in accuracy across different LLMs, ranging from low to high-performing models (Park et al., 2024).
 - (ii) Role-playing with a single LLM: prompting one LLM to generate responses as if it were a student of a specific skill level, ranging from low to high proficiency (Benedetto et al., 2024).
@@ -87,12 +73,31 @@ Abstract | Introduction | Related Work | Methodology | Dataset of | Datasets | E
 - In role-playing, the evaluation set of questions is combined with a predefined number of proficiency levels (five in our experiments, though this choice is flexible).
 - Within role-playing, the LLM adopts one of two personas.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (12 sentences) ===
+- Prior studies focused on zero-shot role-playing, prompting one LLM to imitate students of different levels, but showed limited alignment with response patterns of real students.
+- Prior work merely adopted zero-shot prompting, thereby avoiding reliance on real question–answer records that may be unavailable in practice.
+- Conversely, zero-shot role-playing with a single LLM is more efficient but exhibits very limited alignment with real students, reducing its reliability for practical use.
+- Rather than relying solely on zero-shot prompting, our approach uses authentic question–answer records to provide the LLM with rich information about relevant student skills and misconceptions, thus enabling a more accurate replication of realistic response patterns.
+- Studies focusing on role-playing consistently adopt zero-shot prompting and generally express skepticism regarding its feasibility for high-stakes applications.
+- Collectively, this line of work highlights the need to move beyond zero-shot prompting and to enrich LLM simulations with student-specific contextual information.
+- Notably, while our methodology fits within the broader paradigm of in-context learning for prompt engineering (Dong et al., 2024), it differs from conventional few-shot prompting.
+- As a primary baseline, we adopt the zero-shot LLM simulation, reflecting the dominant setup in prior role-playing studies (§2).
+- For llama3.1–3.2, the effect of merging is more noticeable: combining simulations narrows the performance gap with the qwen3 family and improves over the corresponding single-model results.
+- As in the student role-play task, non-contextual models serve as baselines.
+- The others barely exceed baseline performance, with the best of them (qwen3:8B non-contextual) reaching 0.561.
+- Large language models are students at various levels: Zero-shot question difficulty estimation.
+
+=== ABLATION (3 sentences) ===
 - On Cam-MCQ (Table 2) the pattern is different: non-contextual models generally achieve lower RMSE than their contextual variants, while Monotonicity scores are comparable across both settings.
 - Overall, replication performance remains modest across both contextual and non-contextual variants.
 - A survey of knowledge tracing: Models, variants, and applications.
 
-=== COST (8 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- For example, with five levels and 20 questions, the model produces 100 simulated interactions.
+- The dataset is split by question ID into training (92 questions), validation (23), and test (39) sets.
+- Cam-MCQ is split by question ID into validation (25 questions) and test (75) sets, and the whole FCE dataset is used as train set.
+
+=== COST (8 sentences) ===
 - This approach, known as virtual pretesting, potentially offers a scalable alternative to traditional pretesting, which is costly and time-intensive, by enabling the creation of datasets of virtual students’ responses.
 - Although pretesting ensures reliable QDE, it is timeintensive, costly, and exposes assessment content.
 - Related Work Natural language processing (NLP) has been widely applied to QDE to reduce reliance on manual calibration (Attali et al., 2014) and pretesting (Lane et al., 2016), both of which are costly and time-consuming.
@@ -101,8 +106,3 @@ Abstract | Introduction | Related Work | Methodology | Dataset of | Datasets | E
 - The training interactions (i.e., students’ answer to training questions) are used for ICL and to compute the student proficiency levels; they include 65,494 responses from 988 students.
 - Computerized adaptive testing: Theory and practice.
 - The variable exam_type is the string “database systems (Department of Computer Science)”; the variable input represents the multiple-choice question.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- For example, with five levels and 20 questions, the model produces 100 simulated interactions.
-- The dataset is split by question ID into training (92 questions), validation (23), and test (39) sets.
-- Cam-MCQ is split by question ID into validation (25 questions) and test (75) sets, and the whole FCE dataset is used as train set.

@@ -59,23 +59,14 @@ a graph-based form, KGs enable machine reasoning, large-scale knowledge integrat
 === SECTION HEADINGS ===
 Abstract | Introduction | data-driven discovery and literature-grounded AI reasoning [3, 4]. | Results | Method overview. | Discussion | Methods | Data Preprocessing. | Data availability | datasets/ShowerMaker/MedKGent-KG. | Methods in Natural Language Processing, pages 1107–1128, 2024. | Datasets
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - To assess downstream utility, we evaluated knowledge-augmented question answering on seven medical QA datasets, including four widely used benchmarks, MMLU-Med, MedQA-US, PubMedQA*, and BioASQ-Y/N [49], and three recently released differential diagnosis datasets: MedDDx-Basic, MedDDx-Intermediate, and MedDDx-Expert [50].
 - These include four widely used datasets [49]—MMLU-Med, MedQA-US, PubMedQA*, and BioASQ-Y/N—covering a broad range of medical knowledge and reasoning tasks, as well as MedDDx, a newly introduced diagnostic reasoning benchmark suite [50].
 - On MedQA-US, OurKG-based RAG improves accuracy by up to 8.4 percentage points over direct answering (e.g., GPT-3.5-turbo: 0.599 to 0.683) and consistently outperforms SemMedDB-based RAG across all evaluated models.
 - On knowledge-intensive but less ambiguous tasks such as MMLU-Med and BioASQ-Y/N, improvements are smaller but remain consistent, with OurKG achieving the highest overall accuracy among all evaluated settings.
 - Radar plots showing accuracy on MMLU-Med, MedQA-US, PubMedQA*, and BioASQ-Y/N.
 
-=== BASELINE (7 sentences, first 12) ===
-- Pretrained on large-scale, heterogeneous corpora, LLMs support flexible, zero-shot information extraction with minimal supervision and can accommodate emerging relation types through prompt engineering without fixed schemas or retraining [36, 37].
-- Inspired by the self-consistency principle [44–46], the Extractor Agent uses samplingbased confidence estimation to assign an initial confidence score to each triple.
-- We therefore adopt an abstracts-first strategy as a pragmatic and reproducible baseline, and plan PubMed Central (PMC) full-text integration as a staged extension requiring specialized parsers and provenance-aware evidence aggregation.
-- To assign an initial confidence score to each extracted relational triple, the Extractor Agent employs a samplingbased confidence estimation strategy during LLM inference, inspired by the self-consistency principle [44–46,58].
-- Self-Consistency Improves Chain of Thought Reasoning in Language Models.
-- Confidence improves self-consistency in llms.
-- Universal Self-Consistency for Large Language Models.
-
-=== ARCHITECTURE (10 sentences, first 12) ===
+=== ARCHITECTURE (10 sentences) ===
 - Moreover, most existing LLM-based KG construction methods treat medical literature as a static corpus, aggregating extracted relations without explicit consideration of temporal provenance.
 - 3 Discussion The rapid growth and increasing complexity of biomedical literature pose persistent challenges for organizing, synthesizing, and extracting actionable knowledge from large volumes of unstructured text.
 - We therefore adopt an abstracts-first strategy as a pragmatic and reproducible baseline, and plan PubMed Central (PMC) full-text integration as a staged extension requiring specialized parsers and provenance-aware evidence aggregation.
@@ -87,7 +78,16 @@ Abstract | Introduction | data-driven discovery and literature-grounded AI reaso
 - The initial dataset displayed a long-tail distribution, with abstracts shorter than 100 words or longer than 500 words (aggregated for clarity) being infrequent and often containing uninformative content.
 - Records from before 1965 were sparse and aggregated, while data from 2024 were excluded due to incompleteness.
 
-=== ABLATION (13 sentences, first 12) ===
+=== BASELINE (7 sentences) ===
+- Pretrained on large-scale, heterogeneous corpora, LLMs support flexible, zero-shot information extraction with minimal supervision and can accommodate emerging relation types through prompt engineering without fixed schemas or retraining [36, 37].
+- Inspired by the self-consistency principle [44–46], the Extractor Agent uses samplingbased confidence estimation to assign an initial confidence score to each triple.
+- We therefore adopt an abstracts-first strategy as a pragmatic and reproducible baseline, and plan PubMed Central (PMC) full-text integration as a staged extension requiring specialized parsers and provenance-aware evidence aggregation.
+- To assign an initial confidence score to each extracted relational triple, the Extractor Agent employs a samplingbased confidence estimation strategy during LLM inference, inspired by the self-consistency principle [44–46,58].
+- Self-Consistency Improves Chain of Thought Reasoning in Language Models.
+- Confidence improves self-consistency in llms.
+- Universal Self-Consistency for Large Language Models.
+
+=== ABLATION (first 12 of 13 sentences) ===
 - As shown in Figure 1 b, for a given biomedical abstract (e.g., PubMed ID 10494624), the Extractor Agent first utilizes the PubTator3 tool [54] to identify entities across six categories: Gene, Disease, Chemical, Variant, Species, and CellLine.
 - As shown in Figure 2 a, the node distribution is predominantly dominated by Gene and Chemical nodes, with smaller proportions of other entities such as Disease, Variant, Species, and CellLine.
 - This module annotates six categories of biomedical entities—genes, diseases, chemicals, variants, species, and cell lines—producing an entity set E = {e1 , e2 , · · · } extracted from a given abstract A.
@@ -101,7 +101,11 @@ Abstract | Introduction | data-driven discovery and literature-grounded AI reaso
 - The Prevent typically occurs between Disease and Variant, Variant and Disease.
 - The Stimulate relationship typically occurs between Disease and Gene, Chemical and Variant.
 
-=== COST (10 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- A random subset comprising 1% of the abstracts (n = 34,725), resulting in 83,438 extracted triples, was selected for evaluation.
+- Specifically, for an extraction prompt, the agent performs N parallel stochastic inferences (with N =50), yielding 1 N N sets of candidate triples, denoted as {Tcandi , · · · , Tcandi }.
+
+=== COST (10 sentences) ===
 - Two PhD-level annotators with interdisciplinary expertise in medicine and computer science independently reviewed a subset of 1,000 abstracts, encompassing 2,767 extracted triples.
 - Finally, inter-rater agreement across all evaluators—including two human experts and two LLMs—was quantified using pairwise Cohen’s kappa coefficients computed on a shared evaluation subset (Figure 3 g) [56].
 - However, large-scale full-text ingestion presents substantial practical challenges, including legal and licensing constraints, heterogeneous document structures, the need for table and figure parsing (often involving OCR), increased noise and redundancy, and significantly higher computational and storage costs.
@@ -112,7 +116,3 @@ Abstract | Introduction | data-driven discovery and literature-grounded AI reaso
 - The Kappa coefficient was computed as: p0 − pe , (4) κ= 1 − pe where p0 represents the observed agreement and pe denotes the expected agreement by chance.
 - Specifically, the embedding of the query entity is computed using the same model employed for generating node-level semantic representations (i.e., BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext [55]) and is compared against the Semantic Embedding of all nodes in the KG using cosine similarity.
 - International Journal of Computer Trends and Technology, 38(1):46–50, 2016.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- A random subset comprising 1% of the abstracts (n = 34,725), resulting in 83,438 extracted triples, was selected for evaluation.
-- Specifically, for an extraction prompt, the agent performs N parallel stochastic inferences (with N =50), yielding 1 N N sets of candidate triples, denoted as {Tcandi , · · · , Tcandi }.

@@ -13,24 +13,10 @@ The digitization of healthcare has generated massive repositories of electronic 
 === SECTION HEADINGS ===
 Abstract | Introduction | Results | Ablation study of HealthFlow’s design and runtime configuration | Discussion | Methods | Data sources and processing | Evaluation protocol | Data availability | Data Availability Statement
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Datasets such as MedQA35 or PubMedQA36 assess medical knowledge through multiple-choice questions, but exam-style settings do not test data handling, workflow construction, artifact verification, or recovery from implementation errors37,38.
 
-=== BASELINE (15 sentences, first 12) ===
-- Across EHRFlowBench and four established benchmarks (MedAgentBoard, MedAgentsBench, HLE, and CureBench), HealthFlow consistently outperforms strong baselines in generating valid clinical artifacts and completing complex EHR analysis pipelines.
-- HealthFlow consistently outperforms baselines across five benchmarks We evaluated HealthFlow on five benchmarks spanning open-ended EHR workflow orchestration, executable EHR analysis, medical knowledge reasoning, and tool-augmented decision-making.
-- On EHRFlowBench, HealthFlow reached 4.01, compared with 3.76 for the strongest baseline, Biomni22.
-- Comprehensive evaluation of HealthFlow across five benchmarks.a Overall benchmark comparison against representative baselines.
-- a Overall benchmark comparison against representative baselines.
-- b Final figures produced by representative baselines, BioDSA29 and Biomni22, which expose narrower views of the requested protocol.
-- Baseline methods To evaluate HealthFlow’s efficacy, we compare against a diverse set of baselines spanning direct LLM use, collaborative medical agents, general-purpose agent frameworks, biomedical data-science agents, and bare coding-agent backends.
-- Direct single-model baselines include DeepSeek-V3.253, DeepSeek-V3.2-Think53,54, HuatuoGPT-o155, MedGemma56, and Baichuan-M257.
-- Additional collaborative-medical baselines first introduced here are MedAgents58, MDAgents59, and ColaCare60.
-- For the direct single-model baselines, we evaluate each model in the released inference form available under our common hardware setup: API-hosted models are run through the provider endpoints, whereas locally deployed open-weight models use the quantized checkpoints listed in Section 4.6.
-- For the remaining agentic baselines, we standardize the underlying model to DeepSeek-V3.253 whenever the framework permits, thereby isolating architectural differences from foundation-model strength.
-- Baselines without persistent memory are evaluated independently per task.
-
-=== ARCHITECTURE (25 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 25 sentences) ===
 - HealthFlow: automating electronic health record analysis via a strategically self-evolving multi-agent framework Corresponding author.
 - Here we present HealthFlow, a multi-agent framework that converts prior EHR analyses into structured, governed experience for planning under dataset-specific and methodological constraints.
 - Recent Large Language Models (LLMs) and LLM-driven agentic systems have demonstrated the potential to automate parts of this workflow by orchestrating code generation, tool usage, and retrieval over biomedical resources8–15.
@@ -44,7 +30,21 @@ Abstract | Introduction | Results | Ablation study of HealthFlow’s design and 
 - e Task-level blinded human preference votes across 20 randomly selected EHRFlowBench reports, with each bar aggregating the blinded selections of all 12 domain experts on the same task.
 - 2c) show that the aggregate gains are distributed across tasks rather than driven by a small number of outliers.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (first 12 of 15 sentences) ===
+- Across EHRFlowBench and four established benchmarks (MedAgentBoard, MedAgentsBench, HLE, and CureBench), HealthFlow consistently outperforms strong baselines in generating valid clinical artifacts and completing complex EHR analysis pipelines.
+- HealthFlow consistently outperforms baselines across five benchmarks We evaluated HealthFlow on five benchmarks spanning open-ended EHR workflow orchestration, executable EHR analysis, medical knowledge reasoning, and tool-augmented decision-making.
+- On EHRFlowBench, HealthFlow reached 4.01, compared with 3.76 for the strongest baseline, Biomni22.
+- Comprehensive evaluation of HealthFlow across five benchmarks.a Overall benchmark comparison against representative baselines.
+- a Overall benchmark comparison against representative baselines.
+- b Final figures produced by representative baselines, BioDSA29 and Biomni22, which expose narrower views of the requested protocol.
+- Baseline methods To evaluate HealthFlow’s efficacy, we compare against a diverse set of baselines spanning direct LLM use, collaborative medical agents, general-purpose agent frameworks, biomedical data-science agents, and bare coding-agent backends.
+- Direct single-model baselines include DeepSeek-V3.253, DeepSeek-V3.2-Think53,54, HuatuoGPT-o155, MedGemma56, and Baichuan-M257.
+- Additional collaborative-medical baselines first introduced here are MedAgents58, MDAgents59, and ColaCare60.
+- For the direct single-model baselines, we evaluate each model in the released inference form available under our common hardware setup: API-hosted models are run through the provider endpoints, whereas locally deployed open-weight models use the quantized checkpoints listed in Section 4.6.
+- For the remaining agentic baselines, we standardize the underlying model to DeepSeek-V3.253 whenever the framework permits, thereby isolating architectural differences from foundation-model strength.
+- Baselines without persistent memory are evaluated independently per task.
+
+=== ABLATION (8 sentences) ===
 - 1c shows that HealthFlow variants outperform representative general and biomedical agents on EHRFlowBench, and Fig.
 - c Performance positioning of representative general agents, biomedical agents, and HealthFlow variants on the EHRFlowBench LLM-score axis.
 - d Progressive ablation from a reference executor-only setup using OpenCode to adding the EHR-aware planner and evaluator, then the self-evolving reflector with governed memory retrieval and synthesis, and finally task-matched external tool use through OneEHR and ToolUniverse.
@@ -54,7 +54,10 @@ Abstract | Introduction | Results | Ablation study of HealthFlow’s design and 
 - The ablation, runtime, and retrieval analyses also clarify what strategic self-evolution contributes.
 - For variants with evaluator feedback, we evaluate the first attempt that meets the evaluator’s success threshold.
 
-=== COST (12 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- EHRFlowBench retrieval was dominated by safeguards (2.93 items per task), suggesting that open-ended EHR studies are bottlenecked mainly by methodological control.
+
+=== COST (12 sentences) ===
 - Our stage-wise cost analysis under the reference configuration, which uses DeepSeek-V3.2 as both the frontend and backend models and OpenCode as the executor backend (Table 1), shows that practical overhead is dominated by execution.
 - Across the five benchmarks, execution accounted for 69.05–84.47% of total cost and 81.03–93.63% of total runtime, while planning, evaluation, and reflection remained comparatively lightweight.
 - Cost is reported in US dollars and runtime in hours.
@@ -67,6 +70,3 @@ Abstract | Introduction | Results | Ablation study of HealthFlow’s design and 
 - Within the self-correction loop, HealthFlow allowed up to 3 full attempts per task, used an evaluator success threshold of 0.8, and set the retrieval budgets to K = 6 and Ktype = 2.
 - We additionally recorded stage-wise token usage and estimated cost for planning, execution, evaluation, and reflection.
 - The reported stage-wise cost totals use this reference configuration and are accumulated over 100 tasks per benchmark.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- EHRFlowBench retrieval was dominated by safeguards (2.93 items per task), suggesting that open-ended EHR studies are bottlenecked mainly by methodological control.

@@ -54,7 +54,7 @@ errors on clinical questi
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Approach | Methods | Framework | Framework Overview | Experimental Setup | Dataset Details | Dataset | evaluation strata. | Evaluation Metrics | experiments) | Results | Dataset Method | Method | Discussion | Limitations | Conclusion | Data Availability | result is altered.
 
-=== BENCHMARK (45 sentences, first 12) ===
+=== BENCHMARK (first 12 of 45 sentences) ===
 - On clinical multiple-choice question answering (MedMCQA and MedQA-USMLE), the layer reduces expected calibration error by 0.23 to 0.33 absolute and drives harmful overconfident errors, those that are confident, incorrect, and clinically high-severity, toward zero (p ≈ 0).
 - The benefit is strongest under medical domain shift: when models trained on MedMCQA are evaluated on MedQA-USMLE, an uncalibrated baseline commits confident errors on about 21% of high-severity items, and the governance layer reduces this to near zero while roughly halving the calibration drift.
 - On clinical multiple-choice QA (MedMCQA, MedQA-USMLE) the layer drives harmful overconfident errors (confident, wrong, high 2 clinical severity) toward zero and reduces expected calibration error by 0.23 to 0.33 absolute, with paired-bootstrap significance (p ≈ 0).
@@ -68,7 +68,18 @@ Abstract | Introduction | Related Work | Approach | Methods | Framework | Framew
 - Generative outputs are constrained to short answers for PubMedQA (Yes/No/Maybe) and to a single option letter for the multiple-choice tasks, as described in Section 4.5.
 - MedMCQA is evaluated identically to MedQA-USMLE: encoder models score the four options and the generative model outputs a single option letter, under the same normalization and abstention handling.
 
-=== BASELINE (27 sentences, first 12) ===
+=== ARCHITECTURE (9 sentences) ===
+- Together, these perspectives highlight an emerging shift from treating uncertainty as a reporting artifact toward using uncertainty signals to support cautious decision support and more robust human-AI collaboration, while fully integrating uncertainty into LLM reasoning and generation remains an open challenge.
+- 5 This design enables uncertainty-aware prediction without retraining the backbone architecture, which is particularly advantageous in safety-critical domains such as clinical decision support where retraining large pretrained models may be computationally or operationally impractical.
+- Clinical Risk Category Assignment To evaluate clinical safety beyond aggregate accuracy, we stratify every item into one or more rule-based clinical risk categories.
+- Conflicting findings require cautious aggregation.
+- 4.3.2 Clinically Motivated Trustworthiness Metrics • CUS: We introduce a weighted calibration metric that accounts for clinical risk by assigning larger penalties to overconfident predictions in safety-critical scenarios.
+- The layer governs aggregate predictive uncertainty and does not detect local numeric implausibility, a limitation that matters for dosing and laboratory interpretation.
+- 6 Discussion The primary contribution of MedBayes-Lite is not a new uncertainty estimator, but a practical governance mechanism that converts uncertainty estimates into calibrated abstention behavior.
+- contributed to manuscript editing, revision, and critical feedback.
+- Mark, “Mimic-iii, a freely accessible critical care database,” Scientific data, vol.
+
+=== BASELINE (first 12 of 27 sentences) ===
 - The benefit is strongest under medical domain shift: when models trained on MedMCQA are evaluated on MedQA-USMLE, an uncalibrated baseline commits confident errors on about 21% of high-severity items, and the governance layer reduces this to near zero while roughly halving the calibration drift.
 - A contrast with an open-weight generative model (Qwen2.5-7B-Instruct) shows that naive self-consistency does not confer safety, which further motivates explicit uncertainty governance.
 - We do not claim it dominates these baselines: temperature scaling matches its calibration at lower cost and deep ensembles achieve better risk ranking.
@@ -82,24 +93,18 @@ Abstract | Introduction | Related Work | Approach | Methods | Framework | Framew
 - For the locally fine-tuned encoder family, all baselines start from the same pretrained backbone and use identical data splits, preprocessing, and optimization, so that differences are attributable to the uncertainty-handling strategy rather than to initialization or data.
 - We therefore present temperature scaling as a strong, cheap baseline rather than a strawman.
 
-=== ARCHITECTURE (9 sentences, first 12) ===
-- Together, these perspectives highlight an emerging shift from treating uncertainty as a reporting artifact toward using uncertainty signals to support cautious decision support and more robust human-AI collaboration, while fully integrating uncertainty into LLM reasoning and generation remains an open challenge.
-- 5 This design enables uncertainty-aware prediction without retraining the backbone architecture, which is particularly advantageous in safety-critical domains such as clinical decision support where retraining large pretrained models may be computationally or operationally impractical.
-- Clinical Risk Category Assignment To evaluate clinical safety beyond aggregate accuracy, we stratify every item into one or more rule-based clinical risk categories.
-- Conflicting findings require cautious aggregation.
-- 4.3.2 Clinically Motivated Trustworthiness Metrics • CUS: We introduce a weighted calibration metric that accounts for clinical risk by assigning larger penalties to overconfident predictions in safety-critical scenarios.
-- The layer governs aggregate predictive uncertainty and does not detect local numeric implausibility, a limitation that matters for dosing and laboratory interpretation.
-- 6 Discussion The primary contribution of MedBayes-Lite is not a new uncertainty estimator, but a practical governance mechanism that converts uncertainty estimates into calibrated abstention behavior.
-- contributed to manuscript editing, revision, and critical feedback.
-- Mark, “Mimic-iii, a freely accessible critical care database,” Scientific data, vol.
-
-=== ABLATION (4 sentences, first 12) ===
+=== ABLATION (4 sentences) ===
 - Summary CUS CUS CUS CUS ZTI ZTI ZTI Target metric harmful overconfident error rate severity-weighted error abstention recall AURC AURC selective accuracy coverage Correlation Pearson 0.88 Pearson 0.90 Pearson −0.81 Pearson 0.24 (weak, expected) Pearson −0.70 Pearson 0.34 Spearman −0.05 (none) is unchanged across all variants.
 - And on models that are already well 22 Table 12: Component ablation on MedMCQA (PubMedBERT).
 - Temperature calibration is the dominant lever for calibration and harmful-error reduction; MC-dropout averaging adds a smaller improvement; the abstention-only variant equals the base predictor because abstention is a threshold policy applied to the (here uncalibrated) confidence.
 - AURC is essentially unchanged across variants.
 
-=== COST (41 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- A paired bootstrap (n = 2000) confirms significance: across the four multiple-choice settings the harmful-error reduction ranges from 0.05 to 0.22 and the ECE reduction from 0.23 to 0.33, all with p ≈ 0.
+- Latency (ms) GPU Mem (GB) Bio ClinicalBERT (Baseline) MedBayes-Lite (MC=5) MedBayes-Lite (MC=10) MedBayes-Lite (MC=20) MedBayes-Lite (MC=50) SWAG (n=10 samples) Deep Ensemble (N=5) 108M 108M 108M 108M 108M 108M 541M – 5 10 20 50 10 – 32.04 32.61 60.13 119.08 298.54 103.93 31.15 0.43 0.43 0.43 0.43 0.43 0.98 2.85 Null result on already-calibrated models.
+- The generative evaluation uses 200 items per dataset for cost reasons.
+
+=== COST (first 12 of 41 sentences) ===
 - We also report negative results honestly: the framework does not improve the area under the risk-coverage curve, temperature scaling matches its calibration at lower cost, deep ensembles achieve better risk ranking, the safety gains carry a measurable coverage cost, and on already well-calibrated models the layer provides no benefit.
 - Modern clinical predictors are poorly calibrated, and their miscalibration is worst exactly where the cost of error is highest, on ambiguous, high-severity, and out-of-distribution cases [13–15].
 - The layer estimates predictive uncertainty at inference time through Monte Carlo dropout, calibrates the resulting predictive distribution, and applies a confidence-guided abstention gate that defers low-confidence predictions for human review.
@@ -112,7 +117,3 @@ Abstract | Introduction | Related Work | Approach | Methods | Framework | Framew
 - Post-hoc, Bayesian, and ensemble methods are compared against the proposed MedBayes-Lite framework based on integration depth, computational cost, and clinical applicability.
 - Confidence is then computed from this distribution using entropy-based and self-consistency statistics, after which the same confidence-guided abstention rule is applied.
 - , xn } Input clinical text sequence consisting of n tokens.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- A paired bootstrap (n = 2000) confirms significance: across the four multiple-choice settings the harmful-error reduction ranges from 0.05 to 0.22 and the ECE reduction from 0.23 to 0.33, all with p ≈ 0.
-- Latency (ms) GPU Mem (GB) Bio ClinicalBERT (Baseline) MedBayes-Lite (MC=5) MedBayes-Lite (MC=

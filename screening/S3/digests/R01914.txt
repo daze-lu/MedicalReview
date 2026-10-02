@@ -67,7 +67,7 @@ et al., 2025; Wu et al., 2025; Muennighoff et al.,
 === SECTION HEADINGS ===
 Abstract | Introduction | framework estimates the model’s confidence and | Related Work | frameworks, such as Least-to-Most prompting and | Method | Experiments | Datasets We evaluate our method on four | evaluation benchmark spanning 57 subjects, | Experiment Setup: We train and evaluate all | Results | datasets, the differences in accuracy between our | results are in bold. ⇑: higher is better; ⇓: lower is better. | Dataset | Ablation Study | Discussion and Conclusion | Limitations | method analyzes completed reasoning trajectories | evaluation.
 
-=== BENCHMARK (21 sentences, first 12) ===
+=== BENCHMARK (first 12 of 21 sentences) ===
 - We train it on MedQA and evaluate it in-domain on MedQA and under calibration-only transfer on MathQA, MedMCQA, and MMLU, without further fine-tuning.
 - The experiments are conducted across four multiplechoice benchmarks: MedQA (Jin et al., 2021), MathQA (Amini et al., 2019), MedMCQA (Pal et al., 2022), and MMLU (Hendrycks et al., 2020).
 - • MedQA (Jin et al., 2021): A dataset derived from medical licensing exam questions, containing expert-authored problems across multiple clinical topics.
@@ -81,21 +81,7 @@ Abstract | Introduction | framework estimates the model’s confidence and | Rel
 - Boxplots show the performance of SC, CER, DV, and Ours on MedQA, MathQA, MedMCQA, and MMLU using GPT-OSS 20B.
 - In MedQA, MathQA, MedMCQA and MMLU, our performance remains within a narrow margin of SC, CER, and DV, indicating that selective multi-path reasoning preserves the final prediction accuracy.
 
-=== BASELINE (39 sentences, first 12) ===
-- Self-consistency-based approaches push accuracy higher still, but they require sampling and aggregating multiple reasoning trajectories, leading to substantial computational overhead.
-- Experimental results show that the proposed framework maintains comparable performance to full and efficient multi-path reasoning baselines, with accuracy changes of −0.41 ± 0.58 and −0.31 ± 0.58 percentage points, respectively, while reducing token usage by 71.7 ± 5.0% and 36.6 ± 9.1%.
-- One representative method is self-consistency (Wang et al., 2023), which samples multiple chain-ofthought (CoT) paths and then aggregates them through mechanisms such as majority voting and probabilistic consensus.
-- It has been widely shown that self-consistency can substantially enhance robustness and accuracy compared to its single-path counterpart (Wang et al., 2023; Xue et al., 2023).
-- More recent adaptive self-consistency methods further incorporate reasoning-path quality or responselevel reliability signals to decide when additional samples are needed (Wan et al., 2025; Kim et al., 2026).
-- In this work, we propose a confidence-aware selective sampling framework that evaluates a completed single CoT reasoning trajectory to control inference-time reasoning cost.
-- In summary, our contributions are threefold: • We introduce a confidence-aware selective sampling framework that analyzes a single completed CoT to determine whether additional multi-path reasoning is necessary, avoiding unnecessary sampling and computational overhead.
-- CoT prompting enables models to generate interpretable step-bystep reasoning traces and improves accuracy across complex reasoning tasks (Wei et al., 2022b; Kojima et al., 2022; Sprague et al., 2025).
-- More recent work studies uncertainty directly over reasoning traces, showing that CoT can improve response-wise uncertainty quantification and that internal reasoning states can support efficient test-time reasoning assessment (Zhang and Zhang, 2025; Ni et al., 2025).
-- Confidence-signal enhanced reasoning assigns confidence scores to intermediate reasoning steps and uses them to weight and aggregate multiple CoT paths, improving robustness over vanilla self-consistency by explicitly leveraging uncertainty structure (Razghandi et al., 2025).
-- More recent adaptive self-consistency methods go beyond count-based voting by incorporating rationale quality or response-level reliability signals to determine To monitor the reasoning dynamics during CoT generation, we derive sentence-level answer-choice probabilities from token-level logits.
-- Given a question q with K answer choices {Ai }K i=1 , an LLM generates a CoT reasoning trace r token by token.
-
-=== ARCHITECTURE (10 sentences, first 12) ===
+=== ARCHITECTURE (10 sentences) ===
 - Self-consistency-based approaches push accuracy higher still, but they require sampling and aggregating multiple reasoning trajectories, leading to substantial computational overhead.
 - To address this gap, prior work has introduced various sampling-based aggregation methods.
 - One representative method is self-consistency (Wang et al., 2023), which samples multiple chain-ofthought (CoT) paths and then aggregates them through mechanisms such as majority voting and probabilistic consensus.
@@ -107,7 +93,20 @@ Abstract | Introduction | framework estimates the model’s confidence and | Rel
 - The experiments are conducted using GPT-OSS 20B (OpenAI, 2025), Meta Llama 3.1 8B Instruct (Llama Team, AI @ • Dynamic Voting (DV): Adaptively samples reasoning paths and stops once a voting consensus is reached, reducing the computation relative to self-consistency (Xue et al., 2023).
 - 6 Discussion and Conclusion In this paper, we proposed a confidence-aware selective sampling framework that improves the accuracy–efficiency trade-off of LLM reasoning.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 11 of 39 sentences) ===
+- Self-consistency-based approaches push accuracy higher still, but they require sampling and aggregating multiple reasoning trajectories, leading to substantial computational overhead.
+- Experimental results show that the proposed framework maintains comparable performance to full and efficient multi-path reasoning baselines, with accuracy changes of −0.41 ± 0.58 and −0.31 ± 0.58 percentage points, respectively, while reducing token usage by 71.7 ± 5.0% and 36.6 ± 9.1%.
+- One representative method is self-consistency (Wang et al., 2023), which samples multiple chain-ofthought (CoT) paths and then aggregates them through mechanisms such as majority voting and probabilistic consensus.
+- It has been widely shown that self-consistency can substantially enhance robustness and accuracy compared to its single-path counterpart (Wang et al., 2023; Xue et al., 2023).
+- More recent adaptive self-consistency methods further incorporate reasoning-path quality or responselevel reliability signals to decide when additional samples are needed (Wan et al., 2025; Kim et al., 2026).
+- In this work, we propose a confidence-aware selective sampling framework that evaluates a completed single CoT reasoning trajectory to control inference-time reasoning cost.
+- In summary, our contributions are threefold: • We introduce a confidence-aware selective sampling framework that analyzes a single completed CoT to determine whether additional multi-path reasoning is necessary, avoiding unnecessary sampling and computational overhead.
+- CoT prompting enables models to generate interpretable step-bystep reasoning traces and improves accuracy across complex reasoning tasks (Wei et al., 2022b; Kojima et al., 2022; Sprague et al., 2025).
+- More recent work studies uncertainty directly over reasoning traces, showing that CoT can improve response-wise uncertainty quantification and that internal reasoning states can support efficient test-time reasoning assessment (Zhang and Zhang, 2025; Ni et al., 2025).
+- Confidence-signal enhanced reasoning assigns confidence scores to intermediate reasoning steps and uses them to weight and aggregate multiple CoT paths, improving robustness over vanilla self-consistency by explicitly leveraging uncertainty structure (Razghandi et al., 2025).
+- More recent adaptive self-consistency methods go beyond count-based voting by incorporating rationale quality or response-level reliability signals to determine To monitor the reasoning dynamics during CoT generation, we derive sentence-level answer-choice probabilities from token-level logits.
+
+=== ABLATION (6 sentences) ===
 - • We demonstrate the generalizability and robustness of the proposed approach through ex- tensive evaluation across multiple LLMs and benchmarks, and provide ablation evidence that numeric and linguistic features provide complementary signals.
 - Baselines: We compare our approach against representative multi-path reasoning baselines and confidence-aware variants: • Self-Consistency (SC): Aggregates multiple sampled reasoning paths and selects the most frequent answer to enhance reasoning accuracy (Wang et al., 2023).
 - Since different LLMs exhibit Table 3: Ablation of Feature Gating (FG) block and Multi-Head Self-Attention (MHSA) block.
@@ -115,7 +114,10 @@ Abstract | Introduction | framework estimates the model’s confidence and | Rel
 - 5.3 Ablation Study We conduct two ablation studies to analyze the contributions of key architectural design choices and input feature types.
 - Using either module alone yields only limited or inconsistent improvements over the variant with both blocks disabled.
 
-=== COST (64 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- It contains over 200,000 questions and tests domain comprehension and knowledge integration.
+
+=== COST (first 11 of 64 sentences) ===
 - In this paper, we introduce a confidence-aware selective sampling framework that, at inference time, analyzes a single reasoning trajectory to adaptively determine whether to rely on that trajectory alone or trigger multi-path sampling.
 - Experimental results show that the proposed framework maintains comparable performance to full and efficient multi-path reasoning baselines, with accuracy changes of −0.41 ± 0.58 and −0.31 ± 0.58 percentage points, respectively, while reducing token usage by 71.7 ± 5.0% and 36.6 ± 9.1%.
 - Such increased generation directly raises inference cost and energy consumption (Samsi et al., 2023; Fernandez et al., 2025), making the balance between reasoning performance and inference efficiency a fundamental challenge.
@@ -125,4 +127,5 @@ Abstract | Introduction | framework estimates the model’s confidence and | Rel
 - The results demonstrate that the proposed framework substantially improves inference efficiency, yielding major token savings, while preserving strong reasoning accuracy.
 - Recent advances have further expanded these capabilities through test-time compute scaling, where models allocate additional inference computation to improve reasoning performance (Snell et al., 2025; Bi et al., 2025; Muennighoff et al., 2025; Zhang et al., 2025a).
 - Prior work has examined how model confidence, often derived from token probabilities, correlates with correctness and can reveal whether a model can distinguish reliable answers from unreliable ones (Kadavath et al., 2022).
-- Unlike prior work that primarily uses uncertainty for calibration, hallucination detection, or reweighting multiple completed reasoning paths, our approach uses uncertainty-derived features from a si
+- Unlike prior work that primarily uses uncertainty for calibration, hallucination detection, or reweighting multiple completed reasoning paths, our approach uses uncertainty-derived features from a single trajectory to determine whether further sampling is necessary, thereby reducing the cost of multi-path reasoning.
+- However, these strategies often require sampling multiple complete reasoning chains or observing response-level agreement before deciding to stop, which remains costly in terms of token usage and computational overhead.

@@ -56,21 +56,7 @@ richard.jonker@ua.pt (R. A. A. Jonker); aleixomatos@ua.pt (S. Matos)
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | 3. Methodology | 4. Results | Method | 5. Discussion | approach is a promising direction. | 6. Conclusion
 
-=== BASELINE (28 sentences, first 12) ===
-- Both approaches aim to improve robustness over simple majority voting by incorporating richer signals about correctness, evidentiary support, and completeness.
-- Majority Voting For Batch 1, we employed previous editions’ majority voting as the primary method for aggregating outputs from multiple generation models.
-- For yes/no questions, a simple majority vote is taken: whichever answer (“yes” or “no”) appears most frequently across model outputs wins, with ties defaulting to “yes.” For factoid questions, which ask for a specific named entity, models produce ranked lists of up to five candidates.
-- LLM as a Judge For this edition, we replaced majority voting with an LLM-as-a-judge framework.
-- The motivation for adopting an LLM judge over majority voting is twofold.
-- Table 2 Internal retrieval testing results comparing BM25 baseline, fusion strategies of BM25 and dense retrieval (hybrid RRF and weighted sum), reranked variants, and Context-1.
-- The BM25 baseline achieves the lowest M@100 (11.01), MRR (0.549), and R@100 (0.373), confirming that lexical retrieval alone is insufficient for this task.
-- When applied to the RRF-fused results, the BGE-reranker-v2-m3 yields an MRR of 0.649, slightly below the un-reranked RRF baseline (0.696), while the base variant drops to 0.498.
-- Conversely, hybrid Reciprocal Rank Fusion (RRF) underperformed relative to the BM25 baseline.
-- In Batch 3, we investigated query expansion techniques via bioinfo-1 and bioinfo-2; however, these configurations once again fell short of the established BM25 baseline.
-- The results indicate that HyDE significantly boosts retrieval effectiveness, marginally outperforming the BM25 baseline in this instance.
-- This suggests that either the newly introduced hybrid configurations are less effective, our evaluation baseline is inherently biased toward BM25, or performance metrics will normalize once final ground-truth evaluations are released.
-
-=== ARCHITECTURE (34 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 34 sentences) ===
 - For Phases A+ and B answer generation, we introduced an LLM-as-a-judge framework and a novel agent quorum mechanism, where multiple agents with diverse prompts debate and iteratively converge on a consensus answer using adaptive document retention.
 - Keywords Information Retrieval, Document Retrieval, Dense Retrieval, Large Language Model, Answer Generation, MultiAgent Systems, Biomedical Question Answering 1.
 - Introduction Biomedical question answering remains a critical and challenging task in natural language processing, driven by the accelerating growth of biomedical literature.
@@ -84,7 +70,21 @@ Abstract | 1. Introduction | 3. Methodology | 4. Results | Method | 5. Discussio
 - Rather than applying a fixed aggregation rule, a separate LLM instance evaluates the outputs of different generation models and either selects the best candidate answer or synthesizes a superior answer by combining elements from multiple outputs.
 - First, an LLM can critically evaluate the evidence grounding of each answer, penalizing hallucinations that a voting scheme would not detect.
 
-=== ABLATION (20 sentences, first 12) ===
+=== BASELINE (first 12 of 28 sentences) ===
+- Both approaches aim to improve robustness over simple majority voting by incorporating richer signals about correctness, evidentiary support, and completeness.
+- Majority Voting For Batch 1, we employed previous editions’ majority voting as the primary method for aggregating outputs from multiple generation models.
+- For yes/no questions, a simple majority vote is taken: whichever answer (“yes” or “no”) appears most frequently across model outputs wins, with ties defaulting to “yes.” For factoid questions, which ask for a specific named entity, models produce ranked lists of up to five candidates.
+- LLM as a Judge For this edition, we replaced majority voting with an LLM-as-a-judge framework.
+- The motivation for adopting an LLM judge over majority voting is twofold.
+- Table 2 Internal retrieval testing results comparing BM25 baseline, fusion strategies of BM25 and dense retrieval (hybrid RRF and weighted sum), reranked variants, and Context-1.
+- The BM25 baseline achieves the lowest M@100 (11.01), MRR (0.549), and R@100 (0.373), confirming that lexical retrieval alone is insufficient for this task.
+- When applied to the RRF-fused results, the BGE-reranker-v2-m3 yields an MRR of 0.649, slightly below the un-reranked RRF baseline (0.696), while the base variant drops to 0.498.
+- Conversely, hybrid Reciprocal Rank Fusion (RRF) underperformed relative to the BM25 baseline.
+- In Batch 3, we investigated query expansion techniques via bioinfo-1 and bioinfo-2; however, these configurations once again fell short of the established BM25 baseline.
+- The results indicate that HyDE significantly boosts retrieval effectiveness, marginally outperforming the BM25 baseline in this instance.
+- This suggests that either the newly introduced hybrid configurations are less effective, our evaluation baseline is inherently biased toward BM25, or performance metrics will normalize once final ground-truth evaluations are released.
+
+=== ABLATION (first 12 of 20 sentences) ===
 - Table 2 Internal retrieval testing results comparing BM25 baseline, fusion strategies of BM25 and dense retrieval (hybrid RRF and weighted sum), reranked variants, and Context-1.
 - When applied to the RRF-fused results, the BGE-reranker-v2-m3 yields an MRR of 0.649, slightly below the un-reranked RRF baseline (0.696), while the base variant drops to 0.498.
 - The base reranker variant consistently underperforms its v2-m3 counterpart, confirming the expected performance hierarchy between these models observed in our validation.
@@ -98,7 +98,7 @@ Abstract | 1. Introduction | 3. Methodology | 4. Results | Method | 5. Discussio
 - Table 12 Exact answer prompt variants by question type.
 - Each variant embodies a different reasoning strategy: evidence weighing, null-hypothesis framing, coverage, precision, or reformulation.
 
-=== COST (17 sentences, first 12) ===
+=== COST (first 12 of 17 sentences) ===
 - TEI provides tokenization and model inference in a single binary supporting both CPU and GPU execution.
 - The agent interacts with the underlying search infrastructure through structured tool calls—searching the corpus, reading full documents, and pruning irrelevant chunks—within a fixed token budget that forces explicit relevance judgments.
 - The RRF score for a document 𝑑 is computed as: 𝑅𝑅𝐹 (𝑑) = ∑︁ 𝑟∈𝑅 1 𝑘 + 𝑟𝑎𝑛𝑘𝑟 (𝑑) (2) where 𝑅 is the set of reranker runs and 𝑘 is a constant (typically 60) that mitigates the impact of high-ranked documents dominating the final score.

@@ -58,7 +58,7 @@ peer infl
 === SECTION HEADINGS ===
 1. Introduction | Abstract | 2. Related Works | 5. Experimental Setup | Method | Dataset | method selection. By the later stage, the skill becomes a | 7. Conclusion | Limitations. The current experiments focus on reasoning | Evaluation of LLM agents through iterative tournament | dataset for advancing reasoning. 2025. URL https: | framework for code LLMs to learn and improve. In
 
-=== BENCHMARK (6 sentences, first 12) ===
+=== BENCHMARK (6 sentences) ===
 - Medxpertqa: Benchmarking expert-level medical reasoning and understanding.
 - We use MedXpertQA (Zuo et al., 2025) and MedBullets (Chen et al., 2024), which contain challenging medical exam-style questions requiring domain-specific reasoning.
 - AgentPSO is optimized on MedXpertQA and evaluated on MedXpertQA and MedBullets.
@@ -66,21 +66,7 @@ peer infl
 - We then evaluate the optimized agents on both MedXpertQA and MedBullets.
 - On MedXpertQA and MedBullets, AgentPSO improves pass@k over MAD, indicating that the optimized agent population is more likely to contain at least one correct solution among its agents.
 
-=== BASELINE (53 sentences, first 12) ===
-- Experiments on mathematical and general reasoning benchmarks show that AgentPSO improves over static single-agent skills and test-time-only multi-agent reasoning baselines.
-- However, most prompt optimization and self-evolution methods focus on improving a single agent, prompt, or pipeline, which can limit exploratory diversity and lead to local optima (Huang et al., 2023).
-- This motivates the use of multi-agent systems, where multiple agents provide diverse reasoning perspectives beyond the limitations of a single agent’s self-contained evolution.
-- At test time, the evolved agents solve problems independently and aggregate their answers through majority voting, achieving strong performance without costly multi-round interaction.
-- Our experiments show that AgentPSO outperforms single-agent prompting methods and debatebased multi-agent baselines.
-- • We demonstrate that AgentPSO yields persistent evolution of agent capabilities, achieving stronger performance than single-agent and debate-based multi-agent baselines without requiring costly test-time debate.
-- The evolved agents solve problems in parallel and aggregate their answers by majority voting, avoiding the multi-round communication overhead of debate-based inference.
-- We compare AgentPSO with baselines from four main categories.
-- The implementation details of all baselines are described in Appendix C: Finally, AgentPSO performs the analogue of the PSO position update by rewriting the current skill according to the updated velocity:  st+1 = SkillUpdate sti , vit+1 .
-- We include Chainof-Thought Prompting (CoT) (Wei et al., 2022) and Step-Back Prompting (Zheng et al., 2024) as basic single-agent reasoning baselines.
-- We include SelfRefine (Madaan et al., 2023), Reflection (Shinn et al., 2023), Self-Consistency (Wang et al., 2023), and Treeof-Thoughts (Yao et al., 2023), which improve singleagent reasoning through refinement, reflection, sampling, or structured search.
-- We further include DSPy (Khattab et al., 2024) and GEPA (Agrawal et al., 2026) as prompt optimization baselines, and 5 AgentPSO: Evolving Agent Reasoning Skill via Multi-agent Particle Swarm Optimization Table 2.
-
-=== ARCHITECTURE (82 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 82 sentences) ===
 - AgentPSO: Evolving Agent Reasoning Skill via Multi-agent Particle Swarm Optimization Hyunmin Hwang * 1 Jaemin Kim * 1 Choonghan Kim 1 Hangeol Chang 1 Jong Chul Ye 1 1.
 - Introduction Abstract arXiv:2605.08704v3 [cs.AI] 10 Aug 2026 Multi-agent reasoning has shown promise for improving the problem-solving ability of large language models by allowing multiple agents to explore diverse reasoning paths.
 - However, most existing multi-agent methods rely on inferencetime debate or aggregation, which can be vulnerable to incorrect peer influence and biased consensus.
@@ -94,7 +80,21 @@ peer infl
 - Related Works We therefore ask: Can multi-agent systems iteratively evolve their underlying reasoning skills through collective interaction, rather than merely refining the output for a single instance?
 - Individual language models are often limited in their ability to explore diverse reasoning trajectories (Huang et al., 2023), motivating multi-agent collaboration in which agents exchange information and refine their solutions collectively.
 
-=== ABLATION (12 sentences, first 12) ===
+=== BASELINE (first 12 of 53 sentences) ===
+- Experiments on mathematical and general reasoning benchmarks show that AgentPSO improves over static single-agent skills and test-time-only multi-agent reasoning baselines.
+- However, most prompt optimization and self-evolution methods focus on improving a single agent, prompt, or pipeline, which can limit exploratory diversity and lead to local optima (Huang et al., 2023).
+- This motivates the use of multi-agent systems, where multiple agents provide diverse reasoning perspectives beyond the limitations of a single agent’s self-contained evolution.
+- At test time, the evolved agents solve problems independently and aggregate their answers through majority voting, achieving strong performance without costly multi-round interaction.
+- Our experiments show that AgentPSO outperforms single-agent prompting methods and debatebased multi-agent baselines.
+- • We demonstrate that AgentPSO yields persistent evolution of agent capabilities, achieving stronger performance than single-agent and debate-based multi-agent baselines without requiring costly test-time debate.
+- The evolved agents solve problems in parallel and aggregate their answers by majority voting, avoiding the multi-round communication overhead of debate-based inference.
+- We compare AgentPSO with baselines from four main categories.
+- The implementation details of all baselines are described in Appendix C: Finally, AgentPSO performs the analogue of the PSO position update by rewriting the current skill according to the updated velocity:  st+1 = SkillUpdate sti , vit+1 .
+- We include Chainof-Thought Prompting (CoT) (Wei et al., 2022) and Step-Back Prompting (Zheng et al., 2024) as basic single-agent reasoning baselines.
+- We include SelfRefine (Madaan et al., 2023), Reflection (Shinn et al., 2023), Self-Consistency (Wang et al., 2023), and Treeof-Thoughts (Yao et al., 2023), which improve singleagent reasoning through refinement, reflection, sampling, or structured search.
+- We further include DSPy (Khattab et al., 2024) and GEPA (Agrawal et al., 2026) as prompt optimization baselines, and 5 AgentPSO: Evolving Agent Reasoning Skill via Multi-agent Particle Swarm Optimization Table 2.
+
+=== ABLATION (12 sentences) ===
 - Method w/o velocity w/ velocity Acc.(%) Mean Median Max High(%) 78.0 79.5 0.0965 0.0868 0.0562 0.0488 0.4486 0.4153 32.5 15.0 skills can improve another backbone LLM.
 - In the no-velocity variant, we remove the velocity update step in Eq.
 - Ablation study on the update components of AgentPSO on DeepMath.
@@ -108,7 +108,10 @@ peer infl
 - The component-only variants further show complementary roles: self-reflection provides targeted corrective behaviors, while personal-best and global-best guidance help preserve and propagate useful reasoning behaviors.
 - Together with the quantitative ablation in Table 8, these results suggest that self-reflective direction di provides targeted corrective signals, while personal-best and global-best guidance help preserve and propagate useful behaviors.
 
-=== COST (27 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- For DeepMath and BBH, the 100 validation samples are divided into five non-overlapping subsets of 20 samples.
+
+=== COST (first 12 of 27 sentences) ===
 - Although memory-based approaches store and retrieve past lessons (Liu et al., 2025b; Ling et al., 2025), they mainly reuse externalized experiences at inference time instead of updating the agents’ underlying reasoning skills.
 - However, these methods remain vulnerable to negative peer influence (Kaesberg et al., 2025; Cui et al., 2026; Weng et al., 2025), require costly inference-time collaboration, and do not directly improve agents’ underlying capabilities across tasks.
 - At test time, the evolved agents solve problems independently and aggregate their answers through majority voting, achieving strong performance without costly multi-round interaction.
@@ -121,6 +124,3 @@ peer infl
 - Optimization time is measured over the full optimization set, and inference latency is averaged over 30 DeepMath test examples.
 - Method Optimization Time (min) Inference Time (sec/case) – – – 5.40 42.72 52.45 DSPy GEPA ADAS 26.4 19.2 1469.1 5.35 4.52 18.26 AgentPSO 190.6 22.95 Single Agent MAD MoA Table 12.
 - Comparison under matched LLM-call budgets on DeepMath.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- For DeepMath and BBH, the 100 validation samples are divided into five non-overlapping subsets of 20 samples.

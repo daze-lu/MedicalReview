@@ -74,7 +74,7 @@ Correspondence to: Izhar Ali <ali-
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | 2. Method | 3. Results | 5. Limitations and Future Work | 4. Discussion | 6. Conclusion | methods. Machine Learning, 110:457–506, 2021.
 
-=== BENCHMARK (16 sentences, first 12) ===
+=== BENCHMARK (first 12 of 16 sentences) ===
 - Within any single model, at most one dimension rises above noise across five families and three benchmarks (MMLU, HellaSwag, GSM8K).
 - Empirically, we find at most one above-noise dimension within each of five LLMs across three benchmarks (MMLU, HellaSwag, GSM8K chain-of-thought), but four above-noise dimensions across 24 diverse models on MMLU—unmatched by any of 500 matcheddifficulty Bernoulli null draws.
 - N = 500 MMLU questions, K = 1 run per model at τ = 0, across 24 instruction-tuned models spanning eleven families and 0.5B–22B: Qwen (5), Mistral (4), Zephyr-7B, Phi (3), SmolLM2-1.7B, OLMo-27B, Yi-1.5-6B, DeepSeek-7B, Granite-3.1-8B, Llama (4), Gemma-2 (2).
@@ -88,7 +88,7 @@ Abstract | 1. Introduction | 2. Method | 3. Results | 5. Limitations and Future 
 - Full selective-prediction results: AUROC and AUPR for predicting Qwen2.5-7B’s τ = 0 correctness on 500 MMLU questions.
 - Ensemble rows are cumulative: rising k adds the next-highest-τ = 0-MMLU-accuracy model under each selection rule (family-diverse: next distinct family; top-k: next model overall).
 
-=== BASELINE (18 sentences, first 12) ===
+=== BASELINE (first 12 of 18 sentences) ===
 - Self-consistency turns the variation into a per-question uncertainty estimate via majority voting.
 - Within any single model, at most one dimension rises above noise across five families and three benchmarks (MMLU, HellaSwag, GSM8K).
 - Self-consistency gives accurate per-question uncertainty but no detectable cross-question structure; only a diverse ensemble surfaces what a model does not know.
@@ -102,12 +102,25 @@ Abstract | 1. Introduction | 2. Method | 3. Results | 5. Limitations and Future 
 - Two peer models beat 100-sample self-consistency at ∼ 1/40th the cost.
 - Temperature sampling cannot couple errors across questions; model diversity can—and two peer models outperform 100-sample operational self-consistency at 1/40th the cost (§3.4).
 
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - For (ii), center by pi (harmless because sample Pearson correlation is shift-invariant) to obtain mean-zero bounded entries with column-heterogeneous variance pi (1 − pi ); this fits Pillai & Yin (2012) (MP bulk; Theorem 1.1 allows column-dependent variances and subexponential entries, extending Marčenko & Pastur, 1967) and Bao et al.
 - We report both but emphasize AUROC because it is invariant to the positive prevalence and thus directly comparable across setups with different base accuracies.
 - Family-Diversity Ablation Does ensemble gain require diverse architectures, or is any collection of three independent runs enough?
 
-=== COST (27 sentences, first 12) ===
+=== SAMPLE_SIZE (11 sentences) ===
+- robustness: τ ∈ {0.5, 1.5}, K = 30, N = 100 on Qwen2.57B.
+- N = 500 MMLU questions, K = 1 run per model at τ = 0, across 24 instruction-tuned models spanning eleven families and 0.5B–22B: Qwen (5), Mistral (4), Zephyr-7B, Phi (3), SmolLM2-1.7B, OLMo-27B, Yi-1.5-6B, DeepSeek-7B, Granite-3.1-8B, Llama (4), Gemma-2 (2).
+- Three models on HellaSwag (Zellers et al., 2019) (N = 200, K = 50) and Qwen2.5-7B on GSM8K chain-of-thought (Cobbe et al., 2021) (N = 100, K = 30) also give zero signal eigenvalues (Table 1).
+- N = 500 MMLU (Hendrycks et al., 2021) questions (test split), stratified across 57 subjects.
+- At τ = 1.5 (K = 30, N = 100, Qwen2.5-7B), dwithin = 0.
+- Operational SC100 (fraction of the 100 samples agreeing with the modal answer) reaches AUROC 0.712.
+- 0.712), though this single-peer gap is marginal at N = 500 (DeLong p ≈ 0.2); the two-peer gap is highly significant (p < 0.005).
+- For each of N = 500 MMLU questions we predict whether Qwen2.5-7B-Instruct answers correctly at τ = 0 (greedy decoding).
+- r̄=0.41 overall mean r = 0.35 0.1 r̄=0.34 cross-family (n = 246) same-family (n = 30) 0.0 1 100 200 Model-pair rank (sorted by r)  Figure A2.
+- All 24 = 276 model2 pairs on MMLU (τ = 0), sorted by Pearson r and split by samefamily (red, n = 30) vs.
+- Strong Local Preferences, Zero Global Coherence A question is borderline here as in §2.1: its pass rate over the K = 100 samples lies in (0.05, 0.95).
+
+=== COST (first 12 of 27 sentences) ===
 - Self-consistency (Wang et al., 2023) has become the default low-cost uncertainty estimator for LLMs, alongside descendants that read stochastic variation as a signal of what a model knows: answer-recurrence confidence (Kadavath et al., 2022), hallucination flagging by agreement (Manakul et al., 2023), semantic entropy (Farquhar et al., 2024).
 - Compute the Nb × Nb correlation matrix R of CB (each borderline question a variable, each of the K runs an observation) and its eigenvalues λ1 ≥ · · · ≥ λNb .
 - 3 1.0 k = 2: 0.81 cost 2.5 AUROC 0.9 Ensemble 2 Â SC 100 40 × cheaper · +0.10 AUROC 0.8 0.7 Locally committed, globally incoherent.
@@ -120,16 +133,3 @@ Abstract | 1. Introduction | 2. Method | 3. Results | 5. Limitations and Future 
 - Two peer models beat 100-sample self-consistency at ∼ 1/40th the cost.
 - Llama-3.1-8B + Gemma-2-9B, each run once at τ = 0, reach 0.807 at ∼ 1/40th the cost (Qwen-7B-equivalent forward passes; App.
 - A single external model (Llama-3.1-8B) edges past SC100 at ∼ 1/88th the cost (AUROC 0.749 vs.
-
-=== SAMPLE_SIZE (11 sentences, first 12) ===
-- robustness: τ ∈ {0.5, 1.5}, K = 30, N = 100 on Qwen2.57B.
-- N = 500 MMLU questions, K = 1 run per model at τ = 0, across 24 instruction-tuned models spanning eleven families and 0.5B–22B: Qwen (5), Mistral (4), Zephyr-7B, Phi (3), SmolLM2-1.7B, OLMo-27B, Yi-1.5-6B, DeepSeek-7B, Granite-3.1-8B, Llama (4), Gemma-2 (2).
-- Three models on HellaSwag (Zellers et al., 2019) (N = 200, K = 50) and Qwen2.5-7B on GSM8K chain-of-thought (Cobbe et al., 2021) (N = 100, K = 30) also give zero signal eigenvalues (Table 1).
-- N = 500 MMLU (Hendrycks et al., 2021) questions (test split), stratified across 57 subjects.
-- At τ = 1.5 (K = 30, N = 100, Qwen2.5-7B), dwithin = 0.
-- Operational SC100 (fraction of the 100 samples agreeing with the modal answer) reaches AUROC 0.712.
-- 0.712), though this single-peer gap is marginal at N = 500 (DeLong p ≈ 0.2); the two-peer gap is highly significant (p < 0.005).
-- For each of N = 500 MMLU questions we predict whether Qwen2.5-7B-Instruct answers correctly at τ = 0 (greedy decoding).
-- r̄=0.41 overall mean r = 0.35 0.1 r̄=0.34 cross-family (n = 246) same-family (n = 30) 0.0 1 100 200 Model-pair rank (sorted by r)  Figure A2.
-- All 24 = 276 model2 pairs on MMLU (τ = 0), sorted by Pearson r and split by samefamily (red, n = 30) vs.
-- Strong Local Preferences, Zero Global Coherence A question is borderline here as in §2.1: its pass rate over the K = 100 samples lies in (0.05, 0.95).

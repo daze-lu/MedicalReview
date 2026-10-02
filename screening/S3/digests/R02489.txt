@@ -41,21 +41,7 @@ arXiv:2603.04421v2 [cs.CL] 14 Mar 2026
 === SECTION HEADINGS ===
 1       Introduction | framework uses panel-style ensembles, where the | Setup                        R@1 R@3 R@5 R@10 | framework inherently introduces higher compu-           References | Data Mining (KDD ’24). | discussion and drive consensus about diagnoses | dataset. As illustrated in Figure 5, the ∆Coverage
 
-=== BASELINE (25 sentences, first 12) ===
-- We investigate the im- frequently outperforming single-model baselines pact of vendor diversity by comparing Single- (Chen et al., 2025b; Nori et al., 2025; Zhou et al., LLM, Single-Vendor, and Mixed-Vendor Multi- Agent Conversation (MAC) frameworks.
-- These results compare them against single-vendor baselines re- highlight vendor diversity as a key design prin- mains limited.
-- Across ing single-model, single-vendor MAC, and mixed- a range of benchmarks, frontier models from Ope- vendor MAC configurations across RareBench nAI, Google, and Anthropic can approach or even (rare diseases) (Chen et al., 2024) and Diagnosis- exceed average physician performance (Nori et al., Arena (complex case reports) (Zhu et al., 2025).
-- Yet no single model domi- Our results demonstrate that mixed-vendor nates: performance varies substantially across tasks configurations deliver superior overall perfor- and clinical domains, with different vendors ex- mance compared to their single-vendor coun- hibiting distinct strengths and weaknesses (Cao terparts, achieving state-of-the-art recall and ac- et al., 2024; Sonoda et al., 2024).
-- This raises the ques- Clinical LLMs and Vendor Differences Sin- tion of whether mixed-vendor teams can introduce gle LLM systems have demonstrated impressive reasoning diversity that improves diagnostic perfor- capabilities in medical reasoning, often matching mance over single-vendor baselines.
-- Others emphasize as shown in (Figure 1): conversational debate, with multiple specialists in- dependently proposing hypotheses, critiquing one • Single-LLM, where a single model (o4-mini, another, and iterating under the oversight of a man- Gemini-2.5-Pro, Claude-4.5-Sonnet) directly ager agent (Chen et al., 2025b; Lee et al., 2025; produces a diagnosis list for each case.
-- so we treat them as matched frontier baselines and DiagnosisArena To test performance on broader focus on the effects of multi-agent composition.
-- Crucially, it con- Case HMS-73, the models identified Primary Sjö- sistently outperforms every Single-Vendor MAC gren’s Syndrome with lymphomatous transforma- baseline.
-- By manually verifying these baseline scores, the benefits of vendor diversity “hyper-specific” cases as correct, we ensured the are most pronounced.
-- guarantee improvement over the single-model base- This suggests that when individual models strug- line.
-- of 35.69%, performing competitively with the best-performing Single-LLM (Gemini-2.5-Pro at 5.2 DiagnosisArena 36.24%) while surpassing all baselines at deeper re- Table 5 presents the results on DiagnosisArena, trieval levels, including Recall@3, 5, and 10.
-- To test this, we decompose the predictions of the By integrating these diverse perspectives, the su- Mixed-Vendor MAC (M ) relative to two baselines pervisor gains unique insights from the “weaker" (S) for each dataset: the best-performing Single agents to resolve cases that a homogenous strong LLM and the best-performing Single-Vendor MAC.
-
-=== ARCHITECTURE (62 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 62 sentences) ===
 - Do Mixed-Vendor Multi-Agent LLMs Improve Clinical Diagnosis?
 - mechanism: mixed-vendor teams pool com- plementary inductive biases, surfacing correct Research integrating cross-vendor models within diagnoses that individual models or homoge- structured multi-agent conversations to directly neous teams collectively miss.
 - We test Large language models are increasingly used for this hypothesis using the Multi-Agent Conversation clinical diagnosis (Kim et al., 2024; Lee et al., (MAC) framework (Chen et al., 2025b), compar- 2025; Nori et al., 2025; Zhou et al., 2025).
@@ -67,15 +53,37 @@ arXiv:2603.04421v2 [cs.CL] 14 Mar 2026
 - teraction and their responses are aggregated into a single collective output (Barabucci et al., 2024).
 - • Mixed-vendor MAC, where the three doctor agents are instantiated with different vendor Mixed-vendor Multi-agent Systems In contrast models under a fixed supervisor.
 - to the extensive work on single-vendor multi-agent frameworks, mixed-vendor systems have received Model Selection For all experiments, we employ limited attention.
-- Existing work mostly relies on the current frontier models from each vendor: o4- “panel-style" aggregation rather than conversational mini (2025-04-16) (OpenAI, 2025), Gemini-2.5- collaboration.
 
-=== ABLATION (4 sentences, first 12) ===
+=== BASELINE (first 10 of 25 sentences) ===
+- We investigate the im- frequently outperforming single-model baselines pact of vendor diversity by comparing Single- (Chen et al., 2025b; Nori et al., 2025; Zhou et al., LLM, Single-Vendor, and Mixed-Vendor Multi- Agent Conversation (MAC) frameworks.
+- These results compare them against single-vendor baselines re- highlight vendor diversity as a key design prin- mains limited.
+- Across ing single-model, single-vendor MAC, and mixed- a range of benchmarks, frontier models from Ope- vendor MAC configurations across RareBench nAI, Google, and Anthropic can approach or even (rare diseases) (Chen et al., 2024) and Diagnosis- exceed average physician performance (Nori et al., Arena (complex case reports) (Zhu et al., 2025).
+- Yet no single model domi- Our results demonstrate that mixed-vendor nates: performance varies substantially across tasks configurations deliver superior overall perfor- and clinical domains, with different vendors ex- mance compared to their single-vendor coun- hibiting distinct strengths and weaknesses (Cao terparts, achieving state-of-the-art recall and ac- et al., 2024; Sonoda et al., 2024).
+- This raises the ques- Clinical LLMs and Vendor Differences Sin- tion of whether mixed-vendor teams can introduce gle LLM systems have demonstrated impressive reasoning diversity that improves diagnostic perfor- capabilities in medical reasoning, often matching mance over single-vendor baselines.
+- Others emphasize as shown in (Figure 1): conversational debate, with multiple specialists in- dependently proposing hypotheses, critiquing one • Single-LLM, where a single model (o4-mini, another, and iterating under the oversight of a man- Gemini-2.5-Pro, Claude-4.5-Sonnet) directly ager agent (Chen et al., 2025b; Lee et al., 2025; produces a diagnosis list for each case.
+- so we treat them as matched frontier baselines and DiagnosisArena To test performance on broader focus on the effects of multi-agent composition.
+- Crucially, it con- Case HMS-73, the models identified Primary Sjö- sistently outperforms every Single-Vendor MAC gren’s Syndrome with lymphomatous transforma- baseline.
+- By manually verifying these baseline scores, the benefits of vendor diversity “hyper-specific” cases as correct, we ensured the are most pronounced.
+- guarantee improvement over the single-model base- This suggests that when individual models strug- line.
+
+=== ABLATION (4 sentences) ===
 - effect: models like Gemini suffer a performance drop when scaling from a single model to a Single- 5.4 Ablation Studies Vendor MAC on both datasets, where reinforced shared inductive biases lead teams to discard cor- 5.4.1 Robustness to Evaluation Protocols rect hypotheses originally held by the base model.
 - Table 10: Supervisor Ablation on MME (n=40).
 - Specif- supervisor model, we conduct supervisor-vendor ically, the mixed team achieves a Recall@1 of ablations on the MME dataset, the most challeng- 40.00%–42.50% under Gemini and Claude super- ing subset of RareBench while remaining compact visors, maintaining a substantial lead (+7.5% to in size.
 - Weissenbacher-Zweymüller syndrome: An al- I’d like to build on that by focusing even more tightly lelic variant of otospondylomegaepiphyseal dys- on the powerful syndromic link between Pierre-Robin plasia (OSMED), caused by COL11A2 mutations.
 
-=== COST (32 sentences, first 12) ===
+=== SAMPLE_SIZE (9 sentences) ===
+- At each evaluation to the subset of 165 cases published in turn, doctor agents review the full conversation his- 2024.
+- We utilize MME (40 cases across judge: BioLORD (FRemyCompany/BioLORD- 17 diseases), HMS (88 cases covering 39 diseases), 2023) (Remy et al., 2024).
+- In this secondary evalu- and LIRICAL (370 cases spanning 252 diseases).
+- To en- sure metric validity, the HMS subset (n = 88) 5 Results underwent independent clinical adjudication by a medical doctor across all experimental config- 5.1 RareBench urations (Single-LLM, Single-Vendor MAC, and We present results on RareBench in Tables 1–4, Mixed-Vendor MAC).
+- Note: Table 2: Performance on MME subset (n=40).
+- Model Table 4: Performance on LIRICAL subset (n=370).
+- sets into four mutually exclusive groups shown in Figure 2: Table 5: Performance on DiagnosisArena (n=165).
+- the OMIM (Hamosh et al., 2005), Orphanet (Rath Table 6: BioLORD Evaluation on Combined Table 7: BioLORD Evaluation on MME subset (n=40).
+- Table 10: Supervisor Ablation on MME (n=40).
+
+=== COST (first 12 of 32 sentences) ===
 - The MAC framework inherently introduces higher compu- References tational overhead and latency than Single-LLM Anthropic.
 - Combin- stances, Single-Vendor MAC, particularly those ing insights from multiple large language mod- using Gemini or Claude, incurred higher API costs els improves diagnostic accuracy.
 - Large language mod- Mixed-Vendor approach is that it hedges against els’ responses to liver cancer surveillance, diagno- the specific verbosity or cost spikes of a single sis and management questions: accuracy, reliability, readability.
@@ -88,14 +96,3 @@ arXiv:2603.04421v2 [cs.CL] 14 Mar 2026
 - Cerebrocostomandibular syndrome (SNRPB) 1.
 - Spondylocostal dysostosis • Cerebrocostomandibular syndrome (CCMS) (DLL3/MESP2/LFNG/HES7) • Spondylocostal dysostosis (Jarcho-Levin) 5.
 - Doctor2/3 championed entities where ab- We debated whether to drop Larsen in favor of Ellis-van normal thoracic morphology is a defining Creveld or Fetal Akinesia Deformation Sequence, but feature (Cerebrocostomandibular syndrome, Larsen’s consistent rib/vertebral involvement in infancy Otopalatodigital/Melnick-Needles, Dias- tips the balance in its favor for our core ten.
-
-=== SAMPLE_SIZE (9 sentences, first 12) ===
-- At each evaluation to the subset of 165 cases published in turn, doctor agents review the full conversation his- 2024.
-- We utilize MME (40 cases across judge: BioLORD (FRemyCompany/BioLORD- 17 diseases), HMS (88 cases covering 39 diseases), 2023) (Remy et al., 2024).
-- In this secondary evalu- and LIRICAL (370 cases spanning 252 diseases).
-- To en- sure metric validity, the HMS subset (n = 88) 5 Results underwent independent clinical adjudication by a medical doctor across all experimental config- 5.1 RareBench urations (Single-LLM, Single-Vendor MAC, and We present results on RareBench in Tables 1–4, Mixed-Vendor MAC).
-- Note: Table 2: Performance on MME subset (n=40).
-- Model Table 4: Performance on LIRICAL subset (n=370).
-- sets into four mutually exclusive groups shown in Figure 2: Table 5: Performance on DiagnosisArena (n=165).
-- the OMIM (Hamosh et al., 2005), Orphanet (Rath Table 6: BioLORD Evaluation on Combined Table 7: BioLORD Evaluation on MME subset (n=40).
-- Table 10: Supervisor Ablation on MME (n=40).

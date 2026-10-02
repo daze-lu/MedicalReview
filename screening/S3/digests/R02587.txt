@@ -130,23 +130,10 @@ Is there evid
 === SECTION HEADINGS ===
 Abstract | Introduction | related works, see Appendix B. | Results on MTBBench without Tools | Results on MTBBench with Tools | Conclusion | Methods in Natural Language Processing (EMNLP), 2024. | Related Work
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Early efforts focused on textual data, such as EHRNoteQA (Kweon et al., 2024), which uses discharge summaries to evaluate clinical understanding, and MedQA (Jin et al., 2020), which tests medical licensing exam-style questions.
 
-=== BASELINE (11 sentences, first 12) ===
-- 3 Empirical Evaluation We evaluate models on both the multi-modal and longitudinal tracks of MTBBench under two conditions: (i) baseline inference without tool support and (ii) augmented inference with access to domain-specific tools, across several metrics, including their accuracy, analysis on multi-modal understanding and ability to reason across temporally-resolved data.
-- The strongest overall performance is achieved by internvl3-78b at 69.1% accuracy, outperforming closed-source baselines like gpt4o by 2.5%.
-- The longitudinal track reveals persistent weaknesses in baseline LLMs.
-- In this setup, we augment the baseline LLMs with access to external tools, including foundation model-based modules (UNI, Chen et al.
-- Results are reported per task and model, and improvements are measured relative to tool-free baselines.
-- Outcome and recurrence tasks, which showed low baseline performance, also benefit modestly from the improved visual reasoning capabilities.
-- Outcome prediction—which already exhibited strong baseline performance—also sees incremental gains, underscoring the potential of even generic tools to enhance structured clinical reasoning.
-- Foundation models trained on biomedical corpora or medical imaging datasets have demonstrated promising capabilities in generalization and zero-shot reasoning (Moor et al., 2023).
-- In the longitudinal evaluation track, the conversation begins with baseline clinical information and the introduction of the primary cancer type.
-- The CONCH foundation model is utilized for zero-shot region-ofinterest (ROI) classification, where candidate labels are supplied by the LLM.
-- In this case, the tool-augmented model uses the output of the ABMIL model that quantifies the percent of positive cells in a IHC core, which, in contrast to the zero-shot LLM, leads to the correct answer.
-
-=== ARCHITECTURE (12 sentences, first 12) ===
+=== ARCHITECTURE (12 sentences) ===
 - Existing evaluations primarily assess unimodal, decontextualized question-answering, overlooking multi-agent decision-making environments such as Molecular Tumor Boards (MTBs).
 - H&E resources and tools molecular tumor board patient genomics bioinformatics tools expert consensus criteria Sequencing Treatment Diagnosis Labtests Pathology ongoing clinical trials database Vision LMs time b.
 - 2.3 Agent System Current LLM-based systems struggle to reason across multiple modalities and timepoints (Hager et al., 2024; AlSaad et al., 2024)—a critical requirement in real-world clinical decision-making.
@@ -160,15 +147,28 @@ Abstract | Introduction | related works, see Appendix B. | Results on MTBBench w
 - The UniV2 foundation model is applied to each patch to generate feature embeddings, which are subsequently aggregated using the ABMIL.
 - On the other hand, qwen25-7b cannot identify the correct subtype because it only requested the primary tumor slide, which is too high level to identify the critical features for cancer subtype identification.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (11 sentences) ===
+- 3 Empirical Evaluation We evaluate models on both the multi-modal and longitudinal tracks of MTBBench under two conditions: (i) baseline inference without tool support and (ii) augmented inference with access to domain-specific tools, across several metrics, including their accuracy, analysis on multi-modal understanding and ability to reason across temporally-resolved data.
+- The strongest overall performance is achieved by internvl3-78b at 69.1% accuracy, outperforming closed-source baselines like gpt4o by 2.5%.
+- The longitudinal track reveals persistent weaknesses in baseline LLMs.
+- In this setup, we augment the baseline LLMs with access to external tools, including foundation model-based modules (UNI, Chen et al.
+- Results are reported per task and model, and improvements are measured relative to tool-free baselines.
+- Outcome and recurrence tasks, which showed low baseline performance, also benefit modestly from the improved visual reasoning capabilities.
+- Outcome prediction—which already exhibited strong baseline performance—also sees incremental gains, underscoring the potential of even generic tools to enhance structured clinical reasoning.
+- Foundation models trained on biomedical corpora or medical imaging datasets have demonstrated promising capabilities in generalization and zero-shot reasoning (Moor et al., 2023).
+- In the longitudinal evaluation track, the conversation begins with baseline clinical information and the introduction of the primary cancer type.
+- The CONCH foundation model is utilized for zero-shot region-ofinterest (ROI) classification, where candidate labels are supplied by the LLM.
+- In this case, the tool-augmented model uses the output of the ABMIL model that quantifies the percent of positive cells in a IHC core, which, in contrast to the zero-shot LLM, leads to the correct answer.
+
+=== ABLATION (1 sentences) ===
 - If a sample has been taken and sequenced, additional 19 patient data is provided in tabular format, such as gene mutations, copy number alterations, and structural variants.
 
-=== COST (4 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- For the overlapping sets, the external reviewers received 45 questions to review via the app, and the QA pairs were rated as Good as is, Needs minor rewording, or Inappropriate.
+- 18 Table 3: Average inter-rater agreement metrics of ten experts over 45 questions.
+
+=== COST (4 sentences) ===
 - Each cell reports the model’s mean accuracy, with confidence intervals computed by resampling (with replacement) 1,000 times from the set of patient–question pairs within each task.
 - For each task, we sample with replacement from the set of question outcomes per model, compute the mean accuracy per sample, and extract the 2.5th and 97.5th percentiles to define the confidence interval.
 - To ensure compatibility and optimal performance, we adhere strictly to the preprocessing and usage guidelines outlined in the model card, including image normalization and text-token preparation for the dual-encoder architecture.
 - The reranker jointly embeds the query and each article’s abstract as a text pair and computes a logit-based relevance score.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- For the overlapping sets, the external reviewers received 45 questions to review via the app, and the QA pairs were rated as Good as is, Needs minor rewording, or Inappropriate.
-- 18 Table 3: Average inter-rater agreement metrics of ten experts over 45 questions.

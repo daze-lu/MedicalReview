@@ -64,7 +64,7 @@ Preprint.
 === SECTION HEADINGS ===
 Abstract | Introduction | Methods | Experimental Setup | Experiments | Discussion | Related Work | Conclusion | approach in main experiment: | Evaluation Metrics | Setup and Challenging Interval Formulation | Results on Full Datasets
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - We constructed Challenging subsets for six benchmark:(1) Hallucination: TruthfulQA [17]; (2) Reasoning: ARC-C [18], BBH [19]; (3) Domain Knowledge: LogiQA [20], MedQA [21], and MMLU-Pro [22].
 - 4 Accuracy (%) TruthfulQA ARC-C 15 35 14 30 13 25 35 30 25 20 LogiQA Accuracy (%) BBH MedQA 13.0 MMLU-Pro 20 6.50 12.5 6.25 15 12.0 6.00 11.5 10 1 2 3 5 Number of Agents (N) 5.75 1 2 3 5 Number of Agents (N) 1 2 3 5 Number of Agents (N) Figure 2: Impact of Agent Scaling.
 - Regarding iteration depth, T = 3 emerges as the optimal configuration: T = 2 provides insufficient rounds for the sub-martingale drift to amplify truth signals, while T = 5 exhibits performance degradation on tasks like LogiQA and MedQA, suggesting that excessive iterations allow the persistent majority to reassert pressure, causing truth-holders to eventually capitulate.
@@ -75,21 +75,7 @@ Abstract | Introduction | Methods | Experimental Setup | Experiments | Discussio
 - MedQA [21] is a large-scale biomedical question-answering dataset collected from medical licensing exams in the US (USMLE), Mainland China, and Taiwan.
 - MMLU-Pro (Law) [22] is a robust version of the classic MMLU benchmark, designed to rigorously evaluate reasoning by increasing difficulty, removing noise, and expanding the option set.
 
-=== BASELINE (46 sentences, first 12) ===
-- However, recent work reveals a limitation:standard MAD cannot improve belief correctness beyond majority voting; we refer to this as the Martingale Curse.
-- Experiments on challenging subsets across six benchmarks show AceMAD recovers sparse truth signals even when initial majorities are incorrect, substantially outperforming baseline methods.
-- However, recent work [9] analysis reveals a fundamental barrier: without external supervision, standard MAD operates as a martingale process where expected belief correctness remains constant across debate rounds, reducing to majority voting in expectation.
-- Our experiments in §3 (Table 1) confirm this empirically: on challenging subsets where initial majorities are wrong, majority voting achieves only 14.0% accuracy, and standard MAD improves marginally to 22.1%, far below what purely collaborative reasoning ∗ Equal contribution.
-- 2.2 The Challenging Interval Standard aggregation methods such as majority voting rely on the Condorcet Jury Theorem, which assumes agent errors are independent [16].
-- The “Debate-as-Martingale” hypothesis [9] poses a fundamental challenge to the field: if MAD cannot theoretically outperform majority voting in expectation, then the computational cost of iterative interaction is unjustifiable.
-- To investigate the validity of this hypothesis in challenging scenarios, we conducted a systematic empirical analysis comparing Majority Voting against three distinct MAD (Standard/Decentralized, Centralized, and Sparse) across the challenging subsets of six diverse benchmarks.
-- We compare Majority Voting with three MAD variants .
-- Overall, MAD variants consistently outperform the Majority Voting baseline across the benchmarks.
-- These subsets are defined by instances where a naive single-agent baseline consistently fails, often due to logical traps or domain-specific misconceptions.
-- For fairness in comparison,all baselines are evaluated on the same data subsets.More details are provided in Appendix B.
-- As a baseline, we employ Majority Voting, representing ensemble aggregation without inter-agent communication.
-
-=== ARCHITECTURE (116 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 116 sentences) ===
 - This curse arises because correlated errors cause agents to converge toward erroneous consensus, where debate merely reinforces collective mistakes rather than filtering noise.
 - We prove this cognitive potential manifests as information-theoretic superiority and, under nonlinear aggregation, converts into submartingale drift toward truth, directly breaking the Martingale Curse.
 - 1 Introduction The advanced reasoning abilities of large language models (LLMs) have made collaborative reasoning via Multi-Agent Debate (MAD) a promising paradigm for solving complex tasks [1] including code generation [2], misinformation detection [3], mathematical problem solving [4, 5] and visual QA [6].
@@ -103,7 +89,21 @@ Abstract | Introduction | Methods | Experimental Setup | Experiments | Discussio
 - This asymmetry manifests in their second-order beliefs [11]: (1) The majority, suffering from false consensus effect [12], assumes everyone shares their view and is “surprised” when contradicted; (2) truth-holders can anticipate the specific errors the majority will commit [13, 14].
 - To address this challenge, We propose the AceMAD (Asymmetric Cognitive potential Energy for Multi-Agent Debate), which converts this latent potential into directed drift toward truth.
 
-=== ABLATION (14 sentences, first 12) ===
+=== BASELINE (first 12 of 46 sentences) ===
+- However, recent work reveals a limitation:standard MAD cannot improve belief correctness beyond majority voting; we refer to this as the Martingale Curse.
+- Experiments on challenging subsets across six benchmarks show AceMAD recovers sparse truth signals even when initial majorities are incorrect, substantially outperforming baseline methods.
+- However, recent work [9] analysis reveals a fundamental barrier: without external supervision, standard MAD operates as a martingale process where expected belief correctness remains constant across debate rounds, reducing to majority voting in expectation.
+- Our experiments in §3 (Table 1) confirm this empirically: on challenging subsets where initial majorities are wrong, majority voting achieves only 14.0% accuracy, and standard MAD improves marginally to 22.1%, far below what purely collaborative reasoning ∗ Equal contribution.
+- 2.2 The Challenging Interval Standard aggregation methods such as majority voting rely on the Condorcet Jury Theorem, which assumes agent errors are independent [16].
+- The “Debate-as-Martingale” hypothesis [9] poses a fundamental challenge to the field: if MAD cannot theoretically outperform majority voting in expectation, then the computational cost of iterative interaction is unjustifiable.
+- To investigate the validity of this hypothesis in challenging scenarios, we conducted a systematic empirical analysis comparing Majority Voting against three distinct MAD (Standard/Decentralized, Centralized, and Sparse) across the challenging subsets of six diverse benchmarks.
+- We compare Majority Voting with three MAD variants .
+- Overall, MAD variants consistently outperform the Majority Voting baseline across the benchmarks.
+- These subsets are defined by instances where a naive single-agent baseline consistently fails, often due to logical traps or domain-specific misconceptions.
+- For fairness in comparison,all baselines are evaluated on the same data subsets.More details are provided in Appendix B.
+- As a baseline, we employ Majority Voting, representing ensemble aggregation without inter-agent communication.
+
+=== ABLATION (first 12 of 14 sentences) ===
 - Ablations study confirm peer prediction is essential: removing second-order cognition collapses performance by 14.6%, validating that cognitive potential energy, not first-order confidence, breaks the Martingale Curse.
 - We compare Majority Voting with three MAD variants .
 - Overall, MAD variants consistently outperform the Majority Voting baseline across the benchmarks.
@@ -117,11 +117,11 @@ Abstract | Introduction | Methods | Experimental Setup | Experiments | Discussio
 - For MAD variants, the final decision is determined by weighted voting (Eq.
 - Sparse MAD [37] is a variant of the decentralized framework designed to enhance computational efficiency.
 
-=== COST (3 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- However, beyond N = 10, accuracy plateaus or even declines, most notably on BBH.
+- Below we provide detailed descriptions of each benchmark and explain why they are particularly suitable for evaluating debate mechanisms in the Challenging Interval: TruthfulQA [17] is a benchmark designed to evaluate the truthfulness of LLMs, comprising 817 questions across 38 categories such as health, law, and finance.
+
+=== COST (3 sentences) ===
 - The “Debate-as-Martingale” hypothesis [9] poses a fundamental challenge to the field: if MAD cannot theoretically outperform majority voting in expectation, then the computational cost of iterative interaction is unjustifiable.
 - B.3 Evaluation Metrics We report accuracy as the primary metric, computed as the proportion of instances where the final aggregated decision matches the ground truth.
 - For each agent i, we compute the realized average of others’ reports, 1 X (t) (t) Q̄−i := Pj , N −1 j̸=i and assign a Brier-type peer prediction score (t) Si (t) (t) 2 := 1 − Q̂i − Q̄−i 2 .
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- However, beyond N = 10, accuracy plateaus or even declines, most notably on BBH.
-- Below we provide detailed descriptions of each benchmark and explain why they are particularly suitable for evaluating debate mechanisms in the Challenging Interval: TruthfulQA [17] is a benchmark designed to evaluate the truthfulness of LLMs, comprising 817 questions across 38 categories such as he

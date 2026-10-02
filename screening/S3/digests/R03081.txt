@@ -90,7 +90,7 @@ to substantial overlap in their effective input contexts(Wang et al., 2025; Zhan
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Experiments | Experimental Setup | Evaluation Metrics | Results and Analysis | Method | methods. This indicates that judge-side reuse is | methods are provided in Appendix A.5. This is | Ablation Studies | Discussion and Future Directions | Conclusion | Limitations | evaluation and safeguards. Finally, while KV reuse | Results | Datasets Details | evaluation protocol as closely as possible; for full | Evaluation Instructions:
 
-=== BENCHMARK (12 sentences, first 12) ===
+=== BENCHMARK (12 sentences) ===
 - Across GSM8K, MMLU, and HumanEval, we find that reuse strategies that are effective for execution agents can severely perturb judge behavior: end-task accuracy may appear stable, yet the judge’s selection becomes highly inconsistent with dense prefill.
 - The primary metric for the judge’s final answer: exact-match accuracy for GSM8K and MMLU, and Pass@1 for HumanEval (also denoted as Acc.
 - Settings MMLU GSM8K HumanEval Shuffle Method Acc.
@@ -104,15 +104,7 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Eval
 - FinalSelectBest for MMLU You are a judge that selects which agent produced the best multiple-choice answer.
 - The task is: {user_question} Candidate Agent Answers: Agent 1, role is MMLU Solver, output is: {agent_1_current} Agent 2, role is MMLU Solver, output is: {agent_2_current} Agent 3, role is MMLU Solver, output is: {agent_3_current} Agent 4, role is MMLU Solver, output is: {agent_4_current} 20 Figure 14: FinalSelectBest for Code Prompting Template.
 
-=== BASELINE (6 sentences, first 12) ===
-- remains close to the dense-prefill baseline, indicating that the judge’s cross-candidate comparison is highly sensitive to judge-side reuse.
-- Our findings are obtained under a specific judging protocol (joint multi-candidate selection with structured outputs) and candidate-generation settings (few-shot prompting and chain-of-thought style rationales).
-- Revisiting self-consistency from dynamic distributional alignment perspective on answer aggregation.
-- Self-consistency improves chain of thought reasoning in language models.
-- A.4 Slot-Aligned Stabilization Baseline We evaluate a slot-aligned variant that indexes reuse decisions by fixed candidate slots to test whether slot identity alone can stabilize reuse under shuffle.
-- Your job is to select which single agent produced the best answer.
-
-=== ARCHITECTURE (37 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 37 sentences) ===
 - To enable such collaboration, execution agents and the meta-agent must repeatedly exchange intermediate reasoning, candidate outputs, and contextual information, leading to substantial overlap in their effective input contexts(Wang et al., 2025; Zhang et al., 2025a).
 - However, in multi-agent settings, simple prefix-based reuse is often ineffective: although agents typically share substantial contextual overlap (e.g., task instructions or exchanged messages), their prompts frequently diverge due to role specifications, intermediate reasoning, or agent-specific context.
 - This has motivated cross-prefix (approximate) reuse methods that enable reuse under partially shared prefixes and have reported substantial speedups for generation agents in multi-agent pipelines (Yang et al., 2025; Yao et al., 2025; Ye et al., 2025a; Lu et al., 2025).
@@ -126,7 +118,15 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Eval
 - LLM-based judges are increasingly deployed as decision modules in highstakes workflows including healthcare, finance, and legal analysis (Xie et al., 2024, 2023; Raju et al., 2024), where selection robustness is critical.
 - This setting is especially common in multi-agent systems, where a judge must aggregate and attribute outputs from several execution agents.
 
-=== ABLATION (18 sentences, first 12) ===
+=== BASELINE (6 sentences) ===
+- remains close to the dense-prefill baseline, indicating that the judge’s cross-candidate comparison is highly sensitive to judge-side reuse.
+- Our findings are obtained under a specific judging protocol (joint multi-candidate selection with structured outputs) and candidate-generation settings (few-shot prompting and chain-of-thought style rationales).
+- Revisiting self-consistency from dynamic distributional alignment perspective on answer aggregation.
+- Self-consistency improves chain of thought reasoning in language models.
+- A.4 Slot-Aligned Stabilization Baseline We evaluate a slot-aligned variant that indexes reuse decisions by fixed candidate slots to test whether slot identity alone can stabilize reuse under shuffle.
+- Your job is to select which single agent produced the best answer.
+
+=== ABLATION (first 12 of 18 sentences) ===
 - Our ablation further demonstrates that explicit crosscandidate interaction is crucial for preserving dense-prefill decisions.
 - We show that judge-side reuse can be decision-non-invariant: it may preserve end-task accuracy while substantially changing which candidate the judge selects, especially under order perturbations.
 - Through attention analyses and controlled ablations, we attribute the failure to disrupted cross-candidate interaction; we further develop PAL-KV as a probe to rule out agent identity as the dominant bottleneck and discuss practical directions such as interactionaware reuse and risk-aware gating.
@@ -140,7 +140,10 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Eval
 - 6.3 Naïve Reuse 1.00 0.82 KVCOMM PAL-KV slot1 1.00 JCR (%) Dense Prefill Naïve Reuse Dense Prefill 1.00 JCR (%) 1.00 0.981.02 0.89 JCR (%) 1.091.061.09 1.00 ACC (%) Relative Attention 1.2 1.0 0.8 0.6 0.4 0.2 0.0 Figure 4: Ablations under shuffle: judge-side decision non-invariance persists.
 - This highlights a key tension in judge-centric systems: adding candidates improves solution quality but expands the space of crosscandidate interactions that reuse must preserve, making invariant selection increasingly fragile.
 
-=== COST (35 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- We evaluate on: (i) a fixed MMLU3 validation subset of 153 questions sampled with seed=888; (ii) the full GSM8K4 test set (1,319 problems); and (iii) the full HumanEval5 Python set (161 tasks).
+
+=== COST (first 12 of 35 sentences) ===
 - To reduce the dominant prefill cost in such pipelines, recent work advocates KV cache reuse across partially shared contexts and reports substantial speedups for generation agents.
 - Top: dense prefill recomputes the judge KV cache and selects Agent 1.
 - science/r/kv_reuse_fails-5B0C 1 1 this interaction improves robustness and reasoning quality, it also introduces severe computational redundancy: each agent repeatedly performs a full prefill pass over largely overlapping context, causing inference cost to scale rapidly with the number of agents (Ye et al., 2025a).
@@ -149,4 +152,7 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Eval
 - Dense prefill recomputes the full judge cache, while Naïve Reuse aligns and stitches execution-side candidate KV chunks.
 - use K(·) to denote the KV cache obtained by encoding a token sequence, and K(s)[u] to denote the KV entries in K(s) corresponding to a subsequence u ⊆ s.
 - For each candidate response yi , the execution agent has already computed and cached its KV entries under its execution-time context Siexec : Ci = K(Siexec ) [yi ].
-- Let oi be the starting token position (index) of candidate yi in the judge input, and let Ci→oi denote the positio
+- Let oi be the starting token position (index) of candidate yi in the judge input, and let Ci→oi denote the position-aligned version of Ci (e.g., via RoPE (Su et al., 2024) re-indexing) so that it is valid starting at position oi in the judge sequence.
+- Dense prefill recomputes the judge KV cache from scratch as K(S J ).
+- It excludes the shared judge prefix and output tokens.
+- To understand why judge selections change under reuse, we analyze attention patterns during the judge’s first-token generation.

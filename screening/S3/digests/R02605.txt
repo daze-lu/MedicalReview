@@ -66,7 +66,7 @@ is costly and hard to scale (Arora et al. 2025; Lyu et al.
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Method | Limitation of scalar rewards | Experiments | Experimental Setup | Data and training. Criterion-source variants use four | Ablation Studies | Limitations | Conclusion | Dataset Construction and Reproducibility | dataset described above. Table 3 reports its source allocation | Dataset construction and reward inputs. A standalone | Data Construction | DATA
 
-=== BENCHMARK (12 sentences, first 12) ===
+=== BENCHMARK (12 sentences) ===
 - Med PubMed MMLU GPQA IFEval HB-Hard MedXpert Arena MCQA QA Med Med.
 - 2026b), MedMCQA (Pal, Umapathi, and Sankarasubbu 2022), PubMedQA (Jin et al.
 - 2019), and an aggregate over MMLU medical subjects (Hendrycks et al.
@@ -80,19 +80,7 @@ Abstract | Introduction | Related Work | Method | Limitation of scalar rewards |
 - At the final checkpoint, Three-State finishes below the shared base on four of the nine main-table benchmarks: MedXpertQA-Text, MedMCQA, PubMedQA, and IFEval-Loose, with changes of −0.81, −0.55, −4.80, and −42.89 points.
 - Pairwise Advantages recover the small MedXpertQAText and MedMCQA declines, leave the final PubMedQA score nearly unchanged, and reduce the IFEval-Loose decline by 30.32 points.
 
-=== BASELINE (10 sentences, first 12) ===
-- Separately, if criterion judgments aggregate to identical final rewards, vanilla group-relative optimization provides no direction within the group (Shao et al.
-- The binary baseline asks whether each criterion is satisfied: bij ∈ {yes, no}, |C(q)| X 1 ⊮[bij = yes].
-- , 𝑑" = −1, +1 Otherwise, use vanilla GRPO Advantage Normolization + R1 R2 R3 R4 Pairwise judge Output: A (wins), B (wins), or same Shuffle pairs - ⚖ ↔ Replace only the zero GRPO signal Native GRPO Advantage 𝑅# − 𝜇( 𝐴$%&' = # 𝜎( + 𝜖 𝑅) = ⋯ = 𝑅* ⟹ 𝐴$%&' = 0, # 0 Lenth Penalty final scalar reward： 𝑅!
-- Non-tied groups retain vanilla GRPO advantages.
-- 4 Experiments Experimental Setup Models and baselines.
-- GRPO + DPO is our matched baseline: it uses the same data, three-state rewards, accepted exact-tie pairs, seed, and training budget as ConRub-Med, adding an unweighted DPO term with β = 2 to vanilla GRPO (Rafailov et al.
-- Relative to Qwen3-4B-Instruct-2507, it improves HealthBenchHard by 32.68 points and GPQA-Diamond by 17.41 points, and it outperforms the matched GRPO + DPO baseline on all six medical benchmarks.
-- As training progresses, scalar reward therefore distinguishes fewer responses, leaving more groups with zero vanilla GRPO advantages.
-- Under vanilla GRPO, every response in these exact-tie groups would have zero group-relative advantage.
-- In every affected update, at least one exact-tie group that would contribute no group-relative policy-gradient signal under vanilla GRPO instead supplies a nonzero training direction.
-
-=== ARCHITECTURE (32 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 32 sentences) ===
 - Separately, if criterion judgments aggregate to identical final rewards, vanilla group-relative optimization provides no direction within the group (Shao et al.
 - (i) We introduce Consensus Rubric Construction, in which three models generate criteria independently and a separate reviewer retains criteria supported by all three.
 - RaR compares weighted aggregation with holistic scoring, while alternating reinforcement learning with contextual rubric rewards (ARL-RR) alternates across semantic rubric classes to avoid fixed scalarization (Gunjal et al.
@@ -106,7 +94,19 @@ Abstract | Introduction | Related Work | Method | Limitation of scalar rewards |
 - 2019), and an aggregate over MMLU medical subjects (Hendrycks et al.
 - Among the binary-scoring variants, Consensus Rubrics obtain the highest medical average, 49.26 versus 47.51–48.93 for the single-generator conditions.
 
-=== ABLATION (17 sentences, first 12) ===
+=== BASELINE (10 sentences) ===
+- Separately, if criterion judgments aggregate to identical final rewards, vanilla group-relative optimization provides no direction within the group (Shao et al.
+- The binary baseline asks whether each criterion is satisfied: bij ∈ {yes, no}, |C(q)| X 1 ⊮[bij = yes].
+- , 𝑑" = −1, +1 Otherwise, use vanilla GRPO Advantage Normolization + R1 R2 R3 R4 Pairwise judge Output: A (wins), B (wins), or same Shuffle pairs - ⚖ ↔ Replace only the zero GRPO signal Native GRPO Advantage 𝑅# − 𝜇( 𝐴$%&' = # 𝜎( + 𝜖 𝑅) = ⋯ = 𝑅* ⟹ 𝐴$%&' = 0, # 0 Lenth Penalty final scalar reward： 𝑅!
+- Non-tied groups retain vanilla GRPO advantages.
+- 4 Experiments Experimental Setup Models and baselines.
+- GRPO + DPO is our matched baseline: it uses the same data, three-state rewards, accepted exact-tie pairs, seed, and training budget as ConRub-Med, adding an unweighted DPO term with β = 2 to vanilla GRPO (Rafailov et al.
+- Relative to Qwen3-4B-Instruct-2507, it improves HealthBenchHard by 32.68 points and GPQA-Diamond by 17.41 points, and it outperforms the matched GRPO + DPO baseline on all six medical benchmarks.
+- As training progresses, scalar reward therefore distinguishes fewer responses, leaving more groups with zero vanilla GRPO advantages.
+- Under vanilla GRPO, every response in these exact-tie groups would have zero group-relative advantage.
+- In every affected update, at least one exact-tie group that would contribute no group-relative policy-gradient signal under vanilla GRPO instead supplies a nonzero training direction.
+
+=== ABLATION (first 12 of 17 sentences) ===
 - |C(q)| j=1 Both pointwise variants add the same soft-overlength penalty (Yu et al.
 - i,t All variants use the following per-group objective, combining group-relative advantages with asymmetric clipping (Yu 1 Directional Criterion Credit ?
 - All controlled variants initialize from Qwen3-4B-Instruct-2507 (Qwen Team 2025), with Qwen3-32B (Yang et al.
@@ -120,7 +120,11 @@ Abstract | Introduction | Related Work | Method | Limitation of scalar rewards |
 - ConRub-Med also produces the shortest responses among the compared variants.
 - Matched ablations clarify how the feedback path contributes: Three-State scoring mainly improves medical performance, while Pairwise Advantages produce larger generalization gains by recovering an optimization signal in tied groups.
 
-=== COST (19 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- Using the resulting rubric dataset of 5,166 prompts, it scores 38.98 ± 1.04 (mean ± SD) on HealthBench-Hard, compared with InfiMed-ORBIT’s 33.60 with 8,000 samples and 37.30 with 28,000.
+- The resulting 59,378 instances comprise 49,046 consensus-constructed content criteria and 10,332 global controls.
+
+=== COST (first 12 of 19 sentences) ===
 - Rubrics written or validated by physicians offer strong clinical grounding, but involving experts in every instance is costly.
 - For token t of response i, define the current-toold-policy importance ratio ρi,t (θ) = πθ (yi,t | q, yi,<t ) .
 - πθold (yi,t | q, yi,<t ) Let Atrain denote the advantage supplied to that token.
@@ -133,7 +137,3 @@ Abstract | Introduction | Related Work | Method | Limitation of scalar rewards |
 - Rates are computed over unique prompts in each benchmark.
 - The reward function uses only criterion text: criterion weights and deterministic-rule routing are inactive, and the length penalty uses the global rollout limit instead of target_response_tokens.
 - We compute percentile 95% confidence intervals using 10,000 bootstrap replicates at the question level, stratified by the assigned single generator.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- Using the resulting rubric dataset of 5,166 prompts, it scores 38.98 ± 1.04 (mean ± SD) on HealthBench-Hard, compared with InfiMed-ORBIT’s 33.60 with 8,000 samples and 37.30 with 28,000.
-- The resulting 59,378 instances comprise 49,046 consensus-constructed content criteria and 10,332 global controls.

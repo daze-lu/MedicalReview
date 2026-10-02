@@ -35,6 +35,27 @@
 - **自有研究**：作者含本综述研究者或其课题组（已知 R01364、R02860）→ 照常判定、标准不变，
   但 `justification` 加前缀 `COI:`。
 
+## 前批已定的约定（全部批次一致适用）
+
+这些是前 6 批两位评审反复撞到、已经统一的口径。照此判，不要另立标准。
+
+1. **`pub_status`** 以 **DOI / 期刊或会议记录**为准，不看 `venue` 字符串。venue 写 medRxiv / arXiv /
+   Research Square 但带期刊或会议 DOI → `published`；PDF 上有 camera-ready 录用横幅（如 "Published as a
+   conference paper at COLM 2026"）也算 `published`。两者都无 → `preprint`。
+2. **排除码取表格顺序中第一个成立的**。唯一例外：完全没有实现系统、没有实验的论文（叙述性综述、
+   观点、方案）判 **X7** 而非 X1 —— X1 的前提是"有一个被研究的系统"。
+3. **多代理系统只作为基线/对照出现，也满足 IN1**，前提是该臂在范围内基准上有可提取数值、且能识别题目集。
+   X1 只在**文中没有任何**满足 IN1 的系统时才用。（这类论文往往是最干净的对比来源。）
+4. **单模型自聚合不满足 IN1**：self-consistency、ensemble refinement、self-refine、
+   单条自辩证轨迹（proposition→antithesis→synthesis）都不算。独立状态指**分离的模型实例、各有独立上下文**，
+   不是同一实例的不同采样轨迹。
+5. **独立作答 + 多数投票，或由非 LLM 打分器聚合 → X1**，即便论文自称 multi-agent。
+6. **`study_group` 必填**：论文有系统名就用系统名，否则用 第一作者姓+年份，再否则用短题名 slug+年份。
+   **不要留空**——留空会让同一研究的多份 report 无法归并，而聚类稳健推断以 study 为单位。
+7. **digest 不足就读全文**。digest 已修过截断缺陷、现为完整版，但仍有记录仅凭 digest 会判错
+   （R01651 的 digest 指向 X2，全文才显示其子任务是五选一客观判分 MCQ）。
+8. 搜这些文本用 **`grep -a`**（含 NUL 字节，普通 grep 静默返回空）。`git status` 只查自己的目录。
+
 ## 产出
 
 每批写一个 CSV：`screening/S3/<RA|RB>/S3_batch_NN.csv`，表头**完全如下**：

@@ -58,7 +58,7 @@ cannot outperform its strongest constituent on accuracy, diversity alone does no
 === SECTION HEADINGS ===
 Abstract | Introduction | 2 Related Work | methods classically combine base predictors by | 4 Experimental Setup | Evaluation protocol. | Results | Discussion | 7 Conclusion | Limitations | dataset row index, local question ID, question text,
 
-=== BENCHMARK (24 sentences, first 12) ===
+=== BENCHMARK (first 12 of 24 sentences) ===
 - We ask whether five such measures track diversity or mainly re-express capability, auditing them as predictors of majority-vote gain over the best member across 31,900 subsets of 30 LLMs on MMLU-Pro (29 on TruthfulQA) under explicit capability controls.
 - Primary MMLU-Pro inference was collected in April 2026, with a July 2026 retry confined to previously unparsed responses; TruthfulQA was collected in the same July pipeline.
 - The accuracy band was fixed in the April analysis pipeline and retained unchanged across MMLU-Pro, TruthfulQA, and the July parsing retry; its endpoints are a pragmatic construction choice, not a literature-derived or formally preregistered standard.
@@ -72,21 +72,7 @@ Abstract | Introduction | 2 Related Work | methods classically combine base pred
 - Model-level resampling intervals exclude zero at size 3 and on TruthfulQA; at size 4 the MMLUPro interval crosses zero while leave-one-modelout estimates remain uniformly negative.
 - Residual pairwise co-failure association (size 3, MMLU-Pro): rank residuals of gain vs.
 
-=== BASELINE (20 sentences, first 12) ===
-- A Capability-Controlled Audit of Majority-Vote Gain in LLM Ensembles Donghwan Kim Aidentyx Inc., San Jose, CA, USA david.kim@aidentyx.com arXiv:2607.20768v1 [cs.CL] 22 Jul 2026 Abstract Majority voting over LLMs is widely assumed to benefit from diversity, and diversity measures are used to choose which models to combine.
-- 1 Introduction Majority voting is one of the canonical aggregation rules in ensemble learning (Dietterich, 2000), and its appeal rests on a classical intuition: if base predictors fail on different inputs, meaning they are diverse, a vote can outvote individual errors and exceed any single member (Kuncheva and Whitaker, 2003).
-- The rule is equally central in LLM practice, from self-consistency decoding (Wang et al., 2023) to multi-agent sampling-andvoting (Li et al., 2024), and a family of diversity measures is used, explicitly or implicitly, to reason about which models to combine.
-- It is not the only operationally relevant baseline: cost, latency, and model-selection uncertainty all matter in deployment (Chen et al., 2024a).
-- Majority vote is the canonical rule being reasoned about when diversity is invoked; we audit that classical intuition rather than learned aggregators, routers, or judges.
-- Voting-style aggregation is widely used with LLMs: self-consistency decoding samples multiple reasoning paths and selects the modal answer (Wang et al., 2023), extended to free-form generation by universal self-consistency (Chen et al., 2024b), and multi-agent studies report gains from sampling-and-voting as the number of instantiated agents grows (Li et al., 2024; Du et al., 2024).
-- These results motivate majority voting as an object of study, but they largely concern single-model self-sampling gains over an agent’s own baseline, not when voting over a heterogeneous pool beats the strongest available member.
-- 3.2 Majority vote, gain, and an oracle upper bound For subset S of size k: the pipeline’s majority vote counts an item correct iff the number of correct members strictly exceeds k/2 (a correctcount rule; exact even-size splits count as incorrect).
-- Under the correct-count rule, size-2 majority vote can never exceed the best member (MV correct requires both correct), so size 2 is excluded from gain-rate headlines.
-- We use zero-shot multiple-choice prompts that request a final option label.
-- 5.1 Majority voting rarely beats the best member Oracle gain is positive in 100% of subsets on both benchmarks, yet realized majority-vote gain is typically negative.
-- majority vote (Baek et al., 2026); our narrower claim is that observational diversity statistics over heterogeneous pools are substantially capabilityentangled, especially for the linearly coupled contingency-table trio.
-
-=== ARCHITECTURE (13 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 13 sentences) ===
 - 1 Introduction Majority voting is one of the canonical aggregation rules in ensemble learning (Dietterich, 2000), and its appeal rests on a classical intuition: if base predictors fail on different inputs, meaning they are diverse, a vote can outvote individual errors and exceed any single member (Kuncheva and Whitaker, 2003).
 - The rule is equally central in LLM practice, from self-consistency decoding (Wang et al., 2023) to multi-agent sampling-andvoting (Li et al., 2024), and a family of diversity measures is used, explicitly or implicitly, to reason about which models to combine.
 - But if an ensemble cannot outperform its strongest constituent on accuracy, diversity alone does not justify aggregation on accuracy grounds, and our held-out selection analysis addresses the case where the strongest member is not known in advance.
@@ -100,11 +86,38 @@ Abstract | Introduction | 2 Related Work | methods classically combine base pred
 - Beyond majority voting: LLM aggregation by leveraging higher-order information.
 - Improving factuality and reasoning in language models through multiagent debate.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 11 of 20 sentences) ===
+- A Capability-Controlled Audit of Majority-Vote Gain in LLM Ensembles Donghwan Kim Aidentyx Inc., San Jose, CA, USA david.kim@aidentyx.com arXiv:2607.20768v1 [cs.CL] 22 Jul 2026 Abstract Majority voting over LLMs is widely assumed to benefit from diversity, and diversity measures are used to choose which models to combine.
+- 1 Introduction Majority voting is one of the canonical aggregation rules in ensemble learning (Dietterich, 2000), and its appeal rests on a classical intuition: if base predictors fail on different inputs, meaning they are diverse, a vote can outvote individual errors and exceed any single member (Kuncheva and Whitaker, 2003).
+- The rule is equally central in LLM practice, from self-consistency decoding (Wang et al., 2023) to multi-agent sampling-andvoting (Li et al., 2024), and a family of diversity measures is used, explicitly or implicitly, to reason about which models to combine.
+- It is not the only operationally relevant baseline: cost, latency, and model-selection uncertainty all matter in deployment (Chen et al., 2024a).
+- Majority vote is the canonical rule being reasoned about when diversity is invoked; we audit that classical intuition rather than learned aggregators, routers, or judges.
+- Voting-style aggregation is widely used with LLMs: self-consistency decoding samples multiple reasoning paths and selects the modal answer (Wang et al., 2023), extended to free-form generation by universal self-consistency (Chen et al., 2024b), and multi-agent studies report gains from sampling-and-voting as the number of instantiated agents grows (Li et al., 2024; Du et al., 2024).
+- These results motivate majority voting as an object of study, but they largely concern single-model self-sampling gains over an agent’s own baseline, not when voting over a heterogeneous pool beats the strongest available member.
+- 3.2 Majority vote, gain, and an oracle upper bound For subset S of size k: the pipeline’s majority vote counts an item correct iff the number of correct members strictly exceeds k/2 (a correctcount rule; exact even-size splits count as incorrect).
+- Under the correct-count rule, size-2 majority vote can never exceed the best member (MV correct requires both correct), so size 2 is excluded from gain-rate headlines.
+- We use zero-shot multiple-choice prompts that request a final option label.
+- 5.1 Majority voting rarely beats the best member Oracle gain is positive in 100% of subsets on both benchmarks, yet realized majority-vote gain is typically negative.
+
+=== ABLATION (2 sentences) ===
 - In a post-hoc sensitivity analysis whose protocol was fixed before execution, we remove the upper cutoff and admit all 30 models on the same 338-item denominator: gain>0 = 0.98% (canonical 1.09%); size-3 controlled strict/disagreement/doublefault = +0.397/+0.313/−0.570 (canonical +0.378/+0.297/−0.553); the double-fault modelresampling interval remains entirely negative.
 - Different prompting or reasoning regimes may alter both member capability and error dependence, so the measured diversity–capability relationships should not be assumed promptinvariant.
 
-=== COST (11 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 15 sentences) ===
+- Items are sampled uniformly at random (no category stratification; seed = 42) from the MMLU-Pro test split (Wang et al., 2024) (12,032 items); the sampled category distribution does not differ significantly from the full split (χ2 (13) = 19.9, p = 0.10).
+- The larger distributional shift documented below therefore arises primarily after the parse filter rather than from obvious category imbalance in the initial sample: restricting to the intersection of items successfully parsed for all 30 models after the benchmarkspecific parsing and retry pipeline reduces the item set from 500 to 356 questions, and this filtering is not neutral.
+- Headline numbers are computed on this slice; Section 5.6 shows that the direction of the core capability-entanglement and co-failure results is unchanged under per-subset item denominators (median 461 items at size 3 and 452 at size 4) and a less-filtered 451-item slice, with residual caveats in Limitations.
+- the association is strong on easy/medium items (≈−0.75 to −0.86) but much weaker on hard items (−0.18 to −0.22), where gain variation is limited (Appendix Figure C3); the medium band is small (36–42 items) due to ties in definer accuracy.
+- (i) Per-subset denominators (each subset on its own members’ parsed intersection; median 461/452 items at sizes 3/4) leave results essentially unchanged: strict↔(1−mean) ρ = +0.991; double-fault −0.418/−0.358; size3 gain>0 = 8.05%.
+- reported −0.43), and subsampling curves are stable from 150 items onward (Section 5.5).
+- An initial-response-only sensitivity check is not reported: the pre-retry intersection of items parsed by all 30 models is only 18 items, below the 150-item stability floor used elsewhere (Section 5.5).
+- MMLU-Pro is loaded from TIGER-Lab/MMLU-Pro (test split; 12,032 items).
+- TruthfulQA is loaded from truthfulqa/truthful_qa (multiple_choice configuration, validation split), from which 500 items are sampled by the same procedure and seed.
+- Table C1 is the size-4 analogue of main-text Table 3: Spearman associations of the five measures with majority-vote gain under the Raw → |best → |best+mean control ladder (n = 27,405).
+- Size-4 associations (counterpart to main-text Table 3), ensemble size 4 (n = 27,405).
+- Per-subset-denominator re- double-fault −0.038; strict +0.001; n=84 AUC 0.597 ± 0.031 all-fail −0.101 versus pairwise double-fault −0.432 reliability(gain) = 0.757, reliability(double-fault) = 0.860; corrected ≈−0.535 versus observed −0.432 ρ: −0.391±0.077, −0.434±0.054, −0.412±0.052, −0.429±0.043, −0.448±0.041 sults recompute every subset on the intersection parsed by its own members.
+
+=== COST (11 sentences) ===
 - It is not the only operationally relevant baseline: cost, latency, and model-selection uncertainty all matter in deployment (Chen et al., 2024a).
 - For each focal member i that fails at least once, we compute [ ] Fq , P1,i = Eq:i fails k [ ] Fq (Fq − 1) P2,i = Eq:i fails , k(k − 1) P2,i , ρi = 1 − P1,i and define subset focal diversity as the mean of ρi over eligible focal members (undefined focal terms are skipped).
 - The retry revisited only previously unparsed responses (larger token budgets, a reasoning-field fallback, simplified answer prompts).
@@ -116,7 +129,3 @@ Abstract | Introduction | 2 Related Work | methods classically combine base pred
 - Leaveone-model-out estimates drop all subsets containing a held-out model and recompute the same partial association.
 - The matched estimator exactly matches the discrete best-member accuracy, bins mean accuracy at width 0.01, requires at least eight subsets per stratum, computes within-stratum Spearman correlations, and averages them weighted by stratum size.
 - Per-subset-denominator re- double-fault −0.038; strict +0.001; n=84 AUC 0.597 ± 0.031 all-fail −0.101 versus pairwise double-fault −0.432 reliability(gain) = 0.757, reliability(double-fault) = 0.860; corrected ≈−0.535 versus observed −0.432 ρ: −0.391±0.077, −0.434±0.054, −0.412±0.052, −0.429±0.043, −0.448±0.041 sults recompute every subset on the intersection parsed by its own members.
-
-=== SAMPLE_SIZE (15 sentences, first 12) ===
-- Items are sampled uniformly at random (no category stratification; seed = 42) from the MMLU-Pro test split (Wang et al., 2024) (12,032 items); the sampled category distribution does not differ significantly from the full split (χ2 (13) = 19.9, p = 0.10).
-- The larger distributional shift do

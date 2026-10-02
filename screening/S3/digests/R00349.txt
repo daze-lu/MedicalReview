@@ -11,26 +11,12 @@ Two complementary approaches were developed: MediLore and MediOut. MediLore empl
 === SECTION HEADINGS ===
 Abstract | Introduction | Methods | Results | Discussion | Related work | Evaluation in open-ended medical QA contexts | Methodology | Dataset description and preprocessing | Results and analysis | Evaluation and performance metrics | Evaluation metric and its formulations | Experiment tracking and reproducibility | Evaluation/save strategy | Evaluation of MediOut | Ablation studies | Evaluation and clinical validation limitations | Data privacy considerations | Conclusion | Data availability statement | Data Availability Statement
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Both models were trained and evaluated on clinically curated datasets, including MedQA, PubMedQA, and MedMCQA.
 - Datasets such as MedQA, PubMedQA, and MedMCQA were specifically chosen due to their credibility within medical QA research and their suitability for evaluating clinical decision-making abilities.
 - Comparative evaluation with baseline models Metric comparison For comprehensive comparative benchmarking, we evaluate our models against a set of widely recognized open-source medical QA baselines, including BioBERT, PubMedBERT, and MedQA-BERT.
 
-=== BASELINE (30 sentences, first 12) ===
-- MediLore retained up to 91% of the ensembling accuracy while reducing inference cost to approximately 0.3% of the baseline, significantly lowering latency from 141 seconds to 190 ms.
-- The key contributions of this work are as follows: We perform a structured empirical evaluation of weighted LoRA adapter merging (MediLore) within a medical question-answering (QA) setting, analyzing its efficiency and semantic alignment characteristics relative to baseline configurations.
-- Ensemble methods for diagnostic robustness In high-stakes medical decision-making, model ensembles consistently outperform single models by reducing variance and capturing complementary decision boundaries (Yang et al., 2023).
-- For example, weighted majority voting in tumor grading ensembles has improved robustness to noisy modalities such as low-resolution CT scans.
-- In radiology report summarization, lightweight tuning modules have matched full fine-tuning baselines at a fraction of the cost and GPU memory load (Wang et al., 2023).
-- Instead of relying solely on simple majority voting, MediOut employs a semantic-consensus aggregation strategy.
-- Impact studies Evaluation of MediOut The performance of MediOut was compared against individual models and the baseline.
-- The performance of the MediLore models was evaluated against baseline models, as shown in Table 3: Performance of MediLore models on medical QA task.
-- Model BLEU ROUGE-L BERTScore BioBERT similarity BioBERT (baseline) 0.60 0.64 0.74 0.83 MediLore DeepSeek-R1-Distill-Qwen-1.5B 0.70 0.73 0.90 0.93 MediLore Qwen2.5-Math-1.5B 0.67 0.71 0.88 0.91 As shown in Table 3, LoRA fine-tuning improves model performance across all evaluated metrics compared to the baseline model.
-- Comparative evaluation with baseline models Metric comparison For comprehensive comparative benchmarking, we evaluate our models against a set of widely recognized open-source medical QA baselines, including BioBERT, PubMedBERT, and MedQA-BERT.
-- The results shown in Table 6 indicate that the proposed architecture achieves higher scores than the evaluated baseline models across several evaluation metrics.
-- Performance comparison with baseline models.
-
-=== ARCHITECTURE (43 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 43 sentences) ===
 - MediOut utilizes an output-level ensembling strategy that aggregates predictions from multiple fine-tuned models using semantic similarity-based scoring.
 - BLEU score improvements were moderate (0.066-0.074), indicating that semantic alignment gains were more substantial than lexical overlap improvements.DiscussionThe results demonstrate that MediLore and MediOut provide complementary advantages in medical QA systems.
 - Discussion The results demonstrate that MediLore and MediOut provide complementary advantages in medical QA systems.
@@ -44,7 +30,21 @@ Abstract | Introduction | Methods | Results | Discussion | Related work | Evalua
 - Dynamic output ensembling and semantic alignment Text-generating clinical models require not only correctness but also semantic fidelity to critical patient facts.
 - Adapter-level merging combines domain knowledge within model parameters, whereas output-level ensembling aggregates responses across models.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (first 12 of 30 sentences) ===
+- MediLore retained up to 91% of the ensembling accuracy while reducing inference cost to approximately 0.3% of the baseline, significantly lowering latency from 141 seconds to 190 ms.
+- The key contributions of this work are as follows: We perform a structured empirical evaluation of weighted LoRA adapter merging (MediLore) within a medical question-answering (QA) setting, analyzing its efficiency and semantic alignment characteristics relative to baseline configurations.
+- Ensemble methods for diagnostic robustness In high-stakes medical decision-making, model ensembles consistently outperform single models by reducing variance and capturing complementary decision boundaries (Yang et al., 2023).
+- For example, weighted majority voting in tumor grading ensembles has improved robustness to noisy modalities such as low-resolution CT scans.
+- In radiology report summarization, lightweight tuning modules have matched full fine-tuning baselines at a fraction of the cost and GPU memory load (Wang et al., 2023).
+- Instead of relying solely on simple majority voting, MediOut employs a semantic-consensus aggregation strategy.
+- Impact studies Evaluation of MediOut The performance of MediOut was compared against individual models and the baseline.
+- The performance of the MediLore models was evaluated against baseline models, as shown in Table 3: Performance of MediLore models on medical QA task.
+- Model BLEU ROUGE-L BERTScore BioBERT similarity BioBERT (baseline) 0.60 0.64 0.74 0.83 MediLore DeepSeek-R1-Distill-Qwen-1.5B 0.70 0.73 0.90 0.93 MediLore Qwen2.5-Math-1.5B 0.67 0.71 0.88 0.91 As shown in Table 3, LoRA fine-tuning improves model performance across all evaluated metrics compared to the baseline model.
+- Comparative evaluation with baseline models Metric comparison For comprehensive comparative benchmarking, we evaluate our models against a set of widely recognized open-source medical QA baselines, including BioBERT, PubMedBERT, and MedQA-BERT.
+- The results shown in Table 6 indicate that the proposed architecture achieves higher scores than the evaluated baseline models across several evaluation metrics.
+- Performance comparison with baseline models.
+
+=== ABLATION (8 sentences) ===
 - The DeepSeek-R1-Distill-Qwen-1.5B model, a distilled variant, provides fast response times and low resource requirements without significant loss of accuracy, making it more flexible for real-world systems.
 - This operation produces a merged adapter that blends knowledge from both model variants.
 - Specifically, it combines responses from independently fine-tuned variants of DeepSeek-1.5B and Qwen2.5-Math-1.5B, both augmented with LoRA adapters.
@@ -54,7 +54,7 @@ Abstract | Introduction | Methods | Results | Discussion | Related work | Evalua
 - Furthermore, the MediOut ensemble variant leverages the complementary strengths of individual fine-tuned models, leading to an additional 4.2% gain in BioBERT-based F1 score (0.896 → 0.934).
 - Ablation studies As shown in Table 9, the rank-16 MediLore configuration offers a good balance between accuracy and efficiency, emerging as the most practical setup for clinical deployment.
 
-=== COST (53 sentences, first 12) ===
+=== COST (first 12 of 53 sentences) ===
 - Existing large language models (LLMs) achieve strong performance but are often limited by high memory usage, latency, and inconsistent behavior in handling rare or complex clinical queries.
 - MediLore retained up to 91% of the ensembling accuracy while reducing inference cost to approximately 0.3% of the baseline, significantly lowering latency from 141 seconds to 190 ms.
 - However, the practical deployment of these models in healthcare settings still faces major challenges, primarily due to their computational demands, inference latency, and inconsistency in performance across rare and complex medical queries.

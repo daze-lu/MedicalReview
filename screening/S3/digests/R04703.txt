@@ -63,28 +63,14 @@ reasoni
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Experiments | Setup | Method | methods rather than as a strict multi-agent baseline, since | Ablation study | Conclusion | framework, 2024. URL https://arxiv.org/abs/2308.00352. | 7. Result: π . | Limitations
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - To accommodate the varying reasoning complexity across benchmarks, we set the maximum generation length to 20,000 tokens for AIME 2024/2025, 8,192 tokens for GPQA-Diamond, and 4,192 tokens for MedQA and MBPP+.
 - Model Qwen3 -4B Method AIME 2024 AIME 2025 MedQA MBPP+ GPQA D.
 - On knowledge-based QA, ReLAT shows clear gains on GPQA-Diamond and comparable results to LatentMAS on MedQA.
 - On MedQA, ReLAT performs comparably to LatentMAS across model scales, while both methods improve substantially over Single.
 - Instruction: Multiple-Choice Questions (GPQA / MedQA) Reason through your answer step-by-step.
 
-=== BASELINE (23 sentences, first 12) ===
-- Across mathematical reasoning, knowledge QA, and code generation benchmarks on the Qwen family, ReLAT consistently improves over single-model inference, text-based collaboration, open-loop latent collaboration, and alternative test-time training objectives.
-- On Qwen3-8B, ReLAT raises AIME 2024 accuracy from 56.7% to 73.3%, a 16.6-point gain over the strongest open-loop latent baseline.
-- Traditional reasoning paradigms externalize intermediate computation as natural language, including chain-of-thought rationales, self-refinement traces, and text-based communication among agents [Wei et al., 2022b, Madaan et al., 2023, Shinn et al., 2023, Li et al., 2023, Hong et al., 2023].
-- We benchmark ReLAT on mathematical reasoning, knowledge-intensive QA, and code generation, comparing against single-model inference, text-level communication, static latent-state communication, and alternative test-time training objectives.
-- Chain-of-thought prompting, self-reflection, critic-based refinement, debate, and verbal feedback make intermediate reasoning visible and easy to inspect [Wei et al., 2022a, Gou et al., 2024].
-- We compare ReLAT with three types of baselines: (1) Single, standard single-model inference; (2) TextMAS, a text-level communication baseline where intermediate reasoning is exchanged through discrete natural-language messages; and (3) LatentMAS[Zou et al., 2025], an open-loop latent communication baseline where continuous KV-cache states are passed forward and treated as reliable once produced.
-- Improvements are reported relative to the Single baseline.
-- At the Qwen3-4B scale, ReLAT achieves 79.9%, outperforming the same-scale LatentMAS baseline at 73.5%.
-- Panel (b) compares ReLAT with a compute-matched direct reconstruction TTT baseline that reconstructs the question without routing the reconstruction loss through the latent thought sequence.
-- We first compare against two representative TTT baselines: (1) COME Zhang et al.
-- We further include a compute-matched Direct Reconstruction TTT baseline, which uses the same temporary LoRA update budget to reconstruct the current test question, but does not construct the differentiable Question → Latent Thought → Question cycle.
-- Entropy-based or context-based objectives can improve over the NoTTT baseline, but they do not directly check whether the intermediate latent state preserves the original problem constraints.
-
-=== ARCHITECTURE (14 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 14 sentences) ===
 - Across mathematical reasoning, knowledge QA, and code generation benchmarks on the Qwen family, ReLAT consistently improves over single-model inference, text-based collaboration, open-loop latent collaboration, and alternative test-time training objectives.
 - A growing line of work therefore moves intermediate reasoning into latent or cache-level representations, including latent collaboration, direct cache-to-cache communication, thought communication, and latent-space inference [Zou et al., 2025, Fu et al., 2025, Zheng et al., 2025, Li et al., 2025], aiming to preserve richer internal representations and enable more efficient continuous computation.
 - Early reasoning and multi-agent systems have primarily relied on natural language as the medium for intermediate reasoning and communication.
@@ -98,11 +84,28 @@ Abstract | Introduction | Related Work | Experiments | Setup | Method | methods 
 - Metagpt: Meta programming for a multi-agent collaborative framework, 2024.
 - Autogen: Enabling next-gen llm applications via multi-agent conversation, 2023.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 12 of 23 sentences) ===
+- Across mathematical reasoning, knowledge QA, and code generation benchmarks on the Qwen family, ReLAT consistently improves over single-model inference, text-based collaboration, open-loop latent collaboration, and alternative test-time training objectives.
+- On Qwen3-8B, ReLAT raises AIME 2024 accuracy from 56.7% to 73.3%, a 16.6-point gain over the strongest open-loop latent baseline.
+- Traditional reasoning paradigms externalize intermediate computation as natural language, including chain-of-thought rationales, self-refinement traces, and text-based communication among agents [Wei et al., 2022b, Madaan et al., 2023, Shinn et al., 2023, Li et al., 2023, Hong et al., 2023].
+- We benchmark ReLAT on mathematical reasoning, knowledge-intensive QA, and code generation, comparing against single-model inference, text-level communication, static latent-state communication, and alternative test-time training objectives.
+- Chain-of-thought prompting, self-reflection, critic-based refinement, debate, and verbal feedback make intermediate reasoning visible and easy to inspect [Wei et al., 2022a, Gou et al., 2024].
+- We compare ReLAT with three types of baselines: (1) Single, standard single-model inference; (2) TextMAS, a text-level communication baseline where intermediate reasoning is exchanged through discrete natural-language messages; and (3) LatentMAS[Zou et al., 2025], an open-loop latent communication baseline where continuous KV-cache states are passed forward and treated as reliable once produced.
+- Improvements are reported relative to the Single baseline.
+- At the Qwen3-4B scale, ReLAT achieves 79.9%, outperforming the same-scale LatentMAS baseline at 73.5%.
+- Panel (b) compares ReLAT with a compute-matched direct reconstruction TTT baseline that reconstructs the question without routing the reconstruction loss through the latent thought sequence.
+- We first compare against two representative TTT baselines: (1) COME Zhang et al.
+- We further include a compute-matched Direct Reconstruction TTT baseline, which uses the same temporary LoRA update budget to reconstruct the current test question, but does not construct the differentiable Question → Latent Thought → Question cycle.
+- Entropy-based or context-based objectives can improve over the NoTTT baseline, but they do not directly check whether the intermediate latent state preserves the original problem constraints.
+
+=== ABLATION (2 sentences) ===
 - 5.5 Ablation study To further analyze the characteristics of our framework, we conducted a series of ablation experiments on the representative Qwen3-8B model.
 - (a) Learning rate (b) Thought token length η AIME 24 AIME 25 K AIME 24 AIME 25 1e-4 5e-5 2e-5 1e-5 53.30% 60.00% 73.33% 63.33% 53.33% 63.33% 63.33% 60.00% 4 8 16 32 66.67% 63.33% 73.33% 73.33% 56.67% 63.33% 63.33% 63.33% Table 3: Hyperparameter ablations on AIME 2024 and AIME 2025.
 
-=== COST (27 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- For the test-time training phase, the learning rate η is selected from [1 × 10−5 , 5 × 10−5 ], and we use AdamW to perform N = 16 optimization steps per instance.
+
+=== COST (first 12 of 27 sentences) ===
 - While such textual traces are readable and externally inspectable, they incur substantial token overhead and force a discrete bottleneck on intermediate computation.
 - We identify the loss of intermediate fidelity as the core cost of moving reasoning from natural language into latent space.
 - However, explicit text communication is token-intensive and discrete, since each intermediate state must be decoded into language before being passed to another reasoning step or agent.
@@ -115,6 +118,3 @@ Abstract | Introduction | Related Work | Experiments | Setup | Method | methods 
 - The reconstruction loss is X LReLAT = − log P (qk | E, q<k ; θ, ϕ), (9) k∈M(Q) where M(Q) is a loss mask that selects the original question tokens and excludes template tokens, padding, and other formatting artifacts.
 - To accommodate the varying reasoning complexity across benchmarks, we set the maximum generation length to 20,000 tokens for AIME 2024/2025, 8,192 tokens for GPQA-Diamond, and 4,192 tokens for MedQA and MBPP+.
 - Panel (b) compares ReLAT with a compute-matched direct reconstruction TTT baseline that reconstructs the question without routing the reconstruction loss through the latent thought sequence.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- For the test-time training phase, the learning rate η is selected from [1 × 10−5 , 5 × 10−5 ], and we use AdamW to perform N = 16 optimization steps per instance.

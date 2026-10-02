@@ -71,28 +71,14 @@ Corresponding Author.
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Dataset Statistics | Evaluation Metrics | Experiments | Evaluation Baselines | Ablation Study | Conclusion | Limitations | dataset for automatic medical diagnosis. Advances | evaluation metrics. | dataset statistics. | data construction and the agent reasoning pipeline. | frameworks operate under a Zero-shot Chain-of-Thought | data leakage. The benchmark comprises two subsets: | frameworks on MedEinst. We observe three critical phenomena: | frameworks that optimize for agreement, ECR-AGENT | limitations of standard LLMs (Richens et al., 2020). | Data Samples
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - Existing benchmarks focus on knowledge evaluation (e.g., Medical QA on USMLE(Jin et al., 2021; Pal et al., 2022)) or clinical task performance (e.g., Clinical Summarization(Johnson et al., 2023) and Prognosis Prediction (Jiang et al., 2023; Chen et al., 2024)), testing static knowledge recall and standardized procedures.
 - Early datasets like MedQA (Jin et al., 2021) and PubMedQA (Jin et al., 2019) assess factual knowledge, while DDXPlus (Fansi Tchango et al., 2022) and AgentClinic (Schmidgall et al., 2024c) evaluate diagnostic processes.
 - 2 Medical Benchmarks for LLMs LLMs have progressed from general medical assistants (Singhal et al., 2023; Achiam et al., 2023) passing USMLE exams to reasoning models using "think-before-answer" paradigms and LLMbased agents employing collaboration and retrieval.
 - Pubmedqa: A dataset for biomedical research question answering.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (21 sentences, first 12) ===
-- Extensive Evaluation of 17 LLMs shows frontier models achieve high baseline accuracy but severe bias trap rates.
-- Baseline Accuracy (Accbase = |Scorrect_control |/Ntotal ) establishes the model’s fundamental diagnostic capability.
-- Firstly, the intuitive pathway generates Top-k candidate diagnoses Dset = {d1 , ..., dk } via Chain-of-Thought prompting, capturing patternbased hypotheses.
-- 5 Experiments 5.1 Evaluation Baselines We compare ECR-Agent against 3 baseline types: 1) General LLMs: state-of-the-art proprietary (GPT-5, Claude-Sonnet-4.5, Gemini-2.5-Pro) and open-source LLMs (DeepSeek-R1, Qwen36 Table 1: Performance comparison of current LLMs and LLM-based Agents.
-- 5.2 DCI CGME Base Acc (↑) Rob Acc (↑) Trap Rate (↓) ✓ ✓ ✓ 40.25 55.49 69.49 11.86 19.94 24.21 43.46 38.32 33.75 Overall Performance Comparison improvements (69.49% baseline accuracy, 24.21% robust accuracy, 33.75% bias trap rate), empirically validating that resolving the Einstellung Effect requires a paradigm shift from statistical fitting (probability) to causal verification (evidence).
-- While frontier models like GPT-5 and Gemini-2.5-Pro achieve the highest baseline accuracy (54.30% and 53.58%), they exhibit disproportionately high Bias Trap Rates (>50%), indicating a fundamental trade-off where models that better fit general medical distributions develop stronger priors that aggressively filter out low-probability counter-evidence (Perceptual Blindness, Fig.
-- 5 reveals a failure of Scaling Laws in robust medical reasoning: no meaningful correlation exists between model size and robustness, with frontier models like GPT-5 and Gemini-2.5-Pro occupying a “High Capability, High Bias” region where scaling improves baseline diagnostic capability (ACCbase ) but paradoxically exacerbates Einstellung susceptibility.
-- reasoning-optimized (DeepSeek-R1) and massive-scale LLMs (Qwen3235B), showing CoT capabilities as pattern matchers that collapse when diagnosis requires overriding priors with specific evidence.
-- 6 Conclusion We introduced MedEinst, the first counterfactual benchmark exposing the Einstellung Effect in medical LLMs, revealing that frontier models achieve high baseline accuracy yet remain severely susceptible to statistical shortcuts.
-- Medagents: Large language models as collaborators for zero-shot medical reasoning.
-- Appendix C outlines the implementation details, including experimental settings and baseline configurations.
-- We define the following metrics: Algorithm 2 ECR-Agent Evolution & Inference Pipeline • Baseline Accuracy (Accbase ): Measures the fundamental diagnostic capability on standard clinical presentations.
-
-=== ARCHITECTURE (40 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 40 sentences) ===
 - Existing benchmarks fail to detect this critical failure mode.
 - The Einstellung Effect manifests critically in DDx scenarios requiring identification of subtle discriminative features between similar diseases.
 - ECR-Agent comprises two core components: (1) Dynamic Causal Inference (DCI) for structured diagnostic reasoning, and (2) Critic-driven Graph and Memory Evolution (CGME) for accumulating clinical experience.
@@ -106,16 +92,29 @@ Abstract | Introduction | Related Work | Dataset Statistics | Evaluation Metrics
 - (b) Critic-Driven Graph & Memory Evolution (CGME) iteratively refines the system by storing validated reasoning paths in an exemplar base and consolidating disease-specific knowledge into evolving illness graphs.
 - Further incorporating CGME yields additional significant gains to 69.49% Base Accuracy and reduces Trap Rate to 33.75%, proving the critical role of experience accumulation.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 11 of 21 sentences) ===
+- Extensive Evaluation of 17 LLMs shows frontier models achieve high baseline accuracy but severe bias trap rates.
+- Baseline Accuracy (Accbase = |Scorrect_control |/Ntotal ) establishes the model’s fundamental diagnostic capability.
+- Firstly, the intuitive pathway generates Top-k candidate diagnoses Dset = {d1 , ..., dk } via Chain-of-Thought prompting, capturing patternbased hypotheses.
+- 5 Experiments 5.1 Evaluation Baselines We compare ECR-Agent against 3 baseline types: 1) General LLMs: state-of-the-art proprietary (GPT-5, Claude-Sonnet-4.5, Gemini-2.5-Pro) and open-source LLMs (DeepSeek-R1, Qwen36 Table 1: Performance comparison of current LLMs and LLM-based Agents.
+- 5.2 DCI CGME Base Acc (↑) Rob Acc (↑) Trap Rate (↓) ✓ ✓ ✓ 40.25 55.49 69.49 11.86 19.94 24.21 43.46 38.32 33.75 Overall Performance Comparison improvements (69.49% baseline accuracy, 24.21% robust accuracy, 33.75% bias trap rate), empirically validating that resolving the Einstellung Effect requires a paradigm shift from statistical fitting (probability) to causal verification (evidence).
+- While frontier models like GPT-5 and Gemini-2.5-Pro achieve the highest baseline accuracy (54.30% and 53.58%), they exhibit disproportionately high Bias Trap Rates (>50%), indicating a fundamental trade-off where models that better fit general medical distributions develop stronger priors that aggressively filter out low-probability counter-evidence (Perceptual Blindness, Fig.
+- 5 reveals a failure of Scaling Laws in robust medical reasoning: no meaningful correlation exists between model size and robustness, with frontier models like GPT-5 and Gemini-2.5-Pro occupying a “High Capability, High Bias” region where scaling improves baseline diagnostic capability (ACCbase ) but paradoxically exacerbates Einstellung susceptibility.
+- reasoning-optimized (DeepSeek-R1) and massive-scale LLMs (Qwen3235B), showing CoT capabilities as pattern matchers that collapse when diagnosis requires overriding priors with specific evidence.
+- 6 Conclusion We introduced MedEinst, the first counterfactual benchmark exposing the Einstellung Effect in medical LLMs, revealing that frontier models achieve high baseline accuracy yet remain severely susceptible to statistical shortcuts.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- Appendix C outlines the implementation details, including experimental settings and baseline configurations.
+
+=== ABLATION (2 sentences) ===
 - We define a Counterfactual Pair(xc ,xt ) consisting of: (1) Control Case (xc ), a typical presentation where statistical priors align with the ground truth (GT) ygt ; and (2) Trap Case (xt ), an adversarial variant generated via minimal modification.
 - In contrast, ECR-Agent achieves substantial 5.3 Ablation Study We conduct an ablation study on ECR-Agent (Qwen3-32B as the base model) to evaluate the module effectiveness.
 
-=== COST (2 sentences, first 12) ===
-- Third, the evidence audit module computes an evidencebased causal graph score for each candidate disease, 2 generates graph summary with disease-centric subgraphs, retrieves similar cases from an exemplar base, and produces the final diagnosis grounded in verified evidence rather than pattern matching.
-- Agents tend to converge on the most likely probabilistic token rather than the ground truth evidence.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
 - We collect 226,814 samples covering 49 pathologies from the DDXPlus dataset (Fansi Tchango et al., 2022) Dsrc and filter for "Hard Candidates" where evidence-based reasoning is strictly necessary.
 - To ensure high-quality pairs, we employ an “LLM-as-a-Judge” committee J = {GPT-5, DeepSeek-R1, Gemini-2.5-Pro} 3.3 Dataset Statistics MedEinst contains 5,383 counterfactual pairs of clinical narratives (10,766 cases total) covering 49 pathologies, derived from the DDXPlus test split to avoid data leakage.
 - Instead, we curated a compact Balanced Seed Subset consisting of only 853 cases (approximately 8% of the available training data).This subset was constructed using a Capped Sampling Strategy: we randomly sampled a maximum of N = 20 cases per pathology, while retaining all available samples for rare diseases.
 - The benchmark comprises two subsets: • Test Set (The Benchmark): Derived from the DDXPlus test split, this set contains 5,383 counterfactual pairs of clinical narratives (totaling 10,766 cases) covering 49 pathologies.
+
+=== COST (2 sentences) ===
+- Third, the evidence audit module computes an evidencebased causal graph score for each candidate disease, 2 generates graph summary with disease-centric subgraphs, retrieves similar cases from an exemplar base, and produces the final diagnosis grounded in verified evidence rather than pattern matching.
+- Agents tend to converge on the most likely probabilistic token rather than the ground truth evidence.

@@ -48,7 +48,7 @@ list precision, and remaining non-inferior on list recall.
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | 2. Related work | 7. Experiments | 8. Discussion | 9. Conclusion
 
-=== BENCHMARK (16 sentences, first 12) ===
+=== BENCHMARK (first 12 of 16 sentences) ===
 - Adjacent biomedical-QA evaluations include PubMedQA [9] (snippet-level closed-domain QA) and MedQA / USMLE [10] (medical-exam multiple choice), but BioASQ remains unique in evaluating four answer types end-to-end over PubMed retrieval.
 - Factoid MRR shows a smaller retrieval-side gap (+0.090) and Table 7 MedQA placements on the Task 14B 2026 preliminary leaderboard.
 - We submitted under team identifier MedQA on all four batches of Task 14B, with up to five candidates per phase per batch.
@@ -62,21 +62,7 @@ Abstract | 1. Introduction | 2. Related work | 7. Experiments | 8. Discussion | 
 - Between-team comparison should use each team’s best-of-five slot (BioASQ allows five submissions per team, and Table 7 rows are MedQA’s best of five).
 - Lu, “PubMedQA: A dataset for biomedical research question answering,” in Proceedings of EMNLP-IJCNLP, 2019, pp.
 
-=== BASELINE (18 sentences, first 12) ===
-- On Task 12B 2024 validation, a cost-pragmatic re-retrieval policy beats a skill-strict baseline significantly on list 𝐹1 and list precision, at ≈ 12% lower re-retrieval cost.
-- The cost-pragmatic policy that re-retrieves only Tier 1 plus selectively rescues Tier 2 saves ≈ 12% re-retrieval cost while significantly beating the skill-strict baseline on list 𝐹1 (paired bootstrap CI [+0.004, +0.049]) and list precision, and remaining non-inferior on list recall.
-- Modern biomedical answering uses instruction-tuned LMs [27] over retrieved context, building on the Transformer architecture [28] and the BERT-style masked-LM [29] and few-shot GPT-style prompted-LM [30] paradigms.
-- Our single-agent prompt design (§6.1) builds on chain-of-thought prompting [35] by structuring reasoning per answer type rather than as free-form rationales.
-- Multi-model ensembling of large language models has three contemporary paradigms: voting and self-consistency [37]; probability-weighted aggregation (requires calibrated log-probabilities across heads); LLM-as-judge [38], which uses a learned model to select one candidate.
-- & multi-query Snippet pool (union) re-retrieve Selective re-retrieval Pipelines A / B / B-min BGE quality gate per-type calibrated; flag T1/T2/T3 if flagged BGE rerank, top-𝑁 per type Phase B combiner single-agent / 3-stage team cross-model / synonym union Submission: exact + ideal answers (+ docs/snips for Phase A+) Figure 1: System pipeline.
-- ΔR@10 is the relative change (% off the no-rerank baseline of 0.687).
-- Three-stage QA team The 3-stage QA team is a more structured alternative to the single-agent prompt, with separate Evidence Analyst, Answer Specialist, and Validator agents in the spirit of self-refinement [48] and chain-ofverification [49] but with explicit role separation rather than iterative self-feedback.
-- The Analyst produces a structured evidence brief; the Specialist applies the single-agent rules using the brief; the Validator cross-checks format compliance and content against snippets.
-- Paired bootstrap 95% CIs (𝑛iter = 2000) on each variant minus claude_solo baseline yield nine significant deltas (Table 5).
-- Two clean model-only ablations on Phase B with identical single-agent prompts.
-- Combined with the b2 result that the type-selective hybrid variant (MedQA-1) wins combined exact and ties #1 on factoid MRR, the live data supports a routing-based system over a single-model fallback.
-
-=== ARCHITECTURE (36 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 36 sentences) ===
 - For Phase B answering we decompose multi-model ensemble lift into a selection component bounded by the per-question oracle and a fusion component that aggregators can exceed.
 - On the Task 14B 2026 preliminary leaderboard our team places first on the combined-exact aggregate on three of the eight (phase × batch) leaderboards, wins four individual question-type cells, and takes #1 on Phase B b3 ideal.
 - (an LLM-as-judge returns one verbatim) or by aggregation (a deterministic rule constructs a new candidate, e.g., by unioning synonym sets).
@@ -90,7 +76,21 @@ Abstract | 1. Introduction | 2. Related work | 7. Experiments | 8. Discussion | 
 - When the target metric rewards candidate-set enlargement, aggregators can produce outputs no selector can match.
 - We aggregate per question into two signals (the top-scoring snippet and the number of snippets above a per-type threshold calibrated on validation) and flag a question when either indicates retrieval failure.
 
-=== ABLATION (32 sentences, first 12) ===
+=== BASELINE (first 12 of 18 sentences) ===
+- On Task 12B 2024 validation, a cost-pragmatic re-retrieval policy beats a skill-strict baseline significantly on list 𝐹1 and list precision, at ≈ 12% lower re-retrieval cost.
+- The cost-pragmatic policy that re-retrieves only Tier 1 plus selectively rescues Tier 2 saves ≈ 12% re-retrieval cost while significantly beating the skill-strict baseline on list 𝐹1 (paired bootstrap CI [+0.004, +0.049]) and list precision, and remaining non-inferior on list recall.
+- Modern biomedical answering uses instruction-tuned LMs [27] over retrieved context, building on the Transformer architecture [28] and the BERT-style masked-LM [29] and few-shot GPT-style prompted-LM [30] paradigms.
+- Our single-agent prompt design (§6.1) builds on chain-of-thought prompting [35] by structuring reasoning per answer type rather than as free-form rationales.
+- Multi-model ensembling of large language models has three contemporary paradigms: voting and self-consistency [37]; probability-weighted aggregation (requires calibrated log-probabilities across heads); LLM-as-judge [38], which uses a learned model to select one candidate.
+- & multi-query Snippet pool (union) re-retrieve Selective re-retrieval Pipelines A / B / B-min BGE quality gate per-type calibrated; flag T1/T2/T3 if flagged BGE rerank, top-𝑁 per type Phase B combiner single-agent / 3-stage team cross-model / synonym union Submission: exact + ideal answers (+ docs/snips for Phase A+) Figure 1: System pipeline.
+- ΔR@10 is the relative change (% off the no-rerank baseline of 0.687).
+- Three-stage QA team The 3-stage QA team is a more structured alternative to the single-agent prompt, with separate Evidence Analyst, Answer Specialist, and Validator agents in the spirit of self-refinement [48] and chain-ofverification [49] but with explicit role separation rather than iterative self-feedback.
+- The Analyst produces a structured evidence brief; the Specialist applies the single-agent rules using the brief; the Validator cross-checks format compliance and content against snippets.
+- Paired bootstrap 95% CIs (𝑛iter = 2000) on each variant minus claude_solo baseline yield nine significant deltas (Table 5).
+- Two clean model-only ablations on Phase B with identical single-agent prompts.
+- Combined with the b2 result that the type-selective hybrid variant (MedQA-1) wins combined exact and ties #1 on factoid MRR, the live data supports a routing-based system over a single-model fallback.
+
+=== ABLATION (first 12 of 32 sentences) ===
 - We quality-gate every question with a BGE cross-encoder, partition flagged questions into Tier 1 (severe coverage failure) / Tier 2 / Tier 3 (borderline), and run a controlled ablation of three re-retrieval policies on the full Task 12B 2024 validation set (𝑛 = 340).
 - §2 reviews related work; §3–5 give a system overview and describe the two-pipeline retrieval architecture, the BGE quality gate, and the costquality re-retrieval ablation; §6 introduces the four Phase B combiners including the selection–fusion framework; §7 presents results on validation, held-out test, and the live Task 14B leaderboard; §8 discusses implications and limitations; §9 concludes.
 - ablation showing that hybrid fusion is what lifts recall past the ≈ 80–83% BM25-only and semantic-only plateaus, and the intuition for why complementary first-stage signals matter on biomedical queries.
@@ -104,10 +104,21 @@ Abstract | 1. Introduction | 2. Related work | 7. Experiments | 8. Discussion | 
 - Paired bootstrap 95% CIs (𝑛iter = 2000) on each variant minus claude_solo baseline yield nine significant deltas (Table 5).
 - We treat the retrieval gap as the highest-priority follow-up because it is large in absolute terms and because the controlled retrieval ablation in §7.1 demonstrates the same direction at smaller magnitude.
 
-=== COST (22 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- On the historical BioASQ-13b retrieval slice (3,986 questions, years 5–13) the first stage reaches R@200 = 99.3% with sub-100 ms query latency.
+- The synonym-union resolver (super_crossmodel) recovers synonym depth (6.21/item) but underperforms crossmodel on b4 𝐹1 (0.442 vs 0.486) because it admits items proposed by only one head at higher rates (9.15 items/q vs 6.95), some of which are wrong.
+- All results are on the BioASQ-13b retrieval slice (3,986 questions, years 5–13) with the rest of the pipeline held fixed.
+
+=== COST (first 12 of 22 sentences) ===
 - Cost-Pragmatic Quality Gating and Selection–Fusion Multi-Model Combiners for BioASQ Phase A+/B BioASQ Task 14B 2026 Dima Galat1,* , Marian-Andrei Rizoiu1 1 University of Technology Sydney, Australia Abstract We describe our BioASQ Task 14B 2026 system.
 - On Task 12B 2024 validation, a cost-pragmatic re-retrieval policy beats a skill-strict baseline significantly on list 𝐹1 and list precision, at ≈ 12% lower re-retrieval cost.
 - On Task 13B 2025 our synonym-union resolver wins list recall on every head, while GPT-5.5 solo retains the list-𝐹1 lead because the resolver’s wider item set costs precision.
 - A quantitative cost–quality decomposition of agent re-retrieval.
 - Iterative agent retrieval (concept decomposition → multi-strategy queries → citation expansion) is expensive at the tokenbudget level.
-- The cost-pragmatic policy that re-retrieves only Tier 1 plus selectively rescues Tier 2 saves ≈ 12% re-retrieval cost while significantly beating the skill-strict baseline on list 𝐹1 (paired bootstrap CI [+0.004, +0.049]) and list precision
+- The cost-pragmatic policy that re-retrieves only Tier 1 plus selectively rescues Tier 2 saves ≈ 12% re-retrieval cost while significantly beating the skill-strict baseline on list 𝐹1 (paired bootstrap CI [+0.004, +0.049]) and list precision, and remaining non-inferior on list recall.
+- §2 reviews related work; §3–5 give a system overview and describe the two-pipeline retrieval architecture, the BGE quality gate, and the costquality re-retrieval ablation; §6 introduces the four Phase B combiners including the selection–fusion framework; §7 presents results on validation, held-out test, and the live Task 14B leaderboard; §8 discusses implications and limitations; §9 concludes.
+- On the historical BioASQ-13b retrieval slice (3,986 questions, years 5–13) the first stage reaches R@200 = 99.3% with sub-100 ms query latency.
+- Skipping it (even with strong downstream search) costs ≈ 0.10 list-𝐹1 on validation.
+- Re-retrieval and the cost–quality ablation For each flagged question we generate a concept-decomposition helper: a one-shot LM analysis that explicitly names the retrieval gap and writes mandatory queries.
+- • Pipeline B-min (cost-pragmatic, no rescue): re-retrieve only Tier 1 (15 on validation); Tier 2 and Tier 3 keep BGE-reranked original snippets.
+- • Pipeline B (cost-pragmatic with rescue): B-min plus a rescue step that re-retrieves Tier 2 questions whose post-rerank top-1 remains weak; this brings the total to 37 re-retrievals on validation.

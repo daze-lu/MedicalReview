@@ -69,27 +69,13 @@ Preprint.
 === SECTION HEADINGS ===
 Abstract | Dataset: https://doi.org/10.5281/zenodo.19697542 | Introduction | Related Work | data that is not present in any reference resource. | Discussion | Data, Code, and AI Usage | 2. Limitations | results? | 7. Experiment statistical significance | 8. Experiments compute resources | data) from the dataset? No. | datasets load_dataset() API will be added at camera-ready. | Dataset: CC BY 4.0. Code: MIT License. | Limitation (v) of the main paper. | data/benchmark/chat_eval_summary.json. | Data, Code, and Reproducibility | Dataset Availability
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - No biomedical QA benchmark (e.g., MedQA, PubMedQA, BioASQ, MMLU-Medical [11, 12, 21, 8]) evaluates temporal clinical reasoning either.
 - MedQA [11], PubMedQA [12], BioASQ [21], and MMLU-Medical [8] collectively contain over 480K questions assessing clinical knowledge, diagnostic reasoning, and literature comprehension.
 - None of the existing biomedical QA benchmarks discussed in §2 (MedQA, PubMedQA, BioASQ, MMLU-Medical, RareBench) evaluates age- or stage-conditioned reasoning; a side-by-side landscape comparison is in supplementary Appendix D.1.
 - PubMedQA: A dataset for biomedical research question answering.
 
-=== BASELINE (15 sentences, first 12) ===
-- A frontier-LLM baseline records a +30 pp gap between static- and temporal-question accuracy.
-- MedKGent [22] (Aug 2025) processes 10M PubMed abstracts as a 1975–2023 daily time series, producing a 2.97M-triple medical KG with self-consistency confidence scoring.
-- Three judges (DeepSeek V3, GPT-4o-mini, Claude Haiku 4.5, temperature 0.0) independently rated each pair under a chain-of-thought prompt that required verbatim-quote→numeric-range translation via a fixed clinical-era lookup and returned SUPPORTED / PARTIALLY _ SUPPORTED / NOT _ SUPPORTED / UNVERIFIABLE.
-- A three-rater clinician panel evaluated our system against vanilla GPT-4.1.
-- Frontier-LLM baseline: where the difficulty concentrates.
-- The 3.53% consensus retention rate (460,497 of 13.05M raw triples, main paper §3) reflects per-model duplicate-fact collapse under fuzzy match plus single-model triples filtered by the ≥2-model threshold, not signal loss.
-- The single-judge baseline is too lenient on errors and too strict on correct answers to be a primary validation tool; the three-LLM panel used for the novel-coverage audit (§H.5) reduces both directions of bias by requiring verifiable-majority agreement, and the 87.9% reported in main paper Section 4.1 is taken only after that filter.
-- Each clinician independently rated single system-generated outputs (either vanilla GPT-4.1 or HEG-TKG, blinded to system identity, shuffled with a deterministic seed) on five Likert dimensions: Verifiability (D1), Actionability (D2), Temporal Precision (D3), Non-Expert Safety (D4), and Clinical Completeness (D5).
-- C1 = senior neurologist (36-case reduced pack: 18 vanilla, 18 HEG-TKG); C2 = neurologist (72-case full pack: 36 per arm).
-- Direction of effect replicates across raters on D1–D4: both raters find HEG-TKG higher than vanilla GPT-4.1 on Verifiability (∆=+1.30 vs.
-- n=6 vanilla, n=5 HEG-TKG for Jana (one case unrated); n=6 per arm for C1.
-- Temporal features lift MRR over the matched structural baseline in both HPOA (+73.6%, p=0.003) and ChronoMedKG (+89.8%, p=0.015); the larger relative gain in ChronoMedKG sits on a 3× harder entity space.
-
-=== ARCHITECTURE (46 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 46 sentences) ===
 - The graph is constructed through a disease-autonomous multi-agent pipeline in which multiple frontier LLMs independently extract knowledge from PubMed and PMC literature.
 - Only those relations are kept that are supported by multi-model consensus, survive credibility filtering, as well as ontology alignment.
 - (B) 4-agent pipeline ingests ∼2.5M public documents and produces literature-grounded temporal triples with PMID provenance, multi-LLM consensus, and six-signal credibility scoring.
@@ -103,23 +89,26 @@ Abstract | Dataset: https://doi.org/10.5281/zenodo.19697542 | Introduction | Rel
 - 7 Discussion ChronoMedKG complements three concurrent agentic biomedical KG systems along an axis the others do not touch.
 - KARMA [15] resolves conflicts between multi-agent extractors.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (first 12 of 15 sentences) ===
+- A frontier-LLM baseline records a +30 pp gap between static- and temporal-question accuracy.
+- MedKGent [22] (Aug 2025) processes 10M PubMed abstracts as a 1975–2023 daily time series, producing a 2.97M-triple medical KG with self-consistency confidence scoring.
+- Three judges (DeepSeek V3, GPT-4o-mini, Claude Haiku 4.5, temperature 0.0) independently rated each pair under a chain-of-thought prompt that required verbatim-quote→numeric-range translation via a fixed clinical-era lookup and returned SUPPORTED / PARTIALLY _ SUPPORTED / NOT _ SUPPORTED / UNVERIFIABLE.
+- A three-rater clinician panel evaluated our system against vanilla GPT-4.1.
+- Frontier-LLM baseline: where the difficulty concentrates.
+- The 3.53% consensus retention rate (460,497 of 13.05M raw triples, main paper §3) reflects per-model duplicate-fact collapse under fuzzy match plus single-model triples filtered by the ≥2-model threshold, not signal loss.
+- The single-judge baseline is too lenient on errors and too strict on correct answers to be a primary validation tool; the three-LLM panel used for the novel-coverage audit (§H.5) reduces both directions of bias by requiring verifiable-majority agreement, and the 87.9% reported in main paper Section 4.1 is taken only after that filter.
+- Each clinician independently rated single system-generated outputs (either vanilla GPT-4.1 or HEG-TKG, blinded to system identity, shuffled with a deterministic seed) on five Likert dimensions: Verifiability (D1), Actionability (D2), Temporal Precision (D3), Non-Expert Safety (D4), and Clinical Completeness (D5).
+- C1 = senior neurologist (36-case reduced pack: 18 vanilla, 18 HEG-TKG); C2 = neurologist (72-case full pack: 36 per arm).
+- Direction of effect replicates across raters on D1–D4: both raters find HEG-TKG higher than vanilla GPT-4.1 on Verifiability (∆=+1.30 vs.
+- n=6 vanilla, n=5 HEG-TKG for Jana (one case unrated); n=6 per arm for C1.
+- Temporal features lift MRR over the matched structural baseline in both HPOA (+73.6%, p=0.003) and ChronoMedKG (+89.8%, p=0.015); the larger relative gain in ChronoMedKG sits on a 3× harder entity space.
+
+=== ABLATION (3 sentences) ===
 - Additional sources of noise: (a) entity name variants for synonymous concepts (e.g., “proximal weakness” vs.
 - Fuzzy match threshold of 80% is based on preliminary calibration: stricter thresholds (90%) exclude legitimate synonym variants; looser 19 (70%) admit false positives.
 - I.2 Scope of the Link-Prediction Experiment: Controlled Ablation, Not SOTA Claim The link-prediction results in Appendix I.1 are a controlled ablation of temporal features, not a claim that ChronoMedKG outperforms state-of-the-art biomedical KG embeddings.
 
-=== COST (9 sentences, first 12) ===
-- (4) Quality Controller aligns extracted entities to the PrimeKG schema, applies temporal plausibility constraints (e.g., age within ∈ [0, 120]), detects conflicts, and computes six-signal credibility scores (journal tier, citation velocity, study type, replication, retraction, and LLM consensus).
-- Experiments compute resources Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
-- Answer: [Yes] Justification: Pipeline cost: $2,400 total, $0.18/disease (LLM API calls).
-- Total direct costs: ∼$2,400 (LLM API calls, all-in across construction including retries and failed extractions; $0.18/disease average) plus researcher time.
-- LLM API costs: ∼$2,400 total (paid out of research budget).
-- Each document is sent in parallel to 2–3 LLMs: DeepSeek V3 (primary, low cost), GPT-4.1-nano or GPT-4o-mini (primary), Claude 3 Haiku (conditional tiebreaker, invoked when ≥1 primary model returns 0 triples).
-- Computed on both head and tail prediction, averaged.
-- A clinician querying PrimeKG for “DMD → corticosteroid 31 treatment” cannot distinguish a 1995 consensus from a 2024 guideline update.
-- The release includes the main-text error-rate table and the novel-coverage verification protocol so users can bound expected-error budgets in their own deployments.
-
-=== SAMPLE_SIZE (18 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 18 sentences) ===
 - We further introduce ChronoTQA, a benchmark of 3,341 questions across eight task types (six temporal plus two static controls), with a 12-question supplementary probe.
 - To the best of our knowledge, ChronoTQA is the first temporal biomedical QA benchmark, with 3,329 questions across eight reported task types plus a 12question supplementary diagnostic set; Tier 1 questions are grounded in Orphadata, HPOA, and GA4GH Phenopackets, and Tier 2 questions trace to PMID-verified ChronoMedKG triples.
 - ChronoTQA addresses this gap with 3,329 questions across eight reported task types (plus a 12-question supplementary diagnostic set), including temporal window identification, temporal differential diagnosis, cross-disease onset comparison, and phenotype ordering.
@@ -132,3 +121,14 @@ Abstract | Dataset: https://doi.org/10.5281/zenodo.19697542 | Introduction | Rel
 - The improvement over PrimeKG-RAG (40–51%) holds at the point estimate; CIs overlap given the n=20–35 NR-fail subset per model.
 - Validation accuracy uses exact counts (n=2,563 for Orphadata, n=365 for HPOA, n=116 for GeneReviews).
 - Coverage per disease averages 1.44 questions.
+
+=== COST (9 sentences) ===
+- (4) Quality Controller aligns extracted entities to the PrimeKG schema, applies temporal plausibility constraints (e.g., age within ∈ [0, 120]), detects conflicts, and computes six-signal credibility scores (journal tier, citation velocity, study type, replication, retraction, and LLM consensus).
+- Experiments compute resources Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+- Answer: [Yes] Justification: Pipeline cost: $2,400 total, $0.18/disease (LLM API calls).
+- Total direct costs: ∼$2,400 (LLM API calls, all-in across construction including retries and failed extractions; $0.18/disease average) plus researcher time.
+- LLM API costs: ∼$2,400 total (paid out of research budget).
+- Each document is sent in parallel to 2–3 LLMs: DeepSeek V3 (primary, low cost), GPT-4.1-nano or GPT-4o-mini (primary), Claude 3 Haiku (conditional tiebreaker, invoked when ≥1 primary model returns 0 triples).
+- Computed on both head and tail prediction, averaged.
+- A clinician querying PrimeKG for “DMD → corticosteroid 31 treatment” cannot distinguish a 1995 consensus from a 2024 guideline update.
+- The release includes the main-text error-rate table and the novel-coverage verification protocol so users can bound expected-error budgets in their own deployments.

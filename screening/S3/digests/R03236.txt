@@ -82,7 +82,7 @@ reshaping how humans interact with
 === SECTION HEADINGS ===
 Abstract | methods suffer from two main challenges: | Introduction | approach implicitly assumes that the LLM will | Method | Experiment | 3.1 Experimental Setup | Datasets | Evaluation. The evaluation is designed to include | results suggest that the proposed structured routing | 3.4 Ablation Study | experiments with two different settings: | 3.5 Evaluation with different backbones | Conclusion | Limitations | limitations needed to be addressed. Compared to | approach for solving complex tasks. arXiv preprint | Dataset | Related Works | Data-Driven Justification for Optimality and Quasi-Orthogonal
 
-=== BENCHMARK (13 sentences, first 12) ===
+=== BENCHMARK (first 11 of 13 sentences) ===
 - Five multi-choice medical QA benchmarks are utilized for experimental evaluation: MMLU (Hendrycks et al., 2020), MedQA (Jin et al., 2021), PubMedQA (Jin et al., 2019), BioASQ (Nentidis et al., 2023) and MedDDx (Su et al., 2024).
 - On standard multiple medical benchmarks (MMLU, MedQA, PubMedQA and BioASQ), Med-SRAF achieves consistent accuracy gains over baselines, improving the accuracy by 4.1%, 3.1%, 5.2% and 4.7%, respectively.
 - While baseline 38014 Datasets Metrics LLaMA3.1-8B Self-RAG (13B) MedRAG (13B) KGARevion (LLaMA3.1-8B) Med-SRAF (LLaMA3.1-8B) Medical QA (Open-ended) MedDDx (Open-ended) MMLU MedQA PubMedQA BioASQ Basic Intermediate Expert Acc.
@@ -94,23 +94,8 @@ Abstract | methods suffer from two main challenges: | Introduction | approach im
 - 38019 Appendix A Datasets We evaluate our system using five representative multi-choice medical QA datasets: MMLU (Hendrycks et al., 2020), MedQA (Jin et al., 2021), PubMedQA (Jin et al., 2019), BioASQ (Nentidis et al., 2023), and MedDDx (Su et al., 2024).
 - Dataset Count Options MMLU MedQA PubMedQA BioASQ MedDDx-Basic MedDDx-Intermediate MedDDx-Expert 1,089 1,273 500 618 483 1,041 245 A/B/C/D A/B/C/D Yes/No/Maybe Yes/No A/B/C/D A/B/C/D A/B/C/D Table 4: The size and options of datasets B Related Works Structured RAG.
 - And ReDI by (Zhong et al., 2025) leverages the reasoning and 38020 Dataset Sample MMLU A lesion causing compression of the facial nerve at the stylomastoid foramen will cause ipsilateral: A: paralysis of the facial muscles.
-- MedQA PubMedQA BioASQ MedDDx-Basic MedDDx-Intermediate MedDDx-Expert Table 5: Samples of five multi-choice medical QA datasets 38021 comprehension capabilities of LLMs to break down complex queries into targeted sub-queries and enrich each sub-query with detailed semantic interpretations.
 
-=== BASELINE (24 sentences, first 12) ===
-- Extensive experiments on five widely used medical benchmarks show that Med-SRAF consistently outperforms existing general RAG baselines, achieving an average accuracy improvement of over 4.7%, highlighting its effectiveness in robust and interpretable medical reasoning.
-- Medical reasoning often require precise intent alignment, current approaches often employ unconstrained Chain-of-Thought (CoT) (Wei et al., 2022) or Query Decomposition techniques (Khot et al., 2022) to break down queries.
-- 3.2 Multi-Choice Question-Answering Table 1 presents the accuracy and standard deviation of our Med-SRAF and all baseline models across all five datasets.
-- Results on five multichoice medical QA datasets showed that our MedSRAF achieves an average accuracy improvement exceeding 4.7%, consistently outperforming all baselines.
-- On standard multiple medical benchmarks (MMLU, MedQA, PubMedQA and BioASQ), Med-SRAF achieves consistent accuracy gains over baselines, improving the accuracy by 4.1%, 3.1%, 5.2% and 4.7%, respectively.
-- In this high-difficulty scenario, MedSRAF significantly outperforms all baselines.
-- While baseline 38014 Datasets Metrics LLaMA3.1-8B Self-RAG (13B) MedRAG (13B) KGARevion (LLaMA3.1-8B) Med-SRAF (LLaMA3.1-8B) Medical QA (Open-ended) MedDDx (Open-ended) MMLU MedQA PubMedQA BioASQ Basic Intermediate Expert Acc.
-- (∆Acc.) 0.371 (−0.013) 0.216 (−0.008) 0.309 (−0.017) 0.418 (−0.020) 0.460 (−0.015) Table 2: The accuracy results of our method and baseline methods under open-ended reasoning settings.
-- 3.3 Open-Ended Reasoning Table 2 consistently demonstrates that MedSRAF outperforms all compared baselines across both general medical benchmarks (MMLU, MedQA, PubMedQA, BioASQ) and progressively more challenging diagnostic reasoning settings (MedDDx-Basic, Intermediate, and Expert).
-- And our approach achieves a 3.3% accuracy gain over the Full Activation baseline.
-- Vanilla (Baseline) Accuracy Backbone: LLaMA2-13B 0.8 0.6 0.68 0.61 0.50 0.39 0.4 0.2 MMLU 0.49 0.48 0.55 0.55 0.42 0.34 0.37 0.33 0.36 MedDDx Basic MedDDx Interm.
-- Compared to the strongest baseline, Med-SRAF requires approximately 13.9% more processing time per query.
-
-=== ARCHITECTURE (38 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 38 sentences) ===
 - Med-SRAF: A Multi-Agent Framework for Medical Reasoning via Semantic Routing and Agentic Fusion Xiao Li1 * , Zhuo Chen1 * , Jun Xia4 , Hongxin Xiang5 , Chao Wang3 , Wenjie Du1,2† , Yang Wang1,2† 1 University of Science and Technology of China 2 Suzhou Institute for Advanced Research, USTC, Suzhou, China 3 ByteDance, Inc.
 - Second, Concatenation Fallacy: retrieved evidence from different semantic aspects is aggregated in a naive, unstructured manner, without modeling their inter-dependencies and potential conflicts, which ultimately undermines downstream reasoning.
 - To address these challenges, we propose Med-SRAF, a multi-agent retrieval augmentation framework guided by medical domain knowledge.
@@ -124,7 +109,21 @@ Abstract | methods suffer from two main challenges: | Introduction | approach im
 - Unlike systems that separate pharmacotherapy from surgery, we aggregate types like Pharmacologic Substance (T121) and Therapeutic Procedure (T061) here, addressing both medication management and surgical interventions uniformly.
 - Upon receiving the semantic routing results D′ , the central coordinator dispatches the query Q to the designated specialized sub-agents.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 12 of 24 sentences) ===
+- Extensive experiments on five widely used medical benchmarks show that Med-SRAF consistently outperforms existing general RAG baselines, achieving an average accuracy improvement of over 4.7%, highlighting its effectiveness in robust and interpretable medical reasoning.
+- Medical reasoning often require precise intent alignment, current approaches often employ unconstrained Chain-of-Thought (CoT) (Wei et al., 2022) or Query Decomposition techniques (Khot et al., 2022) to break down queries.
+- 3.2 Multi-Choice Question-Answering Table 1 presents the accuracy and standard deviation of our Med-SRAF and all baseline models across all five datasets.
+- Results on five multichoice medical QA datasets showed that our MedSRAF achieves an average accuracy improvement exceeding 4.7%, consistently outperforming all baselines.
+- On standard multiple medical benchmarks (MMLU, MedQA, PubMedQA and BioASQ), Med-SRAF achieves consistent accuracy gains over baselines, improving the accuracy by 4.1%, 3.1%, 5.2% and 4.7%, respectively.
+- In this high-difficulty scenario, MedSRAF significantly outperforms all baselines.
+- While baseline 38014 Datasets Metrics LLaMA3.1-8B Self-RAG (13B) MedRAG (13B) KGARevion (LLaMA3.1-8B) Med-SRAF (LLaMA3.1-8B) Medical QA (Open-ended) MedDDx (Open-ended) MMLU MedQA PubMedQA BioASQ Basic Intermediate Expert Acc.
+- (∆Acc.) 0.371 (−0.013) 0.216 (−0.008) 0.309 (−0.017) 0.418 (−0.020) 0.460 (−0.015) Table 2: The accuracy results of our method and baseline methods under open-ended reasoning settings.
+- 3.3 Open-Ended Reasoning Table 2 consistently demonstrates that MedSRAF outperforms all compared baselines across both general medical benchmarks (MMLU, MedQA, PubMedQA, BioASQ) and progressively more challenging diagnostic reasoning settings (MedDDx-Basic, Intermediate, and Expert).
+- And our approach achieves a 3.3% accuracy gain over the Full Activation baseline.
+- Vanilla (Baseline) Accuracy Backbone: LLaMA2-13B 0.8 0.6 0.68 0.61 0.50 0.39 0.4 0.2 MMLU 0.49 0.48 0.55 0.55 0.42 0.34 0.37 0.33 0.36 MedDDx Basic MedDDx Interm.
+- Compared to the strongest baseline, Med-SRAF requires approximately 13.9% more processing time per query.
+
+=== ABLATION (6 sentences) ===
 - 3.4 Ablation Study The effect of semantic routing.
 - Extensive experiments and ablation studies on five multiple-choice benchmarks demonstrate the effectiveness of our Med-SRAF.
 - Gemini-Pro, a deployment variant of the Gemini family, is designed for efficient and scalable inference while maintaining strong reasoning and knowledge integration capabilities.
@@ -132,7 +131,7 @@ Abstract | methods suffer from two main challenges: | Introduction | approach im
 - The results indicate that Med-SRAF maintains stable performance across prompt variants, with all configurations falling within a narrow accuracy range.
 - The Rephrased variant yields performance closer to Concise than to the original prompt, indicating that the observed robustness primarily stems from the structural decomposition of reasoning roles, rather than from specific wording or stylistic choices.
 
-=== COST (16 sentences, first 12) ===
+=== COST (first 12 of 16 sentences) ===
 - To optimize inference latency, these agents are orchestrated to execute Phase II (Generative Retrieval) in parallel, ensuring efficient and comprehensive evidence retrieval across the selected dimensions.
 - However, considering that this moderate temporal cost yields an accuracy improvement of over 6.2%, we regard it as a justifiable trade-off for complex medical reasoning.
 - This strategy allows for optimized resource efficiency and reduced computational overhead, ensuring experimental reproducibility while effectively balancing performance and cost.
@@ -142,4 +141,6 @@ Abstract | methods suffer from two main challenges: | Introduction | approach im
 - Unlike standard RAG, it trains the model to generate "reflection tokens" that dynamically critique the necessity of retrieval and the relevance of retrieved documents.
 - The average cross-dimension token overlap is 21.4%.
 - Our token-level analysis reveals a Jaccard similarity of 17.6%.
-- Meanwhile, the functional reasoning keywords (nearly 80% of the tokens) strictly diverge: the Examination agent exclusively explores objective metrics (e.g., ’laboratory findings’), whereas the Disease agent targ
+- Meanwhile, the functional reasoning keywords (nearly 80% of the tokens) strictly diverge: the Examination agent exclusively explores objective metrics (e.g., ’laboratory findings’), whereas the Disease agent targets pathological outcomes (e.g., ’mortality’).
+- 38024 G Efficiency Analysis To evaluate the computational cost of our framework, we compared the average inference latency per query of our Med-SRAF against the strongest baseline KGARevion.
+- As shown in Table 7, our method incurs an average latency of 101.75 seconds per query, representing a moderate increase of approximately 13.9% compared to KGARevion (89.32 seconds).

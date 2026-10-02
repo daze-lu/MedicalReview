@@ -58,16 +58,7 @@ This tension raises a question t
 === SECTION HEADINGS ===
 Abstract | Framework (HRF), a controlled two-pass protocol that compares human | Introduction | Framework and Experimental Setup | Related Work | Discussion and Conclusion
 
-=== BASELINE (7 sentences, first 12) ===
-- Revision conditioned on firstpass correctness and oracle-guided revision against a random-reshuffle baseline show that the dominant sub-step—detecting which answers need revision versus producing a better one—varies by task and by model; we report this heterogeneity rather than attributing the failure to a single mechanism.
-- For group-level analysis, we aggregate via majority voting.
-- Aggregating multiple LLM responses via majority voting partially stabilizes outcomes but does not close the gap to human performance.
-- Recovery exceeds the 33.3% random-reshuffle baseline only for the stronger models (DeepSeek-R1: 41.3%, Claude: 37.2%), sits at chance for GPT-4o (33.4%), and falls well below it for the weaker models (Mistral: 17.1%, Llama: 16.8%).
-- If correction capacity were intact and only detection missing, a flagged-wrong answer should recover at least at the reshuffle baseline; for most models it does not.
-- Our work adds a matched human baseline, characterizes two distinct failure modes (neutral re-generation on objective tasks, distributional flattening on subjective tasks), and shows via direct detection and oracle experiments (Sections 5.3, 5.4) that the dominant sub-step of the failure varies by task and by model rather than reducing to a single bottleneck.
-- Correction, as unlocked by an oracle error signal, exceeds a random-reshuffle baseline for the strongest models but falls below it for weaker ones, whose oracle benefit comes mainly from retention.
-
-=== ARCHITECTURE (8 sentences, first 12) ===
+=== ARCHITECTURE (8 sentences) ===
 - Second, an information-theoretic characterization of revision dynamics, to move beyond aggregate accuracy comparisons and ask whether each revision step accumulates task-relevant information or merely reshuffles the model’s output distribution.
 - For group-level analysis, we aggregate via majority voting.
 - Aggregating multiple LLM responses via majority voting partially stabilizes outcomes but does not close the gap to human performance.
@@ -77,16 +68,25 @@ Abstract | Framework (HRF), a controlled two-pass protocol that compares human |
 - a critical survey of self-correction of llms.
 - MalAlgoQA exhibits substantial agreement (α = 0.685 → 0.731) with near-ceiling majority agreement (92.4% → 96.6%), indicating that most items admit a clear consensus answer.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (7 sentences) ===
+- Revision conditioned on firstpass correctness and oracle-guided revision against a random-reshuffle baseline show that the dominant sub-step—detecting which answers need revision versus producing a better one—varies by task and by model; we report this heterogeneity rather than attributing the failure to a single mechanism.
+- For group-level analysis, we aggregate via majority voting.
+- Aggregating multiple LLM responses via majority voting partially stabilizes outcomes but does not close the gap to human performance.
+- Recovery exceeds the 33.3% random-reshuffle baseline only for the stronger models (DeepSeek-R1: 41.3%, Claude: 37.2%), sits at chance for GPT-4o (33.4%), and falls well below it for the weaker models (Mistral: 17.1%, Llama: 16.8%).
+- If correction capacity were intact and only detection missing, a flagged-wrong answer should recover at least at the reshuffle baseline; for most models it does not.
+- Our work adds a matched human baseline, characterizes two distinct failure modes (neutral re-generation on objective tasks, distributional flattening on subjective tasks), and shows via direct detection and oracle experiments (Sections 5.3, 5.4) that the dominant sub-step of the failure varies by task and by model rather than reducing to a single bottleneck.
+- Correction, as unlocked by an oracle error signal, exceeds a random-reshuffle baseline for the strongest models but falls below it for weaker ones, whose oracle benefit comes mainly from retention.
+
+=== ABLATION (2 sentences) ===
 - For IMDb-Rating, we use the ordinal variant of α to account for the ordered 1–10 scale; for MalAlgoQA and TISER, we use the nominal variant.
 - E Geometric Evidence for Distributional Attraction To assess whether reflection produces targeted error correction or instead yields a conditioned variant of a model’s typical output, we analyze reflection as geometric drift in embedding space relative to an item-conditioned task prior.
 
-=== COST (3 sentences, first 12) ===
-- For each revision step k, we compute the cross-entropy H (y∗ | p(k) ) between the model’s predicted answer distribution p(k) and the one-hot ground-truth label y∗ , where p(k) is estimated from K = 10 independent runs under identical decoding settings.
-- We compute paired differences (k) (k) dk = Metricrefl − Metricre-gen , and apply a standard two-sided paired t-test (Dietterich, 1998; Bouckaert & Frank, 2004) to evaluate whether conditioning on the first-pass output produces a systematic performance change relative to re-generation.
-- Given (1) (2) the first-pass reasoning embedding eq and the second-pass (reflection) embedding eq , we compute their cosine distances to the estimated prior, (1) dq (1) (2) = dist(eq , µq ), dq (2) (1) (2) = dist(eq , µq ), and define the per-question drift as ∆q = dq − dq .
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
 - A sentiment evaluation task pairing movie reviews with ground-truth ratings on a discrete 1–10 scale (908 items).
 - A 4-choice mathematical reasoning benchmark (709 questions, shuffled options).
 - A temporal reasoning benchmark requiring consistency under evolving constraints (250 samples); because responses are free-form, we use TISER for behavioral analysis only, with correctness assessed by a fixed LLM judge (Alexandru et al., 2025).
+
+=== COST (3 sentences) ===
+- For each revision step k, we compute the cross-entropy H (y∗ | p(k) ) between the model’s predicted answer distribution p(k) and the one-hot ground-truth label y∗ , where p(k) is estimated from K = 10 independent runs under identical decoding settings.
+- We compute paired differences (k) (k) dk = Metricrefl − Metricre-gen , and apply a standard two-sided paired t-test (Dietterich, 1998; Bouckaert & Frank, 2004) to evaluate whether conditioning on the first-pass output produces a systematic performance change relative to re-generation.
+- Given (1) (2) the first-pass reasoning embedding eq and the second-pass (reflection) embedding eq , we compute their cosine distances to the estimated prior, (1) dq (1) (2) = dist(eq , µq ), dq (2) (1) (2) = dist(eq , µq ), and define the per-question drift as ∆q = dq − dq .

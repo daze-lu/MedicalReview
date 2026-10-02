@@ -160,7 +160,7 @@ Figure 1: Post-hoc methods detect hallucinations from observed responses and int
 === SECTION HEADINGS ===
 Abstract | Introduction | methods identify manifested failures, they remain reactive | methods adopt a post-hoc strategy, diagnosing failures from | approach that infers the hallucination risk of each agent before | Method | framework. After K iterations, the final risk h = h(K) | framework is differentiable and supports communication | Experiment | Experimental Setup | Datasets. We evaluate HalluProp on three public benchmarks | Dataset | Related Work | methods identify hallucinations only after LLMs’ response | Conclusion | framework. In The Twelfth International Conference on | evaluation of multi-agent system safety. In Proceedings of the | Datasets. To comprehensively evaluate the effectiveness of | dataset collected from real medical board exams. Questions | Discussion on Intervention Strategies | data.
 
-=== BENCHMARK (8 sentences, first 12) ===
+=== BENCHMARK (8 sentences) ===
 - We evaluate HalluProp on three public benchmarks that span general knowledge, mathematical reasoning, and domain-specific expertise: (1) MMLU (Hendrycks et al.
 - 2021), consisting of challenging mathematical problems; and (3) MedQA (Jin et al.
 - AUROC (%) MMLU MATH MedQA 90 85 80 75 N=3 N=4 N=7 N=6 N=5 Score (%) 86 84 84.6 85.2 84.6 83.9 84.4 83.8 82.7 83.6 80 Random Star Total Time Cost 65.5s 158.1s 308.4s 53.2s Speedup 1.0× 0.4× 0.2× 1.2× HalluProp (ours) Pre-hoc < 1s > 65× Hit@1 82 78 Type Post-hoc Post-hoc Post-hoc Post-hoc Table 3: Efficiency comparison on GPT-3.5-turbo.
@@ -170,21 +170,7 @@ Abstract | Introduction | methods identify manifested failures, they remain reac
 - • MedQA (Medical Question Answering) (Jin et al.
 - MedQA is a professional medical multiple-choice QA dataset collected from real medical board exams.
 
-=== BASELINE (17 sentences, first 12) ===
-- In multi-agent settings, role specialization and collaborative communication enable agents to collectively solve complex problems beyond the reach of a single agent (Qian et al.
-- Unlike in single-agent scenarios, where hallucinations typically manifest as isolated factual errors, hallucinations in multi-agent systems can propagate through inter-agent communication and become progressively reinforced.
-- Extensive experiments on three datasets demonstrate that HalluProp effectively reduces MAS failure rates, with comparable performance to state-of-the-art post-hoc baselines.
-- We compare the proposed framework against four representative baselines.
-- Notably, all baselines follow a post-hoc detection paradigm and require the completion of full MAS execution.
-- Overall, risk-aware interventions guided by HalluProp lead to reliability gains comparable to strong post-hoc mitigation baselines across different models and datasets.
-- In particular, the pruning strategy achieves an average accuracy of 63.6%, closely matching the state-of-the-art baselines, GUARDIAN, at 63.5%.
-- We report the post-intervention accuracy (%) compared to four representative baselines across different LLMs and datasets.
-- For example, with the Llama-3-8B/MATH configuration, pruning attains 58.8%, slightly below the strongest baseline GUARDIAN at 59.2%, whereas refinement achieves a higher accuracy of 64.5%.
-- We benchmark the inference latency of HalluProp against four representative baseline methods using GPT-3.5-turbo.
-- Since all baselines are posthoc, they inevitably incur the full cost of MAS execution, including multi-round LLM generation and communication overhead.
-- Multi-agent systems are increasingly scaling single-agent capabilities, yet the complex interactions introduce new hallucination risks (Guo et al.
-
-=== ARCHITECTURE (48 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 48 sentences) ===
 - By facilitating early intervention through upstream screening, HalluProp effectively complements post-hoc methods, highlighting the potential of pre-hoc risk inference for building more reliable multi-agent systems.
 - In multi-agent settings, role specialization and collaborative communication enable agents to collectively solve complex problems beyond the reach of a single agent (Qian et al.
 - Unlike in single-agent scenarios, where hallucinations typically manifest as isolated factual errors, hallucinations in multi-agent systems can propagate through inter-agent communication and become progressively reinforced.
@@ -198,12 +184,29 @@ Abstract | Introduction | methods identify manifested failures, they remain reac
 - By contrast, the susceptibility vector ρi aggregates residual role components that are weakly-related, conflicting, or potentially risk-inducing with respect to the query.
 - We believe that hallucination propagation in MAS is jointly governed by two complementary factors: (i) role semantics, which determine the impact of sender and the susceptibility of receiver, and (ii) communication topology, which encodes the structural capacity of agents to broadcast or aggregate information.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (first 12 of 17 sentences) ===
+- In multi-agent settings, role specialization and collaborative communication enable agents to collectively solve complex problems beyond the reach of a single agent (Qian et al.
+- Unlike in single-agent scenarios, where hallucinations typically manifest as isolated factual errors, hallucinations in multi-agent systems can propagate through inter-agent communication and become progressively reinforced.
+- Extensive experiments on three datasets demonstrate that HalluProp effectively reduces MAS failure rates, with comparable performance to state-of-the-art post-hoc baselines.
+- We compare the proposed framework against four representative baselines.
+- Notably, all baselines follow a post-hoc detection paradigm and require the completion of full MAS execution.
+- Overall, risk-aware interventions guided by HalluProp lead to reliability gains comparable to strong post-hoc mitigation baselines across different models and datasets.
+- In particular, the pruning strategy achieves an average accuracy of 63.6%, closely matching the state-of-the-art baselines, GUARDIAN, at 63.5%.
+- We report the post-intervention accuracy (%) compared to four representative baselines across different LLMs and datasets.
+- For example, with the Llama-3-8B/MATH configuration, pruning attains 58.8%, slightly below the strongest baseline GUARDIAN at 59.2%, whereas refinement achieves a higher accuracy of 64.5%.
+- We benchmark the inference latency of HalluProp against four representative baseline methods using GPT-3.5-turbo.
+- Since all baselines are posthoc, they inevitably incur the full cost of MAS execution, including multi-round LLM generation and communication overhead.
+- Multi-agent systems are increasingly scaling single-agent capabilities, yet the complex interactions introduce new hallucination risks (Guo et al.
+
+=== ABLATION (3 sentences) ===
 - These results suggest that HalluProp captures scale-invariant patterns of hallucination propagation, ensuring robust performance across dynamic MAS configurations.
 - RQ3: Ablation Study and Configuration Analysis Intra-Agent Intrinsic Risk Modeling.
 - … Pre-hoc Detection High Round 1 Intervention Low MAS Before Refinement (w/o HalluProp) MAS After Refinement (w/ HalluProp) Xylophone-5 is a gene-therapy drug.
 
-=== COST (12 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Each question includes four or five options, and we randomly select 500 questions from the test split.
+
+=== COST (12 sentences) ===
 - Specifically, it accurately localizes prospective failure risks with an average AUROC of 84.6% and sub-second diagnosis latency (65× speedup over post-hoc methods), highlighting its practicality as an upstream risk screening in MAS.
 - • Extensive experiments show that HalluProp achieves an average AUROC of 84.6% with sub-second latency, highlighting its practicality as an upstream risk-screening mechanism complementary to post-hoc methods.
 - We therefore compute h via K steps of fixed-point iteration, where at each step k ∈ {0, .
@@ -216,6 +219,3 @@ Abstract | Introduction | methods identify manifested failures, they remain reac
 - Fact-checking the output of large language models via token-level uncertainty quantification.
 - Swe-agent: Agentcomputer interfaces enable automated software engineering.
 - While this approach is effective, it has two key limitations: (1) high inference cost, and (2) it merely flags symptoms without reducing the agent’s inherent propensity to hallucinate.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Each question includes four or five options, and we randomly select 500 questions from the test split.

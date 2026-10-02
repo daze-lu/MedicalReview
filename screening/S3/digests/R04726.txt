@@ -75,7 +75,7 @@ particularly as applications scale to production environme
 === SECTION HEADINGS ===
 Abstract | Introduction | setup (Sec. 4.1), and rigorous evaluation (Sec. 4.2). | Related Work | Methodology | Experiments and Results | Results & Observations | Setup details | Dataset | Discussion | Conclusion | Limitations | Dataset Statistics | ablation study of the thresholding strategy. All | Results on Qwen2.5
 
-=== BENCHMARK (14 sentences, first 12) ===
+=== BENCHMARK (first 12 of 14 sentences) ===
 - CascadeDebate achieves the best accuracy on all tasks with Llama-3.2, improving over the strongest baseline by 1.43-18.24 percentage points (pp) (e.g., MedQA: 86.44% vs.
 - For Qwen2.5, CascadeDebate matches or exceeds the standard cascade on three of five datasets and yields especially large gains on the medical benchmarks (e.g., MedQA: 75.22% vs.
 - Within each backbone, moving from Ssingle (Mbase ) to Ssingle (Mlarge ) yields substantial gains (e.g., Llama-3.2 MMLU: 44.22% → 62.44%), and adding multi-agent deliberation on top of a fixed Experiments and Results The full cascade is C = Ssingle (Mbase ) → Smulti (Mbase ) → Ssingle (Mlarge ) → Smulti (Mlarge ) → Shuman terminating early per thresholds τ = {τkd , τka }k .
@@ -89,21 +89,7 @@ Abstract | Introduction | setup (Sec. 4.1), and rigorous evaluation (Sec. 4.2). 
 - • MMLU (Hendrycks et al., 2021): A massive multitask benchmark covering 57 subjects (e.g., math, history, law) ranging from elementary to professional levels.
 - • MedQA (Jin et al., 2021): Derived from the US Medical Licensing Examination (USMLE), which requires extensive professional knowledge and clinical reasoning.
 
-=== BASELINE (28 sentences, first 12) ===
-- However, single-model tiers at each stage falter on ambiguous queries, triggering premature escalations to costlier models or experts due to under-confidence and inefficient compute scaling.
-- Our unified architecture alternates single-model inference with selective multiagent deliberation across model scales, culminating in human experts as final fallback.
-- Across five benchmarks spanning science, medicine, and general knowledge, CascadeDebate outperforms strong single-model cascades and standalone multiagent systems by up to 26.75%.
-- While effective for gross cost-accuracy trade-offs, such cascades rely on single-model decisions at each tier.
-- 1 • Empirical validation showing that adaptive stage selection outperforms single-model cascades and standalone agents, resolving ambiguities internally to reduce expert load substantially.
-- Instead of routing uncertain queries from a single model directly to expensive larger tiers, we position agent consensus as an intermediate step.
-- We present CascadeDebate, a unified architecture alternating single-model inference with multi-agent deliberation across scales (shown in Figure 2).
-- High-confidence single-model outputs commit right away.
-- These mechanisms reduce single-model variance and expose failure modes that isolated inference may miss (Zhang et al., 2024; Wang et al., 2025).
-- The unified framework alternates single-model inference with multi-agent deliberation across base and large scales, culminating in human experts as final fallback.
-- 3 where rj are distinct role prompts and Consensus aggregates via majority vote with confidence Φmulti (x) = P(agreement).
-- For single-model stages Ssingle , we extract Φk (x) via surrogate token probability (Kadavath et al., 2022), capturing model self-assessment of answer quality.
-
-=== ARCHITECTURE (64 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 64 sentences) ===
 - CascadeDebate addresses this critical gap by inserting multi-agent deliberation directly at each tier’s escalation boundary.
 - Confidence-based routers activate lightweight agent ensembles only for uncertain cases, enabling consensus-driven resolution of ambiguities internally, without invoking higher-cost upgrades.
 - Our unified architecture alternates single-model inference with selective multiagent deliberation across model scales, culminating in human experts as final fallback.
@@ -117,11 +103,31 @@ Abstract | Introduction | setup (Sec. 4.1), and rigorous evaluation (Sec. 4.2). 
 - This gap calls for a hybrid approach that embeds multi-agent deliberation within cascades, triggered only at escalation boundaries.
 - Instead of routing uncertain queries from a single model directly to expensive larger tiers, we position agent consensus as an intermediate step.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 12 of 28 sentences) ===
+- However, single-model tiers at each stage falter on ambiguous queries, triggering premature escalations to costlier models or experts due to under-confidence and inefficient compute scaling.
+- Our unified architecture alternates single-model inference with selective multiagent deliberation across model scales, culminating in human experts as final fallback.
+- Across five benchmarks spanning science, medicine, and general knowledge, CascadeDebate outperforms strong single-model cascades and standalone multiagent systems by up to 26.75%.
+- While effective for gross cost-accuracy trade-offs, such cascades rely on single-model decisions at each tier.
+- 1 • Empirical validation showing that adaptive stage selection outperforms single-model cascades and standalone agents, resolving ambiguities internally to reduce expert load substantially.
+- Instead of routing uncertain queries from a single model directly to expensive larger tiers, we position agent consensus as an intermediate step.
+- We present CascadeDebate, a unified architecture alternating single-model inference with multi-agent deliberation across scales (shown in Figure 2).
+- High-confidence single-model outputs commit right away.
+- These mechanisms reduce single-model variance and expose failure modes that isolated inference may miss (Zhang et al., 2024; Wang et al., 2025).
+- The unified framework alternates single-model inference with multi-agent deliberation across base and large scales, culminating in human experts as final fallback.
+- 3 where rj are distinct role prompts and Consensus aggregates via majority vote with confidence Φmulti (x) = P(agreement).
+- For single-model stages Ssingle , we extract Φk (x) via surrogate token probability (Kadavath et al., 2022), capturing model self-assessment of answer quality.
+
+=== ABLATION (2 sentences) ===
 - A consistent trend is that multi-agent variants outperform their single-model counterparts, and larger models further improve accuracy within each dataset.
 - C In this section, we provide a deeper analysis of the cascade’s internal dynamics and conduct an ablation study of the thresholding strategy.
 
-=== COST (56 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
+- 4.1 Results & Observations Setup details We evaluate CascadeDebate on five multiplechoice benchmarks, sampling 1,000 instances from each.
+- CascadeDebate (solid red) rapidly surpasses fixed-threshold cascade (dashed red) and static baselines as the optimizer calibrates τ k to task difficulty over 1,000 samples.
+- To ensure a consistent computational budget across all domains, we randomly sampled N =1, 000 instances from each dataset.
+- The cumulative accuracy improves rapidly in the early phase (first 100–200 samples) as the thresholds calibrate to the data set’s difficulty.
+
+=== COST (first 12 of 56 sentences) ===
 - However, single-model tiers at each stage falter on ambiguous queries, triggering premature escalations to costlier models or experts due to under-confidence and inefficient compute scaling.
 - Confidence-based routers activate lightweight agent ensembles only for uncertain cases, enabling consensus-driven resolution of ambiguities internally, without invoking higher-cost upgrades.
 - This design scales test-time compute dynamically to query difficulty.
@@ -134,9 +140,3 @@ Abstract | Introduction | setup (Sec. 4.1), and rigorous evaluation (Sec. 4.2). 
 - Agents supply the diverse viewpoints missing from lone models, exactly where current cascades squander compute through premature deferrals.
 - This design embodies test-time compute scaling tailored to query difficulty where deliberation depth emerges dynamically from need rather than fixed policy.
 - The mechanism learns task-specific boundaries online, minimizing token costs while maximizing accuracy, transforming the cascade into an elastic reasoner responsive to real-world query distributions.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- 4.1 Results & Observations Setup details We evaluate CascadeDebate on five multiplechoice benchmarks, sampling 1,000 instances from each.
-- CascadeDebate (solid red) rapidly surpasses fixed-threshold cascade (dashed red) and static baselines as the optimizer calibrates τ k to task difficulty over 1,000 samples.
-- To ensure a consistent computational budget across all domains, we randomly sampled N =1, 000 instances from each dataset.
-- The cumulative accuracy improves rapidly in the early phase (first 100–200 samples) as the thresholds calibrate to the data set’s difficulty.

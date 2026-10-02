@@ -54,7 +54,7 @@ Attrib
 === SECTION HEADINGS ===
 Framework with Sentence-Level Citation Auditing for | Abstract | 1. Introduction | methodology for it. | 3. Methods | 4. Results | 5. Discussion | 6. Limitations | 8. Conclusions
 
-=== BENCHMARK (26 sentences, first 12) ===
+=== BENCHMARK (first 12 of 26 sentences) ===
 - In response to reviewer concerns about benchmark size and selective evaluation, we added a sourcetraceable GG-Bench-200 stress test and the complete 500-case held-out PQA-L test split of PubMedQA.
 - Checkpoint verification confirmed an identical observable pre-audit state for all 200 GG-Bench cases and 496/500 PubMedQA cases; four PubMedQA cases were regenerated after quotainterrupted resumption and were correct commitments in both arms.
 - On PubMedQA-500, singlepass RAG achieved 0.644 operational accuracy at 0.950 coverage, the no-Auditor arm 0.638 at 0.896 coverage, and GuidelineGuard 0.550 at 0.736 coverage.
@@ -68,21 +68,7 @@ Framework with Sentence-Level Citation Auditing for | Abstract | 1. Introduction
 - PubMedQA supplies expert yes/no/maybe answer labels but not sentence-level gold rationale identifiers, so reference-based citation metrics such as Gold-Evidence Recall are not defined for this benchmark.
 - Post-run checkpoint verification found identical observable pre-audit state (Planner sub-queries, retrieved identifiers, and claim count) for all 200 GGBench-200 cases and 496/500 PubMedQA cases.
 
-=== BASELINE (36 sentences, first 12) ===
-- A head-to-head comparison against five baselines, one of which removes the Auditor to isolate its contribution and one of which (Self-RAGstyle self-critique) tests whether the safety property requires separating the verifier from the generator.
-- Baselines We compare GuidelineGuard against five baselines that span the design space: 1.
-- Zero-shot LLM (same Llama-3.1-8B-Instant, no retrieval, no agents).
-- Chain-of-thought (zero-shot with an explicit “think step by step” instruction).
-- Self-RAG (self-critique) [17]-style baseline.
-- This is not a strictly like-for-like comparison with GuidelineGuard, whose CF is produced by the operational Auditor during inference, nor with Self-RAG, where self-judgment is part of the baseline.
-- System Zero-shot Chain-of-thought Single-pass RAG Self-RAG (self-critique) Multi-agent (no Auditor) GuidelineGuard (ours) Acc.
-- The qualitative ordering is preserved across backbones: GuidelineGuard ties the strongest baseline on Selective Accuracy and dominates on Gold-Evidence Recall.
-- [95% CI] Zero-shot Chain-of-thought Single-pass RAG Self-RAG (self-critique) Multi-agent (no Auditor) GuidelineGuard (ours) 60 60 60 60 60 60 60 60 60 60 54 52 56 57 59 59 52 51 0.933 [0.867, 0.983] 0.950 [0.883, 1.000] 0.983 [0.950, 1.000] 0.983 [0.950, 1.000] 0.963 [0.907, 1.000] 0.981 [0.942, 1.000] Citation validity and citation coverage.
-- On GG-Bench-60, no system emitted a single non-existent identifier, so CV = 1.000 for all systems, including single-pass RAG; we therefore do not claim that any baseline fabricates identifiers.
-- The lower coverage of the retrieval baselines is driven by cases in which they committed to an answer without attaching any evidence, not by invalid identifiers.
-- Mean per-query wall-clock latency was 12.7 s for GuidelineGuard, versus 6.0 s for single-pass RAG, 3.0 s for chain-of-thought, and 1.5 s for zero-shot.
-
-=== ARCHITECTURE (41 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 41 sentences) ===
 - Objectives: We introduce GuidelineGuard, a modular multi-agent retrieval-augmented generation pipeline in which a separate Auditor verifies claim–sentence support before a recommendation is surfaced.
 - The revision experiments compare single-pass RAG, a paired multi-agent no-Auditor ablation, and GuidelineGuard; the paired runner is designed to share the Planner–Retriever–Clinician draft so that the Auditor is the only intervention.
 - This article is an open access article Keywords: clinical decision support; large language models; multi-agent systems; retrievalaugmented generation; clinical guidelines; hallucination; patient safety distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license.
@@ -96,7 +82,21 @@ Framework with Sentence-Level Citation Auditing for | Abstract | 1. Introduction
 - Orchestration is a thin custom Python loop with strict JSON I/O and schema validation; no agent framework dependency is required.
 - Crucially, the critic is the same model that wrote the draft, so there is no separation between generator and verifier; this is precisely the bias GuidelineGuard’s Auditor is designed to avoid.
 
-=== ABLATION (19 sentences, first 12) ===
+=== BASELINE (first 12 of 36 sentences) ===
+- A head-to-head comparison against five baselines, one of which removes the Auditor to isolate its contribution and one of which (Self-RAGstyle self-critique) tests whether the safety property requires separating the verifier from the generator.
+- Baselines We compare GuidelineGuard against five baselines that span the design space: 1.
+- Zero-shot LLM (same Llama-3.1-8B-Instant, no retrieval, no agents).
+- Chain-of-thought (zero-shot with an explicit “think step by step” instruction).
+- Self-RAG (self-critique) [17]-style baseline.
+- This is not a strictly like-for-like comparison with GuidelineGuard, whose CF is produced by the operational Auditor during inference, nor with Self-RAG, where self-judgment is part of the baseline.
+- System Zero-shot Chain-of-thought Single-pass RAG Self-RAG (self-critique) Multi-agent (no Auditor) GuidelineGuard (ours) Acc.
+- The qualitative ordering is preserved across backbones: GuidelineGuard ties the strongest baseline on Selective Accuracy and dominates on Gold-Evidence Recall.
+- [95% CI] Zero-shot Chain-of-thought Single-pass RAG Self-RAG (self-critique) Multi-agent (no Auditor) GuidelineGuard (ours) 60 60 60 60 60 60 60 60 60 60 54 52 56 57 59 59 52 51 0.933 [0.867, 0.983] 0.950 [0.883, 1.000] 0.983 [0.950, 1.000] 0.983 [0.950, 1.000] 0.963 [0.907, 1.000] 0.981 [0.942, 1.000] Citation validity and citation coverage.
+- On GG-Bench-60, no system emitted a single non-existent identifier, so CV = 1.000 for all systems, including single-pass RAG; we therefore do not claim that any baseline fabricates identifiers.
+- The lower coverage of the retrieval baselines is driven by cases in which they committed to an answer without attaching any evidence, not by invalid identifiers.
+- Mean per-query wall-clock latency was 12.7 s for GuidelineGuard, versus 6.0 s for single-pass RAG, 3.0 s for chain-of-thought, and 1.5 s for zero-shot.
+
+=== ABLATION (first 11 of 19 sentences) ===
 - The revision experiments compare single-pass RAG, a paired multi-agent no-Auditor ablation, and GuidelineGuard; the paired runner is designed to share the Planner–Retriever–Clinician draft so that the Auditor is the only intervention.
 - This ablation isolates the verifier’s contribution.
 - The expanded experiments focus on the three systems needed for the reviewer-critical ablation: single-pass RAG, multi-agent without Auditor, and GuidelineGuard.
@@ -108,11 +108,31 @@ Framework with Sentence-Level Citation Auditing for | Abstract | 1. Introduction
 - By comparison, single-pass RAG cited gold evidence in 53/60 committed cases (0.883; FA = 0.117), while the multi-agent ablation did so in 53/54 committed cases (0.981; FA = 0.019).
 - GuidelineGuard reaches 0.967 accuracy and 1.000 Selective Accuracy (58/58 committed), tying single-pass RAG and the multi-agent ablation on Selective Accuracy; its two non-correct cases are both explicit abstentions rather than misclassifications, so the abstention rate is 3.3% and there is not a single guideline misclassification.
 - Gold-Evidence Recall is 0.950 and Citation Faithfulness is 0.850, again marginally below the multi-agent ablation (0.892) on raw CF while retaining the two structural guarantees the ablation lacks: a guaranteed-valid citation for every committed answer (Citation Validity = 1.000) and the ability to abstain.
-- On overall accuracy, the two retrieval baselines lead (single-pass RAG and the multi-agent ablation both 0.71, 95% CI [0.62, 0.80]), while GuidelineGuard scores 0.61 ([0.51, 0.71]), because GuidelineGuard is the only system that abstains, declining to commit on 16% of items where it cannot verify an answer against the abstract.
 
-=== COST (30 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 19 sentences) ===
+- GuidelineGuard committed on 186/200 cases (coverage 0.930) and was correct on 185/186 commitments (selective accuracy 0.995); all 186 commitments cited at least one gold evidence identifier.
+- For the major revision, we preserve those 60 cases verbatim and add 140 deterministic, source-traceable template cases to form GG-Bench-200.
+- The 60 cases span all 23 represented topics and cover both positive recommendations (e.g., first-line therapy for newly diagnosed hypertension) and contraindication knowledge (e.g., ACE inhibitors in pregnancy, beta-blockers in active asthma).
+- A total of 12 cases (20%) test contraindication recognition, which we expected to be especially hard for systems that need to stay faithful to their citations.
+- First, GG-Bench-200 preserves the original 60 cases verbatim and adds 140 deterministic, source-traceable template cases derived from the same 73-sentence corpus.
+- Post-run checkpoint verification found identical observable pre-audit state (Planner sub-queries, retrieved identifiers, and claim count) for all 200 GGBench-200 cases and 496/500 PubMedQA cases.
+- All systems are evaluated on the https://doi.org/10.3390/computation14090210 Computation 2026, 14, 210 10 of 26 same 60 cases within each backbone, enabling paired comparison.
+- With n = 60 cases, CIs are correspondingly wide; we discuss this in Limitations.
+- All metrics are computed on the same 60 cases, with 95% bootstrap confidence intervals (2000 resamples) reported for proportion-valued quantities.
+- Main results on GG-Bench-60 (n = 60, Llama-3.1-8B-Instant backbone).
+- GuidelineGuard committed on 52/60 cases (86.7% coverage) and achieved 51/52 selective accuracy (98.1%), whereas single-pass RAG committed on all 60 cases and achieved 59/60 accuracy (98.3%).
+- On the 8B GG-Bench-60 run, GuidelineGuard committed on 52 cases and all 52 committed cases cited at least one gold evidence sentence, giving a Gold-Supported Commitment Rate of 1.000 and an operational falseacceptance rate of 0.000.
+
+=== COST (first 12 of 30 sentences) ===
 - Within the 496 PubMedQA cases with verified-identical observable pre-audit state, the gate rejected 36 incorrect and 45 correct pre-audit commitments, demonstrating both error enrichment and a substantial false-rejection cost.
 - Its value is the explicit, auditable coverage–risk trade-off; the appropriate verification threshold is task- and cost-dependent and requires prospective clinical validation.
 - Computerized clinical decision support (CDS) systems were proposed to address this, but their effectiveness has been mixed.
 - Self-RAG [17] added reflection tokens so the model can critique itself at generation time.
-- Multi-Agent LLM Systems for Medicine Recent work on clinical abstention distinguishes uncertainty-driven from safety-driven abstention and frames the decision as a cost-
+- Multi-Agent LLM Systems for Medicine Recent work on clinical abstention distinguishes uncertainty-driven from safety-driven abstention and frames the decision as a cost-sensitive trade-off [24].
+- Dense retrieval uses BAAI/bge-small-en-v1.5 [31] sentence embeddings (384-dimensional, 80 MB on disk) computed via sentence-transformers on CPU; cosine similarity over a brute-force index (the corpus is small) produces a second top-20 list.
+- Gate-transition counts below are therefore computed on the 496 verified-paired PubMedQA cases, while benchmarklevel performance uses all 500 completed outputs.
+- For the expanded analysis, a commitment requires a parseable answer choice and no explicit ABSTAIN token.
+- This separates evidence quality among surfaced answers from the cost of abstention.
+- Mean latency Mean per-query wall-clock latency in seconds.
+- For reproducibility of the hosted-model results, all backbones were queried at temperature 0 in deterministic non-reasoning mode (no hidden “thinking” tokens), and we record the exact model identifiers used (llama-3.1-8b-instant, llama-3.3-70b-versatile, and qwen/qwen3.6-27b, all served via Groq) together with the run date.
+- All metrics are computed on the same 60 cases, with 95% bootstrap confidence intervals (2000 resamples) reported for proportion-valued quantities.

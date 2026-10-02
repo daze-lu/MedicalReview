@@ -7,11 +7,24 @@ Large language models (LLMs) have revolutionized biomedical research, yet they r
 === SECTION HEADINGS ===
 Abstract | Introduction | Evaluation metrics: ROUGE scores, LLM-judge ratings | Evaluation framework | Evaluation and results | Limitations of GeneGenie | Conclusion and future directions | Data availability
 
-=== BENCHMARK (2 sentences, first 12) ===
+=== BENCHMARK (2 sentences) ===
 - Different benchmarking criteria have been employed to evaluate LLM accuracy, including MedMCQA [34] and the MMLU Medical Genetics exam [35], a specialized version of multitask accuracy testing based on the foundational work reported in [18].
 - PubMedQA) that assess reading comprehension, GeneTuring specifically evaluates “Genomic Knowledge” and “Genomic Reasoning.” These precedents motivate the development of a LangGraph-based agentic pipeline [37] specialized for medical QA.
 
-=== BASELINE (13 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 36 sentences) ===
+- To bridge this gap between generative capability of AI model and factual rigor, this article introduces GeneGenie, a model-agnostic, multi-agent framework built upon a directed acyclic graph architecture.
+- Unlike static prompting strategies, GeneGenie implements a deterministic five-node pipeline that orchestrates query planning, intelligent retrieval-augmented generation across curated databases (GenCC, HGNC, and UniProt), and the dynamic execution of bioinformatics tools, including NCBI E-Utilities and local BLAST+.
+- While limitations remain in named entity recognition for protein-coding genes, GeneGenie establishes a robust, reproducible paradigm for future biomedical AI systems, proving that tool-augmented orchestration is superior to reliance on raw model scale alone.
+- Currently, a critical gap exists for a model-agnostic, agent-driven system that integrates multi-hop reasoning, domain-specific APIs, and curated genomic knowledge sources while being rigorously evaluated against comprehensive, modern biomedical QA datasets.
+- By facilitating nonlinear pathways—such as branching, backtracking, and aggregating information from distinct agents—models can solve complex tasks with significantly greater efficacy than linear chains.
+- The domain of open-source multi-agent systems for genomics was expanded by the proposal of OpenBioLLM, an extension of GeneGPT presented in [32].
+- This modular multi-agent framework introduces agent specialization for query generation, tool routing, and response verification, with authors reporting marginal improvements over GeneGPT in 8 out of 12 modules of the original GeneTuring benchmark.
+- The objective is to transition from relying on a single, computationally expensive “super-brain” to an orchestrator that intelligently delegates tasks to the optimal expert—whether a web search, a calculator, or a larger model like GPT-5—based on problem complexity.
+- The resulting “Orchestrator-8B” model achieves higher accuracy than GPT-5 on complex reasoning benchmarks, while being 2.5 times more cost-effective.
+- Given that this field represents a critical intersection between engineering and medicine, verifying the accuracy of responses is challenging and requires expertise to scrutinize various sources of information.
+- In contrast to the NVIDIA “Orchestrator-8B” generalist framework, which relies on a learned policy for dynamic tool selection, our approach enforces a deterministic workflow where specific tools are explicitly assigned to distinct reasoning steps.
+
+=== BASELINE (first 12 of 13 sentences) ===
 - The experimental design compared six state-of-the-art models—including GPT-4o, Claude Sonnet 4.5, and Gemini 2.5 Pro—operating in a standalone “Direct Mode” versus the agentic “Graph Mode.” The results demonstrate that the graph-based architecture consistently outperforms single-model baselines across all metrics.
 - Notably, among the six selected LLM models we explored, Gemini 2.5 Pro achieved the highest performance, correctly answering 1158 questions (72.375% accuracy), compared with the best baseline score of only 15.8%.
 - Despite these advances, current biomedical QA systems face persistent limitations, including an overreliance on single-model architectures, the generation of plausible yet incorrect outputs (hallucinations), limited generalization across diverse biomedical tasks, and dependence on outdated benchmarks [16, 20].
@@ -25,27 +38,19 @@ Abstract | Introduction | Evaluation metrics: ROUGE scores, LLM-judge ratings | 
 - For compatibility with earlier baselines, we additionally evaluate the graph mode architecture on the original GeneTuring dataset, comprising 12 modules with 50 questions each.
 - Limitations of GeneGenie While graph-augmented retrieval substantially improves results over LLM-only baselines, our analysis on the GeneTuring benchmark reveals several systematic limitations related to task comprehension, retrieval reliability, entity recognition, and pipeline robustness.
 
-=== ARCHITECTURE (36 sentences, first 12) ===
-- To bridge this gap between generative capability of AI model and factual rigor, this article introduces GeneGenie, a model-agnostic, multi-agent framework built upon a directed acyclic graph architecture.
-- Unlike static prompting strategies, GeneGenie implements a deterministic five-node pipeline that orchestrates query planning, intelligent retrieval-augmented generation across curated databases (GenCC, HGNC, and UniProt), and the dynamic execution of bioinformatics tools, including NCBI E-Utilities and local BLAST+.
-- While limitations remain in named entity recognition for protein-coding genes, GeneGenie establishes a robust, reproducible paradigm for future biomedical AI systems, proving that tool-augmented orchestration is superior to reliance on raw model scale alone.
-- Currently, a critical gap exists for a model-agnostic, agent-driven system that integrates multi-hop reasoning, domain-specific APIs, and curated genomic knowledge sources while being rigorously evaluated against comprehensive, modern biomedical QA datasets.
-- By facilitating nonlinear pathways—such as branching, backtracking, and aggregating information from distinct agents—models can solve complex tasks with significantly greater efficacy than linear chains.
-- The domain of open-source multi-agent systems for genomics was expanded by the proposal of OpenBioLLM, an extension of GeneGPT presented in [32].
-- This modular multi-agent framework introduces agent specialization for query generation, tool routing, and response verification, with authors reporting marginal improvements over GeneGPT in 8 out of 12 modules of the original GeneTuring benchmark.
-- The objective is to transition from relying on a single, computationally expensive “super-brain” to an orchestrator that intelligently delegates tasks to the optimal expert—whether a web search, a calculator, or a larger model like GPT-5—based on problem complexity.
-- The resulting “Orchestrator-8B” model achieves higher accuracy than GPT-5 on complex reasoning benchmarks, while being 2.5 times more cost-effective.
-- Given that this field represents a critical intersection between engineering and medicine, verifying the accuracy of responses is challenging and requires expertise to scrutinize various sources of information.
-- In contrast to the NVIDIA “Orchestrator-8B” generalist framework, which relies on a learned policy for dynamic tool selection, our approach enforces a deterministic workflow where specific tools are explicitly assigned to distinct reasoning steps.
-- Section GeneGenie system architecture details the system architecture, describing the LangGraph-based orchestration, the five-stage reasoning pipeline, and the integration of retrieval-augmented generation (RAG) and bioinformatics tools.
-
-=== ABLATION (4 sentences, first 12) ===
+=== ABLATION (4 sentences) ===
 - Lexical similarity: ROUGE score analysis To assess lexical overlap between model-generated answers and gold standard references, we computed ROUGE (Recall-Oriented Understudy for Gisting Evaluation) metrics across three variants: ROUGE-1, ROUGE-2, and ROUGE-L.
 - A substantial performance gap exists between graph mode and direct mode across all ROUGE variants for all evaluated models, with graph mode consistently achieving higher scores.
 - Single-node evaluation Comprehensive ablation study of the multi-agent pipeline was not conducted due to computational budget constraints.
 - While the tight coupling of the five nodes imposes an inherent architectural dependency, where each node relying on the correct output of its predecessor, a more resource-intensive evaluation could explore lightweight proxy experiments or partial pipeline variants to further isolate the contribution of individual node components.
 
-=== COST (17 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
+- Notably, among the six selected LLM models we explored, Gemini 2.5 Pro achieved the highest performance, correctly answering 1158 questions (72.375% accuracy), compared with the best baseline score of only 15.8%.
+- Recently, an updated GeneTuring compilation was published, comprising 16 sections with 100 questions each, resulting in a total of 1600 QA pairs [20].
+- For compatibility with earlier baselines, we additionally evaluate the graph mode architecture on the original GeneTuring dataset, comprising 12 modules with 50 questions each.
+- \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{upgreek} \usepackage{mathrsfs} \setlength{\oddsidemargin}{-69pt} \begin{document} $^{{\mathrm{c}}}$\end{document}Old GeneTuring Version (50 Questions/module).
+
+=== COST (first 12 of 17 sentences) ===
 - Most recently, NVIDIA released a preprint introducing “ToolOrchestra,” a method designed to enhance AI efficiency and capability by training a lightweight, cost-effective model to function as an intelligent tool manager [33].
 - The resulting “Orchestrator-8B” model achieves higher accuracy than GPT-5 on complex reasoning benchmarks, while being 2.5 times more cost-effective.
 - Multi-large language models provider support The system abstracts LLM providers through a unified LLMProvider interface that normalizes API calls across OpenAI, Anthropic, and Google platforms.
@@ -58,9 +63,3 @@ Abstract | Introduction | Evaluation metrics: ROUGE scores, LLM-judge ratings | 
 - To assess the practical viability of the multi-agent architecture, we measured end-to-end inference time for all graph mode queries, capturing the complete pipeline latency from question submission through final answer synthesis.
 - These measurements encompass all processing stages: reasoner-planner analysis, shard selection, RAG retrieval, tool execution (including NCBI API calls and BLAST queries), and LLM-based synthesis.
 - Figure 6 presents the distribution of inference times across all evaluated models in graph mode as stated in Table 1.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- Notably, among the six selected LLM models we explored, Gemini 2.5 Pro achieved the highest performance, correctly answering 1158 questions (72.375% accuracy), compared with the best baseline score of only 15.8%.
-- Recently, an updated GeneTuring compilation was published, comprising 16 sections with 100 questions each, resulting in a total of 1600 QA pairs [20].
-- For compatibility with earlier baselines, we additionally evaluate the graph mode architecture on the original GeneTuring dataset, comprising 12 modules with 50 questions each.
-- \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepa

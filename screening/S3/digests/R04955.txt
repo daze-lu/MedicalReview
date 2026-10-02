@@ -62,26 +62,12 @@ deep search scenar
 === SECTION HEADINGS ===
 Abstract | data efficiency and poor mastery of complex tools. To address | framework, HierSearch, trained with hierarchical RL. At the | Introduction | Related Works | methods generally follow a fixed retrieve-then-generate | Methodology | framework, HierSearch. As shown in Figure 1, HierSearch | conclusions (temporary answers in answer tags). However, | conclusion ĉ as {ĉ, ĉ }, and consider them as a whole. The | Method | Experiments | datasets in local retrieval environments. | methods generally perform better if they have access to more | method’s generalization ability in out-of-scope scenarios. | Ablation Study We conduct an ablation study on key | experiment. We start from an identical backbone model, | experiments: the flat RL solution insufficiently explores and | Conclusions | Methods in Natural Language Processing, EMNLP 2024,
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - 2024): An annually updated biomedicine challenge with QA tasks; (2) PubMedQA (Jin et al.
 - (4) NQ, HotPotQA, and PubmedQA are not included in our training data, so the performances on them demonstrate our method’s generalization ability in out-of-scope scenarios.
 - PubMedQA: A Dataset for Biomedical Research Question Answering.
 
-=== BASELINE (13 sentences, first 12) ===
-- Experiments show that HierSearch achieves better performance compared to flat RL, and outperforms various deep search and multisource retrieval-augmented generation baselines in six benchmarks across general, finance, and medical domains.
-- The results show that HierSearch outperforms baselines and the flat RL solution across all benchmarks.
-- Baselines To demonstrate the effectiveness of our method, we select the following baselines: • Local Search.
-- To align the knowledge sources and make a fair comparison, we reproduce the above baselines in a parallel search setting, where the same query is sent to both local and Web search tools in parallel.
-- 2025), which conducts parallel RAG based on text search, graph search, and Web search, and merges three answers with a majority vote.
-- Experiments demonstrate that HierSearch outperforms baselines without many additional search tool calls.
-- Additionally, we make the following observations: (1) Baseline methods generally perform better if they have access to more knowledge sources.
-- (3) Compared to multi-knowledge-source RAG baselines using selective search, our method is not constrained by a fixed workflow in knowledge source selection and integration, and makes deeper search and thinking.
-- (3) Compared to deep search baselines, our method is better at searching as well as reasoning.
-- (4) The flat RL solution (HarmoSw/o HRL ) outperforms all baselines in local search success rate and is close to our hierarchical method.
-- For parallel search baselines, we call graph search, chunk search, and Web search tools in parallel whenever the agent provides a query.
-- In addition, we made the following observations: (1) Compared with the parallel search baselines, our method does not significantly increase search and reasoning cost.
-
-=== ARCHITECTURE (27 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 27 sentences) ===
 - To address the above issue, we propose a hierarchical agentic deep search framework, HierSearch, trained with hierarchical RL.
 - To address the above issues, we propose a hierarchical agentic deep search paradigm, HierSearch, which comprises a local deep search agent, a Web deep search agent, and a planner agent.
 - Accordingly, we leverage a hierarchical reinforcement learning (HRL) (Pateria et al.
@@ -95,7 +81,21 @@ Abstract | data efficiency and poor mastery of complex tools. To address | frame
 - Reasoning-Aware Knowledge Refiner This hierarchical framework requires information exchange between low-level deep search agents and the high-level planner agent.
 - As for the comparison to flat RL (HierSearchw/o HRL ), we make a detailed analysis in the section below “Effectiveness of Hierarchical RL”.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 12 of 13 sentences) ===
+- Experiments show that HierSearch achieves better performance compared to flat RL, and outperforms various deep search and multisource retrieval-augmented generation baselines in six benchmarks across general, finance, and medical domains.
+- The results show that HierSearch outperforms baselines and the flat RL solution across all benchmarks.
+- Baselines To demonstrate the effectiveness of our method, we select the following baselines: • Local Search.
+- To align the knowledge sources and make a fair comparison, we reproduce the above baselines in a parallel search setting, where the same query is sent to both local and Web search tools in parallel.
+- 2025), which conducts parallel RAG based on text search, graph search, and Web search, and merges three answers with a majority vote.
+- Experiments demonstrate that HierSearch outperforms baselines without many additional search tool calls.
+- Additionally, we make the following observations: (1) Baseline methods generally perform better if they have access to more knowledge sources.
+- (3) Compared to multi-knowledge-source RAG baselines using selective search, our method is not constrained by a fixed workflow in knowledge source selection and integration, and makes deeper search and thinking.
+- (3) Compared to deep search baselines, our method is better at searching as well as reasoning.
+- (4) The flat RL solution (HarmoSw/o HRL ) outperforms all baselines in local search success rate and is close to our hierarchical method.
+- For parallel search baselines, we call graph search, chunk search, and Web search tools in parallel whenever the agent provides a query.
+- In addition, we made the following observations: (1) Compared with the parallel search baselines, our method does not significantly increase search and reasoning cost.
+
+=== ABLATION (6 sentences) ===
 - 2024): A plug-in discriminator that decides using Web search, local search or both basing on local retrieval results; (3) HierSearchw/o HRL : A deep search agent equipped with all search tools and trained by flat RL.
 - As for the comparison to flat RL (HierSearchw/o HRL ), we make a detailed analysis in the section below “Effectiveness of Hierarchical RL”.
 - Further Analysis Ablation Study We conduct an ablation study on key modules of our method, as shown in Table 2.
@@ -103,7 +103,11 @@ Abstract | data efficiency and poor mastery of complex tools. To address | frame
 - (2) Similar to the local deep search agent, when the Web deep search agent is ablated, the ultimate performance decreases due to a lack of Web knowledge.
 - (4) The flat RL solution (HarmoSw/o HRL ) outperforms all baselines in local search success rate and is close to our hierarchical method.
 
-=== COST (7 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- We randomly sample 373 samples for OmniEval, 340 samples for BioASQ, and 400 samples for other benchmarks from their corresponding test set (if available).
+- 3 Implementation Details We collect 19,938 training samples from Musique, 4,769 samples from OmniEval, and 35,601 samples from BioASQ for agent training.
+
+=== COST (7 sentences) ===
 - ber of local search tool calls (# LS), Web search tool calls (# WS), Web page browsing tool calls (# WB), reasoning tokens (# Tokens), and the overall latency.
 - For latency calculation, we estimate it with 43.99ms for a local search, 2.30s for a Web search, 3.16s for a Web page browsing, and 12.57ms for a reasoning token.
 - In addition, we made the following observations: (1) Compared with the parallel search baselines, our method does not significantly increase search and reasoning cost.
@@ -111,7 +115,3 @@ Abstract | data efficiency and poor mastery of complex tools. To address | frame
 - Such token consumption is of limited help for deep search tasks.
 - S.; Faggioli, G.; and Ferro, N., eds., Experimental IR Meets Multilinguality, Multimodality, and Interaction - 15th International Conference of the CLEF Association, CLEF 2024, Grenoble, France, September 9-12, 2024, Proceedings, Part II, volume 14959 of Lecture Notes in Computer Science, 3–27.
 - GPT-4o mini: advancing cost-efficient intelligence.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- We randomly sample 373 samples for OmniEval, 340 samples for BioASQ, and 400 samples for other benchmarks from their corresponding test set (if available).
-- 3 Implementation Details We collect 19,938 training samples from Musique, 4,769 samples from OmniEval, and 35,601 samples from BioASQ for agent training.

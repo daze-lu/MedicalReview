@@ -60,14 +60,20 @@ with a scorer that combines a rewar
 === SECTION HEADINGS ===
 Abstract | Introduction | Experiments | Method | Discussion and Limitations | Ablation over α | 2. Limitations | results? | 7. Experiment statistical significance | 8. Experiments compute resources | limitations, etc.
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - Across reasoning benchmarks (MATH500, OlympiadBench, MinervaMath, GSM8K, MMLU), RO B O N consistently outperforms standard best-of-n applied to each individual model for larger n, with gains of up to 3.4% in absolute accuracy, and also improves over a uniform multi-model portfolio baseline.
 - Across five reasoning benchmarks (MATH500 [Lightman et al., 2024], OlympiadBench [He et al., 2024], MinervaMath [Lewkowycz et al., 2022], GSM8K [Cobbe et al., 2021], MMLU-STEM [Hendrycks et al., 2021]), RO B O N consistently improves over BoN with each individual model and over a uniform multi-model portfolio, with gains up to 5% absolute accuracy.
 - [2021], and MMLU-STEM [Hendrycks et al., 2021].
 - While the former are primarily math datasets, we note that MMLU-STEM spans various domains such as biology, physics, computer science, chemistry, and others.
 - We note that RO B O N routes to models differently depending on the dataset: on GSM8K, deepseek-coder6.7b is selected significantly less often than on average, and on MMLU-STEM, qwen-coder-7b is never selected, whereas, interestingly, qwen-math-7b is never selected on OlympiadBench.
 
-=== BASELINE (22 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
+- We propose RO B O N (Routed Online Best-of-n), a sequential multi-LLM alternative to the prevailing single-model best-of-n.
+- We propose RO B O N (Routed Online Best-of-n), a sequential, multi-LLM alternative to single-model BoN.
+- Output-level ensembling with learned rankers and fusion can outperform any constituent model [Jiang et al., 2023], and mixture-of-agents (MoA) style approaches aggregate diverse model outputs for additional gains (and debates about when/how to mix) [Jiang et al., 2023, Wang et al., 2025].
+- 5 Discussion and Limitations We presented RO B O N, a sequential multi-LLM version of best-of-n sampling for test-time scaling, which adaptively routes generations to models based on scores computed from rewards and agreement signals of responses.
+
+=== BASELINE (first 12 of 22 sentences) ===
 - Yet despite evidence that LLMs exhibit complementary strengths across tasks, traditionally best-of-n relies on a single model to generate responses.
 - We propose RO B O N (Routed Online Best-of-n), a sequential multi-LLM alternative to the prevailing single-model best-of-n.
 - Across reasoning benchmarks (MATH500, OlympiadBench, MinervaMath, GSM8K, MMLU), RO B O N consistently outperforms standard best-of-n applied to each individual model for larger n, with gains of up to 3.4% in absolute accuracy, and also improves over a uniform multi-model portfolio baseline.
@@ -81,18 +87,17 @@ Abstract | Introduction | Experiments | Method | Discussion and Limitations | Ab
 - When M =1 and α=1, RO B O N recovers standard soft best-of-n for a single model.
 - We compare against the following baselines: (a) single-model BoN: We run regular best-of-n on each separate model from the model pool.
 
-=== ARCHITECTURE (4 sentences, first 12) ===
-- We propose RO B O N (Routed Online Best-of-n), a sequential multi-LLM alternative to the prevailing single-model best-of-n.
-- We propose RO B O N (Routed Online Best-of-n), a sequential, multi-LLM alternative to single-model BoN.
-- Output-level ensembling with learned rankers and fusion can outperform any constituent model [Jiang et al., 2023], and mixture-of-agents (MoA) style approaches aggregate diverse model outputs for additional gains (and debates about when/how to mix) [Jiang et al., 2023, Wang et al., 2025].
-- 5 Discussion and Limitations We presented RO B O N, a sequential multi-LLM version of best-of-n sampling for test-time scaling, which adaptively routes generations to models based on scores computed from rewards and agreement signals of responses.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - We note that our algorithm seems to be quite robust to different values of α, as long as α < 1; see Appendix A.2 for an ablation.
 - We set α = 0.4 (see Appendix A.2 for an ablation).
 - Appendix A.2 contains an ablation study over α, and Appendix A.3 details on how often each of the four models is selected by RO B O N in practice.
 
-=== COST (40 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- While RO B O N lags behind baselines for n = 1 and n = 4, it is en par for n = 16 and significantly better at n = 64 and n = 256, with accuracy gains of up to 3.4% over baselines.
+- Table 1 contains the accuracies for n = 16, 64, 256, averaged over datasets.
+- 10 A Appendix A.1 Extended Accuracy Results In Tables 2, 3, 4, 5, and 6, we report accuracies of RO B O N and all baselines for n = 16, 64, 256.
+
+=== COST (first 12 of 40 sentences) ===
 - Given a suite of models {mi }M i=1 , RO B O N sequentially routes generations one-by-one across models, based on scores computed using a reward model and an agreement signal on the predicted responses.
 - This online routing requires no additional training, keeps compute parity, and works with any plug-in reward model.
 - However, in recent years there is growing evidence that performance improvements from scaling training compute decelerate [Hernandez et al., 2022, Muennighoff et al., 2023]; furthermore, ever-larger models incur substantial computational and economic costs.
@@ -105,8 +110,3 @@ Abstract | Introduction | Experiments | Method | Discussion and Limitations | Ab
 - Recent work studies statistical and computational aspects of BoN-style policies, including conditions under which they are (nearly) optimal at fixed inference budgets [Beirami et al., 2025, Huang et al., 2025a, Geuter et al., 2025].
 - At inference time, model-level routing selects among entire LLMs per input, as it is often the case that different LLMs excel at different tasks [Chen et al., 2024, Shnitzer et al., 2024, Huang et al., 2025b].
 - Unlike parametric routers that must be trained (either within MoE or as separate model selectors), our approach is training-free and operates online: we sequentially route a fixed budget of generations across a portfolio of off-the-shelf LLMs using only (i) a plug-in reward model and (ii) an agreement signal over predicted answers.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- While RO B O N lags behind baselines for n = 1 and n = 4, it is en par for n = 16 and significantly better at n = 64 and n = 256, with accuracy gains of up to 3.4% over baselines.
-- Table 1 contains the accuracies for n = 16, 64, 256, averaged over datasets.
-- 10 A Appendix A.1 Extended Accuracy Results In Tables 2, 3, 4, 5, and 6, we report accuracies of RO B O N and all baselines for n = 16, 64, 256.

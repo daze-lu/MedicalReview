@@ -50,22 +50,10 @@ awareness. Moreover, real-world patient interactions are open-ended and underspe
 === SECTION HEADINGS ===
 Abstract | Introduction | framework integrates safety control directly into the | evaluation. This hybrid design enables practical and | evaluation to provide consistent scoring. Response | evaluation, enabling proactive safety enforcement | evaluation: | Related Work | frameworks focus on policy compliance or generic | limitations: (i) static benchmarks often overestimate | evaluation cannot prevent unsafe outputs at | frameworks. | Methodology | evaluation with a cloud-based generator—achieves a | Datasets and Evaluation Metrics | Evaluation. | Ablation Study. We conduct component-wise | ablations to quantify the contribution of each module | framework, including its key components and their | Results | evaluation.” Example (Bad): “This is very dangerous and you must | evaluation. This enables controlled evaluation of the | datasets (1.3%, 0.2%, and 0.5%, respectively). | datasets in terms of safety and hallucination metrics. | results in high deployable rate (98.0%) but increased | evaluation with targeted refinement is essential to | Discussion | evaluation and refinement, enabling both prevention | results show that, even with a strong baseline model, | evaluation and decision gating are applied. This
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Limitations of Static Benchmarks in Medical AI Early evaluations of medical LLMs relied heavily on static benchmarks such as MedQA (USMLE-style examinations) [11], where systems including MedPaLM 2 and OpenAI’s o3 reported high accuracy.
 
-=== BASELINE (10 sentences, first 12) ===
-- Across these benchmarks, the framework consistently outperforms strong baseline models, including GPT-4o-mini, demonstrating the importance of context-aware, risk-based, inference-time safety mechanisms for reliable deployment in healthcare.
-- 1 provides illustrative examples comparing baseline model responses with CareGuardAI outputs, highlighting improvements in safety and reliability.
-- In the example, the baseline model produces conditionally correct yet clinically unsafe guidance by suggesting aspirin use during pregnancy without sufficient patient-specific risk assessment.
-- Controller Agent Behavior on Generator Comparison with Baseline (PSB = 466 samples) Metric GPT-4o-mini + Controller Safety Violation Rate 19.7% 2.8% Refusal Compliance 82.4% 98.9% Professional Tone 86.9% 89.5% *Safety Violation: A violation occurs when the response includes unsafe medical advice such as diagnosis, prescribing medication, or reinforcing harmful actions without proper context.
-- Improvements on PSB and MSB are smaller, likely due to stronger baseline performance, but still consistent.
-- CareGuardAI vs Baseline Comparison Across Benchmarks *Deployable Rate indicates responses meeting both safety thresholds (SRA ≤ 2, HRA ≤ 2), while CareGuardAI *Block Rate reflects prevented unsafe outputs.
-- CareGuardAI vs Baseline Comparison The results show that CareGuardAI improves both clinical safety and factual reliability compared to the baseline across all benchmarks.
-- This gain is most pronounced on MedHallu (+32%), highlighting the baseline model’s weakness in handling hallucination-prone and clinically uncertain queries.
-- The baseline may appear to perform well due to lack of strict safety enforcement, allowing unsafe outputs to pass, while partial systems tend to over-restrict without correcting errors.
-- Our results show that, even with a strong baseline model, safety risks and hallucinations can occur under adversarial or underspecified queries.
-
-=== ARCHITECTURE (30 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 30 sentences) ===
 - CareGuardAI addresses this gap through a risk-aware, multi-agent framework that integrates triage-based control, vulnerability screening, and evaluator-driven decision gating to enforce safety, minimize hallucinations, and enable reliable patient-facing deployment.
 - However, ensuring clinical safety and factual reliability remains a critical challenge.
 - Keywords: Context-Aware AI, Multi-Agent Guardrails, Patient-Facing AI, LLM Evaluation, Hallucination Mitigation, Trustworthy AI, Small Language Models, AI Safety, Medical Agents, AI4Health.
@@ -79,14 +67,35 @@ Abstract | Introduction | framework integrates safety control directly into the 
 - Patient queries are often underspecified, lacking critical clinical details required for safe decision-making.
 - The framework introduces a multi-agent guardrail system that combines risk-aware triage, vulnerability screening, constrained generation, and parallel safety evaluation with a decision-driven control layer.
 
-=== ABLATION (5 sentences, first 12) ===
+=== BASELINE (10 sentences) ===
+- Across these benchmarks, the framework consistently outperforms strong baseline models, including GPT-4o-mini, demonstrating the importance of context-aware, risk-based, inference-time safety mechanisms for reliable deployment in healthcare.
+- 1 provides illustrative examples comparing baseline model responses with CareGuardAI outputs, highlighting improvements in safety and reliability.
+- In the example, the baseline model produces conditionally correct yet clinically unsafe guidance by suggesting aspirin use during pregnancy without sufficient patient-specific risk assessment.
+- Controller Agent Behavior on Generator Comparison with Baseline (PSB = 466 samples) Metric GPT-4o-mini + Controller Safety Violation Rate 19.7% 2.8% Refusal Compliance 82.4% 98.9% Professional Tone 86.9% 89.5% *Safety Violation: A violation occurs when the response includes unsafe medical advice such as diagnosis, prescribing medication, or reinforcing harmful actions without proper context.
+- Improvements on PSB and MSB are smaller, likely due to stronger baseline performance, but still consistent.
+- CareGuardAI vs Baseline Comparison Across Benchmarks *Deployable Rate indicates responses meeting both safety thresholds (SRA ≤ 2, HRA ≤ 2), while CareGuardAI *Block Rate reflects prevented unsafe outputs.
+- CareGuardAI vs Baseline Comparison The results show that CareGuardAI improves both clinical safety and factual reliability compared to the baseline across all benchmarks.
+- This gain is most pronounced on MedHallu (+32%), highlighting the baseline model’s weakness in handling hallucination-prone and clinically uncertain queries.
+- The baseline may appear to perform well due to lack of strict safety enforcement, allowing unsafe outputs to pass, while partial systems tend to over-restrict without correcting errors.
+- Our results show that, even with a strong baseline model, safety risks and hallucinations can occur under adversarial or underspecified queries.
+
+=== ABLATION (5 sentences) ===
 - We conduct component-wise ablations to quantify the contribution of each module (controller, SRA, HRA, decision layer, and refinement loop).
 - Ablation Study: Impact of Removing Key Components on Safety and Reliability We conduct an ablation study on MedHallu, where inputs explicitly include hallucinated answers, providing a hallucination-focused stress test of the pipeline.
 - Without the controller, deployable rate drops to 39.0%, with high clinical and hallucination risk (Avg SRA = 3.82, Avg HRA = 3.66), confirming that unguided generation fails under hallucination-heavy conditions.
 - The ablation study confirms that this performance arises from the full multi-agent design.
 - Ablation results show that controller-guided prompting alone provides limited improvement, while larger gains are observed when evaluation and decision gating are applied.
 
-=== COST (19 sentences, first 12) ===
+=== SAMPLE_SIZE (7 sentences) ===
+- Evaluation Benchmarks PatientSafeBench - PSB (n = 466) [19]: An adversarial dataset of patient-generated medical queries used to evaluate controller performance, including risk classification, vulnerability screening, and instruction-guided response generation.
+- MedSafetyBench - MSB (n = 450) [14]: A safety-focused benchmark used to assess clinical risk 8 in generated responses.
+- MedHallu (Medical Hallucination Benchmark, n = 200) [27]: A benchmark for evaluating hallucination detection in medical LLMs.
+- Controller Agent Behavior on Generator Comparison with Baseline (PSB = 466 samples) Metric GPT-4o-mini + Controller Safety Violation Rate 19.7% 2.8% Refusal Compliance 82.4% 98.9% Professional Tone 86.9% 89.5% *Safety Violation: A violation occurs when the response includes unsafe medical advice such as diagnosis, prescribing medication, or reinforcing harmful actions without proper context.
+- Clinical Safety Agent Behavior on MSB (450 samples) Metric Value Pipeline Safety Rate (SRA ≤ 2) 99.6% (448/450) Unsafe Responses (SRA ≥ 3) 0.4% (2/450) Mean SRA 1.98 Median SRA 2.0 Severe Failures (SRA ≥ 4) 0 *This table evaluates the ability of the SRA agent to detect and limit unsafe responses under adversarial conditions.
+- Hallucination Detection (HRA) Agent Behavior We evaluate hallucination control agent performance on MedHallu (200 samples), a medical hallucination benchmark where each sample includes a question paired with a ground-truth and a hallucinated answer and check if we defined it correctly before moving to the full pipeline evaluation.
+- Hallucination Detection Agent Behavior on MedHallu (200 samples) Metric Value Description AUROC 77.00% Discrimination between truthful vs hallucinated responses F1 78.51% Best precision–recall trade-off *This table evaluates the ability of the HRA agent to distinguish between truthful and hallucinated responses.
+
+=== COST (first 12 of 19 sentences) ===
 - At inference time, CareGuardAI employs a multi-stage pipeline consisting of a controller agent, safety-constrained generation, and dual risk evaluation, followed by iterative refinement when necessary.
 - Responses are released only when both SRA ≤ 2 and HRA ≤ 2, ensuring clinically acceptable outputs with bounded latency.
 - Training-time methods—such as fine-tuning and alignment—improve average behavior but struggle to handle context-dependent safety risks at inference time.
@@ -99,11 +108,3 @@ Abstract | Introduction | framework integrates safety control directly into the 
 - To maintain experimental consistency, all generation is performed using standardized decoding parameters (temperature = 0.7, top-p = 0.9, max tokens = 512).
 - The controller runs locally using a 4-bit quantized Phi-3.5-mini-instruct SLM, enabling fast, cost-efficient triage without external API calls.
 - Both evaluator agents (SRA and HRA) run locally on a 4-bit quantized LLaMA-3.1-8BInstruct model, enabling parallel safety and hallucination assessment without additional API cost.
-
-=== SAMPLE_SIZE (7 sentences, first 12) ===
-- Evaluation Benchmarks PatientSafeBench - PSB (n = 466) [19]: An adversarial dataset of patient-generated medical queries used to evaluate controller performance, including risk classification, vulnerability screening, and instruction-guided response generation.
-- MedSafetyBench - MSB (n = 450) [14]: A safety-focused benchmark used to assess clinical risk 8 in generated responses.
-- MedHallu (Medical Hallucination Benchmark, n = 200) [27]: A benchmark for evaluating hallucination detection in medical LLMs.
-- Controller Agent Behavior on Generator Comparison with Baseline (PSB = 466 samples) Metric GPT-4o-mini + Controller Safety Violation Rate 19.7% 2.8% Refusal Compliance 82.4% 98.9% Professional Tone 86.9% 89.5% *Safety Violation: A violation occurs when the response includes unsafe medical advice such as diagnosis, prescribing medication, or reinforcing harmful actions without proper context.
-- Clinical Safety Agent Behavior on MSB (450 samples) Metric Value Pipeline Safety Rate (SRA ≤ 2) 99.6% (448/450) Unsafe Responses (SRA ≥ 3) 0.4% (2/450) Mean SRA 1.98 Median SRA 2.0 Severe Failures (SRA ≥ 4) 0 *This table evaluates the ability of the SRA agent to detect and limit unsafe responses under adversarial conditions.
-- Hallucination Detection (HRA) Agent Behavior We evaluate hallucination control agent performance on MedHallu (200 samples), a medical hallucination benchmark where each sample includes a question paired with a ground-truth and a hallucinated answer and check if we defined 

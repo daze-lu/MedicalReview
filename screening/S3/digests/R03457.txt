@@ -69,12 +69,20 @@ However, a substantial performance gap remains between proprietary implementatio
 === SECTION HEADINGS ===
 conclusions.
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Evaluated on DeepSearch benchmarks (SimpleQA, FRAMES, WebWalker, Seal0, MuSiQue) and DeepResearch-Bench, the system achieves state-of-the-art performance in the open-weights category while demonstrating strong generalization to diverse reasoning tasks including HLE, AIME-25, GPQA-Diamond, and MedQA.
 - 7 Preprint Table 1: Accuracy(%) of Fathom-Search-4B on DeepSearch benchmarks SimpleQA, FRAMES, WebWalker, Seal0, Musique and general reasoning benchmarks HLE, AIME-25, GPQA-D, MedQA.
 - General reasoning (4): HLE (Phan et al., 2025), AIME-25 (AIME, 2025), GPQA-Diamond (Rein et al., 2024), MedQA (Jin et al., 2021).
 
-=== BASELINE (13 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- However, a substantial performance gap remains between proprietary implementations (OpenAI, 2025b; Team, 2025a;c) and open-source (Team, 2025b; AI, 2025) alternatives, making the development of robust DeepResearch architectures a critical challenge.
+- They rely on handcrafted heuristics, graph expansion, or multi-stage LLM orchestration, limiting scalability, topical diversity, and adaptability to new domains.
+- The inherently exploratory nature of these problems necessitates sophisticated information synthesis capabilities, a critical gap that existing approaches fail to address.
+- We release a 5K sample dataset created through our novel multi-agent self-play pipleline, which has verifiable question-answer pairs, impossible to answer without live web search, for DeepSearch model training.
+- Using these aggregates we define our Steerable Step-Level Reward as:   (i) 0.1 ∗ Riformat + max (1 − ρ), 0.5 , if apred = agt , ri =   0.1 ∗ Rformat + c1 ∗ min 1, ∆S + c2 ∗ min 1, ∆Q , if a(i) ̸= agt .
+- Vanilla Reward) & (ii) tem that addresses critical gaps in open-source deep bottom.
+
+=== BASELINE (first 12 of 13 sentences) ===
 - Our model consistently outperforms strong open-source & closed source baselines.
 - This degradation stems from reward hacking: the agent collapses into repetitive, identical tool calls because the vanilla RLVR objective provides no incentive for efficiency or diversity in tool use.
 - We generate questions using two frontier web search enabled LRMs, M1 (O3) and M2 (O4-mini) (OpenAI, 2025a), acting as proxy web-crawling agents that produce QA pairs and as independent verifiers to that ensure question solvability; a third model, M3 (GPT-4o), is a non-search model used for controlled paraphrasing/obfuscation of questions and as a baseline verifier without search.
@@ -88,20 +96,17 @@ conclusions.
 - Vanilla Reward) & (ii) tem that addresses critical gaps in open-source deep bottom.
 - Sfr-deepresearch: Towards effective reinforcement learning for autonomously reasoning single agents.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- However, a substantial performance gap remains between proprietary implementations (OpenAI, 2025b; Team, 2025a;c) and open-source (Team, 2025b; AI, 2025) alternatives, making the development of robust DeepResearch architectures a critical challenge.
-- They rely on handcrafted heuristics, graph expansion, or multi-stage LLM orchestration, limiting scalability, topical diversity, and adaptability to new domains.
-- The inherently exploratory nature of these problems necessitates sophisticated information synthesis capabilities, a critical gap that existing approaches fail to address.
-- We release a 5K sample dataset created through our novel multi-agent self-play pipleline, which has verifiable question-answer pairs, impossible to answer without live web search, for DeepSearch model training.
-- Using these aggregates we define our Steerable Step-Level Reward as:   (i) 0.1 ∗ Riformat + max (1 − ρ), 0.5 , if apred = agt , ri =   0.1 ∗ Rformat + c1 ∗ min 1, ∆S + c2 ∗ min 1, ∆Q , if a(i) ̸= agt .
-- Vanilla Reward) & (ii) tem that addresses critical gaps in open-source deep bottom.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - (3) Limited training data characterized by high and hard-to-reduce intrinsic information uncertainty: Training datasets such as TriviaQA (Joshi et al., 2017), and multi-hop variants like 2WIKI(Ho et al., 2020), and HotpotQA (Yang et al., 2018) represent problems where solutions can often be found through minimal set queries or even from a model’s parametric knowledge alone.
 - 10 Preprint Table 3: Ablation on using RAPO as the policy optimization algorithm for Stage-1 training compared to GRPO.
 - Tokens 87.8 88.1 55.2 57.2 33.8 39.0 14.4 19.8 9,000 5,000 Table 4: Ablation on using our steerable step-level reward compared to the vanilla trajectory-level RLVR reward for Stage-2 training.
 
-=== COST (14 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- In the Seeded Question setting, we maintain a seed bank of 100 questions; given a seed q0 , the generator rewrites it into a new question q by integrating one or more sampled facts while preserving the multi-hop scaffold of q0 .
+- This combined pool is adversarially filtered against the Stage-1 checkpoint, yielding 5,077 instances.
+- Rewritten across sampled themes, this yields 2,500 questions for training.
+
+=== COST (first 12 of 14 sentences) ===
 - However, GRPO struggles to scale to multiturn tool-augmented environments, because external tool interaction responses induce distribution shift in the policy model from its set token generation patterns, this leads to decoding instability and malformed generations.
 - We optimize the policy model with a token-level clipped loss defined as follows: LGRPO = Ti G h i  1 X 1 X πθ (oi,t | x, Ht−1 ) min ri,t Âi,t , clip ri,t , 1 − ϵ, 1 + ϵ Âi,t , ri,t = G i=1 Ti t=1 πθold (oi,t | x, Ht−1 ) (2) For a group of G sampled rollouts with scalar rewards {ri }, group-relative advantages defined as: v u G G X u X ri − µR 1 1 Âi,t = , µR = G rj , σR = t G (rj − µR )2 .
 - we inroduce RAPO a lightweight, zero additional rollout cost extension of GRPO designed to stabilize multi-turn, tool-augmented training by mitigating Bad group σR =0 pathologies while also preserving sample efficiency.
@@ -114,8 +119,3 @@ conclusions.
 - Our DeepSearch traces exhaust Qwen3-4B’s native 40,960-token context window, so we extend the effective context during SFT using YaRN RoPE scaling: rope_scaling:{type=yarn, factor=2.0}.
 - This increases the usable positional range to 65,536 tokens, allowing the synthesizer to ingest the full investigation trace and generate high-quality synthesis while preserving section alignment and citation locality.
 - Tokens 87.8 88.1 55.2 57.2 33.8 39.0 14.4 19.8 9,000 5,000 Table 4: Ablation on using our steerable step-level reward compared to the vanilla trajectory-level RLVR reward for Stage-2 training.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- In the Seeded Question setting, we maintain a seed bank of 100 questions; given a seed q0 , the generator rewrites it into a new question q by integrating one or more sampled facts while preserving the multi-hop scaffold of q0 .
-- This combined pool is adversarially filtered against the Stage-1 checkpoint, yielding 5,077 instances.
-- Rewritten across sampled themes, this yields 2,500 questions for training.

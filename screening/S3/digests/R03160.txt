@@ -69,13 +69,13 @@ through three components (Figure 1). An automated pipeli
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Data-interaction benchmarks. EHRSQL (Lee | Data Preprocessing | Results | Conclusion | Limitations | Data Preprocessing Details | Evaluation | Evaluation Implementation Details | data available, I do not see documentation
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - PubMedQA (Jin et al., 2019), MedMCQA (Pal et al., 2022), MedQA (Jin et al., 2021), the medical subsets of MMLU (Hendrycks et al., 2020), and the aggregated MultiMedQA (Singhal et al., 2023) probe factual recall through specified multiple-choice questions.
 - Pubmedqa: A dataset for biomedical research question answering.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 - Cases are derived from MedQA and NEJM Image Challenges; the doctor agent must converge on a single diagnosis through bounded dialogue turns.
 
-=== ARCHITECTURE (11 sentences, first 12) ===
+=== ARCHITECTURE (11 sentences) ===
 - An interactive multi-agent environment withholds clinical information until requested: at each stage the model must query four specialized agents (patient, nurse, laboratory, history) before committing to decisions.
 - A dual evaluation framework scores both what the model decides, via deterministic ontology-grounded matching (ATC for medications, hierarchical ICD F1 for diagnoses and procedures), and how it gathers information, via process metrics for coverage and laboratory and medication cost efficiency.
 - Our contributions are: (i) An automated case construction pipeline that converts raw admissions into multi-stage cases without manual annotation (Section 3.2); (ii) An interactive multi-agent clinical environment requiring active information acquisition before each decision (Section 3.3, 4); (iii) A dual evaluation framework covering decision accuracy and process quality (Section 5).
@@ -88,7 +88,11 @@ Abstract | Introduction | Related Work | Data-interaction benchmarks. EHRSQL (Le
 - Medication submissions are actiongated before drug similarity is computed: mismatched actions score zero, while action-consistent pairs receive ATC-hierarchy partial credit.
 - Across the seven model-level points in Table 5, information coverage is strongly correlated with decision F1 (Pearson r = 0.865), moderately anticorrelated with aggregate laboratory waste ratio (r = −0.496), and almost uncorrelated with mean laboratory spending (r = 0.103).
 
-=== COST (16 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- EHRSQL (Lee et al., 2022) provides 24k natural-language questions paired with SQL queries over MIMIC-III and eICU; MIMIC-SQL (Wang et al., 2020) contains 10k similar pairs over MIMIC-III; FHIR-AgentBench (Lee et al., 2025) provides 2,931 questions over MIMICIV-FHIR with both SQL and FHIR-API answers.
+- D.3 D.1 Sampling Protocol C LIN E NV contains 3,509 cases, one per admission, drawn from 1,809 patients.
+
+=== COST (first 12 of 16 sentences) ===
 - A dual evaluation framework scores both what the model decides, via deterministic ontology-grounded matching (ATC for medications, hierarchical ICD F1 for diagnoses and procedures), and how it gathers information, via process metrics for coverage and laboratory and medication cost efficiency.
 - Table 1 confirms that no existing benchmark jointly satisfies the dimensions defining the LIS paradigm (Section 1): real EHR longitudinal trajectories, multi-stage sequential decisions, active information acquisition across heterogeneous sources, deterministic ontology-based scoring, and cost-aware process metrics.
 - The predicted code ĉ and ground-truth code c∗ are each expanded to their full ancestor sets in the ICD hierarchy, and Hierarchical F1 (HDF1) is computed over these sets: cov max (1, K/|Ak |) (12) When K ≤ |Ak |, no penalty applies; beyond that, efficiency is suppressed in proportion to the redundancy of the model’s querying.
@@ -101,7 +105,3 @@ Abstract | Introduction | Related Work | Data-interaction benchmarks. EHRSQL (Le
 - Medication submissions are actiongated before drug similarity is computed: mismatched actions score zero, while action-consistent pairs receive ATC-hierarchy partial credit.
 - Process evaluation is computed from the saved dialogue trace.
 - Laboratory cost scoring parses lab tool outputs, counts unresolved or unavailable lab requests as wasted queries, and estimates test cost by matching ordered tests to the CMS Clinical Laboratory Fee Schedule.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- EHRSQL (Lee et al., 2022) provides 24k natural-language questions paired with SQL queries over MIMIC-III and eICU; MIMIC-SQL (Wang et al., 2020) contains 10k similar pairs over MIMIC-III; FHIR-AgentBench (Lee et al., 2025) provides 2,931 questions over MIMICIV-FHIR with both SQL and FHIR-API answers.
-- D.3 D.1 Sampling Protocol C LIN E NV contains 3,509 cases, one per admission, drawn from 1,809 patients.

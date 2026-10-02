@@ -75,7 +75,7 @@ scoring metric, follow
 === SECTION HEADINGS ===
 Abstract | Introduction and Related Work | Methodology | Experiments | Results | Datasets Three datasets of binary questions are | Conclusions | Limitations and Ethical Concerns | Limitations | Datasets The work at hand has been evaluated | limitations. Although the number of ‘yes’ and ‘no’ | Dataset details | result. However, please note that in this code, the | data is not in that format. The data is in the format
 
-=== BENCHMARK (8 sentences, first 12) ===
+=== BENCHMARK (8 sentences) ===
 - Our experiments on boolq, strategyqa, and pubmedqa show that question interpretation diversity consistently leads to better ensemble accuracy compared to model diversity.
 - Datasets Three datasets of binary questions are extracted from the following benchmarks: a) boolq (Clark et al., 2019) b) strategyqa (Geva et al., 2021), and c) pubmedqa (Jin et al., 2019).
 - Figure 3 shows that when voting across interpretations, the ensemble score is above or close to the best member score most of the time, except the untuned llama2 and llama3 models in the pubmedqa dataset.
@@ -85,7 +85,13 @@ Abstract | Introduction and Related Work | Methodology | Experiments | Results |
 - • strategyqa: All 2290 questions from the StrategyQA train dataset (Geva et al., 2021) and • pubmedqa: A total of 445 questions from a %50 split of the PQA-L yes/no questions in the PubMedQA dataset (Jin et al., 2019).
 - BoolQ and StrategyQA are open domain questions and PubMedQA is specific to biomedicine.
 
-=== BASELINE (19 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
+- For both cases, we apply majority voting as the ensemble consensus heuristic to determine the final answer.
+- In contrast, model diversity (Fig.2) holds the interpretation constant and aggregates answers from multiple distinct LLMs via majority voting.
+- Future work could explore enhancements through more sophisticated heuristics and ensemble algorithms, such as weighting interpretation validity to improve consensus or how diversity can be applied to reasoning models (Luo et al., 2024).
+- However, the consensus heuristic would potentially introduce a point of concern.
+
+=== BASELINE (first 12 of 19 sentences) ===
 - For both cases, we apply majority voting as the ensemble consensus heuristic to determine the final answer.
 - Even binary questions in popular datasets such as BoolQ (Clark et al., 2019) often exhibit ambiguity; in a random sample, we identified 33% as ambigu- Figure 1: Interpretation diversity: An LLM generates three interpretations of a question, answers each, and the final answer is chosen by majority voting.
 - Majority voting is then performed on the answer’s summary.
@@ -99,18 +105,17 @@ Abstract | Introduction and Related Work | Methodology | Experiments | Results |
 - 72.63 66.27 77.89 39.39 61.35 49.48 78.43 99.78 81.80 4.72 73.03 38.65 64.89 52.27 69.69 53.76 55.46 51.62 Vote-Model 77.31 51.16 92.81 41.80 68.03 54.15 Table 1: Average scores per dataset for models answering the baseline, individual interpretations, and voting variants.
 - Figure 4: Voting across models: Majority voting accuracy (white crossed rectangle).
 
-=== ARCHITECTURE (4 sentences, first 12) ===
-- For both cases, we apply majority voting as the ensemble consensus heuristic to determine the final answer.
-- In contrast, model diversity (Fig.2) holds the interpretation constant and aggregates answers from multiple distinct LLMs via majority voting.
-- Future work could explore enhancements through more sophisticated heuristics and ensemble algorithms, such as weighting interpretation validity to improve consensus or how diversity can be applied to reasoning models (Luo et al., 2024).
-- However, the consensus heuristic would potentially introduce a point of concern.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - The “i” variants are fine-tuned "instruct" versions of the LLM tailored to provide an answer to the prompt instruction.
 - 4 Results Dataset-wise accuracy for answers to a) direct questions (baseline), b) interpreted questions, and c) voting variants is shown in Table 1.
 - 72.63 66.27 77.89 39.39 61.35 49.48 78.43 99.78 81.80 4.72 73.03 38.65 64.89 52.27 69.69 53.76 55.46 51.62 Vote-Model 77.31 51.16 92.81 41.80 68.03 54.15 Table 1: Average scores per dataset for models answering the baseline, individual interpretations, and voting variants.
 
-=== COST (10 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- We sampled 30 questions with a uniformly distributed probability across the open domain datasets, see Table 3 and Table 4 show these questions and the ground truth answers.
+- The datasets used in this study are: • boolq: All 3270 questions of the BoolQ validation dataset (Clark et al., 2019).
+- • strategyqa: All 2290 questions from the StrategyQA train dataset (Geva et al., 2021) and • pubmedqa: A total of 445 questions from a %50 split of the PQA-L yes/no questions in the PubMedQA dataset (Jin et al., 2019).
+
+=== COST (10 sentences) ===
 - This incurs high cost due to scoring every model pair at inference.
 - Instead of relying on costly training or fine-tuning to enforce methodological diversity across LLMs, we propose leveraging inference-time diversity inherent to question answering—specifically, question interpretation.
 - The binary correctness score is then computed on the extracted summarized answer ci,k j = C(ai,k j ), C : A → {correct, incorrect}.
@@ -121,8 +126,3 @@ Abstract | Introduction and Related Work | Methodology | Experiments | Results |
 - Engineers may be interested in designing rain gauges that are more efficient or cost-effective.
 - Therefore, the question could be asking whether the size of a rain gauge affects its performance or cost-effectiveness.
 - The most relevant facts to answer this interpretation are that the size of a rain gauge can affect its cost, ease of installation, and maintenance.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- We sampled 30 questions with a uniformly distributed probability across the open domain datasets, see Table 3 and Table 4 show these questions and the ground truth answers.
-- The datasets used in this study are: • boolq: All 3270 questions of the BoolQ validation dataset (Clark et al., 2019).
-- • strategyqa: All 2290 questions from the StrategyQA train dataset (Geva et al., 2021) and • pubmedqa: A total of 445 questions from a %50 split of the PQA-L yes/no questions in the PubMedQA dataset (Jin et al., 2019).

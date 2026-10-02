@@ -113,24 +113,10 @@ Figure 2: Population genetic
 === SECTION HEADINGS ===
 framework uses DeepSeek61.74 | discussion) with consistent formatting across papers. | results=web search(keywords) | results=web parse(link, query) | Evaluation Dimensions | conclusions. | Evaluation Instructions: | Conclusion kept by QAIR:
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Recent advances in large language models have enabled impressive performance on a spectrum of reasoning benchmarks, from general-purpose evaluations such as MMLU [21] and mathematical problem solving [9; 43] to domain-specific tasks including ScienceQA [38], MedQA [29], and GPQA [42].
 
-=== BASELINE (25 sentences, first 12) ===
-- On Humanitys Last Exam (HLE) Bio/Chem Gold, our framework achieves 48.3% accuracy—the highest reported to date, surpassing the strongest agent baseline by 13.4 points and leading frontier LLMs by up to 18.1 points, while simultaneously reducing token usage by 53.5% and agent steps by 43.7%.
-- On the 149-problem HLE Bio/Chem Gold split (Pass@1, auto-judged by o3-mini), our system attains 48.3% accuracy, exceeding the strongest agent baseline (SciMaster) by +13.4 points and leading frontier LLMs by up to +18.1 points.
-- This tool tax compounds quickly: solving population genetics problems requires Watterson estimators requires 8-10 such interruptions, doubling the number of agent steps compared to a baseline without information retrieval (see Table 3) while reducing coherence.
-- Chain-of-Note [57] produces reading notes, RAT [51] couples retrieval with thought generation, IRCoT [49] interleaves retrieval with chain-of-thought, and ReAct [54] unifies reasoning with action.
-- Baseline LLMs exhibit two characteristic errors: (1) confidently recalling the wrong formula (θ = 2Ne µ) and deriving an incorrect effective population size, or (2) retrieving the correct formula (θ = 4Ne µ) via explicit RAG but failing to reintegrate it into the original reasoning chain, a classic case of tool tax.
-- Baseline multi-agent synthesis averages across candidates, often propagating contradictions or omitting critical intermediates.
-- 4.2 M AIN R ESULTS In the HLE Bio / Chem dataset, our system achieves 48.3% accuracy (Pass@1), substantially outperforming the strongest baseline Grok-4 (30.2%) by nearly 18 absolute points and more than doubling the performance of general purpose models such as GPT-5 (22.8%) and Claude Opus 4.1 (21.5%).
-- For more results of baseline models, please refer to Appendix A.7.
-- 20 10 0 Vanilla Vanna HippoRAG LightRAG RAG Methods Within the Monitor-based RAG framework, we experimented with four retrieval backends: Vanilla [17], Vanna, HippoRAG [28], and LightRAG [18].
-- The baseline configuration uses five parallel Proposers with access to a generic web search tool but without any paper retrieval (no RAG).
-- The baseline system without external knowledge achieves 25.3% accuracy, underscoring the limitations of parametric knowledge alone for graduate-level science problems.
-- The baseline configuration uses five parallel Proposers with web search but without external paper retrieval (no RAG).
-
-=== ARCHITECTURE (59 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 59 sentences) ===
 - Second, multiagent pipelines often dilute strong solutions by averaging across all candidates.
 - We address these challenges with a unified framework that combines implicit retrieval and structured collaboration.
 - On top of this substrate, Hierarchical Solution Refinement (HSR) iteratively designates each candidate as an anchor to be repaired by its peers, while Quality-Aware Iterative Reasoning (QAIR) adapts refinement to solution quality.
@@ -144,7 +130,21 @@ framework uses DeepSeek61.74 | discussion) with consistent formatting across pap
 - Solution pattern analysis further validates our framework: retrieval tasks benefit from diversity, whereas reasoning tasks favor consensus.
 - These results demonstrate that eliminating the tool tax and embracing hierarchical collaboration enables both superior performance and computational efficiency, with potential implications that might extend beyond scientific reasoning to any domain requiring complex knowledge integration with logical inference.
 
-=== ABLATION (7 sentences, first 12) ===
+=== BASELINE (first 12 of 25 sentences) ===
+- On Humanitys Last Exam (HLE) Bio/Chem Gold, our framework achieves 48.3% accuracy—the highest reported to date, surpassing the strongest agent baseline by 13.4 points and leading frontier LLMs by up to 18.1 points, while simultaneously reducing token usage by 53.5% and agent steps by 43.7%.
+- On the 149-problem HLE Bio/Chem Gold split (Pass@1, auto-judged by o3-mini), our system attains 48.3% accuracy, exceeding the strongest agent baseline (SciMaster) by +13.4 points and leading frontier LLMs by up to +18.1 points.
+- This tool tax compounds quickly: solving population genetics problems requires Watterson estimators requires 8-10 such interruptions, doubling the number of agent steps compared to a baseline without information retrieval (see Table 3) while reducing coherence.
+- Chain-of-Note [57] produces reading notes, RAT [51] couples retrieval with thought generation, IRCoT [49] interleaves retrieval with chain-of-thought, and ReAct [54] unifies reasoning with action.
+- Baseline LLMs exhibit two characteristic errors: (1) confidently recalling the wrong formula (θ = 2Ne µ) and deriving an incorrect effective population size, or (2) retrieving the correct formula (θ = 4Ne µ) via explicit RAG but failing to reintegrate it into the original reasoning chain, a classic case of tool tax.
+- Baseline multi-agent synthesis averages across candidates, often propagating contradictions or omitting critical intermediates.
+- 4.2 M AIN R ESULTS In the HLE Bio / Chem dataset, our system achieves 48.3% accuracy (Pass@1), substantially outperforming the strongest baseline Grok-4 (30.2%) by nearly 18 absolute points and more than doubling the performance of general purpose models such as GPT-5 (22.8%) and Claude Opus 4.1 (21.5%).
+- For more results of baseline models, please refer to Appendix A.7.
+- 20 10 0 Vanilla Vanna HippoRAG LightRAG RAG Methods Within the Monitor-based RAG framework, we experimented with four retrieval backends: Vanilla [17], Vanna, HippoRAG [28], and LightRAG [18].
+- The baseline configuration uses five parallel Proposers with access to a generic web search tool but without any paper retrieval (no RAG).
+- The baseline system without external knowledge achieves 25.3% accuracy, underscoring the limitations of parametric knowledge alone for graduate-level science problems.
+- The baseline configuration uses five parallel Proposers with web search but without external paper retrieval (no RAG).
+
+=== ABLATION (7 sentences) ===
 - More recent variants such as REPLUG [45] and In-Context RALM [41] improve robustness via black-box integration, but they lack adaptivity when knowledge needs emerge mid-reasoning.
 - Beyond accuracy, we log total generated tokens and agent steps in the ablation experiments, as quantitative measures of the tool tax.
 - 4.3 C OMPONENT A NALYSIS To understand the contribution of each architectural component, we performed systematic analysis on the full HLE Bio/Chem benchmark (149 problems), considering both incremental build-up and component ablation (Table 3).
@@ -153,7 +153,12 @@ framework uses DeepSeek61.74 | discussion) with consistent formatting across pap
 - The ablation analysis further validates these findings: removing the Monitor results in a significant increase in the number of tokens and agent steps; and omitting HSR or QAIR lowers final performance to 44.8% and 43.7%, respectively.
 - – Each paragraph must be strictly grounded in the provided text, define acronyms upon first use, include concrete details when available (tasks, datasets, sample sizes, metrics, effect sizes, confidence intervals, ablations, baselines, hyperparameters, assumptions, limitations), written in neutral third-person factual style, and able to stand alone without context from other paragraphs.
 
-=== COST (33 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- T OOL TAX Q UANTIFICATION Reasoning Type (n=392) 1.0 Consistency vs Accuracy by Question Type 1.0 Correlation: 0.840 Slope: 0.851 Samples: 392 0.8 0.8 0.6 0.4 0.2 0.0 0.0 0.6 0.4 0.2 Trend (r=0.840) 95% Confidence 0.2 0.4 0.6 Average Pairwise Consistency Score 0.8 1.0 0.0 0.0 Trend (r=0.881) 95% Confidence 0.2 0.4 0.6 Average Pairwise Consistency Score 0.8 1.0 Figure 8: Diversity vs.
+- 6 Information Retrieval Type (n=339) Correlation: 0.881 Slope: 0.369 Samples: 339 Average Accuracy Score The computational burden of explicit tool invocation extends beyond simple latency.
+- Randomly sample n=20 items from HLE Bio/Chem (stratified by topic and difficulty), prioritizing free-response questions where judging is more nuanced than multiple choice.
+
+=== COST (first 12 of 33 sentences) ===
 - First, explicit retrieval fragments reasoning, imposing a hidden “tool tax” of extra tokens and steps.
 - At its foundation, a Monitor-based retrieval module operates at the token level, integrating external knowledge with minimal disruption to reasoning.
 - On Humanitys Last Exam (HLE) Bio/Chem Gold, our framework achieves 48.3% accuracy—the highest reported to date, surpassing the strongest agent baseline by 13.4 points and leading frontier LLMs by up to 18.1 points, while simultaneously reducing token usage by 53.5% and agent steps by 43.7%.
@@ -166,8 +171,3 @@ framework uses DeepSeek61.74 | discussion) with consistent formatting across pap
 - Single-round RAG is efficient but inadaptable; iterative RAG improves grounding but increases latency; reasoning-aware RAG offers tighter coupling yet still relies on explicit calls.
 - Monitor-based RAG integrates evidence implicitly at the token level, improving continuity and efficiency.
 - This overlapping design ensures that uncertainty markers that cross boundaries are not missed while keeping latency low.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- T OOL TAX Q UANTIFICATION Reasoning Type (n=392) 1.0 Consistency vs Accuracy by Question Type 1.0 Correlation: 0.840 Slope: 0.851 Samples: 392 0.8 0.8 0.6 0.4 0.2 0.0 0.0 0.6 0.4 0.2 Trend (r=0.840) 95% Confidence 0.2 0.4 0.6 Average Pairwise Consistency Score 0.8 1.0 0.0 0.0 Trend (r=0.881) 95% Confidence 0.2 0.4 0.6 Average Pairwise Consistency Score 0.8 1.0 Figure 8: Diversity vs.
-- 6 Information Retrieval Type (n=339) Correlation: 0.881 Slope: 0.369 Samples: 339 Average Accuracy Score The computational burden of explicit tool invocation extends beyond simple latency.
-- Randomly sample n=20 items from HLE Bio/Chem (stratified by topic and difficulty), prioritizing free-response questions where judging is more nuanced than multiple choice.

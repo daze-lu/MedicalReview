@@ -192,7 +192,7 @@ build ever-larger models is far from over; however, it is becoming a closed comp
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Experiments | Experimental Setup | Method | Conclusion | Datasets | Dataset | Limitation
 
-=== BENCHMARK (8 sentences, first 12) ===
+=== BENCHMARK (8 sentences) ===
 - Notably, ∼50% of queries from the ARC Challenge are routed to fin-R1 (originally developed for financial tasks), and ∼40% of queries from MedQA are routed to LLaMA-3.1-8BUltraMedical (developed by a small group of university students).
 - 4 Experiments 4.1 Experimental Setup Datasets We primarily consider 15 datasets covering five categories: Mathematics (AIME, Math500 [38], and LiveMathBench [39]), Code (MBPP [40] and HumanEval [41]), Logic (KORBench [42], Knights and Knaves [43], and BBH [44]), Knowledge (ARC Challenge [45], 5 MMLUPro [46], GPQA [47], FinQA [48], and MedQA [49]), and Affective (EmoryNLP [50] and MELD [51]).
 - However, GPT-4.1 retains its advantage on specialized knowledge-intensive tasks (e.g., GPQA, MedQA) due to its larger parameter size and broader knowledge base.
@@ -202,21 +202,7 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Meth
 - MedQA Medical QA benchmark built from USMLE and other board exams; 1273 English multiplechoice questions (plus Chinese variants) spanning basic science, diagnosis and treatment.
 - For instance, Fin-R1—originally developed for financial-domain tasks—is heavily utilized in the ARC Challenge (∼50% of queries), while LLaMA-3.1-8B-UltraMedical, developed by a small academic team, is notably selected for approximately 40% of queries in the MedQA dataset.
 
-=== BASELINE (37 sentences, first 12) ===
-- Cluster Validation Set Query1 Query2 Test Set ✗ ✓✓ ✗ Test Query single model?
-- Moreover, it also necessitates effective matching—routing each query 3 Mixture-based methods often demonstrate greater performance gains over single models, compared to router-based approaches.
-- Once the top-n model(s) is selected, the Avengers generates responses using repeated sampling, followed by majority voting to determine the final output.
-- That is, when n = 1, it adopts the Self-Consistency (SC) [37].
-- During inference, we adopt the Self-Consistency (SC) strategy by default, setting the number of sampling rounds to 10.
-- Baselines We select baseline methods from two distinct technical directions (mixture- and routerbased) to comprehensively evaluate the effectiveness of the Avengers.
-- Specifically, we consider the following baseline methods: • Random Router: Randomly selects one model from candidate set S for each query.
-- The methodological differences between these baseline methods and the Avengers are summarized in Table 1.
-- Enhancement to the Baselines Notably, to better align the baseline methods with our experimental scenarios and facilitate comprehensive comparisons, we introduce targeted enhancements for certain baselines.
-- All baseline methods utilize the same set of 10 models automatically selected by the Avengers framework.
-- Additionally, all SLMs and router-based results reported in Table 2 and 3 incorporate the same Self-Consistency (SC) strategy used by the Avengers, with 10 samples per query, ensuring fairness and robustness across comparisons.
-- Note that all the aforementioned enhancements are not part of the original designs of the baseline methods.
-
-=== ARCHITECTURE (37 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 37 sentences) ===
 - How should we orchestrate this subset of models to maximize their collective performance?
 - For a notable example, for each incoming query, should we rely on a router-based approach [7–10] that selects the most capable model, or should we adopt a mixture-based strategy (e.g., Mixture-of-Agents [11–14]) where multiple models respond in parallel and their outputs are aggregated into a final answer?
 - Additional experiments demonstrate that the Avengers is compatible with a variety of embedding models, clustering algorithms, and ensemble strategies for aggregating outputs from selected models.
@@ -230,7 +216,21 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Meth
 - Building community–centered ai collaborations.
 - URL https://ssir.org/ articles/entry/community-centered-ai-collaborations.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 12 of 37 sentences) ===
+- Cluster Validation Set Query1 Query2 Test Set ✗ ✓✓ ✗ Test Query single model?
+- Moreover, it also necessitates effective matching—routing each query 3 Mixture-based methods often demonstrate greater performance gains over single models, compared to router-based approaches.
+- Once the top-n model(s) is selected, the Avengers generates responses using repeated sampling, followed by majority voting to determine the final output.
+- That is, when n = 1, it adopts the Self-Consistency (SC) [37].
+- During inference, we adopt the Self-Consistency (SC) strategy by default, setting the number of sampling rounds to 10.
+- Baselines We select baseline methods from two distinct technical directions (mixture- and routerbased) to comprehensively evaluate the effectiveness of the Avengers.
+- Specifically, we consider the following baseline methods: • Random Router: Randomly selects one model from candidate set S for each query.
+- The methodological differences between these baseline methods and the Avengers are summarized in Table 1.
+- Enhancement to the Baselines Notably, to better align the baseline methods with our experimental scenarios and facilitate comprehensive comparisons, we introduce targeted enhancements for certain baselines.
+- All baseline methods utilize the same set of 10 models automatically selected by the Avengers framework.
+- Additionally, all SLMs and router-based results reported in Table 2 and 3 incorporate the same Self-Consistency (SC) strategy used by the Avengers, with 10 samples per query, ensuring fairness and robustness across comparisons.
+- Note that all the aforementioned enhancements are not part of the original designs of the baseline methods.
+
+=== ABLATION (6 sentences) ===
 - Furthermore, its performance can be further enhanced by employing stronger embedding models and ensemble strategies that explicitly leverage multiple models, such as the multi-model variant [21] of the repeated-samplingand-voting approach.
 - Specifically, for the Mixture-based method MoA, we additionally evaluate an oracle variant—MoA (Oracle)—in which we manually select the top-3 performing models per task instead of using all 10 models.
 - 4.3 The Key Elements that Make the Avengers Work To understand why the Avengers is both simple and effective, we conduct targeted ablations on four design choices—embedding model, clustering method, model selection, and ensemble strategy—while keeping all other components fixed.
@@ -238,7 +238,10 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Meth
 - MedQA Medical QA benchmark built from USMLE and other board exams; 1273 English multiplechoice questions (plus Chinese variants) spanning basic science, diagnosis and treatment.
 - Table 10: Ablation on the Avengers ensemble strategies.
 
-=== COST (20 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Additionally, all SLMs and router-based results reported in Table 2 and 3 incorporate the same Self-Consistency (SC) strategy used by the Avengers, with 10 samples per query, ensuring fairness and robustness across comparisons.
+
+=== COST (first 12 of 20 sentences) ===
 - At inference time, each query is embedded and assigned to its nearest cluster.
 - At inference time, for each query in the test set, the Avengers computes its embedding and assigns it to the nearest cluster.
 - In parallel with the above performance-oriented research, a few recent studies have also explored routing strategies that account for the trade-off between performance and computational cost.
@@ -251,6 +254,3 @@ Abstract | Introduction | Related Work | Experiments | Experimental Setup | Meth
 - For each query in the test set Dtest , the Avengers first computes its embedding using the same text embedding model used during offline calibration.
 - Given a predefined deployment budget of |M| models and a larger candidate pool M′ , the Avengers enables automatic model selection from M′ .
 - During the offline calibration stage, for each candidate model m′ ∈ M′ , the Avengers computes the P c cluster-wise capability profile and calculates an overall score across clusters: s(m′ ) = c∈C 1/rm ′, c ′ where rm′ denotes the rank of model m within cluster c, determined by its cluster-wise performance.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Additionally, all SLMs and router-based results reported in Table 2 and 3 incorporate the same Self-Consistency (SC) strategy used by the Avengers, with 10 samples per query, ensuring fairness and robustness across comparisons.

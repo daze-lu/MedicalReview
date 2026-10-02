@@ -58,24 +58,10 @@ Work done when visiting the van der Schaar lab at the University of Cambridge. 1
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | methods in both discrimination and calibration, achieving | 2. Related Work | results support guideline-grounded signals as informative | dataset D with evidence St and label Z as a sample, we | 4. Experiments | results due to additional training, which are still inferior to | methods with model-based rating. We provide the detailed | Method | framework and justify the soundness of the design. Below, | 5. Conclusion | evaluations. The Lancet, 342(8883):1317–1322, 1993. | Methods in Natural Language Processing, pp. 26113– | approach guided by domain expertise. In Proceedings of
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Pubmedqa: A dataset for biomedical research question answering.
 
-=== BASELINE (19 sentences, first 12) ===
-- We empirically validate GLEAN with agentic clinical diagnosis across three diseases from the MIMICIV dataset, surpassing the best baseline by 12% in AUROC and 50% in Brier score reduction, which confirms the effectiveness in both discrimination and calibration.
-- Meanwhile, training-free alternatives, including model-based ratings like LLM-as-aJudge (Zheng et al., 2023) and sampling-based estimates such as self-consistency (Wang et al., 2023), are still inadequate.
-- Sampling-based signals from self-consistency (Wang et al., 2023; Manakul et al., 2023) and semantic entropy (Kuhn et al., 2023; Farquhar et al., 2024) reflect variability in sampled outputs, but can be overconfident under consistent mistakes (Hobelsberger et al., 2025; Tan et al., 2025).
-- We compare GLEAN against diverse baselines.
-- Sampling-based baselines include Self-Consistency (Wang et al., 2023) and Semantic Entropy (Farquhar et al., 2024), which derive confidence from agreement and distributional entropy over 16 sampled trajectories.
-- Experimental Setup We hereby introduce experimental setups, covering datasets, implementation details, evaluation metrics, and baselines.
-- In contrast, baselines that mainly rely on the verifier’s implicit knowledge (e.g., P (True), LLM-as-a-Judge, and Self-Verification) underperform, indicating that internal criteria alone are insufficient for reliable high-stakes diagnosis verification.
-- While baselines often yield smaller and more saturating improvements, GLEAN, especially with multi-guideline aggregation, consistently improves performance, effectively exploiting additional sampled candidates.
-- For Qwen3-30B, the accuracy increases steadily from 58.94% to 73.8% / 76.7% / 78.3%, while self-consistency only achieves 70.0%.
-- Starting from the baseline of P (True) derived from the model’s own token probability for the agent output, the trajectory context brings a modest improvement, suggesting that being process-informed helps verification to a limited extent.
-- Deductive verification of chain-of-thought reasoning.
-- Medagents: Large language models as collaborators for zero-shot medical reasoning.
-
-=== ARCHITECTURE (30 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 30 sentences) ===
 - GLEAN evaluates the step-wise alignment with domain guidelines and aggregates multi-guideline ratings into surrogate features, which are accumulated along the trajectory and calibrated into correctness probabilities using Bayesian logistic regression.
 - Therefore, it becomes critical to establish reliable verification that judges * Work done when visiting the van der Schaar lab at the University of Cambridge.
 - This inherently encourages St to aggregate step-wise contributions to the accumulated evidence.
@@ -89,7 +75,21 @@ Abstract | 1. Introduction | methods in both discrimination and calibration, ach
 - For instance, on Qwen3-30B for Diverticulitis, aggregation boosts AUROC from 0.9147 to 0.9789 while reducing Risk@0.5 from 0.1790 to 0.0802, with Brier dropping from 0.1263 to 0.0647.
 - With a threshold of ϵu = 0.5, active verification further improves AUROC and reduces risk beyond passive aggregation, with AUROC reaching 0.9856 and Risk@0.5 dropping to 0.0494 for the former example, while it also helps with calibration in terms of the Brier Metrics.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (first 12 of 19 sentences) ===
+- We empirically validate GLEAN with agentic clinical diagnosis across three diseases from the MIMICIV dataset, surpassing the best baseline by 12% in AUROC and 50% in Brier score reduction, which confirms the effectiveness in both discrimination and calibration.
+- Meanwhile, training-free alternatives, including model-based ratings like LLM-as-aJudge (Zheng et al., 2023) and sampling-based estimates such as self-consistency (Wang et al., 2023), are still inadequate.
+- Sampling-based signals from self-consistency (Wang et al., 2023; Manakul et al., 2023) and semantic entropy (Kuhn et al., 2023; Farquhar et al., 2024) reflect variability in sampled outputs, but can be overconfident under consistent mistakes (Hobelsberger et al., 2025; Tan et al., 2025).
+- We compare GLEAN against diverse baselines.
+- Sampling-based baselines include Self-Consistency (Wang et al., 2023) and Semantic Entropy (Farquhar et al., 2024), which derive confidence from agreement and distributional entropy over 16 sampled trajectories.
+- Experimental Setup We hereby introduce experimental setups, covering datasets, implementation details, evaluation metrics, and baselines.
+- In contrast, baselines that mainly rely on the verifier’s implicit knowledge (e.g., P (True), LLM-as-a-Judge, and Self-Verification) underperform, indicating that internal criteria alone are insufficient for reliable high-stakes diagnosis verification.
+- While baselines often yield smaller and more saturating improvements, GLEAN, especially with multi-guideline aggregation, consistently improves performance, effectively exploiting additional sampled candidates.
+- For Qwen3-30B, the accuracy increases steadily from 58.94% to 73.8% / 76.7% / 78.3%, while self-consistency only achieves 70.0%.
+- Starting from the baseline of P (True) derived from the model’s own token probability for the agent output, the trajectory context brings a modest improvement, suggesting that being process-informed helps verification to a limited extent.
+- Deductive verification of chain-of-thought reasoning.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ABLATION (8 sentences) ===
 - Besides, we also include an uninformed variant, where the judge provides ratings based on its internal knowledge, i.e., g = ∅, to better examine the contribution of guidelines.
 - The ablation in Table 2 confirms that the improvements from active verification come from two complementary sources of evidence.
 - The upper panel in Table 3 presents a component-wise ablation of our framework with Qwen2.5-7B by progressively adding key ingredients.
@@ -99,7 +99,10 @@ Abstract | 1. Introduction | methods in both discrimination and calibration, ach
 - Table 4 presents an ablation on different aggregation functions for combining multi-guideline ratings.
 - We ablate the discount factor β (Table 5) and the rectification factor α (Table 6).
 
-=== COST (28 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Analysis of computational costs with N = 16 for generation budget, T for execution steps, K for guidelines to use.
+
+=== COST (first 12 of 28 sentences) ===
 - LLM-powered Agents LLMs have been deployed as autonomous agents (Yao et al., 2023) for multi-step problem solving, spanning software engineering (Jimenez et al., 2024), web browsing (Nakano et al., 2021), and computer use (Sager et al., 2025).
 - Learned verifiers, such as outcome and process reward models (Lightman et al., 2024; Pandit et al., 2025; Thatikonda et al., 2025), can internalize expert preferences at scale, but require costly annotations and may not generalize under domain shift (Yang et al., 2024b).
 - Model-based rating, e.g., token probability (Kadavath et al., 2022) and generative score (Zheng et al., 2023), depends on the internal knowledge and is often biased or weakly calibrated (Gu et al., 2024; Tian et al., 2025).
@@ -112,6 +115,3 @@ Abstract | 1. Introduction | methods in both discrimination and calibration, ach
 - Starting from the baseline of P (True) derived from the model’s own token probability for the agent output, the trajectory context brings a modest improvement, suggesting that being process-informed helps verification to a limited extent.
 - We provide additional experiments in Appendix B.2 on certain designs in GLEAN, crossagent verification and computational costs, along with detailed results for Best-of-N selection.
 - Cascaded language models for cost-effective human–ai decision-making.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Analysis of computational costs with N = 16 for generation budget, T for execution steps, K for guidelines to use.

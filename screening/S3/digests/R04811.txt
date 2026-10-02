@@ -86,13 +86,21 @@ that yield a small n
 === SECTION HEADINGS ===
 Abstract | Introduction | Experiment Setup | Results | Setup | Conclusion and Future Work | 2. Limitations | results? | 7. Experiment statistical significance | 8. Experiments compute resources | limitations, etc. | Related Work | Limitations | Method | Ablation Studies | experiments. | Evaluation of Predictive Accuracy | Evaluation of Empirical Coverage
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - MediQ [70] is an interactive medical question-answering dataset extended from MedQA [53], a large-scale medical question-answering dataset designed to evaluate the professional knowledge and clinical decision-making abilities of LLMs.
 - Pubmedqa: A dataset for biomedical research question answering.
 - Medmcqa: A large-scale multi-subject multichoice dataset for medical domain question answering.
 - While there are many existing benchmarks of medical question answering on LLMs such as MedQA [53], MedQuAD [10], MedMCQA [85], PubMedQA [54], they mostly focus on single-turn one-inputone-response type interaction.
 
-=== BASELINE (24 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- With length marginalization in mind, we now turn the discussion to obtain samples from Q1:k to construct Cτ̂ (k) and satisfy (12).
+- The question of how to efficiently sample histories arises in many occasions when implementing IP (see Related Work in Appendix §B for discussion).
+- would personally like to thank Tianjiao Ding, Uday Kiran Reddy Tadipatri, Liangzu Peng, Darshan Thaker, Kyle Poe, Buyun Liang, Ryan Pilgrim, Aditya Chattopadhyay, and Zitong Yang for fruitful discussions.
+- Evince: Optimizing multi-llm dialogues using conditional statistics and information theory.
+- Distribution-free prediction sets for two-layer hierarchical models.
+- Last but not least, Chang [15] considers multi-turn LLM collaboration debates while using mutual information as a measurement of dialogue and diversity.
+
+=== BASELINE (first 12 of 24 sentences) ===
 - Experiments with 20 Questions show that C-IP obtains better predictive performance and shorter query-answer chains compared to previous approaches to IP and uncertainty-based chain-of-thought methods.
 - We refer this strategy as Direct Prompting (DP) (see Appendix §I for the algorithm), where the distribution of queries is: Q1:k ∼ DP(X, Y ) for k = 1, .
 - Left column: Performance on the 20 Questions task of C-IP and baselines with binary (dashed) and non-binary (solid) query answers using Llama-3.1-8b.
@@ -106,20 +114,20 @@ Abstract | Introduction | Experiment Setup | Results | Setup | Conclusion and Fu
 - Figure 4: Comparison with Probability Calibration Baselines under open query set setting Qopen with binary (top) and free-text (bottom) query answers.
 - The performance of C-IP and the baselines for the three specialties is shown in Figure 5.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- With length marginalization in mind, we now turn the discussion to obtain samples from Q1:k to construct Cτ̂ (k) and satisfy (12).
-- The question of how to efficiently sample histories arises in many occasions when implementing IP (see Related Work in Appendix §B for discussion).
-- would personally like to thank Tianjiao Ding, Uday Kiran Reddy Tadipatri, Liangzu Peng, Darshan Thaker, Kyle Poe, Buyun Liang, Ryan Pilgrim, Aditya Chattopadhyay, and Zitong Yang for fruitful discussions.
-- Evince: Optimizing multi-llm dialogues using conditional statistics and information theory.
-- Distribution-free prediction sets for two-layer hierarchical models.
-- Last but not least, Chang [15] considers multi-turn LLM collaboration debates while using mutual information as a measurement of dialogue and diversity.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - See Appendix §F.1 for ablation studies regarding choices of α.
 - • Appendix §F provides further ablation studies.
 - In our ablation study for 20Q on Llama-3.1-8b with closed query set Qclosed , binary query answers Abinary and open query set Qopen , binary query answers Abinary , we find that the number of samples do have impact on the performance.
 
-=== COST (19 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- Experiments with 20 Questions show that C-IP obtains better predictive performance and shorter query-answer chains compared to previous approaches to IP and uncertainty-based chain-of-thought methods.
+- 🤖 Prediction: (D) Intravascular hemolysis Popular examples of such settings include the game of 20 Questions (20Q) [11, 84, 143] and Interactive Medical Figure 1: Example of diagnosis via Patient Question Answering [70] (Figure 1).
+- We illustrate this phenomenon in Figure 2 using the example of two LLMs playing 20 Questions.
+- 4 Exploration with 20 Questions To create a simple synthetic setting for validating our framework, we explore the properties of IP and C-IP by playing 20Q with two LLMs, one Querier LLM and one Answerer LLM.
+- Left column: Performance on the 20 Questions task of C-IP and baselines with binary (dashed) and non-binary (solid) query answers using Llama-3.1-8b.
+- For our application, we consider medical questions from the following three categories: “Internal Medicine (IM)” (290 samples), “Pediatrics (P)” (217 samples) and “Neurology (N)” (108 samples).
+
+=== COST (first 12 of 19 sentences) ===
 - In practice, implementing IP for LLMs requires estimating the conditional entropy, which is very challenging because the probabilities of LLM outputs, such as logits of output tokens, are often miscalibrated: LLM predictions are often strongly over- or under-confident [6, 31, 39, 55, 78, 109, 113, 118, 121, 128, 132, 142, 144, 147, 148].
 - In particular, we first extract the logits of the output tokens of interest (such as class names), and then apply a softmax transform to obtain a predicted distribution (More details in Appendix §G.5).
 - Similar to 20Q, we first obtain the output token’s logit score based on the four options (A, B, C, D), then apply softmax to obtain an estimate of the posterior distribution P(Y | q1:k (xobs )).
@@ -132,11 +140,3 @@ Abstract | Introduction | Experiment Setup | Results | Setup | Conclusion and Fu
 - Compared to C-IP, UoT considers only binary query-answers, considers accumulated rewards, and computes entropy directly, whereas C-IP considers free-text query answers, immediate rewards at each iteration, and utilizes calibrated information.
 - The generative approach [16] learns a joint distribution of P(Q(X), Y ), then uses Langevin Dynamics to compute the conditional distribution.
 - One possible explanation that aligns with empirical observations of LLMs is that stochasticity plays a role in obtaining better predictive performance in LLMs, akin to how LLMs decoding via sampling based on output token distribution often outperforms greedy decoding where tokens are selected deterministically by choosing the most likely token [47].
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
-- Experiments with 20 Questions show that C-IP obtains better predictive performance and shorter query-answer chains compared to previous approaches to IP and uncertainty-based chain-of-thought methods.
-- 🤖 Prediction: (D) Intravascular hemolysis Popular examples of such settings include the game of 20 Questions (20Q) [11, 84, 143] and Interactive Medical Figure 1: Example of diagnosis via Patient Question Answering [70] (Figure 1).
-- We illustrate this phenomenon in Figure 2 using the example of two LLMs playing 20 Questions.
-- 4 Exploration with 20 Questions To create a simple synthetic setting for validating our framework, we explore the properties of IP and C-IP by playing 20Q with two LLMs, one Querier LLM and one Answerer LLM.
-- Left column: Performance on the 20 Questions task of C-IP and baselines with binary (dashed) and non-binary (solid) query answers using Llama-3.1-8b.
-- For our application, we consider medical questions from the following three categories: “Internal Medicine (IM)” (290 samples), “Pediatrics (P)” (217 samples) and “Neurology (N)” (108 samples).

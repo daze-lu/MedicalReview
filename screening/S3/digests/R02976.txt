@@ -58,7 +58,7 @@ outputs for reasons unrelated to correctness. When it is estimated from fixed-bu
 === SECTION HEADINGS ===
 Abstract | Introduction | evaluation artifacts rather than fundamental model limitations. | Experimental Setup | Evaluation misalignment | Evaluation Framework and Artifact Decomposition | Discussion | Limitations | Related Work | Conclusion | evaluation.
 
-=== BENCHMARK (51 sentences, first 12) ===
+=== BENCHMARK (first 12 of 51 sentences) ===
 - In this paper, we present a large-scale study of multi-tier LLM routing with over 206,000 query-model pairs across six diverse benchmarks (MMLU, MedQA, HumanEval, MBPP, Alpaca, ShareGPT) using the Gemma 4 and Llama 3.1 model families.
 - We validate judge scores against exact-match accuracy on two benchmarks with verifiable gold labels (MMLU, MedQA), run cross-family validation with Llama-3.1-8B and Llama-3.1-70B, and train three router variants to characterize how evaluation artifacts propagate into routing model training.
 - Our judge (a state-of-the-art 26B mixture-of-experts model) diverges systematically from exact-match ground truth on both knowledge benchmarks, but in opposite directions: it assigns lower scores than exact-match on MMLU by 10-24 pp across all tiers, and higher scores than exact-match on MedQA for large models by up to 6 pp.
@@ -72,13 +72,7 @@ Abstract | Introduction | evaluation artifacts rather than fundamental model lim
 - Parse failure rate × MMLU (65%), MedQA (57%) MMLU (5-12%), MedQA (1-5%) Judge lower on MMLU (−10 to −24 pp); higher on MedQA large models (+5-6 pp) Inflates apparent unsolvability Format mismatch 3.3 Inflates apparent unsolvability for smaller tiers Evaluation Framework and Artifact Decomposition Primary judge (LLM-as-judge).
 - For MMLU and MedQA (both multiple-choice benchmarks with gold-label correct answers), we extract the predicted answer letter (A/B/C/D) and compare against the gold label.
 
-=== BASELINE (4 sentences, first 12) ===
-- Prior work has attributed substantial routing headroom to an “unsolvability ceiling”: a non-trivial fraction of queries that no single model in the pool can solve correctly.
-- All three variants match the majority-class baseline (79.3%) with near-zero recall on non-E2B tiers.
-- All variants match or minimally exceed the majority-class baseline; recall on non-E2B tiers is near zero.
-- Variant Majority baseline feat_lr feat_mlp distilbert Acc ECE Brier R[E4B] R[26B] R[31B] 79.3% 79.27% 79.30% 79.40% N/A 0.012 0.049 0.051 N/A 0.353 0.362 0.332 0% 0% 0% 0% 0% 0% 0% 3.6% 0% 0% 0% 0% Table 15: Sanity checks confirming routing collapse mechanism.
-
-=== ARCHITECTURE (8 sentences, first 12) ===
+=== ARCHITECTURE (8 sentences) ===
 - Our findings suggest that existing routing headroom estimates are substantially inflated, calling into question many reported gains and underscoring the need for reliable protocols in multi-LLM systems.
 - Table 6 disaggregates reported unsolvability by source.
 - The headline 17.0% aggregate figure conceals opposing benchmark-level corrections: MMLU unsolvability is overstated by judge metrics; MedQA unsolvability is understated.
@@ -88,7 +82,13 @@ Abstract | Introduction | evaluation artifacts rather than fundamental model lim
 - We recommend dual-judge validation, exact-match anchoring, truncation-aware generation budgets, and cost-sensitive training objectives as the minimum protocol for reliable multi-LLM routing evaluation.
 - RouterBench: A benchmark for multi-LLM routing system.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (4 sentences) ===
+- Prior work has attributed substantial routing headroom to an “unsolvability ceiling”: a non-trivial fraction of queries that no single model in the pool can solve correctly.
+- All three variants match the majority-class baseline (79.3%) with near-zero recall on non-E2B tiers.
+- All variants match or minimally exceed the majority-class baseline; recall on non-E2B tiers is near zero.
+- Variant Majority baseline feat_lr feat_mlp distilbert Acc ECE Brier R[E4B] R[26B] R[31B] 79.3% 79.27% 79.30% 79.40% N/A 0.012 0.049 0.051 N/A 0.353 0.362 0.332 0% 0% 0% 0% 0% 0% 0% 3.6% 0% 0% 0% 0% Table 15: Sanity checks confirming routing collapse mechanism.
+
+=== ABLATION (8 sentences) ===
 - We validate judge scores against exact-match accuracy on two benchmarks with verifiable gold labels (MMLU, MedQA), run cross-family validation with Llama-3.1-8B and Llama-3.1-70B, and train three router variants to characterize how evaluation artifacts propagate into routing model training.
 - 3.4 Router Training Three variants predict the optimal tier label (E2B, E4B, 26B-A4B, or 31B) for each query.
 - This reflects a known evaluation misalignment on domain-specialized tasks: the judge rewards the surface properties of expert discourse without the domain knowledge required to verify factual correctness of the terminal answer.
@@ -98,7 +98,11 @@ Abstract | Introduction | evaluation artifacts rather than fundamental model lim
 - Variant Majority baseline feat_lr feat_mlp distilbert Acc ECE Brier R[E4B] R[26B] R[31B] 79.3% 79.27% 79.30% 79.40% N/A 0.012 0.049 0.051 N/A 0.353 0.362 0.332 0% 0% 0% 0% 0% 0% 0% 3.6% 0% 0% 0% 0% Table 15: Sanity checks confirming routing collapse mechanism.
 - All three router variants collapse to majority-class prediction (79.3%), with near-zero 11 recall on non-E2B tiers; random-feature and shuffled-label controls confirm this is caused entirely by the label marginal.
 
-=== COST (49 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- Training uses the Alpaca train split (n = 12,000); evaluation uses the Alpaca test split (n = 3,000).
+- 7 Cross-Family Validation We run Llama-3.1-8B (full dataset, n = 51,682) and Llama-3.1-70B (stratified sample, n = 10,722) through the same pipeline.
+
+=== COST (first 12 of 49 sentences) ===
 - We identify three primary sources: (i) systematic judge biases favoring specific response styles and verbosity, (ii) truncation under fixed generation budgets, and (iii) output format mismatches.
 - This leads to a 13-17 percentage point opportunity cost in routing performance.
 - We provide actionable recommendations, including dual-judge validation, exact-match anchoring, and cost-sensitive objectives for more robust evaluation and training.
@@ -111,7 +115,3 @@ Abstract | Introduction | evaluation artifacts rather than fundamental model lim
 - E4B and 26B-A4B share approximately equal active parameter counts (∼4B per forward pass), predicting near-identical inference latency.
 - The MoE model’s 26B total parameters encode substantially more knowledge than a 4B dense model: equal inference cost, substantially different knowledge capacity.
 - The 26B-A4B MoE model activates only ∼4B parameters per forward pass (equal active compute to E4B) while carrying 26B total parameters of knowledge capacity.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- Training uses the Alpaca train split (n = 12,000); evaluation uses the Alpaca test split (n = 3,000).
-- 7 Cross-Family Validation We run Llama-3.1-8B (full dataset, n = 51,682) and Llama-3.1-70B (stratified sample, n = 10,722) through the same pipeline.

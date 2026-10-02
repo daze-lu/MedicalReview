@@ -147,21 +147,7 @@ clinical guidelines to recommend the
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | dataset of 121 cases of NSCLC patients that | Data and Code Availability We obtain clinical | datasets and four based on real clinical notes with | 2. Related Work | limitations imposed by the relatively small number | 3. Methods | methods for zero-label performance estimation contributed. | 4. Results | method. We obtain the subset of (x, ŷ) pairs with | Evaluation in Zero-Label Settings | Data (mean ± SEM). | approach—now with an informed understanding of | dataset and the number of dually annotated samples
 
-=== BASELINE (18 sentences, first 12) ===
-- Proxy using real inputs: (x, ŷ), where the model prediction ŷ is generated multiple times by f and the (x, ŷ) pair is kept only if minimum self-consistency is reached.
-- Concretely, we define a feature mapping ϕ : (X , Y, f ) → Rd that extracts signals such as (i) model self-consistency across rollouts, (ii) agreement across models, and (iii) alignment with proxy benchmarks.
-- This formulation enables evaluation of f in settings with limited or no access to humanlabeled (x, y) pairs, by leveraging model agreement, self-consistency, and benchmark proxy-derived features as signals for meta-classification.
-- Consistency-based pseudo-labels are derived from two sources: (i) Selfconsistency, which leverages agreement within repeated predictions of a single model, and (ii) CrossModel Consistency, which relies on agreement across different models.
-- Our multi-step pipeline separates the generation of x̂ and the selection of ŷ Self-Consistency For real clinical notes, pseudoto filter incorrect labels from the benchmark, while labels are generated using model self-consistency.
-- Inconsistent cases are simply excluded rather than penalized in contrast to the Self-Consistency method.
-- We train a meta-classifier using features derived from self-consistency metrics (k-rollout path overlap and treatment match), crossmodel consistency (fraction of models with the same generated path), and proxy benchmark scores (synthetic and consistency-derived).
-- In this setting, self-consistency is aligned with model accuracy (Figure 3), and per-model Pearson correlations reported in Appendix E further confirm that consistency reliably indicates instance-level accuracy.
-- Predicting Treatment Accuracy Using Model Self-Consistency We develop a meta-classifier to predict when treatment recommendations are correct, using features from model consistency patterns and benchmark performance.
-- ∗ Self-consistency and Cross-Consistency features are computed per sample.
-- Figure 2: Self-consistency pseudo-labels provide a robust proxy for benchmarking.
-- Six approaches are evaluated: synthetic data (structured and unstructured), self-consistency pseudo-labeling (with varying acceptance criteria), and cross-model Table 2: Feature sets for predicting treatment recomconsistency pseudo-labeling.
-
-=== ARCHITECTURE (18 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 18 sentences) ===
 - Calibrated confidence scoring is a critical capability for communicating the accuracy of outputs, custom-tailoring tradeoffs in performance, and supporting regulatory compliance.
 - The National Comprehensive Cancer Network (NCCN) guidelines provide evidence- and consensus-based recommendations for cancer diagnosis, treatment, and management (National Comprehensive Cancer Network, 2025), with adherence promoting higher quality and consistent care between providers (Pluchino and D’Amico, 2020; Winn and McClure, 2003; Benson III and Brown, 2008).
 - The resulting annotation bottleneck creates a critical gap: while LLMs show promise for clinical decision support, practitioners lack scalable methods to assess model reliability before deployment in high-stakes healthcare settings.
@@ -175,7 +161,24 @@ Abstract | 1. Introduction | dataset of 121 cases of NSCLC patients that | Data 
 - Adams, Felix Busch, Conor Fallon, Marc Huppertz, Robert Siepmann, Philipp into the healthcare debate.
 - Critical Reviews in Oncology/Hematology, 192:104143, Alexander Ratner, Stephen H.
 
-=== COST (13 sentences, first 12) ===
+=== BASELINE (first 12 of 18 sentences) ===
+- Proxy using real inputs: (x, ŷ), where the model prediction ŷ is generated multiple times by f and the (x, ŷ) pair is kept only if minimum self-consistency is reached.
+- Concretely, we define a feature mapping ϕ : (X , Y, f ) → Rd that extracts signals such as (i) model self-consistency across rollouts, (ii) agreement across models, and (iii) alignment with proxy benchmarks.
+- This formulation enables evaluation of f in settings with limited or no access to humanlabeled (x, y) pairs, by leveraging model agreement, self-consistency, and benchmark proxy-derived features as signals for meta-classification.
+- Consistency-based pseudo-labels are derived from two sources: (i) Selfconsistency, which leverages agreement within repeated predictions of a single model, and (ii) CrossModel Consistency, which relies on agreement across different models.
+- Our multi-step pipeline separates the generation of x̂ and the selection of ŷ Self-Consistency For real clinical notes, pseudoto filter incorrect labels from the benchmark, while labels are generated using model self-consistency.
+- Inconsistent cases are simply excluded rather than penalized in contrast to the Self-Consistency method.
+- We train a meta-classifier using features derived from self-consistency metrics (k-rollout path overlap and treatment match), crossmodel consistency (fraction of models with the same generated path), and proxy benchmark scores (synthetic and consistency-derived).
+- In this setting, self-consistency is aligned with model accuracy (Figure 3), and per-model Pearson correlations reported in Appendix E further confirm that consistency reliably indicates instance-level accuracy.
+- Predicting Treatment Accuracy Using Model Self-Consistency We develop a meta-classifier to predict when treatment recommendations are correct, using features from model consistency patterns and benchmark performance.
+- ∗ Self-consistency and Cross-Consistency features are computed per sample.
+- Figure 2: Self-consistency pseudo-labels provide a robust proxy for benchmarking.
+- Six approaches are evaluated: synthetic data (structured and unstructured), self-consistency pseudo-labeling (with varying acceptance criteria), and cross-model Table 2: Feature sets for predicting treatment recomconsistency pseudo-labeling.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- First, we construct a novel longitudinal dataset of 121 cases of NSCLC patients that includes clinical encounters, diagnostic results, and medical histories, each expertly annotated with the corresponding NCCN guideline trajectories by board-certified oncologists.
+
+=== COST (first 12 of 13 sentences) ===
 - This work establishes a framework for clinically viable LLM-based guideline adherence systems that balance accuracy, interpretability, and regulatory requirements while reducing annotation costs, providing a scalable pathway toward automated clinical decision support.
 - LLM predictions (labelLLM ) are compared to these proxy labels to compute proxy performance scores (Scorep ), enabling evaluation of how well synthetic supervision approximates expert annotations.
 - In settings without ground truth, it is computed as the proportion of repeated final treatments across multiple predictions, with full derivation in Ap- Selecting ŷ via LLM Preference Once x̂ is generated, we obtain ŷ by having the LLM generate the pendix C.
@@ -188,6 +191,3 @@ Abstract | 1. Introduction | dataset of 121 cases of NSCLC patients that | Data 
 - doi: IEEE/CVF Conference on Computer Vision and 10.1101/2025.05.02.25326781.
 - mance assessment: Considerations for computerassisted detection devices applied to radiology im- Yusuke Yamauchi, Taro Yano, and Masafumi Oyaages and radiology device data in premarket notifimada.
 - In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 20666–20676, June 2022.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- First, we construct a novel longitudinal dataset of 121 cases of NSCLC patients that includes clinical encounters, diagnostic results, and medical histories, each expertly annotated with the corresponding NCCN guideline trajectories by board-certified oncologists.

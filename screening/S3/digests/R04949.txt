@@ -80,7 +80,7 @@ P
 === SECTION HEADINGS ===
 Abstract | Introduction | Dataset-specific | Related Work | Methodology: DyFlow Framework | Experiments | ablation studies, and qualitative behaviors through case analyses. | Experimental Setup | Method | Ablation Study | Conclusion | Experiment Details | Dataset Statistics | Dataset | Limitations | Result: Code fails at runtime due to incorrect parsing. | Result: Code passes all tests and produces correct output.
 
-=== BENCHMARK (12 sentences, first 12) ===
+=== BENCHMARK (12 sentences) ===
 - We consider 5 diverse reasoning domains, each represented by a benchmark dataset: (1) Logical Reasoning using the LiveBench dataset [26], (2) Math Reasoning using the MATH benchmark [27], (3) Medical Reasoning with PubMedQA [4], (4) Code Reasoning via HumanEval [28], and (5) Social Reasoning using the SocialMaze [29] benchmark.
 - DyFlow is trained only on MATH, PubMedQA, and LiveBench.
 - Method SocialMaze PubMedQA MATH LiveBench HumanEval Avg.
@@ -94,21 +94,7 @@ Abstract | Introduction | Dataset-specific | Related Work | Methodology: DyFlow 
 - First, supervised fine-tuning is performed on 1.5k design results from MATH, PubMedQA, and Livebench, using a cutoff length of 2048, batch size 1 with gradient accumulation steps of 4, learning rate 5 × 10−6 , cosine learning rate scheduler with warmup ratio 0.1, bf16 precision, and 3 training epochs.
 - DyFlow is trained only on MATH, PubMedQA, and LiveBench; Dyflow training cost is computed using only the MATH portion.
 
-=== BASELINE (32 sentences, first 12) ===
-- Results demonstrate that DyFlow significantly outperforms existing baselines, achieving substantial Pass@k improvements and exhibiting robust generalization across diverse domains.
-- Experimental results demonstrate that DyFlow significantly outperforms strong baselines.
-- In single-agent systems, Reflexion [19] performs retrospective self-evaluation across episodes, while Tree of Thoughts [20] enables trajectory-level revision via search.
-- HumanEval and SocialMaze are held out to assess zero-shot generalization to unseen reasoning domains.
-- The figures in ↑ / ↓ indicate the absolute change with respect to the Vanilla baseline.
-- We compare DyFlow with a comprehensive set of baselines across two categories: (1) Prompting-based methods, including Vanilla prompting, CoT [32], Self-Consistency (SC) [33], LLM-Debate [8], and Self-Refine [34].
-- 4.1.1 Performance Comparison Overall Performance Table 1 reports the performance of DyFlow and all baselines across five reasoning domains.
-- In particular, DyFlow achieves 17.18 on SocialMaze, a challenging multi-turn benchmark that requires high-level reasoning, substantially outperforming all baselines in this zero-shot setting.
-- As shown in Figure 3, DyFlow consistently outperforms CoT across all k values from 1 to 5, with increasingly wider margins at higher k.
-- CoT DyFlow 0.69 0.64 0.59 0.54 1 2 3 k 4 5 Figure 3: Average pass@k comparisons beNotably, DyFlow reaches a near-perfect Pass@5 of tween DyFlow and CoT across 5 benchmarks.
-- We include MaAS as the strongest existing baseline.
-- Cross-Executor Generalization To further evaluate Table 3: DyFlow’s generalization capability across executor mod- Each test domain is excluded during els, we compare its performance with CoT prompting training.
-
-=== ARCHITECTURE (20 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 20 sentences) ===
 - Recently, there has been a growing trend of deploying LLMs as agents, where multiple LLMs collaborate to tackle complex tasks.
 - Debate-based systems enable agents to critique each other’s solutions [8], and team-based agents distribute tasks across specialized roles [9, 10].
 - However, most existing multi-agent frameworks use static, pre-defined workflows, as illustrated in Figure 1.
@@ -122,7 +108,21 @@ Abstract | Introduction | Dataset-specific | Related Work | Methodology: DyFlow 
 - Improving factuality and reasoning in language models through multiagent debate.
 - Metagpt: Meta programming for multi-agent collaborative framework.
 
-=== ABLATION (7 sentences, first 12) ===
+=== BASELINE (first 12 of 32 sentences) ===
+- Results demonstrate that DyFlow significantly outperforms existing baselines, achieving substantial Pass@k improvements and exhibiting robust generalization across diverse domains.
+- Experimental results demonstrate that DyFlow significantly outperforms strong baselines.
+- In single-agent systems, Reflexion [19] performs retrospective self-evaluation across episodes, while Tree of Thoughts [20] enables trajectory-level revision via search.
+- HumanEval and SocialMaze are held out to assess zero-shot generalization to unseen reasoning domains.
+- The figures in ↑ / ↓ indicate the absolute change with respect to the Vanilla baseline.
+- We compare DyFlow with a comprehensive set of baselines across two categories: (1) Prompting-based methods, including Vanilla prompting, CoT [32], Self-Consistency (SC) [33], LLM-Debate [8], and Self-Refine [34].
+- 4.1.1 Performance Comparison Overall Performance Table 1 reports the performance of DyFlow and all baselines across five reasoning domains.
+- In particular, DyFlow achieves 17.18 on SocialMaze, a challenging multi-turn benchmark that requires high-level reasoning, substantially outperforming all baselines in this zero-shot setting.
+- As shown in Figure 3, DyFlow consistently outperforms CoT across all k values from 1 to 5, with increasingly wider margins at higher k.
+- CoT DyFlow 0.69 0.64 0.59 0.54 1 2 3 k 4 5 Figure 3: Average pass@k comparisons beNotably, DyFlow reaches a near-perfect Pass@5 of tween DyFlow and CoT across 5 benchmarks.
+- We include MaAS as the strongest existing baseline.
+- Cross-Executor Generalization To further evaluate Table 3: DyFlow’s generalization capability across executor mod- Each test domain is excluded during els, we compare its performance with CoT prompting training.
+
+=== ABLATION (7 sentences) ===
 - 2 • We demonstrate DyFlow’s robustness across diverse domains, models, and tasks through systematic experiments covering generalization, efficiency, and ablation.
 - Our goals are to assess its performance advantage over existing agent planning frameworks, its generalization capabilities to unseen datasets and executor models, the contribution of each component through ablation studies, and qualitative behaviors through case analyses.
 - All DyFlow variants in this setting use MR, QR, LR 6.11 17.18 the same DyPlanner.
@@ -131,7 +131,7 @@ Abstract | Introduction | Dataset-specific | Related Work | Methodology: DyFlow 
 - Variant w/o KTO w/o SFT w/o Dynamic Operator w/o Dynamic Planning DyFlow (Full) 4.3 SocialMaze PubMedQA MATH LiveBench HumanEval Avg.
 - 13.36 15.65 12.21 11.45 17.18 68.53 69.32 68.92 68.53 72.91 72.40 73.20 72.80 72.80 76.40 43.33 45.33 40.67 40.00 48.67 89.63 91.46 90.24 89.63 92.07 57.45 59.00 56.97 56.48 61.45 Ablation Study To assess the contribution of DyFlow’s core components, we conduct ablation experiments targeting both the designer training process and the execution-time mechanisms, as summarized in Table 4.
 
-=== COST (22 sentences, first 12) ===
+=== COST (first 12 of 22 sentences) ===
 - Here, Lsingle pref is computed based on whether each subgraph G is labeled as preferred or discarded, with β controlling the alignment strength between πθ and πref .
 - At inference time, both the designer and the executor are run with temperature 0.01 to ensure stable and deterministic behaviors.
 - Detailed cost of different designers is in Figure 9.

@@ -50,21 +50,7 @@ symptoms genuinely overlap across plausible di
 === SECTION HEADINGS ===
 1 Introduction | methods use logits or softmax outputs as confidence | 3 Method | 5 Experimental Setup | 4 Datasets | method (Table 4). Given a labelled calibration set, that | Method | method can exhibit this behaviour at all, because none | 7 Discussion and Conclusion | method can do because none represents a prior at all. | Conclusion. | method. | 8 Limitations | Data provenance and privacy. | method from variation due to the underlying LLM. | Result | Limitations of amortisation. | Method Confidence bin
 
-=== BASELINE (44 sentences, first 12) ===
-- Across three clinical benchmarks and six open LLMs, the inferred posterior separates correct predictions from errors more sharply than black-box confidence, with misclassification-detection AUROC on M ULTI C ARE of 0.923 for M-SMC against 0.760 for softmax and 0.584 for a consistency baseline.
-- We include this as the Elicited Fidelity (EF) baseline (Zhang et al., 2024).
-- | Uncertainty-aware clinical text classification with LLMs We compare against four uncertainty estimation baselines spanning the heuristic and consistency families: Model Logits (ML) extracts the softmax probability assigned to the selected option in a constrained multiple-choice prompt.
-- 6 Main Results §6.1 and §6.2 compare M-SMC against scalarconfidence baselines and the distribution-aware methods respectively.
-- §6.3 then asks whether the inferred uncertainty identifies errors, and §6.4 how much of the benefit survives once the embedding baseline is itself calibrated; in our view these two decide whether the framework is worth its cost.
-- 6.1 First-Order Uncertainty Quantification We first evaluate M-SMC against three scalaruncertainty baselines: Model Logits (ML), Elicited Probability (EP) and Prompt Ensemble (PE).
-- M-SMC improves both accuracy and calibration across the grid, and the margin is largest where the base model is weakest: averaged over the six LLMs on M ULTI C ARE it reaches 96.0% accuracy against 46.4–52.0% for the baselines, a gap of roughly 44 points.
-- 6.2 Beyond First Order: Distribution-Aware Methods The baselines above return a single confidence scalar.
-- The EF figure is worth dwelling on: EF is the most accurate of the four baselines (0.767), yet its entropy is close to uninformative about which of its own predictions are wrong.
-- The margin widens rather than closes: M-SMC and ABI reach E-AURC of 0.0035– 0.0037 against 0.11–0.17 for every baseline, a separation of roughly thirty-fold on a metric from which accuracy has been removed by construction.
-- All 24 MSMC-versus-baseline comparisons favour M-SMC on both AUROC and E-AURC, with patient-level bootstrap intervals excluding zero.
-- Raw normalised cosine scores are poorly calibrated (Brier 0.80, ECE 0.78; Appendix G), but the more demanding comparison gives that baseline the post-hoc calibration a practitioner would apply.
-
-=== ARCHITECTURE (16 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 16 sentences) ===
 - Our method differs by performing prior-conditioned posterior inference over diagnostic hypotheses rather than aggregating samples from a fixed prompt.
 - Prompt Ensemble (PE) aggregates predictions across K=8 semantically equivalent prompt templates (templates in Appendix O).
 - We now compare methods that return a distribution: Elicited Fidelity (EF), which aggregates repeated Sharma et al.
@@ -78,7 +64,21 @@ symptoms genuinely overlap across plausible di
 - Consistency-based black-box uncertainty quantification for text-to-SQL by similarity aggregation.
 - SIMBA UQ: Similarity-based aggregation for uncertainty quantification in large language models.
 
-=== ABLATION (20 sentences, first 12) ===
+=== BASELINE (first 12 of 44 sentences) ===
+- Across three clinical benchmarks and six open LLMs, the inferred posterior separates correct predictions from errors more sharply than black-box confidence, with misclassification-detection AUROC on M ULTI C ARE of 0.923 for M-SMC against 0.760 for softmax and 0.584 for a consistency baseline.
+- We include this as the Elicited Fidelity (EF) baseline (Zhang et al., 2024).
+- | Uncertainty-aware clinical text classification with LLMs We compare against four uncertainty estimation baselines spanning the heuristic and consistency families: Model Logits (ML) extracts the softmax probability assigned to the selected option in a constrained multiple-choice prompt.
+- 6 Main Results §6.1 and §6.2 compare M-SMC against scalarconfidence baselines and the distribution-aware methods respectively.
+- §6.3 then asks whether the inferred uncertainty identifies errors, and §6.4 how much of the benefit survives once the embedding baseline is itself calibrated; in our view these two decide whether the framework is worth its cost.
+- 6.1 First-Order Uncertainty Quantification We first evaluate M-SMC against three scalaruncertainty baselines: Model Logits (ML), Elicited Probability (EP) and Prompt Ensemble (PE).
+- M-SMC improves both accuracy and calibration across the grid, and the margin is largest where the base model is weakest: averaged over the six LLMs on M ULTI C ARE it reaches 96.0% accuracy against 46.4–52.0% for the baselines, a gap of roughly 44 points.
+- 6.2 Beyond First Order: Distribution-Aware Methods The baselines above return a single confidence scalar.
+- The EF figure is worth dwelling on: EF is the most accurate of the four baselines (0.767), yet its entropy is close to uninformative about which of its own predictions are wrong.
+- The margin widens rather than closes: M-SMC and ABI reach E-AURC of 0.0035– 0.0037 against 0.11–0.17 for every baseline, a separation of roughly thirty-fold on a metric from which accuracy has been removed by construction.
+- All 24 MSMC-versus-baseline comparisons favour M-SMC on both AUROC and E-AURC, with patient-level bootstrap intervals excluding zero.
+- Raw normalised cosine scores are poorly calibrated (Brier 0.80, ECE 0.78; Appendix G), but the more demanding comparison gives that baseline the post-hoc calibration a practitioner would apply.
+
+=== ABLATION (first 12 of 20 sentences) ===
 - We instantiate three variants spanning a cost–fidelity spectrum: multinomial SMC (M-SMC), Dirichlet SMC (D-SMC), and an amortised Dirichlet posterior network (ABI) for deployment-time inference.
 - We therefore include an amortised variant, ABI, which learns a direct map from the observed embedding to a Dirichlet posterior over the simplex.
 - Decoding temperature is fixed at T = 0.2 for the main results (temperature-sensitivity ablation in Appendix K).
@@ -92,7 +92,15 @@ symptoms genuinely overlap across plausible di
 - Concentration is the exception: ABI is sharper than its target (Table S1), so D-SMC is the variant of choice when second-order quantities are themselves the object of interest.
 - Predictive entropy (bits) on out-of-distribution variants.
 
-=== COST (40 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- OLB-300 contains 300 vignettes over three phenotypically overlapping but clinically distinct conditions, Oral Squamous Cell Carcinoma (OSCC), Oral Mucocele (MC) and Atrophic Glossitis (AG), with N =100 per class.
+- Uncertainty decomposition on M ULTI C ARE (N =669, 7 classes).
+- On the 3% of cases where the two disagree, ABI is correct 85% of the time against 10% for D-SMC, though the disagreement set is small (≈ 20 cases) and ABI is trained to approximate D-SMC rather than to improve on it.
+- Comparison against cosine-similarity baselines on M ULTI C ARE (N =669).
+- A board-eligible oral pathologist independently reviewed all 300 cases under blinded conditions, scoring each on two five-point Likert dimensions: • Completeness (4.86/5; σ=0.45): are the diagnostic features needed to support the gold-standard label present?
+- We use a 7-class subset of the M ULTI C ARE clinical case-report corpus, totalling 669 cases.
+
+=== COST (first 12 of 40 sentences) ===
 - We instantiate three variants spanning a cost–fidelity spectrum: multinomial SMC (M-SMC), Dirichlet SMC (D-SMC), and an amortised Dirichlet posterior network (ABI) for deployment-time inference.
 - The formulation these methods approximate, but do not implement, is posterior inference over the label set: given xobs , compute p(y | xobs ) over the finite diagnostic set Y , combining observed evidence with prior belief.
 - We instantiate the framework at three points on a cost–fidelity spectrum: categorical (M-SMC), Dirichlet (D-SMC), and amortised (ABI).
@@ -105,11 +113,3 @@ symptoms genuinely overlap across plausible di
 - The reason is structural: its particles P are compared to zobs through the mixture z̃(θ) = k θk z̄k , so a prior placing mass away from the true vertex biases which region of the simplex is explored, and the mixture discrepancy is too smooth to pull particles back within the iteration budget.
 - 8 Limitations M-SMC and D-SMC evaluate multiple class hypotheses per input, so latency scales with the simulation budget (15–25 s per patient against milliseconds for a softmax score).
 - SMC-ABC nonetheless remains suited to offline analysis or high-stakes cases where latency is acceptable.
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
-- OLB-300 contains 300 vignettes over three phenotypically overlapping but clinically distinct conditions, Oral Squamous Cell Carcinoma (OSCC), Oral Mucocele (MC) and Atrophic Glossitis (AG), with N =100 per class.
-- Uncertainty decomposition on M ULTI C ARE (N =669, 7 classes).
-- On the 3% of cases where the two disagree, ABI is correct 85% of the time against 10% for D-SMC, though the disagreement set is small (≈ 20 cases) and ABI is trained to approximate D-SMC rather than to improve on it.
-- Comparison against cosine-similarity baselines on M ULTI C ARE (N =669).
-- A board-eligible oral pathologist independently reviewed all 300 cases under blinded conditions, scoring each on two five-point Likert dimensions: • Completeness (4.86/5; σ=0.45): are the diagnostic features needed to support the gold-standard label present?
-- We use a 7-class subset of the M ULTI C ARE clinical case-report corpus, totalling 669 cases.

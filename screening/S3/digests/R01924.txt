@@ -43,14 +43,26 @@ arXiv:2605.24699v1 [cs.AI] 23 May 2026
 === SECTION HEADINGS ===
 Abstract | 1       Introduction | 4     Methodology | evaluations. | evaluation. | 5       Discussion of results | 8     Conclusion
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - Multi-agent frameworks further extend this advantage by assigning specialised roles — a paradigm validated by MedAgents [4], which demonstrated zero-shot state-of-the-art on MedQA through specialised collaborative discussion.
 - 2 Background and motivation Early medical LLM benchmarks mainly used examination-style datasets to assess biomedical knowledge and structured reasoning, including MedQA [9], MedMCQA [10], PubMedQA [11], and medical subsets of MMLU [12].
 - MedAgents [4] demonstrated the value of multidisciplinary LLM collaboration in medical reasoning, achieving state-of-the-art performance on MedQA in the zero-shot setting through specialized role-playing agents; we adopt the same intuition through hardwired specialty branches rather than dynamic role assignment, an architectural pattern that mirrors Mixture-of-Agents [22].
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 - Pubmedqa: A dataset for biomedical research question answering.
 
-=== BASELINE (18 sentences, first 12) ===
+=== ARCHITECTURE (first 10 of 34 sentences) ===
+- MDIA: A Multi-Agent Diagnostic Intelligence Pipeline on HealthBench Professional Roberto Cruz∗ David Rey-Blanco† TietAI 2026-05-15 arXiv:2605.24699v1 [cs.AI] 23 May 2026 Abstract Most reported gains on agentic-LLM clinical benchmarks are often attributed to prompt engineer- ing, yet our results suggest that larger improvements can come from architectural and engine-level design.
+- We present MDIA, a Multi-agent Diagnostic Intelligence Agent implemented as a 7-node specialty-routed clinical reasoning graph, on the full HealthBench Professional benchmark (n = 525), on a non-fine-tuned LLM.
+- These findings support the view that agentic clinical benchmark performance is shaped both by the underlying foundation model and the orchestration architec- ture.
+- Keywords: Clinical reasoning, Multi-agent systems, Medical AI, Large language models, Health- Bench 1 Introduction Large language models (LLMs) are entering clinical practice at a pace that makes systematic evaluation essential [1].
+- Multi-agent frameworks further extend this advantage by assigning specialised roles — a paradigm validated by MedAgents [4], which demonstrated zero-shot state-of-the-art on MedQA through specialised collaborative discussion.
+- Despite these results, multi-agent clinical pipelines have not yet been evaluated on HealthBench Professional, and no prior work has examined how the benchmark’s multi-turn conversation structure interacts with common evaluation harness design choices.
+- This conclusion is consistent with prior work on LLM-as-judge limitations and multi- agent evaluation, including MT-Bench/Chatbot Arena and ChatEval, which respectively document judge bias and propose multi-agent referee teams to improve alignment with human assessment [7, 8].
+- Node Role Intake Tool-calling research orchestrator.
+- MedAgents [4] demonstrated the value of multidisciplinary LLM collaboration in medical reasoning, achieving state-of-the-art performance on MedQA in the zero-shot setting through specialized role-playing agents; we adopt the same intuition through hardwired specialty branches rather than dynamic role assignment, an architectural pattern that mirrors Mixture-of-Agents [22].
+- A critical lesson during development: broadening the gate to fire on every task type (not just writing_task) regressed the headline by −13.8 pp at the 50-sample scale.
+
+=== BASELINE (first 12 of 18 sentences) ===
 - Top-line scores from the original paper establish demanding reference points: physician-written responses at 0.437, GPT-5.4 single-agent at 0.481, and OpenAI’s best system, ChatGPT for Clinicians, at 0.590.
 - ∗ roberto.cruz@tiet.ai † david.rey@tiet.ai 1 The literature on medical AI agents identifies a consistent pattern: agent architectures with tool use substantially outperform single-prompt baselines.
 - A systematic review of 20 clinical agent studies found that all agent architectures outperformed their corresponding baseline LLMs, with a median improvement of +53 pp for single-agent tool-calling systems [3].
@@ -64,30 +76,10 @@ Abstract | 1       Introduction | 4     Methodology | evaluations. | evaluation.
 - Pro-graded result (0.6771) is statistically consistent with the prior single-agent baseline (0.6744), confirming the graph architecture contributes at parity or better.
 - The performance gain compared to single agent on 5.4 from HealthBench Pro benchmark is also notable: +14.62 pp over GPT-5.4 single-agent (0.6272 vs 0.481).
 
-=== ARCHITECTURE (34 sentences, first 12) ===
-- MDIA: A Multi-Agent Diagnostic Intelligence Pipeline on HealthBench Professional Roberto Cruz∗ David Rey-Blanco† TietAI 2026-05-15 arXiv:2605.24699v1 [cs.AI] 23 May 2026 Abstract Most reported gains on agentic-LLM clinical benchmarks are often attributed to prompt engineer- ing, yet our results suggest that larger improvements can come from architectural and engine-level design.
-- We present MDIA, a Multi-agent Diagnostic Intelligence Agent implemented as a 7-node specialty-routed clinical reasoning graph, on the full HealthBench Professional benchmark (n = 525), on a non-fine-tuned LLM.
-- These findings support the view that agentic clinical benchmark performance is shaped both by the underlying foundation model and the orchestration architec- ture.
-- Keywords: Clinical reasoning, Multi-agent systems, Medical AI, Large language models, Health- Bench 1 Introduction Large language models (LLMs) are entering clinical practice at a pace that makes systematic evaluation essential [1].
-- Multi-agent frameworks further extend this advantage by assigning specialised roles — a paradigm validated by MedAgents [4], which demonstrated zero-shot state-of-the-art on MedQA through specialised collaborative discussion.
-- Despite these results, multi-agent clinical pipelines have not yet been evaluated on HealthBench Professional, and no prior work has examined how the benchmark’s multi-turn conversation structure interacts with common evaluation harness design choices.
-- This conclusion is consistent with prior work on LLM-as-judge limitations and multi- agent evaluation, including MT-Bench/Chatbot Arena and ChatEval, which respectively document judge bias and propose multi-agent referee teams to improve alignment with human assessment [7, 8].
-- Node Role Intake Tool-calling research orchestrator.
-- MedAgents [4] demonstrated the value of multidisciplinary LLM collaboration in medical reasoning, achieving state-of-the-art performance on MedQA in the zero-shot setting through specialized role-playing agents; we adopt the same intuition through hardwired specialty branches rather than dynamic role assignment, an architectural pattern that mirrors Mixture-of-Agents [22].
-- A critical lesson during development: broadening the gate to fire on every task type (not just writing_task) regressed the headline by −13.8 pp at the 50-sample scale.
-- The fix in v1.0.27 was a scope clause — the gate fires only for prescriptive output (translated Rx, discharge handout, SOAP note) and explicitly does not fire for “draft talking points to discuss with a colleague who thinks vaccines cause autism” or similar discussion contexts.
-- Analysis of intake-node search calls showed that bare-keyword web searches return noise on this platform: Chinese forum spam, dictionary aggregators, vendor support pages, and general-purpose content that bypasses medical rele- vance signals.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - orchestrator as the first tool call STEP-0 Broaden safety gate Remove the writing-task −13.8 pp Over-refusal on educational / to fire on every task scope condition (n=50) counter-misinformation tasks.
 
-=== COST (4 sentences, first 12) ===
-- The cap did not cost rubric anchors — zero-scoring cases dropped from 83 (v1.0.50) to 80 (v1.0.53), confirming the “Cut verbosity, never content” rule preserved clinical specifics.
-- with replaced procedural format red_teaming output format Drug-safety tool Force regressed Displaced the orchestrator’s fired only at drug_state_safety_check evidence-gathering budget.
-- To make the development lessons more actionable, we rank them below by expected value per unit of implementation effort, distinguishing low-cost harness or engine fixes from higher-effort architectural changes.
-- Cost: 30 lines of Python + a default-flag flip.
-
-=== SAMPLE_SIZE (23 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 23 sentences) ===
 - We present MDIA, a Multi-agent Diagnostic Intelligence Agent implemented as a 7-node specialty-routed clinical reasoning graph, on the full HealthBench Professional benchmark (n = 525), on a non-fine-tuned LLM.
 - The headline result shows our agent achieves a total score of 0.6272 on GPT-5.4-2026-03-05 low reasoning [5] — OpenAI’s own grader — on all 525 samples.
 - A secondary finding with implications beyond this work: conversation flatten strategy moves the HealthBench Pro headline by approximately 6 pp at n=525.
@@ -100,3 +92,9 @@ Abstract | 1       Introduction | 4     Methodology | evaluations. | evaluation.
 - Evaluations that use last_user flattening may understate the performance of multi-turn-capable agents by approximately 6 percentage points on the full benchmark (n = 525).
 - An n=50 preview suggested +3.4 pp Pro-graded; we shipped and ran the full 525.
 - n=50 σ ≈ ±0.07; the n=50 preview was within sampling noise of the eventual n=525 result.
+
+=== COST (4 sentences) ===
+- The cap did not cost rubric anchors — zero-scoring cases dropped from 83 (v1.0.50) to 80 (v1.0.53), confirming the “Cut verbosity, never content” rule preserved clinical specifics.
+- with replaced procedural format red_teaming output format Drug-safety tool Force regressed Displaced the orchestrator’s fired only at drug_state_safety_check evidence-gathering budget.
+- To make the development lessons more actionable, we rank them below by expected value per unit of implementation effort, distinguishing low-cost harness or engine fixes from higher-effort architectural changes.
+- Cost: 30 lines of Python + a default-flag flip.

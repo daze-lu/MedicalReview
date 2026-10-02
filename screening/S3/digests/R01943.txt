@@ -64,7 +64,7 @@ truth hel
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | evaluation. | Methods | Data Construction | results. To verify that results are not driven by | Evaluation Methods | Experiment Results | Evaluation metrics. Let yi be the gold diagnosis | Result: Misses the specific | Result: patient confirms | Conclusion | Limitations and Future Work | data, interacting with real patients, or conducting | data were collected directly from individuals. The | dataset for biomedical research question answering. | Methods in Natural Language Processing, pages | Data Collection and Filtering | Dataset Construction and Extraction | evaluation metrics against GP-annotated ground truth. | Data Extractor Selection | Dataset Statistics | Data difficulty classification | Data Difficulty distribution | Evaluation Judge Prompts | dataset are averaged over the remaining datasets).
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - Single-turn benchmarks (MedQA, MedMCQA, MultiMedQA) provide exam-quality ground truth but treat each case as a static input (Jin et al., 2020; Pal et al., 2022; Singhal et al., 2023).
 - Exam-style benchmarks MedQA (Jin et al., 2020), MedMCQA (Pal et al., 2022), PubMedQA (Jin et al., 2019), BioASQ (Tsatsaronis et al., 2015), MultiMedQA (Singhal et al., 2023), and MMLU (Hendrycks et al., 2021) assess factual recall but treat each case as a single-shot vignette, ignoring incremental information acquisition inherent in real consultations.
 - We derive cases from MedQA (Jin et al., 2020), NEJM diagnostic cases (Savage et al., 2024), and MedMCQA (Pal et al., 2022).
@@ -75,18 +75,7 @@ Abstract | Introduction | Related Work | evaluation. | Methods | Data Constructi
 - Otolaryngology includes “Otolaryngology (ENT)” from MedMCQA.
 - Table 12 reports accuracy by specialty averaged across all available cases from MedQA, NEJM, and MedMCQA (specialties absent in a dataset are averaged over the remaining datasets).
 
-=== BASELINE (9 sentences, first 12) ===
-- From these runs, we compute three signals: (1) aver- age chain-of-thought length Li (number of steps), (2) semantic answer disagreement Hi estimated via accuracy over the N final answers per LLM, and (3) a confidence proxy Ci that combines answer frequency and self-reported confidence within exact-match answer clusters.
-- 3.6 Evaluation Methods Single-turn baseline on original questions.
-- Comparing this accuracy to the vignette-based baseline quantifies information retention and sensitivity to the narrative-tostructured shift.
-- We stratified-sampled 300 dialogues and obtained independent labels from three resident physicians; majority vote serves as the reference and we report inter-rater reliability and judge agreement.
-- To ground our interactive evaluation in a human clinical baseline, we compare LLM “doctor” agents to resident physicians using the same 20-turn simulated-patient interface on 60 difficult cases (Table 3), and find that resident physicians nearly double LLM diagnostic accuracy (48% vs.
-- When more is less: Understanding chain-of-thought length in llms.
-- For the question below, return EXACTLY one JSON object with keys: "cot" (array of numbered step strings), "final_answer" (1–3 words), and "confidence" (number 0–1).
-- Question: {question_text} Example (single-line JSON exactly like this): {"cot":["1.
-- We compute: (i) mean CoT length Lik (steps), (ii) semantic disagreement Hik ∈ [0, 1] by sending the set of N final answers to a judge model, and (iii) a cluster-based confidence proxy.
-
-=== ARCHITECTURE (22 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 22 sentences) ===
 - Self-evolving multi-agent simulations for realistic clinical interactions.
 - Ai hospital: Benchmarking large language models in a multi-agent medical interaction simulator.
 - 3mdbench: Medical multimodal multi-agent dialogue benchmark.
@@ -100,7 +89,27 @@ Abstract | Introduction | Related Work | evaluation. | Methods | Data Constructi
 - Responses are detailed (5-8 sentences) and sound like a respectful peer-to-peer discussion.
 - Given my family history of cholelithiasis, I’m concerned about acute cholecystitis versus choledocholithiasis.” I.4 I.4.1 Emotional State Personas Anxious Persona: emotion_anxious You are role-playing a patient who is anxious and worried about their health.
 
-=== COST (24 sentences, first 12) ===
+=== BASELINE (9 sentences) ===
+- From these runs, we compute three signals: (1) aver- age chain-of-thought length Li (number of steps), (2) semantic answer disagreement Hi estimated via accuracy over the N final answers per LLM, and (3) a confidence proxy Ci that combines answer frequency and self-reported confidence within exact-match answer clusters.
+- 3.6 Evaluation Methods Single-turn baseline on original questions.
+- Comparing this accuracy to the vignette-based baseline quantifies information retention and sensitivity to the narrative-tostructured shift.
+- We stratified-sampled 300 dialogues and obtained independent labels from three resident physicians; majority vote serves as the reference and we report inter-rater reliability and judge agreement.
+- To ground our interactive evaluation in a human clinical baseline, we compare LLM “doctor” agents to resident physicians using the same 20-turn simulated-patient interface on 60 difficult cases (Table 3), and find that resident physicians nearly double LLM diagnostic accuracy (48% vs.
+- When more is less: Understanding chain-of-thought length in llms.
+- For the question below, return EXACTLY one JSON object with keys: "cot" (array of numbered step strings), "final_answer" (1–3 words), and "confidence" (number 0–1).
+- Question: {question_text} Example (single-line JSON exactly like this): {"cot":["1.
+- We compute: (i) mean CoT length Lik (steps), (ii) semantic disagreement Hik ∈ [0, 1] by sending the set of N final answers to a judge model, and (iii) a cluster-based confidence proxy.
+
+=== SAMPLE_SIZE (7 sentences) ===
+- To convert vignettes into our 24-slot schema, we compare three candidate LLMs (GPT-4o (OpenAI, 2024), DeepSeek (DeepSeek, 2025), and Claude (Anthropic, 2025b)) on a randomly sampled set of 100 questions.
+- The final dataset contains 1,387 cases (292 MedQA, 646 NEJM, 449 MedMCQA) spanning 17 specialties.
+- Percentages are the fraction of incorrect predictions (943 cases) exhibiting each pattern (multi-labeling allowed).
+- F.3 Physician Validation of Difficulty Labels To verify that our model-based difficulty labels correspond to clinically meaningful difficulty, we conducted a blinded physician annotation study on 90 cases sampled evenly across the Easy/Medium/Hard bands.
+- On a stratified subset of 100 cases (25 easy/50 medium/25 hard), final diagnosis accuracy is 30.0% (DeepSeek-Chat), 31.0% (GPT-4o), and 29.0% (Claude).
+- Pattern Successful dialogues (n=100) Starting with chief-complaint Structured flow history→exam→investigations Differential-aware consolidation Definition % Begins by clarifying the presenting symptom before branching to details.
+- Failed dialogues (n=100) Repetition/empty-turn degenera- Produces repetitive, circular, or non-informative turns.
+
+=== COST (first 12 of 24 sentences) ===
 - FC: full consultation until diagnostic decision or turn budget.
 - From these runs, we compute three signals: (1) aver- age chain-of-thought length Li (number of steps), (2) semantic answer disagreement Hi estimated via accuracy over the N final answers per LLM, and (3) a confidence proxy Ci that combines answer frequency and self-reported confidence within exact-match answer clusters.
 - 4 Experiment Results Table 2 summarizes multi-turn performance on M ED ROUNDS QA under a 20-turn budget.
@@ -113,12 +122,3 @@ Abstract | Introduction | Related Work | evaluation. | Methods | Data Constructi
 - Let Tmax be the maximum turn budget, and let Si be the set of gold non-empty slots for case i.
 - We compute: (i) mean CoT length Lik (steps), (ii) semantic disagreement Hik ∈ [0, 1] by sending the set of N final answers to a judge model, and (iii) a cluster-based confidence proxy.
 - We canonicalize answers (lowercasing, whitespace normalization), form exact-match clusters, and for each cluster a compute frequency fa and mean confidence c̄a .
-
-=== SAMPLE_SIZE (7 sentences, first 12) ===
-- To convert vignettes into our 24-slot schema, we compare three candidate LLMs (GPT-4o (OpenAI, 2024), DeepSeek (DeepSeek, 2025), and Claude (Anthropic, 2025b)) on a randomly sampled set of 100 questions.
-- The final dataset contains 1,387 cases (292 MedQA, 646 NEJM, 449 MedMCQA) spanning 17 specialties.
-- Percentages are the fraction of incorrect predictions (943 cases) exhibiting each pattern (multi-labeling allowed).
-- F.3 Physician Validation of Difficulty Labels To verify that our model-based difficulty labels correspond to clinically meaningful difficulty, we conducted a blinded physician annotation study on 90 cases sampled evenly across the Easy/Medium/Hard bands.
-- On a stratified subset of 100 cases (25 easy/50 medium/25 hard), final diagnosis accuracy is 30.0% (DeepSeek-Chat), 31.0% (GPT-4o), and 29.0% (Claude).
-- Pattern Successful dialogues (n=100) Starting with chief-complaint Structured flow history→exam→investigations Differential-aware consolidation Definition % Begins by clarifying the presenting symptom before branching to details.
-- Failed dialogues (n=100) Repetition/empty-turn degenera- Produces repetitive, circular, or non-informative turns.

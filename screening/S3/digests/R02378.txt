@@ -154,14 +154,19 @@ dist
 === SECTION HEADINGS ===
 Abstract | Introduction | framework that trains a search-only agent using | setup keeps the generator LLM frozen, sidesteps | framework that optimizes for generation quality | Related Work | methods require significant annotation effort and | methods typically rely on handcrafted prompting | framework that equips a tunable search agent with | Experiments | Experimental Setups | Methods | Evaluation Flow of Generation Accuracy | Datasets. Following prior study (Jin et al., 2025), | Methods that retrieve documents using a fixed or | evaluation, we use Claude-3-Haiku as the LLM | evaluation are conducted on five NVIDIA A100 | Results | method for low-resource RL training. s3 achieves | Conclusion | Limitations | framework for emerging {AI} applications. In 13th | dataset with answer span reward (evidence-seeking | Setup Details | Datasets & Corpora | Datasets. We evaluate on six general-domain QA | datasets and five medical-domain QA datasets. | datasets (retrieval-corpus folder) | Result: Span match incorrectly succeeds due | Result: Span match fails because the gold answer
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - To focus training on harder examples, we filter out samples where the generator LLM (Qwen2.5-14BInstruct) already produces a correct answer using Medical RAG-QA Datasets (MIRAGE) Methods Searcher #Train #Test Data w/o retrieval - 0 MedQA-US MedMCQA PubMedQA BioASQ-Y/N MMLU-Med 1,273 4,183 500 618 1,089 Avg.
 - In contrast, s3 and DeepRetrieval remain robust, with s3 achieving 81.5% on PubMedQA and outperforming IRCoT across four of five tasks.
 - Pubmedqa: A dataset for biomedical research question answering.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 - 9 For medical-domain, we adopt the MIRAGE benchmark (Xiong et al., 2024), which includes five datasets: MedQA-US (Jin et al., 2021), MedMCQA (Pal et al., 2022), PubMedQA* (Jin et al., 2019), BioASQ-Y/N (Tsatsaronis et al., 2015; Krithara et al., 2023), and MMLU-Med (Hendrycks et al., 2020).10 Corpora.
 
-=== BASELINE (25 sentences, first 12) ===
+=== ARCHITECTURE (3 sentences) ===
+- 7 Limitations While s3 demonstrates strong empirical performance with remarkable data efficiency, several limitations warrant discussion.
+- Training is conducted with a total batch size of 120, using micro-batches of size 15 for the actor and 10 for the critic, and a rollout temperature of 0.6.
+- The actor and critic learning rates are set to 1 × 10−6 and 1 × 10−5 , respectively, with no warm-up for the actor and a 1% warmup ratio for the critic.
+
+=== BASELINE (first 12 of 25 sentences) ===
 - These systems introduced iterative retrieval but typically relied on zero-shot prompting and lacked trainable components.
 - Search-R1 (Jin et al., 2025) trained a single model to jointly retrieve and generate via reinforcement learning, using exact match (EM) as the reward.
 - Recent works have introduced Active RAG methods (Yao et al., 2022; Trivedi et al., 2023a; Asai et al., 2023; Lyu et al., 2024), which prompt LLMs to iteratively retrieve and reason in a zero-shot or few-shot manner.
@@ -175,17 +180,12 @@ Abstract | Introduction | framework that trains a search-only agent using | setu
 - Takeaway #2: Searcher-Only Training enables Domain Transfer s3’s zero-shot success on medical QA, despite training only on general QA, suggests that reinforcement-learned search skills generalize more reliably than generation-tuned approaches.
 - By decoupling search from generation and optimizing only the retriever, s3 outperforms strong baselines with just 2.4k examples.
 
-=== ARCHITECTURE (3 sentences, first 12) ===
-- 7 Limitations While s3 demonstrates strong empirical performance with remarkable data efficiency, several limitations warrant discussion.
-- Training is conducted with a total batch size of 120, using micro-batches of size 15 for the actor and 10 for the critic, and a rollout temperature of 0.6.
-- The actor and critic learning rates are set to 1 × 10−6 and 1 × 10−5 , respectively, with no warm-up for the actor and a 1% warmup ratio for the critic.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - To focus training on harder examples, we filter out samples where the generator LLM (Qwen2.5-14BInstruct) already produces a correct answer using Medical RAG-QA Datasets (MIRAGE) Methods Searcher #Train #Test Data w/o retrieval - 0 MedQA-US MedMCQA PubMedQA BioASQ-Y/N MMLU-Med 1,273 4,183 500 618 1,089 Avg.
 - s3 achieves state-of-the-art performance with orders of magnitude less data and compute, suggesting a more s3 Figure 6: Ablation study on s3 components.
 - We enforce the model to direct answer w/o 14B-Instruct-GPTQ-Int4 is used in training, and Claudereasoning to avoid the case it includes golden answer in 3-Haiku is used in evaluation.
 
-=== COST (26 sentences, first 12) ===
+=== COST (first 12 of 26 sentences) ===
 - While these methods improved flexibility and reduced supervision cost, they still did not optimize retrieval using outcome signals.
 - This setup keeps the generator LLM frozen, sidesteps answer token overfitting, and directly optimizes the retrieval component to serve any black-box LLM.
 - Conversely, endto-end approaches like Search-R1 (Jin et al., 2025) train LLMs to retrieve and generate jointly using exact match rewards, but require full model access and entangle search with answer token alignment.

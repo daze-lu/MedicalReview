@@ -65,7 +65,7 @@ limits, we use a Gaussian-copula to represent the joint
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | 2. Related Work | approach: rather than designing better aggregation rules, we | evaluation tractable, we run experiments on the validation | evaluation and denote this portion as the test set or test data | Results: Before analyzing selection behavior, we verify that | methods stay aligned at k = 2, both selecting GPT-4.1. | Results: Overall, we see in Figure 6 and Table 8 (provided | 7. Conclusion | framework, termed Greedy MI, that greedily constructs a | 8. Limitations and Discussion | evaluation study. Journal of Medical Internet Research, | method for each k.
 
-=== BENCHMARK (45 sentences, first 12) ===
+=== BENCHMARK (first 12 of 45 sentences) ===
 - We test our approach in two question answering datasets and one binary sentiment classification dataset: MEDMCQA, MMLU, and IMDB movie reviews.
 - 81% 1/4 ✗ • Finally, we evaluate our approach on two questionanswering benchmarks and a binary sentiment classification task that are MEDMCQA, MMLU, and IMDB movie reviews and demonstrate consistent improvements over strong baselines such as the “Top-k by accuracy” under identical query budgets.
 - Accordingly, at the end we obtain total 8366 samples for MEDMCQA.
@@ -79,21 +79,7 @@ Abstract | 1. Introduction | 2. Related Work | approach: rather than designing b
 - MMLU is a natural fit for our setting because it requires broad world knowledge and strong reasoning, regimes where aggregating model outputs can be especially effective.
 - For the binary conversion procedure and evaluation method, we apply the same procedure used in MEDMCQA.
 
-=== BASELINE (41 sentences, first 12) ===
-- Across all datasets, we observe that our method consistently outperforms strong baselines under the same query budget.
-- Our analysis goes from the ideal to the realistic: when model errors are effectively independent, we show that the best use of a budget of k queries is simply picking the k most accurate models, providing a clean rationale for the Top-k baseline.
-- Introduction Large language models (LLMs) are increasingly used as general purpose decision engines in various tasks (Minaee et al., 2025), yet their outputs can be unstable: a single model may fail on particular prompts due to reasoning gaps (Huang & Chang, 2023), ambiguity (Lu et al., 2022) or distribution shift (Yang et al., 2023).
-- 81% 1/4 ✗ • Finally, we evaluate our approach on two questionanswering benchmarks and a binary sentiment classification task that are MEDMCQA, MMLU, and IMDB movie reviews and demonstrate consistent improvements over strong baselines such as the “Top-k by accuracy” under identical query budgets.
-- LLM Ensembles: The simplest approach to combining LLM outputs is majority voting, popularized by selfconsistency (Wang et al., 2023) for single-model sampling and then extended to multi-model settings through weighted voting (Yang et al., 2025b; Jiang et al., 2023) and cascaded selection (Chen et al., 2024).
-- Additionally, (Turkmen et al., 2025) study the accuracy-timeliness tradeoffs in networked LLM systems under adaptive majority voting.
-- In this section, we analyze the optimality of this baseline and contrast it with greedy mutual information maximization, which serves as the natural informationtheoretic alternative.
-- Optimal Subset Selection Under Independence (7) Then, ∆(j | S) admits the following decomposition We begin by analyzing the baseline case where model errors are statistically independent.
-- We compare Greedy MI to three baselines: Top-k, which selects the most accurate individual models; Term-1, which ranks model using the first term in (13); whereas, Terms 1+2 (mRMR) uses first two terms in (13).
-- In all three baselines, our method consistently outperforms, achieving its best performance of 16.3% error at k = 5, compared to 17.0% for Top-k selection.
-- the mRMR baseline (Terms 1+2) suddenly jumps to GPT-4.1-nano, a model ranked 11th by accuracy (66.8%), trying hard to minimize redundancy.
-- The Terms 1+2 baseline’s early selection of weak models causes it to plateau around 17.3% error because standard redundancy penalties like I(Xj ; XS ) do not account for how correlated errors can actually help when they reveal systematic patterns.
-
-=== ARCHITECTURE (58 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 58 sentences) ===
 - To this end, we study the budgeted ensemble selection problem: given a pool of m LLMs and a per-query budget of k < m calls, we want to form a subset S of size k that minimizes the final decision error under an optimal (or near-optimal) aggregator.
 - To address this, a recent study (Ai et al., 2025) leverages second-order statistics for optimal weight aggregation, LLM-TOPLA (Tekin et al., 2024) introduces focal diversity metrics for ensemble pruning, and MUSE (Kruse et al., 2025) applies Jensen-Shannon divergence to select well-calibrated LLM subsets.
 - In this work, we take a fundamentally different approach: rather than designing better aggregation rules, we ask which models to select in the first place, and provide a principled probabilistic framework based on Gaussiancopula correlation structure.
@@ -107,7 +93,21 @@ Abstract | 1. Introduction | 2. Related Work | approach: rather than designing b
 - MMLU is a natural fit for our setting because it requires broad world knowledge and strong reasoning, regimes where aggregating model outputs can be especially effective.
 - From an ethical perspective, the proposed framework does not introduce new data collection mechanisms or decision policies that directly affect individuals but rather provides analytical tools for improving existing aggregation methods.
 
-=== ABLATION (9 sentences, first 12) ===
+=== BASELINE (first 12 of 41 sentences) ===
+- Across all datasets, we observe that our method consistently outperforms strong baselines under the same query budget.
+- Our analysis goes from the ideal to the realistic: when model errors are effectively independent, we show that the best use of a budget of k queries is simply picking the k most accurate models, providing a clean rationale for the Top-k baseline.
+- Introduction Large language models (LLMs) are increasingly used as general purpose decision engines in various tasks (Minaee et al., 2025), yet their outputs can be unstable: a single model may fail on particular prompts due to reasoning gaps (Huang & Chang, 2023), ambiguity (Lu et al., 2022) or distribution shift (Yang et al., 2023).
+- 81% 1/4 ✗ • Finally, we evaluate our approach on two questionanswering benchmarks and a binary sentiment classification task that are MEDMCQA, MMLU, and IMDB movie reviews and demonstrate consistent improvements over strong baselines such as the “Top-k by accuracy” under identical query budgets.
+- LLM Ensembles: The simplest approach to combining LLM outputs is majority voting, popularized by selfconsistency (Wang et al., 2023) for single-model sampling and then extended to multi-model settings through weighted voting (Yang et al., 2025b; Jiang et al., 2023) and cascaded selection (Chen et al., 2024).
+- Additionally, (Turkmen et al., 2025) study the accuracy-timeliness tradeoffs in networked LLM systems under adaptive majority voting.
+- In this section, we analyze the optimality of this baseline and contrast it with greedy mutual information maximization, which serves as the natural informationtheoretic alternative.
+- Optimal Subset Selection Under Independence (7) Then, ∆(j | S) admits the following decomposition We begin by analyzing the baseline case where model errors are statistically independent.
+- We compare Greedy MI to three baselines: Top-k, which selects the most accurate individual models; Term-1, which ranks model using the first term in (13); whereas, Terms 1+2 (mRMR) uses first two terms in (13).
+- In all three baselines, our method consistently outperforms, achieving its best performance of 16.3% error at k = 5, compared to 17.0% for Top-k selection.
+- the mRMR baseline (Terms 1+2) suddenly jumps to GPT-4.1-nano, a model ranked 11th by accuracy (66.8%), trying hard to minimize redundancy.
+- The Terms 1+2 baseline’s early selection of weak models causes it to plateau around 17.3% error because standard redundancy penalties like I(Xj ; XS ) do not account for how correlated errors can actually help when they reveal systematic patterns.
+
+=== ABLATION (9 sentences) ===
 - (Brown et al., 2012) later unified a decade of variants under a common framework: all approximate conditional mutual information (CMI) and all penalize inter-feature correlation as redundancy.
 - Before stating the following theorem, we note that our system resembles a well-known communication channel consisting of m independent binary symmetric channels (BSCs), each of which corresponds to an LLM in our system, while the binary information source corresponds to the underlying (9) Under the label-invariant error assumption, i.e., (E1 , .
 - Under the label-invariant error assumption, this decomposition highlights two opposing forces: i) Prediction Redundancy I(Xj ; XS ): Appears in (10) with a negative sign.
@@ -118,11 +118,24 @@ Abstract | 1. Introduction | 2. Related Work | approach: rather than designing b
 - (64) m→∞ Taking expectations yields m→∞ Also note that the MAP estimation coincides with the majority vote under the balanced, symmetric model; under the construction (58), the model is sign-symmetric: flipping (Y, X[m] ) to (−Y, −X[m] ) leaves the joint law invariant, and the 20 Submission and Formatting Instructions for ICML 2026 prior on Y is balanced.
 - Experiments with Alternative Aggregation Rules Figures 18 and 19 and Tables 13 and 14 show MV and W-MV ablations for IMDB.
 
-=== COST (42 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- To keep evaluation tractable, we run experiments on the validation set only, which contains 4183 samples.
+- Accordingly, at the end we obtain total 8366 samples for MEDMCQA.
+- To reduce computational overhead, we run our evaluation on the test split only using randomly selected 5000 samples out of 14042 samples.
+- Hence, at the end we obtain a total of 10000 samples for MMLU.
+- We use these 10000 samples in the experiments.
+- Experiments are done on the test set only with randomly sampling 10000 queries out of 25000 samples, where half of it is the POSITIVE queries (i.e., 5000 samples) and other half is the NEGATIVE queries (i.e., 5000 samples).
+
+=== COST (first 12 of 42 sentences) ===
 - Don’t Always Pick the Highest-Performing Model: An Information Theoretic View of LLM Ensemble Selection Yigit Turkmen 1 Baturalp Buyukates 2 Melih Bastopcu 1 arXiv:2602.08003v1 [cs.LG] 8 Feb 2026 Abstract improve robustness and accuracy of the overall system at the expense of extra latency and monitory costs (Breiman, 1996; Dietterich, 2000; Chen et al., 2025).
 - For modern LLM systems, this cost is often restrictive because real deployments typically cannot query a full pool of models for every request.
 - We formulate budgeted ensemble selection as maximizing the mutual information between the true label and predictions of the selected models.
 - Motivated by these, we propose a simple greedy mutual-information selection algorithm that estimates the required information terms directly from data and iteratively builds an ensemble under a query budget.
 - Across all datasets, we observe that our method consistently outperforms strong baselines under the same query budget.
 - To this end, we study the budgeted ensemble selection problem: given a pool of m LLMs and a per-query budget of k < m calls, we want to form a subset S of size k that minimizes the final decision error under an optimal (or near-optimal) aggregator.
-- Our analysis g
+- Our analysis goes from the ideal to the realistic: when model errors are effectively independent, we show that the best use of a budget of k queries is simply picking the k most accurate models, providing a clean rationale for the Top-k baseline.
+- 1 Department of Electrical and Electronics Engineering, Bilkent University, Ankara, Turkey 2 School of Computer Science, University of Birmingham, Birmingham, UK.
+- 81% 1/4 ✗ • Finally, we evaluate our approach on two questionanswering benchmarks and a binary sentiment classification task that are MEDMCQA, MMLU, and IMDB movie reviews and demonstrate consistent improvements over strong baselines such as the “Top-k by accuracy” under identical query budgets.
+- Models trained on similar data or architectures tend to exhibit corre- Due to inference costs and latency constraints, collecting responses from all LLMs may not be feasible for each query.
+- Note that, in practice, we compute the full conditional mutual information ∆(j | S) = I(Y ; Xj | XS ) directly to account for potential label-dependent error structure in the data.
+- The improvement is most pronounced when the subset size varies from k = 3 to k = 7, which is where practical budget constraints often lie.

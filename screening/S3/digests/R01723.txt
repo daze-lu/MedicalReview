@@ -58,7 +58,7 @@ Large Language Models (LLMs) have demonstrated significant potential in tackling
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | method is using external verifiers, such as reward models | Dataset | 2. Related Work | methods such as verifier reranking (Cobbe et al., 2021; Wan | evaluation dataset as MMLU-Pro-CoT-Eval (Unlabeled). | 4. Limitations of Process Reward Models | dataset, denoted as MMLU-Pro-CoT-Train (Labeled), is | data generation process in Sections 5.1 and 5.2, including | methods to create and annotate reasoning steps. We also | experiments on counterfactual augmentation and rewrite | experiment that evaluates a PRM trained on data labeled | evaluation—the PRM trained with the ablated prompt used | approach, where an LLM rewrites a step to preserve its | Experiments Using Other Training Configurations. | Ablation Experiments Using VersaPRM Trained on | data enhances the model’s ability to benefit from further | 7. Discussion and Future Directions | data to address the limitations of existing math PRMs. By | results counter the hypothesis and indicate that even highly | methods are presented in Appendix B.6. | conclusions.] | dataset. We then train a PRM on the resulting filtered dataset. | dataset size.
 
-=== BENCHMARK (46 sentences, first 12) ===
+=== BENCHMARK (first 12 of 46 sentences) ===
 - For instance, in the MMLU-Pro category of Law, VersaPRM via weighted majority voting, achieves a 7.9% performance gain over the majority voting baseline— surpassing Qwen2.5-Math-PRM’s gain of 1.3%.
 - Notably, by sampling questions from the MMLU-Pro dataset (Wang et al., 2024c), we generate CoTs to produce step-by-step reasoning using an 2 University of Wisconsin–Madison Korea University FuriosaAI 4 University of California, Berkeley.
 - We introduce a large-scale, high-quality multi-domain process supervision dataset, dubbed MMLU-Pro-CoTTrain (Labeled).
@@ -72,21 +72,7 @@ Abstract | 1. Introduction | method is using external verifiers, such as reward 
 - To train VersaPRM, we employ a classification head atop an LLM, optimizing with a cross-entropy loss applied to a special classification token appended at the end of each CoT step in MMLU-Pro-CoT-Train (Labeled).
 - We first report results of the reranking methods WMV and BoN on MMLU-Pro-CoT-Eval (Unlabeled).
 
-=== BASELINE (111 sentences, first 12) ===
-- For instance, in the MMLU-Pro category of Law, VersaPRM via weighted majority voting, achieves a 7.9% performance gain over the majority voting baseline— surpassing Qwen2.5-Math-PRM’s gain of 1.3%.
-- They exhibit only marginal improvements over the baseline in Law, Philosophy, and Biology as illustrated in Figure 1.
-- Specifically, they can employ a step-by-step Chain-of-Thought (CoT) approach to generate more accurate and reliable solutions (Wei et al., 2022b; Kojima et al., 2022; Yao et al., 2023; Madaan et al., 2023).
-- An important and widely-adopted test-time computation method is using external verifiers, such as reward models 1 To address this limitation, we propose fine-tuning PRMs on a synthetically generated multi-domain CoT dataset, to significantly enhance reasoning capabilities beyond mathematics.
-- Base LLM Labeled CoT Step 1: 1+1=2 Step 2: 2+1=3 Math PRM Test-Time Compute Algorithm (using 16 CoTs for inference) Labeled Math CoT Dataset Fine-tune (Ours) VersaPRM Math ?
-- CoT Generation and Auto-Labeling What bases are in DNA?
-- Multi-Domain Questions Generator LLM VersaPRM Labeled CoT Step 1: Adenine is a DNA base.
-- Labeled Multi-Domain CoT Dataset Figure 1.
-- Existing open-source PRMs trained on math datasets achieve strong math performance and can outperform a majority voting baseline when used via weighted majority voting.
-- However, these PRMs fail to generalize to other domains (e.g., Law, Philosophy, and Biology), performing no better than the baseline.
-- Chain-of-Thought and Process Reward Models.
-- PRMs have proven more effective than ORMs in enhancing LLM reasoning via CoT, particularly for mathematical tasks (Luo et al., 2024; Lightman et al., 2024; Sun et al., 2024).
-
-=== ARCHITECTURE (34 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 34 sentences) ===
 - Score Aggregation Methods Using a PRM, we can obtain scores for each reasoning step.
 - To then scalarize the reward score vector of the whole CoT, we consider the following three aggregation methods.
 - We use the minimum PRM step score in a CoT as the aggregated score: Aggrmin (S) = min PRM(S)i .
@@ -100,7 +86,21 @@ Abstract | 1. Introduction | method is using external verifiers, such as reward 
 - MCTS is a search algorithm used during test-time inference (Hao et al., 2023; Wan et al., 2024) that iteratively builds a search tree to find the CoT with the highest aggregated PRM score.
 - More details are given in Appendix D.1 4 VersaPRM: Multi-Domain Process Reward Model via Synthetic Reasoning Data The PRMs are applied using WMV with min-aggregation.
 
-=== ABLATION (18 sentences, first 12) ===
+=== BASELINE (first 12 of 111 sentences) ===
+- For instance, in the MMLU-Pro category of Law, VersaPRM via weighted majority voting, achieves a 7.9% performance gain over the majority voting baseline— surpassing Qwen2.5-Math-PRM’s gain of 1.3%.
+- They exhibit only marginal improvements over the baseline in Law, Philosophy, and Biology as illustrated in Figure 1.
+- Specifically, they can employ a step-by-step Chain-of-Thought (CoT) approach to generate more accurate and reliable solutions (Wei et al., 2022b; Kojima et al., 2022; Yao et al., 2023; Madaan et al., 2023).
+- An important and widely-adopted test-time computation method is using external verifiers, such as reward models 1 To address this limitation, we propose fine-tuning PRMs on a synthetically generated multi-domain CoT dataset, to significantly enhance reasoning capabilities beyond mathematics.
+- Base LLM Labeled CoT Step 1: 1+1=2 Step 2: 2+1=3 Math PRM Test-Time Compute Algorithm (using 16 CoTs for inference) Labeled Math CoT Dataset Fine-tune (Ours) VersaPRM Math ?
+- CoT Generation and Auto-Labeling What bases are in DNA?
+- Multi-Domain Questions Generator LLM VersaPRM Labeled CoT Step 1: Adenine is a DNA base.
+- Labeled Multi-Domain CoT Dataset Figure 1.
+- Existing open-source PRMs trained on math datasets achieve strong math performance and can outperform a majority voting baseline when used via weighted majority voting.
+- However, these PRMs fail to generalize to other domains (e.g., Law, Philosophy, and Biology), performing no better than the baseline.
+- Chain-of-Thought and Process Reward Models.
+- PRMs have proven more effective than ORMs in enhancing LLM reasoning via CoT, particularly for mathematical tasks (Luo et al., 2024; Lightman et al., 2024; Sun et al., 2024).
+
+=== ABLATION (first 12 of 18 sentences) ===
 - (Accuracy w/ PRM) - (Accuracy w/o PRM) Fine-tune ?
 - (Accuracy w/ PRM) - (Accuracy w/o PRM) Law ?
 - Specifically, we remove the system prompt defining the types of reasoning steps and exclude the reference ground-truth answer from the prompt.
@@ -114,7 +114,18 @@ Abstract | 1. Introduction | method is using external verifiers, such as reward 
 - Additional Training Experiments and Ablations In this section we detail additional training and ablation experiments for VersaPRM.
 - Ablation Study on Inclusion of Ground Truth in Auto-Labeling Prompt As an additional ablation, we do an end-to-end experiment evaluating the impact of omitting the ground truth answer from the auto-labeling prompts.
 
-=== COST (32 sentences, first 12) ===
+=== SAMPLE_SIZE (9 sentences) ===
+- To craft our evaluation dataset, we randomly sample 150 questions from each domain.
+- Due to duplicate questions, we discard 41 questions—23 from Biology, 10 from Health, 5 from Law, and 1 each from Business, Economics, and Philosophy.
+- In total, we sample 5,750 questions from MMLU-Pro.
+- Automatic Generation of Multi-Domain Reasoning Data with Labels To assess the quality of our auto-labeled data, we conduct a manual evaluation on a random sample of 64 questions from the dataset.
+- For training, we source questions from the MMLU-Pro dataset (Wang et al., 2024c), by randomly sampling up to 500 questions per domain, ensuring that it is disjoint to the subset used for evaluation.
+- When re-evaluating the auto-labeling quality on a random subset of 30 questions from the original sampled 64, we observe a drastic drop in performance, with the agreement rate for CoTs labeled as correct by the original auto-labeler decreasing by over 70%, to 7%, while the agreement rate for CoTs labeled as incorrect decreased from 71% to 62%.
+- Comparison among various math PRMs and VersaPRM on different domains in MMLU-Pro-CoT-Eval (Unlabeled) when using WMV with min-aggregation on N = 16 CoTs generated per question using Llama3.1-8B-Instruct.
+- Specifically, we first take the 145 law questions from MMLU-Pro-CoT-Eval and filter out the questions that contain the wording “which of the following [X] is correct”, so that we have a total of 116 questions remaining.
+- After discarding responses that either timed out or failed parsing, our refined dataset comprises 220,640 CoT responses covering 1,754 questions from MMLU-Pro-CoT-Eval.
+
+=== COST (first 12 of 32 sentences) ===
 - 1 VersaPRM: Multi-Domain Process Reward Model via Synthetic Reasoning Data (Current) Math PRM Test-Time compute with Math PRM is only effective for Math.
 - Base LLM Labeled CoT Step 1: 1+1=2 Step 2: 2+1=3 Math PRM Test-Time Compute Algorithm (using 16 CoTs for inference) Labeled Math CoT Dataset Fine-tune (Ours) VersaPRM Math ?
 - Generator LLM Labeling LLM Test-Time Compute Algorithm (using 16 CoTs for inference) Test-Time compute with VersaPRM is effective beyond Math.
@@ -127,7 +138,3 @@ Abstract | 1. Introduction | method is using external verifiers, such as reward 
 - Post-generation, we filter out CoTs exceeding the 2,048-token limit or containing Based on these results, we estimate that approximately 75% of the CoTs in the entire dataset are correctly labeled.
 - Lastly, we examine VersaPRM’s ability to scale test-time compute for larger models such as Deepseek-R1 (Guo et al., 2025) in Section 6.4.
 - To train VersaPRM, we employ a classification head atop an LLM, optimizing with a cross-entropy loss applied to a special classification token appended at the end of each CoT step in MMLU-Pro-CoT-Train (Labeled).
-
-=== SAMPLE_SIZE (9 sentences, first 12) ===
-- To craft our evaluation dataset, we randomly sample 150 questions from each domain.
-- Due to duplicate ques

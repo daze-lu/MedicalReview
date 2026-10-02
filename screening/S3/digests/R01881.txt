@@ -62,7 +62,7 @@ Large language mode
 === SECTION HEADINGS ===
 Framework for Medical Question Answering Using | Abstract—Large Language Models (LLMs) perform strongly | result, this agent may be exposed to a more heterogeneous | framework is simple. The final answer is determined by | experiments, it may not always be the best approach when | Experiments on 1,273 USMLE-style MedQA questions
 
-=== BENCHMARK (10 sentences, first 12) ===
+=== BENCHMARK (10 sentences) ===
 - Our system achieved 87.51% accuracy on the MedQA dataset (USMLE-style questions).
 - Index Terms—large language models, medical question answering, mixture of experts, specialty routing, multi-agent systems, MedQA II.
 - I NTRODUCTION Large language models (LLMs) have demonstrated substantial gains on medical exam-style multiple-choice question benchmarks, including MedQA, which is derived from the United States Medical Licensing Examination (USMLE) [1]–[3].
@@ -74,21 +74,7 @@ Framework for Medical Question Answering Using | Abstract—Large Language Model
 - Third, the current evaluation focused on MedQA, and future work could examine how well the framework performs on open-ended medical questions.
 - Experiments on 1,273 USMLE-style MedQA questions showed that the framework performs well overall, achieving 87.51% accuracy (1114/1273), while also highlighting the added difficulty of multi-specialty cases.
 
-=== BASELINE (13 sentences, first 12) ===
-- The dispatcher is optimized with DSPy using few-shot prompt optimization to improve specialty assignment.
-- MDAgents [6] proposes an adaptive multiagent framework inspired by clinical workflows, in which the system determines whether a case should be handled by a single agent or by multiple agents working collaboratively.
-- BootstrapFewShot automatically selects and refines few-shot demonstrations to improve performance on a target task.
-- If multiple agents are consulted, the module aggregates their answers by majority vote: if all agents agree, that option is selected; otherwise, ties are broken by choosing the answer associated with the highest confidence score reported by an agent.
-- procedure tries different few-shot prompt compositions and keeps the subset of demonstrations that performs best on our development set, measured by specialtyrouting accuracy.
-- When agents disagree, majority voting is applied.
-- We used majority voting with confidence-based tie-breaking as a simple and transparent aggregation rule.
-- Specialty-Specific LLM Agents Each specialty agent (e.g., Gastroenterology or Cardiology) is implemented as a prompted instance of the base LLM with role-specific system instructions and specialty-specific, clinician-verified few-shot examples.
-- For context, we also compared the proposed framework against a simple single-model baseline using the same Llama backbone without specialty routing, specialty-specific prompting, or multi-agent aggregation.
-- At the aggregate level, the improvement over the simple single-model baseline (86.96%) is modest.
-- Although the overall accuracy improvement over a simple single-model baseline was modest, the framework provides a useful way to study how medical questions differ in their specialty demands and why multispecialty cases remain challenging for LLM-based systems.
-- Because all specialty agents share the same underlying backbone model, their predictions may remain correlated despite specialtyspecific prompting, which may limit the diversity of expertise and partly explain the modest gain over the single-model baseline.
-
-=== ARCHITECTURE (18 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 18 sentences) ===
 - Third, the system aggregates the results by voting, with confidence-based tie-breaking.
 - Index Terms—large language models, medical question answering, mixture of experts, specialty routing, multi-agent systems, MedQA II.
 - Medical Multi-Agent Systems Recent work has explored the use of multiple LLM agents to support collaborative medical reasoning and decision-making across domains [5].
@@ -102,13 +88,27 @@ Framework for Medical Question Answering Using | Abstract—Large Language Model
 - MoE Decision Module for Answer Aggregation For each question, the decision module aggregates the answer choices produced by the routed specialty agent(s).
 - For context, we also compared the proposed framework against a simple single-model baseline using the same Llama backbone without specialty routing, specialty-specific prompting, or multi-agent aggregation.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 12 of 13 sentences) ===
+- The dispatcher is optimized with DSPy using few-shot prompt optimization to improve specialty assignment.
+- MDAgents [6] proposes an adaptive multiagent framework inspired by clinical workflows, in which the system determines whether a case should be handled by a single agent or by multiple agents working collaboratively.
+- BootstrapFewShot automatically selects and refines few-shot demonstrations to improve performance on a target task.
+- If multiple agents are consulted, the module aggregates their answers by majority vote: if all agents agree, that option is selected; otherwise, ties are broken by choosing the answer associated with the highest confidence score reported by an agent.
+- procedure tries different few-shot prompt compositions and keeps the subset of demonstrations that performs best on our development set, measured by specialtyrouting accuracy.
+- When agents disagree, majority voting is applied.
+- We used majority voting with confidence-based tie-breaking as a simple and transparent aggregation rule.
+- Specialty-Specific LLM Agents Each specialty agent (e.g., Gastroenterology or Cardiology) is implemented as a prompted instance of the base LLM with role-specific system instructions and specialty-specific, clinician-verified few-shot examples.
+- For context, we also compared the proposed framework against a simple single-model baseline using the same Llama backbone without specialty routing, specialty-specific prompting, or multi-agent aggregation.
+- At the aggregate level, the improvement over the simple single-model baseline (86.96%) is modest.
+- Although the overall accuracy improvement over a simple single-model baseline was modest, the framework provides a useful way to study how medical questions differ in their specialty demands and why multispecialty cases remain challenging for LLM-based systems.
+- Because all specialty agents share the same underlying backbone model, their predictions may remain correlated despite specialtyspecific prompting, which may limit the diversity of expertise and partly explain the modest gain over the single-model baseline.
+
+=== ABLATION (2 sentences) ===
 - We conducted a small preliminary qualitative sanity check on 50 randomly selected unseen questions by running the dispatcher once with answer options and once without them.
 - We also tested an ablation in which the dispatcher 376 Authorized licensed use limited to: University of Nevada Las Vegas.
 
-=== COST (1 sentences, first 12) ===
-- Agentlevel accuracy is computed by comparing each invoked agent’s predicted answer choice to the gold label.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
 - For example, although Dermatology and Allergy and Immunology reached 100% accuracy in the SINGLE setting, they were evaluated on only 20 and 15 cases, respectively.
 - Confidence-resolved ties were correct in 21/37 cases (56.76%), whereas GIM-resolved ties were correct in C.
+
+=== COST (1 sentences) ===
+- Agentlevel accuracy is computed by comparing each invoked agent’s predicted answer choice to the gold label.

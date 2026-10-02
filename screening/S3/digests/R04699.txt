@@ -57,7 +57,7 @@ reasonin
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Method | experiment, MBPP), for which we report pass@1. | Experiments | Results (RQ1) | Ablation Studies (RQ2) | Conclusion | framework that overcomes the scaling limitations | Limitations | framework also incurs L·N + L + 1 LLM calls per | Experimental Setup Details | dataset’s publicly available training split, while
 
-=== BENCHMARK (13 sentences, first 12) ===
+=== BENCHMARK (first 12 of 13 sentences) ===
 - Standard MoA (Wang et al., 2025) peaks at shallow depths and then degrades, with the drop reaching nearly 10 percentage points on MMLU-redux.
 - AttentionMoA (Wen et al., 2026) improves but saturates before deeper layers (with slight late decline on MMLU-redux), since intralayer attention promotes convergence among the layer’s agents.
 - Width scaling exhibits the same hierarchy at smaller magnitude: Standard MoA still degrades on MMLU-redux, while RMoA and 4 ReM-MoA ReM-MoA addresses the failure patterns observed in Section 3 through three interconnected components: a Ranked Reasoning Memory M, a curated diversified memory routing scheme Π, and an optional reviewer distillation pipeline.
@@ -71,20 +71,7 @@ Abstract | Introduction | Related Work | Method | experiment, MBPP), for which w
 - This transfer property explains why ReM-MoA∗ in Table 1 generalizes to the three unseen evaluation domains (MMLUredux, Formal Logic, CRUX).
 - Removing rationales costs only −1.52 at L=9 but preserves the trend pattern fully (MATH, Formal Logic, and CRUX still sustain, MMLU-redux and HellaSwag still saturate), indicating that rationales act as refinement rather than scaffolding.
 
-=== BASELINE (11 sentences, first 12) ===
-- Among inference-time strategies, multi-LLM collaboration leverages collective reasoning by aggregating outputs from multiple agents, with paradigms ranging from majority voting (Wang et al., 2022) to multi-agent debate (Du et al., 2024; Liang et al., 2024).
-- All baselines share our proposer pool and aggregator, retaining each baseline’s original hyperparameters.
-- ReM-MoA outperforms every baseline across all configurations.
-- Quantitatively, ReM-MoA’s gap over the strongest baseline grows from +0.84 at L=1 to +4.92 at L=9 (5.9×); against Standard MoA it expands from +2.72 to +18.44 (6.8×).
-- The widening holds against all three baselines across the five benchmarks.
-- Baseline failure modes are confirmed on all five benchmarks.
-- Across five reasoning benchmarks under both depth and width scaling, ReM-MoA outperforms all baselines in every configuration, and the advantage over baselines widens, rather than diminishes, as depth grows.
-- ReMMoA still leads all baselines at N =8 without visible saturation, but compute constraints prevented probing larger widths.
-- Reviewer distillation adds a onetime training cost and assumes access to a frontiermodel teacher, but is optional: the off-the-shelf ReM-MoA without distillation already outperforms all baselines (Tables 1 and 2).
-- Self-consistency improves chain of thought reasoning in language models.
-- Auditing multi-agent LLM reasoning trees outperforms majority vote and LLM-as-judge.
-
-=== ARCHITECTURE (37 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 37 sentences) ===
 - Second, architectures with only local inter-layer communication fail to preserve strong reasoning trajectories generated earlier in the hierarchy.
 - Third, as agents consume increasingly similar accumulated context, exploration diversity collapses and agents converge toward redundant solution paths, undermining the core benefit of multi-agent reasoning (Zhang et al., 2025; Li et al., 2025b).
 - Across five reasoning benchmarks spanning math, formal logic, code, knowledge, and commonsense, ReM-MoA consistently outperforms prior MoA variants across both depth and width scaling, and its advantage widens with depth, establishing structured cross-layer reasoning memory as a key missing mechanism for scalable multi-agent inference.
@@ -98,7 +85,20 @@ Abstract | Introduction | Related Work | Method | experiment, MBPP), for which w
 - Within inter-agent interaction, beyond AttentionMoA (Wen et al., 2026), DEI (Zhang et al., 2025) ensembles specialist agents with complementary expertise.
 - These observations motivate structured cross-layer reasoning memory as a critical mechanism for sustained MoA scaling.
 
-=== ABLATION (24 sentences, first 12) ===
+=== BASELINE (11 sentences) ===
+- Among inference-time strategies, multi-LLM collaboration leverages collective reasoning by aggregating outputs from multiple agents, with paradigms ranging from majority voting (Wang et al., 2022) to multi-agent debate (Du et al., 2024; Liang et al., 2024).
+- All baselines share our proposer pool and aggregator, retaining each baseline’s original hyperparameters.
+- ReM-MoA outperforms every baseline across all configurations.
+- Quantitatively, ReM-MoA’s gap over the strongest baseline grows from +0.84 at L=1 to +4.92 at L=9 (5.9×); against Standard MoA it expands from +2.72 to +18.44 (6.8×).
+- The widening holds against all three baselines across the five benchmarks.
+- Baseline failure modes are confirmed on all five benchmarks.
+- Across five reasoning benchmarks under both depth and width scaling, ReM-MoA outperforms all baselines in every configuration, and the advantage over baselines widens, rather than diminishes, as depth grows.
+- ReMMoA still leads all baselines at N =8 without visible saturation, but compute constraints prevented probing larger widths.
+- Reviewer distillation adds a onetime training cost and assumes access to a frontiermodel teacher, but is optional: the off-the-shelf ReM-MoA without distillation already outperforms all baselines (Tables 1 and 2).
+- Self-consistency improves chain of thought reasoning in language models.
+- Auditing multi-agent LLM reasoning trees outperforms majority vote and LLM-as-judge.
+
+=== ABLATION (first 12 of 24 sentences) ===
 - Existing MoA variants attempt to sustain scaling through three broad strategies.
 - However, existing MoA variants fail to sustain gains as depth increases, exhibiting degradation, early plateauing, or saturation.
 - Across five reasoning benchmarks spanning math, formal logic, code, knowledge, and commonsense, ReM-MoA consistently outperforms prior MoA variants across both depth and width scaling, and its advantage widens with depth, establishing structured cross-layer reasoning memory as a key missing mechanism for scalable multi-agent inference.
@@ -112,7 +112,7 @@ Abstract | Introduction | Related Work | Method | experiment, MBPP), for which w
 - All variants share the same heterogeneous proposer pool: Qwen-2.5-7B, Qwen-2.5Coder-7B, and Llama-3.1-8B.
 - Experiments We evaluate ReM-MoA against existing MoA variants to answer three research questions: Reviewer Agent.
 
-=== COST (8 sentences, first 12) ===
+=== COST (8 sentences) ===
 - Removing rationales costs only −1.52 at L=9 but preserves the trend pattern fully (MATH, Formal Logic, and CRUX still sustain, MMLU-redux and HellaSwag still saturate), indicating that rationales act as refinement rather than scaffolding.
 - ReMMoA still leads all baselines at N =8 without visible saturation, but compute constraints prevented probing larger widths.
 - ReM-MoA invokes one Reviewer call per layer, giving an inference cost of L · N + L + 1 LLM calls, on par with RMoA’s Residual Agent and substantially lower than AttentionMoA’s per-agent intra-layer attention (∼ 2L · N ).

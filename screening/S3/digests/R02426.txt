@@ -72,7 +72,7 @@ et al., 2017). It adjusts the model outputs by applying a learned scaling vector
 === SECTION HEADINGS ===
 Abstract | method splits the choices into several groups | Introduction | limitation of these methods is their reliance on a | evaluation result and often reflects a model’s best | datasets (Khot et al., 2020). Specifically, Figure 2 | Experiment | Experimental Setup | Dataset. The evaluation of Self-Ensemble is | experiments, which has 450 10-choice questions. | Method | Ablation Study | dataset are given in Table 5. It is observed that | Related Work | Conclusion | Limitations and Potential Risks | data with language models. In NeurIPS Workshop | Evaluation | Data type | datasets packages (Wolf et al., 2019) for model
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - † Correspondence to: Vladimir Braverman vova@cs.jhu .edu and Guanchu Wang gwang16@charlotte.edu Figure 1: Self-Ensemble’s comprehensive performance on the QASC, TruthfulQA, and MMLU-Pro Biology datasets compared with baseline methods.
 - While advanced LLMs perform well on standard MCQA benchmarks, such as MMLU (Hendrycks et al., 2021), MathQA (Amini et al., 2019), and GSM-8K (Cobbe et al., 2021), they still face challenges when it comes to numerous choices that are closely related (Wang et al., 2024a).
 - Moreover, for the MMLUPro Biology dataset, it splits the 10-choice QAs into 5-choice QAs for 40 trials.
@@ -83,7 +83,14 @@ Abstract | method splits the choices into several groups | Introduction | limita
 - Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
 - We report results averaged across LLaMA-3-8B, Mistral-7B-v0.1, and Qwen2-7B on QASC, TruthfulQA, and MMLU-Pro.
 
-=== BASELINE (13 sentences, first 12) ===
+=== ARCHITECTURE (5 sentences) ===
+- In particular, we identify a critical problem: LLMs suffer from confidence mis-calibration on MCQA tasks based on a comprehensive benchmark analysis.
+- In LLMs, methods such as voting schemes (Zhou et al., 2022a), stochastic decoding (Ho and Weller, 2022), and diverse prompting (Wang et al., 2022) aggregate outputs from multiple model instances or inference runs.
+- To solve this problem, we propose Self-Ensemble by decomposing a many-choice problem into several fewchoice problems, and aggregating the intermediate results into the final solution.
+- Main-rag: Multiagent filtering retrieval-augmented generation.
+- Finally, it is compatible with methods for multi-agent frameworks for solving complex tasks, such as (Chang et al., 2024; Yu et al., 2025).
+
+=== BASELINE (first 12 of 13 sentences) ===
 - Experimental results on three LLMs and datasets demonstrate that Self-Ensemble comprehensively addresses the confidence miscalibration problem of LLMs, outperforming standard inference as well as baseline methods.
 - † Correspondence to: Vladimir Braverman vova@cs.jhu .edu and Guanchu Wang gwang16@charlotte.edu Figure 1: Self-Ensemble’s comprehensive performance on the QASC, TruthfulQA, and MMLU-Pro Biology datasets compared with baseline methods.
 - Figure 1 shows the comprehensive performance of Self-Ensemble on three datasets and LLMs, where our method shows significant improvement over standard inference and baseline methods by addressing the confidence miscalibration.
@@ -97,20 +104,17 @@ Abstract | method splits the choices into several groups | Introduction | limita
 - Large language models are few-shot learners: Generating calibration data with language models.
 - Self-consistency improves chain of thought reasoning in language models.
 
-=== ARCHITECTURE (5 sentences, first 12) ===
-- In particular, we identify a critical problem: LLMs suffer from confidence mis-calibration on MCQA tasks based on a comprehensive benchmark analysis.
-- In LLMs, methods such as voting schemes (Zhou et al., 2022a), stochastic decoding (Ho and Weller, 2022), and diverse prompting (Wang et al., 2022) aggregate outputs from multiple model instances or inference runs.
-- To solve this problem, we propose Self-Ensemble by decomposing a many-choice problem into several fewchoice problems, and aggregating the intermediate results into the final solution.
-- Main-rag: Multiagent filtering retrieval-augmented generation.
-- Finally, it is compatible with methods for multi-agent frameworks for solving complex tasks, such as (Chang et al., 2024; Yu et al., 2025).
-
-=== ABLATION (4 sentences, first 12) ===
+=== ABLATION (4 sentences) ===
 - Model LLaMA-3-8B Mistral-7B-v0.1 Qwen2-7B w/o Attn Mask w/o Pos Re-enc Self-Ensemble 19.22 18.57 15.44 67.39 53.24 71.27 80.67 66.31 77.86 Table 5: Comparison of Self-Ensemble with that w/o attention masks or positional re-encoding.
 - 5.7 Ablation Study We demonstrate the individual contribution of attention masks and positional re-encoding to Self-Ensemble.
 - Specifically, we conduct experiments comparing Self-Ensemble with its ablated versions: without attention masks or positional reencoding.
 - It has shown promising results in diagnosing rare diseases caused by genetic variants, a task that remains highly challenging.
 
-=== COST (19 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- We evaluate LLM performance on its validation set with 927 questions under a closed-book setting.
+- As a result, 277 questions have at least one correct choice and five incorrect choices.
+
+=== COST (first 12 of 19 sentences) ===
 - In practical scenarios, collecting highquality validation data can be both labor-intensive and costly, which limits these techniques.
 - 2.2 LLMs for MCQA The two most effective ways for LLMs doing MCQA are verbal generation and token probability.
 - In contrast, the token probability approach directly computes the probability of each choice token at the model’s final layer, selecting the answer with the highest probability.
@@ -123,7 +127,3 @@ Abstract | method splits the choices into several groups | Introduction | limita
 - 4.2 Positional Re-encoding The standard auto-regressive positional encoding follows Posi = i, where Posi denotes the positional index of a token at position i.
 - Specifically, the positional indexes of question tokens and choice tokens are given as follows: Question tokens.
 - A question token Tki ∈ Tk(Q) should have absolute position Posi = i.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- We evaluate LLM performance on its validation set with 927 questions under a closed-book setting.
-- As a result, 277 questions have at least one correct choice and five incorrect choices.

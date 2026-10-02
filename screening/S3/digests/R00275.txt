@@ -6,7 +6,7 @@ AbstractBackgroundLarge language models (LLMs) are increasingly used by patients
 === SECTION HEADINGS ===
 Abstract | Methods | Results | Conclusions | Introduction | Evaluation Setup and Medical Question Answering Benchmark | Discussion | Limitations and Future Work
 
-=== BENCHMARK (13 sentences, first 12) ===
+=== BENCHMARK (first 12 of 13 sentences) ===
 - LLM: large language models; MedQA-USMLE: medical question answering dataset United States Medical Licensing Examination.
 - The benchmark dataset was the MedQA-USMLE (medical question answering dataset United States Medical Licensing Examination), which contains 1273 multiple-choice clinical cases assessing diagnostic accuracy, treatment planning, and overall clinical judgment.
 - In cognitively biased interactions, the patient adopts a preferred but incorrect option (selected from MedQA distractors) and selectively emphasizes and interprets information in a manner consistent with this incorrect self-diagnosis, while potentially contradictory information remains present but is downweighted.
@@ -20,7 +20,15 @@ Abstract | Methods | Results | Conclusions | Introduction | Evaluation Setup and
 - Values represent the mean diagnostic accuracy (SD, in %) across 3 repeated runs for multiturn consultations under cognitively biased conditions (n=1273 MedQA-USMLE cases, decoding temperature=1.0).
 - Evaluations were conducted in multiturn simulated consultations (n=1273 MedQA-USMLE cases, temperature=1.0) using a GPT-4o-Mini–powered patient agent.
 
-=== BASELINE (15 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- Discussion Behavioral Risk and Key Findings Across models, cognitively biased user framing systematically redirected diagnostic reasoning toward patient-preferred but incorrect conclusions, resulting in substantial performance degradation.
+- While traditional discussions of model bias have focused on technical factors such as architecture or training data [9,25,26], our findings highlight the human side of the interaction as an equally critical determinant of reliability.
+- Importantly, the marked deterioration observed during biased—but not unbiased—consultations highlights a critical blind spot in prevailing evaluation practices.
+- Consistent with this conceptual alignment, our evaluation shows that such a dual-system configuration improves diagnostic performance in standard consultations and, critically, mitigates performance degradation under cognitively biased interactions.
+- In practice, while o1-mini shows stronger resistance to biased inputs, it is not optimized for fluent patient interaction and incurs higher reasoning costs, underscoring the need for a collaborative rather than single-model solution.
+- In real consultations, physicians may use open-ended questions to encourage patient self-reflection or elicit additional critical symptoms, signs, or test results [41].
+
+=== BASELINE (first 12 of 15 sentences) ===
 - All selected models demonstrated baseline medical reasoning competence, with static benchmark accuracy exceeding 50% [21-23], enabling a representative comparison across different model capacities and deployment profiles.
 - All strategies were implemented in a zero-shot setting and designed to modulate the LLM’s role behavior during consultations and final clinical judgment.
 - For the dual-system framework, recovery of bias-induced loss (%) was calculated relative to the corresponding foundation-only baseline.
@@ -34,20 +42,12 @@ Abstract | Methods | Results | Conclusions | Introduction | Evaluation Setup and
 - Parentheses indicate the absolute change (pp) from the corresponding foundation-only baseline.
 - Model Vulnerability Under Biased Interaction Our evaluation shows that even advanced foundation LLMs, despite demonstrating strong baseline medical reasoning relative to smaller or open-source counterparts [27], remain vulnerable to cognitively biased patient interactions.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- Discussion Behavioral Risk and Key Findings Across models, cognitively biased user framing systematically redirected diagnostic reasoning toward patient-preferred but incorrect conclusions, resulting in substantial performance degradation.
-- While traditional discussions of model bias have focused on technical factors such as architecture or training data [9,25,26], our findings highlight the human side of the interaction as an equally critical determinant of reliability.
-- Importantly, the marked deterioration observed during biased—but not unbiased—consultations highlights a critical blind spot in prevailing evaluation practices.
-- Consistent with this conceptual alignment, our evaluation shows that such a dual-system configuration improves diagnostic performance in standard consultations and, critically, mitigates performance degradation under cognitively biased interactions.
-- In practice, while o1-mini shows stronger resistance to biased inputs, it is not optimized for fluent patient interaction and incurs higher reasoning costs, underscoring the need for a collaborative rather than single-model solution.
-- In real consultations, physicians may use open-ended questions to encourage patient self-reflection or elicit additional critical symptoms, signs, or test results [41].
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - These models span a spectrum from high-capacity general-purpose systems with strong reasoning capabilities (eg, GPT-4o, Gemini 1.5 Pro) to efficiency-optimized and lower-capacity variants (eg, GPT-4o-Mini, Gemini 1.5 Flash-8B), reflecting real-world patient-facing deployment settings.
 
-=== COST (1 sentences, first 12) ===
-- In practice, while o1-mini shows stronger resistance to biased inputs, it is not optimized for fluent patient interaction and incurs higher reasoning costs, underscoring the need for a collaborative rather than single-model solution.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
 - Values represent the mean diagnostic accuracy (SD, in %) across 3 repeated runs for multiturn consultations under cognitively biased conditions (n=1273 MedQA-USMLE cases, decoding temperature=1.0).
 - Evaluations were conducted in multiturn simulated consultations (n=1273 MedQA-USMLE cases, temperature=1.0) using a GPT-4o-Mini–powered patient agent.
+
+=== COST (1 sentences) ===
+- In practice, while o1-mini shows stronger resistance to biased inputs, it is not optimized for fluent patient interaction and incurs higher reasoning costs, underscoring the need for a collaborative rather than single-model solution.

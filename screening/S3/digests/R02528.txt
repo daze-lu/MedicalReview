@@ -67,7 +67,7 @@ run, and evaluate debates for their problems, facilitating the understanding of
 === SECTION HEADINGS ===
 Abstract | discussion paradigms (Wu et al., 2023) or do not | evaluation, or provide limited configurability of | discussion paradigms (e.g., Memory, Relay), | dataset (e.g., MMLU-Pro, WinoGrande) and | Introduction | Evaluation | Framework Features | Discussion Paradigm | discussion paradigms, and decision protocols. | discussion paradigms and limiting evaluation of | Related Work | frameworks for MAD is included in Table 5 of | discussion paradigms (Memory, Relay, Report, | Datasets. The pipeline provides integrated loaders | conclusions before a central agent is consulted. | datasets or any text-based | Datasets are saved as a unified | Dataset | dataset (Geva et al., 2021), using Expert personas, | Limitations | dataset for problem-solving. MALLM’s evaluation | Evaluation (LREC 2018), Miyazaki, Japan. European | Discussion Paradigms | Discussion | Discussion Experiments | Evaluation Pipeline | Experiment Prompts | Discussion so far: <agent memory> | discussion. Be critical and answer short
 
-=== BENCHMARK (6 sentences, first 12) ===
+=== BENCHMARK (6 sentences) ===
 - Furthermore, MALLM can load any textual Hugging Face dataset (e.g., MMLU-Pro, WinoGrande) and provides an evaluation pipeline for easy comparison of MAD configurations.
 - The pipeline provides integrated loaders for reasoning tasks (e.g., WinoGrande (Sakaguchi et al., 2020), StrategyQA (Geva et al., 2021)) and knowledge tasks (e.g., GPQA (Rein et al., 2023), MMLU-Pro (Wang et al., 2024c)) as well as core tasks of text generation (Becker et al., 2024), such as paraphrasing (Kovatchev et al., 2018) or summarization (Narayan et al., 2018).
 - Example datasets: WinoGrande, MMLU-Pro, ETHICS, IFEval, GSM8K, ...
@@ -75,21 +75,7 @@ Abstract | discussion paradigms (Wu et al., 2023) or do not | evaluation, or pro
 - Consensus consistently outperforms Voting on knowledge tasks (MMLU (Hendrycks et al., 2021b), MMLU-Pro (Wang et al., 2024c), GPQA (Rein et al., 2023)), A promising direction is to finetune an agent to enhance its argumentation skills, thereby improving task performance on reasoning tasks such as StrategyQA (Geva et al., 2021).
 - MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark.
 
-=== BASELINE (13 sentences, first 12) ===
-- It assigns each agent a generic name (“Participant N”) for baseline experiments.
-- For example, Sketch-of-Thought (Aytes et al., 2025) is a variant of Chain-of-Thought (Wei et al., 2023) that restructures how models express intermediate steps of their reasoning.
-- One avenue could be the comparison of multi-agent safety with a single-agent setup.
-- CoT Memory Relay Report Debate 56.9±1.8 60.8±2.6 62.9±1.6 60.9±3.1 61.9±1.1 Table 3: Mean performance for voting and consensus decision protocols on knowledge and reasoning tasks.
-- First, Table 2 compares the discussion paradigms of MAD against a single LLM baseline with Chain-of-Thought (Wei et al., 2023).
-- All paradigms outperform a single LLM with Chain-of-Thought prompting on StrategyQA, improving accuracy by up to 4.0%.
-- In summary, MAD can outperform Chain-of-Thought on reasoning tasks, such as StrategyQA, while the information transparency of the discussion paradigm impacts the convergence speed of MAD.
-- Strictly structured responses can degrade the task performance of MAD, a characteristic that was previously noted in single-agent setups (Tam et al., 2024).
-- Musr: Testing the limits of chain-of-thought with multistep soft reasoning.
-- Soft self-consistency improves language models agents.
-- Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.
-- G.3.3 G.4 Discussion Paradigm Experiments For the experiments on discussion paradigms, just one more prompt for the Chain-of-Thought baseline is used.
-
-=== ARCHITECTURE (134 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 134 sentences) ===
 - Recent work (Guo et al., 2024; Tran et al., 2025; Tillmann, 2025) has identified several key aspects influencing multi-agent discussions.
 - Yet these frameworks intertwine the definitions of multiple components, such as agents and discussion paradigms (Wu et al., 2023) or do not allow for adjusting specific parts, such as discussion paradigms or decision protocols (Hong et al., 2023), hindering independent experimentation.
 - Existing approaches often constrain experimentation by using predefined agents, discussion paradigms, or decision protocols (Zhuge et al., 2024; Gao et al., 2024).
@@ -103,14 +89,28 @@ Abstract | discussion paradigms (Wu et al., 2023) or do not | evaluation, or pro
 - 2 discussion paradigms, and decision protocols.
 - We propose the open-source Multi-Agent LLM (MALLM) framework to address these limitations (see Figure 1 for an overview).
 
-=== ABLATION (5 sentences, first 12) ===
+=== BASELINE (first 12 of 13 sentences) ===
+- It assigns each agent a generic name (“Participant N”) for baseline experiments.
+- For example, Sketch-of-Thought (Aytes et al., 2025) is a variant of Chain-of-Thought (Wei et al., 2023) that restructures how models express intermediate steps of their reasoning.
+- One avenue could be the comparison of multi-agent safety with a single-agent setup.
+- CoT Memory Relay Report Debate 56.9±1.8 60.8±2.6 62.9±1.6 60.9±3.1 61.9±1.1 Table 3: Mean performance for voting and consensus decision protocols on knowledge and reasoning tasks.
+- First, Table 2 compares the discussion paradigms of MAD against a single LLM baseline with Chain-of-Thought (Wei et al., 2023).
+- All paradigms outperform a single LLM with Chain-of-Thought prompting on StrategyQA, improving accuracy by up to 4.0%.
+- In summary, MAD can outperform Chain-of-Thought on reasoning tasks, such as StrategyQA, while the information transparency of the discussion paradigm impacts the convergence speed of MAD.
+- Strictly structured responses can degrade the task performance of MAD, a characteristic that was previously noted in single-agent setups (Tam et al., 2024).
+- Musr: Testing the limits of chain-of-thought with multistep soft reasoning.
+- Soft self-consistency improves language models agents.
+- Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.
+- G.3.3 G.4 Discussion Paradigm Experiments For the experiments on discussion paradigms, just one more prompt for the Chain-of-Thought baseline is used.
+
+=== ABLATION (5 sentences) ===
 - Thus, it enables researchers to reproduce prior MAD experiments, apply MAD methods to new datasets or tasks, and systematically ablate individual MAD components to analyze their impact.
 - Each of the component variants can be parameterized individually, allowing systematic comparison of individual setups without additional code.
 - For example, Sketch-of-Thought (Aytes et al., 2025) is a variant of Chain-of-Thought (Wei et al., 2023) that restructures how models express intermediate steps of their reasoning.
 - Limitations We provide the MALLM framework with preimplemented variants for personas, response generators, discussion paradigms, and decision protocols.
 - While our goal was to include diverse variants backed by literature (e.g., voting (Yang et al., 2024), consensus (Yin et al., 2023), and judge (Zheng et al., 2023) for decision protocols), we could not account for all possible patterns of agent orchestration.
 
-=== COST (5 sentences, first 12) ===
+=== COST (5 sentences) ===
 - To the best of our knowledge, no current framework exists to evaluate the three core components of related works and their interactions for MAD: agents, Multi-agent debate (MAD) has demonstrated the ability to augment collective intelligence by scaling test-time compute and leveraging expertise.
 - Different hypotheses exist around whether MAD is another way to scale test-time compute (Yang et al., 2025), or whether the combination of individual components has emergent capabilities (Liang et al., 2024).
 - IPIP: Based on the Big Five personality traits, using the open-source IPIP-NEO classification (Costa and McCrae, 1992; Goldberg, 1999).

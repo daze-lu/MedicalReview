@@ -106,7 +106,7 @@ We followed the term
 === SECTION HEADINGS ===
 Abstract | Introduction | Data Splitting Methodology | Experiments | Setup | Data. We use the MMLU (Hendrycks et al., | results for all models are in Appendix D. | methods based on prediction logits (Yang et al., | Related Work | Conclusion | Limitations | Setup Details | Data Splitting. For the MMLU dataset, we use | data. These results demonstrate that our zero-shot | method outperformed the previously used few-shot | method, indicating its flexibility to parse arbitrary | Data-driven Data Splitting | Abstract Algebra
 
-=== BENCHMARK (48 sentences, first 12) ===
+=== BENCHMARK (first 12 of 48 sentences) ===
 - To address this, we establish such a knowledge recall split for the popular MMLU benchmark by applying a data-driven heuristic from prior work.
 - We validate this split by showing that the performance patterns on the symbolic reasoning and knowledge recall subsets mirror those of GSM8K and MedMCQA, respectively.
 - As a result, we achieve an 89% accuracy on MMLU, the best performance to date with the use of GPT-4o.
@@ -120,7 +120,10 @@ Abstract | Introduction | Data Splitting Methodology | Experiments | Setup | Dat
 - The top section validates our MMLU split, which consists of the full test set (“All”), the symbolic reasoning subset (“Reasoning”), and the knowledge recall subset (“Knowledge”).
 - 3.2 Validation of the MMLU Split To validate our proposed split, we examine the performance difference between CoT and direct answer.
 
-=== BASELINE (68 sentences, first 12) ===
+=== ARCHITECTURE (1 sentences) ===
+- We aggregated subjects guided solely by the presence of “=” in the questions and then propagated this classification within a discipline (e.g., from college math to elementary math).
+
+=== BASELINE (first 12 of 68 sentences) ===
 - Does Self-Consistency Improve the Recall of Encyclopedic Knowledge?
 - 8848m arXiv:2604.19395v1 [cs.CL] 21 Apr 2026 Abstract While self-consistency is known to improve performance on symbolic reasoning, its effect on the recall of encyclopedic knowledge is unclear due to a lack of targeted evaluation grounds.
 - Using this solid ground, we find that self-consistency consistently improves performance across both symbolic reasoning and knowledge recall, even though its underlying CoT prompting is primarily effective for symbolic reasoning.
@@ -134,19 +137,7 @@ Abstract | Introduction | Data Splitting Methodology | Experiments | Setup | Dat
 - Our assessment reveals that self-consistency improves both the symbolic reasoning and knowledge recall performance over vanilla CoT, despite its premise.
 - as a reliable confidence score, providing evidence that self-consistency filters out incorrect paths by leveraging this signal.
 
-=== ARCHITECTURE (1 sentences, first 12) ===
-- We aggregated subjects guided solely by the presence of “=” in the questions and then propagated this classification within a discipline (e.g., from college math to elementary math).
-
-=== COST (7 sentences, first 12) ===
-- This principle aligns with findings from a separate line of work showing that confidence metrics based on answer consistency are more reliable than than methods based on prediction logits (Yang et al., 2025), especially since the first token may not indicate the final answer (Wang et al., 2024a).
-- 4.3 Cost-Performance Trade-off While self-consistency consistently improves knowledge recall, this gain comes with a practical trade-off because the inference cost scales linearly with the sample size n.
-- To quantify this tradeoff, achieving a +0.73 point gain on the MMLU knowledge recall subset (n = 5) requires approximately five times the computational cost compared to vanilla CoT (n = 1).
-- On the Practical Costs of Self-Consistency One could argue that the performance gain from selfconsistency comes with additional costs.
-- We admit these practical drawbacks, as self-consistency requires multiple samples of CoT reasoning paths, which means longer runtime and higher cost compared to vanilla CoT.
-- “My Answer is C”: Firsttoken probabilities do not match text answers in instruction-tuned language models.
-- We set max tokens to 20 for DA and 1,000 for CoT, respectively, because the GPT-4o models tend to output longer, surpassing the 128 tokens previously used for the GPT-3 models (Wang et al., 2023).
-
-=== SAMPLE_SIZE (8 sentences, first 12) ===
+=== SAMPLE_SIZE (8 sentences) ===
 - To validate our split, we select two prototypical benchmarks, including GSM8K, a math dataset, and MedMCQA, a medical dataset where symbolic reasoning cues are almost entirely absent (16 out of 4,183 instances).
 - Pearson’s ρ [-1, 1] ↑ MMLU test Prompt Sampling All Reasoning Knowledge C OT +SC (n=5) C OT +SC (n=20) 0.40 0.42 0.43 0.46 0.40 0.42 Table 2: Correlation between prediction correctness and confidence based on answer agreement.
 - For the MMLU dataset, we use dev split (285 instances) for development and test split (14,042 instances) for testing.
@@ -155,3 +146,12 @@ Abstract | Introduction | Data Splitting Methodology | Experiments | Setup | Dat
 - C D Q WEN 2.5-32B-I NSTRUCT DA nucleus 79.82 77.01 CoT nucleus 80.06 82.66 CoT +SC (n=5) 81.21∗ 85.94∗ CoT +SC (n=20) 82.90∗ 87.13∗ Full Results This section presents the full results of our experiments.
 - The only exception is a single instance (n=20), which can be attributed to the limited performance of GPT-4o-mini.
 - Reasoning Accuracy (%) ↑ GSM8K MedMCQA DA CoT CoT CoT GPT-4 O nucleus nucleus +SC (n=5) +SC (n=20) 46.93 84.23 84.31 84.46 75.07 76.76 77.67∗ 77.41 DA CoT CoT CoT GPT-4 O - MINI nucleus 29.95 nucleus 86.13 +SC (n=5) 86.13 +SC (n=20) 86.88 65.86 67.51 68.23 68.66∗ Table 5: Performance on GSM8K (symbolic reasoning) and MedMCQA (knowledge recall).
+
+=== COST (7 sentences) ===
+- This principle aligns with findings from a separate line of work showing that confidence metrics based on answer consistency are more reliable than than methods based on prediction logits (Yang et al., 2025), especially since the first token may not indicate the final answer (Wang et al., 2024a).
+- 4.3 Cost-Performance Trade-off While self-consistency consistently improves knowledge recall, this gain comes with a practical trade-off because the inference cost scales linearly with the sample size n.
+- To quantify this tradeoff, achieving a +0.73 point gain on the MMLU knowledge recall subset (n = 5) requires approximately five times the computational cost compared to vanilla CoT (n = 1).
+- On the Practical Costs of Self-Consistency One could argue that the performance gain from selfconsistency comes with additional costs.
+- We admit these practical drawbacks, as self-consistency requires multiple samples of CoT reasoning paths, which means longer runtime and higher cost compared to vanilla CoT.
+- “My Answer is C”: Firsttoken probabilities do not match text answers in instruction-tuned language models.
+- We set max tokens to 20 for DA and 1,000 for CoT, respectively, because the GPT-4o models tend to output longer, surpassing the 128 tokens previously used for the GPT-3 models (Wang et al., 2023).

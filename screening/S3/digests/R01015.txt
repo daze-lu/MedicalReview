@@ -52,7 +52,7 @@ imperative to be aware of the issues that make using AI in
 === SECTION HEADINGS ===
 Abstract | approach, which involves generating a diverse set of reason­ | Data | Methods | experiments, we set n¼ 10 to achieve a balance between resource | Experiments | Experiment setup | approach, outlined in algorithm 2 ! EnsReas, a prompting | method that probes whether, given a question with a combi­ | Evaluation on clinical LLM: To further validate the effec­ | Results | approach compared to standard ZS, ZS-SC, ZS-CoT, and | Discussion | Limitations and future work | Conclusion | Data availability
 
-=== BENCHMARK (8 sentences, first 12) ===
+=== BENCHMARK (8 sentences) ===
 - Materials and Methods: We used multiple choice questions from the USMLE Sample Exam question files on 2 closed-source commercial and 1 open-source clinical LLM to evaluate our proposed approach ensemble reasoning.
 - Materials and methods Data We use the NBME sample exam questions for the USMLE, which is divided into 3 “Steps.” Step 1 questions are “designed to measure basic science knowledge” (https://www.usmle.org/ prepare-your-exam/step-1-materials/step-1-content-outline-andspecifications), Step 2 questions assess the “.
 - In the studies using datasets from the NBME United States Medical Licensing Examina­ tion (USMLE), Gilson et al.19 evaluated performance on Steps 1 and 2 of the Clinical Knowledge exam, concluding that ChatGPT performed at the level of a third-year medical student in questions assessing competency in medical knowl­ edge, but not reporting a deeper analysis of why this may be the case.
@@ -62,7 +62,15 @@ Abstract | approach, which involves generating a diverse set of reason­ | Data 
 - Data availability The USMLE sample exam questions used for this study are available on the USMLE public website.
 - Performance of ChatGPT on USMLE: potential for AI-assisted medical education using large language models.
 
-=== BASELINE (43 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- system_instruction ¼ “You are a helpful assistant who reviews a variety of responses to multiple choice questions from a panel of experts, analyzes them critically, and provides ONE final cor­ rect response.” prompt ¼ """ Question: fquestiong Choices: fchoiceg Panel Responses: fpanel_responsesg You are provided with the question and the multiple choice options.
+- The reasonings provided by the experts are aggregated by chosen answer.
+- """ We consider the possibility that based on the aggregated reasonings provided, the LLM may default to the majority vote as the updated answer and therefore instruct the LLM to “Keep in mind that the majority vote may not be the correct one.” In this way, we hope to induce the LLM to “think” more critically rather than resorting to a majority vote heuristic.
+- 9 Discussion The aim of this study was to investigate whether LLMs can improve their ability to reason about and answer medical questions, using our proposed ensemble reasoning approach EnsReas.
+- Additionally, because we only re-prompt the LLM with questions where its responses are inconsistent in the previous iteration, and con­ dition the LLM on concatenated reasonings that have been aggregated based on the selected answer, we increase the pos­ sibility that the LLM will focus on inconsistencies in reason­ ing and refine them.
+- We will then adapt these techniques to narrative clinical notes, evaluating the ability of LLMs to identify and extract or infer critical elements embedded in the narrative note such as disease status and important clinical findings.
+
+=== BASELINE (first 12 of 43 sentences) ===
 - Results: On GPT-3.5 turbo and Med42-70B, our proposed ensemble reasoning approach outperformed zero-shot chain-of-thought with selfconsistency on Steps 1, 2, and 3 questions (þ3.44%, þ4.00%, and þ2.54%) and (2.3%, 5.00%, and 4.15%), respectively.
 - With GPT-4 turbo, there were mixed results with ensemble reasoning again outperforming zero-shot chain-of-thought with self-consistency on Step 1 questions (þ1.15%).
 - The Chain-of-Thought (CoT) approach, first proposed by Wei et al.,23 involves a ser­ ies of steps, where the model is provided with examples (fewshot) and prompted to reason about the question before pro­ viding an answer.
@@ -76,15 +84,7 @@ Abstract | approach, which involves generating a diverse set of reason­ | Data 
 - .” Z ¼ llmðX0 Þ: Self-consistency To implement self-consistency, we execute eqns (2) and (5) n times as demonstrated in algorithm 1 !
 - In our experiments, we set n¼ 10 to achieve a balance between resource (4) In the second step, the LLM is queried for the final answer using Algorithm 1 Self-consistency “expert panel” approach for multiple-choice question-answering with LLM Downloaded from academic.oup.com/jamia/article/31/9/1964/7705627 by University of Nevada at Las Vegas user on 02 October 2026 Figure 1.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- system_instruction ¼ “You are a helpful assistant who reviews a variety of responses to multiple choice questions from a panel of experts, analyzes them critically, and provides ONE final cor­ rect response.” prompt ¼ """ Question: fquestiong Choices: fchoiceg Panel Responses: fpanel_responsesg You are provided with the question and the multiple choice options.
-- The reasonings provided by the experts are aggregated by chosen answer.
-- """ We consider the possibility that based on the aggregated reasonings provided, the LLM may default to the majority vote as the updated answer and therefore instruct the LLM to “Keep in mind that the majority vote may not be the correct one.” In this way, we hope to induce the LLM to “think” more critically rather than resorting to a majority vote heuristic.
-- 9 Discussion The aim of this study was to investigate whether LLMs can improve their ability to reason about and answer medical questions, using our proposed ensemble reasoning approach EnsReas.
-- Additionally, because we only re-prompt the LLM with questions where its responses are inconsistent in the previous iteration, and con­ dition the LLM on concatenated reasonings that have been aggregated based on the selected answer, we increase the pos­ sibility that the LLM will focus on inconsistencies in reason­ ing and refine them.
-- We will then adapt these techniques to narrative clinical notes, evaluating the ability of LLMs to identify and extract or infer critical elements embedded in the narrative note such as disease status and important clinical findings.
-
-=== COST (3 sentences, first 12) ===
+=== COST (3 sentences) ===
 - Yang, PhD1,� 1 College of Computing and Informatics, Drexel University, Philadelphia, PA 19104, United States, 2Department of Computer Science, University of Maryland, College Park, MD 20742, United States, 3Penn Medicine, Philadelphia, PA 19104, United States �Corresponding author: Christopher C.
 - It may not be possible for the LLM to reach perfect consistency of responses, and in some cases, continued iterations may cause a degradation in performance, in addition to incurring high resource cost.
 - Limitations and future work Due to the resource cost of using the OpenAI LLMs, we restricted our experiments to the USMLE sample exam data because it has been widely tested before using different prompting approaches and LLMs.

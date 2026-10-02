@@ -54,14 +54,27 @@ AI systems. It back-propagates textual feedback from an LLM-as-judge upstream th
 === SECTION HEADINGS ===
 approach is correct; pure implementation | Limitations in long-horizon reasoning tasks | frameworks while remaining model-agnostic. | Method | Ablation on TEP Components. Figure 4 | Evaluation Framework:
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - PubMedQA (Jin et al., 2019) (biomedical QA).
 - Method CoT HBC DSPy TextGrad TextGrad w/ Sum TEP (Ours) PubMedQA Medical Analysis (Acc.) STARK-PRIME Complex Retrieval (MRR) HotpotQA RAG (F1) BigCodeBench Verified Code Gen.
 - Pubmedqa: A dataset for biomedical research question answering.
 - D.3 TEP C ONVERGENCE A NALYSIS Figure 5 provides detailed convergence analysis of TEP on PubMedQA, demonstrating distinct optimization dynamics at local and global levels.
 - TEP ×1 ×2 841 1450 1856 4224 1673 2740 1902 2587 To better demonstrate the efficiency, we demonstrate the token usage under task PubMedQA and shown in Table 4, TEP has comparable token usage to TextGrad at the smaller scale, but grows much more slowly as the scale increases, leading to substantially less token cost at most ×2 for TextGrad with at scale 2.
 
-=== BASELINE (15 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 45 sentences) ===
+- TEP includes two phases: 1) a free phase where a local LLM critics iteratively refine prompts until reaching equilibrium (no further improvements are suggested); and 2) a nudged phase which applies proximal prompt edits with bounded modification intensity, using task-level objectives that propagate via forward signaling rather than backward feedback chains.
+- Across long-horizon QA benchmarks and multi-agent tool-use dataset, TEP consistently improves accuracy and efficiency over global propagation methods such as TextGrad.
+- ······ Unit Test Generator Agent Final Code Generator Agent Figure 1: Textual gradient failure modes in deep compound AI systems, an example bug report propagates through a multi-agent code generation pipeline (Problem Analyzer → Code Generator → Test Generator → Final Validator).
+- Bottom–Vanishing gradients: Compression to manage gradient explosion strips away critical specifics (file paths, line numbers, test cases), leaving only generic, non-actionable advice.
+- Critical corrections get buried in long contexts, triggering the “lost in the middle” effect (Liu et al., 2024).
+- TEP adapts this idea to agentic workflows: • Free phase: local LLM critics iteratively refine prompts at each node in the workflow until reaching an “equilibrium”, where no more improvement is suggested by the local critics.
+- This paper makes the following three key contributions: • Identification of critical gaps: We analyze fundamental limitations of TextGrad-style optimization in deep compound AI systems, and formalize exploding and vanishing textual gradients as depth-dependent failure modes that make global backpropagation ineffective for long agentic workflow.
+- • Comprehensive empirical validation: Through extensive experiments on multi-step QA and multi-agent tool-use benchmarks, we demonstrate that TEP consistently outperforms TextGrad (Yuksekgonul et al., 2025) with advantages at greater depths.
+- Compound AI systems that orchestrate multiple LLMs, tools, and other components (Wu et al., 2024a; Khattab et al., 2024) have inspired new optimization approaches for multi-step agentic workflows (Yao et al., 2023; Shinn et al., 2023).
+- A critic LLM evaluates node outputs and generates textual feedback.
+- The update operator Uv is implemented as an LLM that takes the textual feedback gv and current parameters θv as inputs, then produces updated parameters θv′ by rewriting prompts, adjusting hyperparameters, or generating new instructional text that incorporates the critic’s suggestions.
+
+=== BASELINE (first 12 of 15 sentences) ===
 - As workflow depth and task complexity grow, single-agent architectures reveal fundamental limitations: they lack the specialized expertise for diverse subtasks (Khattab et al., 2024), accumulate errors without intermediate correction (Shinn et al., 2023), and hit context limits when handling long execution traces (Liu et al., 2024).
 - 6 Published as a conference paper at ICLR 2026 Baselines.
 - We compare TEP against five strong baselines, summarized below.
@@ -75,27 +88,13 @@ approach is correct; pure implementation | Limitations in long-horizon reasoning
 - falls below CoT (39.5%), indicating that compression weakens nuanced reasoning signals.
 - Chain-of-thought prompting elicits reasoning in large language models.
 
-=== ARCHITECTURE (45 sentences, first 12) ===
-- TEP includes two phases: 1) a free phase where a local LLM critics iteratively refine prompts until reaching equilibrium (no further improvements are suggested); and 2) a nudged phase which applies proximal prompt edits with bounded modification intensity, using task-level objectives that propagate via forward signaling rather than backward feedback chains.
-- Across long-horizon QA benchmarks and multi-agent tool-use dataset, TEP consistently improves accuracy and efficiency over global propagation methods such as TextGrad.
-- ······ Unit Test Generator Agent Final Code Generator Agent Figure 1: Textual gradient failure modes in deep compound AI systems, an example bug report propagates through a multi-agent code generation pipeline (Problem Analyzer → Code Generator → Test Generator → Final Validator).
-- Bottom–Vanishing gradients: Compression to manage gradient explosion strips away critical specifics (file paths, line numbers, test cases), leaving only generic, non-actionable advice.
-- Critical corrections get buried in long contexts, triggering the “lost in the middle” effect (Liu et al., 2024).
-- TEP adapts this idea to agentic workflows: • Free phase: local LLM critics iteratively refine prompts at each node in the workflow until reaching an “equilibrium”, where no more improvement is suggested by the local critics.
-- This paper makes the following three key contributions: • Identification of critical gaps: We analyze fundamental limitations of TextGrad-style optimization in deep compound AI systems, and formalize exploding and vanishing textual gradients as depth-dependent failure modes that make global backpropagation ineffective for long agentic workflow.
-- • Comprehensive empirical validation: Through extensive experiments on multi-step QA and multi-agent tool-use benchmarks, we demonstrate that TEP consistently outperforms TextGrad (Yuksekgonul et al., 2025) with advantages at greater depths.
-- Compound AI systems that orchestrate multiple LLMs, tools, and other components (Wu et al., 2024a; Khattab et al., 2024) have inspired new optimization approaches for multi-step agentic workflows (Yao et al., 2023; Shinn et al., 2023).
-- A critic LLM evaluates node outputs and generates textual feedback.
-- The update operator Uv is implemented as an LLM that takes the textual feedback gv and current parameters θv as inputs, then produces updated parameters θv′ by rewriting prompts, adjusting hyperparameters, or generating new instructional text that incorporates the critic’s suggestions.
-- For multi-node chains, the update at node v depends on downstream feedback: θv′ = Uv (gv , θv ), gv = C(zv , θv , g ′ ), (3) ′ where g aggregates textual gradients from descendant nodes.
-
-=== ABLATION (4 sentences, first 12) ===
+=== ABLATION (4 sentences) ===
 - This design supports local prompt optimization followed by controlled adaptation toward global goals without the computational burden and signal degradation of global textual backpropagation.
 - 4.5 A BLATION S TUDIES Ablation on TEP Components.
 - TEP Component Ablation Analysis Performance (%) 50 40 30 20 48.7 39.0 HotpotQA (F1) BigCodeBench (Pass Rate) 36.8 36.2 33.5 22.3 10 0 Removing the nudged phase leads to severe ull) ged /o Free TEP (F /o Nud TEP w TEP w degradation—on H OTPOT QA the score colMethod Variants lapses to 22.3% F1 (a 26.4 point drop).
 - This shows that purely local equilibrium (free phase) is not enough to achieve system-level coordina- Figure 4: Component ablation analysis demontion: nodes converge to isolated local optima strating the necessity of both TEP phases across that fail to compose into globally coherent so- task types.
 
-=== COST (37 sentences, first 12) ===
+=== COST (first 12 of 37 sentences) ===
 - Vanishing Textual Gradient Vanishing fix suggestion: • Over-abstraction per agent • Anchors (file/line/tests) ↓ • Becomes non-actionable [Previous 1,624 tokens] + "Complete repository analysis for similar issues: [...
 - Top–Exploding gradients: Each agent adds context to preserve information, causing exponential token growth that buries the actionable one-line fix beneath layers of accumulated texts.
 - OPTIMAS (Wu 3 Published as a conference paper at ICLR 2026 et al., 2025) employs locally trained rewards but requires costly parameter fine-tuning and global evaluations.

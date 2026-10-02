@@ -51,7 +51,7 @@ component orthogonal to the retained ones and injects it into the ret
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Methodology | Experiments | Setup | Method | Results | Discussion | Limitations | Experiment Settings | Datasets | Ablation Analysis of OBF Design Choices
 
-=== BENCHMARK (10 sentences, first 12) ===
+=== BENCHMARK (10 sentences) ===
 - Following the evaluation protocol of LatentMAS [32], we evaluate on a suite of benchmarks organized into four groups: (i) Math: GSM8K [4] and AIME 2024/2025 [18, 17]; (ii) Expert QA: GPQA [20] and MedQA [10]; (iii) Commonsense QA: ARC (Easy/Challenge) [3]; (iv) Coding: MBPP-Plus and HumanEval-Plus [15].
 - The benchmarks where Full leads (GSM8K [4], GPQA [20], MedQA [10], ARC-E, ARC-C [3]) reward factual retention, where the prompt acts as evidence and any deletion costs information.
 - (2) Multiple-choice tasks (arc easy, arc challenge, gpqa, medqa): Target Question: Q You are a helpful assistant.
@@ -63,21 +63,7 @@ Abstract | Introduction | Related Work | Methodology | Experiments | Setup | Met
 - Headwise eviction therefore reaches a given accuracy at lower end-to-end cost on GSM8K and ARC-C, while on MedQA and HumanEval+ the accuracy gain is large enough that H-OBF sits above H at every latency it occupies.
 - All runs follow Appendix A.5, restricted to the five benchmarks with three-seed coverage for every method (GSM8K, ARC-C, MedQA, MBPP+, HumanEval+).
 
-=== BASELINE (23 sentences, first 12) ===
-- Methods such as StreamingLLM, H2 O, and Scissorhands show that selective retention or eviction of KV states can reduce memory usage while preserving generation quality in single-agent settings [25, 29, 16].
-- However, these methods target online cache management during token-by-token generation within a single agent.
-- MAS outperform single-agent baselines on complex tasks such as software engineering, mathematical reasoning, and deliberative evaluation [8, 5, 1, 14].
-- All of these target single-agent online inference, where compression interleaves with token generation rather than acting at an inter-agent boundary.
-- 4 Methodology We extend single-agent KV-cache eviction to multi-agent latent communication.
-- Building on a fourpart cache decomposition, we adapt single-agent eviction rules such as StreamingLLM and H2 O to the relay setting, and propose OBF to address the limitations of direct eviction.
-- Since |Mi | grows linearly with the Pi number of agents under full relay (|Mi | ∝ k=0 |KV(Yk )|), each agent compresses its prompt 3 Three-Part Decomposition in Single-Agent Inference Attention Sink Candidate Pool Local Window K ...
-- Top: single-agent inference uses three roles (sink, candidate pool, local window) and updates the cache incrementally under a rolling budget.
-- Three-Part Decomposition in Single-Agent Inference Under a per-agent budget that retains a ratio ρ ∈ (0, 1] of the prompt positions, our goal is to design Φ that maximizes downstream task accuracy at any given ρ.
-- 4.2 From Single-Agent KV-Cache Eviction to Multi-Agent Cache Decomposition Candidate Pool ...
-- 4.3 Eviction Baselines in LatentMAS (LMAS) C We adapt standard KV-cache eviction rules to LMAS by compressing only the current agent’s local prompt states P, while the current reasoning states G and the inherited memory Mi−1 are forwarded unchanged.
-- We compare each OBF variant against its own eviction baseline at the same relay budget, H-OBF against H and L-OBF against L.
-
-=== ARCHITECTURE (39 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 39 sentences) ===
 - 1 Introduction Large language model (LLM) based multi-agent systems (MAS) rely on communication to coordinate reasoning, critique intermediate outputs, and refine final decisions.
 - Early multi-agent frameworks use natural language as the communication medium, where agents exchange explicit messages under predefined roles or protocols [13, 8, 2].
 - • We give, to our knowledge, the first adaptation of KV-cache eviction to multi-agent latent relay, together with an explicit role decomposition of the cache that makes the eviction operator interpretable.
@@ -91,7 +77,21 @@ Abstract | Introduction | Related Work | Methodology | Experiments | Setup | Met
 - We build on the official LatentMAS implementation [32] with Qwen34B [26] as the backbone, evaluating only the sequential multi-agent setting.
 - A layerwise variant that aggregates attention across heads within each layer before selection; all heads in a layer share the retained positions.
 
-=== ABLATION (22 sentences, first 12) ===
+=== BASELINE (first 12 of 23 sentences) ===
+- Methods such as StreamingLLM, H2 O, and Scissorhands show that selective retention or eviction of KV states can reduce memory usage while preserving generation quality in single-agent settings [25, 29, 16].
+- However, these methods target online cache management during token-by-token generation within a single agent.
+- MAS outperform single-agent baselines on complex tasks such as software engineering, mathematical reasoning, and deliberative evaluation [8, 5, 1, 14].
+- All of these target single-agent online inference, where compression interleaves with token generation rather than acting at an inter-agent boundary.
+- 4 Methodology We extend single-agent KV-cache eviction to multi-agent latent communication.
+- Building on a fourpart cache decomposition, we adapt single-agent eviction rules such as StreamingLLM and H2 O to the relay setting, and propose OBF to address the limitations of direct eviction.
+- Since |Mi | grows linearly with the Pi number of agents under full relay (|Mi | ∝ k=0 |KV(Yk )|), each agent compresses its prompt 3 Three-Part Decomposition in Single-Agent Inference Attention Sink Candidate Pool Local Window K ...
+- Top: single-agent inference uses three roles (sink, candidate pool, local window) and updates the cache incrementally under a rolling budget.
+- Three-Part Decomposition in Single-Agent Inference Under a per-agent budget that retains a ratio ρ ∈ (0, 1] of the prompt positions, our goal is to design Φ that maximizes downstream task accuracy at any given ρ.
+- 4.2 From Single-Agent KV-Cache Eviction to Multi-Agent Cache Decomposition Candidate Pool ...
+- 4.3 Eviction Baselines in LatentMAS (LMAS) C We adapt standard KV-cache eviction rules to LMAS by compressing only the current agent’s local prompt states P, while the current reasoning states G and the inherited memory Mi−1 are forwarded unchanged.
+- We compare each OBF variant against its own eviction baseline at the same relay budget, H-OBF against H and L-OBF against L.
+
+=== ABLATION (first 12 of 22 sentences) ===
 - We ablate each of the three design choices (projection, filtering, and scaling) in Appendix D.
 - A layerwise variant that aggregates attention across heads within each layer before selection; all heads in a layer share the retained positions.
 - LMAS-Sink has no H/L variant because it performs no position-wise selection.
@@ -105,7 +105,11 @@ Abstract | Introduction | Related Work | Methodology | Experiments | Setup | Met
 - OBF variants use fixed ranks pca rank = 4 for L-OBF and pca rank = 2 for H-OBF, chosen on Qwen3-4B before any Qwen3-8B or Qwen3-14B run.
 - We quote their numbers alongside the other benchmarks but treat their margins as inconclusive, and cross-benchmark averages are computed on the seven non-AIME benchmarks (or the five used in the compression and ablation sweeps).
 
-=== COST (129 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- Data are from Qwen3-4B (Table 1), Qwen3-8B (Table 3) and Qwen3-14B (Table 4); AIME24 and AIME25 (hollow markers in Figure 4) are excluded from the fit following Appendix A.5, leaving N = 21 non-AIME cells per selector.
+- Solid lines are OLS fits on the non-AIME cells at all three scales (N =21 per selector).
+
+=== COST (first 12 of 129 sentences) ===
 - Recent work such as LatentMAS transmits full key-value (KV) caches between agents but pays a high memory and communication cost.
 - The model produces a probability distribution over the vocabulary, but only one sampled token is transmitted, discarding all other plausible alternatives.
 - Relaying full KV caches consumes memory and bandwidth that grow with the number of agents, rounds, and prompt tokens.
@@ -118,7 +122,3 @@ Abstract | Introduction | Related Work | Methodology | Experiments | Setup | Met
 - In contrast, we compress at the relay step in a single block, removing multiple tokens at once.
 - First, it injects only the residual orthogonal to the retained span, avoiding double counting of information already accessible through retained tokens.
 - Second, it broadcasts a single low-rank correction to all retained values, rather than merging individual deleted tokens or appending compensation tokens.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- Data are from Qwen3-4B (Table 1), Qwen3-8B (Table 3) and Qwen3-14B (Table 4); AIME24 and AIME25 (hollow markers in Figure 4) are excluded from the fit following Appendix A.5, leaving N = 21 non-AIME cells per selector.
-- Solid lines are OLS fits on the non-AIME cells at all three scales (N =21 per selector).

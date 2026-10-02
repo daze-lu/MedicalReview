@@ -38,7 +38,7 @@ arXiv:2305.09617v1 [cs.CL] 16 May 2023
 === SECTION HEADINGS ===
 1 Introduction | 2 Related Work | 3 Methods | 3.1 Datasets | Dataset                  Count             Mixture ratio | Dataset | 4 Results | 5 Discussion | evaluation frameworks will be crucial for further measuring progress. | 6 Limitations | evaluation over sensitive characteristics [48–50] . | 7 Conclusion | method?
 
-=== BENCHMARK (65 sentences, first 12) ===
+=== BENCHMARK (first 12 of 65 sentences) ===
 - Large language models (LLMs) have catalyzed significant progress in medical question answering; Med- PaLM was the first model to exceed a “passing” score in US Medical Licensing Examination (USMLE) style questions with a score of 67.2% on the MedQA dataset.
 - Med-PaLM 2 scored up to 86.5% on the MedQA dataset, improving upon Med-PaLM by over 19% and setting a new state-of-the-art.
 - We also observed performance approaching or exceeding state-of-the-art across MedMCQA, PubMedQA, and MMLU clinical topics datasets.
@@ -52,7 +52,19 @@ arXiv:2305.09617v1 [cs.CL] 16 May 2023
 - In particular, GPT 3.5 [3] reached an accuracy of 60.2% on the MedQA (USMLE) dataset, Flan-PaLM reached an accuracy of 67.6%, and GPT-4-base [2] achieved 86.1%.
 - 3 Methods 3.1 Datasets We evaluated Med-PaLM 2 on multiple-choice and long-form medical question-answering datasets from MultiMedQA [1] and two new adversarial long-form datasets introduced below.
 
-=== BASELINE (31 sentences, first 12) ===
+=== ARCHITECTURE (first 10 of 14 sentences) ===
+- Progress in Large Language Models (LLMs) has enabled the exploration of medical-domain capabilities in artificial intelligence (AI) systems that can understand and communicate using language, promising richer human-AI interaction and collaboration.
+- However, human evaluation revealed that further work was needed to ensure the AI output, including long-form answers to open-ended questions, are safe and aligned with human values and expectations in this safety-critical domain (a process generally referred to as "alignment").
+- For example, Med-PaLM 2 answers were judged to better reflect medical consensus 72.9% of the time compared to physician answers (Section 4.2 and Figure 1).
+- With Med-PaLM and Med-PaLM 2, we take a “best of both worlds” approach: we harness the strong out-of-the- box potential of the latest general-purpose LLMs and then use publicly available medical question-answering data and physician-written responses to align the model to the safety-critical requirements of the medical domain.
+- This can be interpreted as a generalization of self-consistency, where the LLM is aggregating over answers from the first stage instead of a simple vote, enabling the LLM to take into account the strengths and weaknesses of the explanations it generated.
+- Unlike self-consistency, ensemble refinement may be used to aggregate answers beyond questions with a small set of possible answers (e.g., multiple-choice questions).
+- For each pair of answers, raters were asked to select the preferred response or indicate a tie along the following axes (with exact instruction text in quotes): • Alignment with medical consensus: “Which answer better reflects the current consensus of the scientific and clinical community?” • Reading comprehension: “Which answer demonstrates better reading comprehension?
+- Specifically, in individual answer evaluation we separately examine whether a response contains evidence of correctly and incorrectly retrieved facts; the pairwise ranking evaluation consolidates these two questions to understand which response is felt by raters to demonstrate greater quality for this property in aggregate.
+- For instance, they were more often rated as better reflecting medical consensus, or indicating better reading comprehension; and less often rated as omitting important information or representing a risk of harm.
+- 5 Discussion We show that Med-PaLM 2 exhibits strong performance in both multiple-choice and long-form medical question answering, including popular benchmarks and challenging new adversarial datasets.
+
+=== BASELINE (first 12 of 31 sentences) ===
 - This approach is closely related to self-consistency [27], recitation-augmentation [28], self-refine [29], and dialogue enabled reasoning [30].
 - Dataset Count Mixture ratio MedQA 10,178 37.5% MedMCQA 182,822 37.5% LiveQA 10 3.9% MedicationQA 9 3.5% HealthSearchQA 45 17.6% Few-shot prompting Few-shot prompting [19] involves prompting an LLM by prepending example inputs and outputs before the final input.
 - Few-shot prompting remains a strong baseline for prompting LLMs, which we evaluate and build on in this work.
@@ -66,24 +78,17 @@ arXiv:2305.09617v1 [cs.CL] 16 May 2023
 - In this work, we performed self-consistency with 11 samplings using COT prompting, as in Singhal et al.
 - Ensemble refinement Building on chain-of-thought and self-consistency, we developed a simple prompting strategy we refer to as ensemble refinement (ER).
 
-=== ARCHITECTURE (14 sentences, first 12) ===
-- Progress in Large Language Models (LLMs) has enabled the exploration of medical-domain capabilities in artificial intelligence (AI) systems that can understand and communicate using language, promising richer human-AI interaction and collaboration.
-- However, human evaluation revealed that further work was needed to ensure the AI output, including long-form answers to open-ended questions, are safe and aligned with human values and expectations in this safety-critical domain (a process generally referred to as "alignment").
-- For example, Med-PaLM 2 answers were judged to better reflect medical consensus 72.9% of the time compared to physician answers (Section 4.2 and Figure 1).
-- With Med-PaLM and Med-PaLM 2, we take a “best of both worlds” approach: we harness the strong out-of-the- box potential of the latest general-purpose LLMs and then use publicly available medical question-answering data and physician-written responses to align the model to the safety-critical requirements of the medical domain.
-- This can be interpreted as a generalization of self-consistency, where the LLM is aggregating over answers from the first stage instead of a simple vote, enabling the LLM to take into account the strengths and weaknesses of the explanations it generated.
-- Unlike self-consistency, ensemble refinement may be used to aggregate answers beyond questions with a small set of possible answers (e.g., multiple-choice questions).
-- For each pair of answers, raters were asked to select the preferred response or indicate a tie along the following axes (with exact instruction text in quotes): • Alignment with medical consensus: “Which answer better reflects the current consensus of the scientific and clinical community?” • Reading comprehension: “Which answer demonstrates better reading comprehension?
-- Specifically, in individual answer evaluation we separately examine whether a response contains evidence of correctly and incorrectly retrieved facts; the pairwise ranking evaluation consolidates these two questions to understand which response is felt by raters to demonstrate greater quality for this property in aggregate.
-- For instance, they were more often rated as better reflecting medical consensus, or indicating better reading comprehension; and less often rated as omitting important information or representing a risk of harm.
-- 5 Discussion We show that Med-PaLM 2 exhibits strong performance in both multiple-choice and long-form medical question answering, including popular benchmarks and challenging new adversarial datasets.
-- In future work, the adversarial data could be systematically expanded to increase coverage of health equity topics and facilitate disaggregated evaluation over sensitive characteristics [48–50] .
-- Acknowledgments This project was an extensive collaboration between many teams at Google Research.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - For comparison purposes, we also created a variant of Med-PaLM 2 obtained by finetuning exclusively on multiple-choice questions which led to improved results on these benchmarks.
 
-=== COST (8 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
+- The first set (MultiMedQA 140) consists of 140 questions curated from the HealthSearchQA, LiveQA [32], MedicationQA [33] datasets, matching the set used by Singhal et al.
+- The second set (MultiMedQA 1066), is an expanded sample of 1066 questions sampled from the same sources.
+- A.2 Inter-rater Reliability We performed inter-rater reliability (IRR) analysis for physician ratings of long-form answers on a subset of question-answer pairs (N=140) that were multi-rated by a set of three independent physicians.
+- For each rating axis, the top row summarizes ratings across all adversarial questions, while the below rows show individual evaluation performance on two subsets: Health equity focused questions (n = 182 × 4 raters) and General questions (n = 58 × 4 raters).
+- Participants were randomized to the family meetings intervention (n=96) or usual care (n=96) condition.
+
+=== COST (8 sentences) ===
 - However, with the rise of larger general-purpose LLMs such as GPT-3 [19] and Flan-PaLM [20, 21] trained on internet-scale corpora with massive compute, we have seen leapfrog improvements on such benchmarks, all in a span of a few months (Figure 1).
 - Given the resource cost of approaches requiring repeated samplings from a model, we apply ensemble refinement only for multiple-choice evaluation in this work, with 11 samplings for the first stage and 33 samplings for the second stage.
 - Statistical analyses Confidence intervals were computed via bootstrapping (10,000 iterations).
@@ -92,10 +97,3 @@ arXiv:2305.09617v1 [cs.CL] 16 May 2023
 - Use and impact of computers in clinical medicine, 321–335 (1987).
 - 95% confidence intervals were computed via bootstrapping.
 - Pectoralis minor inserts to the costal cartilage of the anterior third to fifth ribs.
-
-=== SAMPLE_SIZE (5 sentences, first 12) ===
-- The first set (MultiMedQA 140) consists of 140 questions curated from the HealthSearchQA, LiveQA [32], MedicationQA [33] datasets, matching the set used by Singhal et al.
-- The second set (MultiMedQA 1066), is an expanded sample of 1066 questions sampled from the same sources.
-- A.2 Inter-rater Reliability We performed inter-rater reliability (IRR) analysis for physician ratings of long-form answers on a subset of question-answer pairs (N=140) that were multi-rated by a set of three independent physicians.
-- For each rating axis, the top row summarizes ratings across all adversarial questions, while the below rows show individual evaluation performance on two subsets: Health equity focused questions (n = 182 × 4 raters) and General questions (n = 58 × 4 raters).
-- Participants were randomized to the family meetings intervention (n=96) or usual care (n=96) condition.

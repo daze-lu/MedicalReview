@@ -58,13 +58,25 @@ Qwen2.5-Math-7B for training. (Left) T RA PO surpasses fully supe
 === SECTION HEADINGS ===
 Introduction | Related Work | Method | Experiment | Setup | Conclusion | Discussion and Limitations | Experiment Details | setup follows Table 2. | Data Size | data selected by Sentence-level Entropy, Self-certainty, and TraPO)
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - Building on this, T RA PO achieves remarkable data efficiency and strong generalization on six widely used mathematical reasoning benchmarks (AIME24/25, AMC, MATH-500, Minerva, and Olympiad) and three out-of-distribution tasks (ARC-c, GPQA-diamond, and MMLU-pro).
 - We use six widely used mathematical reasoning benchmarks (AIME24/25, AMC, MATH-500, Minerva, and Olympiad) and three out-of-distribution tasks (ARC-c, GPQA-diamond, and MMLU-pro) for evaluation, and Qwen2.5-Math-7B for training.
 - For out-of-distribution (OOD) generalization, we evaluate on ARC-c (Clark et al., 2018), GPQA-diamond (Rein et al., 2024) (GPQA∗ ), and MMLU-Pro (Wang et al., 2024b), covering open-domain reasoning, graduate-level science, and academic reasoning.
 - Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
 
-=== BASELINE (39 sentences, first 12) ===
+=== ARCHITECTURE (10 sentences) ===
+- Despite their promise, these unsupervised methods often fail to capture valid reasoning patterns and tend to reinforce incorrect consensus, leading to severe performance degradation in late training.
+- 𝑜#" consensus / entropy / for consistency self-certainty as the ground truth.
+- Reasoning Data Selection is a critical step in training LRMs, which can be broadly categorized into external and internal approaches.
+- Under this setting, the absence of golden answers j j necessitates the use of proxy rewards Ru (τi ) that estimate R(τi , yi ) based on the model’s confidence or consensus conf(·).
+- This creates a dangerous feedback loop: the policy becomes more confident in the wrong answer, leading to even stronger wrong consensus in subsequent iterations.
+- Since the reward j R(τi , yi ) of labeled data is independent of the model’s consensus, this training paradigm introduces a crucial distinction between correctness (alignment with ground truth) and self-consistency (internal agreement among outputs), thereby preventing the policy from reinforcing incorrect but internally consistent outputs.
+- These experiments highlight the critical role of intelligent denoising and selection strategies.
+- This underscores the critical importance of effective pseudo-supervision selection via trajectory matching in stabilizing the training process.
+- Understanding r1-zero-like training: A critical perspective.
+- B Discussion and Limitations First, our results demonstrate that semi-supervised training using 4K labeled data combined with 16K unlabeled data outperforms fully supervised training on 45K labeled data.
+
+=== BASELINE (first 12 of 39 sentences) ===
 - To alleviate this problem, recent work has explored unsupervised RLVR methods that derive rewards solely from the model’s internal consistency, such as through entropy and majority voting.
 - In this framework, rewards are computed based on intrinsic signals such as self-certainty (Zhao et al., 2025), entropy (Agarwal et al., 2025), or majority voting (Zuo et al., 2025), to encourage high-confidence and consistent outputs.
 - For example, when combined with 3K entropy-based unlabeled RLVR training, the 1K supervised baseline only improves 0.6% accuracy.
@@ -78,24 +90,12 @@ Introduction | Related Work | Method | Experiment | Setup | Conclusion | Discuss
 - 5 3.2 Progressive Trajectory Guidance for Bridging Labeled and Unlabeled Data Despite its promise, we show that a trivial baseline that simply combines supervised and unsupervised RLVR algorithms delivers only marginal benefits.
 - For example, when supplemented with 3K entropy-based unlabeled RLVR training, the 1K supervised baseline achieves merely a 0.6% accuracy improvement.
 
-=== ARCHITECTURE (10 sentences, first 12) ===
-- Despite their promise, these unsupervised methods often fail to capture valid reasoning patterns and tend to reinforce incorrect consensus, leading to severe performance degradation in late training.
-- 𝑜#" consensus / entropy / for consistency self-certainty as the ground truth.
-- Reasoning Data Selection is a critical step in training LRMs, which can be broadly categorized into external and internal approaches.
-- Under this setting, the absence of golden answers j j necessitates the use of proxy rewards Ru (τi ) that estimate R(τi , yi ) based on the model’s confidence or consensus conf(·).
-- This creates a dangerous feedback loop: the policy becomes more confident in the wrong answer, leading to even stronger wrong consensus in subsequent iterations.
-- Since the reward j R(τi , yi ) of labeled data is independent of the model’s consensus, this training paradigm introduces a crucial distinction between correctness (alignment with ground truth) and self-consistency (internal agreement among outputs), thereby preventing the policy from reinforcing incorrect but internally consistent outputs.
-- These experiments highlight the critical role of intelligent denoising and selection strategies.
-- This underscores the critical importance of effective pseudo-supervision selection via trajectory matching in stabilizing the training process.
-- Understanding r1-zero-like training: A critical perspective.
-- B Discussion and Limitations First, our results demonstrate that semi-supervised training using 4K labeled data combined with 16K unlabeled data outperforms fully supervised training on 45K labeled data.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - Compared to unsupervised variants, SS-RLVR effectively guides robust learning on unlabeled instances by using labeled data as a reliable anchor.
 - Besides, we remove the KL regularization by setting β = 0 and set the entropy coefficient to 0.01.
 - – Oat-Zero (Liu et al., 2025): training from Qwen2.5-Math-7B and rule-based reward, proposing to remove the standard deviation in GRPO advantage computation and token-level normalization in policy loss computation.
 
-=== COST (31 sentences, first 12) ===
+=== COST (first 12 of 31 sentences) ===
 - Reinforcement learning with verifiable rewards (RLVR) has proven effective in training large reasoning models (LRMs) by leveraging answer-verifiable signals to guide policy optimization, which, however, suffers from high annotation costs.
 - Rewards are computed based on verifiable rules: most commonly, whether the final answer in a response matches the ground-truth label.
 - prohibitively high annotation costs, making it difficult to generalize to specialized domains where groundtruth answers are scarce or expensive to obtain, such as medicine and finance (Wang et al., 2024b).

@@ -45,7 +45,7 @@ arXiv:2506.09513v3 [cs.CL] 9 Oct 2025
 === SECTION HEADINGS ===
 1. Introduction | 2. Related Work | Dataset | Dataset Composition                    Count | Evaluation | 5. Experiments | Dataset                             Samples       Avg. Score | 6. Conclusion | Limitations
 
-=== BENCHMARK (16 sentences, first 12) ===
+=== BENCHMARK (first 12 of 16 sentences) ===
 - Models trained on ReasonMed set a new benchmark: ReasonMed-7B surpasses the prior best sub-10B models by 4.17% and even exceeds LLaMA3.1-70B on PubMedQA by 4.60%.
 - We first aggregate approximately 195k questions (excluding test splits) from four benchmarks: MedQA (Jin et al., 2020), MMLU (Hendrycks et al., 2021), PubMedQA (Jin et al., 2019), and MedMCQA (Pal et al., 2022).
 - • We train the ReasonMed-7B on reasoning-augmented data, achieving 82.0% on PubMedQA, surpassing LLaMA3.1-70B by +4.6%.
@@ -59,21 +59,7 @@ arXiv:2506.09513v3 [cs.CL] 9 Oct 2025
 - On nine medical benchmarks—including MedQA, MedMCQA,(val), PubMedQA, and six MMLU medical sub- domains (Anatomy, Clinical Knowledge, College Biology, College Medicine, Medical Genetics, and Professional Medicine)—ReasonMed-14B attains an overall accuracy of 72.8%.
 - Pubmedqa: A dataset for biomedical research question answering.
 
-=== BASELINE (61 sentences, first 12) ===
-- Using ReasonMed, we investigate effective strategies for training medical reasoning models and find that integrating detailed CoT reasoning with concise answer summaries yields the most robust fine-tuning results.
-- Each entry provides detailed multi-step CoT reasoning alongside a concise answer summary, facilitating analysis of effective reasoning strategies in the medical domain.
-- Specifically, we compare fine-tuning methods, including traditional CoT, summary-based responses, and a hybrid CoT-summary approach.
-- We further demonstrate favorable scaling: a 14B model fine-tuned on ReasonMed surpasses competitive 14B/32B baselines and approaches 70B performance across 9 medical benchmarks.
-- (2) present the Multi-Agent System for generating and validating Complex CoT.
-- (3) outline strategy schemes (Easy/Medium/Difficult Pipeline) based on CoT validation counts.
-- Recent work demonstrates the effectiveness of chain-of-thought (CoT) prompting for medical QA (Wei et al., 2022; Liévin et al., 2023).
-- While Lingshu emphasizes unified modeling and evaluation, our work targets the creation of high-quality CoT datasets for medical QA through rigorous verification and staged optimization.
-- Distinct from prior work, our method evaluates language-model-generated CoT reasoning for both correctness and factual fidelity, while explicitly identifying errors to support targeted optimization.
-- Multi-Agent System for Complex CoT Generation We employ a multi-agent framework—comprising Qwen2.5-72B, HuatuoGPT-o1-70B, and DeepSeek-R1-Distill- Llama-70B—to generate 1.755 million reasoning paths.
-- Each model produces three CoT trajectories at different temperatures (0.7, 0.9, and 1.0).
-- (1) SFT (2) Verifier (5) Error Refiner Correct Qwen 2.5- COT 72B 1.
-
-=== ARCHITECTURE (52 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 52 sentences) ===
 - ReasonMed is built through a multi-agent generation, verification, and refinement process, in which an Error Refiner improves reasoning paths by correcting error-prone steps identified by a verifier.
 - ReasonMed: A 370K Multi-Agent Generated Dataset for Advancing Medical Reasoning Dataset scale plays a crucial role in enhancing model performance.
 - To this end, we adopt a large-scale, high-quality data generation paradigm using a multi-agent system (MAS).
@@ -87,14 +73,32 @@ arXiv:2506.09513v3 [cs.CL] 9 Oct 2025
 - Multi-agent frameworks further enhance reliability and interpretability by coordinating specialized medical reasoning agents (Zuo et al., 2025).
 - 3 ReasonMed: A 370K Multi-Agent Generated Dataset for Advancing Medical Reasoning 3.
 
-=== ABLATION (5 sentences, first 12) ===
+=== BASELINE (first 12 of 61 sentences) ===
+- Using ReasonMed, we investigate effective strategies for training medical reasoning models and find that integrating detailed CoT reasoning with concise answer summaries yields the most robust fine-tuning results.
+- Each entry provides detailed multi-step CoT reasoning alongside a concise answer summary, facilitating analysis of effective reasoning strategies in the medical domain.
+- Specifically, we compare fine-tuning methods, including traditional CoT, summary-based responses, and a hybrid CoT-summary approach.
+- We further demonstrate favorable scaling: a 14B model fine-tuned on ReasonMed surpasses competitive 14B/32B baselines and approaches 70B performance across 9 medical benchmarks.
+- (2) present the Multi-Agent System for generating and validating Complex CoT.
+- (3) outline strategy schemes (Easy/Medium/Difficult Pipeline) based on CoT validation counts.
+- Recent work demonstrates the effectiveness of chain-of-thought (CoT) prompting for medical QA (Wei et al., 2022; Liévin et al., 2023).
+- While Lingshu emphasizes unified modeling and evaluation, our work targets the creation of high-quality CoT datasets for medical QA through rigorous verification and staged optimization.
+- Distinct from prior work, our method evaluates language-model-generated CoT reasoning for both correctness and factual fidelity, while explicitly identifying errors to support targeted optimization.
+- Multi-Agent System for Complex CoT Generation We employ a multi-agent framework—comprising Qwen2.5-72B, HuatuoGPT-o1-70B, and DeepSeek-R1-Distill- Llama-70B—to generate 1.755 million reasoning paths.
+- Each model produces three CoT trajectories at different temperatures (0.7, 0.9, and 1.0).
+- (1) SFT (2) Verifier (5) Error Refiner Correct Qwen 2.5- COT 72B 1.
+
+=== ABLATION (5 sentences) ===
 - Multiscale Supervised Fine-Tuning To assess the impact of explicit reasoning supervision on a downstream medical QA task, we propose a multiscale fine-tuning strategy leveraging three variants of our high-quality dataset.
 - These variants are based on different granularities of reasoning, as outlined below: • CoT: A complex chain of thought consisting of six reasoning steps, • Response: A concise response generated by a Response Summarizer from the CoT, • Reason: A combination of the complex CoT and its corresponding summarized response.
 - We also train models with fewer epochs, including a variant trained for only one epoch, to assess performance differences and investigate the effect of fewer training steps.
 - Relative to HuatuoGPT-o1-7B (≈ 446 tokens), our CoTMed and ReasonMed variants demonstrate even more expansive chains of thought.
 - We have not conducted full 11 ReasonMed: A 370K Multi-Agent Generated Dataset for Advancing Medical Reasoning ablations for models above 14B (e.g., 32B/70B) under identical training recipes.
 
-=== COST (20 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- Dataset Quality Evaluation Medium Pipeline Validity Verification: To evaluate the effectiveness of the Medium Pipeline, we sample 1, 000 questions + CoT and use the Score Evaluator to assess the quality of answers both before and after applying the Medium Pipeline (GPT-4o-mini corrections).
+- For a fair comparison, we sample 1, 000 instances from each of these datasets and extend ReasonMed with an additional 3, 000 samples.
+
+=== COST (first 12 of 20 sentences) ===
 - To bridge this gap, we introduce ReasonMed, the largest medical reasoning dataset to date, comprising 370k high-quality examples distilled from 1.75 million initial reasoning paths generated by complementary LLMs and curated through a cost-efficient easy-medium-difficult (EMD) pipeline.
 - Whether the added computational cost of explicit reasoning outweighs its benefits over efficient summarization in medical QA systems remains an open question.
 - Results show that the hybrid method achieves the best accuracy, while summary-only responses provide competitive results with lower computational cost, underscoring the value of strategy selection based on application needs.
@@ -107,7 +111,3 @@ arXiv:2506.09513v3 [cs.CL] 9 Oct 2025
 - Implementation, Cost, and Decoding Summary (see Appendix): For reproducibility and practical budgeting, we provide in the Appendix a consolidated set of implementation details.
 - 18 C Training and Inference Compute Profile 19 D Complete Training and Default Inference Hyperparameters 19 E Decoding Temperature Sweep (T ∈ [0, 1]) 19 F Selective EMD Pipeline vs.
 - Direct GPT–o1 Distillation: Cost Comparison 19 G Additional Experiments 20 H Example of model output 21 A.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- Dataset Quality Evaluation Medium Pipeline Validity Verification: To evaluate the effectiveness of the Medium Pipeline, we sample 1, 000 questions + CoT and use the Score Evaluator to assess the quality of answers both before and after applying the Medium Pipeline (GPT-4o-mini corrections).
-- For a fair comparison, we sample 1, 000 instances from each of these datasets and extend ReasonMed with an additional 3, 000 samples.

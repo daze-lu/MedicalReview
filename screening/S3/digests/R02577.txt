@@ -67,7 +67,7 @@ generate the LLM-T
 === SECTION HEADINGS ===
 Abstract | dataset, which contains outputs of 8 modern | Introduction | Related Work | method by either assigning weights (Yao et al., | framework outputs LLM-TOPLA model which can | Experiments | datasets, where we compare scores of each base | conclusion, however, this effect is minimized by | method as a baseline to our approach. | Method | methods of XSum, (Zhao et al., 2022) and (Liu et al., | dataset. Using the top 3 candidates, LLMBlender | Method-finetuned | Experiments on BBH and ARC | datasets, as shown in Table 7. Big-Bench Hard | datasets. | Ablation Studies | Conclusion | dataset serves as a valuable resource for evaluating | Limitations | evaluation. | Datasets and Solution Spaces. | Dataset
 
-=== BENCHMARK (13 sentences, first 12) ===
+=== BENCHMARK (first 12 of 13 sentences) ===
 - Extensive evaluation on four different benchmarks shows good performance gain over the best LLM ensemble methods: (i) In constrained solution set problems, LLMTOPLA outperforms the best-performing ensemble (Mixtral) by 2.2% in accuracy on MMLU and the best-performing LLM ensemble (MoreAgent) on GSM8k by 2.1%.
 - We extensively evaluate on multiple-choice, open-ended, and generative question benchmarks to show that the proposed LLM-TOPLA outperforms the best LLM ensemble methods on MMLU, GSM8k, SearchQA and XSum.
 - 7.1 Performance of LLM-TOPLA Table 2 shows experiments on MMLU and GSM8k datasets, where we compare scores of each base model in the pool with the ensemble learners TOPLA-Weighted and Summary.
@@ -81,7 +81,16 @@ Abstract | dataset, which contains outputs of 8 modern | Introduction | Related 
 - For y (1) , we use MMLU (Hendrycks et al., 2020) which contains MCQs covering 57 subjects from STEM to social sciences with varying difficulties and total 14,042 samples.
 - We use accuracy to evaluate MMLU and GSM8k datasets.
 
-=== BASELINE (13 sentences, first 12) ===
+=== ARCHITECTURE (7 sentences) ===
+- Recently, there has been a myriad of open-sourced models, aiming for improving generalizability in a subset of tasks e.g., question answering, code generation, multi-agent, and summarization, with smaller sizes (1b to 70b), and yet performing equally or better compared to larger sizes on that particular task (Zhao et al., 2023; Hassid et al., 2024; Mei et al., 2024; Hu et al., 2024).
+- Compared to math problems or multiple-choice problems, consensus-based approaches like weighted majority voting may do poorly for generative queries.
+- Another is to enhance the BLEU score-based answer combination method by either assigning weights (Yao et al., 2024) or by creating a debate environment (Wan et al., 2024).
+- We aggregate the probabilities of the tokens creating the whole choice to compute the probability of an answer.
+- This allows the ensemble learner to learn to make the correct choice even in the absence of consensus, instead of blindly relying on consensus voting algorithms, such as majority or plurality voting.
+- More Agents is the previous SOTA and it uses a majority voting consensus method to combine multiple pre-trained LLMs, therefore, there is no training time.
+- However, this aggregates the communication latency to the whole system.
+
+=== BASELINE (first 12 of 13 sentences) ===
 - In unsupervised methods, prompt engineering, exemplified by Chain of Thought (CoT) (Wang et al., 2022), generates multiple solution passes, with majority voting used to ensemble the final output.
 - The downside of majority voting is the definition of equality between divergent answers.
 - Compared to math problems or multiple-choice problems, consensus-based approaches like weighted majority voting may do poorly for generative queries.
@@ -95,21 +104,19 @@ Abstract | dataset, which contains outputs of 8 modern | Introduction | Related 
 - Challenging big-bench tasks and whether chain-of-thought can solve them.
 - Self-consistency improves chain of thought reasoning in language models.
 
-=== ARCHITECTURE (7 sentences, first 12) ===
-- Recently, there has been a myriad of open-sourced models, aiming for improving generalizability in a subset of tasks e.g., question answering, code generation, multi-agent, and summarization, with smaller sizes (1b to 70b), and yet performing equally or better compared to larger sizes on that particular task (Zhao et al., 2023; Hassid et al., 2024; Mei et al., 2024; Hu et al., 2024).
-- Compared to math problems or multiple-choice problems, consensus-based approaches like weighted majority voting may do poorly for generative queries.
-- Another is to enhance the BLEU score-based answer combination method by either assigning weights (Yao et al., 2024) or by creating a debate environment (Wan et al., 2024).
-- We aggregate the probabilities of the tokens creating the whole choice to compute the probability of an answer.
-- This allows the ensemble learner to learn to make the correct choice even in the absence of consensus, instead of blindly relying on consensus voting algorithms, such as majority or plurality voting.
-- More Agents is the previous SOTA and it uses a majority voting consensus method to combine multiple pre-trained LLMs, therefore, there is no training time.
-- However, this aggregates the communication latency to the whole system.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - 7.5 Ablation Studies To further observe the effect of the pruning and attention mechanisms, we execute two ablation studies in Figure 4.
 - We remove the contexts and performed closed-book prompting (see Appendix for examples and prompts).
 - In each task, we remove the outputs of each base LLM from the input sequence of the Seq2seq ensemble learner, Longformer-Encoder-Decoder model.
 
-=== COST (37 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
+- For N = 20, we need to compute the focal diversity score for all 1, 048, 555 candidate ensemble teams.
+- For a pool of N = 15 base models, we complete the focal diversity-based ensemble pruning in under a minute, achieving 5 orders of magnitude speed up (see Appendix C for further illustration and details).
+- For y (1) , we use MMLU (Hendrycks et al., 2020) which contains MCQs covering 57 subjects from STEM to social sciences with varying difficulties and total 14,042 samples.
+- We used only 20,000 samples from train dataset to train our models and all the test samples to measure performance.
+- We used only 40,000 samples from train dataset to train our models and all the test samples to measure performance.
+
+=== COST (first 12 of 37 sentences) ===
 - LLM-TOPLA: Efficient LLM Ensemble by Maximising Diversity Selim Furkan Tekin, Fatih Ilhan, Tiansheng Huang, Sihao Hu, Ling Liu Georgia Institute of Technology, USA {stekin6,filhan3,thuang374,shu335,ll72}@gatech.edu Abstract arXiv:2410.03953v1 [cs.CL] 4 Oct 2024 Combining large language models during training or at inference time has shown substantial performance gain over component LLMs.
 - Yet, the proposed ranking model requires pairwise comparison of models in the pool and the ensemble method has a limited context window with the high cost of training.
 - Alternatively, a distillation strategy is proposed in (Wan et al., 2024) by performing a token alignment on the probability distributions of the models.
@@ -122,10 +129,3 @@ Abstract | dataset, which contains outputs of 8 modern | Introduction | Related 
 - Generalizing the formulation for y (2) : Considering the size of the solution set for y (2) can be large, concatenating probabilities for each token is impractical, especially since an answer may comprise a long sequence of tokens.
 - Next, we compute the probability distribution for the final solution set generated by each model.
 - In response to these limitations, we implement sparse attention and global attention such that we can increase the context length up to 16396 tokens with 149 million parameters, and utilize a small training dataset.
-
-=== SAMPLE_SIZE (5 sentences, first 12) ===
-- For N = 20, we need to compute the focal diversity score for all 1, 048, 555 candidate ensemble teams.
-- For a pool of N = 15 base models, we complete the focal diversity-based ensemble pruning in under a minute, achieving 5 orders of magnitude speed up (see Appendix C for further illustration and details).
-- For y (1) , we use MMLU (Hendrycks et al., 2020) which contains MCQs covering 57 subjects from STEM to social sciences with varying difficulties and total 14,042 samples.
-- We used only 20,000 samples from train dataset to train our models and all the test samples to measure performance.
-- We used only 40,000 samples from train dataset to train our models and all the test samples to measure performance.

@@ -112,7 +112,7 @@ tasks; more recent diagnostic evaluations move closer to clinical
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Works | Dataset and Environment Construction | Data Sources | Evaluation Pipeline | Results and Discussions | Ablation Studies | Limitations and Future Work | Conclusion | Evaluation | Data generation system prompt (Doctor) | results. | Data generation system prompt (Patient) | ablation variants across the three benchmarks.
 
-=== BENCHMARK (10 sentences, first 12) ===
+=== BENCHMARK (10 sentences) ===
 - (b) On the OOD test set AgentClinic-MedQA [35], Our 8B agent matches much larger baselines on diagnosis accuracy.
 - Medical LLMs now show strong performance on knowledge-intensive benchmarks such as MedQA [17] and MedMCQA [29], and a growing line of medical specialists [34, 22, 36, 7] are trained for these tasks; more recent diagnostic evaluations move closer to clinical use by asking models to reason over complete clinical cases [45, 9, 13].
 - We use the MedQA subset of the benchmark since other subsets contain multimodal entries.
@@ -124,7 +124,18 @@ Abstract | Introduction | Related Works | Dataset and Environment Construction |
 - Medmcqa: A large-scale multi-subject multichoice dataset for medical domain question answering.
 - We sample 99 condition pairs from the Disease Ontology [4], restricted to DOID entries that match a diagnosis appearing in DDxPlus, PMC-Patients-v2, or AgentClinic-MedQA.
 
-=== BASELINE (19 sentences, first 12) ===
+=== ARCHITECTURE (9 sentences) ===
+- Benchmarks evaluate patient questioning [24, 35] or EHR tool-calling [16]; specialist agents are trained for conversational history-taking [40, 33] or for exam ordering [31].
+- Similarly, AgentClinic [35] proposes a multi-agent framework to assess LLM’s diagnosis performance in an environment allowing multi-modal information gathering.
+- 2.2 LLM-based Systems for Clinical Diagnosis Previous works in applying LLMs to conduct clinical diagnosis can be broadly split into two categories: multi-agent systems and finetuned expert models.
+- Methods involving multi-agent systems typically assign different roles to a set of LLMs and design a workflow to orchestrate the diagnosis process.
+- MAI-DxO [28] uses five LLMs to each role-play a step in the workflow (e.g.
+- In reality, this can be false especially for patients with critical conditions, whose symptoms and ground truth disease can progress over time.
+- Mdagents: An adaptive collaboration of llms for medical decision-making, 2024.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning, 2024.
+- You should role-play as a real patient would behave during a medical consultation.
+
+=== BASELINE (first 12 of 19 sentences) ===
 - (a) Tool-augmented diagnostic reasoning enables correct diagnoses where conversation-only baselines fail.
 - (b) On the OOD test set AgentClinic-MedQA [35], Our 8B agent matches much larger baselines on diagnosis accuracy.
 - Three properties of clinical practice consequently remain absent from the training signal of any single agent.
@@ -138,18 +149,7 @@ Abstract | Introduction | Related Works | Dataset and Environment Construction |
 - We use default hyperparameters for baseline models, and all the thinking models are evaluated with thinking mode turned on.
 - To ensure a fair comparison with baseline models, noise is not included in the test sets.
 
-=== ARCHITECTURE (9 sentences, first 12) ===
-- Benchmarks evaluate patient questioning [24, 35] or EHR tool-calling [16]; specialist agents are trained for conversational history-taking [40, 33] or for exam ordering [31].
-- Similarly, AgentClinic [35] proposes a multi-agent framework to assess LLM’s diagnosis performance in an environment allowing multi-modal information gathering.
-- 2.2 LLM-based Systems for Clinical Diagnosis Previous works in applying LLMs to conduct clinical diagnosis can be broadly split into two categories: multi-agent systems and finetuned expert models.
-- Methods involving multi-agent systems typically assign different roles to a set of LLMs and design a workflow to orchestrate the diagnosis process.
-- MAI-DxO [28] uses five LLMs to each role-play a step in the workflow (e.g.
-- In reality, this can be false especially for patients with critical conditions, whose symptoms and ground truth disease can progress over time.
-- Mdagents: An adaptive collaboration of llms for medical decision-making, 2024.
-- Medagents: Large language models as collaborators for zero-shot medical reasoning, 2024.
-- You should role-play as a real patient would behave during a medical consultation.
-
-=== ABLATION (14 sentences, first 12) ===
+=== ABLATION (first 12 of 14 sentences) ===
 - Through extensive experiments and ablation studies, we demonstrate that MedExAgent achieves diagnostic performance comparable to larger models while maintaining cost-efficient examination strategies.
 - We evaluate all models on the original (unperturbed) test sets and we analyze the effect of noise injection separately via training-time ablations in Section 6.2.
 - 7 (5) Table 2: Ablation study on training data, training stages, and reward design.
@@ -163,7 +163,13 @@ Abstract | Introduction | Related Works | Dataset and Environment Construction |
 - Noise injection probabilities (pconv , pexam ) = (0.3, 0.1) were chosen heuristically without tuning; the contribution of noise injection at these levels is validated by the ablation in Table 2.
 - D Additional Experiment Result Tables Table 10 reports 95% percentile-bootstrap confidence intervals (B = 10,000) for all models and ablation variants across the three benchmarks.
 
-=== COST (40 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
+- AgentClinic-MedQA contains 201 cases grounded in the USMLE questions from the MedQA dataset.
+- We sample a total of 5,000 samples for SFT, 20,000 for RL, and 2,000 for test set, each evenly distributed between DDxPlus and PMC-Patients-v2.
+- We use 1000 samples each for DDxPlus and PMC-Patients-v2, and all (201) samples for AgentClinic-MedQA.
+- From the matched terms we deterministically draw three uniform buckets with 33 samples each: • Synonym: Ground truth is test-set diagnosis; prediction is a DOID EXACT synonym.
+
+=== COST (first 12 of 40 sentences) ===
 - Through extensive experiments and ablation studies, we demonstrate that MedExAgent achieves diagnostic performance comparable to larger models while maintaining cost-efficient examination strategies.
 - And it is costly: Exams range from a routine blood draw to an invasive biopsy, with corresponding differences in financial cost [26, 15] and patient discomfort that clinicians weigh against expected diagnostic yield [25].
 - Third, the cost of investigation is rarely part of the objective.
@@ -176,9 +182,3 @@ Abstract | Introduction | Related Works | Dataset and Environment Construction |
 - A training recipe that combines supervised fine-tuning on Calgary–Cambridge-structured doctor–patient conversations with reinforcement learning against a composite reward over diagnostic accuracy, tool-call quality, and per-exam cost.
 - An open 8B model showing that a small specialist trained in this environment matches or exceeds much larger baselines on diagnostic accuracy while maintaining cost-efficient examination strategies.
 - planning, hypothesis generation, cost management).
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- AgentClinic-MedQA contains 201 cases grounded in the USMLE questions from the MedQA dataset.
-- We sample a total of 5,000 samples for SFT, 20,000 for RL, and 2,000 for test set, each evenly distributed between DDxPlus and PMC-Patients-v2.
-- We use 1000 samples each for DDxPlus and PMC-Patients-v2, and all (201) samples for AgentClinic-MedQA.
-- From the matched terms we deterministically draw three uniform buckets with 33 samples each: • Synonym: Ground truth is test-set diagnosis; prediction is a DOID EXACT synonym.

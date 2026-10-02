@@ -31,7 +31,7 @@ arXiv:2505.16648v1 [cs.CL] 22 May 2025
 === SECTION HEADINGS ===
 approach does not incorporate the LLMs reasoning.
 
-=== BENCHMARK (7 sentences, first 12) ===
+=== BENCHMARK (7 sentences) ===
 - They enable “abstention”, where an LLM, after interacting with other TABLE I: Sample Size of USMLE Sub-dataset LLMs, should abstain from answering a question incorrectly.
 - USMLE Sample Questions In the cooperation setting, a “judge” LLM will compare Step 1 Step 2 Step 3 feedback from other LLMs to determine if a particular LLM Number of questions 87 100 118 should abstain from answering.
 - They conceptualize LLM agents as having Unlike the actual USMLE exam, the sample exams only the traits of either being “easy-going” or “overconfident” comprise multiple-choice questions, providing a comprehen- and craft prompts to enable these traits.
@@ -40,21 +40,7 @@ approach does not incorporate the LLMs reasoning.
 - C ONCLUSION Medical Licensing Examination (USMLE)?
 - Miles, “Multivariable Design or: How I learned to start worrying about prompt analysis of factors associated with USMLE scores across U.S.
 
-=== BASELINE (41 sentences, first 12) ===
-- These two LLMs debate on every possible choice option Algorithm 1 Zero-shot Chain-of-Thought with Self- of a multiple-choice question, and their debate transcript Consistency (ZS-CoT-SC) is subsequently examined by a third-party “judge” LLM to Require: a question q, an LLM ϕ, a repeat number n, a decide the final answer.
-- 1: for i ∈ {1, n} do ▷ Apply self-consistency In the domain of medical QA, Yang et al.
-- associated with the majority vote The highlighted studies propose and evaluate various forms 7: ŝq,ϕ = ψ(Tsummary (r̂q,ϕ )) ▷ Summarize the list of of multi-LLM collaboration, using differing mechanisms.
-- While some of the collaboration 8: return Rq,ϕ = (ŷq,ϕ , ŝq,ϕ ) mechanisms involve debate or exchanging opinions on a question, they may not use the chain-of-thought [19], [20] ap- proach to obtain the LLM reasoning for the generated answer, Algorithm 2 Collaboration Procedure which has been demonstrated to improve model performance.
-- 5: Rq,ϕ = ZS-COT-SC(q + T ransq , ϕ, ψ) This exam contains three steps that assess medical profession- ▷ Re-apply Algorithm 1 with a different prompt als’ foundational knowledge across medical science, clinical Treasoning review medicine, biomedical science and other domain skills [21].
-- Iterative Collaboration Framework (ICF) generated from the preceding ZS-CoT-SC step.
-- This co-produced consists of two parts: Zero-shot Chain-of-Thought with Self- transcript allows the entire team share expansive reasoning consistency (ZS-CoT-SC) and Collaboration Loop.
-- 1) Zero-shot Chain-of-Thought with Self-consistency (ZS- Then ZS-CoT-SC is reused to have each base model re- CoT-SC): At the first step of ICF, we apply self-consistency viewed each disagreed question and the corresponding tran- decoding strategy and zero-shot chain-of-thought prompting script.
-- Unlike using two sequential prompts Treasoning and [20] (ZS-CoT) to LLM inference.
-- We define this process as Tanswer in the initial ZS-CoT-SC, we use a single prompt “Zero-shot Chain-of-Thought with Self-Consistency (ZS-CoT- template Treasoning review (Fig.
-- 2) for ZS-CoT-SC to guide SC)” (Fig.1 a.).
-- During this process, ZS-CoT [20] update the Qdis and re-calculate new consensus percentage is utilized to first elicit a step-wise reasoning with prompt P con (i.e., line 8).
-
-=== ARCHITECTURE (57 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 57 sentences) ===
 - Collaboration among Multiple Large Language Models for Medical Question Answering 1st Kexin Shang 2nd Chia-Hsuan Chang 3rd Christopher C.
 - Our results validate that this process of collaboration insufficient effort made towards summoning up a synergic effect from multiple LLMs’ expertise and background.
 - In this study, efficiently mitigate the disagreement among LLMs as well as we propose a multi-LLM collaboration framework tailored on leading to individual and overall improved performance in the a medical multiple-choice questions dataset.
@@ -68,14 +54,28 @@ approach does not incorporate the LLMs reasoning.
 - Since all LLMs used in this study “debate” and “reflection” and evaluate different collaborative are text-only models, we follow the data processing pro- strategies by simulating a “machine society” comprising dif- posed in the previous work [12] to filter out questions with ferent LLM agents and permuting the two thinking patterns.
 - [17] propose “CounterFactual Multi-Agent De- patient records or pictures.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 41 sentences) ===
+- These two LLMs debate on every possible choice option Algorithm 1 Zero-shot Chain-of-Thought with Self- of a multiple-choice question, and their debate transcript Consistency (ZS-CoT-SC) is subsequently examined by a third-party “judge” LLM to Require: a question q, an LLM ϕ, a repeat number n, a decide the final answer.
+- 1: for i ∈ {1, n} do ▷ Apply self-consistency In the domain of medical QA, Yang et al.
+- associated with the majority vote The highlighted studies propose and evaluate various forms 7: ŝq,ϕ = ψ(Tsummary (r̂q,ϕ )) ▷ Summarize the list of of multi-LLM collaboration, using differing mechanisms.
+- While some of the collaboration 8: return Rq,ϕ = (ŷq,ϕ , ŝq,ϕ ) mechanisms involve debate or exchanging opinions on a question, they may not use the chain-of-thought [19], [20] ap- proach to obtain the LLM reasoning for the generated answer, Algorithm 2 Collaboration Procedure which has been demonstrated to improve model performance.
+- 5: Rq,ϕ = ZS-COT-SC(q + T ransq , ϕ, ψ) This exam contains three steps that assess medical profession- ▷ Re-apply Algorithm 1 with a different prompt als’ foundational knowledge across medical science, clinical Treasoning review medicine, biomedical science and other domain skills [21].
+- Iterative Collaboration Framework (ICF) generated from the preceding ZS-CoT-SC step.
+- This co-produced consists of two parts: Zero-shot Chain-of-Thought with Self- transcript allows the entire team share expansive reasoning consistency (ZS-CoT-SC) and Collaboration Loop.
+- 1) Zero-shot Chain-of-Thought with Self-consistency (ZS- Then ZS-CoT-SC is reused to have each base model re- CoT-SC): At the first step of ICF, we apply self-consistency viewed each disagreed question and the corresponding tran- decoding strategy and zero-shot chain-of-thought prompting script.
+- Unlike using two sequential prompts Treasoning and [20] (ZS-CoT) to LLM inference.
+- We define this process as Tanswer in the initial ZS-CoT-SC, we use a single prompt “Zero-shot Chain-of-Thought with Self-Consistency (ZS-CoT- template Treasoning review (Fig.
+- 2) for ZS-CoT-SC to guide SC)” (Fig.1 a.).
+- During this process, ZS-CoT [20] update the Qdis and re-calculate new consensus percentage is utilized to first elicit a step-wise reasoning with prompt P con (i.e., line 8).
+
+=== ABLATION (1 sentences) ===
 - Accuracy of Med42, ClinCamel, and Mixtral W/O support (S − ) 45.33 12.99 42.24 Taking the accuracy of ZS-CoT-SC as baseline, we ob- W/ support (S + ) 68.10 52.11 69.90 serve every LLM has gained solid improvement after going Confidence 0.57 0.33 0.56 through two collaboration loops (Table III).
 
-=== COST (3 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- q ∈ Q, we use a base LLM ϕ to generate n = 10 responses As an LLM’s new answer might be or not be the same, we (i.e., line 1 - line 3).
+- The highlighted part is a integrated context of the majority vote and n = 10 A generated reasonings from one LLM participant in ICF.
+
+=== COST (3 sentences) ===
 - In addition to demonstrating strong performance On the top of this classification scheme, we denote the in multilingual understanding tasks, Mixtral has a 10240-token consensus rate P con across all LLMs as: long context window, which makes it an ideal LLM to retrieve and summarize information.
 - We utilize the Spearman’s rank correlation [30] (a) ZS-CoT-SC to compute a rank-based correlation coefficient rs between Average Majority Vote Count accuracy improvement and confidence and obtain rs = −0.5.
 - With fewer tokens and sim- when working solely, but this trend vanished after two pler workflow to jointly predict each medical QA question, rounds of collaboration.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- q ∈ Q, we use a base LLM ϕ to generate n = 10 responses As an LLM’s new answer might be or not be the same, we (i.e., line 1 - line 3).
-- The highlighted part is a integrated context of the majority vote and n = 10 A generated reasonings from one LLM participant in ICF.

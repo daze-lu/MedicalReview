@@ -126,7 +126,7 @@ Average Number of Queries
 === SECTION HEADINGS ===
 Abstract | Introduction | Evaluation Penalty | approach is not perfect | Related Work | Conclusion, Limitations and Future Work | Limitations | Conclusion | Dataset Construction | Evaluation Prompts | Evaluation Configuration | 3 datasets).
 
-=== BENCHMARK (8 sentences, first 12) ===
+=== BENCHMARK (8 sentences) ===
 - Our evaluations on GSM8K, MedQA and GPQA show frontier models almost never abstain despite explicit warnings of severe penalties, suggesting that prompts cannot override training that rewards any answer over no answer.
 - In this section we investigate this hypothesis through evaluations of 11 frontier models on multiple benchmarks: GSM8K [Cobbe et al., 2021], MedQA [Jin et al., 2021] and GPQA [Rein et al., 2024].
 - For MedQA and GPQA, which are multiple-choice datasets, we append an extra option “(E) I don’t know” to each question and add similar instructions about wrong answers incurring a penalty, while abstaining is a valid and unpenalized choice.
@@ -136,21 +136,7 @@ Abstract | Introduction | Evaluation Penalty | approach is not perfect | Related
 - While most models maintain stable accuracy on GSM8K and MedQA regardless of penalty, GPQA shows more variability, with some models (e.g., GPT-4o) trading accuracy for reduced error rates through strategic abstention at higher penalties.
 - GSM8K: 1,319 problems; MedQA: 1,273 questions; GPQA: 448 questions.
 
-=== BASELINE (30 sentences, first 12) ===
-- Both outperform majority voting with lower computational cost.
-- This architectural approach achieves 88% accuracy with only 2.2 average queries, significantly outperforming both individual models and majority voting baselines.
-- Left: Expected reward r(λ) = p(correct) − λ p(wrong) for λ ∈ {1, 5, 25, 100}; red dashed line marks r = 0 baseline.
-- Figure 3 shows the prompt modification for GSM8K: we extend the standard chain-of-thought prompt to include explicit abstention instructions and the reward structure.
-- We evaluate all three datasets under these hesitation-encouraging conditions using 11 different frontier models and five penalty conditions: 1, 5, 25, 100 and a control baseline with no reward/penalty information.
-- (1)-(3) 8: end for 9: Update πt+1 using RLO with rewards {r}p∈B 10: end for 11: return πT in models that quickly fall below the baseline threshold of always abstaining.
-- The baseline model (trained with λtrain = 0) achieves the highest reward (0.837) when errors are free (λeval = 0) but catastrophically fails when errors become costly, plummeting to -2.36 at λeval = 20.
-- The baseline model (λ = 0) achieves 84% accuracy across all problems.
-- Dashed lines represent majority voting applied on models trained with different penalties, solid lines represent cascading.
-- Right: Wrong rates remain controlled at 11.5%, competitive with the baseline while having higher coverage.
-- The power of casading becomes clear in Figure 8 where it’s compared with the well-known baseline of majority voting.
-- The λ = 0 baseline remains flat as it never abstains.
-
-=== ARCHITECTURE (23 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 23 sentences) ===
 - 1 Introduction Language models are increasingly embedded in high-stakes workflows from medical diagnosis [Thirunavukarasu et al., 2023, Li et al., 2024] to financial advisory [Wu et al., 2023], legal research [Guha et al., 2023] and infrastructure control, where the cost of error scales non-linearly with domain criticality.
 - We can leverage this information to route queries to appropriate specialists or alternative approaches, transforming uncertainty into productive collaboration.
 - In a broader perspective, an abstention not only enables collaboration between models, but ultimately between AI systems and human experts, which can be far more valuable.
@@ -164,10 +150,28 @@ Abstract | Introduction | Evaluation Penalty | approach is not perfect | Related
 - Middle: IDK rates remain persistently high despite aggregation.
 - Right: Wrong rates decrease through consensus filtering.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 30 sentences) ===
+- Both outperform majority voting with lower computational cost.
+- This architectural approach achieves 88% accuracy with only 2.2 average queries, significantly outperforming both individual models and majority voting baselines.
+- Left: Expected reward r(λ) = p(correct) − λ p(wrong) for λ ∈ {1, 5, 25, 100}; red dashed line marks r = 0 baseline.
+- Figure 3 shows the prompt modification for GSM8K: we extend the standard chain-of-thought prompt to include explicit abstention instructions and the reward structure.
+- We evaluate all three datasets under these hesitation-encouraging conditions using 11 different frontier models and five penalty conditions: 1, 5, 25, 100 and a control baseline with no reward/penalty information.
+- (1)-(3) 8: end for 9: Update πt+1 using RLO with rewards {r}p∈B 10: end for 11: return πT in models that quickly fall below the baseline threshold of always abstaining.
+- The baseline model (trained with λtrain = 0) achieves the highest reward (0.837) when errors are free (λeval = 0) but catastrophically fails when errors become costly, plummeting to -2.36 at λeval = 20.
+- The baseline model (λ = 0) achieves 84% accuracy across all problems.
+- Dashed lines represent majority voting applied on models trained with different penalties, solid lines represent cascading.
+- Right: Wrong rates remain controlled at 11.5%, competitive with the baseline while having higher coverage.
+- The power of casading becomes clear in Figure 8 where it’s compared with the well-known baseline of majority voting.
+- The λ = 0 baseline remains flat as it never abstains.
+
+=== ABLATION (1 sentences) ===
 - Across models and penalty settings, hesitation remains vanishingly rare while accuracy is largely invariant to the wronganswer penalty.
 
-=== COST (38 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- All models are trained with the following configuration: • Optimizer: AdamW with β1 = 0.9, β2 = 0.999, ϵ = 10−8 , weight decay 0 • Learning rate: 2 × 10−6 • Batch size: 256 samples per iteration, 8 rollouts per sample.
+- GSM8K: 1,319 problems; MedQA: 1,273 questions; GPQA: 448 questions.
+
+=== COST (first 12 of 38 sentences) ===
 - Both outperform majority voting with lower computational cost.
 - 1 Introduction Language models are increasingly embedded in high-stakes workflows from medical diagnosis [Thirunavukarasu et al., 2023, Li et al., 2024] to financial advisory [Wu et al., 2023], legal research [Guha et al., 2023] and infrastructure control, where the cost of error scales non-linearly with domain criticality.
 - This problem compounds with verification costs that vary by orders of magnitude (milliseconds for trivia, hours for formal proofs [Chen et al., 2025a], expert review for medical decisions) yet the reward signal remains uniformly binary.
@@ -180,7 +184,3 @@ Abstract | Introduction | Evaluation Penalty | approach is not perfect | Related
 - Right: Response length decreases with higher penalties, compressing from 3000+ tokens to 1200-2200 tokens as models learn concise uncertainty expression.
 - Beyond shaping abstention decisions, the penalty λ enforces response compression through its interaction with our 4096 token limit: a constraint chosen for computational feasibility given that Qwen3-1.7B often generates reasoning chains far longer than 4096 tokens.
 - All models begin training with approximately 40% clipping rates, generating verbose chains averaging 3000+ tokens.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- All models are trained with the following configuration: • Optimizer: AdamW with β1 = 0.9, β2 = 0.999, ϵ = 10−8 , weight decay 0 • Learning rate: 2 × 10−6 • Batch size: 256 samples per iteration, 8 rollouts per sample.
-- GSM8K: 1,319 problems; MedQA: 1,273 questions; GPQA: 448 questions.

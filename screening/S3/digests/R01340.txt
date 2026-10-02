@@ -58,12 +58,7 @@ patient conditions evolve during
 === SECTION HEADINGS ===
 Introduction | Methodology | Evaluation | Evaluation Methodology | Results | Evaluation Limitations | Discussion | Limitations and Future Work | Conclusion
 
-=== BASELINE (3 sentences, first 12) ===
-- GPT-4 approaches resident physician-level performance on triage vignettes [11], while chainof-thought prompting, few-shot learning and retrieval augmented generation improve reliability [7, 12, 18].
-- Medagents: Large language models as collaborators for zero-shot medical reasoning.
-- Configuration ω ε ϑ Accuracy (%) Undertriage Baseline Vital-heavy Symptom-heavy Guideline-heavy Balanced 0.50 0.60 0.25 0.25 0.33 0.30 0.25 0.60 0.25 0.33 0.20 0.15 0.15 0.50 0.34 80.00 81.67 78.33 80.00 78.33 0 0 0 0 0 3.34 pp 0 Variation range Note: Accuracy = Phase 2 exact-match ESI classification.
-
-=== ARCHITECTURE (53 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 53 sentences) ===
 - We present ED-Triage-Agent (ETA), a multi-agent AI framework designed to augment clinical decision-making in Emergency Severity Index (ESI) classification through human-AI collaboration.
 - The system operates in two phases: (1) autonomous patient intake via a conversational agent that collects structured symptom histories and (2) collaborative acuity assessment in which specialized agents prioritize patients for vital sign collection and generate ESI classifications with explicit clinical reasoning.
 - This work proposes a model for deploying multi-agent AI systems in time-critical clinical environments where explainability and human oversight are essential.
@@ -77,12 +72,24 @@ Introduction | Methodology | Evaluation | Evaluation Methodology | Results | Eva
 - Unlike monolithic AI systems, multi-agent frameworks decompose complex workflows into specialized, collaborative components that mirror clinical team function.
 - This enables transparent reasoning through explicit agent deliberation, preserves human oversight at critical decision points, and naturally accommodates distributed, sequential decision making.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (3 sentences) ===
+- GPT-4 approaches resident physician-level performance on triage vignettes [11], while chainof-thought prompting, few-shot learning and retrieval augmented generation improve reliability [7, 12, 18].
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- Configuration ω ε ϑ Accuracy (%) Undertriage Baseline Vital-heavy Symptom-heavy Guideline-heavy Balanced 0.50 0.60 0.25 0.25 0.33 0.30 0.25 0.60 0.25 0.33 0.20 0.15 0.15 0.50 0.34 80.00 81.67 78.33 80.00 78.33 0 0 0 0 0 3.34 pp 0 Variation range Note: Accuracy = Phase 2 exact-match ESI classification.
+
+=== ABLATION (3 sentences) ===
 - For the patient-facing conversational agent (IIA), we utilize GPT-4.1-nano, the most lightweight variant optimized for lowlatency responses essential for natural patient interaction.
 - Exact-match accuracy varied by only 3.34 percentage points, while high-acuity sensitivity remained invariant at 92.31% across all configurations.
 - High-acuity sensitivity was invariant at 92.31%.
 
-=== COST (17 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
+- The first 30 cases serve as practice cases designed for initial ESI training and familiarization with the decision algorithm.
+- The second 30 cases function as competency assessment cases intended to evaluate clinician proficiency after training completion.
+- Given the limited sample size (n = 60), all performance metrics were estimated using non-parametric bootstrap resampling at the case level.
+- From a clinical safety perspective, the system demonstrated excellent safety profile with 0.00% (95% CI: 0.00%-0.00%) undertriage rate (no cases misclassified ↓ 2 levels below ground truth) and minimal 1.67% (95% CI: 0.00%-3.33%) overtriage rate (1/60 cases ↓ 2 levels above).
+- ESI-5 demonstrated lower accuracy (63.64% (95% CI: 36.36%-90.91%)), with 4/11 cases over-triaged to ESI-4, likely reflecting conservative system bias toward predicting resource utilization in ambiguous non-urgent presentations.
+
+=== COST (first 12 of 17 sentences) ===
 - Unlike monolithic models, multi-agent architectures enable separation of concerns, specialized agent optimization for distinct subtasks, modular extensibility through agent addition, and concurrent execution for reduced latency [20].
 - Additionally, multi-round deliberation architectures incur substantial computational costs through numerous API calls, increasing latency and operational expenses for time-critical applications.
 - This deterministic orchestration pattern offers advantages over debate based architectures such as predictable workflow execution aligned with clinical stages, reduced latency through sequential processing rather than iterative deliberation, and clear accountability with traceable agent contributions.
@@ -95,10 +102,3 @@ Introduction | Methodology | Evaluation | Evaluation Methodology | Results | Eva
 - We generated 1000 bootstrap samples by sampling with replacement from the original case set and recomputed all evaluation metrics for each sample.
 - This near-zero error rate for clinically dangerous misclassifications, combined with conservative bias favoring overtriage, aligns with clinical practice where the cost of missing critical cases far exceeds unnecessary resource utilization.
 - Mean end-to-end latency of 48.95 seconds comprises 36.14 seconds for Phase 1 (pre-vital assessment) and 13.70 seconds for Phase 2 (post-vital classification).
-
-=== SAMPLE_SIZE (5 sentences, first 12) ===
-- The first 30 cases serve as practice cases designed for initial ESI training and familiarization with the decision algorithm.
-- The second 30 cases function as competency assessment cases intended to evaluate clinician proficiency after training completion.
-- Given the limited sample size (n = 60), all performance metrics were estimated using non-parametric bootstrap resampling at the case level.
-- From a clinical safety perspective, the system demonstrated excellent safety profile with 0.00% (95% CI: 0.00%-0.00%) undertriage rate (no cases misclassified ↓ 2 levels below ground truth) and minimal 1.67% (95% CI: 0.00%-3.33%) overtriage rate (1/60 cases ↓ 2 levels above).
-- ESI-5 demonstrated lower accuracy (63.64% (95% CI: 36.36%-90.91%)), with 4/11 cases over-triaged to ESI-4, likely reflecting conservative system bias toward predicting resource utilization in ambiguous non-urgent presentations.

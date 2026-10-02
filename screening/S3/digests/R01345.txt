@@ -60,7 +60,7 @@ such as Med-PRM [23], provide a clinically aligned signal by evalu
 === SECTION HEADINGS ===
 Introduction | Experiment Settings | Ablation Study | Conclusion
 
-=== BENCHMARK (11 sentences, first 12) ===
+=== BENCHMARK (11 sentences) ===
 - We evaluate medical reasoning and diagnostic capability on four representative benchmarks: 1) MedQA.
 - Professional-level multiple-choice questions sourced from the USMLE, requiring multi-step clinical reasoning.
 - Medical categories from MMLU in a standardized multiple-choice format.
@@ -73,21 +73,7 @@ Introduction | Experiment Settings | Ablation Study | Conclusion
 - As shown in Table 2, comparing TTRL (69.84% on MedQA) against MAPLE (BoM) (73.02%), incorporating MedPRM-guided reward during test-time optimization yields consistent improvements across all benchmarks, confirming that process-level medical reward is essential.
 - MAPLE achieves state-of-the-art performance among 8B models, outperforming its Llama3.1 backbone, reasoning-distilled and PRM-only baselines, and even surpassing QwQ (32B) on DDXPlus and MMLUMed despite being 4× smaller in parameter scale.
 
-=== BASELINE (13 sentences, first 12) ===
-- However, standard TTRL often relies on majority voting (MV) as a heuristic supervision signal, which can be unreliable in complex medical scenarios where the most frequent reasoning path is not necessarily the clinically correct one.
-- A common approach to improve reliability is TTS [27, 9], where the model samples multiple reasoning trajectories and aggregates them using self-consistency, typically implemented as MV.
-- A dominant line of work samples multiple solutions and aggregates them via consensus (e.g., Self-Consistency) or selection (e.g., Best-of-M with a reward model) [20, 18].
-- The scored candidates are aggregated through a Self-Consistency with Reward Model reranking (SC+RM) mechanism to produce a pseudo label ŷ.
-- At a high level, MAPLE consists of three stages executed at test time for each input x: (1) sample multiple trajectories from πθ and score them with the PRM; (2) estimate a pseudo label â using PRM-guided self-consistency; (3) update πθ MAPLE 5 with a reinforcement learning objective that encourages trajectories consistent with â.
-- (7) Intuitively, PRM-guided self-consistency provides a medically grounded pseudosupervision target â, and reinforcement learning internalizes this target by shifting probability mass toward trajectories that yield â.
-- 4 Experimental Results 4.1 Experiment Settings Baselines.
-- 2 present a comprehensive comparison of MAPLE against representative baselines across four medical QA benchmarks.
-- MAPLE demonstrates consistent advantages across four comparison axes: i) Backbone baselines.
-- compared to the most direct baseline Med-PRM (BoM), MAPLE achieves further gains of 1.59%, 3.00%, 4.00%, and 6.49%, suggesting its benefit comes not only from improved candidate selection but from online policy updates that enhance generated reasoning chains beyond what static reranking can exploit; and iv) Larger models.
-- Majority Voting Accuracy (%) 64.0 Best-of-M 63.0 61.5 62.0 SC + RM 64.0 62.0 60.0 60.0 60.0 58.5 58.0 58.0 57.0 56.0 1 2 4 8 16 32 Number of Rollouts (M) 64 1 2 4 8 16 32 64 Number of Rollouts (M) Llama3.1-8B 1 2 4 8 16 32 64 Number of Rollouts (M) MAPLE Fig.
-- MAPLE achieves state-of-the-art performance among 8B models, outperforming its Llama3.1 backbone, reasoning-distilled and PRM-only baselines, and even surpassing QwQ (32B) on DDXPlus and MMLUMed despite being 4× smaller in parameter scale.
-
-=== ARCHITECTURE (14 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 14 sentences) ===
 - MAPLE: Elevating Medical Reasoning from Statistical Consensus to Process-Led Alignment Kailong Fan1,3⋆ , Anqi Pu2 ⋆ , Yichen Wu3† , Wanhua Li2 , Yicong Li2 , Hanspeter Pfister2 , Huafeng Liu1 , Xiang Li3 , Quanzheng Li3 , and Ning Guo3 arXiv:2603.08987v1 [cs.LG] 9 Mar 2026 1 Zhejiang University, 2 Harvard University, 3 Harvard Medical School † Corresponding author: yiwu6@mgh.harvard.edu Abstract.
 - This integration ensures that reinforcement learning is guided by medical correctness rather than mere consensus, effectively distilling search-based intelligence into the model’s parametric memory.
 - In these safety-critical settings, errors are not merely utility-degrading but can translate into clinically inappropriate decisions [10, 7], so improving reasoning reliability is a primary requirement rather than an optional enhancement.
@@ -101,10 +87,24 @@ Introduction | Experiment Settings | Ablation Study | Conclusion
 - We then group trajectories by their predicted answers and compute an aggregated confidence for each answer: R(a) = X wi , G(a) = {i | ai = a}.
 - Differential diagnosis benchmark constructed from patient antecedents and structured symptoms (categorical/multi-choice with hierarchical organization), requiring identification of the correct pathology from candidate diagnoses.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 13 sentences) ===
+- However, standard TTRL often relies on majority voting (MV) as a heuristic supervision signal, which can be unreliable in complex medical scenarios where the most frequent reasoning path is not necessarily the clinically correct one.
+- A common approach to improve reliability is TTS [27, 9], where the model samples multiple reasoning trajectories and aggregates them using self-consistency, typically implemented as MV.
+- A dominant line of work samples multiple solutions and aggregates them via consensus (e.g., Self-Consistency) or selection (e.g., Best-of-M with a reward model) [20, 18].
+- The scored candidates are aggregated through a Self-Consistency with Reward Model reranking (SC+RM) mechanism to produce a pseudo label ŷ.
+- At a high level, MAPLE consists of three stages executed at test time for each input x: (1) sample multiple trajectories from πθ and score them with the PRM; (2) estimate a pseudo label â using PRM-guided self-consistency; (3) update πθ MAPLE 5 with a reinforcement learning objective that encourages trajectories consistent with â.
+- (7) Intuitively, PRM-guided self-consistency provides a medically grounded pseudosupervision target â, and reinforcement learning internalizes this target by shifting probability mass toward trajectories that yield â.
+- 4 Experimental Results 4.1 Experiment Settings Baselines.
+- 2 present a comprehensive comparison of MAPLE against representative baselines across four medical QA benchmarks.
+- MAPLE demonstrates consistent advantages across four comparison axes: i) Backbone baselines.
+- compared to the most direct baseline Med-PRM (BoM), MAPLE achieves further gains of 1.59%, 3.00%, 4.00%, and 6.49%, suggesting its benefit comes not only from improved candidate selection but from online policy updates that enhance generated reasoning chains beyond what static reranking can exploit; and iv) Larger models.
+- Majority Voting Accuracy (%) 64.0 Best-of-M 63.0 61.5 62.0 SC + RM 64.0 62.0 60.0 60.0 60.0 58.5 58.0 58.0 57.0 56.0 1 2 4 8 16 32 Number of Rollouts (M) 64 1 2 4 8 16 32 64 Number of Rollouts (M) Llama3.1-8B 1 2 4 8 16 32 64 Number of Rollouts (M) MAPLE Fig.
+- MAPLE achieves state-of-the-art performance among 8B models, outperforming its Llama3.1 backbone, reasoning-distilled and PRM-only baselines, and even surpassing QwQ (32B) on DDXPlus and MMLUMed despite being 4× smaller in parameter scale.
+
+=== ABLATION (1 sentences) ===
 - Ablation study on model components across four benchmarks.
 
-=== COST (11 sentences, first 12) ===
+=== COST (11 sentences) ===
 - First, performance gains must be repeatedly paid for with sampling and reranking at inference time, which limits scalability under tight latency or cost budgets.
 - Increasing computation at inference time has become a practical way to elicit stronger reasoning from LLMs, often complementing or even rivaling gains from scaling model size [18, 8].
 - Per-sampel rewards R(yi , ŷ) are then computed by the candidate and pseudo label, and the resulting reward signals are used to update the policy model online via policy optimization.

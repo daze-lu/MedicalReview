@@ -9,7 +9,7 @@ Precision oncology now requires index-lesion decisions that integrate heterogene
 === SECTION HEADINGS ===
 Introduction | Results | Experimental setup | Discussion | Methods | Conclusion-first; quantify PD-L1, T/N/M, size/nodules; clean structure | Conclusion-first; quantify T/N, ER%, Ki-67; accurate pathway | Conclusion-first; quantify Deauville, IPI, cycles/doses; clear pathway | Data availability
 
-=== BENCHMARK (15 sentences, first 12) ===
+=== BENCHMARK (first 12 of 15 sentences) ===
 - Benchmark verification results We evaluated the generalization capability of EvoMDT across six medical question-answering datasets, including three standardized multiple-choice benchmarks (MedQA, MedQA-Cancer, MedMCQA-Cancer) and three free-response datasets (MedQuAD, MedQARo, and ROND).
 - 2b, left), EvoMDT reached 0.86 on MedQA, 0.89 on MedQA-Cancer, and 0.75 on MedMCQA-Cancer, outperforming Llama3-70B (0.76/0.76/0.63) and Claude-3 (0.79/0.75/0.69).
 - 2b, right), EvoMDT achieved the best BERTScores on MedQARo (0.66), MedQuAD (0.63), and ROND (0.68), surpassing Claude-3 (0.61/0.59/0.65) and Med-PaLM 2 (0.62/0.63/0.63).
@@ -23,7 +23,19 @@ Introduction | Results | Experimental setup | Discussion | Methods | Conclusion-
 - MedQA serves as a general medical examination dataset used to evaluate clinical knowledge and diagnostic reasoning.
 - MedQA-Cancer is a curated subset extracted from MedQA containing only cancer-related questions, while MedMCQA-Cancer consists of oncology questions drawn from the Indian medical entrance dataset MedMCQA32.
 
-=== BASELINE (22 sentences, first 12) ===
+=== ARCHITECTURE (first 10 of 59 sentences) ===
+- EvoMDT: a self-evolving multi-agent system for structured clinical decision-making in multi-cancer Multidisciplinary tumor boards (MDTs) are central to cancer care but remain constrained by scarce experts and variable decision quality.
+- EvoMDT employs a self-evolution loop that updates prompts, consensus weights, and retrieval scope based on expert feedback and outcome signals, improving robustness without sacrificing traceability.
+- Agents perform domain-specific inference over lesion-level clinical data with structured knowledge retrieval; a consensus protocol resolves conflicts and generates traceable, evidence-linked recommendations.
+- As case volume rises, complex longitudinal histories and competing objectives are often compressed into short discussion windows, and the most consequential reasoning steps may remain implicit—for example, why one guideline-concordant option was prioritized over another, which safety gates were checked, and how disagreements were resolved.
+- For example, a meta-analysis that aggregated 37 multivariable-adjusted studies covering over 56,000 cancer patients found that the MDT consultation group had superior overall survival compared to the non-MDT group, particularly in subgroup analyses of liver and breast cancer, with adjusted hazard ratios (HR) of 0.82 and 0.86, respectively6.
+- However, rising case volumes and workforce pressures impose throughput limits, variable depth of discussion, and delays that are increasingly difficult to absorb1,8,9.
+- Retrieval-augmented and agentic patterns improve grounding and task fidelity, yet lesion-centric, oncology-focused multi-agent systems that jointly provide auditable evidence provenance, explicit safety gates, consensus mechanisms, and structured trade-off handling remain scarce16–19.
+- Such structured outputs enable pre-MDT triage, reduce variability for junior teams, accelerate time-critical decisions, and create provenance logs aligned with CONSORT-AI/SPIRIT-AI and DECIDE-AI for governance and equitable care20,21.
+- We present EvoMDT, a self-evolving multi-agent system that mirrors MDT practice at the index-lesion level.
+- Instead of a single oracle model, EvoMDT coordinates specialized Diagnostic, Treatment, Safety, and Monitoring agents with a Coordinator that resolves conflicts by safety-first logic and consensus strength.
+
+=== BASELINE (first 12 of 22 sentences) ===
 - EvoMDT outperformed frontier Large Language Models (LLMs) baselines (e.g., Llama-3-70B, Claude-3, Med-PaLM 2), improving guideline concordance and semantic alignment with expert plans (BERTScore 0.62–0.68) and reducing safety violations.
 - Although recent work demonstrates competence on standardized knowledge and patient-facing queries12–15, a single-model architecture typically collapses diagnosis, treatment selection, safety checks, and follow-up into one response, making it difficult to enforce role accountability, to surface trade-offs, or to audit how safety constraints were applied in complex cases11–14.
 - EvoMDT attains competitive decision quality with pronounced gains in evidence use and plan completeness, and materially shorter end-to-end times, supporting a shift from single-model “oracle” AI to collaborative agent systems that better reflect real-world oncology decision-making13,15,20,21,24.Fig.
@@ -37,24 +49,14 @@ Introduction | Results | Experimental setup | Discussion | Methods | Conclusion-
 - For example, in AI-based scoring, the model achieved 6–9 points across breast, liver, lung, and lymphoma datasets, whereas the random and simple baselines scored around 2–3 points.
 - Compared with traditional single-agent or monolithic large language model (LLM) approaches, the multi-agent collaborative framework proposed in this study offers several distinct advantages for clinical decision-making.
 
-=== ARCHITECTURE (59 sentences, first 12) ===
-- EvoMDT: a self-evolving multi-agent system for structured clinical decision-making in multi-cancer Multidisciplinary tumor boards (MDTs) are central to cancer care but remain constrained by scarce experts and variable decision quality.
-- EvoMDT employs a self-evolution loop that updates prompts, consensus weights, and retrieval scope based on expert feedback and outcome signals, improving robustness without sacrificing traceability.
-- Agents perform domain-specific inference over lesion-level clinical data with structured knowledge retrieval; a consensus protocol resolves conflicts and generates traceable, evidence-linked recommendations.
-- As case volume rises, complex longitudinal histories and competing objectives are often compressed into short discussion windows, and the most consequential reasoning steps may remain implicit—for example, why one guideline-concordant option was prioritized over another, which safety gates were checked, and how disagreements were resolved.
-- For example, a meta-analysis that aggregated 37 multivariable-adjusted studies covering over 56,000 cancer patients found that the MDT consultation group had superior overall survival compared to the non-MDT group, particularly in subgroup analyses of liver and breast cancer, with adjusted hazard ratios (HR) of 0.82 and 0.86, respectively6.
-- However, rising case volumes and workforce pressures impose throughput limits, variable depth of discussion, and delays that are increasingly difficult to absorb1,8,9.
-- Retrieval-augmented and agentic patterns improve grounding and task fidelity, yet lesion-centric, oncology-focused multi-agent systems that jointly provide auditable evidence provenance, explicit safety gates, consensus mechanisms, and structured trade-off handling remain scarce16–19.
-- Such structured outputs enable pre-MDT triage, reduce variability for junior teams, accelerate time-critical decisions, and create provenance logs aligned with CONSORT-AI/SPIRIT-AI and DECIDE-AI for governance and equitable care20,21.
-- We present EvoMDT, a self-evolving multi-agent system that mirrors MDT practice at the index-lesion level.
-- Instead of a single oracle model, EvoMDT coordinates specialized Diagnostic, Treatment, Safety, and Monitoring agents with a Coordinator that resolves conflicts by safety-first logic and consensus strength.
-- EvoMDT attains competitive decision quality with pronounced gains in evidence use and plan completeness, and materially shorter end-to-end times, supporting a shift from single-model “oracle” AI to collaborative agent systems that better reflect real-world oncology decision-making13,15,20,21,24.Fig.
-- 1Clinical decision complexity and how EvoMDT closes the gaps.a Evidence overload versus clinician bandwidth across guidelines, literature, and patient data; safety-critical, multi-objective decisions must balance guideline concordance, accuracy, safety, and implementability.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - Treatment Agent: formulates personalized therapeutic recommendations via multi-criteria decision analysis, optimizing the utility function U(T) = Σwᵢ·vᵢ(T) across efficacy, safety, cost-effectiveness, and patient-specific factors, while integrating pharmacogenomic variants (CYP450, HLA alleles) and treatment sequencing through Markov decision processes.
 
-=== COST (11 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- Single-blind physician assessment of clinical decision quality In the single-blind evaluation of 405 standardized case dossiers (n = 405) derived across four cancer types (lung adenocarcinoma, breast cancer, hepatocellular carcinoma, and lymphoma), EvoMDT demonstrated competitive performance across all six evaluation dimensions.
+- The study cohort comprised patients with four representative malignancies—lung adenocarcinoma (n = 100), breast cancer (n = 100), hepatocellular carcinoma (HCC; n = 105), and malignant lymphoma (n = 100)—yielding a total of 405 cases diagnosed and treated between October 2023 and March 2025.
+
+=== COST (11 sentences) ===
 - Multi-cancer validation on real-world datasets All performance metrics in this study were computed with respect to expert-defined reference answers.
 - The relative reduction was computed against physician medians.
 - These times were measured under the standardized case-dossier setting used throughout this study; richer raw clinical inputs would require additional upstream structuring/triage, which may increase end-to-end latency and is not benchmarked here.
@@ -64,4 +66,5 @@ Introduction | Results | Experimental setup | Discussion | Methods | Conclusion-
 - Ultimately, we selected DeepSeek V3 and DeepSeek R1 as the primary foundation models, based on a balance of efficiency and cost-effectiveness.
 - Integrate clinical practice guidelines, pharmacogenomic optimization, and cost-effectiveness analysis.
 - Develop adaptive monitoring protocols optimizing detection probability while minimizing patient burden and costs.
-- A computer-generated stratified block randomization by cancer type and c
+- A computer-generated stratified block randomization by cancer type and case complexity; both case order and A/B order were randomized, with block size concealed from raters.
+- Accordingly, the reported timing results quantify decision-generation latency conditioned on this dossier, and do not include additional upstream preprocessing that would be required for substantially richer raw clinical records (e.g., lengthy unstructured notes or dense longitudinal data).

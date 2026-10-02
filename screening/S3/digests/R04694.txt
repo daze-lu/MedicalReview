@@ -105,24 +105,24 @@ achiev
 === SECTION HEADINGS ===
 Abstract | framework that supports multi-tool selection | Introduction | framework follows realistic medical calculation | Related Works | Methodology | Results | framework composed of four core modules: query | Experiment | Evaluation Setup | Ablation Study | Method | results. 3) Query rewriting improves downstream | Methods | Conclusion | Limitations and Future Work | evaluation rather than patient-level decision support. | data protection standards and institutional review | dataset for biomedical research question answering. | Methods in Natural Language Processing and the | dataset. For each case, we record the end-to-end | data construction. These prompts are provided to
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - In the medical domain, many early datasets, such as MedQA (Jin et al., 2021), PubMedQA (Jin et al., 2019), MedMCQA (Pal et al., 2022), and MMLU medical subjects (Hendrycks et al., 2021), primarily adopt multiple-choice and open-ended formats, which assess whether LLMs can recall and reason over medical knowledge.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 - PubMedQA: A dataset for biomedical research question answering.
 
-=== BASELINE (4 sentences, first 12) ===
-- After determining the execution order, the extracted parameters are validated through a Baselines.
-- Our method improves Sub Overall by 32.27% and Parent Overall by 14.51% over the strongest baseline, MeNTi.
-- This indicates that even with the target calculator explicitly specified, reliable candidate filtering remains essential for sta- 4.3 Main Results To evaluate the effectiveness of the proposed model, we conduct systematic comparisons with all baseline methods.
-- Our method improves Tool Selection R-F1 by 13.05% and Score Accuracy by 4.77% over the strongest baseline, MedRaC.
-
-=== ARCHITECTURE (4 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
 - The model’s numerical reasoning and calculation performance is often subpar (Morris et al., 2023b), reducing transparency and making intermediate steps difficult to verify, which is particularly critical in medical scenarios.
 - The results show that: 1) Retrieval is critical for tool selection.Removing retrieval causes the largest drop in the single-calculator task: R-F1, Extract, and Score decrease by 19.96%, 17.61%, and 12.40%, respectively.
 - As a result, the present benchmark does not assess the model’s ability to proactively interact under incomplete information, nor does it capture performance in collaborative multi-turn clinical calculation.
 - In particular, Parameter Value Error and Enum Mapping Error account for a large proportion of the residual cases, indicating that parameter normalization remains a critical step in the pipeline.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (4 sentences) ===
+- After determining the execution order, the extracted parameters are validated through a Baselines.
+- Our method improves Sub Overall by 32.27% and Parent Overall by 14.51% over the strongest baseline, MeNTi.
+- This indicates that even with the target calculator explicitly specified, reliable candidate filtering remains essential for sta- 4.3 Main Results To evaluate the effectiveness of the proposed model, we conduct systematic comparisons with all baseline methods.
+- Our method improves Tool Selection R-F1 by 13.05% and Score Accuracy by 4.77% over the strongest baseline, MedRaC.
+
+=== ABLATION (6 sentences) ===
 - 2) Variant1 is crucial for multi-step execution.
 - Removing Variant-1 most severely affects nested-calculator tasks, where Extract decreases by 19.70%, Parent Overall by 11.3%, and Sub Overall by 6.5%.
 - This suggests that Variant-1 and auditing are essential to prevent parameter errors from propagating through dependency chains and affecting final results.
@@ -130,7 +130,12 @@ Abstract | framework that supports multi-tool selection | Introduction | framewo
 - Table 5: Ablation results on the nested-calculator task.
 - Table 4: Ablation results on the single-calculator and multi-calculator tasks.
 
-=== COST (12 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- Specifically, we use regular expression matching to identify clinical records that explicitly mention multiple calculator names and scores from 180,142 cases, obtaining 3,517 candidate descriptions.
+- Conclusion In this work, we introduce MedCalc-Pro, a benchmark consisting of 2,268 cases and 77 calculators, incorporating three task types: singlecalculator, multi-calculator, and nested-calculator calculation, which better reflect real-world clinical scenarios.
+- Specifically, we randomly sample 100 cases from the single-calculator dataset and 100 cases from the multi-calculator dataset, and include all 62 cases from the nested-calculator dataset.
+
+=== COST (12 sentences) ===
 - After filtering for cases with sufficient clinical information to compute all required calculators, we obtain 92 additional multi-calculator cases covering 33 rulebased calculators.
 - This design better simulates realistic medical calculation requests, where Given a patient’s electronic medical record (EMR) and a query Q, the task aims to select appropriate medical calculators from a set of candidates and compute the corresponding answer based on the patient’s clinical information.
 - Although F1 increases monotonically with larger candidate budgets, the marginal gain quickly diminishes: when Kcand increases from 32 to 64, the average F1 only improves from 64.57% to 66.73% (+1.16%).
@@ -143,8 +148,3 @@ Abstract | framework that supports multi-tool selection | Introduction | framewo
 - For each case, we record the end-to-end running time as well as the total number of input and output tokens consumed during inference.
 - Determine whether any input parameter represents a composite score that must be COMPUTED by another medical calculator (rather than directly extracted from the patient record).
 - A parameter is a dependency if its value must be COMPUTED via another scoring system, not directly read from the patient record.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- Specifically, we use regular expression matching to identify clinical records that explicitly mention multiple calculator names and scores from 180,142 cases, obtaining 3,517 candidate descriptions.
-- Conclusion In this work, we introduce MedCalc-Pro, a benchmark consisting of 2,268 cases and 77 calculators, incorporating three task types: singlecalculator, multi-calculator, and nested-calculator calculation, which better reflect real-world clinical scenarios.
-- Specifically, we randomly sample 100 cases from the single-calculator dataset and 100 cases from the multi-calculator dataset, and include all 62 cases from the nested-calculator dataset.

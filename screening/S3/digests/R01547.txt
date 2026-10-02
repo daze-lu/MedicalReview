@@ -49,7 +49,15 @@ Question types def
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | 2. Related Work | frameworks for structured answer generation in specialized domains. | 3. Methodology | 4. Results | 5. Discussion | 6. Conclusion
 
-=== BASELINE (17 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- Subsequent work by Izacard et al [6] further refined RAG by introducing Fusion-in-Decoder (FiD), which enhances generation by aggregating information from multiple retrieved documents.
+- Malkov et al[7] introduced Hierarchical Navigable Small World (HNSW) algorithm and provided the foundation of many vector database implementations, offering logarithmic complexity scaling for similarity searches.
+- Since abstracts are critical for semantic retrieval and question answering, we performed an initial preprocessing step to remove the documents with empty or missing abstracts, de-duplicated documents and filtered out the corrupted records.
+- Discussion Our custom Qdrant Vector Database, utilizing the bge-large-en bi-encoder, significantly outperformed the PubMed Query API in retrieving relevant documents.
+- This discrepancy indicates a critical limitation of our evaluation strategy: sampled evaluation questions may not comprehensively represent the complexity and variability encountered in real-world questions, masking shortcomings in our prompts for yes/no questions.
+- Yashunin, Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs, arXiv preprint arXiv:1603.09320 (2016) 1–14.
+
+=== BASELINE (first 12 of 17 sentences) ===
 - For answer generation, we employed few-shot prompting of instruction-tuned LLMs.
 - We implemented a few-shot prompting pipeline with instruction-tuned LLMs to generate both exact and ideal answers.
 - Rosa et al[13] demonstrated the superiority of cross-encoders in zero-shot retrieval tasks while Nogueira and Cho [14] explored their use in passage re-ranking with BERT.
@@ -63,18 +71,15 @@ Abstract | 1. Introduction | 2. Related Work | frameworks for structured answer 
 - Cross-Encoder Results We tried a few cross-encoders in their vanilla form as well as after finetuning them on our dataset.
 - Nogueira, In defense of cross-encoders for zero-shot retrieval, arXiv preprint arXiv:2212.06121 (2022) 1–12.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- Subsequent work by Izacard et al [6] further refined RAG by introducing Fusion-in-Decoder (FiD), which enhances generation by aggregating information from multiple retrieved documents.
-- Malkov et al[7] introduced Hierarchical Navigable Small World (HNSW) algorithm and provided the foundation of many vector database implementations, offering logarithmic complexity scaling for similarity searches.
-- Since abstracts are critical for semantic retrieval and question answering, we performed an initial preprocessing step to remove the documents with empty or missing abstracts, de-duplicated documents and filtered out the corrupted records.
-- Discussion Our custom Qdrant Vector Database, utilizing the bge-large-en bi-encoder, significantly outperformed the PubMed Query API in retrieving relevant documents.
-- This discrepancy indicates a critical limitation of our evaluation strategy: sampled evaluation questions may not comprehensively represent the complexity and variability encountered in real-world questions, masking shortcomings in our prompts for yes/no questions.
-- Yashunin, Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs, arXiv preprint arXiv:1603.09320 (2016) 1–14.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - Since abstracts are critical for semantic retrieval and question answering, we performed an initial preprocessing step to remove the documents with empty or missing abstracts, de-duplicated documents and filtered out the corrupted records.
 
-=== COST (8 sentences, first 12) ===
+=== SAMPLE_SIZE (3 sentences) ===
+- We were provided a BioASQ-QA dataset [3] with 5,389 questions, each accompanied with gold responses for most relevant documents, snippets, exact answers, and ideal answers that were curated by field experts.
+- MAP scores are based on the last 100 questions in the dataset.
+- Phase B: Answer Generation While performance on previous batch submissions were not available during system development, we randomly sampled 80 questions from the training set—20 for each question type—and constructed queries using the gold-standard snippets.
+
+=== COST (8 sentences) ===
 - Embedding Generation: Bi-Encoder Model For dense semantic indexing, we employed a bi-encoder architecture, wherein documents and queries are encoded independently into vector representations, and similarity is computed via a simple metric such as cosine similarity.
 - Each PubMed abstract was tokenized and encoded into a fixed-length 1024-dimensional embedding vector with care to truncate the abstracts to model’s maximum token limit of 512, if necessary.
 - Initially, we explored using fully managed cloud-based deployment like Pinecone, but ultimately discarded it due to its high cost [28].
@@ -83,8 +88,3 @@ Abstract | 1. Introduction | 2. Related Work | frameworks for structured answer 
 - Due to slower speed of cross-encoders, the two-stage hybrid approach of bi-encoders to maximize recall with top-1k retrieval followed by cross-encoders to maximize MAP@10 in the final top-10 documents is the optimal approach balancing accuracy, performance, and computational cost.
 - Recall@N computes the fraction of golden documents contained in the retrieved N documents.
 - Using LLMs as re-rankers takes more time to re-rank and is much more costly per question but probably slightly more accurate than cross-encoders, which is why they are employed on the top30 cross-encoder re-ranked documents only.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- We were provided a BioASQ-QA dataset [3] with 5,389 questions, each accompanied with gold responses for most relevant documents, snippets, exact answers, and ideal answers that were curated by field experts.
-- MAP scores are based on the last 100 questions in the dataset.
-- Phase B: Answer Generation While performance on previous batch submissions were not available during system development, we randomly sampled 80 questions from the training set—20 for each question type—and constructed queries using the gold-standard snippets.

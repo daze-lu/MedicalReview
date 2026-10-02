@@ -59,19 +59,7 @@ decisions [12, 10]. For example, in ch
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Method | Experiments | EXPERIMENTAL SETUP | Methods | Ablation for Policy Model | Ablation for Training Data Scale | Ablation for Training Dataset Composition | Ablation for Sampling and Reward Design | Ablation for Tool-Call Budget | method by 3.3% in accuracy and 4.8% in F1 | Ablation Study | Conclusion and Limitations
 
-=== BASELINE (10 sentences, first 12) ===
-- Experiments on two tasks and seven medical benchmarks show that our method consistently achieves robust and stable improvements over a broad range of baselines, highlighting the importance of synergy-aware tool use for reliable medical agentic systems.
-- • Across two tasks and seven datasets, learned synergy consistently outperforms individual tools, static baselines, and both general-purpose and specialized multimodal large language models, with average gains of 7.5% in accuracy and 6.8% in F1.
-- 3 (a) CSRL inference: instance-specific tool synergy Real query Policy model 𝜋𝜃 Observe Plan case Actions Diagnostic tools Tool call Select tools Tool response When tools disagree CSRL Positive Majority vote Negative Does this chest X-ray show Pneumonia?
-- (10) Where p̂m denotes the response of the majority vote among the valid invoked tools, s is a threshold used to determine whether a prediction is consistent with the ground-truth label y based on the loss ℓ, e.g., s = 0.5 in classification tasks, and α is the reward value which is set as 0.1 in our experiments.
-- 5 Proposition 3.2 shows that the override reward is aligned with our objective of increasing G(πθ ), thereby improving the policy beyond the best single-tool baseline.
-- We compare CSRL with a broad set of baselines spanning four categories: open-source general vision-language models (VLMs), open-source medical MLLMs, closed-source general MLLMs, and specialist CXR diagnostic tools.
-- To further assess whether the gains come from case-specific synergy rather than simply using multiple tools, we include several tool-combination baselines, including logistic regression, majority voting, and best-tool-per-pathology selection.
-- In contrast, individual VLMs, specialist CXR tools, and simple combination baselines often perform well only on specific datasets or metrics, but their average performance remains lower.
-- Compared with the strongest baseline, MedGemma-4B-IT, CSRL improves the average score from 0.657 to 0.704, corresponding to a gain of 4.7%, indicating that learning tool synergy not only improves classification performance but also enhances the model’s ability to recover more complete and accurate answers in a different task setting.
-- Oracle and human baselines for native language identification.
-
-=== ARCHITECTURE (12 sentences, first 12) ===
+=== ARCHITECTURE (12 sentences) ===
 - Particularly, we propose a GRPO-based reinforcement learning framework with rewards for probabilistic risk minimization and disagreement-aware synergy learning, which promotes instance-level correction of erroneous tool consensus.
 - This issue is especially critical in medical agents, where tool failures may lead to unsafe downstream ∗ Equal contribution.
 - Prior task-level tool selection methods [41, 25, 10] focus on aggregate tool performance, overlooking instance-level heterogeneity within the task distribution.
@@ -85,7 +73,19 @@ Abstract | Introduction | Related Work | Method | Experiments | EXPERIMENTAL SET
 - This entropy-proportional sampling scheme biases training toward cases where case-specific tool integration is most beneficial, while preserving a nonzero sampling probability for all subsets to maintain calibration on easy or consensus cases.
 - 5 Conclusion and Limitations Motivated by the gap between task-level and case-level tool selection, we presented CSRL (Collaborative Synergy Reinforcement Learning), a GRPO-based framework for learning instance-level synergy among imperfect medical tools.
 
-=== ABLATION (9 sentences, first 12) ===
+=== BASELINE (10 sentences) ===
+- Experiments on two tasks and seven medical benchmarks show that our method consistently achieves robust and stable improvements over a broad range of baselines, highlighting the importance of synergy-aware tool use for reliable medical agentic systems.
+- • Across two tasks and seven datasets, learned synergy consistently outperforms individual tools, static baselines, and both general-purpose and specialized multimodal large language models, with average gains of 7.5% in accuracy and 6.8% in F1.
+- 3 (a) CSRL inference: instance-specific tool synergy Real query Policy model 𝜋𝜃 Observe Plan case Actions Diagnostic tools Tool call Select tools Tool response When tools disagree CSRL Positive Majority vote Negative Does this chest X-ray show Pneumonia?
+- (10) Where p̂m denotes the response of the majority vote among the valid invoked tools, s is a threshold used to determine whether a prediction is consistent with the ground-truth label y based on the loss ℓ, e.g., s = 0.5 in classification tasks, and α is the reward value which is set as 0.1 in our experiments.
+- 5 Proposition 3.2 shows that the override reward is aligned with our objective of increasing G(πθ ), thereby improving the policy beyond the best single-tool baseline.
+- We compare CSRL with a broad set of baselines spanning four categories: open-source general vision-language models (VLMs), open-source medical MLLMs, closed-source general MLLMs, and specialist CXR diagnostic tools.
+- To further assess whether the gains come from case-specific synergy rather than simply using multiple tools, we include several tool-combination baselines, including logistic regression, majority voting, and best-tool-per-pathology selection.
+- In contrast, individual VLMs, specialist CXR tools, and simple combination baselines often perform well only on specific datasets or metrics, but their average performance remains lower.
+- Compared with the strongest baseline, MedGemma-4B-IT, CSRL improves the average score from 0.657 to 0.704, corresponding to a gain of 4.7%, indicating that learning tool synergy not only improves classification performance but also enhances the model’s ability to recover more complete and accurate answers in a different task setting.
+- Oracle and human baselines for native language identification.
+
+=== ABLATION (9 sentences) ===
 - In chest X-ray analysis, specialized models such as CheXzero [34], MedKLIP [39], CheXagent [5], and supervised DenseNet variants [7] provide useful diagnostic signals for different diseases and datasets [26].
 - 7 Table 2: Ablation study on three CXR benchmarks.
 - Method CheXpert Acc↑ MIMIC-CXR F1↑ Acc↑ F1↑ Ablation for Policy Model w.
@@ -96,7 +96,7 @@ Abstract | Introduction | Related Work | Method | Experiments | EXPERIMENTAL SET
 - The sampling and reward design ablation confirms the importance of both proposed components.
 - Finally, the tool-call budget ablation reveals a clear performance-cost trade-off.
 
-=== COST (15 sentences, first 12) ===
+=== COST (first 12 of 15 sentences) ===
 - Meanwhile, performance improvements exhibit diminishing returns as the tool set grows, indicating a tradeoff between gains and inference cost.
 - For each prompt (x, q), GRPO samples G rollouts {τi }G i=1 from πθold and assigns each rollout a group-relative advantage  Roverall (τi ) − mean {Roverall (τj )}G j=1  , (5) Âi = std {Roverall (τj )}G j=1 which is shared across all policy-generated tokens in τi .
 - The GRPO objective combines a PPO-style clipped surrogate with a token-level KL penalty to a frozen reference policy πref :   |τi | n G X X   o 1 1 min ρi,t Âi , clip(ρi,t , 1−ϵ, 1+ϵ) Âi − β DKL πθ ∥πref  , JGRPO (θ) = E G i=1 |τi | t=1 (6) with importance ratio ρi,t = 3.2 πθ (ai,t | si,t ) .

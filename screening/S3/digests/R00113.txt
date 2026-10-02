@@ -7,15 +7,10 @@ AbstractBackground/Objectives: Large language models (LLMs) show promise for cli
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | Evaluation Dimensions and Rating Criteria. | 3. Results | 4. Discussion | 5. Conclusions | Data Availability Statement
 
-=== BENCHMARK (1 sentences, first 12) ===
+=== BENCHMARK (1 sentences) ===
 - Studies evaluating GPT-4 on the United States Medical Licensing Examination (USMLE) have reported accuracy rates of 85–90% [22,23], substantially higher than the 2.54–2.86 mean scores on the original human scale (the same models scored 3.40–4.08 on the automated judge, Table 6) observed for non-RAG models in our study.
 
-=== BASELINE (3 sentences, first 12) ===
-- Similarly, no significant differences were found among the four models without guideline access (DeepSeek, Mistral, Qwen3, GPT-OSS; all pairwise p > 0.05), suggesting comparable baseline performance when LLMs lack domain-specific knowledge retrieval.
-- The oracle-retrieval condition reached 4.96 accuracy with 0% hallucination for DeepSeek (a single-model existence proof, not a general ceiling).
-- The oracle-retrieval arm was single-model, evidence beyond the index guideline is limited to a single same-specialty pilot, the groundedness and recall metrics depend on a team-built gold question-to-section mapping (inter-annotator agreement reported), and hosted generation is bounded by API and model-version stability.
-
-=== ARCHITECTURE (25 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 25 sentences) ===
 - Methods: We conducted a prospective, single-blind benchmark study evaluating six LLMs: one RAG-enhanced model (Custom GPT with guideline access), one consensus-based model (ConsensusGPT), and four standard models (DeepSeek-V3.2, Mistral Small 3.2, Qwen3-Next-80B, GPT-OSS-120B).
 - Clinical practice guidelines represent the gold standard for evidence-based medical decision-making, synthesizing the best available evidence with expert consensus to provide actionable recommendations.
 - The five-year survival rate remains approximately 40–50%, highlighting the critical importance of guideline-concordant care in improving patient outcomes [9].
@@ -29,11 +24,24 @@ Abstract | 1. Introduction | Evaluation Dimensions and Rating Criteria. | 3. Res
 - Prior to the main evaluation, reviewers completed a calibration session involving joint assessment of 10 pilot responses with discussion of rating criteria and resolution of discrepancies.
 - All 650 responses of the paired round—including Custom GPT and ConsensusGPT—were re-randomized and re-scored on the normalized text by the three blinded experts.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (3 sentences) ===
+- Similarly, no significant differences were found among the four models without guideline access (DeepSeek, Mistral, Qwen3, GPT-OSS; all pairwise p > 0.05), suggesting comparable baseline performance when LLMs lack domain-specific knowledge retrieval.
+- The oracle-retrieval condition reached 4.96 accuracy with 0% hallucination for DeepSeek (a single-model existence proof, not a general ceiling).
+- The oracle-retrieval arm was single-model, evidence beyond the index guideline is limited to a single same-specialty pilot, the groundedness and recall metrics depend on a team-built gold question-to-section mapping (inter-annotator agreement reported), and hosted generation is bounded by API and model-version stability.
+
+=== ABLATION (2 sentences) ===
 - 4.78); no equivalence margin was pre-specified, and the interval does not exclude a modest difference in either direction, showing the flagship result is reproducible without the vendor interface.
 - Refitting the paired model with length as a covariate attenuated but did not remove the retrieval effect (pooled +0.48 points, 95% CI 0.22–0.73, p < 0.001, vs.
 
-=== COST (14 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- Each of the 50 questions was presented to each of the six LLMs three times (replicates) to assess response consistency, yielding a total of 900 query-response pairs (50 × 6 × 3).
+- For clarity of counts, the original study comprised 900 responses (6 systems × 50 questions × 3 replicates); the paired round re-scored 650 arm-question responses (13 arms × 50); and the automated judge (Section 2.6.5) scored 1100 responses.
+- With 50 questions × 3 replicates = 150 observations per LLM (total N = 900), we exceeded this requirement by 39%.
+- Mixed-Effects Sensitivity Analysis Because the response-level observations were clustered—each of the 50 questions was answered by all six models, with three replicates per model—we performed a confirmatory mixed-effects analysis.
+- Question types included factual questions (n = 396, 44.0%), recommendation-level questions (n = 306, 34.0%), clinical decision questions (n = 108, 12.0%), and case vignettes (n = 90, 10.0%).
+- Difficulty levels were distributed as easy (n = 162, 18.0%), medium (n = 414, 46.0%), and hard (n = 324, 36.0%).
+
+=== COST (first 12 of 14 sentences) ===
 - We then ran a paired within-model experiment in which each base model was queried with and without guideline access through a transparent, openly released retrieval pipeline, and scored every response with a condition-blind automated judge alongside deterministic retrieval metrics computed from the logs.
 - Retrieval-augmented generation (RAG) has emerged as a promising approach to address this limitation by enabling models to access and cite authoritative knowledge bases at inference time [12,13].
 - Additional widely used systems (e.g., Claude, Gemini, GPT-4o, Llama-3.x) were not included, primarily to manage cost and keep the study scope tractable; the selection is therefore paradigm-representative rather than exhaustive, and broader model coverage is a direction for future work.
@@ -46,11 +54,3 @@ Abstract | 1. Introduction | Evaluation Dimensions and Rating Criteria. | 3. Res
 - Estimated marginal means and the pre-specified contrast of Custom GPT (RAG) versus the mean of the five comparator models were computed with Kenward–Roger-adjusted degrees of freedom.
 - Citation groundedness and faithfulness were computed deterministically from the logs.
 - To test directly whether an automated judge simply rewards longer answers, we computed the length of every scored response and refitted the paired models with length as a covariate, and examined the length-accuracy association within and across conditions.
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
-- Each of the 50 questions was presented to each of the six LLMs three times (replicates) to assess response consistency, yielding a total of 900 query-response pairs (50 × 6 × 3).
-- For clarity of counts, the original study comprised 900 responses (6 systems × 50 questions × 3 replicates); the paired round re-scored 650 arm-question responses (13 arms × 50); and the automated judge (Section 2.6.5) scored 1100 responses.
-- With 50 questions × 3 replicates = 150 observations per LLM (total N = 900), we exceeded this requirement by 39%.
-- Mixed-Effects Sensitivity Analysis Because the response-level observations were clustered—each of the 50 questions was answered by all six models, with three replicates per model—we performed a confirmatory mixed-effects analysis.
-- Question types included factual questions (n = 396, 44.0%), recommendation-level questions (n = 306, 34.0%), clinical decision questions (n = 108, 12.0%), and case vignettes (n = 90, 10.0%).
-- Difficulty levels were distributed as easy (n = 162, 18.0%), medium (n = 414, 46.0%), and hard (n = 324, 36.0%).

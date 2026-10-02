@@ -94,14 +94,26 @@ We simulate patient–physician interactions using GPT-4.1 and GPT-4o-mini age
 === SECTION HEADINGS ===
 ABSTRACT | limitations of symptom extraction from free-text narratives. | dataset. | evaluation frameworks.
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - Recent studies have demonstrated that general-purpose and medically fine-tuned large language models (LLMs) can achieve impressive performance on benchmark datasets such as MedQA, PubMedQA, and MMLU Medical [1-3], which typically frame diagnosis as a static classification task based on fully specified inputs.
 - For example, [1] present Med-PaLM 2, an LLM fine-tuned with retrieval and ensemble methods, which achieves 86.5% accuracy on the USMLE-style MedQA benchmark, a 19% improvement over its predecessor.
 - Med-PaLM 2 also demonstrated significant improvements on related datasets, including MedMCQA and PubMedQA, and was preferred by physicians in human evaluations.
 - USMLE-style QA datasets (e.g., MedQA [15], MedMCQA[16]) are widely used to assess medical knowledge through multiple-choice questions.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (12 sentences, first 12) ===
+=== ARCHITECTURE (10 sentences) ===
+- This interactive diagnostic loop is critical, particularly when dealing with layperson expressions, ambiguous descriptions, or missing details.
+- LITERATURE REVIEW Recent research on medical question answering with large language models spans static exam-style QA, interactive conversational diagnosis, and conversational multi-agent systems.
+- While static benchmarks primarily assess medical knowledge, interactive and multi-agent approaches aim to model the adaptive questioning, reasoning, and collaboration observed in real clinical practice [4].
+- [5] compared chain-of-thought, self-consistency, and multi-agent prompting, finding that multi-agent methods yielded richer reasoning paths and higher accuracy than simple CoT or single-pass prompting.
+- Conversational Multiagent Approaches Large-scale multi-agent strategies have also been explored.
+- [9] introduce a MultiAgent Conversation (MAC) framework that simulates a team of “doctor” agents and a supervisor agent collaborating on diagnosis.
+- [10] introduce a language-model role-playing framework in which an LLM simulates the patient, enabling fully free-text dialogues.
+- Many studies highlight that clinical reasoning is naturally collaborative and iterative, yet few benchmarks truly reflect this aspect.
+- CoMM: Collaborative multi-agent, multi-reasoning-path prompting for complex reasoning with large language models.
+- Enhancing diagnostic capability with multi-agents conversational large language models.
+
+=== BASELINE (12 sentences) ===
 - Performance is evaluated using Zero-shot Diagnostic Accuracy (ZDA), Mean Questions to Correct Diagnosis (MQD), and Inquire Sequence Efficiency (ISE), which measures convergence toward the correct diagnosis.
 - For example, chain-of-thought or self-reflection prompts encourage longer, detailed reasoning.
 - [5] compared chain-of-thought, self-consistency, and multi-agent prompting, finding that multi-agent methods yielded richer reasoning paths and higher accuracy than simple CoT or single-pass prompting.
@@ -115,28 +127,16 @@ ABSTRACT | limitations of symptom extraction from free-text narratives. | datase
 - Baseline experiments with GPT-4.1 and related models show that diagnostic performance degrades under partial information and improves through strategic dialogue, highlighting the need for goal-directed reasoning capabilities in high-stakes clinical settings.
 - Future work will extend Q4Dx along several dimensions, including expanding the benchmark to larger and more diverse case sets, incorporating multiple baseline models and variance-aware evaluation, and exploring alternative reference strategies to better capture the multiplicity of valid diagnostic inquiry paths.
 
-=== ARCHITECTURE (10 sentences, first 12) ===
-- This interactive diagnostic loop is critical, particularly when dealing with layperson expressions, ambiguous descriptions, or missing details.
-- LITERATURE REVIEW Recent research on medical question answering with large language models spans static exam-style QA, interactive conversational diagnosis, and conversational multi-agent systems.
-- While static benchmarks primarily assess medical knowledge, interactive and multi-agent approaches aim to model the adaptive questioning, reasoning, and collaboration observed in real clinical practice [4].
-- [5] compared chain-of-thought, self-consistency, and multi-agent prompting, finding that multi-agent methods yielded richer reasoning paths and higher accuracy than simple CoT or single-pass prompting.
-- Conversational Multiagent Approaches Large-scale multi-agent strategies have also been explored.
-- [9] introduce a MultiAgent Conversation (MAC) framework that simulates a team of “doctor” agents and a supervisor agent collaborating on diagnosis.
-- [10] introduce a language-model role-playing framework in which an LLM simulates the patient, enabling fully free-text dialogues.
-- Many studies highlight that clinical reasoning is naturally collaborative and iterative, yet few benchmarks truly reflect this aspect.
-- CoMM: Collaborative multi-agent, multi-reasoning-path prompting for complex reasoning with large language models.
-- Enhancing diagnostic capability with multi-agents conversational large language models.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - From each of these, we derive partial variants exposing approximately 80% or 50% of the original symptoms.
 - Fixing the diagnosis at this stage ensures that all downstream case variants remain comparable and differ only in the information revealed to the model.
 - All variants correspond to the same underlying diagnosis but progressively omit diagnostically relevant details.
 
-=== COST (4 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- [7] utilized OSCE-style text chats with patient actors to assess AMIE across 149 cases.
+
+=== COST (4 sentences) ===
 - Specifically, we compute the Jaccard similarity (Eq.
 - This choice reflects practical constraints, as collecting large-scale, multi-turn traces of clinician reasoning under controlled information disclosure is costly and difficult to standardize.
 - ZDA is computed only for cases with complete symptom disclosure (100% reveal), where all diagnostically relevant information is already available, and interactive questioning would be unnecessary.
 - Semantic similarity between individual model-generated and reference questions is computed using BERTScore, which captures differences in phrasing and wording.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- [7] utilized OSCE-style text chats with patient actors to assess AMIE across 149 cases.

@@ -58,13 +58,26 @@ GraphRAG
 === SECTION HEADINGS ===
 Abstract. Existing Retrieval-Augmented Generation (RAG) systems | Introduction | Related Work | Methodology | Experiment | Experimental Setup | Evaluation Metrics. For MIRAGE, we report standard Accuracy. For | Ablation Analysis | Conclusion
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - We evaluate QAlign-RAG on two challenging benchmarks: (1) MIRAGE [18]: A large-scale medical RAG suite integrating ﬁve datasets (e.g., MedQA, PubMedQA) with 7,663 questions.
 - Corpus Retriever MMLU MedQA MedMCQA PubMedQA BioASQ Avg.
 - Corpus Model MMLU MedQA MedMCQA PubMedQA BioASQ Avg.
 - On the challenging PubMedQA benchmark, QAlign-RAG further achieves a robust improvement of 4.0%, indicating that reasoning-constrained retrieval is particularly eﬀective under high-noise conditions by prioritizing evidence that participates in coherent reasoning chains.
 
-=== BASELINE (18 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 31 sentences) ===
+- QAlign-RAG: Causal-Aware Pseudo-Question Generation and Debate-Driven Verification for Medical RAG Maolin Liu , Qi Yang , and Hao Wang(B) Shanghai University, Shanghai, China {yang-qi,wang-hao}@shu.edu.cn Abstract.
+- Furthermore, a debate-driven logic chain veriﬁcation mechanism leverages large language models to identify candidate reasoning paths from retrieved subgraphs and assess their logical consistency via multi-agent adversarial debate.
+- Keywords: Retrieval-Augmented Generation · Knowledge Graph · Causal Reasoning · Multi-Agent Debate · Medical Question Answering 1 Introduction With the emergence of strong capabilities in natural language processing, Large Language Models (LLMs) have attracted growing interest in the healthcare domain.
+- In the medical domain, RAG serves as a critical bridge between general-purpose LLMs and professional medical knowledge graphs or literature databases, substantially improving the accuracy and interpretability of medical question answering [20].
+- Even when relevant evidence is retrieved, the lack of mechanisms enforcing cross-stage semantic and causal consistency leads to one-sided trust [19], allowing reasoning trajectories to drift without critical assessment.
+- Overview of QAlign-RAG, which integrates decomposition, causal chain extraction, and debate-based veriﬁcation for precise answer generation.
+- In parallel, candidate chains extracted from structured medical knowledge graphs are veriﬁed through a lightweight debate-driven mechanism, shifting retrieval from correlation-based matching toward logically consistent evidence selection.
+- – Reasoning Path Exploration and Veriﬁcation: We introduce a reasoning-aware framework that aligns user query semantics with graph structures, where LLMs extract candidate causal paths from retrieved subgraphs and a multi-agent adversarial debate mechanism veriﬁes their logical consistency, ensuring correct reasoning.
+- In the medical domain, MedGraphRAG [16] bridges high-level concepts and ﬁne-grained evidence through hierarchical graph retrieval.
+- In addition, multi-agent debate methods [11] mitigate medical hallucinations by enabling agents to challenge and verify each other’s reasoning, while MedAgents [14] leverage diverse specialist roles to enhance collaborative reasoning across complex interdisciplinary cases.
+- Inspired by these paradigms, this paper introduces a relatively lightweight adversarial debate mechanism to facilitate heuristic veriﬁcation of multi-source medical knowledge.
+
+=== BASELINE (first 12 of 18 sentences) ===
 - Extensive experiments on the MIRAGE medical benchmark demonstrate that QAlign-RAG consistently outperforms strong baselines across three core corpora.
 - – Performance on Medical Benchmarks: Extensive experiments on the MIRAGE benchmark and the medical subset of GraphRAG-Benchmark show that QAlign-RAG consistently outperforms strong baselines, including MedCPT and state-of-the-art GraphRAG-based methods, with substantial gains on complex reasoning tasks.
 - Domain-adapted models such as MedCPT [8] and unsupervised retrievers like Contriever [7] established strong baselines by improving recall on medical corpora.
@@ -78,29 +91,15 @@ Abstract. Existing Retrieval-Augmented Generation (RAG) systems | Introduction |
 - To rigorously evaluate QAlign-RAG, we conduct a multi-dimensional comparison on the GraphRAG-Benchmark, unifying all baselines under the Qwen2.514B backbone and employing GPT-4o-mini as an impartial evaluator.
 - On Complex Reasoning Accuracy (CR ACC), QAlign-RAG achieves 67.9, surpassing the strongest baseline HippoRAG2 (64.0) by 3.9 points.
 
-=== ARCHITECTURE (31 sentences, first 12) ===
-- QAlign-RAG: Causal-Aware Pseudo-Question Generation and Debate-Driven Verification for Medical RAG Maolin Liu , Qi Yang , and Hao Wang(B) Shanghai University, Shanghai, China {yang-qi,wang-hao}@shu.edu.cn Abstract.
-- Furthermore, a debate-driven logic chain veriﬁcation mechanism leverages large language models to identify candidate reasoning paths from retrieved subgraphs and assess their logical consistency via multi-agent adversarial debate.
-- Keywords: Retrieval-Augmented Generation · Knowledge Graph · Causal Reasoning · Multi-Agent Debate · Medical Question Answering 1 Introduction With the emergence of strong capabilities in natural language processing, Large Language Models (LLMs) have attracted growing interest in the healthcare domain.
-- In the medical domain, RAG serves as a critical bridge between general-purpose LLMs and professional medical knowledge graphs or literature databases, substantially improving the accuracy and interpretability of medical question answering [20].
-- Even when relevant evidence is retrieved, the lack of mechanisms enforcing cross-stage semantic and causal consistency leads to one-sided trust [19], allowing reasoning trajectories to drift without critical assessment.
-- Overview of QAlign-RAG, which integrates decomposition, causal chain extraction, and debate-based veriﬁcation for precise answer generation.
-- In parallel, candidate chains extracted from structured medical knowledge graphs are veriﬁed through a lightweight debate-driven mechanism, shifting retrieval from correlation-based matching toward logically consistent evidence selection.
-- – Reasoning Path Exploration and Veriﬁcation: We introduce a reasoning-aware framework that aligns user query semantics with graph structures, where LLMs extract candidate causal paths from retrieved subgraphs and a multi-agent adversarial debate mechanism veriﬁes their logical consistency, ensuring correct reasoning.
-- In the medical domain, MedGraphRAG [16] bridges high-level concepts and ﬁne-grained evidence through hierarchical graph retrieval.
-- In addition, multi-agent debate methods [11] mitigate medical hallucinations by enabling agents to challenge and verify each other’s reasoning, while MedAgents [14] leverage diverse specialist roles to enhance collaborative reasoning across complex interdisciplinary cases.
-- Inspired by these paradigms, this paper introduces a relatively lightweight adversarial debate mechanism to facilitate heuristic veriﬁcation of multi-source medical knowledge.
-- The QAlign-RAG framework synergizes multi-source knowledge fusion, causal pattern-guided retrieval, and multi-agent debate to construct and assess logically consistent medical reasoning chains.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - Ablation study of QAlign-RAG components on the PubMed (500K) corpus using Qwen3-8B.
 - 4, the ablation study quantitatively veriﬁes the contribution of each component in QAlign-RAG.
 - When integrated, QAlign-RAG consistently outperforms all single-module variants, achieving an average improvement of approximately 9.0% over the baseline.
 
-=== COST (3 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- We evaluate QAlign-RAG on two challenging benchmarks: (1) MIRAGE [18]: A large-scale medical RAG suite integrating ﬁve datasets (e.g., MedQA, PubMedQA) with 7,663 questions.
+
+=== COST (3 sentences) ===
 - To synthesize these dispersed results into a coherent evidence pool, we compute a fusion score for each candidate document chunk .c: RRFc = .
 - To quantify the computational overhead, we evaluated the average token consumption per query using Qwen3-8B: 5.3k (No Debate), 12.6k (Round 1), and 18.4k (Round 2).
 - This scaling highlights an inherent trade-oﬀ between reasoning rigor and cost.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- We evaluate QAlign-RAG on two challenging benchmarks: (1) MIRAGE [18]: A large-scale medical RAG suite integrating ﬁve datasets (e.g., MedQA, PubMedQA) with 7,663 questions.

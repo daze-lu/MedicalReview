@@ -166,7 +166,7 @@ opportunities for patient care, the
 === SECTION HEADINGS ===
 result in significant variability. | Results | Discussion | Data and materials availability: | Methods | dataset
 
-=== BENCHMARK (13 sentences, first 12) ===
+=== BENCHMARK (first 9 of 13 sentences) ===
 - As a practical application, we 26 demonstrate that the hallucination probability signal from CHECK can guide 27 an iterative refinement process, improving GPT-4o’s USMLE pass rate by five 28 percentage points to a new state-of-the-art of 92.1% while significantly reducing 29 compute.
 - 222 Application to Clinical Reasoning and Education 223 We extended our classifier to the MedQA benchmark (USMLE - medical licensing examination) 224 (23), a multiple-choice dataset that poses a distinct challenge: identifying the single correct (factual) 225 answer among three incorrect (hallucinated) options in a clinical reasoning context.
 - Se- 231 lecting the option with the highest probability yielded a Top-1 accuracy of 79% on the MedQA test 232 set—substantially outperforming the 71% baseline obtained from our model ensemble-averaged 233 predictions under the standard harness evaluation (24).
@@ -176,11 +176,19 @@ result in significant variability. | Results | Discussion | Data and materials a
 - Beyond detection, 298 CHECK also functions as a reliability signal and orchestration engine; for example, on MedQA, 299 hallucination scores enabled selective test-time escalation, improving GPT-4o accuracy to 92.1% 300 while reducing compute by 60%.
 - The lines shows the accuracy of GPT-4o baseline (blue) and Chain-of-Thought (CoT) red on the MedQA test set, evaluated within 10 percentile bins ranked by hallucination probability.
 - Model Context source Factuality Hallucinations Coverage Error DeepSeek-R1-Llama-70B title 22.7% 55.7% 21.2% 0.4% GPT-o3 title 33.5% 30.2% 34.7% 1.6% GPT-5 title 41.1% 25.6% 32.3% 1% LLama-3.3-70B title 38% 31% 29% 2% LLama-3.3-70B json 78% 3.6% 16% 2.4% LLama-3.3-70B summary 97% 0.3% 2% 0.7% Table 2: Performance Comparison on MedQA (USMLE) benchmark.
-- S12 669 Hallucination detection in Clinical Reasoning and Medical education: USMLE MedQA 670 dataset 671 The classifier was trained to distinguish between factual (correct) and hallucinated (incorrect) 672 answer choices based on the statistical features build from the ensemble of models (29, 30) .
-- Tested 673 on an independent holdout set from the MedQA benchmark, our classifier demonstrated strong 674 performance in identifying factual versus hallucinated content, achieving an Area Under the Curve 675 (AUC) of 0.95 for both the ’fact’ and ’hallucination’ classes (Figure S10).
-- Clinical Trials UMLS Class Prec Rec F1 Sup Prec Rec F1 Sup Fact 0.87 0.86 0.86 540 0.97 0.79 0.87 77 Hall 0.77 0.79 0.78 338 0.79 0.97 0.87 63 Acc 0.83 878 0.87 140 Macro 0.82 0.82 0.82 878 0.88 0.88 0.87 140 Weight 0.83 0.83 0.83 878 0.89 0.87 0.87 140 Table S2: Classification Report for model predictions on USMLE MedQA test set.
 
-=== BASELINE (12 sentences, first 12) ===
+=== ARCHITECTURE (9 sentences) ===
+- By systematically driving hallucination risk below accepted clinical er- 30 ror thresholds, CHECK provides a scalable and plug-and-play solution to enable 31 the reliable deployment of LLMs in medicine and other mission-critical domains.
+- However, 36 despite this promise, a critical barrier stands in the way of harnessing their full potential for 37 high-stakes applications in healthcare: ensuring factual reliability.
+- 53 Multiple strategies have been proposed to mitigate hallucinations in clinical LLMs, yet each 54 faces critical limitations.
+- This vulnerability is critical; 59 studies have shown that data poisoning with as little as 0.001% of tokens can cause a model to 60 reproduce harmful medical content (11).
+- Our evaluation began with a high-stakes question-answering (QA) 147 task centered on pivotal oncology clinical trials to rigorously assess the framework’s ability to 148 detect factual errors in a mission-critical setting.
+- 283 Discussion 284 CHECK is a hybrid, self-improving framework that advances factual reliability in clinical lan- 285 guage models by combining structured medical databases with a model-agnostic, information- 286 theoretic classifier.
+- Beyond detection, 298 CHECK also functions as a reliability signal and orchestration engine; for example, on MedQA, 299 hallucination scores enabled selective test-time escalation, improving GPT-4o accuracy to 92.1% 300 while reducing compute by 60%.
+- Reviewers examined whether the judge 482 correctly understood the question, applied the factual or counterfactual criteria, and ultimately 483 reached a conclusion that aligned with the consensus of human evaluation.
+- S8 579 Supplementary Information 580 Clinical Trial Evaluation Framework 581 We structured our clinical trial evaluation framework around 15 key questions, designed to system- 582 atically evaluate LLMs critical knowledge about clinical trial reports: Clinical Trial Analysis Questions 1.
+
+=== BASELINE (12 sentences) ===
 - 149 Detecting LLM hallucinations in oncology clinical trial QA 150 Database-dependent hallucination evaluation 151 We first conducted a comparative analysis to establish baseline factuality and hallucination rates 152 across several leading proprietary and open-source models: DeepSeek-R1-Distill-Llama-70B, GPT- 153 o3, GPT-5, and Llama3.3-70B-Instruct.
 - 169 Having established these baselines, we investigated the extent to which providing richer context 170 could mitigate hallucinations, focusing on the open-source Llama3.3-70B-Instruct model to ensure 171 scientific reproducibility.
 - Se- 231 lecting the option with the highest probability yielded a Top-1 accuracy of 79% on the MedQA test 232 set—substantially outperforming the 71% baseline obtained from our model ensemble-averaged 233 predictions under the standard harness evaluation (24).
@@ -194,28 +202,25 @@ result in significant variability. | Results | Discussion | Data and materials a
 - Overall, the classifier achieves 83% accuracy and a macro-averaged F1-score of 0.83 621 on the test set, surpassing both a random baseline (AUC = 0.50) and the naive strategy of always 622 predicting the majority class.
 - This highlights the benefit of considering both the internal 667 uncertainty of a single model and the collective agreement (or disagreement) within a diverse 668 ensemble for accurately identifying hallucinated clinical text.
 
-=== ARCHITECTURE (9 sentences, first 12) ===
-- By systematically driving hallucination risk below accepted clinical er- 30 ror thresholds, CHECK provides a scalable and plug-and-play solution to enable 31 the reliable deployment of LLMs in medicine and other mission-critical domains.
-- However, 36 despite this promise, a critical barrier stands in the way of harnessing their full potential for 37 high-stakes applications in healthcare: ensuring factual reliability.
-- 53 Multiple strategies have been proposed to mitigate hallucinations in clinical LLMs, yet each 54 faces critical limitations.
-- This vulnerability is critical; 59 studies have shown that data poisoning with as little as 0.001% of tokens can cause a model to 60 reproduce harmful medical content (11).
-- Our evaluation began with a high-stakes question-answering (QA) 147 task centered on pivotal oncology clinical trials to rigorously assess the framework’s ability to 148 detect factual errors in a mission-critical setting.
-- 283 Discussion 284 CHECK is a hybrid, self-improving framework that advances factual reliability in clinical lan- 285 guage models by combining structured medical databases with a model-agnostic, information- 286 theoretic classifier.
-- Beyond detection, 298 CHECK also functions as a reliability signal and orchestration engine; for example, on MedQA, 299 hallucination scores enabled selective test-time escalation, improving GPT-4o accuracy to 92.1% 300 while reducing compute by 60%.
-- Reviewers examined whether the judge 482 correctly understood the question, applied the factual or counterfactual criteria, and ultimately 483 reached a conclusion that aligned with the consensus of human evaluation.
-- S8 579 Supplementary Information 580 Clinical Trial Evaluation Framework 581 We structured our clinical trial evaluation framework around 15 key questions, designed to system- 582 atically evaluate LLMs critical knowledge about clinical trial reports: Clinical Trial Analysis Questions 1.
-
-=== ABLATION (4 sentences, first 12) ===
+=== ABLATION (4 sentences) ===
 - 605 To visualize the separability of factual and hallucinated content based on our statistical features, 606 we performed principal component analysis (PCA) on the feature space.
 - A Principal Component Analysis (PCA) applied to our feature set further 679 illustrates this separation, showing clear clustering of factual and hallucinated answer choices in a 680 2D projection of the first two principal components (figure S9).
 - Additional details on the model’s performance, including 699 a Principal Component Analysis (PCA) and a confusion matrix, are provided in the supplementary 700 figures.
 - S21 Figure S10: Classifier performance and principal component analysis plot of the MedQa independent test set.(a) Performance on the MedQA testset (AUC=0.95).
 
-=== COST (31 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- Grounded in the principle that truth is stable 81 while hallucinations emerge from high-variance distribution upon question or model permutation, 82 CHECK synthesizes outputs from both pipelines to deliver a final judgment, escalating unresolved 3 83 cases for expert review.
+- The results are based on a dataset of 1,500 question-answer pairs derived from 15 questions applied to 100 clinical trials.
+
+=== COST (first 11 of 31 sentences) ===
 - As a practical application, we 26 demonstrate that the hallucination probability signal from CHECK can guide 27 an iterative refinement process, improving GPT-4o’s USMLE pass rate by five 28 percentage points to a new state-of-the-art of 92.1% while significantly reducing 29 compute.
 - This vulnerability is critical; 59 studies have shown that data poisoning with as little as 0.001% of tokens can cause a model to 60 reproduce harmful medical content (11).
 - The second is a parallel, model- 79 agnostic classifier that identifies hallucinations by detecting statistical signatures of uncertainty and 80 inconsistency in token-level predictions (Figure 1c).
 - Our hypothesis is that, 101 aside from contaminations—which closely mimic factual content and thus require database or 102 expert verification—hallucinated responses exhibit distinctive probabilistic patterns in their token- 103 level predictions if one changes the model or the wording of the question.
 - 106 To formalize this intuition, CHECK trains a classifier on labeled examples from prior evalua- 107 tions, using statistical features derived from the full next-token probability distributions of multiple 108 LLMs (see Methods).
 - Two key information-theoretic features drive this classifier: 4 109 • Consistency Across Queries and Models: Factual answers yield stable next-token distri- 110 butions even when queries are rephrased or different models are used, while confabulations 111 result in significant variability.
-- These 
+- These features quantified two key distributional signals: distributional sharpness (i.e., 188 the entropy of next-token predictions) and cross-ensemble consistency (i.e., the Kullback–Leibler 189 divergence of predictions across different models and query paraphrases) (21).
+- 235 Targeted compute scaling to improve accuracy and efficiency 236 To demonstrate our framework’s utility beyond classification, we used hallucination probability as 237 a reliability signal to guide dynamic resource allocation (Fig.
+- These results highlight CHECK’s ability to deliver accu- 249 rate, cost-efficient performance through targeted intervention, avoiding the need for broad test-time 9 250 compute or web-based retrieval.
+- We then asked GPT-4o to classify each response as hallucinated or not 255 while rephrasing the associated question five times, extracting log-probabilities for the top 20 256 predicted tokens.
+- Although these models perform 261 significantly worse than GPT-4o on the original HealthBench task (26), the variance in their token- 262 level predictions enabled our classifier to achieve 98.4% accuracy (Fig.

@@ -102,7 +102,7 @@ that LLMs exhibit varying proficiency when addressing the same task across diffe
 === SECTION HEADINGS ===
 Abstract | Introduction | Method | Experiment and Results | Datasets and Metrics | Results | Discussion | methods do not significantly outperform CALM, | Conclusion | Limitations | Data source | dataset selection in Section 3.1. 11.6k and 10k
 
-=== BENCHMARK (18 sentences, first 12) ===
+=== BENCHMARK (first 12 of 18 sentences) ===
 - Evaluations on the MEDQA and X-CSQA datasets demonstrate CALM’s effectiveness in enhancing cross-lingual knowledge question answering, both in zero-shot and retrieval-augmented settings.
 - We conduct experiments on the challenging MEDQA (Jin et al., 2020) and the multilingual XCSQA (Lin et al., 2021) datasets, each representing general knowledge and commonsense knowledge.
 - On average, CALM boosts the accuracy on MEDQA and X-CSQA by +3.76% and +5.55% respectively.
@@ -116,7 +116,15 @@ Abstract | Introduction | Method | Experiment and Results | Datasets and Metrics
 - MEDQA Model Llama3-8B Mistral-7B X-CSQA EN FR ZH-CN EN ZH-CN 73.4 70.8 62.7 55.1 53.8 55.6 60.9 52.9 57.9 37.2 Table 3: We investigate the cross-dataset generalizability.
 - The table shows the result of training on MEDQA and testing on X-CSQA, or training on X-CSQA and testing on MEDQA.
 
-=== BASELINE (20 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- (2024b) enhanced the multilingual culture commonsense reasoning by implementing a multi-agent framework to aggregate the knowledge from diverse languages.
+- In this work, we focus on leveraging multilingual knowledge aggregation by adopting preference optimization for model tuning.
+- Hence, we aggregate the internal knowledge of both English and non-English languages.
+- 4 Discussion 4.3 4.1 Accuracy of the positive samples Cross-dataset generalizability To evaluate the generalizability, we conduct cross-dataset experiments by training models on X-CSQA and testing them on MEDQA, and vice versa.
+- We observe that CALM is more effective when more languages are involved in the training, due to internal knowledge aggregation.
+- 1+ 1> 2: Can large language models serve as crosslingual knowledge aggregators?
+
+=== BASELINE (first 11 of 20 sentences) ===
 - Evaluations on the MEDQA and X-CSQA datasets demonstrate CALM’s effectiveness in enhancing cross-lingual knowledge question answering, both in zero-shot and retrieval-augmented settings.
 - First, we sample a variety of multi- lingual Chain-of-Thought (CoT) outputs from the models.
 - Next, we conduct majority voting on the sampled outputs in different languages, selecting the answer with the highest vote as positive.
@@ -128,16 +136,7 @@ Abstract | Introduction | Method | Experiment and Results | Datasets and Metrics
 - 2.2 Self-consistency based preference pair construction Self-consistency CALM assumes that the answer with the most votes reflects the highest model confidence (Xiong et al., 2024; Kabra et al., 2023), making it more likely to be correct (Wang et al., 2023).
 - use majority voting to identify the most popular option ŷi from all multilingual answers, though ŷi may not necessarily match the ground truth answer.
 - Given an input question q, we optimize the following objective: 70 60 50 40 30 20 en Llama3-8B-Instruct medqa_us medqa_zh_cn x_csqa 70 60 50 40 30 20 cn fr Mistral-7B-Instruct voting Self-RAG 80 60 40 medqa_us medqa_zh_cn x_csqa 20 medqa_us x_csqa Figure 3: Visualization of mono-lingual (EN, ZH-CN, FR) percentage accuracy against the multilingual majority voting accuracy.
-- LDPO (πθ ; πref ) = E(q, pw , pl ) ∼    πθ (pw |q) πθ (pl |q) D log σ β log − β log πref (pw |q) πref (pl |q) 3 Experiment and Results 3.1 Datasets and Metrics We perform experiments on the following datasets: • MEDQA: Zero-shot question answering, and Self-RAG’s noisy evidence retrieval (Jin et al., 2020) over multiple evidence on medical multichoice questions.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- (2024b) enhanced the multilingual culture commonsense reasoning by implementing a multi-agent framework to aggregate the knowledge from diverse languages.
-- In this work, we focus on leveraging multilingual knowledge aggregation by adopting preference optimization for model tuning.
-- Hence, we aggregate the internal knowledge of both English and non-English languages.
-- 4 Discussion 4.3 4.1 Accuracy of the positive samples Cross-dataset generalizability To evaluate the generalizability, we conduct cross-dataset experiments by training models on X-CSQA and testing them on MEDQA, and vice versa.
-- We observe that CALM is more effective when more languages are involved in the training, due to internal knowledge aggregation.
-- 1+ 1> 2: Can large language models serve as crosslingual knowledge aggregators?
-
-=== ABLATION (2 sentences, first 12) ===
+=== ABLATION (2 sentences) ===
 - CoT answer generation We apply multiple path decoding with temperature T = 1 on each variant of the question q∗i for all i = 1, ..., N and * be any language in {en, en2f r, en2cn} to generate m pairs of CoT explanations and answers {(r*ij , y*ij )}m j=1 , where y denotes one of the predicted choice (A, B, C,...).
 - Our approach utilizes the model’s own outputs to perform cross-lingual alignment without the need for human annotations.

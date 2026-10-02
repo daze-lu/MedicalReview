@@ -70,14 +70,7 @@ on two model
 === SECTION HEADINGS ===
 Abstract | Introduction | Related work | Method | Datasets and Evaluation | Results and Analysis | Dataset Pair x1 | Conclusion | evaluation across multi-agent workflows. | Experimental Setup and Prompt Templates | Dataset
 
-=== BASELINE (5 sentences, first 12) ===
-- weak baseline, the gain is therefore largely consistent with the stronger reviewer solving the question independently rather than extracting reliable semantic value from the weak draft.
-- Residual cases are assigned to Re-solving, where the reviewer behaves the same regardless of the draft and only differs from the generator baseline.
-- Rather than preserving a correct baseline, the second pass re-engages the question and drifts away from it.
-- x1 is the generator-only baseline, where the generator answers the question directly.
-- This design avoids contaminating the null baseline with accidental content signals such as a wrong function name.
-
-=== ARCHITECTURE (28 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 28 sentences) ===
 - Decomposing Second-Pass Gains in Multi-LLM Pipelines Jingjie Ning∗ Xueqi Li∗ Chengyu Yu∗ School of Computer Science, Carnegie Mellon University {jening, xueqil, cy4}@andrew.cmu.edu arXiv:2604.01029v2 [cs.SE] 8 Aug 2026 Abstract Multi-LLM revision pipelines use one model to review another model’s draft and are often described as collaborative error correction.
 - They distinguish information transfer from downstream recomputation and interface effects, which makes them relevant to routing, communication, resource allocation, and graph design in model cascades and multi-agent workflows.
 - The same handoff pattern increasingly appears in model cascades and multi-agent workflows, where planners, solvers, critics, and verifiers exchange intermediate artifacts.
@@ -91,7 +84,14 @@ Abstract | Introduction | Related work | Method | Datasets and Evaluation | Resu
 - Draft quality, capability asymmetry, and multi-agent decomposition.
 - Multi-agent debate frameworks improve reasoning and factuality (Du et al., 2024; Liang et al., 2024), but recent decompositions reveal simple ensembling accounts for much of the observed gain (Choi et al., 2025).
 
-=== ABLATION (7 sentences, first 12) ===
+=== BASELINE (5 sentences) ===
+- weak baseline, the gain is therefore largely consistent with the stronger reviewer solving the question independently rather than extracting reliable semantic value from the weak draft.
+- Residual cases are assigned to Re-solving, where the reviewer behaves the same regardless of the draft and only differs from the generator baseline.
+- Rather than preserving a correct baseline, the second pass re-engages the question and drifts away from it.
+- x1 is the generator-only baseline, where the generator answers the question directly.
+- This design avoids contaminating the null baseline with accidental content signals such as a wrong function name.
+
+=== ABLATION (7 sentences) ===
 - An appendix ablation comparing the Null Scaffold and the True-Null Scaffold shows only negligible differences (Appendix Table 9), suggesting that these scaffold gains are not primarily driven by trivial identifier retention.
 - For the coding task, we additionally define an ablation condition x5 , used only to test possible identifier leakage in the null scaffold.
 - Generator steps (x1 and x1r ) are cached and reused by downstream conditions so that all revision and scaffold variants for a given question operate on the same generator draft.
@@ -100,7 +100,11 @@ Abstract | Introduction | Related work | Method | Datasets and Evaluation | Resu
 - At the same time, this ablation should be interpreted narrowly.
 - It does not imply that all structural signals are irrelevant, nor that the two scaffold variants are behaviorally identical in every respect.
 
-=== COST (11 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- GPQA Diamond (Rein et al., 2023) (198 questions) consists of graduate-level multiple-choice science questions in physics, chemistry, and biology.
+- HLE (Humanity’s Last Exam) (Phan et al., 2025) (451 questions) contains expert-level questions across many disciplines and serves as a higher-difficulty MCQ complement to GPQA.
+
+=== COST (11 sentences) ===
 - Decomposing Second-Pass Gains in Multi-LLM Pipelines Jingjie Ning∗ Xueqi Li∗ Chengyu Yu∗ School of Computer Science, Carnegie Mellon University {jening, xueqil, cy4}@andrew.cmu.edu arXiv:2604.01029v2 [cs.SE] 8 Aug 2026 Abstract Multi-LLM revision pipelines use one model to review another model’s draft and are often described as collaborative error correction.
 - Parallel agentic-search rollouts can likewise become redundant when shared initial queries anchor their retrieved evidence; diverse initialization improves exploration at matched compute (Murali et al., 2026).
 - As difficulty rises, weak drafts are more likely to contain deeply flawed implementation structure, increasing the anchoring cost.
@@ -112,7 +116,3 @@ Abstract | Introduction | Related work | Method | Datasets and Evaluation | Resu
 - Importantly, the wrapper does not explicitly set decoding controls such as temperature, top-p, max tokens, or random seed.
 - When use_cache=False, the system always makes a fresh API call and does not read from or write to the cache.
 - The cache is guarded by a thread lock, so reads and writes are synchronized even if API calls are issued concurrently.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- GPQA Diamond (Rein et al., 2023) (198 questions) consists of graduate-level multiple-choice science questions in physics, chemistry, and biology.
-- HLE (Humanity’s Last Exam) (Phan et al., 2025) (451 questions) contains expert-level questions across many disciplines and serves as a higher-difficulty MCQ complement to GPQA.

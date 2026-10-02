@@ -54,12 +54,25 @@ question-answering datasets [12, 13, 14, 15, 16, 17, 18], which flatten clinical
 === SECTION HEADINGS ===
 1 Introduction | Framework for AI Agents. | Evaluation | Data Source | Data Processing | Result | 2 Results | 2.1 Introduction of MedSP1000 | 2.2 Evaluation Results across Core Competencies | 2.4 Evaluation Results across Specialties | 3 Discussion | 4 Methods | 4.1 Data Curation | Results | results | 4.2 Evaluation Framework | 4.3 Evaluation Metrics | Data availability | results. | results, final diagnostic reasoning, etc.). | evaluation and destroy the discriminative value of scoring items. | results, imaging findings, etc.
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Medmcqa: A large-scale multisubject multi-choice dataset for medical domain question answering.
 - PubMedQA: A dataset for biomedical research question answering.
 - Medxpertqa: Benchmarking expert-level medical reasoning and understanding.
 
-=== BASELINE (14 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 54 sentences) ===
+- However, most evaluations still focus on fixed medical question answering rather than the ability to function as interactive clinical agents, a capability critical to real-world practice [8, 9, 10, 11].
+- We instantiate a closed-loop multi-agent evaluation framework.
+- Additional test-time compute does not close this gap: on the subset used for this analysis, applying Best-of-N sampling and a MDT-style multi-agent strategy to GPT-5.5 changes its macro completion rate from 67.1% to 67.8% and 68.0%, respectively.
+- In this way, the scenario background, role information, dynamic events, and grading references, which originally dispersed across multiple files, are reorganized into executable structured materials to support an effective multi-agent SP simulation.
+- 2.1.2 Human Validation of MedSP1000 We further ensure the reliability of MedSP1000 through clinician validation by collaborating with twelve clinicians (mean 8 years of medical training) from different affiliated hospitals of Shanghai Jiao Tong University, confirming that both the data-construction pipeline and the evaluation framework are trustworthy.
+- For the specialty-level, we first calculate the rate per case and then aggregate them through averaging.
+- To ensure reproducibility, all LLMs, including those deployed in our multi-agent evaluation framework and the assessed clinician one, are implemented using deterministic decoding (temperature = 0).
+- GPT-5.5 attains the highest score in 10 of the 15 specialties, with the lead passing to another general-purpose model in the remainder, most notably in Critical Care, where Gemini-3.1-Pro reaches 71.4%, narrowly ahead of DeepSeek-V4-Pro (70.5%) and GPT-5.5 (68.0%).
+- Among the higher-volume specialties (n ≥ 36), mean completion averaged across all seven models is highest in Emergency medicine (63.4%), Internal medicine (63.1%), Surgery (62.4%) and Critical Care (61.0%), and lowest in Primary care (47.8%), Geriatrics (51.2%) and Obstetrics and gynecology (51.6%).
+- As shown in Figure 6a, the single-pass baseline reaches a macro completion rate of 67.1%, Best-of-5 with self-consistency aggregation reaches 67.8%, and the five-specialist MDT reaches 68.0%.
+- This suggests that neither test-time scaling through additional sampling nor multi-agent multidisciplinary collaboration produces a discernible overall improvement on this interactive clinical benchmark, implying that introducing more complex agentic prompting strategies cannot overcome the fundamental constraints of the base LLMs’ intrinsic capabilities.
+
+=== BASELINE (first 12 of 14 sentences) ===
 - As shown in Figure 6a, the single-pass baseline reaches a macro completion rate of 67.1%, Best-of-5 with self-consistency aggregation reaches 67.8%, and the five-specialist MDT reaches 68.0%.
 - Macro rubric-completion rate for the baseline, Best-of-N (BoN, N = 5) and MDT.
 - Under the MedAgents scaffold (Sup|10 plementary Figure 5), in which five GPT-5.5 subspecialists emit proposals aggregated by majority vote, a PICU case of a 2-year-old with altered mental status terminates prematurely.
@@ -73,28 +86,20 @@ question-answering datasets [12, 13, 14, 15, 16, 17, 18], which flatten clinical
 - 5.2.3 A MedAgents Case: Multi-Agent Debate and Premature Termination As shown in Supplementary Figure 5, the examinee here is MedAgents, a multi-agent system driven by GPT-5.5 in which five virtual subspecialists independently emit {speak, actions, eos} proposals at each turn and a synthesiser aggregates them by majority vote.
 - The pattern is that convening multiple specialist perspectives appears to make the system more inclined to judge the situation “already handled,” so the majority votes to terminate before the breadth of resuscitation and monitoring is covered.
 
-=== ARCHITECTURE (54 sentences, first 12) ===
-- However, most evaluations still focus on fixed medical question answering rather than the ability to function as interactive clinical agents, a capability critical to real-world practice [8, 9, 10, 11].
-- We instantiate a closed-loop multi-agent evaluation framework.
-- Additional test-time compute does not close this gap: on the subset used for this analysis, applying Best-of-N sampling and a MDT-style multi-agent strategy to GPT-5.5 changes its macro completion rate from 67.1% to 67.8% and 68.0%, respectively.
-- In this way, the scenario background, role information, dynamic events, and grading references, which originally dispersed across multiple files, are reorganized into executable structured materials to support an effective multi-agent SP simulation.
-- 2.1.2 Human Validation of MedSP1000 We further ensure the reliability of MedSP1000 through clinician validation by collaborating with twelve clinicians (mean 8 years of medical training) from different affiliated hospitals of Shanghai Jiao Tong University, confirming that both the data-construction pipeline and the evaluation framework are trustworthy.
-- For the specialty-level, we first calculate the rate per case and then aggregate them through averaging.
-- To ensure reproducibility, all LLMs, including those deployed in our multi-agent evaluation framework and the assessed clinician one, are implemented using deterministic decoding (temperature = 0).
-- GPT-5.5 attains the highest score in 10 of the 15 specialties, with the lead passing to another general-purpose model in the remainder, most notably in Critical Care, where Gemini-3.1-Pro reaches 71.4%, narrowly ahead of DeepSeek-V4-Pro (70.5%) and GPT-5.5 (68.0%).
-- Among the higher-volume specialties (n ≥ 36), mean completion averaged across all seven models is highest in Emergency medicine (63.4%), Internal medicine (63.1%), Surgery (62.4%) and Critical Care (61.0%), and lowest in Primary care (47.8%), Geriatrics (51.2%) and Obstetrics and gynecology (51.6%).
-- As shown in Figure 6a, the single-pass baseline reaches a macro completion rate of 67.1%, Best-of-5 with self-consistency aggregation reaches 67.8%, and the five-specialist MDT reaches 68.0%.
-- This suggests that neither test-time scaling through additional sampling nor multi-agent multidisciplinary collaboration produces a discernible overall improvement on this interactive clinical benchmark, implying that introducing more complex agentic prompting strategies cannot overcome the fundamental constraints of the base LLMs’ intrinsic capabilities.
-- We attribute this to multi-agent prompting strategies instead introducing overconfidence, which leads the model to commit to decisions prematurely on some dimensions and thereby miss key information that would otherwise have been revealed in later turns (see Supplementary Figure 5 for a representative case study).
-
-=== ABLATION (5 sentences, first 12) ===
+=== ABLATION (5 sentences) ===
 - We use its flagship open-weight variant, Qwen3.5-397B-A17B, a Mixture-of-Experts model with 397B total parameters and 17B activated per token.
 - ◦ MedGemma [39]: MedGemma is a variant of Gemma 3, which is optimized for the medical domain by Google DeepMind.
 - - The semantics of a "scenario" is "one independently runnable variant of the clinical / ,→ communication encounter".
 - Only split into a separate scenario when the original material ,→ explicitly provides identifying anchors for that variant on its own (e.g., a different ,→ counterpart, different setting, different age/identity, different task, or any other ,→ explicit information that distinguishes the variant).
 - No variants ,→ of such expressions are allowed.
 
-=== COST (17 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
+- Notably, during the validation process, the clinicians also corrected any identified errors, yielding a human-verified clean subset MedSP1000-Verified, including 100 cases.
+- The two extremes of the full distribution fall in the smallest specialties: ENT & Ophthalmology has the lowest mean (26.8%) and Hematology and oncology the highest (67.9%), though both rest on fewer than 20 cases with correspondingly wide intervals.
+- Specifically, we curate 1,638 cases across 17 clinical specialties, carrying 24,602 expertdefined rubric items mapped to the six ACGME competencies.
+- 5.1 Full Results on the Human-Annotated Subset Supplementary Table 1 reports the per-model rubric completion rate on the human-annotated subset of 100 cases, the high-quality subset constructed and verified by twelve clinicians that is also used for the test-time scaling experiment in the main text.
+
+=== COST (first 12 of 17 sentences) ===
 - The bestperforming model, GPT-5.5, completes only 60.4% of expert-defined rubric items, whereas the strongest medically specialized model reaches 40.0%; increasing test-time compute produces no measurable gain.
 - Additional test-time compute does not close this gap: on the subset used for this analysis, applying Best-of-N sampling and a MDT-style multi-agent strategy to GPT-5.5 changes its macro completion rate from 67.1% to 67.8% and 68.0%, respectively.
 - In the table, two complementary average metrics are reported: the micro rate, which is computed by pooling all relevant rubric items together (weighting each rubric item equally), and the macro rate, which is computed by averaging the six per-competency scores so that each ACGME dimension is weighted equally.
@@ -107,9 +112,3 @@ question-answering datasets [12, 13, 14, 15, 16, 17, 18], which flatten clinical
 - Allocating additional test-time compute to the strongest model, GPT-5.5, yields no discernible overall gain: the single-pass baseline scores 67.1%, Best-of-5 with self-consistency aggregation 67.8%, and a five-specialist MedAgents consultation 68.0%, differing by at most 0.9 points and statistically indistinguishable.
 - Its full system prompt is provided in Supplementary Section 5.5.2, and the metrics computed from its judgements are defined in Section 4.3.
 - Specialty-level scores are computed analogously, by restricting the macro average in equation (2) to cases within a given specialty.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- Notably, during the validation process, the clinicians also corrected any identified errors, yielding a human-verified clean subset MedSP1000-Verified, including 100 cases.
-- The two extremes of the full distribution fall in the smallest specialties: ENT & Ophthalmology has the lowest mean (26.8%) and Hematology and oncology the highest (67.9%), though both rest on fewer than 20 cases with correspondingly wide intervals.
-- Specifically, we curate 1,638 cases across 17 clinical specialties, carrying 24,602 expertdefined rubric items mapped to the six ACGME competencies.
-- 5.1 Full Results on the Human-Annotated Subset Supplementary Table 1 reports the per-model rubric completion rate on the human-annotated subset of 100 cases, the high-quality subset constructed and verified by twelve clinicians that is also used for the test-time scaling experiment in the main text.

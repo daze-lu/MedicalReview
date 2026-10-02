@@ -50,7 +50,7 @@ accurate single-turn medical question-answering (Chen et al., 2023; Liévin et a
 === SECTION HEADINGS ===
 1. Introduction | 3. Results | experiments are provided in Appendix D. | 4. Discussion | Dataset
 
-=== BENCHMARK (52 sentences, first 12) ===
+=== BENCHMARK (first 12 of 52 sentences) ===
 - We find that solving MedQA problems in the sequential decision-making format of AgentClinic is considerably more challenging, resulting in diagnostic accuracies that can drop to below a tenth of the original accuracy.
 - Among these, LLMs have quickly surpassed the average human score on the United States Medical Licensing Exam (USMLE) in a short amount of time, from 38.1% in September 2021 (Gu et al., 2021) to 90.2% in November 2023 (Nori et al., 2023) (human passing score is 60%, human expert score is 87% (Liévin et al., 2023)).
 - Accuracy of GPT-4 on AgentClinic-MedQA based on patient language model (middle).
@@ -64,21 +64,7 @@ accurate single-turn medical question-answering (Chen et al., 2023; Liévin et a
 - Comparison of models Here we discuss the accuracy of various language models on AgentClinic-MedQA.
 - We also find that the diagnostic accuracy in AgentClinic-MedQA is influenced by both the amount of interaction time and the choice of patient language model.
 
-=== BASELINE (18 sentences, first 12) ===
-- Comparing tools from the Agent Toolbox This section evaluates the impact of six agent tools—Zero-Shot Chain-of-Thought (CoT), One-Shot CoT, Reflection CoT, Adaptive RAG (Book), Adaptive RAG (Web), and Notebook—on the diagnostic accuracy of various language models (tools further described in Appendix K).
-- Notably, GPT-4 reached its highest accuracy of 42.2% with Reflection CoT, surpassing Claude 3.5 in this specific tool.
-- Llama3-70b demonstrated significant improvements, averaging a 9.4% increase across all tools, with the Notebook and Reflection CoT tools boosting its accuracy to 41.1%.
-- Overall, the findings indicate a hierarchy in model performance, with Claude 3.5 consistently outperforming other models across most tools, except in the case of Reflection CoT where GPT-4 excels.
-- Llama3-70b showed notable gains with certain tools, while GPT-4o-mini had mixed results, benefiting from some tools like Reflection CoT and Adaptive RAG (Web) but showing slight decreases with others.
-- Few shot chain-of-thought driven reasoning to prompt llms for open ended medical question answering.
-- Large language models are zero-shot reasoners.
-- Medagents: Large language models as collaborators for zero-shot medical reasoning.
-- Chain-of-thought prompting elicits reasoning in large language models.
-- (Schmidgall et al., 2024) shows that the introduction of a simple bias prompt can lead to large reductions in accuracy on the MedQA dataset and that this effect can be partially mitigated using various prompting techniques, such as one-shot or few-shot learning.
-- The improved performance across all configurations compared to single-agent baselines suggests that task specialization among agents enables more comprehensive data collection and interpretation, particularly when supported by robust collaboration mechanisms.
-- Tool Descriptions Chain-of-thought Chain-of-thought reasoning is a technique that allows language agents to articulate their reasoning process step-by-step when solving complex problems (Kojima et al.
-
-=== ARCHITECTURE (27 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 27 sentences) ===
 - Language agents Four language agents are used in the AgentClinic benchmark: a patient agent, doctor agent, measurement agent, and a moderator (Figure 1).
 - Moderator agent compares conclusion to ground truth diagnosis at the end of the simulation.
 - In general, we separate information by what is provided to each agent, including the objective for the doctor, patient history and symptoms for the patient, physical examination findings for the measurement, and the correct diagnosis for the moderator.
@@ -92,10 +78,33 @@ accurate single-turn medical question-answering (Chen et al., 2023; Liévin et a
 - MedAgents (Tang et al., 2023) emphasizes QA improvement through agent collaboration but does not simulate patient interactions or decision-making processes.
 - Cognitive biases and heuristics in medical decision making: a critical review using a systematic search strategy.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 18 sentences) ===
+- Comparing tools from the Agent Toolbox This section evaluates the impact of six agent tools—Zero-Shot Chain-of-Thought (CoT), One-Shot CoT, Reflection CoT, Adaptive RAG (Book), Adaptive RAG (Web), and Notebook—on the diagnostic accuracy of various language models (tools further described in Appendix K).
+- Notably, GPT-4 reached its highest accuracy of 42.2% with Reflection CoT, surpassing Claude 3.5 in this specific tool.
+- Llama3-70b demonstrated significant improvements, averaging a 9.4% increase across all tools, with the Notebook and Reflection CoT tools boosting its accuracy to 41.1%.
+- Overall, the findings indicate a hierarchy in model performance, with Claude 3.5 consistently outperforming other models across most tools, except in the case of Reflection CoT where GPT-4 excels.
+- Llama3-70b showed notable gains with certain tools, while GPT-4o-mini had mixed results, benefiting from some tools like Reflection CoT and Adaptive RAG (Web) but showing slight decreases with others.
+- Few shot chain-of-thought driven reasoning to prompt llms for open ended medical question answering.
+- Large language models are zero-shot reasoners.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- (Schmidgall et al., 2024) shows that the introduction of a simple bias prompt can lead to large reductions in accuracy on the MedQA dataset and that this effect can be partially mitigated using various prompting techniques, such as one-shot or few-shot learning.
+- The improved performance across all configurations compared to single-agent baselines suggests that task specialization among agents enables more comprehensive data collection and interpretation, particularly when supported by robust collaboration mechanisms.
+- Tool Descriptions Chain-of-thought Chain-of-thought reasoning is a technique that allows language agents to articulate their reasoning process step-by-step when solving complex problems (Kojima et al.
+
+=== ABLATION (1 sentences) ===
 - Similar to AIME, the CRAFT-MD benchmark (Johri et al., 2023) proposes evaluating LLMs through natural dialogues on dermatology questions, however without the use of images.
 
-=== COST (8 sentences, first 12) ===
+=== SAMPLE_SIZE (7 sentences) ===
+- For AgentClinic-NEJM we select a curated sample of 120 questions from NEJM case challenges and proceed with the same template formatting as AgentClinic-MedQA/MIMIC-IV.
+- The doctor agent is allowed N=20 patient and measurement interactions before a diagnosis must be made.
+- Reducing the number of interactions from N=20 to N=10 significantly decreases accuracy from 52% to 25%, likely due to insufficient information being gathered, while increasing N beyond 20 to N=30 slightly reduces accuracy, possibly due to the complexity of processing larger inputs (Appendix F.1).
+- For other experiments we’ve demonstrated, the number of interactions between the patient agent and doctor agent was set to N=20.
+- We test decreasing the time to N=10 and N=15 as well as increasing the time to values of to N=25 and N=30.
+- We find that accuracy decreases from 52% when N=20 to 25% when N=10 and 38% when N=15 (Fig.
+- When N is set to a larger value, N=25 and N=30, the accuracy actually decreases slightly from 52% when N=20 to 48% when N=25 and 43% when N=30.
+
+=== COST (8 sentences) ===
 - In Synthetic Data for Computer Vision Workshop@ CVPR 2024, 2024.
 - Frontiers of Computer Science, 18(6):186345, 2024.
 - (2020) fine-tuned on additional tokens and with human feedback Christiano et al.
@@ -104,12 +113,3 @@ accurate single-turn medical question-answering (Chen et al., 2023; Liévin et a
 - Llama 2 70B-Chat: Llama is an open-access model developed by Meta, which was trained on 2 trillion tokens from publicly available data Touvron et al.
 - We were unable to include this for all AgentClinic benchmarks due to the extraordinarily high cost of o1-preview inference (e.g.
 - You are limited to generating 1000 characters (approx 200 words, 234 tokens) for the entire notebook.
-
-=== SAMPLE_SIZE (7 sentences, first 12) ===
-- For AgentClinic-NEJM we select a curated sample of 120 questions from NEJM case challenges and proceed with the same template formatting as AgentClinic-MedQA/MIMIC-IV.
-- The doctor agent is allowed N=20 patient and measurement interactions before a diagnosis must be made.
-- Reducing the number of interactions from N=20 to N=10 significantly decreases accuracy from 52% to 25%, likely due to insufficient information being gathered, while increasing N beyond 20 to N=30 slightly reduces accuracy, possibly due to the complexity of processing larger inputs (Appendix F.1).
-- For other experiments we’ve demonstrated, the number of interactions between the patient agent and doctor agent was set to N=20.
-- We test decreasing the time to N=10 and N=15 as well as increasing the time to values of to N=25 and N=30.
-- We find that accuracy decreases from 52% when N=20 to 25% when N=10 and 38% when N=15 (Fig.
-- When N is set to a larger value, N=25 and N=30, the accuracy actually decreases slightly from 52% when N=20 to 48% when N=25 and 43% when N=30.

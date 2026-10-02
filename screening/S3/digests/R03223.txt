@@ -62,7 +62,11 @@ DSPy (Khattab et al., 2021, 2024). The f
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Methodology | Experimental Setup | Dataset: We evaluated our system on the | Evaluation Metrics: Following the official | Results | Conclusion | Limitations | dataset for addressing patient’s information needs
 
-=== BASELINE (17 sentences, first 12) ===
+=== ARCHITECTURE (2 sentences) ===
+- This difficulty is amplified in the clinical domain, where identifying the correct evidence from lengthy medical notes is critical for accurate answers.
+- The final label is obtained by majority vote, R X (r) vi = ŷi , r=1 ŷi =  1 if vi ≥ τ = ⌈R/2⌉, 0 otherwise, This aggregation suppresses spurious single-run errors and retains sentences identified as essential by at least three of the five passes, thereby reducing variance and boosting the expected F1 of the evidence selection step.
+
+=== BASELINE (first 12 of 17 sentences) ===
 - For each stage, we automatically explore the prompt space with DSPy’s MIPROv2 optimizer, jointly tuning instructions and few-shot demonstrations on the development set.
 - A self-consistency voting scheme further improves evidence recall without sacrificing precision.
 - On the hidden test set, our method attains an overall score of 51.5, placing second stage while outperforming standard zero-shot and few-shot prompting by over 20 and 10 points, respectively.
@@ -76,21 +80,17 @@ Abstract | Introduction | Related Work | Methodology | Experimental Setup | Data
 - • Few-Shot Prompting: Adds two manually selected demonstrations to each stage’s prompt but preserves the terse directive style.
 - We observe a substantial margin of improvement over baseline prompting strategies: our method outperforms the zero-shot and few-shot variants by approximately 20 and 10 points, respectively, on the overall score.
 
-=== ARCHITECTURE (2 sentences, first 12) ===
-- This difficulty is amplified in the clinical domain, where identifying the correct evidence from lengthy medical notes is critical for accurate answers.
-- The final label is obtained by majority vote, R X (r) vi = ŷi , r=1 ŷi =  1 if vi ≥ τ = ⌈R/2⌉, 0 otherwise, This aggregation suppresses spurious single-run errors and retains sentences identified as essential by at least three of the five passes, thereby reducing variance and boosting the expected F1 of the evidence selection step.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - We used the 20 development cases for prompt optimization and for all ablations.
 - We report a strict variant that counts only essential Table 1: Evaluation of participants on factuality and relevance metrics.
 - We observe a substantial margin of improvement over baseline prompting strategies: our method outperforms the zero-shot and few-shot variants by approximately 20 and 10 points, respectively, on the overall score.
 
-=== COST (5 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- The official split provides 20 cases as a development set and 100 cases as a test set .
+
+=== COST (5 sentences) ===
 - These results indicate that data-driven prompt optimization is a cost-effective alternative to model fine-tuning for high-stakes clinical QA, advancing the reliability of AI assistants in healthcare.
 - Consequently, prompt-based methods offer a practical and cost effective solution.
 - Furthermore, the model has not been domain-adapted and relies on a generic tokenizer, potentially missing specialized medical vocabulary crucial for understanding nuanced queries.
 - The modular two-step process, while flexible, introduces latency and risk of compounding errors, especially as the size of the candidate space in MIPROv2 grows.
 - To accommodate the extensive clinical context and few-shot demonstrations during prompt optimization, we allocate a maximum context window of 10,000 tokens.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- The official split provides 20 cases as a development set and 100 cases as a test set .

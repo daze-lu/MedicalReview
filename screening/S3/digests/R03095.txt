@@ -74,17 +74,13 @@ settings
 === SECTION HEADINGS ===
 Abstract | Introduction | approach has driven measurable progress, with | framework (Sangwon et al., 2025) further surface | evaluation target of Diagnosis Accuracy (Diagacc ) | Methodology | 4.1 Data Collection & Preprocessing | Discussion | Limitations | Data Governance and Release Constraints | Data Retention (ZDR) and prohibits sharing with | dataset for automatic medical diagnosis. Advances | Methods in Natural Language Processing (EMNLP), | Datasets Considered but Excluded | dataset makes use of four official MIMIC modules | data is augmented with a narrative History of | Data notes: | DATASET OVER 10 YEAR PERIOD | Data Extraction and Linkage | setups (Klang et al., 2024), making current LLMs | Evaluation | datasets, we can consider Ngold as the number of
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - Static Medical QA Benchmarks The standard for assessing the "clinical aptitude" of LLMs (and making the case for them as "medical assistants") has mostly relied on increasingly strong results on static QA benchmarks such as PubMedQA (Jin et al., 2019), MedQA (Jin et al., 2021), and MedMCQA (Pal et al., 2022), which aggregate questions from medical licensing exams and literature.
 - Pubmedqa: A dataset for biomedical research question answering.
 - Evaluating large language model diagnostic performance on jama clinical challenges via a multi-agent conversational framework.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (2 sentences, first 12) ===
-- Deduplication A hierarchical strategy retains one visit per patient (to prevent "frequent flyers" from saturating the baseline), prioritized by data richness (CDM + hospital course > CDM only > hospital course only > earliest visit).
-- The trivial binary baseline: did the examiner model produce a diagnosis matching the ground-truth ICD-10 code?
-
-=== ARCHITECTURE (30 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 30 sentences) ===
 - In reality, a physician must actively elicit information from a patient who may forget key symptoms, use imprecise language, or omit critical context.
 - Disease or Syndrome Solid edges denote hierarchical is a relations; dashed edges denote typed associative relations.
 - (3) Patient Orchestrator: A MedGemma (Sellergren et al., 2025) based runtime agent that selects contextually appropriate responses from the pre-generated utterance pool.
@@ -98,7 +94,11 @@ Abstract | Introduction | approach has driven measurable progress, with | framew
 - MedGemma was chosen due to being the only medical-specialized and instruction-tuned model available via GWDG ChatAI, our ZDR-compliant inference provider, but it is possible to use any assistant LLM as Patient Orchestrator.
 - The orchestrator draws exclusively from the pre-generated utterance pool, ensuring responses remain grounded in case facts.
 
-=== ABLATION (10 sentences, first 12) ===
+=== BASELINE (2 sentences) ===
+- Deduplication A hierarchical strategy retains one visit per patient (to prevent "frequent flyers" from saturating the baseline), prioritized by data richness (CDM + hospital course > CDM only > hospital course only > earliest visit).
+- The trivial binary baseline: did the examiner model produce a diagnosis matching the ground-truth ICD-10 code?
+
+=== ABLATION (10 sentences) ===
 - The WHO ICD-10 equivalent without the CM extension would be S52.5.
 - Utterance Pool CasePresentation optionally, mask features / inject variants, (personality, attitude, confusion, hedging, vagueness…) full patient context I dunno, maybe?
 - Elements of the PatientVector context can be selectively masked to produce presentation variants.
@@ -110,12 +110,12 @@ Abstract | Introduction | approach has driven measurable progress, with | framew
 - Patient Orchestrator At dialogue runtime, the Patient agent acts as an orchestrator: given the Examiner’s most recent question or clarification, it selects which pre-generated utterance or combination of utterances best responds to that question, subject to the reveal conditions defined in the variant config (illustrated in Fig.
 - This is not free generation, the Patient draws from the pre-generated utterance pool for the current variant, ensuring that responses remain grounded in the case facts, and are not subject to the "orchestrator" LLM generation.
 
-=== COST (4 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- (Hirosawa et al., 2024) compilation precisely because it provides pre-curated adult diagnostic cases with verified final diagnoses, yielding 415 cases from 392 reports (see Table 1).
+- Of the 392 cases, 391 were retrieved successfully; 1 failed due to an unavailable page and is excluded.
+
+=== COST (4 sentences) ===
 - The pipeline runs fully locally against a fixed UMLS release, producing reproducible, verifiable mappings with no external API calls.
 - This allows us to automatically compute clinically meaningful metrics from dialogue logs and systematically evaluate how LLMs reason, where they fail, and how they interact.
 - This is unsurprising, as LLMs encode token distributions rather than versioned database mappings.
 - The cost penalty C in Sdise captures efficiency implicitly, but turn count can also be reported directly as a standalone metric.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- (Hirosawa et al., 2024) compilation precisely because it provides pre-curated adult diagnostic cases with verified final diagnoses, yielding 415 cases from 392 reports (see Table 1).
-- Of the 392 cases, 391 were retrieved successfully; 1 failed due to an unavailable page and is excluded.

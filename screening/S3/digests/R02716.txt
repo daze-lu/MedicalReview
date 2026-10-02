@@ -68,7 +68,7 @@ Voting (PPV; Sakai et al., 2025), a liquid-democracy mechanism that propagates v
 === SECTION HEADINGS ===
 Abstract | Introduction | Approach. We treat each group of samples as a delegate | Related Work | framework. | result on P (True) is consistent with this. | Setup. Fix a set of voters N = {d1 , . . . , dn } and a set of | Method | approach 1 when the 8 samples spread evenly across letters. | Experiments | ablation. | dataset-level comparison below quantifies this compression: | Discussion | ablation is the choice of When. Geometry (Whom) is | Conclusion
 
-=== BENCHMARK (14 sentences, first 12) ===
+=== BENCHMARK (first 12 of 14 sentences) ===
 - On MMLU-Pro with 128 samples per question, delegation beats majority by +1.5 pp overall and +2.24 pp on non-trivial questions (McNemar p ≈ 1.0 × 10−14 , n = 8,099), overturning wrong majorities whose answer cluster is geometrically incoherent while the correct minority is tight.
 - [2025], who replace majority with aggregators that exploit first- and second-order correlations among model responses, evaluating on MMLU and UltraFeedback; we differ in using a single model’s repeated samples (not a panel of models), and in grounding the aggregator in a formal delegation mechanism with an explicit per-voter confidence parameterization.
 - (ii) A large-scale empirical study on the full 12,032question MMLU-Pro test split: PPV with α = 1 − Ĥ achieves 42.2% versus majority’s 40.7%, and 30.2% versus 28.0% on the 8,099 non-trivial questions (+2.24 pp, paired McNemar p ≈ 10−14 ).
@@ -82,21 +82,7 @@ Abstract | Introduction | Approach. We treat each group of samples as a delegate
 - The cleanest open problem we leave is the polarity question: on most MMLUPro questions, lower-entropy voters are more reliable, but on a structured minority the relationship inverts.
 - Our negative results 9 Figure 6: Full-dataset validation of Theorem 1 (MMLU-Pro, non-trivial questions resolved to a top-two letter, n = 7,688).
 
-=== BASELINE (23 sentences, first 12) ===
-- 1 Introduction Sampling an LLM many times and aggregating the answers, a procedure known as self-consistency [Wang et al., 2023], is now standard practice for reasoning tasks.
-- The aggregator is almost always majority vote over the parsed answers: simple, model-agnostic, label-free, and a strong baseline.
-- A coherent minority cluster plus a defecting majority voter ( v9 ) absorb enough redirected mass to flip the consensus.
-- [2025], who replace majority with aggregators that exploit first- and second-order correlations among model responses, evaluating on MMLU and UltraFeedback; we differ in using a single model’s repeated samples (not a panel of models), and in grounding the aggregator in a formal delegation mechanism with an explicit per-voter confidence parameterization.
-- Adaptive sampling methods reduce the sample budget without sacrificing accuracy: RASC [Wan et al., 2025] trains a CoT-quality scoring function for early stopping and score-weighted voting; Aggarwal et al.
-- Cordero-Encinar and Duncan [2025] provide a theoretical foundation, deriving finite-sample concentration bounds that quantify how reliably majority vote recovers the mode of the model’s distribution, and introduce the Martingale Majority Certificate as a sequential stopping rule.
-- Best-of-N with a verifier [Cobbe et al., 2021, Lightman et al., 2023] is the standard parallel baseline.
-- Self-consistency and multi-sample aggregation Wang et al.
-- [2023] established sample-and-vote as the default unsupervised aggregator for chain-of-thought reasoning.
-- There are generative approaches like Universal Self-Consistency (USC; Chen et al.
-- Ranked voting methods such as instant-runoff voting, Borda count, mean reciprocal rank have recently been applied to LLM self-consistency, yielding modest gains over plurality [Wang et al., 2025].
-- [2024] show that debate between models can surface factual errors that a single model would propagate.
-
-=== ARCHITECTURE (44 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 44 sentences) ===
 - We aggregate by delegation instead (Propagational Proxy Voting, PPV; Sakai et al., 2025): each group of samples keeps weight on its own answer in proportion to its entropybased confidence (When) and routes the rest to peers by reasoning-embedding similarity (Whom); the stationary distribution of the resulting delegation matrix picks the consensus answer.
 - 1 Introduction Sampling an LLM many times and aggregating the answers, a procedure known as self-consistency [Wang et al., 2023], is now standard practice for reasoning tasks.
 - The aggregator is almost always majority vote over the parsed answers: simple, model-agnostic, label-free, and a strong baseline.
@@ -110,7 +96,21 @@ Abstract | Introduction | Approach. We treat each group of samples as a delegate
 - Our work is parallel and unsupervised: we draw 128 samples and apply a richer aggregation function, with no additional rollouts and no verifier.
 - Self-consistency and multi-sample aggregation Wang et al.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 12 of 23 sentences) ===
+- 1 Introduction Sampling an LLM many times and aggregating the answers, a procedure known as self-consistency [Wang et al., 2023], is now standard practice for reasoning tasks.
+- The aggregator is almost always majority vote over the parsed answers: simple, model-agnostic, label-free, and a strong baseline.
+- A coherent minority cluster plus a defecting majority voter ( v9 ) absorb enough redirected mass to flip the consensus.
+- [2025], who replace majority with aggregators that exploit first- and second-order correlations among model responses, evaluating on MMLU and UltraFeedback; we differ in using a single model’s repeated samples (not a panel of models), and in grounding the aggregator in a formal delegation mechanism with an explicit per-voter confidence parameterization.
+- Adaptive sampling methods reduce the sample budget without sacrificing accuracy: RASC [Wan et al., 2025] trains a CoT-quality scoring function for early stopping and score-weighted voting; Aggarwal et al.
+- Cordero-Encinar and Duncan [2025] provide a theoretical foundation, deriving finite-sample concentration bounds that quantify how reliably majority vote recovers the mode of the model’s distribution, and introduce the Martingale Majority Certificate as a sequential stopping rule.
+- Best-of-N with a verifier [Cobbe et al., 2021, Lightman et al., 2023] is the standard parallel baseline.
+- Self-consistency and multi-sample aggregation Wang et al.
+- [2023] established sample-and-vote as the default unsupervised aggregator for chain-of-thought reasoning.
+- There are generative approaches like Universal Self-Consistency (USC; Chen et al.
+- Ranked voting methods such as instant-runoff voting, Borda count, mean reciprocal rank have recently been applied to LLM self-consistency, yielding modest gains over plurality [Wang et al., 2025].
+- [2024] show that debate between models can surface factual errors that a single model would propagate.
+
+=== ABLATION (6 sentences) ===
 - PPV correct, majority wrong Majority correct, PPV wrong Net Two-sided exact binomial p 6 366 185 +181 ≈ 1.0 × 10−14 Mechanism We unpack how PPV delivers the gain through a worked example, the mirrored failure case, and a When/Whom ablation.
 - To isolate which lever delivers the gain, we ablate each independently: • Fix Whom, vary When.
 - No cell beats cosine-only Whom, with the best quality variant losing by a single question, and 11 of the 25 cells lose significantly (paired McNemar p < 0.05): quality-gating with the wrong polarity is actively harmful.
@@ -118,7 +118,17 @@ Abstract | Introduction | Approach. We treat each group of samples as a delegate
 - The transition kernel is invariant under the action of Sk × Sm permuting voters within blocks, so absorption probabilities are constant on each block.
 - Across all our experiments the dominant ablation is the choice of When.
 
-=== COST (25 sentences, first 12) ===
+=== SAMPLE_SIZE (8 sentences) ===
+- On MMLU-Pro with 128 samples per question, delegation beats majority by +1.5 pp overall and +2.24 pp on non-trivial questions (McNemar p ≈ 1.0 × 10−14 , n = 8,099), overturning wrong majorities whose answer cluster is geometrically incoherent while the correct minority is tight.
+- Our work is parallel and unsupervised: we draw 128 samples and apply a richer aggregation function, with no additional rollouts and no verifier.
+- Let ē(q) = S1 c=1 ec denote the per-question centroid over all S = 128 samples.
+- We partition the 128 samples deterministically into n = 16 groups of g = 8.
+- Table 2: Accuracy on MMLU-Pro test (Qwen3-1.7B, 128 samples/question).
+- test split [Wang et al., 2024b], all 14 subjects, 12,032 questions.
+- For example, a 12–4 majority (k − m = 8, n = 16) is safe from any flip whenever the majority’s mean confidence is at least 16/24 = 2/3; this is the theoretical counterpart of the trivial-subset threshold of Table 2.
+- subset that is exactly two-block (n = 769, no third cluster and no abstentions), accuracy rises to 97.5% and recall to 0.95.
+
+=== COST (first 12 of 25 sentences) ===
 - The result is a parameter-free, label-free aggregator, once embeddings are precomputed.
 - Adaptive sampling methods reduce the sample budget without sacrificing accuracy: RASC [Wan et al., 2025] trains a CoT-quality scoring function for early stopping and score-weighted voting; Aggarwal et al.
 - These results characterize the regime our aggregator operates in but do not address which aggregation function to use once a sample budget is fixed.
@@ -131,6 +141,3 @@ Abstract | Introduction | Approach. We treat each group of samples as a delegate
 - Clipping negative cosines to zero encodes “do not delegate to peers whose reasoning is anti-aligned with mine.” If every max(cosℓj , 0) = 0 (no positively-aligned peer), the peer budget is split uniformly over the other n − 1 voters, keeping the column stochastic.
 - 4 ec − ē(q) , ∥ec − ē(q) ∥2 Propagation and decision We compute W ∗ by repeated squaring of V and read off the consensus winner via Equation 2.
 - The clipped-cosine peer weights inherit this asymmetry: D-pickers route on average 53.4% of their peer budget toward the I-cluster, even though it holds only 6 of their 15 peers, because the within-D weights are too small to compete.
-
-=== SAMPLE_SIZE (8 sentences, first 12) ===
-- On MMLU-Pro with 128 samples pe

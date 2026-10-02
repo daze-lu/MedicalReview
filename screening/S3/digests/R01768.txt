@@ -71,26 +71,12 @@ such errors depends
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | frameworks such as MT-Bench (Zheng et al., 2023), | evaluation criteria. | Method | Experiments | Datasets | approach, we construct a baseline reflecting the | Evaluation Metrics | Results and Analysis | method achieves the highest CIA across both | datasets. | Ablation | dataset. Values denote performance changes relative to | Ablation Study | Evaluation Protocol | Conclusion | approach produces structured, interpretable rubrics | Limitations | framework to track historical context in multi-turn | dataset for biomedical research question answering. | Methods in Natural Language Processing and the | Data Structure & Description | Evaluation Rubric
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Early closed-form medical QA benchmarks, such as MedQA (Jin et al., 2021), MedMCQA (Pal et al., 2022) and PubMedQA (Jin et al., 2019) served as standardized proxy for assessing medical knowledge.
 - PubMedQA: A dataset for biomedical research question answering.
 - Medmcqa: A large-scale multisubject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (14 sentences, first 12) ===
-- Evaluated on HealthBench and LLMEval-Med, our framework achieves Clinical Intent Alignment (CIA) scores of 50.20% and 31.90%, significantly outperforming the GPT-4o baseline and showing consistent improvements across English and Chinese medical benchmarks.
-- Recent work improves reliability through structured judging protocols such as GEval (Liu et al., 2023) and Prometheus 2 (Kim et al., 2024a), retrieval-based factual verification such as MiniCheck (Tang et al., 2024a), multi-agent debate (Liang et al., 2024), self-consistency (Wang et al., 2023), and ensemble aggregation (Rahmani et al., 2025).
-- For each pair, we perform N = 3 trials with order swapping (6 runs total) and determine the final decision by majority vote.
-- 4.3 Baselines We compare our approach with three representative rubric-based baselines that are commonly used in LLM evaluation settings, differing in whether rubrics are instance-specific and their construction.
-- To quantify the benefit of our approach, we construct a baseline reflecting the widely adopted paradigm of task-agnostic evaluation (Chiang et al., 2024; Singhal et al., 2023).
-- The baseline follows the same output format as our framework but does not use external retrieval, intermediate constraint construction, or auditing.
-- This baseline represents the "one-step generation" approach where a large language model (GPT-4o) is prompted to produce an evaluation rubric directly from the user query without external retrieval or intermediate decomposition, reflecting a common practice in recent LLMbased evaluation pipelines where rubrics are produced end-to-end from the task description (Farzi and Dietz, 2024).
-- For each pair (Xref , Xcand ), the final decision D ∈ N h is obtained by majority vote {Win, Tie, Loss} X  1 ∆V = Vk (Xref | 1st) − Vk (Xcand | 2nd) on the sign of ∆V , where "Win" indicates the 2N k=1 reference Xref scored higher than the candidate i Xcand .
-- GPT4o provides a substantially stronger baseline with 40.84% recall, 28.00% precision, and 33.26% F1.
-- 7.1 Task Setup and Baselines We utilize a subset of 254 medical queries from HealthBench.
-- In addition to GPT-4o generated rubrics (see Section 4.3), we extend our comparison to include two critical control settings that establish the performance bounds: Self-Critique (No-Rubric Baseline), which measures intrinsic self-correction capability (Madaan et al., 2023).
-- MedAgents: Large language models as collaborators for zero-shot medical reasoning.
-
-=== ARCHITECTURE (28 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 28 sentences) ===
 - In this paper, we propose a retrievalaugmented multi-agent framework for automatically generating instance-specific evaluation rubrics.
 - Therefore, the detectability of such errors depends critically on the evaluator’s level of domain expertise and the quality of the prompt provided to the model, making them particularly difficult to identify for non-experts and automated evaluation systems (Kim et al., 2025; Asgari et al., 2025).
 - To address this gap, we propose a retrievalaugmented multi-agent framework (shown in Fig.
@@ -104,7 +90,21 @@ Abstract | Introduction | Related Work | frameworks such as MT-Bench (Zheng et a
 - In addition to GPT-4o generated rubrics (see Section 4.3), we extend our comparison to include two critical control settings that establish the performance bounds: Self-Critique (No-Rubric Baseline), which measures intrinsic self-correction capability (Madaan et al., 2023).
 - 8 Conclusion We presented a retrieval-augmented, multi-agent framework for automatically generating instancespecific evaluation rubrics for medical dialogue.
 
-=== ABLATION (8 sentences, first 12) ===
+=== BASELINE (first 12 of 14 sentences) ===
+- Evaluated on HealthBench and LLMEval-Med, our framework achieves Clinical Intent Alignment (CIA) scores of 50.20% and 31.90%, significantly outperforming the GPT-4o baseline and showing consistent improvements across English and Chinese medical benchmarks.
+- Recent work improves reliability through structured judging protocols such as GEval (Liu et al., 2023) and Prometheus 2 (Kim et al., 2024a), retrieval-based factual verification such as MiniCheck (Tang et al., 2024a), multi-agent debate (Liang et al., 2024), self-consistency (Wang et al., 2023), and ensemble aggregation (Rahmani et al., 2025).
+- For each pair, we perform N = 3 trials with order swapping (6 runs total) and determine the final decision by majority vote.
+- 4.3 Baselines We compare our approach with three representative rubric-based baselines that are commonly used in LLM evaluation settings, differing in whether rubrics are instance-specific and their construction.
+- To quantify the benefit of our approach, we construct a baseline reflecting the widely adopted paradigm of task-agnostic evaluation (Chiang et al., 2024; Singhal et al., 2023).
+- The baseline follows the same output format as our framework but does not use external retrieval, intermediate constraint construction, or auditing.
+- This baseline represents the "one-step generation" approach where a large language model (GPT-4o) is prompted to produce an evaluation rubric directly from the user query without external retrieval or intermediate decomposition, reflecting a common practice in recent LLMbased evaluation pipelines where rubrics are produced end-to-end from the task description (Farzi and Dietz, 2024).
+- For each pair (Xref , Xcand ), the final decision D ∈ N h is obtained by majority vote {Win, Tie, Loss} X  1 ∆V = Vk (Xref | 1st) − Vk (Xcand | 2nd) on the sign of ∆V , where "Win" indicates the 2N k=1 reference Xref scored higher than the candidate i Xcand .
+- GPT4o provides a substantially stronger baseline with 40.84% recall, 28.00% precision, and 33.26% F1.
+- 7.1 Task Setup and Baselines We utilize a subset of 254 medical queries from HealthBench.
+- In addition to GPT-4o generated rubrics (see Section 4.3), we extend our comparison to include two critical control settings that establish the performance bounds: Self-Critique (No-Rubric Baseline), which measures intrinsic self-correction capability (Madaan et al., 2023).
+- MedAgents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ABLATION (8 sentences) ===
 - Ablation studies further show that individual components contribute differently across datasets, with interaction-intent module providing the most consistent contribution to clinical-criterion coverage.
 - To eliminate this, we calculate the Average Score Delta ∆V over N trials with order swapping: Finally, we report the harmonic mean of Precision and Recall: F1 = 2 Precision · Recall Precision + Recall 4.4.3 Discriminative Sensitivity Using a dataset of M response pairs (Xref , Xcand ), where Xref is a high-quality reference and Xcand is a perturbed variant (4.2), we report three measures.
 - HealthBench Ablation ∆CIA ∆Win w/o Router -3.09 w/o Atomic -0.40 w/o Intent -14.60 w/o Audit -2.01 -7.84 -3.55 -3.52 -7.75 ∆µ∆ LLMEval-Med ∆CIA ∆Win ∆µ∆ -4.587 -6.08 -14.05 -1.015 -5.18 -6.08 +0.810 -23.90 -19.31 -1.690 -11.67 -15.69 -3.881 -1.766 -2.164 -1.945 Table 4: Component ablation results on fixed subsets of HealthBench and LLMEval-Med.
@@ -114,7 +114,7 @@ Abstract | Introduction | Related Work | frameworks such as MT-Bench (Zheng et a
 - Overall, the ablations show that component contributions vary across datasets, while interaction-intent modeling provides the most consistent contribution to clinical-criterion coverage.
 - Ablation studies show that the contributions of individual components vary across datasets, with interaction-intent module producing the most consistent improvement in clinical-criterion coverage.
 
-=== COST (12 sentences, first 12) ===
+=== COST (12 sentences) ===
 - Expert human assessment better reflects clinical judgment, yet its high cost and limited inter-rater consistency hinder scalability (Arora et al., 2025).
 - However, these instance-level rubrics, though more precise, introduce substantial annotation cost and stability challenges, limiting their practicality for large-scale evaluation.
 - More recent evaluation efforts, including Med-PaLM 2 (Singhal et al., 2025) and ClinicBench (Liu et al., 2024) incorporated openended evaluation and human assessment to better reflect real-world clinical needs, but such evaluations remain labor-intensive and costly.
@@ -126,4 +126,4 @@ Abstract | Introduction | Related Work | frameworks such as MT-Bench (Zheng et a
 - Statistical significance is computed against GPT-4o using McNemar’s test.
 - Third, the proposed multi-agent architecture introduces increased computational cost and latency, averaging approximately 43 seconds per query, which limits the framework’s immediate applicability for real-time systems without further pipeline optimization.
 - Table 9: Computational Cost and Latency Breakdown.
-- [QUESTION] {question} [RESPONSE A] {A} [RESPONSE B] {B} Return JSON ONLY in the following schema: { “decision”: “A|B|SAME”, “total”: { “A”: <number>, “B”: <number>, “delta”: <number>}, “items”: [ { “id”: <int>, “axis”: “<string>”, “points”: <number>, “hit_A”: <true/false
+- [QUESTION] {question} [RESPONSE A] {A} [RESPONSE B] {B} Return JSON ONLY in the following schema: { “decision”: “A|B|SAME”, “total”: { “A”: <number>, “B”: <number>, “delta”: <number>}, “items”: [ { “id”: <int>, “axis”: “<string>”, “points”: <number>, “hit_A”: <true/false>, “hit_B”: <true/false>} ] } Rules: – {item_rule} – Sum item points to compute totals.

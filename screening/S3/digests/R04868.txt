@@ -77,25 +77,11 @@ for deployment on consumer-grade hardware
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | methods exhibit limited policy generalization (Yu | Methodology | Experiments | Experimental Setup | Evaluation Protocols. We employ two protocols | Ablation Studies | Method | Conclusion | methods, we design the Latent Thought Condenser, | Limitations | method. | Method Comparison at Round 10
 
-=== BENCHMARK (2 sentences, first 12) ===
+=== BENCHMARK (2 sentences) ===
 - Scientific reasoning includes GPQA-Diamond (Rein et al., 2024) and MedQA (Jin et al., 2021).
 - F Agent Prompts Small-Scale Mid-Scale Math (AIME, HMMT) Code (MBPP+, LiveCode) Science (GPQA, MedQA) -1.9% -1.3% -1.5% -2.0% -0.9% -0.5% Average -1.6% -1.1% Mathematical tasks show the largest gap due to their requirement for tracking distributed numerical dependencies across lengthy derivations.
 
-=== BASELINE (13 sentences, first 12) ===
-- Building upon single-agent successes, the field has naturally progressed toward multi-agent collaboration: frameworks like MetaGPT (Hong et al., 2023), ChatDev (Qian et al., 2024), and AutoGen (Wu et al., 2024) achieve complex task completion through role-based division of labor (Talebirad and Nadiri, 2023; Zhang et al., 2025).
-- Third, we validate our approach across 7 benchmarks and 6 models, achieving over 99% memory reduction with less than 2% accuracy degradation compared to dense latent baselines.
-- 2 Related Work 2.1 LLM-based Agents The reasoning capabilities of LLMs have been significantly enhanced through Chain-of-Thought (CoT) prompting techniques (Wei et al., 2022; Kojima et al., 2022).
-- Self-Consistency (Wang et al., 2022), Tree of Thoughts (Yao et al., 2023), and Graph of Thoughts (Besta et al., 2024) extend this paradigm from diverse perspectives.
-- These works primarily focus on single-agent scenarios.
-- CoCoNut (Hao et al., 2024) and related works (Mei et al., 2024) explore continuous thought reasoning within single models; CALM (Bansal et al., 2024) studies cross-model latent augmentation; some research attempts to use KV caches as cross-model information carriers (Fu et al., 2024; Liu et al., 2024a; Cai et al., 2024a).
-- These methods target single-model inference acceleration, optimizing for output token accuracy.
-- The top row represents Dense-Latent baseline.
-- (a) Per-round inference time shows CondenseFlow maintains stable latency while baselines increase with context accumulation.
-- Large language models are zero-shot reasoners.
-- Self-consistency improves chain of thought reasoning in language models.
-- Chain-of-thought prompting elicits reasoning in large language models.
-
-=== ARCHITECTURE (80 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 80 sentences) ===
 - 1 Figure 1: Comparison of three inter-agent communication paradigms in multi-round collaboration.
 - Building upon single-agent successes, the field has naturally progressed toward multi-agent collaboration: frameworks like MetaGPT (Hong et al., 2023), ChatDev (Qian et al., 2024), and AutoGen (Wu et al., 2024) achieve complex task completion through role-based division of labor (Talebirad and Nadiri, 2023; Zhang et al., 2025).
 - Current multi-agent systems predominantly adopt natural language as the communication medium (Guo et al., 2024; Zhuge et al., 2024).
@@ -109,12 +95,29 @@ Abstract | Introduction | Related Work | methods exhibit limited policy generali
 - Multi-agent debate has been shown to improve reasoning quality (Du et al., 2023; Liang et al., 2024; Chan et al., 2023; Xiong et al., 2023).
 - ProAgent (Zhang et al., 2024a) and AgentCF (Zhang et al., 2024b) explore collaboration in specific domains.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (first 12 of 13 sentences) ===
+- Building upon single-agent successes, the field has naturally progressed toward multi-agent collaboration: frameworks like MetaGPT (Hong et al., 2023), ChatDev (Qian et al., 2024), and AutoGen (Wu et al., 2024) achieve complex task completion through role-based division of labor (Talebirad and Nadiri, 2023; Zhang et al., 2025).
+- Third, we validate our approach across 7 benchmarks and 6 models, achieving over 99% memory reduction with less than 2% accuracy degradation compared to dense latent baselines.
+- 2 Related Work 2.1 LLM-based Agents The reasoning capabilities of LLMs have been significantly enhanced through Chain-of-Thought (CoT) prompting techniques (Wei et al., 2022; Kojima et al., 2022).
+- Self-Consistency (Wang et al., 2022), Tree of Thoughts (Yao et al., 2023), and Graph of Thoughts (Besta et al., 2024) extend this paradigm from diverse perspectives.
+- These works primarily focus on single-agent scenarios.
+- CoCoNut (Hao et al., 2024) and related works (Mei et al., 2024) explore continuous thought reasoning within single models; CALM (Bansal et al., 2024) studies cross-model latent augmentation; some research attempts to use KV caches as cross-model information carriers (Fu et al., 2024; Liu et al., 2024a; Cai et al., 2024a).
+- These methods target single-model inference acceleration, optimizing for output token accuracy.
+- The top row represents Dense-Latent baseline.
+- (a) Per-round inference time shows CondenseFlow maintains stable latency while baselines increase with context accumulation.
+- Large language models are zero-shot reasoners.
+- Self-consistency improves chain of thought reasoning in language models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ABLATION (3 sentences) ===
 - Systematic ablation in Section 4.4 validates this configuration achieves optimal efficiency-effectiveness balance with diminishing returns beyond this point.
 - 4.4 Ablation Studies Compression Dimension and Interaction Depth.
 - Table 4: Ablation of loss components on Qwen3-14B averaged across all benchmarks.
 
-=== COST (23 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Table 8: Effective rank statistics of KV caches on AIME 2025 samples.
+
+=== COST (first 12 of 23 sentences) ===
 - On seven benchmarks spanning six models, CondenseFlow reduces KV cache memory by over 99% and inference latency by approximately 20% compared to dense transfer with negligible accuracy degradation, while outperforming text-based methods by 1.7 percentage points on average across all configurations.
 - Compressing continuous internal reasoning states into discrete token sequences inevitably discards uncertainty estimates and fine-grained semantic nuances (Wong et al., 2023; Piantadosi et al., 2024).
 - While such overhead might be momentarily manageable on high-end data center GPUs, this linear accumulation imposes prohibitive latency penalties and creates a substantial barrier for deployment on consumer-grade hardware or in bandwidth-constrained environments (Sheng et al., 2023; Aminabadi et al., 2022).
@@ -127,6 +130,3 @@ Abstract | Introduction | Related Work | methods exhibit limited policy generali
 - The per-round time in Figure 5(a) shows that TextMAS and Dense-Latent exhibit increasing latency as interaction progresses due to growing con- Figure 4: Accuracy heatmap on AIME 2025 showing the joint effect of compression dimension K and interaction rounds.
 - Method Figure 5: Inference time comparison on AIME 2025 using Qwen3-14B under Stress Test Protocol, averaged across all problems.
 - (a) Per-round inference time shows CondenseFlow maintains stable latency while baselines increase with context accumulation.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Table 8: Effective rank statistics of KV caches on AIME 2025 samples.

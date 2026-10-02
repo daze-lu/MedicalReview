@@ -39,7 +39,7 @@ arXiv:2602.10367v1 [cs.AI] 10 Feb 2026
 === SECTION HEADINGS ===
 Abstract | discussion thread 𝑇 into a structured clinical representa- | discussions that were published on or after January 1, 2023 | 6     Conclusion | Data Privacy. Although all source data is publicly accessi-
 
-=== BENCHMARK (27 sentences, first 12) ===
+=== BENCHMARK (first 11 of 27 sentences) ===
 - Model perfor- To bridge these gaps, we introduce LiveMedBench, a con- mance consistently declines on clinical cases that post- tinuously updated, contamination-free, and rubric-based date their training knowledge cutoffs, highlighting benchmark that weekly harvests real-world clinical cases the risk of data contamination.
 - To date, LiveMedBench 1 Introduction comprises 2,756 real-world cases spanning 38 medical spe- cialties and multiple languages, paired with 16,702 unique Large Language Models (LLMs) are increasingly applied in evaluation criteria.
 - Medical LLM evaluation has evolved from static knowledge To address these challenges, we introduce LiveMed- tests like MedQA [10] and PubMedQA [11] toward open- Bench, a multilingual, multi-specialty, rubric-based bench- ended reasoning.
@@ -51,22 +51,8 @@ Abstract | discussion thread 𝑇 into a structured clinical representa- | discu
 - A model’s overall LiveMedBench score is derived from the Any unsupported or fabricated element leads to discarding mean of these case-level scores.
 - LiveMedBench currently comprises 2,756 clinical cases and 16,702 unique rubric criteria.
 - The agent filters series [28]; (2) Open-source general-purpose models, such as 𝐿𝐴 to retain only medical facts and instructions relevant to the DeepSeek-series [18] and Qwen-series [29, 38]; and (3) LiveMedBench: A Contamination-Free Medical Benchmark for LLMs with Automated Rubric Evaluation Conference’17, July 2017, Washington, DC, USA Figure 3: Data statistics of LiveMedBench.
-- 5 In s- .1 Ge L in F mm l a s h a2 Kim B iK 7 Me d-G gs h Qw u - 3 2 en 3- em 3 0 B B 2 Qw GPT ma GL 1.5 M- 4 en 3- G e L in g 3 5 B mi n M e i 2.0 7 B sh 2 u- -4o d-G e m lash maF 4B Figure 4: The evaluation results of 38 LLMs on LiveMedBench, categorized into proprietary (green) and open-source (yellow) models.
 
-=== BASELINE (11 sentences, first 12) ===
-- All models were evaluated cians independently evaluated model responses against the in a zero-shot setting to assess their innate clinical capabili- rubric criteria.
-- We benchmark our by general open-source models, and finally specialized medi- method against a standard LLM-as-a-Judge baseline [41].
-- However, a with human scores (𝑝 < 10−4 ), whereas the baseline yields critical safety bottleneck remains in Context-Seeking, where a weak, non-significant correlation of 0.26 (𝑝 = 0.07).
-- As even top models frequently fail to proactively gather missing shown in Figure 1, the baseline exhibits a significant skew information before providing advice.
-- M3 5.2 4.1 120B 4.5 14B Baseline 25.61 39.23 28.28 25.03 22.46 15.45 6 Conclusion Closed-Book 24.54 36.84 24.21 23.24 16.19 8.68 Open-Book 25.21 37.17 27.39 24.18 20.45 15.47 We introduced LiveMedBench, a continually updated, con- tamination free medical benchmark for evaluating LLMs.
-- Furthermore, the significant drop between the performance degradation on post-cutoff cases, validating “Baseline” and “Closed-Book” scores quantifies the distinct the necessity of live benchmarking.
-- transformers with large-scale pubmed search logs for zero-shot biomed- [34] World Health Organization.
-- Let 𝑇 𝑃, 𝐹 𝑃, and 𝐹 𝑁 denote True Positives, False in two distinct stages to establish both a human baseline Positives, and False Negatives, respectively.
-- • Model-Human Agreement (𝐹 1𝑀𝑜𝑑𝑒𝑙 −𝐴𝑣𝑔 ): Since Rubric-based Grader against a standard LLM-as-a-Judge there is no single “Gold Standard” for subjective med- baseline.
-- • LLM-as-a-Judge Baseline (𝑆 𝐽 𝑢𝑑𝑔𝑒 ): We prompted the same LLM (GPT-4.1) used in our Rubric-based C.4 Case-level Consensus Grader to evaluate the model’s response directly based To evaluate the reliability of automated scoring at the ag- on general quality, following the standard judging gregate case level, we assessed the correlation between au- protocol in [41].
-- We classify the causes of AI-generated dard LLM-as-a-Judge baseline and physician consen- errors into seven distinct dimensions: sus.
-
-=== ARCHITECTURE (40 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 40 sentences) ===
 - However, existing medical benchmarks remain static, suffering from two critical limitations: (1) data contamina- tion, where test sets inadvertently leak into training corpora, leading to inflated performance estimates; and (2) temporal misalignment, failing to capture the rapid evolution of med- ical knowledge.
 - (2) We propose a Multi-Agent Clinical Curation Frame- Second, on the evaluation side, commonly used metrics re- work that leverages automated evidence verification main inadequate for open-ended clinical reasoning.
 - This shift necessitated a transition from lexical- we develop a data pipeline—the Multi-Agent Clinical Cu- overlap metrics (e.g., ROUGE) to LLM-as-a-judge [41] and ration Framework—that continuously harvests new clin- structured rubric-based assessment.
@@ -80,10 +66,30 @@ Abstract | discussion thread 𝑇 into a structured clinical representa- | discu
 - Ex- checklist 𝑆𝑟𝑒𝑞 of atomic requirements needed to answer 𝑄 treme weights (e.g., 𝑤 𝑗 = ±10) represent life-critical details (e.g., onset, severity, red flags), and then compute 𝑆𝑖𝑛𝑓 as the where errors could compromise patient safety.
 - In the Multi-agent Clinical Cu- level agreement, following Arora et al.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (11 sentences) ===
+- All models were evaluated cians independently evaluated model responses against the in a zero-shot setting to assess their innate clinical capabili- rubric criteria.
+- We benchmark our by general open-source models, and finally specialized medi- method against a standard LLM-as-a-Judge baseline [41].
+- However, a with human scores (𝑝 < 10−4 ), whereas the baseline yields critical safety bottleneck remains in Context-Seeking, where a weak, non-significant correlation of 0.26 (𝑝 = 0.07).
+- As even top models frequently fail to proactively gather missing shown in Figure 1, the baseline exhibits a significant skew information before providing advice.
+- M3 5.2 4.1 120B 4.5 14B Baseline 25.61 39.23 28.28 25.03 22.46 15.45 6 Conclusion Closed-Book 24.54 36.84 24.21 23.24 16.19 8.68 Open-Book 25.21 37.17 27.39 24.18 20.45 15.47 We introduced LiveMedBench, a continually updated, con- tamination free medical benchmark for evaluating LLMs.
+- Furthermore, the significant drop between the performance degradation on post-cutoff cases, validating “Baseline” and “Closed-Book” scores quantifies the distinct the necessity of live benchmarking.
+- transformers with large-scale pubmed search logs for zero-shot biomed- [34] World Health Organization.
+- Let 𝑇 𝑃, 𝐹 𝑃, and 𝐹 𝑁 denote True Positives, False in two distinct stages to establish both a human baseline Positives, and False Negatives, respectively.
+- • Model-Human Agreement (𝐹 1𝑀𝑜𝑑𝑒𝑙 −𝐴𝑣𝑔 ): Since Rubric-based Grader against a standard LLM-as-a-Judge there is no single “Gold Standard” for subjective med- baseline.
+- • LLM-as-a-Judge Baseline (𝑆 𝐽 𝑢𝑑𝑔𝑒 ): We prompted the same LLM (GPT-4.1) used in our Rubric-based C.4 Case-level Consensus Grader to evaluate the model’s response directly based To evaluate the reliability of automated scoring at the ag- on general quality, following the standard judging gregate case level, we assessed the correlation between au- protocol in [41].
+- We classify the causes of AI-generated dard LLM-as-a-Judge baseline and physician consen- errors into seven distinct dimensions: sus.
+
+=== ABLATION (1 sentences) ===
 - Notably, the GLM series appeared most susceptible to Physician Advice 0.9795 0.9800 0.9566 data leakage, with all variants showing a marked decline in Criterion 0.9589 0.9110 0.8914 accuracy; the most pronounced drop occurred in Kimi-K2, which suffered a 3.99% decrease.
 
-=== COST (8 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
+- We randomly sampled 50 cases ing significantly.
+- We randomly tion and knowledge obsolescence, we evaluated the models select 50 cases and 292 corresponding criterion.
+- Additionally, pairwise Jaccard similarity for an evaluation framework that is both clinically rigorous of the bottom-100 cases across models is low (mean=0.24, and temporally adaptive.
+- The most represented spe- cialties include Gastroenterology and Hepatology (GI/Hep) C.1 Rating Scale with 375 cases, Urology (Uro) with 210 cases, and Psychiatry Table 8, Table 9 and Table 10 detail the specific rating criteria (Psych) with 205 cases.
+- This card similarity of the bottom-100 cases between model pairs strong inter-dependency suggests that these fields are likely (Figure 16).
+
+=== COST (8 sentences) ===
 - Ex- checklist 𝑆𝑟𝑒𝑞 of atomic requirements needed to answer 𝑄 treme weights (e.g., 𝑤 𝑗 = ±10) represent life-critical details (e.g., onset, severity, red flags), and then compute 𝑆𝑖𝑛𝑓 as the where errors could compromise patient safety.
 - Following the generation of the score for physician advice 𝐿𝐴 computed by checking each case-specific rubric 𝑅 = {(𝑐 1, 𝑤 1 ), .
 - We compute the consensus metrics classes.
@@ -92,10 +98,3 @@ Abstract | discussion thread 𝑇 into a structured clinical representa- | discu
 - Output Format (JSON): { "required_items": ["item1", "item2", "item3", ...], "present_items": ["item1", "item3"], "score": 0.66 // float between 0.0 and 1.0 } Figure 10: The prompt template used for the validator to compute S_inf.
 - } Figure 11: The prompt template used for the validator to compute S_align.
 - We computed the Pearson correlation coefficient ing cases across representative models.
-
-=== SAMPLE_SIZE (5 sentences, first 12) ===
-- We randomly sampled 50 cases ing significantly.
-- We randomly tion and knowledge obsolescence, we evaluated the models select 50 cases and 292 corresponding criterion.
-- Additionally, pairwise Jaccard similarity for an evaluation framework that is both clinically rigorous of the bottom-100 cases across models is low (mean=0.24, and temporally adaptive.
-- The most represented spe- cialties include Gastroenterology and Hepatology (GI/Hep) C.1 Rating Scale with 375 cases, Urology (Uro) with 210 cases, and Psychiatry Table 8, Table 9 and Table 10 detail the specific rating criteria (Psych) with 205 cases.
-- This card similarity of the bottom-100 cases between model pairs strong inter-dependency suggests that these fields are likely (Figure 16).

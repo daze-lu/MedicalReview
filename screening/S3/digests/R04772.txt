@@ -60,7 +60,7 @@ A key limitation of verifiers to date is that when their scores are used to deci
 === SECTION HEADINGS ===
 Abstract | Introduction | Methods | Evaluation via hypothesis testing | Related Work | Experiments | Discussion | datasets/hemishveeraboina/aime-problem-set-1983-2024. | Discussion of calibration sample size | Ablations of calibration set size | Ablations of density ratio estimators | results for these two datasets in the Appendix. | Dataset
 
-=== BENCHMARK (15 sentences, first 12) ===
+=== BENCHMARK (first 12 of 15 sentences) ===
 - We experiment on six datasets across two domains: (1) mathematical reasoning (GSM8k [67], MATH [68], and AIME [69]), and (2) question-answering (HotpotQA [70], MedQA [71], and MMLU-Pro [72]).
 - The raw verifier sometimes achieves empirical false alarm rates less than the desired α (MedQA) but not always (HotpotQA, for α > 0.4).
 - Similarly, randomized Ville successfully controls the false alarm rate on one dataset (MedQA) but not others (HotpotQA, MATH).
@@ -74,7 +74,14 @@ Abstract | Introduction | Methods | Evaluation via hypothesis testing | Related 
 - On the MMLU-Pro dataset (right column), which has shorter trajectories, there are more rejections later in the sequence.
 - 8.2.5 Example Mt sequences We additionally show some example Mt sequences (plotted as log(Mt ) for visual clarity) in Figure 8 for the MATH and MMLU-Pro datasets.
 
-=== BASELINE (11 sentences, first 12) ===
+=== ARCHITECTURE (5 sentences) ===
+- Rigorous guarantees may become particularly critical when agents are deployed in high-stakes settings with real-world implications, such as autonomous labs [14], gene editing [15], or hospital operations [16].
+- Furthermore, even if this property held at each timestep, it does not allow us to reason about the false alarm rate in the sequential hypothesis setting (see Appendix 8.1 for further discussion).
+- 5 Discussion In this paper, we introduced e-valuator, a method to improve any agent verifier model using sequential hypothesis testing.
+- 7 Acknowledgments We thank Ian Waudby-Smith, Kexin Huang, Divya Shanmugam, Kyunghyun Cho, Manish Raghavan, the Recht Lab, Sidhika Balachandar, and Chang Ma for helpful feedback and discussions.
+- 8.1.2 Discussion of calibration sample size Algorithm 1 chooses an index k by selecting min{j ∈ [n] : Pr[Bin(n, 1 − α) ≥ j] ≤ δ}.
+
+=== BASELINE (11 sentences) ===
 - Empirically, across six datasets and three agents, e-valuator provided better false alarm rate control and statistical power than other baselines, such as a raw, calibrated, or PAC thresholded verifier alone.
 - We also show that e-valuator terminates unsuccessful trajectories earlier than these baselines, which enables more favorable tradeoffs between token usage and accuracy.
 - Baselines We compare against four baselines inspired by sequential hypothesis testing and calibration.
@@ -87,14 +94,7 @@ Abstract | Introduction | Methods | Evaluation via hypothesis testing | Related 
 - We experimented with this approach in our randomized Ville baseline, setting the stopping time τ as the final step T in the trajectory, and sampling Z ∼ Unif(0, 1).
 - The raw verifier and randomized Ville baselines do not control FAR in general.
 
-=== ARCHITECTURE (5 sentences, first 12) ===
-- Rigorous guarantees may become particularly critical when agents are deployed in high-stakes settings with real-world implications, such as autonomous labs [14], gene editing [15], or hospital operations [16].
-- Furthermore, even if this property held at each timestep, it does not allow us to reason about the false alarm rate in the sequential hypothesis setting (see Appendix 8.1 for further discussion).
-- 5 Discussion In this paper, we introduced e-valuator, a method to improve any agent verifier model using sequential hypothesis testing.
-- 7 Acknowledgments We thank Ian Waudby-Smith, Kexin Huang, Divya Shanmugam, Kyunghyun Cho, Manish Raghavan, the Recht Lab, Sidhika Balachandar, and Chang Ma for helpful feedback and discussions.
-- 8.1.2 Discussion of calibration sample size Algorithm 1 chooses an index k by selecting min{j ∈ [n] : Pr[Bin(n, 1 − α) ≥ j] ≤ δ}.
-
-=== ABLATION (8 sentences, first 12) ===
+=== ABLATION (8 sentences) ===
 - Randomized Ville utilizes a modern variant of Ville’s inequality [73] to set the rejection threshold cα .
 - Finally, we also ablate the density ratio estimator in Appendix 8.2.4.
 - verifier results confirm that PAC thresholding alone (without the density ratio statistic) is insufficient: it controls FAR but achieves lower power, demonstrating that log-optimality is useful for detecting unsuccessful trajectories effectively.
@@ -104,7 +104,10 @@ Abstract | Introduction | Methods | Evaluation via hypothesis testing | Related 
 - 8.2.4 Ablations of density ratio estimators We examine the effect of the density ratio estimation method on e-valuator.
 - 8.3.1 Additional computational details We use the default hyperparameter settings in scikit-learn with logistic regression for all experiments presented in this paper (except the density ratio ablation experiments, for which we also use the default SVM settings in scikit-learn).
 
-=== COST (25 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- 22 n=100 (2%) n=200 (4%) MATH n=1,000 (20%) False Alarm Rate 1.0 0.6 0.4 0.3 0.2 MATH Power 0.2 0.3 0.6 0.4 0.2 0.1 0.0 0.0 Exact FAR control 0.8 0.5 Power Empirical false alarm rate 0.7 n=500 (10%) 0.1 0.2 0.3 (nominal false alarm rate) 0.4 0.5 0.0 0.0 0.1 (nominal false alarm rate) 0.4 0.5 Figure 6: Calibration set size.
+
+=== COST (first 12 of 25 sentences) ===
 - We additionally show that e-valuator can quickly terminate unsuccessful trajectories to save tokens.
 - Furthermore, each action in a trajectory 1 costs time and resources, and trajectories can be long.
 - We therefore want to detect that a trajectory will be unsuccessful early on—ideally, after as few actions as possible—instead of having to incur the costs of rolling out the full trajectory before making the decision.
@@ -117,6 +120,3 @@ Abstract | Introduction | Methods | Evaluation via hypothesis testing | Related 
 - Randomized Ville, the raw verifier, and the calibrated verifier occasionally provide comparable power, at the cost of inflating the false alarm rate.
 - In those instances where the competing methods provide better power, it is at the cost of an inflated false alarm rate.
 - Similarly, randomized Ville has a power of 0.84 at the cost of a false alarm rate of 0.41.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- 22 n=100 (2%) n=200 (4%) MATH n=1,000 (20%) False Alarm Rate 1.0 0.6 0.4 0.3 0.2 MATH Power 0.2 0.3 0.6 0.4 0.2 0.1 0.0 0.0 Exact FAR control 0.8 0.5 Power Empirical false alarm rate 0.7 n=500 (10%) 0.1 0.2 0.3 (nominal false alarm rate) 0.4 0.5 0.0 0.0 0.1 (nominal false alarm rate) 0.4 0.5 Figure 6: Calibration set size.

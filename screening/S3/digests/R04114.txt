@@ -65,7 +65,7 @@ hyper-scale teache
 === SECTION HEADINGS ===
 Abstract | Introduction | evaluation of a reasoning step. | Dataset Collection We first filter out trees with only correct | Experiments | Experiment Setups | evaluation sets. | Data Statistics | datasets and divide them into five dimensions according to | Ablation Study | evaluation due to its small size and consequently unreliable | results highlight the benefits of both self-exploration during | Dataset | Related Works | data with QwQ (Qwen 2024). | Conclusion
 
-=== BENCHMARK (10 sentences, first 12) ===
+=== BENCHMARK (10 sentences) ===
 - 2019) without contexts, MedMCQA (Pal, Umapathi, and Sankarasubbu 2022), PubHealth (Kotonya and Toni 2020), BioMRC (Pappas et al.
 - (2022)), the medical subsets of MMLU (Hendrycks et al.
 - ‘PQA.’ denotes ‘PubMedQA’, ‘PubH.’ denotes ‘PubHealth’, ‘HFact.’ denotes ‘HealthFact’, and ‘DrugD.’ denotes ‘DrugDose’.
@@ -77,7 +77,12 @@ Abstract | Introduction | evaluation of a reasoning step. | Dataset Collection W
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 - MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding.
 
-=== BASELINE (7 sentences, first 12) ===
+=== ARCHITECTURE (3 sentences) ===
+- 2.1 Node Selection Within each iteration, we use UCB (Winands, Björnsson, and Saito 2008) as the criterion to select a child T , which is as follows: s ln nTparent UCBT = vC + γ , (1) nT MCTS-guided Evolution Node Rollout As the PRM is not yet accurate enough to serve as a reliable critic, node values are obtained using rollouts based on reasoning trajectories so far.
+- MedCare: advancing medical LLMs through decoupling clinical alignment and knowledge aggregation.
+- Towards Hierarchical Multi-Step Reward Models for Enhanced Reasoning in Large Language Models.
+
+=== BASELINE (7 sentences) ===
 - To approximate realistic clinical usage and promote medical reasoning models on a broader range of clinical tasks, we curate a training corpus from 16 existing public medical datasets and divide them into five dimensions according to 31322 Baselines We choose the following three categories to serve as baselines: (1) LLMs, including GPT-3.5-turbo (OpenAI 2022), GPT-4o-mini (Achiam et al.
 - All the baselines are evaluated using CoT while MedS3 w/ PRM scores each response with the minimum step value and uses Best-of-N (N=32) to select the final response.
 - 72 SEER 72 PubMedQA HealthFact 8.0 68 SC 66 Prior SoTA 8.5 9.0 PubHealth 68 66 CoT Iteration 2 21 (a) MMLU-Med BioMRC Figure 3: Interpretability evaluation for models using synthetic data, where MedS3 produces the least hallucinatory contents among other pioneering models.
@@ -86,21 +91,16 @@ Abstract | Introduction | evaluation of a reasoning step. | Dataset Collection W
 - We observe a steady increase in the occurring ratio from directly chain-of-thought prompting to leveraging PRM to conduct BoN evaluation, which indicates both the policy and PRM in MedS3 has been imparted with self-reflection behavior.
 - Chain-of-thought prompting elicits reasoning in large language models.
 
-=== ARCHITECTURE (3 sentences, first 12) ===
-- 2.1 Node Selection Within each iteration, we use UCB (Winands, Björnsson, and Saito 2008) as the criterion to select a child T , which is as follows: s ln nTparent UCBT = vC + γ , (1) nT MCTS-guided Evolution Node Rollout As the PRM is not yet accurate enough to serve as a reliable critic, node values are obtained using rollouts based on reasoning trajectories so far.
-- MedCare: advancing medical LLMs through decoupling clinical alignment and knowledge aggregation.
-- Towards Hierarchical Multi-Step Reward Models for Enhanced Reasoning in Large Language Models.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - 5 5.1 Analysis Ablation Study In this section, we validate the effectiveness of each submodule of MedS3 .
 
-=== COST (6 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- All the baselines are evaluated using CoT while MedS3 w/ PRM scores each response with the minimum step value and uses Best-of-N (N=32) to select the final response.
+
+=== COST (6 sentences) ===
 - Specifically, for a chosen unvisited node Tc at the k-th depth, we set a simulation budget L = max(3, Lk0 ) where L0 = 15, to encourage sufficient simulation trials when the known reasoning path is short, but expect to see a deterministic reasoning result conditioning on a long trajectory.
 - After setting the budget, we prompt the policy model π0 to directly output the answer L times under a specific prompt AnsPrompt: alc ∼ π0 ([s0 ⊕ s1 ⊕ · · · ⊕ sk ] | xAnsPrompt ), This algorithm builds upon an n-ary tree, where every root node is initialized as a multi-step reasoning start s0 =“Let s break down this problem step by step.”.
 - Termination of Search To balance the exploration cost and optimization of policy and reward models, we set two criteria to terminate the exploration.
 - At the end of each reasoning step si (typically a \n\n token), the value vi is used to derive the token label, which is learned by conditioning on all previous steps in an auto-regressive manner.
 - We manually define reflective tokens (Wait, reevaluate, recheck, however, but) and count the ratio of correct responses with these tokens on seven representative benchmarks in Fig.
 - In Computers and Games: 6th International Conference, CG 2008, Beijing, China, September 29-October 1, 2008.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- All the baselines are evaluated using CoT while MedS3 w/ PRM scores each response with the minimum step value and uses Best-of-N (N=32) to select the final response.

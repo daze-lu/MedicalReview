@@ -56,7 +56,7 @@ refers to a model’s interaction policy: d
 === SECTION HEADINGS ===
 Abstract. Multi-modal large language models (MM-LLMs) have shown | Introduction | Related Work | Method | Data Generation Pipeline | Experiments | Experimental Setup | Dataset details are in the supplementary. | Data-rich VQA tasks. Meissa achieves the top result on PathVQA (78.2%; | Framework I: Continuous Tool Calling | Framework II: Interleaved Thinking with Images | Framework III: Multi-Agent Collaboration | Framework IV: Multi-turn Clinical Simulation | Ablation and Robustness: Learning How to Act | Discussion and Conclusion | Result: "Air in the mediastinum" | Result: "Area=0" | Result: region | Dataset and Benchmark Details | data source, broken down by tier and environment. | evaluation benchmark. | Dataset | Framework II: Interleaved Thinking with Image | Framework IV: Clinical Simulation | Result-driven, decisive | Framework | Framework Prompts and Data Generation Details | discussion or cross - department collaboration . </ think > | evaluation . This must be called to finish . | results, clinical notes, and discharge summaries.
 
-=== BENCHMARK (23 sentences, first 12) ===
+=== BENCHMARK (first 12 of 23 sentences) ===
 - 1), where five benchmarks (ChestAgentBench, OmniMed, MedXpertQA, NEJM, and NEJM Ext.) are OOD.
 - SLAKE [30] Mixed Med img + text Think img VQA-RAD [27] Radiology Rad img + text Think img OmniMed [19] Mixed Med img + text Think img MedXpertQA [60] Clinical Med img + text Think img MedQA [22] Clinical Text only Collaboration + Sim.
 - PubMedQA [23] Biomedical Text + context Collaboration NEJM [41] Clinical Text + img Simulation NEJM Ext.
@@ -70,21 +70,7 @@ Abstract. Multi-modal large language models (MM-LLMs) have shown | Introduction 
 - Benchmarks shared across environments (e.g., MedQA) are listed under each with environment-specific test sizes.
 - ID ID OOD OOD ID Framework IV: Clinical Simulation MedQA Clinical MedQA Ext.
 
-=== BASELINE (12 sentences, first 12) ===
-- Our work differs in distilling agentic behavior across four heterogeneous environments into a single model, and in showing that SFT alone can match RL pipelines at substantially lower compute.
-- We instead distill multi-agent interaction policies into a single model.
-- This separates the learning problem from the environment details, enabling a single model to generalize across environments.
-- Meissa surpasses Qwen3-VL-4B by 17.3 points and the answer-only tuned Qwen3-VL-4B direct inference baseline by 6.1 points on average, showing that trajectory supervision conveys substantially richer learning signal than data exposure alone.
-- Notably, the base Qwen3-VL-4B already shows competitive baselines on these tasks (65.3% and 51.4%), reflecting that data abundance lowers the learning barrier for lightweight models.
-- Parenthetical superscripts on Meissa rows denote absolute improvement (∆) over the untrained Qwen3-VL-4B baseline within the same agent framework.
-- First, existing RL approaches are each tied to a single agent framework: DeepEyesV2 optimizes tool-calling via RL [17], and MARTI addresses multi-agent coordination [54]; none can jointly learn policies across the four 14 Chen et al.
-- -------------------------------------------------THINKING PROCESS -------------------------------------------------You possess an internal chain of thought .
-- User : Given each agent ’ s final answer , please review each agent ’ s opinion and make the final answer by majority vote .
-- The following prompt is used for single-agent SFT training, where the multi-agent simulation (doctor, patient, measurement agents) is serialized into tool-calling format (Tab.
-- Each simulation dialogue is converted from multi-agent format (doctor, patient, measurement agents) into single-agent tool-calling format for SFT.
-- Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., Le, Q.V., Zhou, D., et al.: Chain-of-thought prompting elicits reasoning in large language models.
-
-=== ARCHITECTURE (58 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 58 sentences) ===
 - Recent medical agent systems extend them with tool use and multiagent collaboration, enabling complex decision-making beyond singlepass inference.
 - (2) Three-tier stratified supervision: the model’s own errors trigger progressive escalation from direct reasoning to tool-augmented and multiagent interaction, explicitly learning difficulty-aware strategy selection.
 - Multi-Agent Systems for Medicine MDAgents [25] dispatches queries to solo experts or multi-agent debate panels based on difficulty; MedAgentSim [2] and AgentClinic [41] created simulated clinical environments for multi-turn diagnosis.
@@ -98,13 +84,31 @@ Abstract. Multi-modal large language models (MM-LLMs) have shown | Introduction 
 - Multi-agent environments provide <image> tokens for lead agent and each sub-agent at the beginning of the debate.
 - Each environment produces trajectories with distinct state–action–observation patterns: (a) tool calling trajectories with vision tool chains, (b) interleaved image-text trajectories with visual feedback loops, (c) multi-agent trajectories with expert debate and synthesis, (d) clinical simulation trajectories with multi-turn information gathering.
 
-=== ABLATION (4 sentences, first 12) ===
+=== BASELINE (12 sentences) ===
+- Our work differs in distilling agentic behavior across four heterogeneous environments into a single model, and in showing that SFT alone can match RL pipelines at substantially lower compute.
+- We instead distill multi-agent interaction policies into a single model.
+- This separates the learning problem from the environment details, enabling a single model to generalize across environments.
+- Meissa surpasses Qwen3-VL-4B by 17.3 points and the answer-only tuned Qwen3-VL-4B direct inference baseline by 6.1 points on average, showing that trajectory supervision conveys substantially richer learning signal than data exposure alone.
+- Notably, the base Qwen3-VL-4B already shows competitive baselines on these tasks (65.3% and 51.4%), reflecting that data abundance lowers the learning barrier for lightweight models.
+- Parenthetical superscripts on Meissa rows denote absolute improvement (∆) over the untrained Qwen3-VL-4B baseline within the same agent framework.
+- First, existing RL approaches are each tied to a single agent framework: DeepEyesV2 optimizes tool-calling via RL [17], and MARTI addresses multi-agent coordination [54]; none can jointly learn policies across the four 14 Chen et al.
+- -------------------------------------------------THINKING PROCESS -------------------------------------------------You possess an internal chain of thought .
+- User : Given each agent ’ s final answer , please review each agent ’ s opinion and make the final answer by majority vote .
+- The following prompt is used for single-agent SFT training, where the multi-agent simulation (doctor, patient, measurement agents) is serialized into tool-calling format (Tab.
+- Each simulation dialogue is converted from multi-agent format (doctor, patient, measurement agents) into single-agent tool-calling format for SFT.
+- Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., Le, Q.V., Zhou, D., et al.: Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ABLATION (4 sentences) ===
 - However, these models operate as single-pass reasoners without the ability to invoke tools or adaptively route queries based on difficulty.
 - This is precisely the execution skill that prospective-retrospective trajectory supervision optimizes, explaining Meissa’s disproportionate gain relative to its performance on knowledge-only variants.
 - Trajectories from this environment produce 8 distinct SFT types (difficulty assessment, expert recruitment, expert analysis, debate, synthesis, plus retrospective variants for the first two and last).
 - Table 13 presents a comprehensive efficiency comparison across all strategy variants, extending the counterfactual analysis in the main paper.
 
-=== COST (50 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- The combined training set contains 15,427 samples.
+- Gemini 3 Flash + MedRAX Mean = 87.2s Median = 79.2s 0.10 0.08 0.06 0.04 0.02 0.00 0 50 100 150 200 250 300 Latency (seconds) (b) Gemini-3-flash + MedRAX (n=75).
+
+=== COST (first 12 of 50 sentences) ===
 - However, these systems rely almost entirely on proprietary frontier models (e.g., GPT), whose API-based deployment incurs high cost, high latency, and privacy risks that conflict with on-premise clinical requirements.
 - Using over 25× fewer parameters than typical frontier models like Gemini-3, Meissa operates fully offline with ∼22× lower end-to-end latency compared to API-based deployment.
 - This deployment pattern is often incompatible with real clinical constraints: patient data must remain on-premise, repeated API calls increase cost, and multi-step interaction adds latency that can disrupt clinical workflows.
@@ -117,7 +121,3 @@ Abstract. Multi-modal large language models (MM-LLMs) have shown | Introduction 
 - For clinical simulation, Meissa can request either structured examination results or images as <image> tokens as needed in each call.
 - Training: LLaMA-Factory [56] with LoRA [18] rank 32, learning rate 5×10−5 , ∼12 GPU-hours, ∼239M tokens for 3 epochs.
 - Ophiuchus-7B [21] is trained via cold-start SFT followed by agentic RL, requiring substantially more compute than our SFT-only pipeline.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- The combined training set contains 15,427 samples.
-- Gemini 3 Flash + MedRAX Mean = 87.2s Median = 79.2s 0.10 0.08 0.06 0.04 0.02 0.00 0 50 100 150 200 250 300 Latency (seconds) (b) Gemini-3-flash + MedRAX (n=75).

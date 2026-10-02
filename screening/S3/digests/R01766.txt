@@ -55,12 +55,25 @@ and visual data, adapt to ophthalmology-specific workflows, a
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Methodology | Experiments | Ablation study | Discussion | Limitations | Conclusion | Data | Data processing, model training, and evaluation code. | Data preprossing | Dataset Generation | Discussion of social impact, ethics, and limitations
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - Current benchmarks for medical LLMs, such as MedQA [Jin et al., 2020], CMB [Wang et al., 2023], and CliMedBench [Ouyang et al., 2024], primarily evaluate factual recall using multiple-choice QA formats.
 - Cmb: A comprehensive medical benchmark in chinese.
 - Climedbench: A large-scale chinese benchmark for evaluating medical large language models in clinical scenarios.
 
-=== BASELINE (24 sentences, first 12) ===
+=== ARCHITECTURE (first 11 of 36 sentences) ===
+- To enhance the model’s ability to interpret heterogeneous ophthalmic reports, we propose a knowledge-driven Multi-Agent System (MAS), where each agent simulates the reasoning process of specialist ophthalmologists, converting raw clinical inputs into structured, actionable summaries in both training and deployment stages.
+- Modern cataract surgery critically depends on meticulous preoperative planning, which requires ophthalmologists to integrate heterogeneous examination reports, including optical coherence tomography (OCT), Pentacam imaging, fundus examinations, and other medical reports, into a unified clinical assessment.
+- This gap is critical due to the need for transparent, explainable AI to assist in preoperative planning, where nuanced clinical reasoning and risk stratification are crucial.
+- In this paper, we introduce a comprehensive and systematic framework for AI-driven cataract surgical planning that delivers three core innovations: a knowledge-driven multi-agent reasoning architecture, the first large-scale structured benchmark for ophthalmic surgical reasoning, and a domain-specialized large language model tailored for clinical decision support.
+- The main contributions of this work are as follows: • Knowledge-driven multi-agent reasoning architecture.
+- We propose a novel MAS that, for the first time, decomposes ophthalmic surgical planning into collaborative specialist agents, each simulating the diagnostic workflow of an expert ophthalmologist.
+- These limitations call for the development of more comprehensive benchmarks capable of evaluating collaborative, decision-oriented capabilities in medical AI systems.
+- 3 Methodology Figure 1: Overview of the multi-agent framework for comprehensive multi-source medical report understanding.
+- The left section illustrates the database construction process, where raw patient reports are processed by collaborative agents to create an inference-augmented dataset.
+- 3.1 Knowledge-Driven Multi-Agent System for Heterogeneous Ophthalmic Reports Interpretation To address the limitations of conventional LLMs in clinical data extraction, such as hallucination, lack of transparency, and poor adaptation to heterogeneous medical inputs, we propose a knowledge-driven Multi-agents system (MAS).
+- Unlike generic LLM pipelines, which rely on monolithic, end-to-end extraction and are prone to over-interpretation or privacy risks, 3 our MAS leverages hierarchical, domain-specialized prompting rooted in clinical best practices.
+
+=== BASELINE (first 12 of 24 sentences) ===
 - This modular, promptdriven framework enables interpretable, clinically aligned extraction and consolidation of heterogeneous examination data, facilitating structured and traceable reasoning processes that go beyond prior single-agent or black-box LLM approaches.
 - Each sample systematically models the full decision-making process—consisting of diagnostic-style questions, multi-step chain-of-thought (CoT) reasoning, and structured IOL recommendations—thereby supporting fine-grained supervision and evaluation for both reasoning quality and clinical decision support.
 - 2 Related Work 2.1 Large Language Models in Reasoning LLMs have rapidly progressed in few-shot learning, dialogue generation, and reasoning.
@@ -74,21 +87,7 @@ Abstract | Introduction | Related Work | Methodology | Experiments | Ablation st
 - Table 2: Performance of Baseline Models on the Cataract Surgery Benchmark Dataset (Entity-level and NLI Consistency) Model Task Entity F1 Entity Prec.
 - For the CoT generation task, we further introduce stepwise entity-level evaluation and NLI-based consistency metrics.
 
-=== ARCHITECTURE (36 sentences, first 12) ===
-- To enhance the model’s ability to interpret heterogeneous ophthalmic reports, we propose a knowledge-driven Multi-Agent System (MAS), where each agent simulates the reasoning process of specialist ophthalmologists, converting raw clinical inputs into structured, actionable summaries in both training and deployment stages.
-- Modern cataract surgery critically depends on meticulous preoperative planning, which requires ophthalmologists to integrate heterogeneous examination reports, including optical coherence tomography (OCT), Pentacam imaging, fundus examinations, and other medical reports, into a unified clinical assessment.
-- This gap is critical due to the need for transparent, explainable AI to assist in preoperative planning, where nuanced clinical reasoning and risk stratification are crucial.
-- In this paper, we introduce a comprehensive and systematic framework for AI-driven cataract surgical planning that delivers three core innovations: a knowledge-driven multi-agent reasoning architecture, the first large-scale structured benchmark for ophthalmic surgical reasoning, and a domain-specialized large language model tailored for clinical decision support.
-- The main contributions of this work are as follows: • Knowledge-driven multi-agent reasoning architecture.
-- We propose a novel MAS that, for the first time, decomposes ophthalmic surgical planning into collaborative specialist agents, each simulating the diagnostic workflow of an expert ophthalmologist.
-- These limitations call for the development of more comprehensive benchmarks capable of evaluating collaborative, decision-oriented capabilities in medical AI systems.
-- 3 Methodology Figure 1: Overview of the multi-agent framework for comprehensive multi-source medical report understanding.
-- The left section illustrates the database construction process, where raw patient reports are processed by collaborative agents to create an inference-augmented dataset.
-- 3.1 Knowledge-Driven Multi-Agent System for Heterogeneous Ophthalmic Reports Interpretation To address the limitations of conventional LLMs in clinical data extraction, such as hallucination, lack of transparency, and poor adaptation to heterogeneous medical inputs, we propose a knowledge-driven Multi-agents system (MAS).
-- Unlike generic LLM pipelines, which rely on monolithic, end-to-end extraction and are prone to over-interpretation or privacy risks, 3 our MAS leverages hierarchical, domain-specialized prompting rooted in clinical best practices.
-- Each specialist agent executes an independent, modality-aware extraction protocol.The OCT agent uses the same retinal pathology criteria as real ophthalmologists, identifying only observable abnormalities while avoiding any speculative diagnoses.
-
-=== ABLATION (7 sentences, first 12) ===
+=== ABLATION (7 sentences) ===
 - Biomedical variants like BioGPT [Luo et al., 2022] and Med-PaLM [Tu et al., 2024] extend these models to extract and synthesize clinical knowledge.
 - 4.3 Ablation study To rigorously evaluate the effectiveness of the main components of our training pipeline, we performed a series of ablation experiments on the CataractSurg-80K dataset and evaluated on the benchmark.
 - Ablation experiments aim to quantify the respective contributions of domain knowledge adaptation and CoT supervision in this pipeline.
@@ -97,10 +96,10 @@ Abstract | Introduction | Related Work | Methodology | Experiments | Ablation st
 - The ablation model tends to be more templated and simplifies output, so it performs better in consistency and entity overlap, but the amount of information and reference value in actual clinical decision-making are limited.
 - In the experiment, ablation analysis further confirmed the key role of basic domain knowledge guidance and CoT supervision in improving the clinical performance and reasoning quality of the model.
 
-=== COST (3 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- For our evaluation, we chose a benchmark subset of 777 cases instead of using the entire dataset.
+
+=== COST (3 sentences) ===
 - However, these data-driven AI models require large amounts of labeled data, which is costly.
 - The entity-level F1, Precision, and Recall are computed by automatically segmenting each reasoning step, extracting medical entities, and comparing them with the reference at each step, thereby quantifying the factual alignment of the reasoning chain.
 - To address this, we have developed a user interface for a pilot deployment that applies the model to clinical scenarios, aiming to reduce the costs associated with doctor-patient communication.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- For our evaluation, we chose a benchmark subset of 777 cases instead of using the entire dataset.

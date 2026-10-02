@@ -66,7 +66,7 @@ Identified domains: factual (Wikidata, Wikipe
 === SECTION HEADINGS ===
 Method | Method Domains | data annotator? In Proceedings of ACL, 2023. | Dataset Source | DATA E XAMPLE | Dataset
 
-=== BENCHMARK (11 sentences, first 12) ===
+=== BENCHMARK (11 sentences) ===
 - 22.7% 29.9% 30.8% 31.8% 34.1% 24.0% 34.4% 33.4% 34.4% 35.4% FeTaQA BLEU 20.7 17.3 21.6 25.0 23.1 19.4 23.1 26.0 Medical Physics Biology MedMCQA Acc.
 - 61.6% 59.6% 60.3% 67.8% 70.5% 64.4% 66.4% 65.8% 67.1% 73.3% MMLU Physics Acc.
 - 44.3% 41.9% 42.7% 39.9% 45.5% 44.7% 43.5% 42.7% 43.1% 47.0% MMLU Biology Acc.
@@ -79,7 +79,12 @@ Method | Method Domains | data annotator? In Proceedings of ACL, 2023. | Dataset
 - Medmcqa : A largescale multi-subject multi-choice dataset for medical domain question answering.
 - Domain Factual Factual Factual Medical Physics Biology Dataset FEVER HotpotQA FeTaQA MedMCQA MMLU Physics MMLU Biology # of Samples 1000 308 500 146 253 454 Table 11: Evaluation of domain selection performance.
 
-=== BASELINE (53 sentences, first 12) ===
+=== ARCHITECTURE (3 sentences) ===
+- If there is no majority consensus among the answers from samples, CoK corrects the rationales step by step by adapting knowledge from the identified domains.
+- An example of how CoK functions is shown in Figure 1, for the question, “What year was the Argentine actor who directed El Tio Disparate born?”, CoT with self-consistency (Wei et al., 2022) is first utilized to generate preliminary rationales, pinpoint the relevant knowledge domains, and select answers that lack a majority consensus for further processing.
+- Questions that do not yield a majority consensus in their answers enter the dynamic knowledge adapting stage, in which an adaptive query generator (AQG) is employed to generate queries to retrieve knowledge from the knowledge sources of the identified domain.
+
+=== BASELINE (first 12 of 53 sentences) ===
 - (a) Chain of Thought & Self-Consistency Rationales: First, the Argentine actor who directed El Tio Disparate is Fernando Birri.
 - Figure 1: Comparison of different methods: (a) chain-of-thought with self-consistency (Wei et al., 2022), (b) verify-and-edit (Zhao et al., 2023c), and (c) chain-of-knowledge or CoK (this work).
 - (2023c) recently proposed a Verify-and-Edit (VE) framework, which improves chain-of-thought (CoT) reasoning (Wei et al., 2022) of LLMs by incorporating a retrieval system.
@@ -93,15 +98,17 @@ Method | Method Domains | data annotator? In Proceedings of ACL, 2023. | Dataset
 - Factual Method Standard (3-shot) CoT (3-shot) CoT-SC (3-shot) VE (3-shot) CoK (3-shot) Standard (6-shot) CoT (6-shot) CoT-SC (6-shot) VE (6-shot) CoK (6-shot) FEVER Acc.
 - Except for the self-consistency step, we set the temperature to 0.7, allowing for the sampling of five rationales and answers, as recommended by Wang et al.
 
-=== ARCHITECTURE (3 sentences, first 12) ===
-- If there is no majority consensus among the answers from samples, CoK corrects the rationales step by step by adapting knowledge from the identified domains.
-- An example of how CoK functions is shown in Figure 1, for the question, “What year was the Argentine actor who directed El Tio Disparate born?”, CoT with self-consistency (Wei et al., 2022) is first utilized to generate preliminary rationales, pinpoint the relevant knowledge domains, and select answers that lack a majority consensus for further processing.
-- Questions that do not yield a majority consensus in their answers enter the dynamic knowledge adapting stage, in which an adaptive query generator (AQG) is employed to generate queries to retrieve knowledge from the knowledge sources of the identified domain.
-
-=== ABLATION (1 sentences, first 12) ===
+=== ABLATION (1 sentences) ===
 - Furthermore, we conduct ablation experiments to demonstrate the necessity of utilizing multiple domains.
 
-=== COST (14 sentences, first 12) ===
+=== SAMPLE_SIZE (5 sentences) ===
+- Hence, we randomly sample 50 questions from each domain and compare the predicted domains with our manually annotated domains.
+- SPARQL is evaluated on 4,779 samples from LC-quad and KQA-pro.
+- SQL is evaluated on 15,900 samples from WikiSQL and we use the exact-match metric to evaluate the generated queries with gold queries.
+- For evaluation, 100 samples are randomly chosen from HotpotQA and Fever datasets.
+- Verify-and-Edit and CoK tokens per instance are calculated based on the CoT-SC threshold, which results in editing 86 out of 308 instances for 22 Published as a conference paper at ICLR 2024 HotpotQA 6-shot, and 127 out of 1,000 instances for FEVER 3-shot.
+
+=== COST (first 12 of 14 sentences) ===
 - It is also worth noting that CoK costs much less than ReAct, shown with a detailed cost analysis in Appendix I Biology Physics Medical Factual Effect of Number of Demonstrations As shown in Table 2, CoK consistently exhibits enhanced performance across 1.0 multiple datasets under both 3-shot and 6-shot settings.
 - Concretely, given a sequence x which includes the input tokens, correct query tokens and wrong query tokens, the query model is trained with the log-likelihood loss: log p(x) = log n Y 1(xi )p(xi |x<i ) (1) i=1 where 1(xi ) = 1 if the i-th token xi is part of a query and 0 otherwise.
 - Example 2: Prompt: [3-shot CoT prompt] 21 Published as a conference paper at ICLR 2024 Table 13: Details on costs (by tokens).
@@ -114,10 +121,3 @@ Method | Method Domains | data annotator? In Proceedings of ACL, 2023. | Dataset
 - CoK also costs much less than ReAct, incurring only around 40% of ReAct’s costs.
 - Specifically, it costs 787 compared to 1638 for HotpotQA, and 329 compared to 848 for FEVER.
 - The API cost for gpt-3.5-turbo is currently $0.0015 / 1K tokens for input, and $0.002 / 1K tokens for output.
-
-=== SAMPLE_SIZE (5 sentences, first 12) ===
-- Hence, we randomly sample 50 questions from each domain and compare the predicted domains with our manually annotated domains.
-- SPARQL is evaluated on 4,779 samples from LC-quad and KQA-pro.
-- SQL is evaluated on 15,900 samples from WikiSQL and we use the exact-match metric to evaluate the generated queries with gold queries.
-- For evaluation, 100 samples are randomly chosen from HotpotQA and Fever datasets.
-- Verify-and-Edit and CoK tokens per instance are calculated based on the CoT-SC threshold, which results in editing 86 out of 308 instances for 22 Published as a conference paper at ICLR 2024 HotpotQA 6-shot, and 127 out of 1,000 instances for FEVER 3-shot.

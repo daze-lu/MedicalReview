@@ -45,21 +45,7 @@ arXiv:2603.27820v2 [cs.CL] 23 Apr 2026
 === SECTION HEADINGS ===
 Abstract | 1   Introduction | 2     Results | Methods (Section 4). | 2.5   Ablation Study | methods. Bar graphs indicate the mean ± 95% CIs. | 3   Discussion | method. | 4     Methods | 5     Data Availability | Dataset   Testing        Original   Summarized          Source | data from UCSF | results are summarized in Table 6.
 
-=== BASELINE (59 sentences, first 12) ===
-- Across three diagnostic benchmarks and seven LLMs, our method consistently improves diagnostic accuracy over prompting and prior multi-agent baselines, with the largest gains observed in complex and ambiguous cases.
-- Existing LLM-based approaches to clinical diagnosis largely rely on standard prompting strategies (e.g., zero-shot, few-shot, and chain-of-thought (CoT) prompting [14]) or on multi-agent frameworks that simulate multidisciplinary discussion [7, 15, 16, 17].
-- Our results show that the proposed framework consistently improves diagnostic accuracy across all three datasets, outperforming standard prompting strategies (e.g., zero-shot and few-shot) and strong multi-agent baselines, including MAC [7], MedAgents 2 [15], and MDAgents [16].
-- and G.E.B.) shows that our framework produces reasoning traces with fewer factual errors, stronger logical coherence, and higher clinical trust than standard zero-shot CoT.
-- We compare several commonly used prompting baselines, including single-agent prompting strategies (zero-shot, zero-shot CoT, few-shot , few-shot CoT, and self-consistency [20]) following prior work [8, 16], as well as three advanced multi-agent methods: MAC [7], MDAgents [16], and MedAgents [15].
-- For single-agent baselines, few-shot uses five-shot examples, and self-consistency uses three reasoning paths following Zhao et al.
-- The selection of multi-agent baselines is informed by the prior benchmarking study MedAgentBoard [21], which identifies these methods as strong and representative approaches for medical diagnosis.
-- In particular, Llama and MedReason reach average accuracies of 39.0% and 31.5%, respectively, consistently outperforming all baselines.
-- The performance gains are most pronounced for Llama, with a 13.2% improvement over zero-shot CoT, while gains for m1 are more modest (+2.2%).
-- In contrast, models with weaker baseline performance, such as Llama and MedReason, show substantial improvements, indicating that our framework is particularly effective when baseline reasoning is limited.
-- For medgemma, our method achieves the largest improvement on the MIMIC dataset, reaching an average accuracy of 79.2% compared with all baselines.
-- Overall, these results indicate that our framework provides consistent performance improvements across diverse diagnostic approaches and model types, while remaining effective even when strong single- agent prompting baselines are already competitive.
-
-=== ARCHITECTURE (121 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 121 sentences) ===
 - As large language model (LLM)–based systems are increasingly used for diagnostic support and second opinions, ensuring the interpretability of their recommendations becomes critical.
 - In this work, we propose a counterfactual multi-agent diagnostic framework inspired by clinician training that makes hypothesis testing explicit and evidence-grounded.
 - These counterfactual signals guide multi-round specialist discussions, enabling agents to challenge unsupported hypotheses, refine differential diagnoses, and produce more interpretable reasoning trajectories.
@@ -73,7 +59,21 @@ Abstract | 1   Introduction | 2     Results | Methods (Section 4). | 2.5   Ablat
 - Within the multi-agent framework, specialist agents use these signals to refine hypotheses, challenge unsupported conclusions, and guide discussion toward evidence- consistent diagnoses.
 - Instead of requiring full consensus, a final judge agent synthesizes the discussion and resolves disagreements based on the most relevant clinical evidence.
 
-=== ABLATION (10 sentences, first 12) ===
+=== BASELINE (first 12 of 59 sentences) ===
+- Across three diagnostic benchmarks and seven LLMs, our method consistently improves diagnostic accuracy over prompting and prior multi-agent baselines, with the largest gains observed in complex and ambiguous cases.
+- Existing LLM-based approaches to clinical diagnosis largely rely on standard prompting strategies (e.g., zero-shot, few-shot, and chain-of-thought (CoT) prompting [14]) or on multi-agent frameworks that simulate multidisciplinary discussion [7, 15, 16, 17].
+- Our results show that the proposed framework consistently improves diagnostic accuracy across all three datasets, outperforming standard prompting strategies (e.g., zero-shot and few-shot) and strong multi-agent baselines, including MAC [7], MedAgents 2 [15], and MDAgents [16].
+- and G.E.B.) shows that our framework produces reasoning traces with fewer factual errors, stronger logical coherence, and higher clinical trust than standard zero-shot CoT.
+- We compare several commonly used prompting baselines, including single-agent prompting strategies (zero-shot, zero-shot CoT, few-shot , few-shot CoT, and self-consistency [20]) following prior work [8, 16], as well as three advanced multi-agent methods: MAC [7], MDAgents [16], and MedAgents [15].
+- For single-agent baselines, few-shot uses five-shot examples, and self-consistency uses three reasoning paths following Zhao et al.
+- The selection of multi-agent baselines is informed by the prior benchmarking study MedAgentBoard [21], which identifies these methods as strong and representative approaches for medical diagnosis.
+- In particular, Llama and MedReason reach average accuracies of 39.0% and 31.5%, respectively, consistently outperforming all baselines.
+- The performance gains are most pronounced for Llama, with a 13.2% improvement over zero-shot CoT, while gains for m1 are more modest (+2.2%).
+- In contrast, models with weaker baseline performance, such as Llama and MedReason, show substantial improvements, indicating that our framework is particularly effective when baseline reasoning is limited.
+- For medgemma, our method achieves the largest improvement on the MIMIC dataset, reaching an average accuracy of 79.2% compared with all baselines.
+- Overall, these results indicate that our framework provides consistent performance improvements across diverse diagnostic approaches and model types, while remaining effective even when strong single- agent prompting baselines are already competitive.
+
+=== ABLATION (10 sentences) ===
 - Rather than reasoning over fixed evidence, the framework enables specialist agents to generate counterfactual variants of the clinical case by modifying selected findings, allowing them to evaluate how competing diagnoses change under alternative evidence conditions.
 - We further conduct detailed analyses of multi-round discussion behavior and ablation studies to evaluate the contribution of each component of the framework.
 - 2.5 Ablation Study We conduct ablation studies by randomly selecting 30 cases from the test set of Medcasereasoning [8] given the computation limits.
@@ -85,7 +85,17 @@ Abstract | 1   Introduction | 2     Results | Methods (Section 4). | 2.5   Ablat
 - For the ablation study, we randomly select a representative stratified subset of 30 cases from MedCaseReasoning.
 - To control the family-wise error rate (FWER) across multiple comparisons in the ablation study, raw p-values are adjusted using the Holm–Bonferroni correction method.
 
-=== COST (11 sentences, first 12) ===
+=== SAMPLE_SIZE (8 sentences) ===
+- Interestingly, introducing new clinical variables through the Insert operation produces the largest median probability shift (∆P = 0.163), despite being the least frequently applied intervention (n = 90).
+- 2.5 Ablation Study We conduct ablation studies by randomly selecting 30 cases from the test set of Medcasereasoning [8] given the computation limits.
+- First, due to the computational cost of running the multi-agent diagnostic system across multiple models and random seeds, our evaluation uses relatively small test sets (80 cases for MIMIC and ER-Reason and 100 cases for MedCaseRea- soning), which is common in prior studies [16, 18].
+- Following the experiment design of MIMIC-CDM-FI, we randomly select 80 cases (20 for each disease) for all the experiments in this study.
+- Due to the high computational cost and time-intensive nature of the clinical evaluation, we randomly sample 100 cases from MedCaseRea- soning for experiments.
+- For the ablation study, we randomly select a representative stratified subset of 30 cases from MedCaseReasoning.
+- Due to the higher computational cost of running large models (DeepSeek and GPT5mini), we randomly sample 50 cases for MIMIC and ER-Reason, and 52 cases for MIMIC (13 cases for each disease) and report the evaluation results in Figure 2f– 2g.
+- Both the zero-shot CoT and our proposed method are evaluated by two physicians (N = 12).
+
+=== COST (11 sentences) ===
 - We introduce a summarizer agent to condense discussion rounds and maintain manageable token lengths, and we replace the requirement for full consensus with a judge agent that resolves disagreements when specialists cannot converge.
 - First, due to the computational cost of running the multi-agent diagnostic system across multiple models and random seeds, our evaluation uses relatively small test sets (80 cases for MIMIC and ER-Reason and 100 cases for MedCaseRea- soning), which is common in prior studies [16, 18].
 - Third, the CPG score requires access to model log probabilities, which limits the method to models that expose token-level probability outputs.
@@ -97,11 +107,3 @@ Abstract | 1   Introduction | 2     Results | Methods (Section 4). | 2.5   Ablat
 - Diagnosis log-probabilities are derived directly from token-level probabilities in the open-source LLMs outputs using structured tags, enabling us to compute continuous probability estimates rather than relying on discrete confidence scores.
 - Due to the higher computational cost of running large models (DeepSeek and GPT5mini), we randomly sample 50 cases for MIMIC and ER-Reason, and 52 cases for MIMIC (13 cases for each disease) and report the evaluation results in Figure 2f– 2g.
 - Specifically, we compute Cohen’s kappa (κ) for the binary labels used in the “Error and Safety Assessment” criteria, and weighted Cohen’s kappa (κw ) for the Likert-scale ratings used in the “Reasoning Quality Assessment” and “Clinical Contribution” dimensions.
-
-=== SAMPLE_SIZE (8 sentences, first 12) ===
-- Interestingly, introducing new clinical variables through the Insert operation produces the largest median probability shift (∆P = 0.163), despite being the least frequently applied intervention (n = 90).
-- 2.5 Ablation Study We conduct ablation studies by randomly selecting 30 cases from the test set of Medcasereasoning [8] given the computation limits.
-- First, due to the computational cost of running the multi-agent diagnostic system across multiple models and random seeds, our evaluation uses relatively small test sets (80 cases for MIMIC and ER-Reason and 100 cases for MedCaseRea- soning), which is common in prior studies [16, 18].
-- Following the experiment design of MIMIC-CDM-FI, we randomly select 80 cases (20 for each disease) for all the experiments in this study.
-- Due to the high computational cost and time-intensive nature of the clinical evaluation, we randomly sample 100 cases from MedCaseRea- soning for experiments.
-- For the ablation study, we randomly select a representative stratified subset of 30 cases from MedCa

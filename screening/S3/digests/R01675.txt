@@ -74,7 +74,7 @@ raise concerns regarding the use of such models in clinica
 === SECTION HEADINGS ===
 Abstract—Clinical deployment of large language models | conclusions [4], [5]. The difference between the way clinicians | methods are often closed book relative to the biomedical | setup and discusses the evaluation results against baseline | framework can be designed to utilize the strengths of each of | limitations. Furthermore, the framework can be created in a | dataset for evaluation. To avoid information leakage, only the | framework achieves an accuracy of 0.81, outperforming both | framework for improving LLM clinical question answering | data,” 2025. [Online]. Available: https://arxiv.org/abs/2304.08247
 
-=== BENCHMARK (12 sentences, first 12) ===
+=== BENCHMARK (12 sentences) ===
 - Each of these models utilizes a semantic retrieval system to access medical literature from PubMed, explanations of answer benchmarks from MedQA, and medical records from MIMIC III.
 - The model is evaluated using the MedQA USMLE benchmark and a collection of prompts created from MIMIC III data, as well as by comparing the performance of the system against a general purpose LLM and a fine tuned medical LLM.
 - Similarly, LLM-MedQA [2] designed its prompting strategy to allow for different models to take on different roles within a single model, which allows for the system to be more interpretable.
@@ -88,21 +88,7 @@ Abstract—Clinical deployment of large language models | conclusions [4], [5]. 
 - Accuracy measures the fraction of correctly answered multiple-choice USMLE questions; higher values indicate stronger clinical reasoning capability.
 - Wang, “Llm-medqa: Enhancing medical question answering through case studies in large language models,” in 2025 International Joint Conference on Neural Networks (IJCNN), 2025, pp.
 
-=== BASELINE (12 sentences, first 12) ===
-- Section IV reports the experimental setup and discusses the evaluation results against baseline 514 Authorized licensed use limited to: University of Nevada Las Vegas.
-- Similarly, LLM-MedQA [2] designed its prompting strategy to allow for different models to take on different roles within a single model, which allows for the system to be more interpretable.
-- (6) Unlike majority voting strategies used in symmetric multiLLM collaboration frameworks, this verification step enforces evidence alignment constraints independent of generative consensus.
-- In contrast, baseline systems rely on a single forward pass without iterative refinement or explicit verification.
-- 4) Baseline Systems: We compare the proposed framework against two baseline models designed to isolate the effects of domain adaptation and structured reasoning.
-- The first baseline is the base Llama 3 8B model, which serves as a general-purpose language model without domainspecific training or structured reasoning capabilities.
-- The second baseline is UltraMedical Llama 3 8B [12], a biomedical domain-adapted variant that incorporates task-specific knowledge through fine-tuning.
-- Both baselines perform single-pass inference without adversarial critique or verification.
-- Results Table IV and Figures 2–4 present a comprehensive comparison of the proposed framework against both baseline systems across all evaluation metrics.
-- Hallucination Suppression and Calibration: As illustrated in Figure 4, the proposed framework achieves the lowest hallucination rate (0.04) and unsupported claim rate (0.06), representing substantial reductions compared to both baselines.
-- The final output explicitly mapped each diagnostic claim to a specific retrieved passage—a level of clinical traceability absent in both baselines.
-- The results of incorporating these components into a clinical question answering system indicate that this framework outperforms both base and fine-tuned LLM baselines in metrics related to reliability of the generated answers.
-
-=== ARCHITECTURE (31 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 31 sentences) ===
 - To address these challenges, we introduce a retrieval augmented multi-agent model whose components are specifically designed to generate medical answers through three stages: hypothesis generation, adversarial debate, and independent judgment, wherein evidence conditioned hypotheses are generated, contested by an adversarial process, and finally evaluated by an independent model.
 - Index Terms—clinical reasoning, large language models (LLMs), retrieval-augmented generation (RAG), multi-agent systems, hallucination reduction I.
 - Multiagent and multi-model systems have been proposed as possible methods to improve the limitations of language models.
@@ -116,10 +102,28 @@ Abstract—Clinical deployment of large language models | conclusions [4], [5]. 
 - Fourth, calibration is rarely considered: existing systems do not report or optimize for the reliability of their confidence estimates, which is critical for safe clinical adoption.
 - In order to address the limitations of existing systems, it is possible to create a framework for a retrieval-augmented, multi-agent system for medical QA.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (12 sentences) ===
+- Section IV reports the experimental setup and discusses the evaluation results against baseline 514 Authorized licensed use limited to: University of Nevada Las Vegas.
+- Similarly, LLM-MedQA [2] designed its prompting strategy to allow for different models to take on different roles within a single model, which allows for the system to be more interpretable.
+- (6) Unlike majority voting strategies used in symmetric multiLLM collaboration frameworks, this verification step enforces evidence alignment constraints independent of generative consensus.
+- In contrast, baseline systems rely on a single forward pass without iterative refinement or explicit verification.
+- 4) Baseline Systems: We compare the proposed framework against two baseline models designed to isolate the effects of domain adaptation and structured reasoning.
+- The first baseline is the base Llama 3 8B model, which serves as a general-purpose language model without domainspecific training or structured reasoning capabilities.
+- The second baseline is UltraMedical Llama 3 8B [12], a biomedical domain-adapted variant that incorporates task-specific knowledge through fine-tuning.
+- Both baselines perform single-pass inference without adversarial critique or verification.
+- Results Table IV and Figures 2–4 present a comprehensive comparison of the proposed framework against both baseline systems across all evaluation metrics.
+- Hallucination Suppression and Calibration: As illustrated in Figure 4, the proposed framework achieves the lowest hallucination rate (0.04) and unsupported claim rate (0.06), representing substantial reductions compared to both baselines.
+- The final output explicitly mapped each diagnostic claim to a specific retrieved passage—a level of clinical traceability absent in both baselines.
+- The results of incorporating these components into a clinical question answering system indicate that this framework outperforms both base and fine-tuned LLM baselines in metrics related to reliability of the generated answers.
+
+=== ABLATION (1 sentences) ===
 - The second baseline is UltraMedical Llama 3 8B [12], a biomedical domain-adapted variant that incorporates task-specific knowledge through fine-tuning.
 
-=== COST (10 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- The validation split, comprising 1,273 questions, is used for model selection 517 Authorized licensed use limited to: University of Nevada Las Vegas.
+- The test split, also consisting of 1,273 questions, serves as the primary evaluation benchmark.
+
+=== COST (10 sentences) ===
 - Peer reviewed biomedical abstracts are segmented into passage level units of 150–300 tokens.
 - 1) Retrieval Agent: Given a clinical query q, the retrieval agent computes embedding eq and retrieves the top-k passages {p1 , .
 - The retrieved passages are concatenated into context bundle C(q), truncated to fit within a 4k token reasoning window.
@@ -130,7 +134,3 @@ Abstract—Clinical deployment of large language models | conclusions [4], [5]. 
 - At inference time, each query is embedded into the same vector space, and the top-5 most semantically similar passages are retrieved.
 - These passages are concatenated to form the evidence context, which is subsequently truncated to fit within a 4k-token reasoning window.
 - Diagnostic accuracy is evaluated using paired bootstrap confidence intervals computed over 1,000 resamples.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- The validation split, comprising 1,273 questions, is used for model selection 517 Authorized licensed use limited to: University of Nevada Las Vegas.
-- The test split, also consisting of 1,273 questions, serves as the primary evaluation benchmark.

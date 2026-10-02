@@ -84,25 +84,14 @@ Irvine 10 St
 === SECTION HEADINGS ===
 Abstract | 25 evaluation datasets spanning reasoning, QA, | data | 1. Introduction | methods, quantitative evidence where collaboration solves | Method #1: Prompt Routing Given an instruction, we | Method #2: Nudging A base LLM generates responses | Method #3: Switch Generation Given a pool of LLMs, we | Method #4: Trained Router Given a pool of LLMs, we train | Method #5: Graph Router Similar to Method #4, but we | Method #6: Cascade Given an ordered list of language | Method #7: Co-LLM We train a small deferral model for | Method #16: Structured Interaction Multiple LLMs interact | Method #8: Mentor Collab Given a generator model and | Method #17: BBMAS Multiple LLMs collaborate through a | Method #9: Multiagent Debate Given a pool of LLMs, | Method #19: AggLM Each model first generates an response, | Method #11: LLM Blender Each model first generates an | Method #12: Knowledge Card Given a question, each LLM | Method #13: Majority Vote Each model generates an answer, | Method #21: Logit Contrastive We first evaluate the pool of | Method #14: Heterogeneous Swarms Multiple LLMs form a | Method #22: Greedy Soup We first evaluate the pool of | Method #23: Dare Ties Models in the pool are merged with | Method #24: Model Swarms Multiple LLMs collaboratively | Method #25: LoraHub We use gradient-free optimization to | Method #26: ExPO We employ model extrapolation in the | method in M O C O. | datasets. New methods from new/existing research could | 3. Experiment Settings
 
-=== BENCHMARK (5 sentences, first 12) ===
+=== BENCHMARK (5 sentences) ===
 - • Safety: TruthfulQA (Lin et al., 2022), CocoNot (Brahman et al., 2024) • Coding: mbpp (Austin et al., 2021), HumanEval (Chen et al., 2021) • Medical: MedQA (Jin et al., 2021; Li et al., 2024), MedMCQA (Pal et al., 2022), PubMedQA (Jin et al., 2019) Method #24: Model Swarms Multiple LLMs collaboratively search in the model weight space to find better parameter values based on dev set performance.
 - Analysis Data and Evaluation We evaluate collaboration strategies across six domains of 11 datasets: QA (AGIeval, MMLUredux), math (MATH, GSM8k), reasoning (BigBench-hard, TheoremQA), safety (CocoNot, TruthfulQA), coding (HumanEval), and instruction following (Alpaca, Human Interest).
 - Pubmedqa: A dataset for biomedical research question answering.
 - Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 - mmlu-redux gsm8k w/o model 1 w/o model 2 w/o model 3 w/o model 4 w/o model 5 avg std 0.572 0.581 0.589 0.593 0.598 0.587 0.010 0.729 0.759 0.822 0.828 0.872 0.802 0.057 bbh 0.539 0.561 0.565 0.588 0.598 0.570 0.023 Table 2.
 
-=== BASELINE (9 sentences, first 12) ===
-- (Shen et al., 2024) debate and the final answer is decided by majority vote.
-- Specifically, we employ GRPO (Shao et al., 2024) with verifiable rewards and balances training on “hard” examples (where majority voting fails) and “easy” examples (where majority voting succeeds) to learn both minority-answer recovery and reliable aggregation.
-- Method #13: Majority Vote Each model generates an answer, then a majority/plurality vote is employed to select the final answer.
-- Method #15: Multiagent Finetuning Each LLM first generates an initial response, then perform majority vote to get a consensus, and build generation and critic agent finetuning datasets for adaptation.
-- Improvements over the best single model without collaboration are highlighted in orange .
-- We experiment with the first 8 models in Figure 2 and select 3, comparing with baselines of the best single model and average performance over 5 random selections.
-- We observe a consistent upward trend that further improves over the best single model, with text-level and weight-level methods being more scalable and benefiting from a larger pool of diverse models.
-- Both strategies outperform the random baseline and no collaboration, indicating the importance of model selection strategies and highlighting the need for future research.
-- Position: Compositional generative modeling: A single model is not all you need.
-
-=== ARCHITECTURE (145 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 145 sentences) ===
 - To consolidate existing research and establish model collaboration as a school of thought, we present M O C O: a onestop Python library of executing, benchmarking, and comparing model collaboration algorithms at scale.
 - M O C O features 26 model collaboration methods, spanning diverse levels of crossmodel information exchange such as routing, text, logit, and model parameters.
 - Extensive experiments with M O C O demonstrate that most collaboration strategies outperform models without collaboration in 61.0% of (model, data) settings on average, with the most effective methods outperforming by up to 25.8%.
@@ -116,10 +105,21 @@ Abstract | 25 evaluation datasets spanning reasoning, QA, | data | 1. Introducti
 - methods, quantitative evidence where collaboration solves problems where individual models struggle, and motivate future work.
 - To consolidate existing research progress, evaluate diverse methods, motivate future work, and facilitate model collaboration’s potential as compositional AI systems built by the many, we propose M O C O: a one-stop Python library and framework to build, execute, and compare diverse model collaboration systems: 2.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (9 sentences) ===
+- (Shen et al., 2024) debate and the final answer is decided by majority vote.
+- Specifically, we employ GRPO (Shao et al., 2024) with verifiable rewards and balances training on “hard” examples (where majority voting fails) and “easy” examples (where majority voting succeeds) to learn both minority-answer recovery and reliable aggregation.
+- Method #13: Majority Vote Each model generates an answer, then a majority/plurality vote is employed to select the final answer.
+- Method #15: Multiagent Finetuning Each LLM first generates an initial response, then perform majority vote to get a consensus, and build generation and critic agent finetuning datasets for adaptation.
+- Improvements over the best single model without collaboration are highlighted in orange .
+- We experiment with the first 8 models in Figure 2 and select 3, comparing with baselines of the best single model and average performance over 5 random selections.
+- We observe a consistent upward trend that further improves over the best single model, with text-level and weight-level methods being more scalable and benefiting from a larger pool of diverse models.
+- Both strategies outperform the random baseline and no collaboration, indicating the importance of model selection strategies and highlighting the need for future research.
+- Position: Compositional generative modeling: A single model is not all you need.
+
+=== ABLATION (1 sentences) ===
 - mmlu-redux gsm8k w/o model 1 w/o model 2 w/o model 3 w/o model 4 w/o model 5 avg std 0.572 0.581 0.589 0.593 0.598 0.587 0.010 0.729 0.759 0.822 0.828 0.872 0.802 0.057 bbh 0.539 0.561 0.565 0.588 0.598 0.570 0.023 Table 2.
 
-=== COST (23 sentences, first 12) ===
+=== COST (first 12 of 23 sentences) ===
 - • M O C O provides flexible implementations of model collaboration strategies, supporting their execution and evaluation with any amount of any LMs with any hardware setting (e.g., any amount of GPUs), democratizing model collaboration research for small models and less compute.
 - Method #2: Nudging A base LLM generates responses guided by one or more nudging LLMs: if the base LLM is uncertain about the next token (token probability lower than a threshold), then the nudging models generate these tokens (often stylistic/discourse markers) to guide the base model’s generation.
 - Method #3: Switch Generation Given a pool of LLMs, we train a selector LM to govern how multiple LMs take turns to generate token patches as part of the full response.

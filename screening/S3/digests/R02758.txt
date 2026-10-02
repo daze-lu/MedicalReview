@@ -91,21 +91,7 @@ on single-dataset evalua
 === SECTION HEADINGS ===
 Abstract | Introduction | Experimental Setup | dataset statistics are in Appendix A. | Evaluation Metrics | setup, since in the real world the full patient profile might not | experiment with 1 to 3 iterations, with 5 questions | Evaluation Results | dataset and LLM. The values of ∆ are consistently | results show that MEDDxAgent can operate well in | Related Work | methods streamline clinical workflows to improve | Conclusions | Limitations | Data and Digital Oncology, 4:100042. | framework for clinical use of large language models | Dataset
 
-=== BASELINE (28 sentences, first 12) ===
-- First, in the zero-shot setting, the LLM predicts the most probable diagnoses solely based on the current patient.
-- Second, in the few-shot setting, the diagnosis 3 https://pubmed.ncbi.nlm.nih.gov/ strategy agent utilizes additional patient cases to guide its predictions, enabling more context-aware diagnostic reasoning.
-- First, in a standard few-shot approach, a fixed set of patient examples are selected as references and provided to the model alongside the current patient profile.
-- Second, the dynamic few-shot approach improves upon this by selecting reference cases based on similarity metrics, ensuring that the most relevant patients are included.
-- We also integrate Chain-of-Thought (CoT) reasoning (Wei et al., 2022), guiding the model to explicitly reason through intermediate clinical steps before predicting a diagnosis.
-- CoT can be combined with both standard and dynamic few-shot approaches, with a stepwise rationale for each diagnosis.
-- Inspired by MedPrompt (Nori et al., 2023b), we extend CoT by incorporating structured, exampledriven reasoning, where each reference case includes both a diagnosis and an associated CoT explanation.
-- The integration of CoT enables the system to better handle complex cases with diagnostic uncertainty, such as specific skin diseases in iCRAFT-MD which share common symptoms.
-- By distinguishing between zero-shot and few-shot inference strategies, plus dynamic adaptation through embeddings and reasoning techniques, the diagnosis strategy agent aims to enhance both accuracy and generalizability.
-- For dynamic few-shot, we use BioClinicalBERT (BERT) (Alsentzer et al., 2019) and BGE - BASE - EN - V 1.5 (BAII) (Xiao et al., 2024) embeddings, based on the structure proposed by Wu et al.
-- Namely, dynamic few-shot with BAII embeddings performs the best on DDxPlus and RareBench, where relevant patient examples offer reliable contextual cues to likely diseases.
-- In contrast, iCraft-MD benefits more from zero-shot CoT, which enables structured reasoning through complex clinical vignettes.
-
-=== ARCHITECTURE (19 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 19 sentences) ===
 - MEDDxAgent integrates three modular components: (1) an orchestrator (DDxDriver), (2) a history taking simulator, and (3) two specialized agents for knowledge retrieval and diagnosis strategy.
 - Our broad evaluation demonstrates that MEDDxAgent achieves over 10% accuracy improvements in interactive DDx across both large and small LLMs, while offering critical explainability into its diagnostic reasoning process.
 - DDxDriver acts as the central orchestrator.
@@ -119,16 +105,30 @@ Abstract | Introduction | Experimental Setup | dataset statistics are in Appendi
 - For each patient case i, we average the progress in rank (ri,t − ri,t+1 ) over N iterations of differential diagnosis, then aggregate over M patients.
 - Additionally, MEDDxAgent logs all intermediate reasoning, action, and observations, providing critical insight into its DDx process (Figure 3).
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 28 sentences) ===
+- First, in the zero-shot setting, the LLM predicts the most probable diagnoses solely based on the current patient.
+- Second, in the few-shot setting, the diagnosis 3 https://pubmed.ncbi.nlm.nih.gov/ strategy agent utilizes additional patient cases to guide its predictions, enabling more context-aware diagnostic reasoning.
+- First, in a standard few-shot approach, a fixed set of patient examples are selected as references and provided to the model alongside the current patient profile.
+- Second, the dynamic few-shot approach improves upon this by selecting reference cases based on similarity metrics, ensuring that the most relevant patients are included.
+- We also integrate Chain-of-Thought (CoT) reasoning (Wei et al., 2022), guiding the model to explicitly reason through intermediate clinical steps before predicting a diagnosis.
+- CoT can be combined with both standard and dynamic few-shot approaches, with a stepwise rationale for each diagnosis.
+- Inspired by MedPrompt (Nori et al., 2023b), we extend CoT by incorporating structured, exampledriven reasoning, where each reference case includes both a diagnosis and an associated CoT explanation.
+- The integration of CoT enables the system to better handle complex cases with diagnostic uncertainty, such as specific skin diseases in iCRAFT-MD which share common symptoms.
+- By distinguishing between zero-shot and few-shot inference strategies, plus dynamic adaptation through embeddings and reasoning techniques, the diagnosis strategy agent aims to enhance both accuracy and generalizability.
+- For dynamic few-shot, we use BioClinicalBERT (BERT) (Alsentzer et al., 2019) and BGE - BASE - EN - V 1.5 (BAII) (Xiao et al., 2024) embeddings, based on the structure proposed by Wu et al.
+- Namely, dynamic few-shot with BAII embeddings performs the best on DDxPlus and RareBench, where relevant patient examples offer reliable contextual cues to likely diseases.
+- In contrast, iCraft-MD benefits more from zero-shot CoT, which enables structured reasoning through complex clinical vignettes.
+
+=== ABLATION (1 sentences) ===
 - This allows us to isolate the effectiveness of the reasoning mechanisms without the confounding factor of incomplete information.
 
-=== COST (5 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- This is based on prior clinical studies that indicate physicians typically ask fewer than 15 questions per consultation (Ely et al., 1999).
+- We illustrate the trend for changing n in Figure 4 and find that gains also plateau around n=10-15 questions, reinforcing the optimal balance between information gathering and diagnostic efficiency (Ely et al., 1999).
+
+=== COST (5 sentences) ===
 - We sample 100 patients from each dataset at a fixed random seed, due to the cost of experiments and excessive time for reasoning steps.
 - First, we compute the average rank of the correct disease, which represents the model’s 4 Interactive DDx is a more complex information-seeking setup, since in the real world the full patient profile might not be accessible initially.
 - The process is initialized with the number of turns n of the history taking simulator, coupled with either (a) knowledge retrieval agent only (KR), (b) diagnosis strategy agent only (DS), or (c) MEDDxAgent 6 We do not run all possible settings in the interactive environment due to cost reasons.
 - (5) MEDDxAgent requires significant communication among components and tools (i.e., DDxDriver, agents, patient profiles, web search, ...), allowing higher latency and computational cost for more thorough reasoning and improved diagnostic accuracy.
 - Future deployments could reduce latency through strategies like parallelism, caching, memory optimization, model selection, and prompt engineering.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- This is based on prior clinical studies that indicate physicians typically ask fewer than 15 questions per consultation (Ely et al., 1999).
-- We illustrate the trend for changing n in Figure 4 and find that gains also plateau around n=10-15 questions, reinforcing the optimal balance between information gathering and diagnostic efficiency (Ely et al., 1999).

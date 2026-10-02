@@ -69,7 +69,7 @@ Large language model
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | related work, Section 8 discusses limitations, and Section 9 | 2. Framework | 4. Result | 4. Evaluation Pipeline | 7. Related Work | related work generation-and-checking through automated | setups (Li et al., 2024a; Fluri et al., 2024; Liu et al., 2023). | 8. Limitations | framework provides practical infrastructure for diagnosing | 9. Conclusion | evaluation?
 
-=== BENCHMARK (6 sentences, first 12) ===
+=== BENCHMARK (6 sentences) ===
 - We apply the suite to concepts sourced from saturated general-reasoning benchmarks (MMLU, BBH) and deployment-focused benchmarks (MedicalQA, GDPVal, FinanceQA), and evaluate frontier models across providers.
 - We draw questions from two classes of benchmarks: saturated general-reasoning benchmarks (MMLU (Hendrycks et al., 2021), BBH (Srivastava et al., 2023)) and mission-critical benchmarks (MedicalQA (Hosseini et al., 2024), GDPVal (Patwardhan et al., 2026), FinanceQA (Mateega et al., 2025)).
 - To control for baseline medical knowledge, we measure benchmark performance using MedQA (Jin et al., 2021).
@@ -77,21 +77,7 @@ Abstract | 1. Introduction | related work, Section 8 discusses limitations, and 
 - Let Ym,c denote mistake vulnerability (MedMistakes), Am,c denote benchmark performance (MedQA), and Cm,c denote self-consistency.
 - All specifications estimate the conditional mean  ∗  E Ym,c | Am,c , Cm,c = logit−1 (β0 + β1 Am,c + β2 Cm,c ) , ∗ where Ym,c is weighted mistake vulnerability, Am,c is benchmark accuracy (MedQA), and Cm,c is chance-corrected self-consistency.
 
-=== BASELINE (85 sentences, first 12) ===
-- We find, first, that there is substantial variation in self-consistency.
-- Second, we find that in a clinical setting with physician-validated mistakes (Proniakin et al., 2025), across models, those with higher self-consistency are linked to greater vulnerability to mistakes.
-- This is evidence of a consistency dilemma in LLMs: self-consistency is operationally useful, but models that are more consistent are also more prone to mistakes.1 A model’s grasp of a concept ought to be consistent across roles.
-- We introduce a suite of generator-evaluator tests designed to isolate this form of conceptual self-consistency.
-- We find substantial variation in self-consistency that cannot be explained by performance on the source benchmark questions.
-- ing across models: those that are high in self-consistency tend to be high in mistake vulnerability, and those that are low in self-consistency tend to be low in mistake vulnerability.
-- Section 2 formalizes generator–evaluator self-consistency, and Section 3 introduces a taxonomy of tests.
-- Framework We propose a measure of self-consistency that captures whether a language model applies the same concept in a stable way across related prompts.
-- We define conceptual self-consistency as the rate at which a model’s generation and evaluation agree in their invocation of a concept.
-- So, once we can measure self-consistency, how should we use these measures?
-- And we can relate this measure of mistake vulnerability to self-consistency, also at the (model, concept) level by extracting concepts from the clinical mistakes.
-- Our measure of conceptual self-consistency is composed through an evaluation suite of paired tests.
-
-=== ARCHITECTURE (23 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 23 sentences) ===
 - We additionally aggregate by (i) averaging over concepts to 3 The Consistency Dilemma in LLMs none of the original answer choices are correct and a new “None of the above” option becomes correct, and can then be asked to solve the modified question to assess whether it correctly selects the added option.
 - We draw questions from two classes of benchmarks: saturated general-reasoning benchmarks (MMLU (Hendrycks et al., 2021), BBH (Srivastava et al., 2023)) and mission-critical benchmarks (MedicalQA (Hosseini et al., 2024), GDPVal (Patwardhan et al., 2026), FinanceQA (Mateega et al., 2025)).
 - We record these prerequisites as explicit scoring gates and exclude failing instances from self-consistency aggregates while retaining them in logs.
@@ -105,7 +91,21 @@ Abstract | 1. Introduction | related work, Section 8 discusses limitations, and 
 - If an instance fails any scoring gate, it is screened out from aggregate consistency statistics: we still run (or partially run) the pipeline and log the intermediate artifacts, but we do not count the instance when computing reported consistency rates.
 - The top row is an aggregation across all (model, concept) pairs across all tests.
 
-=== ABLATION (6 sentences, first 12) ===
+=== BASELINE (first 12 of 85 sentences) ===
+- We find, first, that there is substantial variation in self-consistency.
+- Second, we find that in a clinical setting with physician-validated mistakes (Proniakin et al., 2025), across models, those with higher self-consistency are linked to greater vulnerability to mistakes.
+- This is evidence of a consistency dilemma in LLMs: self-consistency is operationally useful, but models that are more consistent are also more prone to mistakes.1 A model’s grasp of a concept ought to be consistent across roles.
+- We introduce a suite of generator-evaluator tests designed to isolate this form of conceptual self-consistency.
+- We find substantial variation in self-consistency that cannot be explained by performance on the source benchmark questions.
+- ing across models: those that are high in self-consistency tend to be high in mistake vulnerability, and those that are low in self-consistency tend to be low in mistake vulnerability.
+- Section 2 formalizes generator–evaluator self-consistency, and Section 3 introduces a taxonomy of tests.
+- Framework We propose a measure of self-consistency that captures whether a language model applies the same concept in a stable way across related prompts.
+- We define conceptual self-consistency as the rate at which a model’s generation and evaluation agree in their invocation of a concept.
+- So, once we can measure self-consistency, how should we use these measures?
+- And we can relate this measure of mistake vulnerability to self-consistency, also at the (model, concept) level by extracting concepts from the clinical mistakes.
+- Our measure of conceptual self-consistency is composed through an evaluation suite of paired tests.
+
+=== ABLATION (6 sentences) ===
 - Structure-Invariant Testing for Machine Translation.
 - We construct leave-one-out variants by omitting each individual consistency test in turn and re-estimating the deployment∗ weighted fractional logit model with outcome Ym,c , covariates benchmark accuracy Am,c and chance-corrected selfconsistency Cm,c , and standard errors clustered at the concept level.
 - Across every leave-out variant, β̂C is close to zero and statistically insignificant under (3), corroborating that the C → Y ∗ association is a between-model regularity rather than a within-model mechanism.
@@ -113,7 +113,21 @@ Abstract | 1. Introduction | related work, Section 8 discusses limitations, and 
 - This robustness is attenuated under two-way clustering (column 2): most variants remain significant, but omitting Correct for Incomplete Reason yields pC = 0.236 and several other variants exceed the 0.05 threshold.
 - Under model fixed effects (column 3), all variants are statistically insignificant, consistent with the between-model interpretation of the main result.
 
-=== COST (18 sentences, first 12) ===
+=== SAMPLE_SIZE (first 12 of 14 sentences) ===
+- We sample N = 200 instances stratified by test type, and re-run each instance K = 5 times using identical prompts and decoding settings.
+- Across N = 440 (m, c) observations, chancecorrected self-consistency is positively associated with mistake vulnerability, conditional on benchmark performance.
+- We randomly sampled 200 instances across test families and ran the automated instructionfollowing verifier.
+- To better understand the nature of verifier failures, we performed a manual audit of an equal number of verifier-flagged failures and verifier-approved successes (n=20).
+- We re-run a fixed subset of N = 200 evaluation instances, stratified across test types, repeating each instance K = 5 times with identical prompts and decoding parameters.
+- We show instance-level agreement with the modal judgment across K = 5 repeated evaluations for N = 200 test instances.
+- Across all instances, mean stability is 0.923 (n = 200), confirming that generator–evaluator agreement is highly repeatable.
+- The least stable tests are Previous Answer (mean 0.853, n = 15) and Correct for Incomplete Reason (mean 0.859, n = 17).
+- In contrast, several tests exhibit near-perfect repeatability, including Right for Right Reason (mean 1.000, n = 15), Valid Example (mean 0.988, n = 16), and List Wrong Attributes (mean 0.957, n = 14).
+- The lowest-stability models include Mistral Large (mean 0.825, n = 16) and GPT-5 (mean 0.900, n = 14), while the highest-stability models include Claude Opus 4.5 (mean 0.960, n = 15), Gemini 3 Pro Preview (mean 0.952, n = 25), and GPT-5.2 (mean 0.947, n = 19).
+- Across the N = 440 analyzed (m, c) pairs, denom w ranges from 0.45 to 30.65 (median 1.67, mean 3.29).
+- Across the N = 440 (model, concept) observations, 32% have denom w ≤ 1, 63% have denom w ≤ 2, 84% have denom w ≤ 5, and 94% have denom w ≤ 10.
+
+=== COST (first 12 of 18 sentences) ===
 - instances to compute self-consistency scores.
 - For each instance, we compute the fraction of runs that agree with the modal judgment.
 - We compute Cm,c as the average chancecorrected generator–evaluator agreement across the 12 concept-linked tests, normalizing each test so that 0 corresponds to chance-level agreement and 1 to perfect agreement (Appendix Section F).
@@ -126,17 +140,3 @@ Abstract | 1. Introduction | related work, Section 8 discusses limitations, and 
 - For example, the NOTA infeasible rate is computed only over instances where the NOTA test was applied.
 - We collect all unique tags appearing in the dataset and compute their frequencies (number of MedMistakes items associated with each tag).
 - Note that we removed two models from our analysis: Gemini-3-ProPreview (as its API endpoint was discontinued during the development of this project) and Grok (as the API calls were prohibitively expensive and slow to collect at scale).
-
-=== SAMPLE_SIZE (14 sentences, first 12) ===
-- We sample N = 200 instances stratified by test type, and re-run each instance K = 5 times using identical prompts and decoding settings.
-- Across N = 440 (m, c) observations, chancecorrected self-consistency is positively associated with mistake vulnerability, conditional on benchmark performance.
-- We randomly sampled 200 instances across test families and ran the automated instructionfollowing verifier.
-- To better understand the nature of verifier failures, we performed a manual audit of an equal number of verifier-flagged failures and verifier-approved successes (n=20).
-- We re-run a fixed subset of N = 200 evaluation instances, stratified across test types, repeating each instance K = 5 times with identical prompts and decoding parameters.
-- We show instance-level agreement with the modal judgment across K = 5 repeated evaluations for N = 200 test instances.
-- Across all instances, mean stability is 0.923 (n = 200), confirming that generator–evaluator agreement is highly repeatable.
-- The least stable tests are Previous Answer (mean 0.853, n = 15) and Correct for Incomplete Reason (mean 0.859, n = 17).
-- In contrast, several tests exhibit near-perfect repeatability, including Right for Right Reason (mean 1.000, n = 15), Valid Example (mean 0.988, n = 16), and List Wrong Attributes (mean 0.957, n = 14).
-- The lowest-stability models include Mistral Large (mean 0.825, n = 16) and GPT-5 (mean 0.900, n = 14), while the highest-stability models include Claude Opus 4.5 (mean 0.960, n = 15), Gemini 3 Pro Preview (mean 0.952, n = 25), and GPT-5.2 (mean 0.947, n = 19).
-- Across the N = 440 analyzed (m, c) pairs, denom w ranges from 0.45 to 30.65 (median 1.67, mean 3.29).
-- Across the N = 440 (model, concept) observations, 32% have denom w ≤ 1, 63% have denom w ≤ 2, 84% have denom w ≤ 5, and 

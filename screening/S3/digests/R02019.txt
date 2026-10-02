@@ -62,7 +62,7 @@ through an additional
 === SECTION HEADINGS ===
 Abstract—Large language models (LLMs) generate not only | evaluation. Under a fixed trace budget, NeuralConf-derived | Method
 
-=== BENCHMARK (21 sentences, first 12) ===
+=== BENCHMARK (first 12 of 21 sentences) ===
 - Across GSM8K, MATH, and MMLU, this geometric separation is quantitatively linked to downstream predictability: stronger clustering of correct and incorrect traces, measured by the Davies–Bouldin index, consistently corresponds to higher correctness-discrimination AUC.
 - Across GSM8K, MATH, and MMLU, low-dimensional representations derived from confidence trajectories separate correct from incorrect traces, revealing a clustering structure associated with final-answer correctness.
 - Experimental design We evaluated the method on three main reasoning benchmarks: GSM8K [8], MATH [24] and MMLU [25].
@@ -76,21 +76,7 @@ Abstract—Large language models (LLMs) generate not only | evaluation. Under a 
 - MATH 0.9467 0.9267 0.9467 0.9367 0.9467 0.9493 ± 0.0015 MMLU 0.8167 0.7333 0.8133 0.7467 0.8200 0.8240 ± 0.0028 space.
 - Across GSM8K, MATH and MMLU, confidence trajectories alone support a learned representation in which correct and incorrect traces become more clearly separable than in the raw sequence A portion of the numerical simulations was carried out using the robotic AI-Scientist platform of the Chinese Academy of Sciences.
 
-=== BASELINE (17 sentences, first 12) ===
-- Under a fixed trace budget, NeuralConf-derived scores improve confidence-weighted answer aggregation over majority voting, tail confidence, and other static baselines.
-- Index Terms—large language models, chain-of-thought reasoning, confidence trajectories, trace correctness, reasoning reliability, uncertainty estimation I.
-- A model can generate a seemingly plausible chain of thought and still produce incorrect answers, either due to early local errors that propagate through the reasoning process or because the reasoning trajectory, while coherent, leads to the wrong conclusion.
-- As a functional test, NeuralConf-derived scores improve confidence-weighted answer aggregation over majority voting, tail confidence, and other static confidence baselines under a fixed trace budget on multiple benchmarks.
-- The same token-level confidence definition is used for NeuralConf and for all DeepConf-style hand-crafted baselines, including TailConf and Bottom-10Conf.
-- Aj ∈A(q) When all trace scores are equal, this rule reduces to majority voting.
-- For each benchmark, we constructed a 1,200-question subset and sampled K = 128 chain-of-thought reasoning traces per question from a frozen backbone model.
-- This analysis is particularly informative when compared with TailConf, which is shown in the main text as the most direct tail-based fixed-summary baseline.
-- To test this, we compared NeuralConf with majority voting and with DeepConf-style hand-crafted baselines using the same fixed budget of 128 traces per question.
-- For the hand-crafted baselines, we followed the configurations recommended by DeepConf [19]: TailConf was computed from the final 2048 token-level confidence values of each trace, whereas Bottom-10Conf used grouping length 1024.
-- Notably, limited answer-level movement was not unique to NeuralConf: under a fixed budget of 128 traces per question, the DeepConfstyle hand-crafted baselines also changed majority voting only marginally, except when aggressive 10% filtering substantially reduced the available voting set.
-- Method Majority Voting Bottom-10Conf (10%) Bottom-10Conf (90%) TailConf (10%) TailConf (90%) NeuralConf GSM8K 0.9333 0.9200 0.9367 0.9233 0.9367 0.9407 ± 0.0015 ReClor-1.5B (a) AUC 0.54 0.52 ReClor-7B 0.65 (b) AUC 0.60 0.55 NeuralConf TailConf 0.50 4 8 16 32 64 128 256 512 1024 2048 Maximum Sequence Length Fig.
-
-=== ARCHITECTURE (27 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 27 sentences) ===
 - Under a fixed trace budget, NeuralConf-derived scores improve confidence-weighted answer aggregation over majority voting, tail confidence, and other static baselines.
 - To address this, several approaches have proposed aggregating multiple reasoning traces to improve answer robustness [4]– [7].
 - However, these methods do not provide insight into why some reasoning traces succeed while others fail, leaving a critical open question on what distinguishes successful reasoning from unsuccessful reasoning in LLMs.
@@ -104,7 +90,21 @@ Abstract—Large language models (LLMs) generate not only | evaluation. Under a 
 - The aggregation experiment therefore serves as a downstream functional test: if confidence trajectories contain correctness-related information beyond static confidence summaries, then scores derived from those trajectories should improve answer selection under the same fixed trace budget.
 - E XPERIMENTS We evaluate NeuralConf in two roles: as a readout of correctness-related structure in confidence trajectories, and as a trace-scoring signal for answer aggregation.
 
-=== COST (43 sentences, first 12) ===
+=== BASELINE (first 12 of 17 sentences) ===
+- Under a fixed trace budget, NeuralConf-derived scores improve confidence-weighted answer aggregation over majority voting, tail confidence, and other static baselines.
+- Index Terms—large language models, chain-of-thought reasoning, confidence trajectories, trace correctness, reasoning reliability, uncertainty estimation I.
+- A model can generate a seemingly plausible chain of thought and still produce incorrect answers, either due to early local errors that propagate through the reasoning process or because the reasoning trajectory, while coherent, leads to the wrong conclusion.
+- As a functional test, NeuralConf-derived scores improve confidence-weighted answer aggregation over majority voting, tail confidence, and other static confidence baselines under a fixed trace budget on multiple benchmarks.
+- The same token-level confidence definition is used for NeuralConf and for all DeepConf-style hand-crafted baselines, including TailConf and Bottom-10Conf.
+- Aj ∈A(q) When all trace scores are equal, this rule reduces to majority voting.
+- For each benchmark, we constructed a 1,200-question subset and sampled K = 128 chain-of-thought reasoning traces per question from a frozen backbone model.
+- This analysis is particularly informative when compared with TailConf, which is shown in the main text as the most direct tail-based fixed-summary baseline.
+- To test this, we compared NeuralConf with majority voting and with DeepConf-style hand-crafted baselines using the same fixed budget of 128 traces per question.
+- For the hand-crafted baselines, we followed the configurations recommended by DeepConf [19]: TailConf was computed from the final 2048 token-level confidence values of each trace, whereas Bottom-10Conf used grouping length 1024.
+- Notably, limited answer-level movement was not unique to NeuralConf: under a fixed budget of 128 traces per question, the DeepConfstyle hand-crafted baselines also changed majority voting only marginally, except when aggressive 10% filtering substantially reduced the available voting set.
+- Method Majority Voting Bottom-10Conf (10%) Bottom-10Conf (90%) TailConf (10%) TailConf (90%) NeuralConf GSM8K 0.9333 0.9200 0.9367 0.9233 0.9367 0.9407 ± 0.0015 ReClor-1.5B (a) AUC 0.54 0.52 ReClor-7B 0.65 (b) AUC 0.60 0.55 NeuralConf TailConf 0.50 4 8 16 32 64 128 256 512 1024 2048 Maximum Sequence Length Fig.
+
+=== COST (first 12 of 43 sentences) ===
 - 1 Confidence Geometry Reveals Trace-Level Correctness in Large Language Model Reasoning arXiv:2605.16824v1 [cs.LG] 16 May 2026 Shuo Liu∗ , Ding Liu∗ , and Shi-Ju Ran† Abstract—Large language models (LLMs) generate not only reasoning text, but also token-level confidence trajectories that record how uncertainty evolves during inference.
 - Using only token-level confidence values, without access to the input question, reasoning text, hidden states, or external verifiers, we find that low-dimensional representations of confidence trajectories separate correct from incorrect reasoning traces.
 - Under a fixed trace budget, NeuralConf-derived scores improve confidence-weighted answer aggregation over majority voting, tail confidence, and other static baselines.

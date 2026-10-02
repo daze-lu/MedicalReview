@@ -45,7 +45,7 @@ arXiv:2503.13856v1 [cs.AI] 18 Mar 2025
 === SECTION HEADINGS ===
 Abstract | 2.3   Discussion and Aggregation | abstract summary of the session. This summary in- | 4.3 Ablation Studies | 4.1      Datasets | experiments combining different configuration set- | Method | discussion mode      Physician    (600 rounds)    (600 rounds) | framework, testing their self-evolving capability. | 5   Conclusion | Evaluation Criterion   Description
 
-=== BENCHMARK (21 sentences, first 12) ===
+=== BENCHMARK (first 9 of 21 sentences) ===
 - ble for embedding textual content into the vector Algorithm 2 Summary and Evolution during which the experiences were stored in Cor- 1: Input: C, B, Q, CorrectKB, ChainKB rectKB and ChainKB (MedQA and PubMedQA 2: Outcome Validation: each utilized their respective training sets for these 3: if Valid(R) then consultations).
 - 4.3 Ablation Studies 4 Experiments To examine the contribution of each component within the MDTeamGPT framework, we conducted 4.1 Datasets experiments combining different configuration set- We utilize the MedQA (Jin et al., 2021) and Pub- tings.
 - Throughout these experiments, gpt-4-turbo MedQA (Jin et al., 2019) datasets to validate served as the backbone model for all agents.
@@ -55,25 +55,8 @@ Abstract | 2.3   Discussion and Aggregation | abstract summary of the session. T
 - Rela- In this experimental section, we primarily inves- tive to the first experiment, this yields a 0.3% drop tigate the zero-shot accuracy and F1-score advan- on MedQA but a 1.4% increase on PubMedQA, tages of our proposed MDTeamGPT framework translating into a 0.5% rise in average accuracy.
 - Residual Lead CorrectKB ChainKB MedQA (%) PubMedQA (%) Average (%) discussion mode Physician (600 rounds) (600 rounds) ✗ ✗ ✗ ✗ 78.5 74.0 76.3 ✓ ✗ ✗ ✗ 76.9 74.8 75.9 ✗ ✓ ✗ ✗ 78.2 75.4 76.8 ✓ ✓ ✗ ✗ 84.3 77.6 81.0 ✓ ✓ ✓ ✗ 87.3 83.5 85.4 ✓ ✓ ✗ ✓ 85.2 78.1 81.6 ✓ ✓ ✓ ✓ 90.1 83.9 87.0 Table 2: Ablation study evaluating the impact of different module compositions on accuracy metrics.
 - 8B, improve faster (steeper slope) with accumu- Using only CorrectKB yields 2.1% and 5.4% higher lated consultation experience compared to stronger accuracy on MedQA and PubMedQA, respectively, models like gpt-4-turbo and gpt-4o.
-- Figure 4 (A) and (B) show how the test accuracy 4.6 Generalization of the Knowledge Base on MedQA and PubMedQA changes with the in- We conducted cross-dataset experiments to eval- crease in consultation samples and stored case ex- uate the knowledge base’s generalization and the (A) (B) Figure 4: Demonstration of the self-evolving capability of our proposed MDTeamGPT framework.
-- (A) presents the performance of our MDTeamGPT tested on MedQA, and (B) illustrates corresponding results on PubMedQA.
-- (A) depicts the performance boost on MedQA, and (B) shows analogous gains on PubMedQA.
 
-=== BASELINE (26 sentences, first 12) ===
-- It also em- maining vulnerable to procedural oversights, cogni- ploys a Correct Answer Knowledge Base (Cor- rectKB) and a Chain-of-Thought Knowledge tive biases, and communication inefficiencies (Bur- Base (ChainKB) to accumulate consultation ex- ton et al., 2022).
-- At this stage, limited by zero-shot capabilities.
-- Agent Hospital (Li et al., 2024c) utilizes tor’s output is more accurate and structured, we medical record libraries and experience databases configure the Primary Care Doctor Agent with a to accumulate diagnostic data, enhancing prompts few-shot example as a reference.
-- In the initial round, each specialist iliary Agent roles, A (Primary Care Doctor, Lead doctor presents their opinion based on the patient’s Physician, Chain-of-Thought Reviewer, Safety and condition, denoted as S1,k (where S1,k represents Ethics Reviewer).
-- They in- If the consultation outcome is accurate, the tegrate these insights to enhance their prompts and Chain-of-Thought Reviewer summarizes and or- formulate their responses, denoted as S2,k , while ganizes the patient’s background information(B), selecting an option ID and corresponding answer medical problem(Q), and the structured statements content for the given issue.
-- The storage From round i+1 (where i ≥ 2), specialist doctor format is as follows: agents can review the structured statements from rounds i and i − 1, denoted as Si4 and Si−1 4 , respec- CoT Reviewer Storage Format (Correct Answer) tively.
-- By integrating insights from the previous Chain-of-Thought Reviewer({C, B, Q, Sfinal 4 }): two rounds, they refine their prompts, articulate {"Question": <...>, their viewpoints, and provide an option ID and cor- "Answer": <...>, responding content for further discussion.
-- If a consen- Conversely, if the consultation outcome is incor- sus is not achieved and the number of discussion rect, the Chain-of-Thought Reviewer generates an rounds has not reached the predefined upper limit abstract summary of the session.
-- If votes is then stored in the Chain-of-Thought Knowledge are evenly distributed, the final answer is randomly Base (ChainKB).
-- Rela- In this experimental section, we primarily inves- tive to the first experiment, this yields a 0.3% drop tigate the zero-shot accuracy and F1-score advan- on MedQA but a 1.4% increase on PubMedQA, tages of our proposed MDTeamGPT framework translating into a 0.5% rise in average accuracy.
-- or ChainKB alone, corroborating our hypothesis Figure 5 (A) and (B) compare the accuracy im- that integrating correct experiences with reflective provements of MDTeamGPT versus single-agent insights maximally boosts consultation accuracy.
-- (A) (B) Figure 5: Accuracy enhancements achieved by MDTeamGPT over single-agent baselines across multiple LLMs.
-
-=== ARCHITECTURE (65 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 65 sentences) ===
 - Multi-role collaboration in MDT consultations often results in exces- Figure 1: The lead physician consolidates and refines sively long dialogue histories.
 - This increases the discussion outcomes from the current round of the model’s cognitive burden and degrades both agents by categorizing them into four detailed cate- efficiency and accuracy.
 - We propose a multi-agent MDT medical atic integration of expertise across medical disci- consultation framework based on LLMs to ad- plines (Makary, 2011).
@@ -87,14 +70,26 @@ Abstract | 2.3   Discussion and Aggregation | abstract summary of the session. T
 - Medagents (Tang et al., 2023) assigns discussion structure.
 - Once a consensus is reached distinct doctor roles to each LLM-Agent and uses through multiple rounds of deliberation, the final consensus voting, but lacks a robust strategy, risk- consultation outcome is reviewed and filtered by a ing collective hallucinations (Chen et al., 2024a).
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (first 10 of 26 sentences) ===
+- It also em- maining vulnerable to procedural oversights, cogni- ploys a Correct Answer Knowledge Base (Cor- rectKB) and a Chain-of-Thought Knowledge tive biases, and communication inefficiencies (Bur- Base (ChainKB) to accumulate consultation ex- ton et al., 2022).
+- At this stage, limited by zero-shot capabilities.
+- Agent Hospital (Li et al., 2024c) utilizes tor’s output is more accurate and structured, we medical record libraries and experience databases configure the Primary Care Doctor Agent with a to accumulate diagnostic data, enhancing prompts few-shot example as a reference.
+- In the initial round, each specialist iliary Agent roles, A (Primary Care Doctor, Lead doctor presents their opinion based on the patient’s Physician, Chain-of-Thought Reviewer, Safety and condition, denoted as S1,k (where S1,k represents Ethics Reviewer).
+- They in- If the consultation outcome is accurate, the tegrate these insights to enhance their prompts and Chain-of-Thought Reviewer summarizes and or- formulate their responses, denoted as S2,k , while ganizes the patient’s background information(B), selecting an option ID and corresponding answer medical problem(Q), and the structured statements content for the given issue.
+- The storage From round i+1 (where i ≥ 2), specialist doctor format is as follows: agents can review the structured statements from rounds i and i − 1, denoted as Si4 and Si−1 4 , respec- CoT Reviewer Storage Format (Correct Answer) tively.
+- By integrating insights from the previous Chain-of-Thought Reviewer({C, B, Q, Sfinal 4 }): two rounds, they refine their prompts, articulate {"Question": <...>, their viewpoints, and provide an option ID and cor- "Answer": <...>, responding content for further discussion.
+- If a consen- Conversely, if the consultation outcome is incor- sus is not achieved and the number of discussion rect, the Chain-of-Thought Reviewer generates an rounds has not reached the predefined upper limit abstract summary of the session.
+- If votes is then stored in the Chain-of-Thought Knowledge are evenly distributed, the final answer is randomly Base (ChainKB).
+- Rela- In this experimental section, we primarily inves- tive to the first experiment, this yields a 0.3% drop tigate the zero-shot accuracy and F1-score advan- on MedQA but a 1.4% increase on PubMedQA, tages of our proposed MDTeamGPT framework translating into a 0.5% rise in average accuracy.
+
+=== ABLATION (3 sentences) ===
 - 4.3 Ablation Studies 4 Experiments To examine the contribution of each component within the MDTeamGPT framework, we conducted 4.1 Datasets experiments combining different configuration set- We utilize the MedQA (Jin et al., 2021) and Pub- tings.
 - In the third experiment, we remove the residual discussion mode and only employ the lead 4.2 Main Results physician to synthesize discussion results.
 - Residual Lead CorrectKB ChainKB MedQA (%) PubMedQA (%) Average (%) discussion mode Physician (600 rounds) (600 rounds) ✗ ✗ ✗ ✗ 78.5 74.0 76.3 ✓ ✗ ✗ ✗ 76.9 74.8 75.9 ✗ ✓ ✗ ✗ 78.2 75.4 76.8 ✓ ✓ ✗ ✗ 84.3 77.6 81.0 ✓ ✓ ✓ ✗ 87.3 83.5 85.4 ✓ ✓ ✗ ✓ 85.2 78.1 81.6 ✓ ✓ ✓ ✓ 90.1 83.9 87.0 Table 2: Ablation study evaluating the impact of different module compositions on accuracy metrics.
 
-=== COST (2 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- improves with more consultation samples and stabi- We further investigate the role of the two knowl- lizes after approximately 600 cases.
+
+=== COST (2 sentences) ===
 - This benchmark was chosen after 4 4: Record ← CoT_Reviewer({C, B, Q, Sfinal }) 5: Store(Record, CorrectKB) considering both performance and cost.
 - Physical exam is notable for an absence of costovertebral angle tenderness and a gravid uterus.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- improves with more consultation samples and stabi- We further investigate the role of the two knowl- lizes after approximately 600 cases.

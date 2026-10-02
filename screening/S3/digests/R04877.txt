@@ -69,7 +69,7 @@ involves searching in a space of O(N
 === SECTION HEADINGS ===
 Abstract | INTRODUCTION | RELATED WORKS | METHODOLOGY | EXPERIMENTS | datasets and models compared with unoptimized prompts | Frameworks and Baselines. We evaluate our approach | datasets (e.g., MedMCQA), whereas temporal optimization | method yields more incorrect→correct repairs and fewer | framework to more dynamic coordination regimes such as | method for nondifferentiable minimization. Journal of | EVALUATION AND PROMPT OPTIMISATION PROMPTS
 
-=== BENCHMARK (13 sentences, first 12) ===
+=== BENCHMARK (first 12 of 13 sentences) ===
 - We report results on AQuA [Ling et al., 2017], MedMCQA [Pal et al., 2022], GPQA [Rein et al., 2024], and MMLU [Hendrycks et al., 2021b,a].
 - For instance, on MedMCQA with LLaMA3-8B, our approach improves accuracy by 7.0% relative to the baseline, while on GPQA with Qwen2.5-7B the gain is 2.1%.
 - Even on datasets with higher initial accuracy, such as AQuA and MMLU, we observe consistent improvements.
@@ -83,21 +83,7 @@ Abstract | INTRODUCTION | RELATED WORKS | METHODOLOGY | EXPERIMENTS | datasets a
 - D EXTENDED ANALYSIS OF OPTIMIZED DYLAN ON MMLU (EXAMPLE) In addition to the baseline analysis, we examined the log file from the optimized DyLAN system (8080_dylan_mmlu_2026-02-19_21-20-44.txt).
 - The log comprises 500 multiple-choice questions from the MMLU dataset.
 
-=== BASELINE (25 sentences, first 12) ===
-- To transcend the limitations of single-model inference, recent research has shifted toward MAS, where specialized agents collaborate via iterative critique-and-revision cycles [Zhuge et al., 2024, Zhang et al., 2025a].
-- This mimics Block Coordinate Descent in the discrete prompt space, ensuring stability and convergence compared to joint optimization baselines.
-- The following section specifies datasets, protocols, and baselines, and then quantifies how the credit signals translate into measurable gains and interpretability across benchmarks.
-- Accordingly, we emphasize no test-set exposure, rather than zero-shot performance, on the reported test set.
-- 5.2 MAIN RESULTS AND ANALYSIS Based on the analyses in this section, the experiments aim to answer four research questions: RQ1: Does credit-guided prompt optimization consistently improve accuracy across datasets and models compared with unoptimized prompts and a black-box baseline?
-- We use Qwen2.57B-Instruct, LLaMA3-8B-Instruct, and Gemma-7B-Instruct for the main experiments, and decoding settings are kept identical across baselines and our method.
-- RQ1: EFFECTIVENESS Table 1 summarizes the performance of our credit-guided prompt optimization compared to two baselines: the unmodified prompts and a black-box optimization baseline.
-- For instance, on MedMCQA with LLaMA3-8B, our approach improves accuracy by 7.0% relative to the baseline, while on GPQA with Qwen2.5-7B the gain is 2.1%.
-- We compare against: (i) the unmodified baseline prompts, (ii) a black-box prompt optimization baseline using DSPy MIPRO (multi-stage instruction and demonstration optimization) [Opsahl-Ong et al., 2024] that performs agent-wise non-informed prompt search, and (iii) our credit-aware optimization.
-- Credit-guided prompt optimization delivers broad, reliable accuracy gains across datasets and model families, outperforming both the unoptimized prompts and the black-box baseline, which supports its generalizability and robustness.
-- The main number is the mean accuracy, and the right-side annotation reports the delta relative to the corresponding MAS baseline: “-” marks the baseline, ↑ denotes an increase, and ↓ denotes a decrease.
-- Both components independently improve accuracy relative to the baseline.
-
-=== ARCHITECTURE (97 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 97 sentences) ===
 - We propose temporal and structural credit assignment, which decomposes the objective along two axes: (i) temporal credit, using state-space bottlenecks to identify critical rounds, and (ii) structural credit, using stationary role policies to isolate agent contributions.
 - Rather than indiscriminate global updates, it alternates between optimizing role prompts and aggregation protocols, using LLM-generated “proxy gradients” to target only the identified weak links.
 - To transcend the limitations of single-model inference, recent research has shifted toward MAS, where specialized agents collaborate via iterative critique-and-revision cycles [Zhuge et al., 2024, Zhang et al., 2025a].
@@ -111,11 +97,28 @@ Abstract | INTRODUCTION | RELATED WORKS | METHODOLOGY | EXPERIMENTS | datasets a
 - Prompt A Measure marginal impact of each aggregation update on the final outcome.
 - Agent B Identify limiting or effective agent roles Identify critical reasoning rounds and suppress low-value states Spatiotemporal Credit-Guided Prompt Optimization Framework Low Prompt C EXAMPLE REASONING ROUNDS 0.89 Initial destinations...
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 12 of 25 sentences) ===
+- To transcend the limitations of single-model inference, recent research has shifted toward MAS, where specialized agents collaborate via iterative critique-and-revision cycles [Zhuge et al., 2024, Zhang et al., 2025a].
+- This mimics Block Coordinate Descent in the discrete prompt space, ensuring stability and convergence compared to joint optimization baselines.
+- The following section specifies datasets, protocols, and baselines, and then quantifies how the credit signals translate into measurable gains and interpretability across benchmarks.
+- Accordingly, we emphasize no test-set exposure, rather than zero-shot performance, on the reported test set.
+- 5.2 MAIN RESULTS AND ANALYSIS Based on the analyses in this section, the experiments aim to answer four research questions: RQ1: Does credit-guided prompt optimization consistently improve accuracy across datasets and models compared with unoptimized prompts and a black-box baseline?
+- We use Qwen2.57B-Instruct, LLaMA3-8B-Instruct, and Gemma-7B-Instruct for the main experiments, and decoding settings are kept identical across baselines and our method.
+- RQ1: EFFECTIVENESS Table 1 summarizes the performance of our credit-guided prompt optimization compared to two baselines: the unmodified prompts and a black-box optimization baseline.
+- For instance, on MedMCQA with LLaMA3-8B, our approach improves accuracy by 7.0% relative to the baseline, while on GPQA with Qwen2.5-7B the gain is 2.1%.
+- We compare against: (i) the unmodified baseline prompts, (ii) a black-box prompt optimization baseline using DSPy MIPRO (multi-stage instruction and demonstration optimization) [Opsahl-Ong et al., 2024] that performs agent-wise non-informed prompt search, and (iii) our credit-aware optimization.
+- Credit-guided prompt optimization delivers broad, reliable accuracy gains across datasets and model families, outperforming both the unoptimized prompts and the black-box baseline, which supports its generalizability and robustness.
+- The main number is the mean accuracy, and the right-side annotation reports the delta relative to the corresponding MAS baseline: “-” marks the baseline, ↑ denotes an increase, and ↓ denotes a decrease.
+- Both components independently improve accuracy relative to the baseline.
+
+=== ABLATION (2 sentences) ===
 - 5.4 RQ2: ABLATIONS To understand the source of improvements, we perform ablation experiments.
 - The ablations show complementary effects: role-only (structural) updates yield larger gains on role-sensitive datasets such as MedMCQA, while aggregator-only (temporal) updates are more beneficial on consolidation-heavy tasks such as GPQA.
 
-=== COST (11 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Out of 500 questions, the system answered 279 correctly (55.8% accuracy).
+
+=== COST (11 sentences) ===
 - Prioritize destination logic and flow over initial cost (Agent A).
 - From the completed trajectory, we compute temporal credit across rounds (identifying critical rounds) and structural/spatial credit across agents (identifying effective or limiting roles).
 - descent, we utilize LLM-based critics to compute “proxy gradients”—decomposed credit scores that guide targeted textual updates only to the bottleneck components.
@@ -127,6 +130,3 @@ Abstract | INTRODUCTION | RELATED WORKS | METHODOLOGY | EXPERIMENTS | datasets a
 - We then keep Φrole,(k+1) fixed, roll out trajectories again (or reuse logged trajectories when applicable), compute {Cttime }, select low-credit rounds, and update only their aggregation prompts:  Ψ(k+1) ← AGG O PT Ψ(k) ; Φrole,(k+1) , {Cttime } .
 - Models generate free-form text, and we deterministically extract the predicted option using a fixed 5 parsing rule: the first occurrence of a standalone A/B/C/D token in the output.
 - Second, fixed-budget prompt edits are performed using only the optimization split; the test split is never accessed.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Out of 500 questions, the system answered 279 correctly (55.8% accuracy).

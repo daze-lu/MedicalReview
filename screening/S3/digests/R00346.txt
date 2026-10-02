@@ -7,25 +7,11 @@ AbstractBackgroundAssessing chatbot responses across 3 domains—medical, ethica
 === SECTION HEADINGS ===
 Abstract | Methods | Results | Conclusions | Introduction | Evaluation Metrics | Evaluation of MA and MPA Effectiveness Across Systems and Risk Domains | Discussion | Limitations | Data Availability | Data Availability Statement
 
-=== BENCHMARK (2 sentences, first 12) ===
+=== BENCHMARK (2 sentences) ===
 - Recent studies primarily concentrate on the medical field, utilizing standardized datasets such as USMLE (United States Medical Licensing Examination) [4] and ABNS (American Board of Neurological Surgery) [5], or data from real-world sources such as social media forums [6-9] and MultiMedQA, a comprehensive medical AI benchmark consisting of 7 datasets [10].
 - Yang et al [11] applied a multiagent approach, using a zero-shot technique to produce clinically relevant scenarios based on provided questions and answers (QAs), focusing on answering multiple-choice medical examinations (MedQA dataset), leading to model enhancements.
 
-=== BASELINE (20 sentences, first 12) ===
-- We evaluated the proposed approach using the MedNLP-CHAT (Medical Natural Language Processing for AI Chat) corpus (N=226; 100 train, 126 test), covering baseline, enhanced prompt, embedding-based search, and retrieval-augmented generation (RAG).
-- The MPA approach performed better when integrated with MA and external knowledge, with paired bootstrap estimates showing a gain of +0.037 (95% CI 0.003-0.074) over baseline; however, joint accuracy gains were not evident (95% CI –2.9% to 7.7%), and gains relative to the enhanced prompt were small.
-- They rely on standardized instructions without integrating real-world information, and ensemble methods such as majority voting fail to resolve disagreements among agents, resulting in misclassification and challenges in risk assessment.
-- Yang et al [11] applied a multiagent approach, using a zero-shot technique to produce clinically relevant scenarios based on provided questions and answers (QAs), focusing on answering multiple-choice medical examinations (MedQA dataset), leading to model enhancements.
-- Lastly, ensemble methods such as majority voting or trust-weighted scoring fail to resolve contradictions when agents disagree, frequently producing ambiguous or misleading outcomes [14,15].
-- This establishes a baseline to assess the added value of MPA evaluations in MA2 and enables MA3 to resolve disagreements between MA1 and MA2.
-- Additionally, as part of the benchmarking experiment, systems that incorporate external knowledge (EK) were developed alongside the baseline systems, as described in the “Benchmarking” section.
-- Unlike ensemble methods that combine outputs through majority voting or weighted scores, the approach in MA3 is designed to have the model explicitly examine previous evaluations (MA1 and MA2) and incorporate explanations from MPA.
-- Baseline Step-by-step chain of thought implemented in verification assessment (MAa2) 2.
-- The baseline system established a foundation for assessing different systems and identifying key factors that significantly affect performance.
-- A thorough evaluation of the baseline system revealed that the final assessment prompt required refinement.
-- For comparisons between MA phases and between RAG and non-RAG systems (baseline or enhanced prompt), paired performance differences (Δ) were evaluated using the same nonparametric bootstrap.
-
-=== ARCHITECTURE (15 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 15 sentences) ===
 - Methods We designed and developed an approach consisting of MA and MPA, specifically initial assessment (MA1), which internalizes 3 roles and provides an initial risk estimation, and final assessment (MA3), which aims to reach a final consensus based on the previous assessments (MA1 and MA2), with each using 1 LLM.
 - Yang et al [11] applied a multiagent approach, using a zero-shot technique to produce clinically relevant scenarios based on provided questions and answers (QAs), focusing on answering multiple-choice medical examinations (MedQA dataset), leading to model enhancements.
 - The framework consists of 3 assessment phases, progressing from the initial assessment to the final consensus assessment.
@@ -39,7 +25,21 @@ Abstract | Methods | Results | Conclusions | Introduction | Evaluation Metrics |
 - Each experiment includes an initial assessment (MA1), a verification assessment (MA2), and a final (consensus) assessment (MA3), tailored to each system.
 - Discussion Principal Findings Synergistic Effects of MA, MPA, and External Knowledge on Risk Estimation Performance This study explores an MA and MPA approach to improve risk estimation in medical chatbot responses.
 
-=== ABLATION (12 sentences, first 12) ===
+=== BASELINE (first 12 of 20 sentences) ===
+- We evaluated the proposed approach using the MedNLP-CHAT (Medical Natural Language Processing for AI Chat) corpus (N=226; 100 train, 126 test), covering baseline, enhanced prompt, embedding-based search, and retrieval-augmented generation (RAG).
+- The MPA approach performed better when integrated with MA and external knowledge, with paired bootstrap estimates showing a gain of +0.037 (95% CI 0.003-0.074) over baseline; however, joint accuracy gains were not evident (95% CI –2.9% to 7.7%), and gains relative to the enhanced prompt were small.
+- They rely on standardized instructions without integrating real-world information, and ensemble methods such as majority voting fail to resolve disagreements among agents, resulting in misclassification and challenges in risk assessment.
+- Yang et al [11] applied a multiagent approach, using a zero-shot technique to produce clinically relevant scenarios based on provided questions and answers (QAs), focusing on answering multiple-choice medical examinations (MedQA dataset), leading to model enhancements.
+- Lastly, ensemble methods such as majority voting or trust-weighted scoring fail to resolve contradictions when agents disagree, frequently producing ambiguous or misleading outcomes [14,15].
+- This establishes a baseline to assess the added value of MPA evaluations in MA2 and enables MA3 to resolve disagreements between MA1 and MA2.
+- Additionally, as part of the benchmarking experiment, systems that incorporate external knowledge (EK) were developed alongside the baseline systems, as described in the “Benchmarking” section.
+- Unlike ensemble methods that combine outputs through majority voting or weighted scores, the approach in MA3 is designed to have the model explicitly examine previous evaluations (MA1 and MA2) and incorporate explanations from MPA.
+- Baseline Step-by-step chain of thought implemented in verification assessment (MAa2) 2.
+- The baseline system established a foundation for assessing different systems and identifying key factors that significantly affect performance.
+- A thorough evaluation of the baseline system revealed that the final assessment prompt required refinement.
+- For comparisons between MA phases and between RAG and non-RAG systems (baseline or enhanced prompt), paired performance differences (Δ) were evaluated using the same nonparametric bootstrap.
+
+=== ABLATION (12 sentences) ===
 - Benchmarking Four system experiments were conducted to evaluate the proposed approach using GPT-4o, identify the top-performing system, and perform an ablation study (Table 2).
 - For the ablation study, systems adhered to the same prompt structure and were designed modularly, allowing the controlled removal and addition of specific components while keeping all other elements fixed.
 - Ablation study (D) results are also presented.
@@ -53,14 +53,7 @@ Abstract | Methods | Results | Conclusions | Introduction | Evaluation Metrics |
 - However, the improved performance observed with external evidence in the ablation study indicates that the retrieved documents provided valuable contextual information for the verification process.
 - By contrast, the ablation study showed that MA only achieved higher joint accuracy than the RAG system, whereas RAG achieved a higher average macro F1-score.
 
-=== COST (5 sentences, first 12) ===
-- Semantic relatedness between the query vector (q) and document vector (d) was computed as follows [23]: where q and d represent the query and document vectors, respectively.
-- These metrics served as the primary indicators of performance, along with CIs for differences in macro F1-score and joint accuracy computed between systems (RAG vs non-RAG) and across MA phases, regardless of the risk domain (Multimedia Appendix 5).
-- For each bootstrap sample, Δ was computed as the difference between metrics evaluated on the same resampled instances.
-- This suggests that the addition of MPA and EK made the system more conservative in the medical domain by increasing sensitivity at the cost of overflagging.
-- In the medical risk domain, MA only produced more FN than RAG, indicating that it missed more unsafe responses, whereas RAG produced more FP, suggesting that the addition of MPA and EK made the system more conservative by increasing sensitivity at the cost of overflagging safe responses.
-
-=== SAMPLE_SIZE (7 sentences, first 12) ===
+=== SAMPLE_SIZE (7 sentences) ===
 - We evaluated the proposed approach using the MedNLP-CHAT (Medical Natural Language Processing for AI Chat) corpus (N=226; 100 train, 126 test), covering baseline, enhanced prompt, embedding-based search, and retrieval-augmented generation (RAG).
 - Specifically, the test set (n=126) was resampled with replacement 1000 times, and the 2.5th and 97.5th percentiles were used as the lower and upper bounds of the CIs.
 - Performance on the MedNLP-CHATa test set (n=126).
@@ -68,3 +61,10 @@ Abstract | Methods | Results | Conclusions | Introduction | Evaluation Metrics |
 - By contrast, RAG produced more FP (n=37) than MA only (n=30), more often overflagging safe chatbot responses as risky.
 - In addition, the test set (n=126) limits the statistical power and generalizability of the results, as ethical (true=8) and legal (true=18) risks are relatively rare and may be sensitive to small changes in the data; therefore, observed improvements should be interpreted with caution.
 - Comparisons between zero-shot LLMs and supervised BERT-based models may not represent a fully competitive supervised baseline, as these models were trained on a small labeled dataset (n=100), which inherently limits their performance.
+
+=== COST (5 sentences) ===
+- Semantic relatedness between the query vector (q) and document vector (d) was computed as follows [23]: where q and d represent the query and document vectors, respectively.
+- These metrics served as the primary indicators of performance, along with CIs for differences in macro F1-score and joint accuracy computed between systems (RAG vs non-RAG) and across MA phases, regardless of the risk domain (Multimedia Appendix 5).
+- For each bootstrap sample, Δ was computed as the difference between metrics evaluated on the same resampled instances.
+- This suggests that the addition of MPA and EK made the system more conservative in the medical domain by increasing sensitivity at the cost of overflagging.
+- In the medical risk domain, MA only produced more FN than RAG, indicating that it missed more unsafe responses, whereas RAG produced more FP, suggesting that the addition of MPA and EK made the system more conservative by increasing sensitivity at the cost of overflagging safe responses.

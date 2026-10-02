@@ -59,7 +59,7 @@ clinical vol
 === SECTION HEADINGS ===
 Results
 
-=== BENCHMARK (22 sentences, first 12) ===
+=== BENCHMARK (first 12 of 22 sentences) ===
 - Generalization was evaluated using ECG-related subsets of MedMCQA and MedQA datasets converted to binary True/False questions using their official examination answer keys.
 - On MedMCQA and MedQA, fine-tuning primarily benefited weak or class-biased models and did not consistently improve already strong base models.
 - (iv) We extended the evaluation to external ECG-related test sets extracted from MedQA (USMLE style) (Jin et al., 2021) and MedMCQA (Pal et al., 2022), whose labels come from official examination keys and are therefore independent of our generation pipeline; this analysis is reported in Supplement B.
@@ -73,7 +73,10 @@ Results
 - Dataset Preparation: ECG-related questions were extracted from multi-option Q&A exams MedMCQA (Pal et al., 2022) and MedQA (Jin et al., 2021).
 - This resulted in 1,054 questions from 187,005 in MedMCQA and 150 out of 12,723 in MedQA.
 
-=== BASELINE (22 sentences, first 12) ===
+=== ARCHITECTURE (1 sentences) ===
+- CRITICAL IMAGE RULES: * Extract only clinical knowledge EXPLICITLY WRITTEN in the image, including captions, labels, tables, and annotations.
+
+=== BASELINE (first 12 of 22 sentences) ===
 - We evaluated three commercial and 20 open-source language models on the held-out ECGQuest test set in a zero-shot setting.
 - We also fine-tuned five open-source models with 7–14 B parameters using Low-Rank Adaptation and included BERT and BiomedBERT as supervised encoder baselines.
 - Zero-shot accuracy on ECGQuest ranged from 49.5% to 74.4%, with GPT-5 achieving the highest accuracy.
@@ -87,10 +90,12 @@ Results
 - All five are balanced, with closely aligned accuracy and macro-F1, and all outperform the encoder baselines reported in the previous section.
 - The zero-shot ranking is broadly preserved across all three sets, but the effect of fine-tuning depends strongly on the base model: it improves weak or class-biased models, such as BioMistral-7 B (51.3% to 60.5% on MedMCQA) and Qwen2.5-Instruct-14 B (67.3% to 73.0%), while reducing accuracy for the already balanced Llama-3.1-Instruct-8 B and DeepSeek-R1-14 B.
 
-=== ARCHITECTURE (1 sentences, first 12) ===
-- CRITICAL IMAGE RULES: * Extract only clinical knowledge EXPLICITLY WRITTEN in the image, including captions, labels, tables, and annotations.
+=== SAMPLE_SIZE (3 sentences) ===
+- To address this gap, we made the following contributions: (i) We used commercial LLMs to parse ECG-related literature and constructed a text-only database of general ECG questions and answers comprising 10,904 True/False question pairs (21,808 questions in total).
+- This resulted in 1,054 questions from 187,005 in MedMCQA and 150 out of 12,723 in MedQA.
+- For the low-performing biased BioMistral-7 B, fine-tuning improved accuracy on both sets (from 51.3% to 16 Table 3: Zero-shot and fine-tuned performance on the external, exam-labeled MedMCQA (n=1,042) and MedQA (n=147) True/False sets.
 
-=== COST (11 sentences, first 12) ===
+=== COST (11 sentences) ===
 - In order to keep track of the integrity of the dataset, each source PDF was renamed to its 128-bit MD5 (Message-Digest Algorithm 5; RFC 1321) checksum before processing, computed over the raw file bytes and rendered as a 32character hexadecimal string.
 - The character count was calculated at this stage and subsequently used as an indicator to decide how each page should be processed for question generation (due to LLM and SLM token size limitations).
 - Gem M 1G-Disti Me B RG1-Dm Bio-3.1-2In.5-Insistill-Q BenGem 1 - Lla a R tr Qw k R s D a i e k n k e e e 1 M e pS LlamQweek-R pSe pSe Dee Dee pS Dee Dee Figure 2: Pairwise Cohen’s κ agreement between model predictions and the benchmark reference labels, computed on the held-out benchmark test set (n = 1,050).
@@ -102,8 +107,3 @@ Results
 - Proceedings of Computers in Cardiology 2007, volume 34 of Computers in Cardiology, Durham, NC, USA, 2007.
 - Proceedings of Computers in Cardiology 2008, volume 35 of Computers in Cardiology, Bologna, Italy, 2008.
 - Proceedings of Computers in Cardiology 2009, volume 36 of Computers in Cardiology, Park City, UT, USA, 2009.
-
-=== SAMPLE_SIZE (3 sentences, first 12) ===
-- To address this gap, we made the following contributions: (i) We used commercial LLMs to parse ECG-related literature and constructed a text-only database of general ECG questions and answers comprising 10,904 True/False question pairs (21,808 questions in total).
-- This resulted in 1,054 questions from 187,005 in MedMCQA and 150 out of 12,723 in MedQA.
-- For the low-performing biased BioMistral-7 B, fine-tuning improved accuracy on both sets (from 51.3% to 16 Table 3: Zero-shot and fine-tuned performance on the external, exam-labeled MedMCQA (n=1,042) and MedQA (n=147) True/False sets.

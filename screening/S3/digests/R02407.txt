@@ -63,7 +63,7 @@ fine-tuning gives a significant accuracy
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Method | setups are summarized in Table 1. | Setup | Evaluation set | conclusions. | Results | Setup A | Setup B | Discussion | Conclusion
 
-=== BENCHMARK (16 sentences, first 12) ===
+=== BENCHMARK (first 12 of 16 sentences) ===
 - We evaluate all four cells of this 2×2 design on the full MedQA-USMLE 4-option test split (1,273 questions) with three repetitions per question (15,276 LLM calls).
 - RAG over MedMCQA explanations does not produce a statistically significant gain in either model, and in the domain-tuned model the point estimate is slightly negative (−1.9 pp, p = 0.16).
 - • A controlled, paired comparison of domain fine-tuning and RAG on the full MedQA-USMLE 4-option test split (1,273 questions, 3 repetitions, 15,276 LLM calls).
@@ -77,15 +77,21 @@ Abstract | Introduction | Related Work | Method | setups are summarized in Table
 - We evaluate only on MedQA-USMLE 4-option.
 - We use one retrieval corpus (MedMCQA explanations) and one embedding model (nomic-embed-text).
 
-=== BASELINE (1 sentences, first 12) ===
-- Domain fine-tuning yields a +6.8 percentage-point gain in majority-vote accuracy over the general 4B baseline (53.3% vs.
-
-=== ARCHITECTURE (3 sentences, first 12) ===
+=== ARCHITECTURE (3 sentences) ===
 - All other factors — prompt template, decoding temperature, max retrieval budget, evaluation set, repetitions, and aggregation — are held constant.
 - 3.6 Repetitions and aggregation Each (question, setup) pair is evaluated three times.
 - We also report consistency (the average within-setup agreement across the three repetitions), which is high in all conditions (≥ 0.99, Table 4), so the choice of aggregation rule has negligible impact on the conclusions.
 
-=== COST (8 sentences, first 12) ===
+=== BASELINE (1 sentences) ===
+- Domain fine-tuning yields a +6.8 percentage-point gain in majority-vote accuracy over the general 4B baseline (53.3% vs.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- We evaluate all four cells of this 2×2 design on the full MedQA-USMLE 4-option test split (1,273 questions) with three repetitions per question (15,276 LLM calls).
+- • A controlled, paired comparison of domain fine-tuning and RAG on the full MedQA-USMLE 4-option test split (1,273 questions, 3 repetitions, 15,276 LLM calls).
+- 3.3 Evaluation set We use the test split of MedQA-USMLE 4-option [4] (1,273 items).
+- 3.7 Statistical testing To compare any two setups we use McNemar’s exact paired test [2] on majority-vote correctness over the same 1,273 items.
+
+=== COST (8 sentences) ===
 - We release the full experiment code and JSONL traces to support replication.1 1 Introduction Building reliable medical question-answering systems with small, locally-runnable language models is attractive for cost, latency, and privacy reasons, but small models lag larger frontier models on clinical benchmarks [11, 6].
 - Two practical interventions are available to a practitioner who is constrained to a fixed parameter budget: 1.
 - Retrieval-augmented generation (RAG) [5], which leaves the weights untouched and instead conditions the model on retrieved passages from a domain corpus at inference time.
@@ -94,9 +100,3 @@ Abstract | Introduction | Related Work | Method | setups are summarized in Table
 - The corpus is chunked at 512 tokens with 50-token overlap, embedded with nomic-embed-text [7], and stored in a ChromaDB persistent collection [1].
 - At inference time we form a query from the question text concatenated with all four answer options, retrieve dense candidates, drop chunks with cosine distance above 0.3, and re-rank them with a hybrid score α · dense + (1 − α) · lexical (α = 0.6).
 - For a practitioner choosing how to spend an engineering budget on a small, locally-deployable medical QA system, our results suggest that adopting a domain-adapted backbone is a more reliable lever than building a retrieval pipeline.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
-- We evaluate all four cells of this 2×2 design on the full MedQA-USMLE 4-option test split (1,273 questions) with three repetitions per question (15,276 LLM calls).
-- • A controlled, paired comparison of domain fine-tuning and RAG on the full MedQA-USMLE 4-option test split (1,273 questions, 3 repetitions, 15,276 LLM calls).
-- 3.3 Evaluation set We use the test split of MedQA-USMLE 4-option [4] (1,273 items).
-- 3.7 Statistical testing To compare any two setups we use McNemar’s exact paired test [2] on majority-vote correctness over the same 1,273 items.

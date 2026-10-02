@@ -44,7 +44,7 @@ arXiv:2604.07667v1 [cs.AI] 9 Apr 2026
 === SECTION HEADINGS ===
 Abstract | 1   Introduction | 2   Related Work | 4   Experimental Setup | Dataset. We evaluate on MMLU-Pro (Wang | 6   Conclusion
 
-=== BENCHMARK (12 sentences, first 12) ===
+=== BENCHMARK (12 sentences) ===
 - On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek- R1, Qwen-3 32B), coverage stays within 1–2 debate to a single point estimate—majority vote points of the target.
 - (iii) Operational mitigation: hoc decision layer that converts debate outputs into On eight MMLU-Pro domains, the conformal layer calibrated act-versus-escalate decisions, requiring provides a safer operating point—coverage within no retraining and no access to model internals.
 - We evaluate on MMLU-Pro (Wang = {y : Psocial (y | x) ≥ 1 − q̂}.
@@ -58,21 +58,7 @@ Abstract | 1   Introduction | 2   Related Work | 4   Experimental Setup | Datase
 - (%) 2 86.4 73.8 64.3 66.7 97.4 66.7 88.9 73.3 75.0 75.0 80.8 55.6 88.2 84.0 88.9 94.4 3 75.0 91.7 80.0 90.9 91.7 50.0 78.6 100.0 100.0 50.0 75.0 66.7 70.0 77.3 83.3 66.7 Table 6: Conformal prediction results with entropy-based weighting (λ=1) and early stopping on MMLU- Pro.
 - (%) 2 — — — — 93.8 — — — 3 — — — — — — — — 0 65.77 60.62 82.86 83.54 91.72 85.78 80.44 81.45 Accuracy 1 77.32 64.07 86.57 89.08 94.08 86.97 81.91 81.20 (%) 2 79.79 64.97 87.46 89.08 93.93 86.49 82.15 81.70 3 79.79 66.06 87.28 89.54 94.23 86.73 82.89 81.70 Table 8: Conformal prediction results at α = 0.01 (99% target coverage) across debate rounds 0–3 on MMLU-Pro.
 
-=== BASELINE (17 sentences, first 12) ===
-- On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek- R1, Qwen-3 32B), coverage stays within 1–2 debate to a single point estimate—majority vote points of the target.
-- detects agreement but cannot tell whether it is cor- rect, and point-estimate aggregation—majority vot- ing, weighted averaging, or argmax—then commits 1 Introduction the system, discarding uncertainty that could have Multi-agent debate systems often end in unani- flagged the error (Genest and Zidek, 1986).
-- We em- consistency (Wang et al., 2023) provide comple- ploy a heterogeneous ensemble of N LLM agents mentary signals, but all remain single-agent meth- to promote diversity of reasoning strategies (Liang ods.
-- Unlike majority vot- iff Psocial (y | x) ≥ 1− q̂), directly linking set mem- ing, which reduces each agent’s output to a single bership to social probability and making the auto- vote, the social probability preserves the intensity mate/escalate decision transparently interpretable.
-- Given the calibration set distinction that majority voting loses entirely.
-- The set size |C(x)| provides a calibrated mea- Baselines.
-- ods, where debate + majority voting achieves the Proposition 3 (Conditions for singleton automa- highest accuracy (66.7–94.2% across domains), tion).
-- Then: (1) |C(x)| = and static majority voting (Appendix Table 4 and 1 (automation) iff p1 ≥ τ and p2 < τ ; equivalently, C).
-- with point-estimate majority voting (Appendix D), At α=0.05, coverage remains near 95% across all where accuracy plateaus after round 1 and provides rounds for most domains.
-- Self-consistency improves chain Preprint, arXiv:2305.19118.
-- Single Agent (Greedy) threshold q̂ is computed independently for each do- uses standard top-1 prediction from each individual main and each debate round, enabling analysis of LLM, providing a lower bound on ensemble per- how coverage and set size evolve across rounds.
-- Single Agent Self-Reflection has a single agent iteratively review and revise its answer over D Point-Estimate Baselines k rounds, testing whether multi-round reasoning without diversity suffices.
-
-=== ARCHITECTURE (125 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 125 sentences) ===
 - When agents converge on a wrong answer through social reinforcement, consensus-based stopping commits that error to an automated action with no recourse.
 - We introduce Conformal Social Choice, a post-hoc decision layer that converts debate outputs into calibrated act-versus-escalate decisions.
 - balized probability distributions from heteroge- Consensus stopping never escalates (0% escalation rate) neous agents are aggregated via a linear opinion but commits to high error rates (up to 32.1%).
@@ -86,12 +72,34 @@ Abstract | 1   Introduction | 2   Related Work | 4   Experimental Setup | Datase
 - detects agreement but cannot tell whether it is cor- rect, and point-estimate aggregation—majority vot- ing, weighted averaging, or argmax—then commits 1 Introduction the system, discarding uncertainty that could have Multi-agent debate systems often end in unani- flagged the error (Genest and Zidek, 1986).
 - The re- mous answers—and unanimous answers can still sult is uncalibrated commitment: wrong consensus be wrong.
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (first 12 of 17 sentences) ===
+- On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek- R1, Qwen-3 32B), coverage stays within 1–2 debate to a single point estimate—majority vote points of the target.
+- detects agreement but cannot tell whether it is cor- rect, and point-estimate aggregation—majority vot- ing, weighted averaging, or argmax—then commits 1 Introduction the system, discarding uncertainty that could have Multi-agent debate systems often end in unani- flagged the error (Genest and Zidek, 1986).
+- We em- consistency (Wang et al., 2023) provide comple- ploy a heterogeneous ensemble of N LLM agents mentary signals, but all remain single-agent meth- to promote diversity of reasoning strategies (Liang ods.
+- Unlike majority vot- iff Psocial (y | x) ≥ 1− q̂), directly linking set mem- ing, which reduces each agent’s output to a single bership to social probability and making the auto- vote, the social probability preserves the intensity mate/escalate decision transparently interpretable.
+- Given the calibration set distinction that majority voting loses entirely.
+- The set size |C(x)| provides a calibrated mea- Baselines.
+- ods, where debate + majority voting achieves the Proposition 3 (Conditions for singleton automa- highest accuracy (66.7–94.2% across domains), tion).
+- Then: (1) |C(x)| = and static majority voting (Appendix Table 4 and 1 (automation) iff p1 ≥ τ and p2 < τ ; equivalently, C).
+- with point-estimate majority voting (Appendix D), At α=0.05, coverage remains near 95% across all where accuracy plateaus after round 1 and provides rounds for most domains.
+- Self-consistency improves chain Preprint, arXiv:2305.19118.
+- Single Agent (Greedy) threshold q̂ is computed independently for each do- uses standard top-1 prediction from each individual main and each debate round, enabling analysis of LLM, providing a lower bound on ensemble per- how coverage and set size evolve across rounds.
+- Single Agent Self-Reflection has a single agent iteratively review and revise its answer over D Point-Estimate Baselines k rounds, testing whether multi-round reasoning without diversity suffices.
+
+=== ABLATION (3 sentences) ===
 - N i πi (y | x), which is invariant to any permuta- tion of the agent indices.
 - F.1 Stringent Coverage: α = 0.01 Results F Ablation: Uniform vs.
 - Our entropy-based weight- maintain large sets: Law’s average set size of ing ablation (Appendix F) shows negligible differ- 6.99 reflects genuine ambiguity among 10 options, ences from uniform weights after debate conver- where multiple answers may appear plausible un- gence; however, accuracy-based or learned weight- der different legal interpretations.
 
-=== COST (14 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
+- ematics (n=1,351), Physics (n=1,299), Chem- 3.5 Stage 4: Prediction Set Construction and istry (n=1,132), Law (n=1,101), Engineering Action Policy (n=969), Economics (n=844), Health (n=818), and Psychology (n=798).
+- By aggregating prediction introduces only 2 new wrong singletons verbalized probabilities from heterogeneous agents out of 4,158 samples (0.05%), yielding a net via a linear opinion pool and calibrating with split error-prevention ratio of 240:1 (Appendix G).
+- Engineering (n=969) combines applied problem- solving across multiple disciplines.
+- For each domain, a (n=844) requires analytical reasoning over mar- 50/50 random split of the data produces calibra- ket and policy concepts.
+- Health (n=818) covers tion and test sets (exchangeability is maintained biomedical knowledge with clinical reasoning.
+- We evaluate at miscoverage chology (n=798) involves behavioral science with levels α ∈ {0.05, 0.10}, corresponding to target theoretical reasoning.
+
+=== COST (first 12 of 14 sentences) ===
 - Ver- Figure 1: The cost of acting without calibrated refusal.
 - This safety comes at the cost on an incorrect answer with high apparent confi- of automation, but the operating point is user- dence.
 - These are aggregated via a linear opinion pool into social probabilities (Stage 2), calibrated using a held-out set to compute the conformal threshold q̂ (Stage 3), and used to construct prediction sets with a hierarchical action policy (Stage 4).
@@ -104,11 +112,3 @@ Abstract | 1   Introduction | 2   Related Work | 4   Experimental Setup | Datase
 - Improving factuality and reasoning in language models through Computational cost.
 - scores), the debate overhead may be prohibitive for latency-sensitive applications.
 - The generation temperature is set to 0.7 r X with top-p sampling at 1.0 and a maximum token srank nc (x, y) = Psocial (σ(j) | x).
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
-- ematics (n=1,351), Physics (n=1,299), Chem- 3.5 Stage 4: Prediction Set Construction and istry (n=1,132), Law (n=1,101), Engineering Action Policy (n=969), Economics (n=844), Health (n=818), and Psychology (n=798).
-- By aggregating prediction introduces only 2 new wrong singletons verbalized probabilities from heterogeneous agents out of 4,158 samples (0.05%), yielding a net via a linear opinion pool and calibrating with split error-prevention ratio of 240:1 (Appendix G).
-- Engineering (n=969) combines applied problem- solving across multiple disciplines.
-- For each domain, a (n=844) requires analytical reasoning over mar- 50/50 random split of the data produces calibra- ket and policy concepts.
-- Health (n=818) covers tion and test sets (exchangeability is maintained biomedical knowledge with clinical reasoning.
-- We evaluate at miscoverage chology (n=798) involves behavioral science with levels α ∈ {0.05

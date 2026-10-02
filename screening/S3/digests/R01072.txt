@@ -13,7 +13,7 @@ The Majority Weighted Vote and Dynamic Model Selection methods demonstrate super
 === SECTION HEADINGS ===
 Abstract | Results: | Conclusion: | INTRODUCTION | METHODS | Dataset | Evaluation | RESULTS | DISCUSSION | Limitation | CONCLUSION | DATA AVAILABILITY | Data Availability Statement
 
-=== BENCHMARK (26 sentences, first 12) ===
+=== BENCHMARK (first 12 of 26 sentences) ===
 - Specifically, the accuracies are 35.84%, 96.21%, and 37.26% for MedMCQA, PubMedQA, and MedQA-USMLE, respectively, with the Majority Weighted Vote.
 - Materials and Methods: Our study employs three medical QA datasets: PubMedQA, MedQA-USMLE, and MedMCQA, each presenting unique challenges in biomedical question-answering.
 - To validate the efficacy of LLM-Synergy and its ensemble methods, we conducted a case study using three medical QA datasets: MedMCQA[44], PubMedQA[45], and MedQA-USMLE[46].
@@ -27,7 +27,14 @@ Abstract | Results: | Conclusion: | INTRODUCTION | METHODS | Dataset | Evaluatio
 - The MedMCQA test dataset consists of 4,183 QA pairs.
 - The PubMedQA test dataset is even more extensive with 11,269 QA pairs.
 
-=== BASELINE (17 sentences, first 12) ===
+=== ARCHITECTURE (5 sentences) ===
+- Techniques including voting[30–31], boosting[33], and bagging (bootstrap aggregating) [28–29, 32–33] are common ensembling approaches with better predictive performance by combining the predictions with multiple models or multiple past predictions.
+- This integration must consider factors such as the compatibility of different models, the method of aggregating their outputs and maintaining the interpretability of the responses.
+- DISCUSSION The results underscore the variability in model performance across different medical QA contexts and the potential of ensemble methods to enhance prediction accuracy.
+- By aggregating diverse perspectives, LLM-Synergy mitigates the influence of individual model biases or inaccuracies, resulting in a more dependable collective judgment.
+- ML and YX collaborated on the data collection and analysis and also reviewed the paper.
+
+=== BASELINE (first 11 of 17 sentences) ===
 - The proposed LLM-Synergy framework, focusing exclusively on zero-shot cases using LLMs, incorporates two primary ensemble methods.
 - The first is a Boosting-based weighted majority vote ensemble, where decision-making is expedited and refined by assigning variable weights to different LLMs through a boosting algorithm.
 - These methods work effectively because they mitigate the weaknesses of single-model approaches.
@@ -39,22 +46,14 @@ Abstract | Results: | Conclusion: | INTRODUCTION | METHODS | Dataset | Evaluatio
 - We evaluate our model’s performance against several robust baselines relying on the Language Model (LLM).
 - Part one: Majority Weighted Vote training based on the boosting method Figure 3 shows the training process of Boosting-based Weighted Majority Vote Ensemble.
 - Training Process of Boosting-based Weighted Majority Vote Ensemble Training Process of Boosting-based Weighted Majority Vote Ensemble Step 1: Dataset Preparation For a given medical QA dataset, we split the dataset into a training set and a validation set, with a proportion of 80% and 20%.
-- Step 3: Prediction and Weight Adjustment We chose a baseline LLM, denote as LLM1 here, and focus on its wrong prediction: Use LLM1 to predict answers for the training set and adjust the weights based on the prediction of instance: If the prediction, y1ı^ for instance i, is incorrect, minus the weight of its corresponding LLM, LLM1, by an adjustment parameter α, i.e.
 
-=== ARCHITECTURE (5 sentences, first 12) ===
-- Techniques including voting[30–31], boosting[33], and bagging (bootstrap aggregating) [28–29, 32–33] are common ensembling approaches with better predictive performance by combining the predictions with multiple models or multiple past predictions.
-- This integration must consider factors such as the compatibility of different models, the method of aggregating their outputs and maintaining the interpretability of the responses.
-- DISCUSSION The results underscore the variability in model performance across different medical QA contexts and the potential of ensemble methods to enhance prediction accuracy.
-- By aggregating diverse perspectives, LLM-Synergy mitigates the influence of individual model biases or inaccuracies, resulting in a more dependable collective judgment.
-- ML and YX collaborated on the data collection and analysis and also reviewed the paper.
-
-=== COST (3 sentences, first 12) ===
-- However, this raises another significant challenge, which is the high cost associated with training and fine-tuning these models.
-- Step 2: Question Context Tokenization Extract the context of each question from the QA pairs, and use the tokenizer, from Clinical-BERT in our case, to convert each question context into a series of tokens.
-- Step 3: Encoding and Pooling Employ an encoder (same model as step 2, Clinical-BERT in our case) along with a mean-pooling method to encode each question’s tokens into a 768x1 embedding vector.
-
-=== SAMPLE_SIZE (4 sentences, first 12) ===
+=== SAMPLE_SIZE (4 sentences) ===
 - It encompasses a training set with 182,822 questions and a test set comprising 4,183 questions, covering over 2,400 topics.
 - It includes 1,000 questions reviewed by experts and 272,500 algorithmically generated QA pairs.
 - This dataset encompasses questions in three languages: English, Simplified Chinese, and Traditional Chinese, with a total of 12,724, 34,251, and 14,123 questions in each respective language.
 - LLM Benchmark on the three medical QA datasets Ahead of implementing our ensembling framework, as a benchmark study, we evaluate the performance of various LLMs on 200 questions from each of the three QA datasets, respectively: PubMedQA, MedQA-USMLE, and MedMCQA, adhering to their specific answer formats.
+
+=== COST (3 sentences) ===
+- However, this raises another significant challenge, which is the high cost associated with training and fine-tuning these models.
+- Step 2: Question Context Tokenization Extract the context of each question from the QA pairs, and use the tokenizer, from Clinical-BERT in our case, to convert each question context into a series of tokens.
+- Step 3: Encoding and Pooling Employ an encoder (same model as step 2, Clinical-BERT in our case) along with a mean-pooling method to encode each question’s tokens into a 768x1 embedding vector.

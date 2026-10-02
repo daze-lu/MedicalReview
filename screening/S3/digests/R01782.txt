@@ -70,7 +70,7 @@ into authority scores, ampli
 === SECTION HEADINGS ===
 Abstract | evaluation of evolving language models. | Introduction | evaluation. In this system, models autonomously | Related Works | Methods | evaluation: task generator, contestant, and judge. | evaluations in a judgment matrix J (t) ∈ Rn×n , | Experiments | Results and Discussion As shown in Table 1, | Conclusions and Future Work | framework for LLM evaluation through recipro- | Limitations | methods, particularly direct human oversight, and | experiments, we present the full list of language | framework’s ability to differentiate between a wide
 
-=== BENCHMARK (7 sentences, first 12) ===
+=== BENCHMARK (7 sentences) ===
 - Our experiments demonstrate strong correlations with established benchmarks including MMLU-Pro and GPQA (respectively 78% and 63%), validating this peer-driven evaluation paradigm.
 - While traditional benchmarks such as MMLU (Hendrycks et al., 2021a) and MATH (Hendrycks et al., 2021b) have been instrumental in measuring performance across a range of subjects, they are inherently static: the task sets are fixed, models can overfit to them, and their diagnostic power diminishes as LLMs rapidly improve.
 - These include well-established datasets like MMLU (Hendrycks et al., 2021a), a comprehensive 57-task multiple-choice suite, and MATH (Hendrycks et al., 2021b), comprising 12, 500 competition-level problems.
@@ -79,14 +79,7 @@ Abstract | evaluation of evolving language models. | Introduction | evaluation. 
 - Our experiments validate this paradigm, demonstrating that its consensus-driven rankings correlate strongly with established benchmarks such as MMLU-Pro and GPQA.
 - We present the full aggregate leaderboard in Table 3, showing the final AUTO B ENCH scores alongside their corresponding performance on MMLU-Pro and GPQA.
 
-=== BASELINE (5 sentences, first 12) ===
-- The multi-judge design significantly outperforms single-judge baselines, confirming that distributed evaluation produces more robust and human-consistent assessments.
-- The multi-judge configuration achieves substantially higher correlation than the single-judge baseline, confirming that collective evaluation leads to more robust and human-consistent judgments.
-- Crucially, our ablation study highlights the value of the multi-judge design, which proves more robust than a single-judge baseline by mitigating individual model biases.
-- Return exactly the final question text only - do NOT include chain-of-thought, commentary, steps, or explanations.
-- Do NOT reveal chain-of-thought, internal reasoning steps, or chain-of-thought tags; output only the final answer.
-
-=== ARCHITECTURE (25 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 25 sentences) ===
 - An iterative weighting mechanism amplifies the influence of consistently reliable evaluators, aggregating peer judgments into consensus-based rankings that reflect collective model agreement.
 - The process begins with the collaborative creation of diverse tasks across varying topics and difficulty levels.
 - An iterative weighting algorithm aggregates these judgments into authority scores, amplifying the influence of consistent evaluators and establishing a dynamic, self-regulating standard for model assessment.
@@ -100,13 +93,20 @@ Abstract | evaluation of evolving language models. | Introduction | evaluation. 
 - The system evolves over a series of T iterations, progressively refining model evaluations to converge towards a stable consensus ranking.
 - At the conclusion of iteration t, an aggregate score vector r(t) is computed for the contestants.
 
-=== ABLATION (4 sentences, first 12) ===
+=== BASELINE (5 sentences) ===
+- The multi-judge design significantly outperforms single-judge baselines, confirming that distributed evaluation produces more robust and human-consistent assessments.
+- The multi-judge configuration achieves substantially higher correlation than the single-judge baseline, confirming that collective evaluation leads to more robust and human-consistent judgments.
+- Crucially, our ablation study highlights the value of the multi-judge design, which proves more robust than a single-judge baseline by mitigating individual model biases.
+- Return exactly the final question text only - do NOT include chain-of-thought, commentary, steps, or explanations.
+- Do NOT reveal chain-of-thought, internal reasoning steps, or chain-of-thought tags; output only the final answer.
+
+=== ABLATION (4 sentences) ===
 - To isolate the impact of the multi-judge design, we perform an ablation in which only the best opensource model, gpt-oss-20b, serves as judge.
 - The left block corresponds to the full multi-judge pipeline; the right block corresponds to an ablation using only gpt-oss-20b as judge.
 - By contrast, the single-judge variant exhibits noisier convergence, underscoring the stabilizing effect of distributed judgment aggregation.
 - Crucially, our ablation study highlights the value of the multi-judge design, which proves more robust than a single-judge baseline by mitigating individual model biases.
 
-=== COST (7 sentences, first 12) ===
+=== COST (7 sentences) ===
 - AutoBench: Automating LLM Evaluation through Reciprocal Peer Assessment Dario Loi1 , Elena Maria Muià2 , Federico Siciliano2 , Giovanni Trappolini2 , Vincenzo Crisà2 , Peter Kruger3 , Fabrizio Silvestri2 , 1 2 Department of Computer Science, Sapienza University of Rome Department of Computer, Control, and Management Engineering, Sapienza University of Rome 3 eZecute S.R.L.
 - BenchBuilder (Li et al., 2024) exemplifies this by filtering Chatbot Arena queries to create Arena-Hard-Auto (Li et al., 2024), a 500task benchmark achieving high agreement with human rankings at low cost.
 - A task is accepted only if its mean and median weighted scores, computed using the current weight vector w(t) , exceed predefined thresholds λmean and λmedian , respectively.

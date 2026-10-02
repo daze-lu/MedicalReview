@@ -58,7 +58,7 @@ issue
 === SECTION HEADINGS ===
 Abstract | 1. Introduction | 3. Method | 4. Related Work | 5. Experiments | 5.1 Setup | 6. Discussion | dataset from medical exams. Applied Sciences, 11(14), 2021. | datasets. arXiv preprint arXiv:2309.15789, 2023. | Method | data.
 
-=== BENCHMARK (28 sentences, first 12) ===
+=== BENCHMARK (first 12 of 28 sentences) ===
 - Gains are broad (49 wins of 72 pairs) and concentrate on reasoning-heavy benchmarks (GPQA-Diamond, MathQA, MMLU-Pro, MMLU, TruthfulQA, MedMCQA, MedQA-USMLE-4).
 - The six largest gains are Ministral/MathQA (+4.6), Phi/GPQA-Diamond (+4.3), Phi/MedMCQA (+3.6), Gemma/TruthfulQA (+3.3), Gemma/MedMCQA (+3.0), and Gemma/MedQA-USMLE-4 (+2.8).
 - Phi is the outlier on the losing side: large wins on reasoning and medicine (Phi/GPQA-Diamond +4.3, Phi/MedMCQA +3.6), but −4.5 pp on AGI-Eval and −1.4 pp on both MathQA and PubmedQA.
@@ -72,7 +72,11 @@ Abstract | 1. Introduction | 3. Method | 4. Related Work | 5. Experiments | 5.1 
 - PubMedQA: A dataset for biomedical research question answering.
 - MedMCQA: A largescale multi-subject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (19 sentences, first 12) ===
+=== ARCHITECTURE (2 sentences) ===
+- This rules out the worst-case Kα bound being tight in our setting; it is consistent with, but does not directly verify, Assumption 3, which would require the per-tier conditional miscoverage breakdown that our aggregate logs do not retain (Section 3.4).
+- Aggregate-only logs preclude bootstrap intervals; small differences (|∆| < 0.5 pp on GPQA-Diamond at ntest = 139) are point estimates.
+
+=== BASELINE (first 12 of 19 sentences) ===
 - Production cascades implement this decision as a threshold on a confidence signal such as softmax probability (Ong et al., 2025), self-consistency agreement (Wang et al., 2023; Valkanas et al., 1 2025), or a learned router score (Shnitzer et al., 2023): accept if the signal exceeds a cutoff θ, defer otherwise.
 - The method imposes no architectural constraints beyond self-consistency-style sampling, requires neither training nor logprob access, and exposes one interpretable hyperparameter.
 - The score uses only black-box API access, reuses the N samples already produced under self-consistency decoding, and composes naturally with a majorityvote tiebreaker when multiple answers survive calibration; its validity as a nonconformity measure follows Kumar et al.
@@ -86,11 +90,7 @@ Abstract | 1. Introduction | 3. Method | 4. Related Work | 5. Experiments | 5.1 
 - Universal self-consistency for large language models.
 - Self-consistency improves chain of thought reasoning in language models.
 
-=== ARCHITECTURE (2 sentences, first 12) ===
-- This rules out the worst-case Kα bound being tight in our setting; it is consistent with, but does not directly verify, Assumption 3, which would require the per-tier conditional miscoverage breakdown that our aggregate logs do not retain (Section 3.4).
-- Aggregate-only logs preclude bootstrap intervals; small differences (|∆| < 0.5 pp on GPQA-Diamond at ntest = 139) are point estimates.
-
-=== ABLATION (6 sentences, first 12) ===
+=== ABLATION (6 sentences) ===
 - A logprob-based variant sk (x, a) = 1 − pk (a | x) slots into the same framework with finer resolution; we develop the frequency version because it preserves the black-box interface assumed by many production deployments and discuss the comparison to the logprob alternative in Appendix L.1.
 - The relaxed-acceptance variant and the heterogeneous-αk extension are also in Appendix L.3.
 - The Belebele benchmark: A parallel reading comprehension dataset in 122 language variants.
@@ -98,7 +98,19 @@ Abstract | 1. Introduction | 3. Method | 4. Related Work | 5. Experiments | 5.1 
 - , Wn+1 ) is therefore invariant under any permutation π of {1, .
 - , K, under which the conditional cascade-error bound Pr[ŷ ̸= ytrue | A] ≤ α holds without the factor of K.
 
-=== COST (79 sentences, first 12) ===
+=== SAMPLE_SIZE (10 sentences) ===
+- Consider a 4-choice query x on which tier-1 self-consistency draws (N = 16) yield extracted-answer counts {A : 10, B : 4, C : 1, D : 1} and tier-1 score values s1 (x, A) = 6/16, s1 (x, B) = 12/16, s1 (x, C) = 15/16, s1 (x, D) = 15/16.
+- For each query we draw N = 16 samples at temperature τ = 0.7 from each tier via vLLM (Kwon et al., 2023).
+- On benchmarks with many answer choices (MMLU-Pro has 10), the correct answer often receives only 4–6 of the 16 samples while incorrect answers fragment across the remaining nine alternatives.
+- The Phi tier-1 saturation itself is a property of the Phi-3.5-mini-instruct checkpoint at N = 16: on benchmarks where the mini model is uniformly uncertain, the frequency-based score produces broad sets that never meet the singleton acceptance criterion, and the cascade cannot exit at tier 1.
+- All experiments use temperature τ = 0.7 and N = 16 samples.
+- The full evaluation (four families × 18 benchmarks × N = 16 samples per tier per query) runs on four NVIDIA B200 SXM6 GPUs.
+- At N = 16 (our default), the per-query resolution is 1/16 ≈ 0.063, which means the conformal threshold can be placed at one of 17 discrete levels per tier.
+- At finite N (we use N = 16), strict monotonicity is not guaranteed, so the heuristic recipe should be validated by sweeping α on calibration data and inspecting the cost curve before deployment.
+- For the frequency score with N samples per query, empty sets occur only at q̂k < 1/N , which corresponds to α close to 1; at N = 16, the non-empty regime at γ = 0.05 covers α ≲ 0.9 on the benchmarks we evaluate.
+- , 1} at N = 16 (Section L.1, “Resolution of the frequency score”), so calibration scores tie with positive probability and the hypothesis fails.
+
+=== COST (first 12 of 79 sentences) ===
 - We further characterise expected cascade cost as an explicit function of α and the calibration-set acceptance rate.
 - Introduction Deploying large language models at scale forces a sharp trade-off between answer quality and inference cost.
 - Serving a frontier model on every query is often prohibitive: at current token prices, inference dominates the operating expense of any high-traffic product, and each expensive call consumes accelerator time that could serve simpler queries cheaply elsewhere.
@@ -111,15 +123,3 @@ Abstract | 1. Introduction | 3. Method | 4. Related Work | 5. Experiments | 5.1 
 - The user-specified parameter α then appears in two roles: as a coverage level (Theorem 2) and as a handle on expected cost (Theorem 4).
 - Under black-box API access, where tokenlevel probabilities are typically not exposed, the natural choice is the sampling frequency of a under repeated decoding from mk .
 - , K do 2: Draw N samples from mk on x 3: Compute sk (x, a) for each a ∈ A ▷ Eq.
-
-=== SAMPLE_SIZE (10 sentences, first 12) ===
-- Consider a 4-choice query x on which tier-1 self-consistency draws (N = 16) yield extracted-answer counts {A : 10, B : 4, C : 1, D : 1} and tier-1 score values s1 (x, A) = 6/16, s1 (x, B) = 12/16, s1 (x, C) = 15/16, s1 (x, D) = 15/16.
-- For each query we draw N = 16 samples at temperature τ = 0.7 from each tier via vLLM (Kwon et al., 2023).
-- On benchmarks with many answer choices (MMLU-Pro has 10), the correct answer often receives only 4–6 of the 16 samples while incorrect answers fragment across the remaining nine alternatives.
-- The Phi tier-1 saturation itself is a property of the Phi-3.5-mini-instruct checkpoint at N = 16: on benchmarks where the mini model is uniformly uncertain, the frequency-based score produces broad sets that never meet the singleton acceptance criterion, and the cascade cannot exit at tier 1.
-- All experiments use temperature τ = 0.7 and N = 16 samples.
-- The full evaluation (four families × 18 benchmarks × N = 16 samples per tier per query) runs on four NVIDIA B200 SXM6 GPUs.
-- At N = 16 (our default), the per-query resolution is 1/16 ≈ 0.063, which means the conformal threshold can be placed at one of 17 discrete levels per tier.
-- At finite N (we use N = 16), strict monotonicity is not guaranteed, so the heuristic recipe should be validated by sweeping α on calibration data and inspecting the cost curve before deployment.
-- For the frequency score with N samples per query, empty sets occur only at q̂k < 1/N , which corresponds to α close to 1; at N = 16, the non-empty regime at γ = 0.05 covers α ≲ 0.9 on the benchmarks we evaluate.
-- , 1} at N = 16 (Section L.1, “Resolution of

@@ -82,7 +82,7 @@ and reasons o
 === SECTION HEADINGS ===
 Abstract | Introduction | approach with latent clinical thought refinement for | Methodology | Method | Experimental Setup | Datasets We evaluate GraphMed-LT on | method interacts with the same patient-response | Results | datasets. Qwen-2.5-72B is used as the doctor backbone. | Related Work | Conclusions | Limitations | dataset for biomedical research question answering. | Methods in Natural Language Processing and the | framework for disease diagnosis via doctor-enhanced | Evaluation temperature | Evaluation top-p | Datasets Description | dataset (Johri et al., 2023, 2024). It is used | Dataset
 
-=== BENCHMARK (28 sentences, first 12) ===
+=== BENCHMARK (first 12 of 28 sentences) ===
 - To assess whether this design improves both final diagnosis and the intermediate information-seeking process, we evaluate GraphMed-LT on three multiturn medical conversation datasets: iCRAFT-MD, iMedQA, and iMedMCQA (Johri et al., 2023, 2024; Li et al., 2024; Pal et al., 2022).
 - As the graph remains compact in practice (around 36 nodes per example on iMedQA), this adds little cost relative to LLM generation.
 - iMedQA (Li et al., 2024) is used for training and in-domain testing, with 10,178 training cases, 1,272 validation cases, and 1,273 test cases.
@@ -96,7 +96,15 @@ Abstract | Introduction | approach with latent clinical thought refinement for |
 - With 20% of triplets removed, GraphMed-LT still reaches 77.9 on iCRAFT-MD, 70.0 on iMedQA, and 67.4 on iMedMCQA.
 - We conduct this analysis on iMedQA with Qwen-2.572B as a representative setting, and report accuracy against the average number of follow-up questions.
 
-=== BASELINE (18 sentences, first 12) ===
+=== ARCHITECTURE (6 sentences) ===
+- We then use a GAT to propagate information over the graph and aggregate the final node representations into a graph-level representation:  gt = Pool GATθgraph (Gt ) , (2) where θgraph denotes the trainable parameters of the graph encoder and Pool(·) denotes attention pooling over node representations.
+- HAIformer (Zhao et al., 2024) incorporated human– AI collaboration for diagnostic decision-making.
+- Medagentsim: Self-evolving multiagent simulations for realistic clinical interactions.
+- Doctoragent-rl: A multi-agent collaborative reinforcement learning system for multiturn clinical dialogue.
+- Ddo: Dual-decision optimization for llmbased medical consultation via multi-agent collaboration.
+- Haiformer: Human-ai collaboration framework for disease diagnosis via doctor-enhanced transformer.
+
+=== BASELINE (first 12 of 18 sentences) ===
 - Experiments on three multi-turn medical QA benchmarks show that GraphMed-LT consistently outperforms existing multi-turn medical conversation baselines across multiple LLM backbones, achieving up to a 6.3 percentage-point absolute improvement over the strongest baseline.
 - Experimental results show that GraphMed-LT consistently outperforms seven strong baselines across multiple LLM backbones.
 - • We conduct extensive experiments across three multi-turn medical conversation datasets, showing that GraphMed-LT consistently outperforms strong baselines across multiple LLM backbones.
@@ -110,20 +118,15 @@ Abstract | Introduction | approach with latent clinical thought refinement for |
 - Figure 3: Answerable question rate (%) comparison with multi-turn medical conversation baselines across datasets.
 - These results show that GraphMed-LT achieves higher accuracy than the strongest baselines while using a comparable number of follow-up questions.
 
-=== ARCHITECTURE (6 sentences, first 12) ===
-- We then use a GAT to propagate information over the graph and aggregate the final node representations into a graph-level representation:  gt = Pool GATθgraph (Gt ) , (2) where θgraph denotes the trainable parameters of the graph encoder and Pool(·) denotes attention pooling over node representations.
-- HAIformer (Zhao et al., 2024) incorporated human– AI collaboration for diagnostic decision-making.
-- Medagentsim: Self-evolving multiagent simulations for realistic clinical interactions.
-- Doctoragent-rl: A multi-agent collaborative reinforcement learning system for multiturn clinical dialogue.
-- Ddo: Dual-decision optimization for llmbased medical consultation via multi-agent collaboration.
-- Haiformer: Human-ai collaboration framework for disease diagnosis via doctor-enhanced transformer.
-
-=== ABLATION (3 sentences, first 12) ===
+=== ABLATION (3 sentences) ===
 - The triplet agent is used by GraphMedLT and its ablation variants; it is fixed so that differences among these variants reflect how the same structured evidence is organised and integrated.
 - We conduct comprehensive component ablations to examine whether GraphMed-LT’s gains come from structured triplet preprocessing, patient-specific graph memory, retrieved knowledge, or latent clinical thought refinement.
 - The triplet agent is used only by GraphMed-LT and its ablation variants.
 
-=== COST (46 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- iMedMCQA is derived from MedMCQA (Pal et al., 2022) by converting 200 questions into multi-turn conversations, and is used as an additional zero-shot test set.
+
+=== COST (first 12 of 46 sentences) ===
 - The graph memory is projected into graph-conditioned evidence tokens and refined inside a trainable doctor agent through hidden-state feedback, enabling the agent to update its internal clinical context before asking follow-up questions or producing the final answer.
 - The graph memory is projected into graph-conditioned evidence tokens, which are in turn injected into a trainable doctor large language model (LLM) and refined through continuous-space hidden-state feedback before follow-up questioning or final answer prediction.
 - • We introduce latent clinical thought refinement, a continuous-space reasoning mechanism that refines graph-conditioned evidence tokens inside a trainable doctor agent through hidden-state feedback.
@@ -136,6 +139,3 @@ Abstract | Introduction | approach with latent clinical thought refinement for |
 - Clinical entities are initialised using BiCA embeddings computed from their textual forms.
 - As the graph remains compact in practice (around 36 nodes per example on iMedQA), this adds little cost relative to LLM generation.
 - The graph-level representation gt is mapped into the input embedding space of the doctor agent through a trainable graph-to-token projector: Zt = Projθproj (gt ) = [z1 , .
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- iMedMCQA is derived from MedMCQA (Pal et al., 2022) by converting 200 questions into multi-turn conversations, and is used as an additional zero-shot test set.

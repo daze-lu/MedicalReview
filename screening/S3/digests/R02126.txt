@@ -61,12 +61,18 @@ infor
 === SECTION HEADINGS ===
 Abstract | Introduction | Related Work | Methods | Evaluation | Results | Discussion | Conclusion | Limitations
 
-=== BENCHMARK (3 sentences, first 12) ===
+=== BENCHMARK (3 sentences) ===
 - 2 Related Work 2.1 Interactive Medical Dialogue Evaluation Static medical benchmarks such as MedQA [Jin et al., 2021], PubMedQA [Jin et al., 2019], and MedMCQA [Pal et al., 2022] assume complete information availability.
 - PubMedQA: A dataset for biomedical research question answering.
 - MedMCQA: A large-scale multi-subject multi-choice dataset for medical domain question answering.
 
-=== BASELINE (18 sentences, first 12) ===
+=== ARCHITECTURE (4 sentences) ===
+- The shift toward interactive evaluation has shown dramatic performance gaps: HELPMed [Bean et al., 2025] demonstrates that LLMs’ 94.9% standalone accuracy drops to 34.5% with real human participants, and AgentClinic [Schmidgall et al., 2024] finds accuracy can fall to one-tenth of static performance in multi-agent clinical simulations.
+- 6 Discussion Finding 1: Inquiry strategy moderates deficit but not pollution.
+- LingxiDiagBench: A multi-agent framework for benchmarking LLMs in Chinese psychiatric consultation and diagnosis.
+- Under fabricating alone, the patient introduces contradictions (denies then admits vomiting, inflates episode duration) but the doctor still elicits the critical BPPV features: brief duration, positional trigger, full resolution.
+
+=== BASELINE (first 12 of 18 sentences) ===
 - Each experimental configuration activates at most one or two dimensions at non-baseline levels, with all others explicitly held at baseline in the patient agent’s instructions.
 - In single-dimension configurations, performance differences relative to baseline are attributable to the manipulated dimension.
 - For each case and non-baseline dimension, an LLM generates a behavioral script grounded in clinical details.
@@ -80,21 +86,15 @@ Abstract | Introduction | Related Work | Methods | Evaluation | Results | Discus
 - Config Baseline Expression (Friction) vague incoherent Cognition (Pollution) partial_understanding complete_denial Logic (Pollution) occ.
 - GPT-5.4 Claude Opus 4.6 Cognition (Pollution) Gemini 3.1 Pro Qwen 3.5 Plus Logic (Pollution) smooth degradation 90 Accuracy (%) DeepSeek V3.2 threshold effect 80 70 60 50 Baseline Moderate Extreme Baseline Moderate Extreme Figure 3: Dose-response curves for the two pollution dimensions.
 
-=== ARCHITECTURE (4 sentences, first 12) ===
-- The shift toward interactive evaluation has shown dramatic performance gaps: HELPMed [Bean et al., 2025] demonstrates that LLMs’ 94.9% standalone accuracy drops to 34.5% with real human participants, and AgentClinic [Schmidgall et al., 2024] finds accuracy can fall to one-tenth of static performance in multi-agent clinical simulations.
-- 6 Discussion Finding 1: Inquiry strategy moderates deficit but not pollution.
-- LingxiDiagBench: A multi-agent framework for benchmarking LLMs in Chinese psychiatric consultation and diagnosis.
-- Under fabricating alone, the patient introduces contradictions (denies then admits vomiting, inflates episode duration) but the doctor still elicits the critical BPPV features: brief duration, positional trigger, full resolution.
-
-=== COST (3 sentences, first 12) ===
-- For multi-dimension combinations, we compute the O/E ratio (observed-to-expected ratio) under the multiplicative independence assumption [Bliss, 1939, Whitcomb and Naimi, 2023]: O/E = Acccombo × Accbaseline AccA × AccB (1) where AccA and AccB are the single-dimension accuracies.
-- 85 cases is fewer than some benchmarks, but our factorial design evaluates each across 17 configurations—higher per-case cost than single-configuration designs (AgentClinic: 311 cases × 1 condition; MAQuE: 3,000 × fixed layers).
-- We therefore selected Claude Opus 4.5 for all experiments, prioritizing behavioral fidelity over cost.
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
 - (2) MedDialBench: 85 cases × 17 configurations × 5 LLMs = 7,225 dialogues with dual-judge validation (κ = 0.882).
 - Each case yields 8–16 items in patient-friendly language.
 - We verify diagnosability empirically: each doctor model conducts one baseline consultation per case; cases where at least one model reaches the correct diagnosis (judged by Qwen3-Max) are 4 retained, yielding 85 of 107 cases (79.4%).
 - Total: 85 cases × 17 configs × 5 models = 7,225 dialogues.
 - 5 Model † Gemini 3.1 Pro GPT-5.4 Claude Opus 4.6 DeepSeek V3.2 Qwen 3.5 Plus Acc% Turns Coverage Cov/Turn 90.6 82.4 77.6 74.1 69.4 10.9 17.5 9.4 18.2 12.3 .732 .793 .744 .832 .723 .072 .051 .083 .047 .065 Table 2: Baseline performance (85 cases).
 - 85 cases is fewer than some benchmarks, but our factorial design evaluates each across 17 configurations—higher per-case cost than single-configuration designs (AgentClinic: 311 cases × 1 condition; MAQuE: 3,000 × fixed layers).
+
+=== COST (3 sentences) ===
+- For multi-dimension combinations, we compute the O/E ratio (observed-to-expected ratio) under the multiplicative independence assumption [Bliss, 1939, Whitcomb and Naimi, 2023]: O/E = Acccombo × Accbaseline AccA × AccB (1) where AccA and AccB are the single-dimension accuracies.
+- 85 cases is fewer than some benchmarks, but our factorial design evaluates each across 17 configurations—higher per-case cost than single-configuration designs (AgentClinic: 311 cases × 1 condition; MAQuE: 3,000 × fixed layers).
+- We therefore selected Claude Opus 4.5 for all experiments, prioritizing behavioral fidelity over cost.

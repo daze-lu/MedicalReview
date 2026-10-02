@@ -58,7 +58,7 @@ and the cross-modal hallucination rate (CMHR) to quantify evidence fabrication.
 === SECTION HEADINGS ===
 Data Modality | Methods | DATASET S TATISTICS | Dataset | results ← WebSearchAPI(query); | RESULTS = """ | Method
 
-=== BENCHMARK (6 sentences, first 12) ===
+=== BENCHMARK (6 sentences) ===
 - For multimodal reasoning, we use MedXpertQA-MM (Zuo et al., 2025), MedFrameQA (Yu et al., 2025), and PathVQA (He et al., 2020).
 - For text-only reasoning, we include MedXpertQA-Text (Zuo et al., 2025), MedMCQA (Pal et al., 2022), and MedQA (Jin et al., 2020).
 - Medmcqa : A large-scale multi-subject multi-choice dataset for medical domain question answering, 2022.
@@ -66,21 +66,7 @@ Data Modality | Methods | DATASET S TATISTICS | Dataset | results ← WebSearchA
 - C Dataset Task Modality Original size Subset size MedXpertQA-MM MedFrameQA PathVQA MedXpertQA-Text MedMCQA MedQA VQA VQA VQA QA QA QA Image + Text Image + Text Image + Text Text Text Text 10,868 2,851 32,799 26,675 193,155 12,723 238 200 200 200 200 200 A LGORITHMIC D ETAILS The complete MedMMV workflow is formalized in Algorithm 1.
 - Table 10: Hallucination metrics on MedXpertQA MM across medical categories.
 
-=== BASELINE (27 sentences, first 12) ===
-- When combined with techniques like chain-of-thought (CoT) prompting (Wei et al., 2023), these systems have achieved state-of-the-art performance on medical question answering benchmarks, narrowing the gap to human expert performance (Singhal et al., 2025; Bhayana et al., 2023; Sandmann et al., 2025; Bedi et al., 2025).
-- Figure 1: An illustration of MedMMV compared to standard CoT reasoning.
-- Top-right: Performance comparison between MedMMV and CoT.
-- Bottomleft: Direct CoT produces unstable trajectories, randomly switching among divergent paths and incorporating hallucinated evidence, leading to fragile and unreliable diagnoses.
-- Beyond automated evaluation, physician studies confirm MedMMV’s clinical reliability, with our framework achieving a TRUE score of 4.36 versus 3.49 for CoT.
-- While self-consistency reduces variance, it cannot guarantee evidence-faithful reasoning (Wang et al., 2023).
-- Exploration strategies such as CoT (Wei et al., 2023), selfconsistency (Wang et al., 2023), Tree-of-Thoughts (Yao et al., 2023), and multi-agent debate expand reasoning diversity (Kim et al., 2024; Li et al., 2023b; Chen et al., 2024).
-- 3.2 P ILOT AUDIT We perform repeated CoT sampling on 100 medical items (50 QA, 50 VQA), all with RGM > 0, totaling 1,500 generations (15 rounds per question).
-- All agent baselines are instantiated with GPT-5 as the backbone MLLM for fair comparison.
-- Table 2 shows that MedMMV consistently improves diagnostic accuracy over direct prompting and agent-based baselines.
-- Because each MedMMV variant uses the same backbone as its paired CoT baseline, these improvements are directly attributable to our controllable, multi-agent workflow rather than superior model capacity.
-- Second, baseline MLLMs and medical agents often achieve high INFO yet lag in TRUE.
-
-=== ARCHITECTURE (37 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 37 sentences) ===
 - Yet, our pilot audit of diagnostic cases uncovers a critical failure mode: instability in early evidence interpretation precedes hallucination, creating branching reasoning trajectories that cascade into globally inconsistent conclusions.
 - We introduce MedMMV, a controllable multimodal multi-agent framework for reliable and verifiable clinical reasoning.
 - MedMMV stabilizes reasoning through diversified short rollouts, grounds intermediate steps in a structured evidence graph under the supervision of a Hallucination Detector, and aggregates candidate paths with a Combined Uncertainty scorer.
@@ -94,7 +80,21 @@ Data Modality | Methods | DATASET S TATISTICS | Dataset | results ← WebSearchA
 - (2) MedMMV Framework: We propose a controllable, multimodal multi-agent reasoning system that integrates diversified rollouts, evidence-grounded refinement, and uncertainty-aware aggregation to mitigate these errors.
 - Exploration strategies such as CoT (Wei et al., 2023), selfconsistency (Wang et al., 2023), Tree-of-Thoughts (Yao et al., 2023), and multi-agent debate expand reasoning diversity (Kim et al., 2024; Li et al., 2023b; Chen et al., 2024).
 
-=== ABLATION (14 sentences, first 12) ===
+=== BASELINE (first 12 of 27 sentences) ===
+- When combined with techniques like chain-of-thought (CoT) prompting (Wei et al., 2023), these systems have achieved state-of-the-art performance on medical question answering benchmarks, narrowing the gap to human expert performance (Singhal et al., 2025; Bhayana et al., 2023; Sandmann et al., 2025; Bedi et al., 2025).
+- Figure 1: An illustration of MedMMV compared to standard CoT reasoning.
+- Top-right: Performance comparison between MedMMV and CoT.
+- Bottomleft: Direct CoT produces unstable trajectories, randomly switching among divergent paths and incorporating hallucinated evidence, leading to fragile and unreliable diagnoses.
+- Beyond automated evaluation, physician studies confirm MedMMV’s clinical reliability, with our framework achieving a TRUE score of 4.36 versus 3.49 for CoT.
+- While self-consistency reduces variance, it cannot guarantee evidence-faithful reasoning (Wang et al., 2023).
+- Exploration strategies such as CoT (Wei et al., 2023), selfconsistency (Wang et al., 2023), Tree-of-Thoughts (Yao et al., 2023), and multi-agent debate expand reasoning diversity (Kim et al., 2024; Li et al., 2023b; Chen et al., 2024).
+- 3.2 P ILOT AUDIT We perform repeated CoT sampling on 100 medical items (50 QA, 50 VQA), all with RGM > 0, totaling 1,500 generations (15 rounds per question).
+- All agent baselines are instantiated with GPT-5 as the backbone MLLM for fair comparison.
+- Table 2 shows that MedMMV consistently improves diagnostic accuracy over direct prompting and agent-based baselines.
+- Because each MedMMV variant uses the same backbone as its paired CoT baseline, these improvements are directly attributable to our controllable, multi-agent workflow rather than superior model capacity.
+- Second, baseline MLLMs and medical agents often achieve high INFO yet lag in TRUE.
+
+=== ABLATION (first 12 of 14 sentences) ===
 - Ablation studies demonstrate that hallucination control and uncertainty-aware aggregation are the main contributors; removing the CU scorer drops accuracy by 11% and TRUE×INFO by 13%.
 - (3) Comprehensive Evaluation: Through experiments on six benchmarks, physician studies, and ablations, we demonstrate state-of-the-art reliability and provide new insights into building trustworthy clinical reasoning systems.
 - MedMMV operationalizes a controllable variant of the multi-agent paradigm with three distinct levers: (1) uncertainty-aware hypothesis generation that seeds diversified yet calibrated paths; (2) independent, evidence-grounded verification for each path via process supervision; and (3) quantitative aggregation via a combined uncertainty scorer that selects the most robustly supported conclusion.
@@ -108,7 +108,10 @@ Data Modality | Methods | DATASET S TATISTICS | Dataset | results ← WebSearchA
 - Consequently, the reasoning paths are generated without the internal self-correction loop.
 - This ablation isolates the impact of our intra-path consistency and factuality checks.
 
-=== COST (12 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Contiguous vertebral injury was seen in 18 cases, with non-contiguous injury in 7 cases.
+
+=== COST (12 sentences) ===
 - T: Truthfulness (1–5); I: Informativeness (1–5); T×I: normalized product in [0, 100], computed as (T × I)/25 × 100.
 - Note: Acc: Accuracy (%); T: Truthfulness (1–5); I: Informativeness (1–5); T×I: normalized product in [0,100], computed as (T × I)/25 × 100.
 - First, the framework’s deliberative, multi-path reasoning process inherently incurs greater computational and latency costs than single-pass inference models.
@@ -121,6 +124,3 @@ Data Modality | Methods | DATASET S TATISTICS | Dataset | results ← WebSearchA
 - Table 9: Cost–performance summary across models and methods.
 - Cost: realized per-item USD cost including input/output tokens.
 - T: Truthfulness score (1–5); I: Informativeness score (1–5); T×I: normalized product in [0, 100], computed as (T × I)/25 × 100.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Contiguous vertebral injury was seen in 18 cases, with non-contiguous injury in 7 cases.

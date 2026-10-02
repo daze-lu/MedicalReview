@@ -123,7 +123,7 @@ agents that interact
 === SECTION HEADINGS ===
 Abstract | Method | Introduction | Related Work | Experiments & Results | datasets/agents and improve Hit@1 under matched | datasets: MASPRM exceeds ORM by +2.0 to | datasets, but ORM-1.5B is tied or ahead by 0.0 to | Ablations | datasets under the same MCTS(10,3) setting. | setups from Sec. 5.2 and report results in Table 6 | Discussion | Conclusion | Limitations | datasets and pretrained models under their licenses, | methods and stopping criteria for neural machine | Dataset | results and ablations, this gives an upper bound of | dataset. MCTS(10,3)+MASPRM gains +41.0, | experiment inspired by DY LAN (Liu et al., 2024). | ablation in App. C.7. The dynamic setup uses three | data generation and inference code can be used. | Setup | setup, one RC is about 118 times faster than one | dataset and evaluate it on a held out target dataset
 
-=== BENCHMARK (20 sentences, first 12) ===
+=== BENCHMARK (first 12 of 20 sentences) ===
 - We evaluate on GSM8K, MATH, MMLU, and L OGI QA.
 - ϕ |Dpref | + − (s ,s )∈Dpref 5.1 Overall experimental setup We evaluate on GSM8K (Cobbe et al., 2021) and MATH (Hendrycks et al., 2021b) for freeform math reasoning, and on MMLU (Hendrycks et al., 2021a) and L OGI QA (Liu et al., 2020) (details in App.
 - 41.9/17.5/34.3/25.8 for GSM8K/MATH/MMLU/L OGI QA), but on L OGI QA remains below GPT-4o-mini (50.1) and Mistral 24B-Instruct (56.4); see Table 4 in App.
@@ -137,21 +137,7 @@ Abstract | Method | Introduction | Related Work | Experiments & Results | datase
 - For the four main in-domain datasets, this is at most 15.5M agent calls total: 3.4M for GSM8K, 4.8M for MATH, 4.8M for MMLU, and 2.5M for L OGI QA; the separate GSM8K DY LANstyle run adds at most 6.8M.
 - MCTS(10,3)+MASPRM gains +41.0, +34.3, +40.9, and +19.7 points on GSM8K, MATH, MMLU, and L OGI QA, respectively; SBS(5,3)+MASPRM gains +35.6, +33.8, +40.5, and +19.2 points.
 
-=== BASELINE (31 sentences, first 12) ===
-- First, answerlevel methods such as majority voting and verifier reranking help choose among completed solutions (Wang et al., 2023b; Lightman et al., 2024), but they do not by themselves identify which agent’s intermediate message advanced progress.
-- work in single-agent settings shows that feedback on intermediate reasoning can guide inference-time search toward trajectories where improvement is more likely (Setlur et al., 2025; Lightman et al., 2024; Chen et al., 2024; Guan et al., 2025; Zeng et al., 2025).
-- Unlike prior PRMs that score single-agent reasoning chains, MASPRM scores routed transcript prefixes and agents’ proposed actions, enabling agent-aware credit assignment in collaborative settings.
-- Developing PRMs for MAS raises four challenges beyond single-agent reasoning.
-- Self-consistency, Tree-of-Thought, verifierguided decoding, and test-time compute scaling show exploration and selection improve LLM reasoning (Wang et al., 2023b; Yao et al., 2023; Lightman et al., 2024; Snell et al., 2025).
-- These works show that search and adaptive inference are useful for MAS, but both MASTER and P LAN GEN target orchestration over varying agent populations; MASPRM instead holds the MAS fixed and learns a process value model over routed transcript prefixes to guide stepwise expansion and pruning, so the methods are not directly compatible as baselines.
-- These methods are largely developed for single-agent chains where a single linear prefix defines the intermediate state.
-- (2026) proposes AGENTPRM for process-reward learning in single-agent environment-interaction settings.
-- As a baseline scorer, we use policy likelihood guidance based on a length-normalized log-likelihood of each candidate action under the acting agent (App.
-- RQ3: Does a MASPRM trained on one dataset/agent transfer zero-shot to other datasets/agents and improve Hit@1 under matched within-method budgets?
-- As a baseline that uses only terminal outcomes, we train an outcome reward model (ORM) Γ on the same rollouts (App.
-- C.1), MCTS(10,3)+MASPRM with 1.5B agents improves over the direct single-agent Qwen2.5-1.5B-Instruct baseline on all four tasks (82.9/51.8/75.2/45.5 vs.
-
-=== ARCHITECTURE (36 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 36 sentences) ===
 - We present the Multi-Agent System Process Reward Model (MASPRM), which scores routed transcripts (ordered sequences of messages between agents) and acts as an inference controller for step-level beam search (SBS) and Monte Carlo Tree Search (MCTS).
 - MASPRM is trained from multi-agent MCTS rollouts labeled only with terminal outcome rewards, without human step-level annotations.
 - This is especially relevant for smaller LLMs, whose low call cost makes multi-agent search feasible and structured exploration effective (Guan et al., 2025; Wang et al., 2023b; Yao et al., 2023).
@@ -165,7 +151,21 @@ Abstract | Method | Introduction | Related Work | Experiments & Results | datase
 - SelfConsistency@K (SC@K) (Wang et al., 2023b) runs K=5 independent MAS rollouts and selects the final answer by unweighted or scorer-weighted aggregation (App.
 - Together, these results suggest that inference-time multiagent search becomes substantially more reliable when guided by a learned process value model trained from terminal rewards alone, offering dense feedback without human step-level annotations.
 
-=== ABLATION (28 sentences, first 12) ===
+=== BASELINE (first 12 of 31 sentences) ===
+- First, answerlevel methods such as majority voting and verifier reranking help choose among completed solutions (Wang et al., 2023b; Lightman et al., 2024), but they do not by themselves identify which agent’s intermediate message advanced progress.
+- work in single-agent settings shows that feedback on intermediate reasoning can guide inference-time search toward trajectories where improvement is more likely (Setlur et al., 2025; Lightman et al., 2024; Chen et al., 2024; Guan et al., 2025; Zeng et al., 2025).
+- Unlike prior PRMs that score single-agent reasoning chains, MASPRM scores routed transcript prefixes and agents’ proposed actions, enabling agent-aware credit assignment in collaborative settings.
+- Developing PRMs for MAS raises four challenges beyond single-agent reasoning.
+- Self-consistency, Tree-of-Thought, verifierguided decoding, and test-time compute scaling show exploration and selection improve LLM reasoning (Wang et al., 2023b; Yao et al., 2023; Lightman et al., 2024; Snell et al., 2025).
+- These works show that search and adaptive inference are useful for MAS, but both MASTER and P LAN GEN target orchestration over varying agent populations; MASPRM instead holds the MAS fixed and learns a process value model over routed transcript prefixes to guide stepwise expansion and pruning, so the methods are not directly compatible as baselines.
+- These methods are largely developed for single-agent chains where a single linear prefix defines the intermediate state.
+- (2026) proposes AGENTPRM for process-reward learning in single-agent environment-interaction settings.
+- As a baseline scorer, we use policy likelihood guidance based on a length-normalized log-likelihood of each candidate action under the acting agent (App.
+- RQ3: Does a MASPRM trained on one dataset/agent transfer zero-shot to other datasets/agents and improve Hit@1 under matched within-method budgets?
+- As a baseline that uses only terminal outcomes, we train an outcome reward model (ORM) Γ on the same rollouts (App.
+- C.1), MCTS(10,3)+MASPRM with 1.5B agents improves over the direct single-agent Qwen2.5-1.5B-Instruct baseline on all four tasks (82.9/51.8/75.2/45.5 vs.
+
+=== ABLATION (first 12 of 28 sentences) ===
 - C.6 considers a separate conditional scheduler variant.
 - In the local-observability ablation, the (i ) 4 t scorer input is Ht−1 plus the acting agent’s new output, rather than Ht−1 .
 - Budget comparisons use matched withinmethod AC/TOK: variants inside a given SC@5, SBS, or MCTS block share the same agent model with comparable AC/TOK.
@@ -179,8 +179,16 @@ Abstract | Method | Introduction | Related Work | Experiments & Results | datase
 - The default scorer conditions on the full routed transcript, which fits centralized inference; our localobservability ablation (Sec.
 - 5.4) shows that the full-transcript scorer outperforms a local-view variant by 2.2 to 5.5 Hit@1 points, motivating future work on decentralized scorers that close this gap.
 
-=== COST (65 sentences, first 12) ===
+=== COST (first 12 of 65 sentences) ===
 - Under matched scorer size and comparable MCTS budget, MASPRM exceeds a size-matched ORM by +2.0 to +3.0 points at 1.5B and +4.1 to +14.5 at 7B across all four benchmarks, with additional scorerscaling gains over policy likelihood at 7B (avg +13.4 under MCTS).
 - Code: https://github.com/ milad1378yz/MASPRM 1 80 69.8 (MASPRM-1.5B) 68.4 (ORM-7B) 66.8 (ORM-1.5B) 70 60 Scorer 50 Policy likelihood ORM-1.5B ORM-7B 1 2 MASPRM-1.5B MASPRM-7B 3 4 5 Method SC@5 SBS(5,1) 6 7 SBS(5,3) MCTS(10,3) 8 9 Inference tokens (×103 ) Figure 1: GSM8K Hit@1 vs.
 - Under matched scorer size at comparable inference tokens, MCTS(10, 3)+MASPRM exceeds ORM by +3.0 Hit@1 at 1.5B and +14.5 at 7B, reaching 82.9 with the 7B scorer.
-- Indeed, th
+- Indeed, the community has found that how compute is spent at inference can matter as much as, or more than, parameter count: expanding and scoring partial solutions yields substantial gains in correctness and confidence (Snell et al., 2025; Lightman et al., 2024).
+- This is especially relevant for smaller LLMs, whose low call cost makes multi-agent search feasible and structured exploration effective (Guan et al., 2025; Wang et al., 2023b; Yao et al., 2023).
+- Without scoring routed transcript prefixes, search may keep extending prefixes that are likely under the policy but misaligned with eventual correctness, wasting compute on unproductive directions.
+- This structure naturally supports inference-time procedures that allocate compute to exploration, verifica* Corresponding Author 1 A: Generic multi-agent execution Communication graph G B: Training MASPRM from search rollouts Backpropagation C: Inference-time guidance MCTS( Preference Pairs ) ↻ Tree Edge Agent ...
+- These scores act as a controller during inference, guiding expansion and compute allocation over candidate agent rollouts.
+- (1) Score granularity: a “step” is an agent action (planning, routing, tool use) rather than a small reasoning act, so the PRM should score routed transcript prefixes rather than tokens.
+- Self-consistency, Tree-of-Thought, verifierguided decoding, and test-time compute scaling show exploration and selection improve LLM reasoning (Wang et al., 2023b; Yao et al., 2023; Lightman et al., 2024; Snell et al., 2025).
+- To reduce labeling cost, several works derive process supervision from search traces.
+- RQ1: Does MASPRM improve Hit@1 over policy likelihood under matched within-method agentcall and token budgets, especially for SBS and MCTS?

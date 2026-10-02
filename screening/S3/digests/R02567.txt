@@ -70,7 +70,7 @@ However, one fundamental limitation of this strategy is th
 === SECTION HEADINGS ===
 Abstract | Introduction | evaluation. Physicians notably choose the summary | evaluations are both limited in number and drawn | results achieved passing results, recent GPT-4 is | dataset to be open-ended to evaluate the model in a | Datasets We evaluate our approach using two | dataset (Jin et al., 2021) and New England Journal | Discussion and Conclusion | datasets. As stated in Section 3, our evaluations | Limitations | results from all of the studies on this topic’ | data. | evaluation of the output.
 
-=== BENCHMARK (23 sentences, first 12) ===
+=== BENCHMARK (first 12 of 23 sentences) ===
 - In a new finding, we also show that GPT-4’s performance (70%) on an open-ended version of the MedQA question-answering (QA) dataset (Jin et al.
 - (2021), USMLE) is well above the passing level (60%), with DERA showing similar performance.
 - We release the open-ended MEDQA dataset at https://github.com/ curai/curai-research/tree/main/DERA.
@@ -84,21 +84,7 @@ Abstract | Introduction | evaluation. Physicians notably choose the summary | ev
 - DERA answer: Von Willebrand Disease Figure 5: We provide several examples of chats between the Decider and Researcher agents taken from our MedQA development set (more shown in Appendix Section A.1).
 - Table 2: Results on the multiple-choice (4-option) version of MedQA.
 
-=== BASELINE (14 sentences, first 12) ===
-- Examples of chaining strategies include chain-of-thought (Wei et al., 2022) and other task-specific approaches (e.g, Agrawal et al.
-- Chain-of-thought strategies prompt the model to think through a problem as an expert might approach it, leading to improvements in some tasks (Liévin et al., 2022; Wang et al., 2022; Tafjord et al., 2022).
-- In approaches like chain-of-thought, these roles are generally performed jointly.
-- The experts were provided with the encounter and the two careplans – the baseline GPT-4 generated summary and the DERA generated summary starting from GPT-4 generated summary.
-- We use a single-shot prompt to ensure a consistent output, 3 Reproductive, Gastrointestinal, Neurologic/Psychogenic, Special Sensory, Endocrine, Musculoskeletal, and Maternity Care which we were unable to achieve with a zero-shot prompt.
-- Earlier work (Singhal et al., 2022) has shown that using a self-consistency strategy provides stronger results.
-- We adopt this approach by running 5 completions of our single-shot prompt and selecting the answer with the most votes as the single-shot answer, and consider this as our baseline4 .
-- As discussed in Section 5, DERA produced little to no improvement over a GPT-4 baseline.
-- Even though LLMs such as GPT-4 may achieve high performance in zero-shot or one-shot settings, generating long-form explanations does not provide a granular forum for understanding resulting generations.
-- Large language models are zero-shot clinical information extractors.
-- Prompt programming for large language models: Beyond the few-shot paradigm.
-- Iteratively prompt pre-trained language models for chain of thought.
-
-=== ARCHITECTURE (17 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 17 sentences) ===
 - In safety-critical applications such as healthcare, the utility of these models is governed by their ability to generate outputs that are factually accurate and complete.
 - We frame our dialog as a discussion between two agent types – a Researcher, who processes information and identifies crucial problem components, and a Decider, who has the autonomy to integrate the Researcher’s information and makes judgments on the final output.
 - 6 Discussion and Conclusion We introduce a framework for agent-agent dialog called DERA.
@@ -112,12 +98,30 @@ Abstract | Introduction | evaluation. Physicians notably choose the summary | ev
 - 18 19 31 This is the care plan discussion so far : --34 Care Plan Discussion 35 --36 { discussion } 37 --38 Question : What do you say next ?
 - --You are a primary care physician and very good editor of care plans for patients following their discussion with a physician .
 
-=== ABLATION (3 sentences, first 12) ===
+=== BASELINE (first 12 of 14 sentences) ===
+- Examples of chaining strategies include chain-of-thought (Wei et al., 2022) and other task-specific approaches (e.g, Agrawal et al.
+- Chain-of-thought strategies prompt the model to think through a problem as an expert might approach it, leading to improvements in some tasks (Liévin et al., 2022; Wang et al., 2022; Tafjord et al., 2022).
+- In approaches like chain-of-thought, these roles are generally performed jointly.
+- The experts were provided with the encounter and the two careplans – the baseline GPT-4 generated summary and the DERA generated summary starting from GPT-4 generated summary.
+- We use a single-shot prompt to ensure a consistent output, 3 Reproductive, Gastrointestinal, Neurologic/Psychogenic, Special Sensory, Endocrine, Musculoskeletal, and Maternity Care which we were unable to achieve with a zero-shot prompt.
+- Earlier work (Singhal et al., 2022) has shown that using a self-consistency strategy provides stronger results.
+- We adopt this approach by running 5 completions of our single-shot prompt and selecting the answer with the most votes as the single-shot answer, and consider this as our baseline4 .
+- As discussed in Section 5, DERA produced little to no improvement over a GPT-4 baseline.
+- Even though LLMs such as GPT-4 may achieve high performance in zero-shot or one-shot settings, generating long-form explanations does not provide a granular forum for understanding resulting generations.
+- Large language models are zero-shot clinical information extractors.
+- Prompt programming for large language models: Beyond the few-shot paradigm.
+- Iteratively prompt pre-trained language models for chain of thought.
+
+=== ABLATION (3 sentences) ===
 - Quantitative Evaluation We also perform a more large-scale study without the need for human annotation.
 - Overall, without the inclusion of a specific set of options, it is difficult for GPT-4 to generate an answer at a correct level of specificity (e.g, a specific treatment instead of a general approach) and a correct length (e.g, answering in short answer format instead of long sentences).
 - Remove the patient being unsure about their condition from Pertinent Unknowns section.
 
-=== COST (11 sentences, first 12) ===
+=== SAMPLE_SIZE (2 sentences) ===
+- For MedQA, we sample a portion of the training set (1178 questions) as a development set and maintain the integrity of the test set (1273 questions) as formulated by the authors.
+- For NEJM, we split the datasets by area, reserving 7 areas 3 as a development set (consisting of 639 questions), with the remainder serving as a test set (1112 questions).
+
+=== COST (11 sentences) ===
 - Conversations contain 27 dialog turns on average (min of 9 turns, max of 82 turns) and average 646 unigram tokens per encounter (min 42 tokens, max 2031 tokens).
 - We sampled a smaller, random subset due to the high labeling cost induced by using expert physicians.
 - To compute GPT-F1, we compute the harmonic mean of two sub-metrics: GPT-Recall and GPT-Precision.
@@ -129,7 +133,3 @@ Abstract | Introduction | evaluation. Physicians notably choose the summary | ev
 - 0.7 0 0.3 0 0 max_tokens 50 400 250 100 100 top_p 1 1 1 1 1 num comp.
 - 25 26 27 Medical Concepts : [< concept_1 >, < concept_2 >] --- Example 4--- 28 29 Here is the example to extract medical concepts from : 30 31 { section_heading }: { section_value } 32 33 Medical Concepts : Prompt 6: Prompt for extracting medical concepts from the summary used to compute the GPT-F1 metric.
 - 16 snippet : { snippet } list_a : { list_a } 19 list_b : { list_b } 17 18 20 21 found_b : Prompt 7: Prompt for verifying medical concepts from a summary section used to compute the GPT-F1 metric.
-
-=== SAMPLE_SIZE (2 sentences, first 12) ===
-- For MedQA, we sample a portion of the training set (1178 questions) as a development set and maintain the integrity of the test set (1273 questions) as formulated by the authors.
-- For NEJM, we split the datasets by area, reserving 7 areas 3 as a development set (consisting of 639 questions), with the remainder serving as a test set (1112 questions).

@@ -148,27 +148,13 @@ Northwestern Pol
 === SECTION HEADINGS ===
 Abstract | Datasets | Introduction | methods rely on embedding models, our ablation | Related Work | Dataset-Specific | Data | evaluation of LLM routing methods. | datasets to effectively evaluate frontier capabilities. | datasets in hindsight; (3) Oracle (O) selects, for | Evaluation Metrics | 10 datasets, totaling 1,030.3M tokens. Taken | Experiments | Experimental Setup | Results and Analyses | Dataset Oracle | Conclusions | Limitations | dataset for emotion recognition in conversations. | dataset for comparing routing systems. However, | Data Collection | datasets and models used in this paper are publicly | method involves no neural network training. For | evaluation is enabled with a default threshold of | Dataset
 
-=== BENCHMARK (4 sentences, first 12) ===
+=== BENCHMARK (4 sentences) ===
 - AIME LiveMathBench Knowledge HLE SimpleQA MMLU-Pro ...
 - Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
 - Logic BBH (Suzgun et al., 2022) BBH Logic MMLU-Pro (Wang et al., 2024) MP.
 - Affective MELD (Poria et al., 2019) MELD Affective Total AIME LiveMathBench (Liu et al., 2024c) LiveCodeBench (Jain et al., 2024) SWE-Bench (Jimenez et al., 2023) GPQA (Rein et al., 2024) HLE (Phan et al., 2025) MMLU-Pro (Wang et al., 2024) SimpleQA (Wei et al., 2024) ArenaHard (Li et al., 2024) τ 2 -Bench (Barres et al., 2025) Total Routing for Performance–Cost Datasets AIME Mathematics LMB.
 
-=== BASELINE (28 sentences, first 12) ===
-- Moreover, it provides comprehensive metrics for both performance-oriented and performancecost trade-off routing, and integrates 10 representative routing baselines.
-- While confirming strong model complementarity—the central premise of LLM routing—we find that many routing methods exhibit similar performance under unified evaluation, and several recent approaches, including commercial routers, fail to reliably outperform a simple baseline.
-- Unified Data 400K Structured Instances Logical Affective Agentic Instruction Following Routers 2 Paradigms 10 Baselines Model Query Performance Prompt Output RouterDC RouteLLM Answer Label EmbedLLM OpenRouter HybridLLM Tokens in Tokens out ModelSAT GraphRouter Avengers Avengers-Pro Cost Performance-Cost FrugalGPT Metrics AvgAcc PerfGain CostSave ParetoDist ...
-- In this landscape, LLM routing has emerged as an important direction: rather than relying on a single model, routing methods operate over an ensemble of LLMs and dynamically assign each query to the model best suited to handle it.
-- performance-oriented routing and performancecost tradeoff routing), defines a comprehensive suite of metrics for each setting, and offers adapters to interface with publicly available routing implementations with minimal modification; crucially, it enables reproducible, unified evaluation across 10 representative routing baselines.
-- First, we reaffirm the field’s central premise: models exhibit clear complementarity both in performance and cost-efficiency, with no single model achieving universal dominance.
-- Second, by evaluating routing baselines on a unified model ensemble and dataset suite, we identify a surprising pattern: despite ongoing methodological innovation, contemporary routing approaches deliver nearly indistinguishable results in performance across various metrics.
-- This pattern also extends to performance-cost tradeoff settings: several recent routing methods, even including the commercial router OpenRouter, do not outperform a simple baseline (the Best Single model), nor do they reliably reduce cost without sacrificing performance relative to Best Single.
-- Third, although the above results may initially appear discouraging, we find that LLM routing remains far from its capability ceiling: a substantial performance gap persists relative to an Oracle baseline that always selects the best-performing model per query in hindsight.
-- 3.3 domly selects a model from the candidate pool per instance; (2) Best Single (B) selects a single model with the highest average accuracy across all datasets in hindsight; (3) Oracle (O) selects, for each instance, a model that yields a correct prediction if such a model exists in hindsight, choosing the one with minimum cost when multiple exist.
-- Random Router serves as a lower-bound baseline, while Best Single and Oracle provide meaningful reference points for achievable performance.
-- We propose three metrics based on these baselines.
-
-=== ARCHITECTURE (11 sentences, first 12) ===
+=== ARCHITECTURE (11 sentences) ===
 - Avengers (Zhang et al., 2025d) shows that a clustering-based routing, combined with aggregation methods, can empower a set of small LLMs to surpass proprietary models.
 - Closing this gap will likely require routers that more reliably detect and prioritize these cases, for example via improved uncertainty or difficulty estimation, or explicit mechanisms to boost recall of rare-but-critical experts, which constitutes a promising direction for future work.
 - Mixture of thoughts: Learning to aggregate what experts think, not just what they say.
@@ -181,11 +167,25 @@ Abstract | Datasets | Introduction | methods rely on embedding models, our ablat
 - Router-r1: Teaching llms multi-round routing and aggregation via reinforcement learning.
 - RouterBench (Hu et al., 2024) targets multi-LLM 12 Further Related Work routing but is restricted to early-generation models and eight relatively simple datasets.
 
-=== ABLATION (2 sentences, first 12) ===
+=== BASELINE (first 9 of 28 sentences) ===
+- Moreover, it provides comprehensive metrics for both performance-oriented and performancecost trade-off routing, and integrates 10 representative routing baselines.
+- While confirming strong model complementarity—the central premise of LLM routing—we find that many routing methods exhibit similar performance under unified evaluation, and several recent approaches, including commercial routers, fail to reliably outperform a simple baseline.
+- Unified Data 400K Structured Instances Logical Affective Agentic Instruction Following Routers 2 Paradigms 10 Baselines Model Query Performance Prompt Output RouterDC RouteLLM Answer Label EmbedLLM OpenRouter HybridLLM Tokens in Tokens out ModelSAT GraphRouter Avengers Avengers-Pro Cost Performance-Cost FrugalGPT Metrics AvgAcc PerfGain CostSave ParetoDist ...
+- In this landscape, LLM routing has emerged as an important direction: rather than relying on a single model, routing methods operate over an ensemble of LLMs and dynamically assign each query to the model best suited to handle it.
+- performance-oriented routing and performancecost tradeoff routing), defines a comprehensive suite of metrics for each setting, and offers adapters to interface with publicly available routing implementations with minimal modification; crucially, it enables reproducible, unified evaluation across 10 representative routing baselines.
+- First, we reaffirm the field’s central premise: models exhibit clear complementarity both in performance and cost-efficiency, with no single model achieving universal dominance.
+- Second, by evaluating routing baselines on a unified model ensemble and dataset suite, we identify a surprising pattern: despite ongoing methodological innovation, contemporary routing approaches deliver nearly indistinguishable results in performance across various metrics.
+- This pattern also extends to performance-cost tradeoff settings: several recent routing methods, even including the commercial router OpenRouter, do not outperform a simple baseline (the Best Single model), nor do they reliably reduce cost without sacrificing performance relative to Best Single.
+- Third, although the above results may initially appear discouraging, we find that LLM routing remains far from its capability ceiling: a substantial performance gap persists relative to an Oracle baseline that always selects the best-performing model per query in hindsight.
+
+=== ABLATION (2 sentences) ===
 - Fourth, while several routing methods rely on embedding models, our ablation study shows that embeddings have little impact on routing performance.
 - This suggests that careful curation can outweigh simply scaling the pool; a carefully selected moderate pool plus a robust router may offer most of the achievable benefit without the overhead of maintaining a very large pool.
 
-=== COST (73 sentences, first 12) ===
+=== SAMPLE_SIZE (1 sentences) ===
+- Taken together, LLMRouterBench comprises 23,945 prompts, 391,645 instances, and approximately 1.8B tokens, requiring substantial data collection efforts (1K GPU hours for lightweight inference and $2,771.84 in API costs).
+
+=== COST (first 11 of 73 sentences) ===
 - Moreover, it provides comprehensive metrics for both performance-oriented and performancecost trade-off routing, and integrates 10 representative routing baselines.
 - We further show that backbone embedding models have limited impact, that larger ensembles exhibit diminishing returns compared to careful model curation, and that the benchmark also enables latency-aware analysis.
 - Unified Data 400K Structured Instances Logical Affective Agentic Instruction Following Routers 2 Paradigms 10 Baselines Model Query Performance Prompt Output RouterDC RouteLLM Answer Label EmbedLLM OpenRouter HybridLLM Tokens in Tokens out ModelSAT GraphRouter Avengers Avengers-Pro Cost Performance-Cost FrugalGPT Metrics AvgAcc PerfGain CostSave ParetoDist ...
@@ -197,7 +197,3 @@ Abstract | Datasets | Introduction | methods rely on embedding models, our ablat
 - Finally, we show that LLMRouterBench also enables latency-aware analysis, opening a path toward performance-cost-latency optimization in future routing research.
 - routing research: routing for performance and routing for performance-cost tradeoff.
 - 3.1 In the performance-oriented setting, we benchmark routing methods’ ability to exploit complementary strengths among comparable-sized LLMs.1 In contrast, the performance-cost setting intentionally includes models with substantial variations in size, capability, and cost to reflect realistic performancecost tradeoffs.
-- This yields two pools totaling 33 models: • For the performance-oriented setting, we construct a pool of 20 state-of-the-art ∼7B lightweight LLMs, such as DS-Qwen3 and Qwen3-8B (see Appendix Table 7 for details) Routing for Performance-Cost Tradeoff.
-
-=== SAMPLE_SIZE (1 sentences, first 12) ===
-- Taken together, LLMRouterBench comprises 23,945 prompts, 391,645 instances, and approximately 1.8B tokens, requiring substantial data collection efforts (1K GPU hours for lightweight inference and $2,771.84 in API costs).

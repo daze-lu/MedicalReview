@@ -38,7 +38,7 @@ arXiv:2608.04893v2 [cs.CR] 27 Aug 2026
 === SECTION HEADINGS ===
 1   Introduction | 2     Related Work | 6     Discussion | 7     Conclusion
 
-=== BENCHMARK (18 sentences, first 12) ===
+=== BENCHMARK (first 10 of 18 sentences) ===
 - Where it does not, a pre-registered five-seed protocol establishes equivalence within 2.8 points, a margin anchored to the audited system’s reported gain, under Holm-corrected TOST on GSM8K and ARC-Challenge across three Qwen3 scales and on MedQA at 8B (one cell shows a small detected advantage inside the margin); a second family shows no detected advantage.
 - Holm-corrected seed-level equivalence testing bounds the cache-matching contrast within ±2.8 points, a margin operationalized from the audited system’s reported gain, on GSM8K and ARC-Challenge across three Qwen3 scales and on MedQA at 8B (one cell shows a small detected advantage inside the margin); a second family shows no detected advantage.
 - On MedQA the total effect sits almost entirely in the non-pairing terms: true versus zero is +14.7 points, against τT D = +0.4 with 90% CI [−1.34, +2.14], both seed-level means from the raw records.
@@ -49,22 +49,8 @@ arXiv:2608.04893v2 [cs.CR] 27 Aug 2026
 - In full, the audited cells’ tabulated per-task figures are −1.6 (GSM8K) and +2.3 (ARC-Challenge) at 4B; +1.5 (GSM8K), −0.2 (ARC-Challenge), and +0.3 (MedQA) at 8B; and +1.4 (GSM8K) and −0.3 (ARC-Challenge) at 14B.
 - Conversely, on MedQA the interval [−1.34, +2.14] is compatible with a pairing contribution the size of the system’s +0.3 figure; the licensed claim there is nothing stronger than equivalence within the operationalized margin.
 - Recom- puted from the per-seed ledger (Table 4), the seven-cell Holm-adjusted p-values are .0025 (14B ARC-Challenge), .0039 (14B GSM8K), .0048 (8B ARC-Challenge), .0068 (4B GSM8K), .0068 (8B GSM8K), .0162 (4B ARC-Challenge), and .0213 (8B MedQA).
-- All entries are exact percentages from n=500 per arm-seed; the Qwen3-8B GSM8K and ARC-Challenge cells use seeds 42–45 and 47 (the original seed 46 hit the deterministic out-of-memory failure on their L40S venue and was replaced wholesale by seed 47 per the replacement rule recorded in advance — see Appendix G); the MedQA cell, which ran on A100-SXM4-80GB, and all other cells use seeds 42–46.
-- C2C’s main pairwise-performance tables fix the receiver at Qwen3-0.6B, and the audited Qwen2.5- 7B-Instruct→Qwen3-8B configuration appears in C2C’s published evaluation only as a single untabulated point in its model-size scaling figure (MMLU-Redux, a small gain, consistent with that paper’s own observation that gains shrink for larger receivers), with no evaluation recipe shipped for the pair.
 
-=== BASELINE (10 sentences, first 12) ===
-- Debate, ensembling, and mixture-of-agents exchange visible messages and report accuracy gains from doing so (Du et al., 2024; Wang et al., 2025; Jiang et al., 2023), with self-consistency as the single-model analogue (Wang et al., 2023b) and routing deciding when collaboration is worth invoking (Chen et al., 2024; Ong et al., 2024).
-- Distinct from inter-agent relay, latent reasoning recycles hidden states within a single model (Hao et al., 2024).
-- This last arm is a validity calibration, not a medium comparison: it changes both information availability and the terminal prompt surface, and we never interpret it as a text-channel baseline.
-- The cell’s finalizer re-parses every raw output under the frozen grammar and recomputes correctness from canonical gold records; it establishes self-consistency of the attested outputs, not generation fidelity.
-- Self-consistency improves chain of thought reasoning in language models.
-- D Decomposing Relay Effects D.1 Receiver-Only Baselines A receiver-only condition — the frozen example sets, prompts, and decoding seeds with no cache relay at all — separates two readings of the zero arm’s cost that the four delivered arms cannot: whether zeroing removes genuinely useful generic state or damages the receiver through the retained interface.
-- The receiver-only condition is not the system’s “Single” baseline: it removes the relay from the receiver role while keeping the role’s prompt surface, so its placement above the delivered arms at 4B is a reading of the relay’s generic cost on those surfaces, not a reproduction failure.
-- On the multiple-choice surfaces the collision rate sits near the label-frequency baseline (132/500 = 26.4% on ARC-Challenge; 112/500 = 22.4% on MedQA) — four-option surfaces cannot fall below chance-level collision by construction — and the same null holds there.
-- The audited system’s own full-text baseline (TextMAS, text reasoning and text communication) scores higher than the hybrid arm on every reported task (e.g., 92.3 vs.
-- Latent (continuous, non-verbalized) reasoning replaces intermediate token generation with hidden- state recycling within a single model (Hao et al., 2024).
-
-=== ARCHITECTURE (45 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 45 sentences) ===
 - A C AUSAL AUDIT OF R ELAYED KV C ACHES IN M ULTI -AGENT LLM S A P REPRINT Jiaming Cheng Subhransu Das Rajiv Ramnath Independent Researcher The Ohio State University The Ohio State University arXiv:2608.04893v2 [cs.CR] 27 Aug 2026 A BSTRACT Multi-agent LLM systems relay key–value caches instead of text and credit their gains to exchanged “latent thoughts”.
 - We build that test for multi-agent LLM systems that relay internal state between agents in place of visible text.
 - 2 Related Work Multi-agent LLM collaboration.
@@ -78,7 +64,19 @@ arXiv:2608.04893v2 [cs.CR] 27 Aug 2026
 - The released instrument turns “does latent communication work?” from a benchmark-delta debate into a reusable measurement.
 - LCGuard: Latent communication guard for safe KV sharing in multi-agent systems.
 
-=== ABLATION (15 sentences, first 12) ===
+=== BASELINE (10 sentences) ===
+- Debate, ensembling, and mixture-of-agents exchange visible messages and report accuracy gains from doing so (Du et al., 2024; Wang et al., 2025; Jiang et al., 2023), with self-consistency as the single-model analogue (Wang et al., 2023b) and routing deciding when collaboration is worth invoking (Chen et al., 2024; Ong et al., 2024).
+- Distinct from inter-agent relay, latent reasoning recycles hidden states within a single model (Hao et al., 2024).
+- This last arm is a validity calibration, not a medium comparison: it changes both information availability and the terminal prompt surface, and we never interpret it as a text-channel baseline.
+- The cell’s finalizer re-parses every raw output under the frozen grammar and recomputes correctness from canonical gold records; it establishes self-consistency of the attested outputs, not generation fidelity.
+- Self-consistency improves chain of thought reasoning in language models.
+- D Decomposing Relay Effects D.1 Receiver-Only Baselines A receiver-only condition — the frozen example sets, prompts, and decoding seeds with no cache relay at all — separates two readings of the zero arm’s cost that the four delivered arms cannot: whether zeroing removes genuinely useful generic state or damages the receiver through the retained interface.
+- The receiver-only condition is not the system’s “Single” baseline: it removes the relay from the receiver role while keeping the role’s prompt surface, so its placement above the delivered arms at 4B is a reading of the relay’s generic cost on those surfaces, not a reproduction failure.
+- On the multiple-choice surfaces the collision rate sits near the label-frequency baseline (132/500 = 26.4% on ARC-Challenge; 112/500 = 22.4% on MedQA) — four-option surfaces cannot fall below chance-level collision by construction — and the same null holds there.
+- The audited system’s own full-text baseline (TextMAS, text reasoning and text communication) scores higher than the hybrid arm on every reported task (e.g., 92.3 vs.
+- Latent (continuous, non-verbalized) reasoning replaces intermediate token generation with hidden- state recycling within a single model (Hao et al., 2024).
+
+=== ABLATION (first 12 of 15 sentences) ===
 - Our audit asks the corresponding causal question for the latent variant.
 - LatentMAS’s hybrid ablation (v3, appendix Table 7) compares commu- nication media; our audit intervenes on cache content within the delivered latent interface, so both results can hold simultaneously (comparison detail in Appendix E.7).
 - We therefore construct a regime in which the receiver cannot solve the task without the relay.
@@ -92,8 +90,27 @@ arXiv:2608.04893v2 [cs.CR] 27 Aug 2026
 - The ablation matches no token or compute budget between arms and does not specify how latent thoughts are decoded into the transmitted text.
 - The cells audit three of the four feasible surfaces, taking the harder of the two ARC variants.
 
-=== COST (33 sentences, first 12) ===
+=== SAMPLE_SIZE (9 sentences) ===
+- We ran the same five-arm battery on Qwen3-8B (three seeds, n=500 per arm per seed).
+- We used the released configuration, Qwen2.5-7B-Instruct → Qwen3-8B, with the released projector weights and fail-closed integration flags, and ran the full calibrated battery (five arms, three seeds, n=500 per arm per seed).
+- Under the full calibrated battery (five arms, three seeds, n=500) the direct-text validity arm is at 499/500 in every seed, and the true-private relay reaches 165/153/156, against 111/117/111 for deranged, 127/124/106 for intact-no-private, and 126/119/119 for zero.
+- MBPP+ +5.1 at 8B) sit on surfaces whose test sets cannot support the frozen n=500 geometry (MBPP+ offers 378 problems and HumanEval+ 164); see Appendix F.2.
+- Per seed (true/deranged, n=500 each): 94.2/94.0, 94.8/94.0, 93.0/95.0, 94.0/94.8, 93.2/94.6 percent — seed contrasts +0.2, +0.8, −2.0, −0.8, −1.4 points, sign-mixed, with seed-mean true-minus- deranged −0.64 points.
+- All entries are exact percentages from n=500 per arm-seed; the Qwen3-8B GSM8K and ARC-Challenge cells use seeds 42–45 and 47 (the original seed 46 hit the deterministic out-of-memory failure on their L40S venue and was replaced wholesale by seed 47 per the replacement rule recorded in advance — see Appendix G); the MedQA cell, which ran on A100-SXM4-80GB, and all other cells use seeds 42–46.
+- All five prespecified cells completed at their delivered cells’ venue class, seed set (42–46; Qwen3-8B GSM8K/ARC: 42–45 and 47), example sets, prompts, and parser convention, with n=500 per seed and zero relay events recorded in every job.
+- Its own latent-only (repeated- truncation) interface — which discards all prompt and prior-role KV rows after each non-judger role and retains only the newest latent-generated positions — was run as a secondary interface over the same four-arm battery (seeds 42–44, n=500).
+- The frozen batch geometry (25×20, n=500 per arm-seed) is never shrunk to fit memory — cells that exceed a card’s capacity move to a larger card instead.
+
+=== COST (first 12 of 33 sentences) ===
 - In one natural cell, zeroing the relay costs 14.7 points; a mismatched cache, 0.4.
 - Auditing this attribution matters because the channel is not free: latent relay avoids the loss and cost of re-encoding working state as text (Zou et al., 2026; Fu et al., 2026b; Shi et al., 2026), but locks sender and receiver to compatible checkpoints (absent a learned cross-model projector) and leaves no directly human-readable transcript.
 - A large cache effect need not be a pairing effect: in one natural cell zeroing the relay costs the receiver 14.7 points while a mismatched cache makes no detectable difference.
-- All reported numbers are recomputed from r
+- All reported numbers are recomputed from raw per-example records; a frozen replacement rule governs incomplete grids (a seed whose arm grid cannot complete is replaced wholesale before unblinding), and batch geometry is never reduced to fit memory.
+- To test surface-form generality we rebuilt the calibration as counterfactual document QA: procedurally generated, fixed-frame, four-sentence prose paragraphs embedding the sender-private bindings, with position-matched tokenizer geometry.
+- The cell’s finalizer re-parses every raw output under the frozen grammar and recomputes correctness from canonical gold records; it establishes self-consistency of the attested outputs, not generation fidelity.
+- If the relayed cache transmits example-specific content the receiver uses, replacing it with a deranged counterpart should cost accuracy, the pairing effect of Eq.
+- 1; the equivalence protocol of the Audit Design section asks whether that cost is bounded away from the audited system’s own claimed gain.
+- GSM8K and ARC, the zero arm costs the receiver visibly (true ≈ 74–76% versus zero ≈ 59–63%), a secondary contrast showing the battery remains live on this surface while the content-specific reading stays null.
+- Integration costs and per-cell execution details for both ported systems are disclosed in Appendix G.
+- Acknowledgments This work made use of computational resources at the Ohio Supercomputer Center (Ohio Supercomputer Center, 1987), including the Ascend cluster (Ohio Supercomputer Center, 2022).
+- Make each token count: Towards improving long-context performance with KV cache eviction.

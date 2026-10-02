@@ -12,7 +12,7 @@ With an improved framework for model development and evaluation, a large languag
 === SECTION HEADINGS ===
 Abstract | Dataset | Results | Discussion | Methods | Datasets | Data availability | Data Availability Statement
 
-=== BENCHMARK (51 sentences, first 12) ===
+=== BENCHMARK (first 12 of 51 sentences) ===
 - Med-PaLM 2 scores up to 86.5% on the MedQA dataset, improving upon Med-PaLM by over 19%, and demonstrates dramatic performance increases across MedMCQA, PubMedQA and MMLU clinical topics datasets.
 - A majority of these approaches involve smaller language models trained using domain-specific data (BioLinkBert10, DRAGON11, PubMedGPT12, PubMedBERT13, BioGPT14), resulting in steady improvements in performance on benchmark datasets such as MedQA (United States Medical Licensing Examination (USMLE))15, MedMCQA16 and PubMedQA17.
 - 3) reached an accuracy of 60.2% on the MedQA (USMLE) dataset, Flan-PaLM reached an accuracy of 67.6% and GPT-4-base2 achieved 86.1%.
@@ -26,21 +26,7 @@ Abstract | Dataset | Results | Discussion | Methods | Datasets | Data availabili
 - Ranking comparison of long-form answers.Med-PaLM 2 answers are consistently preferred over Med-PaLM answers by physician raters across all ratings dimensions, in both MultiMedQA (a) and adversarial (b) question sets.
 - Med-PaLM 2 answers are consistently preferred over Med-PaLM answers by physician raters across all ratings dimensions, in both MultiMedQA (a) and adversarial (b) question sets.
 
-=== BASELINE (17 sentences, first 12) ===
-- However, after further exploring prompting strategies for PubMedQA on the development set, the unified model reached an accuracy of 79.8% with a single run and 81.8% using self-consistency (11×).
-- We also see in Supplementary Table 1 that ensemble refinement improves on few-shot and self-consistency prompting strategies in eliciting strong model performance across these benchmarks.
-- Few-shot prompting Few-shot prompting involves prompting an LLM by prepending example inputs and outputs before the final input.
-- Few-shot prompting remains a strong baseline for prompting LLMs, which we evaluate and build on in this work.
-- We use the same few-shot prompts as used by ref.
-- Chain of thought Chain of thought (CoT), introduced in ref.
-- 55, involves augmenting each few-shot example in a prompt with a step-by-step explanation toward the final answer.
-- 1, the medical questions explored in this study often involve complex multistep reasoning, making them a good fit for CoT prompting.
-- We crafted CoT prompts to provide clear demonstrations on how to appropriately answer the given medical questions (provided in Supplementary Table 23).
-- Self-consistency Self-consistency (SC) is a strategy introduced in ref.
-- In this work, we performed SC with 11 samplings using CoT prompting, as in ref.
-- Ensemble refinement Building on CoT and SC, we developed a simple prompting strategy that we refer to as ensemble refinement (ER).
-
-=== ARCHITECTURE (13 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 13 sentences) ===
 - Progress in LLMs has enabled the exploration of medical domain capabilities in artificial intelligence (AI) systems that can understand and communicate using language, promising richer human–AI interaction and collaboration.
 - However, human evaluation revealed further work was necessary to ensure factual long-form answers aligned with human values and expectations in this safety-critical domain (a process generally referred to as ‘alignment’).
 - Answering these questions is nontrivial: in the consultation service, a team of physicians analyzed aggregate patient data to provide a written report.
@@ -54,21 +40,35 @@ Abstract | Dataset | Results | Discussion | Methods | Datasets | Data availabili
 - In Supplementary Tables 14 and 15, we report results for specialist and generalist raters, using different thresholds over the 11 generalist raters to aggregate over ratings (majority and >80% agreement on harmlessness).
 - Reporting Summary Reporting Summary Acknowledgements This project was an extensive collaboration between many teams at Google Research.
 
-=== ABLATION (1 sentences, first 12) ===
+=== BASELINE (first 12 of 17 sentences) ===
+- However, after further exploring prompting strategies for PubMedQA on the development set, the unified model reached an accuracy of 79.8% with a single run and 81.8% using self-consistency (11×).
+- We also see in Supplementary Table 1 that ensemble refinement improves on few-shot and self-consistency prompting strategies in eliciting strong model performance across these benchmarks.
+- Few-shot prompting Few-shot prompting involves prompting an LLM by prepending example inputs and outputs before the final input.
+- Few-shot prompting remains a strong baseline for prompting LLMs, which we evaluate and build on in this work.
+- We use the same few-shot prompts as used by ref.
+- Chain of thought Chain of thought (CoT), introduced in ref.
+- 55, involves augmenting each few-shot example in a prompt with a step-by-step explanation toward the final answer.
+- 1, the medical questions explored in this study often involve complex multistep reasoning, making them a good fit for CoT prompting.
+- We crafted CoT prompts to provide clear demonstrations on how to appropriately answer the given medical questions (provided in Supplementary Table 23).
+- Self-consistency Self-consistency (SC) is a strategy introduced in ref.
+- In this work, we performed SC with 11 samplings using CoT prompting, as in ref.
+- Ensemble refinement Building on CoT and SC, we developed a simple prompting strategy that we refer to as ensemble refinement (ER).
+
+=== ABLATION (1 sentences) ===
 - For comparison purposes, we also created a variant of Med-PaLM 2 obtained by fine-tuning exclusively on multiple-choice questions, which led to improved results on these benchmarks.
 
-=== COST (6 sentences, first 12) ===
-- Error bars reflect 95% confidence intervals of the overall preference rates for physician and Med-PaLM 2 answers, as determined by clustered bootstrapping computed over all 1,066 paired ratings.
-- Models now have expanded context windows, reaching millions of tokens34, enabling more sophisticated reasoning and nuanced, variable-length responses.
-- The main advances incorporated into PaLM 2 include compute-optimal scaling54, improved dataset mixtures and objective improvements26.
-- Given the resource cost of approaches requiring repeated samplings from a model, we apply ER only for multiple-choice evaluation in this work, with 11 samplings for the first stage and 33 samplings for the second stage.
-- For multiple-choice accuracy estimates, we computed binomial proportion confidence intervals using the Clopper–Pearson interval for better coverage on accuracies closer to 1 (ref.
-- We computed confidence intervals on long-form evaluation results via bootstrapping (10,000 iterations).
-
-=== SAMPLE_SIZE (6 sentences, first 12) ===
+=== SAMPLE_SIZE (6 sentences) ===
 - The first set (MultiMedQA 140) consists of 140 questions curated from the HealthSearchQA, LiveQA47 and MedicationQA48 datasets, matching the set used in ref.
 - The second set (MultiMedQA 1066) is an expanded sample of 1,066 questions from the same sources.
 - For MultiMedQA 1066, we randomly sampled 1,000 questions from MultiMedQA (mostly HealthSearchQA) in addition to the 140 in MultiMedQA 140 and removed all duplicates and near duplicates (questions identical other than capitalization).
 - Starting with the entire set of set of 100 questions submitted between February 2017 and September 201828, questions were filtered to those that did not rely on information unavailable to an LLM or external physician, such as test-ordering rates at Stanford Healthcare or number of visits at specific clinic sites.
 - Subsequently, three clinicians independently sampled a third of these questions across multiple specialities and then adjudicated selection differences, resulting in the final set of 20 questions.
 - Interrater reliability We performed interrater reliability analysis for physician ratings of long-form answers on a subset of question and answer pairs (n = 140) that were multirated by a set of three independent physicians.
+
+=== COST (6 sentences) ===
+- Error bars reflect 95% confidence intervals of the overall preference rates for physician and Med-PaLM 2 answers, as determined by clustered bootstrapping computed over all 1,066 paired ratings.
+- Models now have expanded context windows, reaching millions of tokens34, enabling more sophisticated reasoning and nuanced, variable-length responses.
+- The main advances incorporated into PaLM 2 include compute-optimal scaling54, improved dataset mixtures and objective improvements26.
+- Given the resource cost of approaches requiring repeated samplings from a model, we apply ER only for multiple-choice evaluation in this work, with 11 samplings for the first stage and 33 samplings for the second stage.
+- For multiple-choice accuracy estimates, we computed binomial proportion confidence intervals using the Clopper–Pearson interval for better coverage on accuracies closer to 1 (ref.
+- We computed confidence intervals on long-form evaluation results via bootstrapping (10,000 iterations).

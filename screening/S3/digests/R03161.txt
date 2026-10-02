@@ -39,7 +39,7 @@ arXiv:2509.23188v3 [cs.CL] 15 Dec 2025
 === SECTION HEADINGS ===
 Framework for Reliable LLM Multi-Agent | 1. Introduction | 3. Methodology | 4. Experiments | Methods | 5. Conclusion | Evaluation Role: {role} | Evaluation Rubrics:{rubric_sections} | limitations. This includes correcting false premises and
 
-=== BENCHMARK (9 sentences, first 12) ===
+=== BENCHMARK (9 sentences) ===
 - Across standard benchmarks and MAS frameworks, our surgical approach improves instruction hierarchy compliance (e.g., +5.60% with AutoGen on MedQA) without full-model finetuning.
 - Following II) localization that arbitration clusters in middle layers, we define these mid-depth layers as 2 (a) MedQA (+SAIL ↑) (b) SciBench (+SAIL ↑) (c) CRAS dims vs.
 - Empirically, this focal-layer regimen strengthens instruction hierarchy compliance without compromising general capabilities (e.g., AutoGen on MeDQA: Acc ↑ 5.60).
@@ -50,21 +50,7 @@ Framework for Reliable LLM Multi-Agent | 1. Introduction | 3. Methodology | 4. E
 - MacNet registers the highest accuracy gain on MMLU (+3.11%); however, this is offset by performance decreases on other datasets such as SciBench.
 - Futhermore, the accuracy results reveal that increasing the rank to 16 does not provide consistent benefits and can even be demonstrably detrimental (e.g., on GPQA and MedQA).
 
-=== BASELINE (13 sentences, first 12) ===
-- While instruction fol- lowing has been widely studied for single-agent LLMs, de- ployment of MAS in reliability-critical settings is hindered by a distinct bottleneck: maintaining micro-level adherence to role- and system-level instructions across interacting agents and turns under hierarchical conflicts [4].
-- (a,b) SAIL strengthens MAS baselines under LLaMA3.1-8B while updating only focal layers; (c,d) instruction adherence and overall MAS performance are positively correlated, and CRAS validates this relation as a contextual adherence signal.
-- First, we benchmark SAIL against chosen baselines to assess its overall performance.
-- Baseline We adopt two instruction-tuned models as base architectures: LLaMA3.1-8B-Instruct and Qwen2.5- 7B-Instruct.
-- Notably, SelfConsistency integrated with SAIL—which had mixed results on LLaMA—now consistently outperforms its baseline across all metrics.
-- As shown in Figure 5, our method achieves a steady accuracy uplift over the baseline throughout the fine-tuning trajectory.
-- To test this, we compared our SAIL baseline rate of 1e-5 against a lower rate of 1e-6.
-- Multi-agent debate and population-based sampling further indicate that structured argumentation and self-consistency strengthen factuality, robustness, and solution diversity [16, 17].
-- Reasoning-oriented prompting (e.g., chain-of-thought) boosts compositional control but does not directly enforce hierarchical instruction compliance [28].
-- Self-consistency improves chain-of-thought reasoning in language models.
-- Finetuned language models are zero-shot learners.
-- Multitask prompted training enables zero-shot task generalization.
-
-=== ARCHITECTURE (60 sentences, first 12) ===
+=== ARCHITECTURE (first 12 of 60 sentences) ===
 - However, reliability-critical deployment remains hindered by a systemic failure mode: hierarchical compliance under instruction conflicts (system–user, peer–peer), where agents misprioritize system-level rules in the presence of competing demands.
 - Across standard benchmarks and MAS frameworks, our surgical approach improves instruction hierarchy compliance (e.g., +5.60% with AutoGen on MedQA) without full-model finetuning.
 - Introduction Large Language Model (LLM)-based multi-agent systems (MAS) have rapidly advanced collaborative reasoning, tool use, and division of labor [1, 2, 3].
@@ -78,7 +64,21 @@ Framework for Reliable LLM Multi-Agent | 1. Introduction | 3. Methodology | 4. E
 - We reveal a fundamental gap between macro-level MAS metrics and micro-level role adherence under hierarchical instruction conflicts, and formalize it as a measurable, localizable, and repairable problem.
 - We develop a method that restricts updates to the localized focal layers and reweights token-level learning by attentional contribution in a token-guided DPO-style objective (SAIL), improving instruction hierarchy compliance while preserving broad capability.
 
-=== ABLATION (9 sentences, first 12) ===
+=== BASELINE (first 12 of 13 sentences) ===
+- While instruction fol- lowing has been widely studied for single-agent LLMs, de- ployment of MAS in reliability-critical settings is hindered by a distinct bottleneck: maintaining micro-level adherence to role- and system-level instructions across interacting agents and turns under hierarchical conflicts [4].
+- (a,b) SAIL strengthens MAS baselines under LLaMA3.1-8B while updating only focal layers; (c,d) instruction adherence and overall MAS performance are positively correlated, and CRAS validates this relation as a contextual adherence signal.
+- First, we benchmark SAIL against chosen baselines to assess its overall performance.
+- Baseline We adopt two instruction-tuned models as base architectures: LLaMA3.1-8B-Instruct and Qwen2.5- 7B-Instruct.
+- Notably, SelfConsistency integrated with SAIL—which had mixed results on LLaMA—now consistently outperforms its baseline across all metrics.
+- As shown in Figure 5, our method achieves a steady accuracy uplift over the baseline throughout the fine-tuning trajectory.
+- To test this, we compared our SAIL baseline rate of 1e-5 against a lower rate of 1e-6.
+- Multi-agent debate and population-based sampling further indicate that structured argumentation and self-consistency strengthen factuality, robustness, and solution diversity [16, 17].
+- Reasoning-oriented prompting (e.g., chain-of-thought) boosts compositional control but does not directly enforce hierarchical instruction compliance [28].
+- Self-consistency improves chain-of-thought reasoning in language models.
+- Finetuned language models are zero-shot learners.
+- Multitask prompted training enables zero-shot task generalization.
+
+=== ABLATION (9 sentences) ===
 - Second, we perform ablation studies on the core modules to examine their individual effectiveness and recognize why our approach works.
 - Effectiveness Validating the Necessity of Meaningful Token-Level Rewards We conduct ablation studies to validate the effectiveness of our token-level reward mechanism.
 - The results demonstrate that our focal-layers based tuning synergizes best with a modest rank, achieving optimal performance without the need for higher-rank.
@@ -89,7 +89,7 @@ Framework for Reliable LLM Multi-Agent | 1. Introduction | 3. Methodology | 4. E
 - (b) Loss comparison for reward mechanism ablation.
 - (a) Ablation on the layer targeting strategy.
 
-=== COST (22 sentences, first 12) ===
+=== COST (first 12 of 22 sentences) ===
 - SAIL eschews full-model finetuning by restricting preference optimization to these layers and weighting token-level updates by each token’s focal-head attentional contribution, thereby concentrating learning precisely where arbitration occurs while leaving non-focal parameters untouched.
 - We instantiate a token-guided DPO objective that incorporates these weights [8].
 - We develop a method that restricts updates to the localized focal layers and reweights token-level learning by attentional contribution in a token-guided DPO-style objective (SAIL), improving instruction hierarchy compliance while preserving broad capability.
