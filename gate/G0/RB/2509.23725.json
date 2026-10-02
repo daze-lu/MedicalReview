@@ -1,0 +1,401 @@
+{
+  "study_key": "2509.23725",
+  "title": "MedLA: A Logic-Driven Multi-Agent Framework for Complex Medical Reasoning with Large Language Models",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Text-only MCQ evaluation. Exam-type MCQ sets: MedQA-US (1,273, A-D) and MMLU-Med (1,089, A-D), both via MIRAGE, plus MedXpertQA (random 60 items). Non-exam sets: BioASQ-Y/N and MedDDx (knowledge-graph-derived differential-diagnosis MCQ). MedLA runs are original. Most comparator numbers in Tables 1-2 are copied from Su et al. 2025a."
+  },
+  "mas_arms": [
+    {
+      "name": "MedLA (proposed)",
+      "is_proposed": true,
+      "n_agents": "NR",
+      "n_rounds": "multi-round; discussion repeats until all M-Agents have shared their trees, with theoretical termination at a no-correction fixed point (App. Property 2); max rounds NR",
+      "calls_per_question_reported": "17 (ambiguous unit: 'medLA performs stepwise inference through 17 subagents', Time Consumption Analysis)",
+      "calls_per_question_derivable": "no: P-Agent (two premise templates) + D-Agent (recursive decomposition, depth NR) + N_M M-Agents x (1 tree-generation call each, 'in one LLM call') + C-Agent credibility call(s) per tree + N_M revision calls per discussion round + final merge/decision; N_M and number of rounds are not reported",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "discussion",
+        "critique/review",
+        "other: exchange of syllogistic logic trees between M-Agents; peer-feedback revision focused on low-credibility nodes (revision prompt); rebuttal of other agents' logic allowed"
+      ],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "generic functional roles (e.g. critic, planner)",
+      "heterogeneous_models": false,
+      "aggregation": "synthesis",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": true,
+      "rag": {
+        "used": false,
+        "source": "none in experiments (Results/Conclusion/Table 5 state no external retrieval); note Eq. 2 wording 'retrieve relevant rules from medical knowledge bases' and Fig. 4 caption 'retrieved documents' are inconsistent with this"
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "syllogism-based logic tree per agent (major premise, minor premise, conclusion nodes with directed edges)",
+        "P-Agent extracts general-rule major premises and patient-fact minor premises",
+        "D-Agent recursive question decomposition with option-elimination strategy (for MCQ) or hypothesis generation (open-ended)",
+        "C-Agent node-level credibility labels (High/Medium/Low); low nodes flagged for discussion, medium/high nodes locked",
+        "multiple M-Agents run in parallel to build independent trees",
+        "final decision by merging local trees and traversing the merged tree"
+      ]
+    },
+    {
+      "name": "DyLAN (comparator; results taken from Su et al. 2025a)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: architecture not described in this paper",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "other: not described; grouped by the authors under 'multi-agent voting systems [that] aggregate LLM outputs without explicit logic trees'"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "MedAgents (comparator; results taken from Su et al. 2025a)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: architecture only sketched in this paper",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "discussion",
+        "other: described here as fixed specialist roles whose conclusions are aggregated (Fig. 1a-Left; related work)"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": "unclear",
+      "aggregation": "other: 'aggregate their conclusions' (mechanism not specified here)",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "MDAgents (comparator; results taken from Su et al. 2025a)",
+      "is_proposed": false,
+      "n_agents": "dynamic",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: architecture only sketched in this paper",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "hierarchical aggregation",
+        "other: 'hierarchical coordination framework' that structures collaboration by task complexity (related work)"
+      ],
+      "topology": "dynamic",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Majority Voting MV-LLaMA3.1(8B) (Tables 1-2 / 9-10; results taken from Su et al. 2025a)",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "NR"
+    },
+    {
+      "name": "MV row of step-wise ablation (Table 4): naive majority-vote ensemble keeping only the common LLaMA 3.1-8B backbone and the same agent prompts (run by authors, 3 seeds)",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "NR"
+    },
+    {
+      "name": "RAG methods: Self-RAG (7B, 13B), KG-Rank (13B), MedRAG (70B) (results taken from Su et al. 2025a)",
+      "type": "single_agent_rag",
+      "k_or_samples": "1"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "LLaMA-3.1-8B [MedLA main backbone; also plain, CoT and MV baselines; base vs instruct variant not stated]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA-3.1-70B [MedLA backbone in scale analysis on MedDDx-Expert, Fig. 3-right; also the compared base model there]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "70B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-R1 [MedLA backbone and single-model baseline on MedXpertQA-60, Table 3; called a 'commercial LLM'; access mode not stated]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "NR",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-V3 [MedLA backbone and single-model baseline on MedXpertQA-60, Table 3; called a 'commercial LLM'; access mode not stated]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "NR",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA2-7B [baseline only, plain and CoT]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA2-13B [baseline only, plain and CoT]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Mistral-7B [baseline only, plain and CoT]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedAlpaca-7B [baseline only, plain and CoT]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "PMC-LLaMA-7B [baseline only, plain and CoT]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA3-8B [baseline only, plain and CoT]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Llama3-OpenBioLLM-8B ('LLaMA3-OB') [baseline only, plain and CoT]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Self-RAG 7B and 13B [RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B; 13B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "KG-Rank (13B) [RAG baseline only; underlying LLM not named]",
+      "checkpoint_stated": false,
+      "open_weights": "unclear",
+      "params_stated": "13B",
+      "moe": "unclear",
+      "medical_finetuned": "unclear",
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedRAG (70B) [RAG baseline only; underlying LLM not named]",
+      "checkpoint_stated": false,
+      "open_weights": "unclear",
+      "params_stated": "70B",
+      "moe": "unclear",
+      "medical_finetuned": "unclear",
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA-US",
+      "version_or_language": "English, USMLE-style, 4-option (A/B/C/D); MIRAGE version (Xiong et al. 2024)",
+      "split": "NR (MIRAGE set)",
+      "subset": "",
+      "n_items": "1273",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MMLU-Med",
+      "version_or_language": "English, 4-option (A/B/C/D); MIRAGE version",
+      "split": "NR (MIRAGE set)",
+      "subset": "medical subset of MMLU as packaged in MIRAGE",
+      "n_items": "1089",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "BioASQ-Y/N",
+      "version_or_language": "English, yes/no; MIRAGE version",
+      "split": "NR (MIRAGE set)",
+      "subset": "",
+      "n_items": "618",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedDDx-Basic",
+      "version_or_language": "English, 4-option differential-diagnosis MCQ derived from STaRK-Prime (Su et al. 2025a protocol); distractors are the 3 most semantically similar entities",
+      "split": "test (built from STaRK-Prime testing set)",
+      "subset": "Basic tier (answer-distractor similarity std > 0.04)",
+      "n_items": "245",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedDDx-Intermediate",
+      "version_or_language": "as MedDDx-Basic",
+      "split": "test (built from STaRK-Prime testing set)",
+      "subset": "Intermediate tier (std 0.02-0.04)",
+      "n_items": "1041",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedDDx-Expert",
+      "version_or_language": "as MedDDx-Basic",
+      "split": "test (built from STaRK-Prime testing set)",
+      "subset": "Expert tier (std 0-0.02)",
+      "n_items": "483",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedXpertQA",
+      "version_or_language": "English, multi-option (A/B/C/D/...); board-exam-derived; Text vs MM subset not stated",
+      "split": "NR",
+      "subset": "random samples",
+      "n_items": "60",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "CoT",
+      "same backbone",
+      "different backbone",
+      "RAG single agent",
+      "other: plain base LLMs (prompting details not described)",
+      "other: graph/KG-based methods QAGNN, JointLK, DRAGON"
+    ],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "mixed"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: revision loop",
+      "mechanism component: Credibility Agent",
+      "mechanism component: logic-tree scaffold (fallback to plain CoT)",
+      "other: reduction to majority-vote ensemble with same backbone and prompts (Table 4 last row)",
+      "backbone scale (LLaMA-3.1 8B vs 70B on MedDDx-Expert, Fig. 3-right)",
+      "other: backbone family (DeepSeek-R1, DeepSeek-V3 on MedXpertQA-60, Table 3)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": true,
+    "per_item_results_available": false,
+    "difficulty_source": "dataset label"
+  },
+  "uncertainty": {
+    "repeated_runs": "3",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Architecture (Methods; Fig. 2): Phase A has the P-Agent extract premises and the D-Agent decompose the question. Phase B has N_M M-Agents generate syllogistic trees in parallel; the C-Agent labels node credibility; agents exchange trees and revise flagged nodes over multiple rounds. Phase C merges the trees into the final answer. N_M and the maximum number of rounds are never given. The only count is 'stepwise inference through 17 subagents' (Time Consumption Analysis). Appendix prompt text does not fully match the main-text agent descriptions: the D-Agent prompt is an option-elimination prompt followed by a rebuttal prompt; the M-Agent system prompt is a 'medical logic checker' producing TSV; the revision prompt proRev is not printed. All agents share one backbone (Table 4 caption: 'common backbone (LLaMA 3.1-8B)'). Retrieval statements conflict: Eq. 2 and the Fig. 4 caption mention retrieval, and the difficulty analysis says the 'retriever' is controlled. Results, Conclusion and Table 5 state MedLA uses no external retrieval, and App. 'Input Standardization' says none is provided except for RAG baselines. rag is therefore coded false. Baseline provenance: Tables 1-2 (duplicated as Tables 9-10 with extra LLaMA2 and OpenBioLLM rows) state 'results of the baselines are taken from (Su et al. 2025a)'. For DeepSeek (Table 3) the text says both that all baselines were implemented on the same commercial model and that baseline results were referenced from Su et al. 2025a. The ablation (Table 4) is run by the authors. MedDDx is described both as constructed by Su et al. 2025a and as constructed 'following the protocol of (Su et al. 2025a)', so item identity with the cited baselines is unclear. Comparator MAS arms (DyLAN, MedAgents, MDAgents) are coded only from this paper's brief descriptions; their backbones are not stated. The ablation is 'step-wise' and cumulative (-Revision loop, then -Credibility, then -LogicTree = CoT only), so each step removes one more component. Uncertainty: 3 independent runs with shuffled order and reset sampling state, seeds fixed; mean +/- std reported for MedLA and baselines. Decoding temperature/top-p are 'fixed' but values not given. Cost: Table 5 reports wall-clock latency on BioASQ-Y/N split into fine-tuning, retrieval, graph-building and inference time for MV, MedAgents, KG-RAG, KGAREVION and MedLA; no tokens or USD. The appendix text mentions PubMedQA* among the QA datasets, but no PubMedQA results appear. vLLM v0.7.2 on A100-80GB. Code at github.com/alexander2618/MedLA; prompts in the appendix. Model properties not stated in the paper (open weights, MoE) are coded from the named model's public identity."
+}

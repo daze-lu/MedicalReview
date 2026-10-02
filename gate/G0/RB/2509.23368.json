@@ -1,0 +1,152 @@
+{
+  "study_key": "2509.23368",
+  "title": "MedCritical: Enhancing Medical Reasoning in Small Language Models via Self-Collaborative Correction",
+  "coder": "RB",
+  "paper_type": "other",
+  "eligible_signals": {
+    "llm_mas": false,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Two-stage training method (teacher-distilled long-CoT SFT, then 'self-collaborative' DPO) for a single 7B student model. 'Self-collaboration' and 'play against itself' refer to training-time construction of preference pairs from the student's own sampled answers, labelled correct/incorrect by a teacher LLM acting as judge. At inference a single fine-tuned model answers; there is no multi-agent interaction, so no MAS arm is coded. The benchmark is CMExam (medical exam dataset). The paper does not describe its language, question format or option count, and the case-study example is phrased open-ended, so MCQ status rests on the dataset's identity."
+  },
+  "mas_arms": [],
+  "control_arms": [],
+  "backbones": [
+    {
+      "model": "MedCritical-7B [proposed model: Qwen2.5-7B-Instruct after TemplateSFT + self-collaborative DPO by the authors; trained to emit <think> long-CoT traces distilled from QwQ-32B]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct [student base model; also 'Student' baseline in Table 2]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "QwQ-32B [teacher: generates long CoT for SFT data and gives binary correct/incorrect judgments for DPO pairs; also 'Teacher' baseline in Table 2]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "32B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "Taiyi (base Qwen-7B) [baseline only, Table 1]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B (base model listed as Qwen-7B)",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Huatuo-o1-7B (base Qwen2.5-7B) [baseline only, Table 1]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-7B (base Qwen2.5-Math-7B) [baseline only, Table 1]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "Lingshu-7B (base Qwen2.5-VL-7B-Instruct) [baseline only, Table 1]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": "unclear",
+      "api_date_stated": false
+    },
+    {
+      "model": "Baichuan2-7B-Chat (base Baichuan2-7B-Base) [baseline only, Table 1]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Apollo2-7B (base Qwen2-7B) [baseline only, Table 1]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "CMExam",
+      "version_or_language": "CMExam from github.com/williamliujl/CMExam (paper states 68,000 original samples); language and question/option format not described in the paper",
+      "split": "author-defined: 3,000 training items (used for SFT/DPO) + 10,887 test items from 13,887 filtered 'eligible' samples; results reported separately on TRAIN, TEST and total",
+      "subset": "13,887 'eligible' samples (filter criterion not described)",
+      "n_items": "10887 (test); 13887 (total including training items)",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "same backbone",
+      "different backbone",
+      "other: training-variant arms of the same student (RawSFT, ThoughtSFT, TemplateSFT, ThoughtDPO, AnswerDPO, ExpandDPO, SelfDPO)"
+    ],
+    "same_checkpoint_as_mas": "n/a (no MAS arm)",
+    "same_benchmark_split_and_items_as_mas": "n/a (no MAS arm); all models are reported on the same author-defined train/test/total sets",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "other: SFT data type (teacher answers only vs teacher CoT vs long-CoT template with example)",
+      "other: DPO pair source (teacher-corrected answers, teacher given correct answer, 3 teacher answers per error, or the student's own 4 sampled answers judged correct/incorrect)",
+      "other: SFT base underlying self-DPO (ThoughtSFT for SelfDPO vs TemplateSFT for MedCritical)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Not an LLM-MAS study: the teacher-judge-student arrangement is used only to build training data (Sec 3, Fig. 1, Alg. 1), and the evaluated system is one fine-tuned 7B model. Training-time structure: the teacher (QwQ-32B) writes long-CoT solutions using a template whose prompt embeds the reference answer (Sec 3.2 text box). The SFT student then samples n answers per question (Sec 4.1: four), the teacher labels each correct/incorrect via prompt PC (outputs 1 or 2), and the resulting pairs are used for DPO (Sec 3.3, Eq. L_DPO-self). Sec 3.3 and Alg. 1 call the DPO rollout set 'Dtest' ('sampled test dataset'), while Sec 4.1 says the 3,000 training items were used for 'fine-tuning and optimization' and 10,887 for evaluation, so overlap between DPO rollout questions and evaluation items is unclear. Results tables (Table 1, external 7B models; Table 2, 10 training variants including Student and Teacher) have TRAIN / TEST / total columns, i.e. the training items are also scored. Fig. 1 shows an 'LLM as Judge' producing 'scores' at a 'result verification' step, but the text does not describe how answers are scored at evaluation. The only statement on inference settings is 'same parameter settings and prompting methods for each model'. Baseline numbers are coded 'run' by inference, because they are reported on the authors' own split. External baselines are only named with their base models; the paper does not describe their medical or reasoning specialisation, so those properties are coded from each named model's public identity (Taiyi, Huatuo-o1-7B, Lingshu-7B and Apollo2-7B are medical models; Lingshu-7B reasoning status left unclear). There are no repeated runs, variance, significance tests or cost measurements; cost and efficiency are argued qualitatively only. Code and data are released at github.com/destinybird/SP-Huatuo ('All content mentioned is open-sourced'), and the long-CoT template prompt is printed in the paper."
+}

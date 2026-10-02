@@ -1,0 +1,187 @@
+{
+  "study_key": "2510.14353",
+  "title": "CURE: Confidence-driven Unified Reasoning Ensemble Framework for Medical Question Answering",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 2.3 (Pipeline Workflow; Fig. 1): on 'Not Sure' items two helper LLMs answer independently and their chosen options are passed to the primary LLM, which adjudicates with a CoT prompt (App. A.2) before the final answer; Sec 2.1: MedQA (USMLE-style board exams) and MedMCQA (AIIMS/NEET PG, 4-option) are text exam MCQ; Sec 3.2-3.3 and Table 2 are the authors' own runs"
+  },
+  "arms": [
+    {
+      "name": "CURE (proposed): primary Qwen3-30B-A3B-Instruct with confidence-gated escalation to helpers Phi-4 14B and Gemma 12B, primary adjudicates",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 3,
+      "n_expert_agents": 2,
+      "n_rounds": "1",
+      "calls_per_question": {
+        "source": "derived",
+        "typical": null,
+        "min": 2,
+        "max": 4,
+        "formula": "'Sure' path: 1 confidence-check call + 1 direct primary answer = 2; 'Not Sure' path: 1 confidence-check call + 2 helper zero-shot answers + 1 primary CoT adjudication = 4; expected = 2 + 2 x share of items routed 'Not Sure' (share given approximately in the Discussion; not recorded here)",
+        "evidence": "Sec 2.3 Confidence Detection Module and Adaptive Answer Generation; App. A.1-A.2; Discussion (routing share)"
+      },
+      "flags": {
+        "m_debate": false,
+        "m_hier": true,
+        "m_parallel": true,
+        "m_topology": "star",
+        "m_context": "answer_only",
+        "m_rag": false,
+        "m_rag_source": "none",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": true,
+        "m_role_type": "generic",
+        "m_hetero": true,
+        "m_finetuned": false,
+        "m_agg": "judge",
+        "m_confidence": true,
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": false,
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": [
+        "confidence_gated_escalation",
+        "self_assessed_confidence_gate",
+        "per_option_confidence_scores",
+        "helpers_selected_for_corpus_diversity"
+      ]
+    },
+    {
+      "name": "LLM-MedQA (Li et al. 2025; reference annotation 'Llama3.1 Multi-Agent'; Table 1 literature value)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "architecture not described in this paper", "evidence": "Table 1 row and Reference column; reference list entry Li et al. 2025"},
+      "flags": {
+        "m_debate": "unclear",
+        "m_hier": "unclear",
+        "m_parallel": "unclear",
+        "m_topology": "NR",
+        "m_context": "NR",
+        "m_rag": "unclear",
+        "m_rag_source": "NR",
+        "m_tool": "unclear",
+        "m_memory": "unclear",
+        "m_role": "unclear",
+        "m_role_type": "n/a",
+        "m_hetero": "unclear",
+        "m_finetuned": false,
+        "m_agg": "NR",
+        "m_confidence": "unclear",
+        "m_verify": "unclear",
+        "m_selfrefine": "unclear",
+        "m_abstain": "unclear",
+        "m_early_stop": "unclear",
+        "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Zero-shot Qwen3-30B-A3B (Table 2; authors' run)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 3.3; Table 2 row"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "CoT Qwen3-30B-A3B (Table 2; authors' run)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 3.3; Table 2 row"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Literature-reported LLMs and medical LLMs/frameworks (Table 1; cited, not run): Med-PaLM 2 (two rows), GPT-3.5, Med-Gemini, Vicuna-13B, OpenBioLLM-Llama3-70B, Me LLaMA, MedQA-CS, MEG-LLaMa-8B, MEG-Mistral-1B/3B, and rows named 'MedXpertQA' and 'MedAgentsBench'",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "literature values; configurations not described", "evidence": "Sec 3.1; Table 1 Reference column; reference-list annotations"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Literature-reported prompt-engineering techniques (Table 1; cited, not run): CoT Ensemble, Interactive CoT, Self-Reflective CoT, Explainable LLM",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "literature values; configurations not described", "evidence": "Sec 3.1; Table 1 Reference column; reference-list annotations"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Qwen3-30B-A3B-Instruct (reference: Qwen3-30B-A3B-Instruct-2507-FP8; thinking vs non-thinking mode not stated)", "closed": false, "active_params_b": 3.3, "total_params_b": 30.5, "moe": true, "reasoning_model": "unclear", "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Phi-4 14B", "closed": false, "active_params_b": 14, "total_params_b": 14, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "mas"},
+    {"model": "Gemma 12B (text 'Gemma 2 12B'; Fig. 1 legend 'Gemma3-12B')", "closed": false, "active_params_b": 12, "total_params_b": 12, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "mas"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "USMLE-style (Introduction); 'board examinations across multiple countries, including the USMLE' (Sec 2.1); region/language subset and option count not stated", "split": "NR", "sampling": "unspecified subsample", "n_items": 1000, "text_mcq": true, "evidence": "Sec 2.1; Sec 3.2 ('each with 1,000 samples'); Table 1-2 headers"},
+    {"benchmark": "MedMCQA", "variant": "AIIMS / NEET PG entrance exams, 4-option, English", "split": "NR", "sampling": "unspecified subsample", "n_items": 1000, "text_mcq": true, "evidence": "Sec 2.1; Sec 3.2; Table 1-2 headers"},
+    {"benchmark": "PubMedQA", "variant": "research-abstract QA with context; answer format stated as yes/no (Sec 2.1) and yes/no/maybe (Introduction)", "split": "NR", "sampling": "unspecified subsample", "n_items": 1000, "text_mcq": false, "evidence": "Sec 2.1; Sec 3.2 (whether the 1,000 items are a full labelled set is not stated); research QA, not exam items"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "mechanism:confidence_routing+multi_model_collaboration (removed jointly)",
+      "other:CoT_vs_zero_shot_prompting (single primary model)"
+    ],
+    "ofat": "no"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test": false
+  },
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "Table 2 (Sec 3.3): the authors ran zero-shot Qwen3-30B-A3B on the same primary checkpoint and the same benchmarks as the full framework. Sec 3.2 defines one 1,000-sample evaluation set per dataset and no other set is mentioned. Caveat: the subsample procedure is not described, and Sec 3.2 and Table 2 give non-identical values for the zero-shot condition without explanation. Table 1 literature rows do not qualify",
+      "P2": "Sec 2.3 and App. A.1-A.2 fix the call structure: 2 calls (Sure path) or 4 calls (Not-Sure path) per question",
+      "P3": "Sec 3.3; Table 2: full framework vs single-model zero-shot vs single-model CoT (routing and helper collaboration removed jointly)",
+      "P4": "No difficulty-stratified results (Sec 3); no per-item outputs or code released",
+      "P5": "No repeated runs, SD, CI or tests reported (Sec 3)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "n_mas_arms", "RA": "3", "RB": "2", "final": "2", "basis": "RB", "evidence": "Table 1 'MedAgentsBench' row: the reference-list annotation attributes its values to 'Thinking Models'. The Discussion's 'multi-agent frameworks' is the only MAS cue, and no agent interaction is described, so the row is coded in the cited literature control group. The MAS arms are CURE and LLM-MedQA (annotation 'Llama3.1 Multi-Agent')"},
+    {"indicator": "baseline_same_items", "RA": "yes", "RB": "unclear", "final": "yes", "basis": "RA", "evidence": "Sec 3.2 defines one 1,000-sample set per dataset, and Sec 3.3/Table 2 ablation variants are run by the authors on 'the three benchmark datasets'; no other item set is mentioned. Caveat for ARB: the sampling procedure is not described, and the zero-shot values differ between Sec 3.2 and Table 2 (values not recorded)"},
+    {"indicator": "ablation_factors", "RA": "mechanism|scale", "RB": "mechanism", "final": "mechanism", "basis": "RB", "evidence": "Table 2 varies routing/collaboration and prompting on one fixed primary backbone; no backbone size is varied. RA's 'scale' token is a parse artefact of the words 'same primary backbone' in its factor text"},
+    {"indicator": "G1_P1_core3", "RA": "true", "RB": "false", "final": "true", "basis": "RA", "evidence": "Follows from baseline_same_items = yes: the Table 2 zero-shot Qwen3-30B-A3B baseline shares checkpoint, benchmark/subset and the paper's single 1,000-sample evaluation set with CURE (Sec 3.2-3.3); see caveat"}
+  ],
+  "notes": "Workflow (Sec 2.3, Fig. 1): Module 1, Qwen3-30B-A3B-Instruct returns only 'Sure'/'Not Sure' (Prompt Template 1). 'Sure' items: the primary answers directly. 'Not Sure' items: Phi-4 14B and Gemma 12B answer zero-shot independently, and their chosen options go to the primary, which selects the final answer with a CoT prompt (Prompt Template 2). The helper prompts and the direct-answer prompt are not shown. Prompt Template 2 restricts the JSON answer to 'A' or 'B' with confidence scores for A-B, so it is ambiguous whether the choice is between the two agents' answers or among the option letters. The collaborative path is used only on low-confidence items, so the item-level agent count is 1 or 3; n_agents_total = 3 is the main configuration. Coding choices: m_hier true because the primary aggregates the helpers' outputs (rules section 2); the coders recorded this only as 'judge' interaction. m_early_stop false because the confidence gate is a routing rule, coded under ctl_adaptive and m_confidence. m_verify false because the primary's final adjudication is coded as m_agg = judge, not as a separate verification step. Correction to both coders: they listed no control arms. The authors' Table 2 zero-shot and CoT single-model variants and the cited Table 1 literature rows are coded as control arms (control_type other). Sec 3.2 and Figs. 2-3 give per-component contributions (PhiZeroShot, GemmaZeroShot, Agent) with undefined denominators; they are pipeline components, not coded as arms. Table 1 is a literature collage (Reference column; values annotated in the reference list): rows are not same-item comparisons, Med-PaLM 2 appears twice with different references, and two rows are named after benchmarks (MedXpertQA, MedAgentsBench). Models in literature-only rows are not listed as backbones. The LLM-MedQA backbone is only 'Llama3.1' (size NR). Model identity issues: 'Gemma 2 12B' in the text vs 'Gemma3-12B' in Fig. 1, one 'Qwen2.5' slip (Sec 2.2), and the Qwen3 thinking mode used is not stated (Sec 2.2 describes a hybrid thinking/non-thinking model; the reference is the Instruct-2507-FP8 checkpoint). Decoding settings, seeds, hardware and the subsample procedure are not reported. No code link; two prompts in App. A."
+}

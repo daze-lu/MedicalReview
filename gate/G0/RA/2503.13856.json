@@ -1,0 +1,148 @@
+{
+  "study_key": "2503.13856",
+  "title": "MDTeamGPT: A Self-Evolving LLM-based Multi-Agent Framework for Multi-Disciplinary Team Medical Consultation",
+  "coder": "RA",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposes MDTeamGPT (MDT consultation MAS with lead-physician summarization, residual discussion and self-built experience knowledge bases). Evaluated on MedQA (USMLE, 4/5 options) and PubMedQA test sets with gpt-4-turbo as main backbone, plus 6 other backbones in self-evolving/efficacy analyses. Comparator MAS: MedAgents, LLM Discussion. Whether all comparator numbers were run by the authors on the same items is unclear."
+  },
+  "mas_arms": [
+    {
+      "name": "MDTeamGPT (proposed)",
+      "is_proposed": true,
+      "n_agents": "dynamic: 2-7 specialist agents per case selected by a Primary Care Doctor agent from a pool of 8 specialist roles (Radiologist, Pathologist, Pharmacist mandatory per prompt; typically 3-5 on MedQA and ~5 on PubMedQA per App. B.2) + 4 auxiliary agents (Primary Care Doctor, Lead Physician, Chain-of-Thought Reviewer, Safety and Ethics Reviewer)",
+      "n_rounds": "until consensus (max 10); majority vote with random tie-break if no consensus",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: 1 triage call (Primary Care Doctor) + r rounds x (k specialist calls + 1 Lead Physician summary) + 1 Safety and Ethics Reviewer call, with r <= 10 and k = number of selected specialists; plus embedding retrieval (text-embedding-3-small, top-5 from the knowledge bases) from round 2 when conflicts arise or reflectively after round-1 consensus. Chain-of-Thought Reviewer calls (1 per case) occur during experience accumulation on training data, not per test question.",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "sequential pipeline",
+        "discussion",
+        "hierarchical aggregation",
+        "critique/review",
+        "other: majority-vote fallback (random tie-break) when no consensus by round 10"
+      ],
+      "topology": "star",
+      "context_shared": "summary",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "consensus",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": true, "source": "self-built experience knowledge bases: CorrectKB (summaries of correctly answered consultations) and ChainKB (error reflections) from 600 training-set consultations per dataset; vector DB with OpenAI text-embedding-3-small; cosine top-K=5"},
+      "tools": false,
+      "memory": true,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "case-adaptive specialist selection with variable team size by a triage agent using few-shot examples and stated reasons (not difficulty-based)",
+        "residual discussion structure: round 1 independent; round 2 sees the round-1 summary; from round 3 specialists see only the Lead Physician summaries of the previous two rounds (Historical Shared Pool)",
+        "Lead Physician categorizes each round's statements into Consistency / Conflict / Independence / Integration",
+        "self-evolving experience accumulation: Chain-of-Thought Reviewer stores correct cases (CorrectKB) and error reflections (ChainKB) after validating outcomes against ground truth on training sets",
+        "knowledge bases consulted from round 2 when conflicts arise, or reflectively after round-1 consensus",
+        "Safety and Ethics Reviewer filters harmful suggestions and outputs the final answer ID"
+      ]
+    },
+    {
+      "name": "MedAgents (Tang et al., 2023; comparator)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion", "other: consensus voting (per related-work description)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "consensus",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": "unclear",
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "described only in related work (2.1): 'assigns distinct doctor roles to each LLM-Agent and uses consensus voting'; grouped with methods that 'rely on static structures limited by zero-shot capabilities' (basis for rag/memory false)",
+        "Table 1 caption: all results obtained using gpt-4-turbo"
+      ]
+    },
+    {
+      "name": "LLM Discussion (Lu et al., 2024; comparator)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR (initiation, discussion and convergence phases)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion", "other: three-phase discussion (initiation, discussion, convergence)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "unclear (reference title mentions role-play)",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "described only in related work (2.3): divides conversations into initiation, discussion and convergence phases with iterative, divergent exchanges among multiple agents; originally a creativity-oriented framework",
+        "Table 1 caption: all results obtained using gpt-4-turbo"
+      ]
+    }
+  ],
+  "control_arms": [
+    {"name": "Medprompt (Nori et al., 2023; structure not described; text says it is 'evaluated solely on four-option scenarios')", "type": "other: Medprompt prompting method", "k_or_samples": "NR"},
+    {"name": "Multi-expert Prompting (Long et al., 2024; structure not described; cited among multi-agent 'role configuration' work, classification borderline)", "type": "single_llm_role_play", "k_or_samples": "NR"}
+  ],
+  "backbones": [
+    {"model": "gpt-4-turbo (main experiments; all agents)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "gpt-3.5-turbo (self-evolving and efficacy analyses)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "gpt-4o (self-evolving and efficacy analyses)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "LLaMA3-8B (self-evolving and efficacy analyses)", "checkpoint_stated": false, "open_weights": true, "params_stated": "8B", "moe": false, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "LLaMA3-70B (self-evolving and efficacy analyses)", "checkpoint_stated": false, "open_weights": true, "params_stated": "70B", "moe": false, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "glm-4-plus (self-evolving and efficacy analyses)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "deepseek-v3 (self-evolving and efficacy analyses)", "checkpoint_stated": false, "open_weights": true, "params_stated": "NR", "moe": true, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false}
+  ],
+  "benchmarks": [
+    {"name": "MedQA", "version_or_language": "USMLE-style, English, 'four or five possible answers' (examples shown with 5 options)", "split": "test", "subset": "", "n_items": "NR", "sampling": "NR", "seed_stated": false},
+    {"name": "PubMedQA", "version_or_language": "research-abstract questions, yes/no/maybe, English", "split": "test", "subset": "", "n_items": "NR", "sampling": "NR", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "CoT", "same backbone", "other: ReAct-style prompt (Thought / Action (Selection) / Observation (Reflection); no tools)", "other: Medprompt", "other: Multi-expert Prompting"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "unclear"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: residual discussion mode (on/off)",
+      "mechanism component: Lead Physician summarization (on/off)",
+      "mechanism component: CorrectKB (on/off)",
+      "mechanism component: ChainKB (on/off)",
+      "other: amount of accumulated experience (number of consultation cases stored in the knowledge bases; self-evolving curves, Fig. 4)",
+      "other: knowledge-base source dataset (cross-dataset transfer MedQA <-> PubMedQA; Table 3)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {"stratified_results": false, "per_item_results_available": false, "difficulty_source": "NR"},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test_reported": false},
+  "availability": {"code": true, "prompts": true, "predictions": false},
+  "notes": "Metrics: accuracy and F1 (Table 1). Table 2 ablation: 7 module configurations of 4 modules with gpt-4-turbo (each configuration adds one module to a reference configuration; base = joint discussion without strategy, terminating on consensus or max rounds). Knowledge bases built from 600 training-set consultations per dataset (outcomes validated against training labels); test-time knowledge bases contain training experiences only (4.1). Table 1 caption states all results obtained using gpt-4-turbo, but 4.2 says Medprompt 'is evaluated solely on four-option scenarios', so whether comparator numbers were run on the same items or taken from the original papers is unclear. Backbone varied across 7 LLMs for self-evolving and efficacy analyses (Figs. 4-5), each compared with its own single-agent baseline (not framed as ablation). Human evaluation: 5 volunteers with clinical-medicine degrees, 10 random questions (5 MedQA + 5 PubMedQA), 10-dimension questionnaire (App. B.3). Temperature 0.7 (App. B.3). Test-set sizes and whether full test sets were used not stated. Prompt templates in Appendix A are described as simplified and shown for some roles only. Internal inconsistencies: text says 'seven specialist roles' but lists eight; prompt makes Radiologist, Pathologist and Pharmacist mandatory, yet App. B.2 reports cases with only 2 specialists; Algorithm 1 as written always runs round 2, while the text and Algorithm 2 allow consensus after round 1. No repeated runs or dispersion measures. Code on project page (kaichennj.github.io/MDTeamGPT)."
+}

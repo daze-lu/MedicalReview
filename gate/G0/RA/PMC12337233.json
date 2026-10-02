@@ -1,0 +1,205 @@
+{
+  "study_key": "PMC12337233",
+  "title": "Large Language Model Synergy for Ensemble Learning in Medical Question Answering: Design and Evaluation Study",
+  "coder": "RA",
+  "paper_type": "method (proposes a multi-LLM ensemble, LLM-Synergy; not an interacting MAS - see eligible_signals)",
+  "eligible_signals": {
+    "llm_mas": false,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Base LLMs answer each question independently; the final answer is a learned weighted majority vote (global weights, or per question-cluster weights). There is no information exchange between models before the final answer, so IN1 (>=2 agents with explicit information exchange) is not met as described; the authors frame the work as ensemble learning, not multi-agent. MedMCQA and MedQA-USMLE are exam-style MCQ; PubMedQA is yes/no/maybe research-abstract QA."
+  },
+  "mas_arms": [
+    {
+      "name": "LLM-Synergy: Boosting-based Weighted Majority Vote Ensemble (proposed; multi-LLM ensemble)",
+      "is_proposed": true,
+      "n_agents": "4 (inferred: the four individual LLMs reported alongside the ensembles in Table 3; membership not listed explicitly)",
+      "n_rounds": "1 (single independent answer per model; no interaction)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: M base LLMs x 1 call each (M = 4 inferred) per test question; weight learning needs additional calls on the training split",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other (parallel independent models; no inter-model communication)",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "vote",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "AdaBoost-style learned per-model vote weights (equal initialisation; iterative reweighting until the accuracy change falls below a threshold) fitted on an 80/20 stratified train/validation split (seed 42)"
+      ]
+    },
+    {
+      "name": "LLM-Synergy: Cluster-based Dynamic Model Selection (proposed; multi-LLM ensemble)",
+      "is_proposed": true,
+      "n_agents": "4 (inferred, as for the Boosting-based ensemble)",
+      "n_rounds": "1 (single independent answer per model; no interaction)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: M base LLMs x 1 call each (M = 4 inferred) + 1 Clinical-BERT encoding and cluster assignment per test question",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other (parallel independent models; no inter-model communication)",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "vote",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "question-context embedding with Clinical-BERT (mean-pooled, 768-d) + KMeans clustering; K chosen by silhouette coefficient and elbow method and tuned on the validation set",
+        "boosting-based vote weights learned separately within each cluster (context-dependent model weighting; not difficulty-based)"
+      ]
+    }
+  ],
+  "control_arms": [],
+  "backbones": [
+    {
+      "model": "Llama2-13B (ensemble member)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B per model name (Table 1 lists 20 billion)",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Vicuna-13B (ensemble member)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedAlpaca-13B (ensemble member)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedLlama-13B (ensemble member)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "PMC-Llama-13B (preliminary 200-item benchmark only)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4 (preliminary 200-item benchmark only)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "1.76 trillion (as stated in Table 1)",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-3.5-turbo (preliminary 200-item benchmark only)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "20 billion (as stated in Table 1)",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedMCQA",
+      "version_or_language": "English; AIIMS / NEET-PG entrance-exam MCQ; 4 options (A-D)",
+      "split": "test (as labelled by the authors)",
+      "subset": "",
+      "n_items": "4183",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "English; yes/no/maybe questions from PubMed abstracts; 'QA process without reasoning' (no explanation generated)",
+      "split": "test (as labelled by the authors)",
+      "subset": "PQA subset(s) making up the test set NR",
+      "n_items": "11269",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedQA-USMLE",
+      "version_or_language": "English portion only; 5 options (A-E) per the authors",
+      "split": "test",
+      "subset": "",
+      "n_items": "1272",
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "zero-shot",
+      "same backbone",
+      "different backbone",
+      "other: random-guess predictor"
+    ],
+    "same_checkpoint_as_mas": "mixed (Table 3 single-model rows are the ensemble members; GPT-4, GPT-3.5-turbo and PMC-Llama-13B appear only in the Table 2 preliminary benchmark)",
+    "same_benchmark_split_and_items_as_mas": "yes (Table 3 single-model baselines use the same test sets); the Table 2 preliminary benchmark used random 200-item samples per dataset (seed and source split NR)",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: question-cluster-specific weighting (Cluster-based Dynamic Model Selection = Boosting-based Weighted Majority Vote + clustering step); implicit contrast between the two proposed methods, not labelled as an ablation"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": false,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Title taken from the PubMed record. Ensemble members are not listed explicitly: Table 3 (test sets) reports Llama2-13B, MedLlama-13B, MedAlpaca-13B and Vicuna-13B together with both ensembles, and the Discussion's 'base models' refer to these four (Figure 4, component weights, is not readable in the text). A preliminary benchmark (Table 2) ran GPT-4, GPT-3.5-turbo, Llama2-13B, Vicuna-13B, MedAlpaca-13B, PMC-Llama-13B and a random-guess predictor on 200 randomly drawn QA pairs per dataset. Zero-shot prompting; temperature 0.1, other decoding parameters default; prompt examples in Multimedia Appendices 1-3. Final KMeans K: 9 (MedMCQA), 12 (PubMedQA), 5 (MedQA-USMLE). Cost reported only as big-O complexity formulas and per-question latency on a single A100 GPU (no call, token or USD counts). No unweighted majority-vote, self-consistency or other ensemble control (authors list the lack of comparisons with alternative ensemble strategies as a limitation). No repeated runs or significance tests. Test-set sizes are as stated by the authors (e.g., PubMedQA test set described as 11,269 pairs); the source split for the 80/20 weight-learning data is not specified. No code or data availability statement in the full-text file."
+}

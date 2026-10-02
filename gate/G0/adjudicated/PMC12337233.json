@@ -1,0 +1,150 @@
+{
+  "study_key": "PMC12337233",
+  "title": "Large Language Model Synergy for Ensemble Learning in Medical Question Answering: Design and Evaluation Study",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": false,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "LLM-Synergy: base LLMs answer each question independently and a learned weighted majority vote (global weights, or per question-cluster weights) produces the answer; no information exchange between models (Methods Part 1 Steps 1-5; Part 2 Steps 1-6) -> non-interacting ensemble = control under rules §1; the paper frames it as ensemble learning and never uses 'agent'. Exam MCQ: MedMCQA and MedQA-USMLE (English); PubMedQA also used (Methods 'Dataset')."
+  },
+  "arms": [
+    {
+      "name": "LLM-Synergy method 1 (proposed): Boosting-based Weighted Majority Vote Ensemble (AdaBoost-style per-model weights learned on an 80/20 stratified train/validation split)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "4 (inferred: Table 3 lists four member LLMs next to the ensembles; membership not stated explicitly)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 4, "min": null, "max": null, "formula": "M member-LLM calls per test question (M = 4 inferred); weights learned offline", "evidence": "Methods Part 1; 'Computational Cost' (O(N x M x C_LLM)); Table 3 rows"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": ["learned_vote_weights_boosting"]
+    },
+    {
+      "name": "LLM-Synergy method 2 (proposed): Cluster-based Dynamic Model Selection (Clinical-BERT question embeddings + KMeans; boosting weights learned per cluster)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "4 (inferred, as method 1)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 4, "min": null, "max": null, "formula": "M member-LLM calls (M = 4 inferred) + 1 Clinical-BERT encoding and cluster assignment (not an LLM generation call)", "evidence": "Methods Part 2 Steps 2-5; 'Computational Cost'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": true
+      },
+      "other_mechanisms": ["learned_vote_weights_boosting", "question_clustering_cluster_specific_weights"]
+    },
+    {
+      "name": "Single LLM zero-shot on the test sets (Table 3): Llama2-13B, MedLlama-13B, MedAlpaca-13B, Vicuna-13B (= ensemble members)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Results; Table 3 rows; 'Computational Cost'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single LLM zero-shot, benchmark phase (Table 2; 200 random items per dataset): GPT-4, GPT-3.5-turbo, Llama2-13B, Vicuna-13B, MedAlpaca-13B, PMC-Llama-13B",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Overview' and 'LLM Benchmark on the 3 Medical QA Datasets'; Table 2 rows"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Random-guess predictor (non-LLM reference; Table 2)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "n/a",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 0, "min": null, "max": null, "formula": "no LLM call (uniform random option)", "evidence": "Table 1 'Random Guess' row; Table 2"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": "n/a", "m_rag_source": "", "m_tool": "n/a", "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Llama2-13B (chat vs base not stated; Table 1 lists an inconsistent parameter figure)", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "public", "used_in": "baseline"},
+    {"model": "Vicuna-13B", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "MedAlpaca-13B (third-party medical fine-tune)", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "MedLlama-13B (LLaMA-13B with medical-corpus continued pretraining)", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "PMC-Llama-13B (benchmark phase only)", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "GPT-4 (benchmark phase only; version NR)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "baseline"},
+    {"model": "GPT-3.5-turbo (benchmark phase only; version NR)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "baseline"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedMCQA", "variant": "EN, 4-option (A-D); AIIMS / NEET-PG mock and past exams", "split": "test (authors' label; 4,183 items - equals the size of the public MedMCQA dev set, flagged for EG harmonisation)", "sampling": "full", "n_items": 4183, "text_mcq": true, "evidence": "Methods 'Dataset'; 'Evaluation' (test-set sizes)"},
+    {"benchmark": "MedQA", "variant": "USMLE, EN part only, 5-option (A-E)", "split": "test", "sampling": "full", "n_items": 1272, "text_mcq": true, "evidence": "Methods 'Dataset'; 'Evaluation' ('1272 QA pairs'; one item fewer than the usual 1,273-item test split, not explained)"},
+    {"benchmark": "PubMedQA", "variant": "yes/no/maybe research-abstract QA, 'QA process without reasoning'; source subset (PQA-L/U/A) NR", "split": "test (authors' label)", "sampling": "unspecified subsample", "n_items": 11269, "text_mcq": false, "evidence": "Methods 'Dataset'; 'Evaluation' ('derived from the subsets'; construction not described)"},
+    {"benchmark": "MedMCQA", "variant": "benchmark phase, single models only", "split": "NR", "sampling": "unspecified subsample", "n_items": 200, "text_mcq": true, "evidence": "Methods 'Overview' ('randomly drawing 200 QA pairs'); Table 2"},
+    {"benchmark": "MedQA", "variant": "USMLE EN, benchmark phase, single models only", "split": "NR", "sampling": "unspecified subsample", "n_items": 200, "text_mcq": true, "evidence": "Methods 'Overview'; Table 2"},
+    {"benchmark": "PubMedQA", "variant": "benchmark phase, single models only", "split": "NR", "sampling": "unspecified subsample", "n_items": 200, "text_mcq": false, "evidence": "Methods 'Overview'; Table 2"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["mechanism:question_clustering_with_cluster_specific_weights (method 2 = method 1 + clustering; both reported in Table 3)"],
+    "ofat": "yes"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": false},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test": false},
+  "g1": {
+    "P1": false,
+    "P2": false,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "No MAS arm (rules §1): the proposed ensembles are non-interacting controls, so no single-agent baseline can match a MAS arm (Methods Parts 1-2)",
+      "P2": "No MAS arm; only the control ensembles' calls are derivable (M x 1, 'Computational Cost')",
+      "P3": "Method 2 adds question clustering with cluster-specific weights to method 1 and both are reported (Methods Part 2 'extensive version of the first one'; Table 3) - see notes on P3 reading",
+      "P4": "No difficulty strata; no per-item outputs or data/code release stated",
+      "P5": "No repeated runs, SD, CI or tests (Results; Table 3)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "elig_llm_mas", "RA": "false", "RB": "unclear", "final": "false", "basis": "RA", "evidence": "Independent answers + learned weighted vote, no inter-model exchange (Methods Parts 1-2); rules §1 row 2 assigns such systems to majority_vote_no_interaction controls irrespective of framing"},
+    {"indicator": "prop_agent_bin", "RA": "A2", "RB": "NR", "final": "n/a (no MAS arm; ensemble size k = 4 inferred, not stated)", "basis": "neither", "evidence": "Proposed arm is a control (rules §1); membership never stated explicitly, four member LLMs shown next to the ensembles in Table 3 and in the Discussion case study (Figure 5 text)"},
+    {"indicator": "baseline_same_ckpt", "RA": "mixed", "RB": "yes", "final": "yes", "basis": "RB", "evidence": "The single-model rows compared with the ensembles on the test sets are the ensemble members themselves (Table 3); GPT-4, GPT-3.5-turbo and PMC-Llama-13B appear only in the separate 200-item benchmark phase (Table 2), which has no ensemble comparison. No MAS arm exists, so this does not make P1 true"},
+    {"indicator": "ablation_present", "RA": "true", "RB": "false", "final": "true", "basis": "RA", "evidence": "Method 2 = method 1 + one component (question clustering with cluster-specific weights), both reported on the same test sets (Methods Part 2; Table 3); framing as two proposed variants does not change the operational definition in rules §4"},
+    {"indicator": "ablation_factors", "RA": "mechanism", "RB": "", "final": "mechanism", "basis": "RA", "evidence": "Component added: clustering + cluster-specific weights (Methods Part 2 Steps 2-5; Table 3)"},
+    {"indicator": "G1_P3_internal_ablation", "RA": "true", "RB": "false", "final": "true", "basis": "RA", "evidence": "Literal rules §4 P3 definition met (component added, results reported; Table 3); see notes for the MAS-only reading"}
+  ],
+  "notes": "Corrections to both coders: both coded the two LLM-Synergy ensembles as MAS arms and derived G1 P1 = true and P2 = true from them; under rules §1 they are non-interacting controls, so the paper has no MAS arm and P1/P2 are set false (P1 and P2 are defined relative to MAS arms in rules §4). If ARB were to treat the ensembles as MAS, P1 and P2 would revert to true (Table 3 members on the same test sets; M x 1 calls). Ensemble weights are learned with gold labels on an 80/20 stratified split (seed 42) of each dataset; the source split for this weight-learning data is not stated; test sets are described as distinct from training/validation data. Final KMeans K per dataset reported in Results. Zero-shot prompting, temperature 0.1, other decoding defaults; one example prompt per dataset in Multimedia Appendices 1-3. Clinical-BERT is only a question encoder (not an answering model), not listed as a backbone. Closed-model parameter counts printed in the paper's Table 1 are not used (rules §3.3); Llama2-13B size taken from the public model identity because Table 1 prints a figure inconsistent with the model name. Cost reported as big-O formulas and per-question latency; no token/USD counts. The authors list the lack of comparisons with alternative ensemble strategies as a limitation (no unweighted-vote or self-consistency control). No code/data availability statement. P3 reading: true under the literal rules §4 definition; false under a MAS-only reading (the varied system is a control)."
+}

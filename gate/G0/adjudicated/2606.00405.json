@@ -1,0 +1,309 @@
+{
+  "study_key": "2606.00405",
+  "title": "From Talking Words to Sharing Thoughts: Scalable Multi-LLM Aggregation via Structured Message Passing",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": "unclear",
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Proposed method = one forward pass per model, answer-letter logits fused by CPU-side belief propagation with 'zero inter-model communication' (Sec 1; Sec 3 'Inference Efficiency'; App. F) -> non-interacting multi-model ensemble = control under rules §1. Text-based MAS (Debate, Refine, ReConcile, MoA, Self-MoA, GoA-Max, GoA-Mean) appear only as comparators (Sec 5.1; Table 2 incl. MedMCQA column); the paper does not state whether their results were produced by the authors, and the configuration is 'adopted' from GoA [5] (Sec 5.1). MedMCQA validation-split sample is the only medical benchmark (Sec 5.1; App. E). The authors' own ensemble runs on MedMCQA are original experiments."
+  },
+  "arms": [
+    {
+      "name": "Relational Aggregation (proposed): logit-level factor-graph belief-propagation fusion over the 7-8B domain-model pool; non-interacting ensemble under rules §1",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "NR (6-model pool listed in Sec 5.1 vs '3 parallel API calls' in Sec 5.3 / Table 3 / Table 7)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a (one forward pass per model; BP iteration count NR; consensus regimes skip BP)",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 3,
+        "min": null,
+        "max": null,
+        "formula": "N forward passes, one per ensemble model (single output token); 0 LLM calls during BP refinement. N = 6 per the Sec 5.1 pool but 3 calls reported (internally inconsistent); calls not reported for MedMCQA",
+        "evidence": "Sec 1; Sec 3 'Inference Efficiency'; Sec 5.3; Table 3 header 'Calls' (MMLU-Pro, GPQA); Table 7 header '#API Calls' (MMLU); App. F"
+      },
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "other", "m_confidence": true, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": true
+      },
+      "other_mechanisms": ["logit_aggregation", "graph_message_passing", "epistemic_regime_routing", "asymmetric_damping_anchor", "domain_coset_weighting", "historical_reliability_weights"]
+    },
+    {
+      "name": "Majority (Initial Belief): majority vote over the pool's initial softmax beliefs (no BP)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "NR (pool size as above)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": null, "min": null, "max": null, "formula": "N forward passes (same passes as the proposed ensemble); N inconsistent (6 listed vs 3 calls reported)", "evidence": "Table 2 'Ours' block row; Table 4 row; Sec 5.1"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Majority (Refined Belief): majority vote over BP-refined beliefs",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "NR (pool size as above)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": null, "min": null, "max": null, "formula": "N forward passes; BP adds 0 LLM calls", "evidence": "Table 2 'Ours' block row; Table 4 row"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": true, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": true
+      },
+      "other_mechanisms": ["graph_message_passing"]
+    },
+    {
+      "name": "Anchor (Initial Belief): per-query anchor model alone (anchor chosen by historical domain-conditional and overall accuracy)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 forward pass of the selected anchor model", "evidence": "Sec 5.1 (adaptive anchor selection); Table 2 'Ours' block row"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": true
+      },
+      "other_mechanisms": ["per_query_model_selection"]
+    },
+    {
+      "name": "Anchor (Refined Belief): anchor model's belief after BP with the other pool members (non-interacting weighted merge)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "NR (pool size as above)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": null, "min": null, "max": null, "formula": "N forward passes; BP adds 0 LLM calls", "evidence": "Table 2 'Ours' block row; Sec 4.4.2"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "other", "m_confidence": true, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": true
+      },
+      "other_mechanisms": ["graph_message_passing", "asymmetric_damping_anchor"]
+    },
+    {
+      "name": "SC [14] (Self-Consistency; listed by the authors under 'Multi-Agent' in Table 2; backbone and k NR)",
+      "arm_class": "control",
+      "control_type": "self_consistency",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "k samples (k NR)", "evidence": "Sec 2; Sec 5.1; Table 2 row"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single-agent experts: each pool model alone (Qwen2.5-7B-Instruct, Qwen2.5-Coder-7B-Instruct, Mathstral-7B-v0.1, Bio-Medical-Llama-3-8B, finance-Llama3-8B, Saul-7B-Instruct-v1)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call per question", "evidence": "Table 2 'Single-Agent' block; Sec 5.1"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Debate [9] (multi-agent debate; Table 2 comparator; result provenance not stated, classified cited - see notes)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "several (NR)",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR (agents and rounds not stated for the Table 2 configuration)", "evidence": "Sec 2; Sec 5.1; Table 2 row"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": "unclear", "m_finetuned": "unclear",
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Refine [28] (Self-Refine; listed by the authors under 'Multi-Agent'; 10-agent variant only on GPQA, Table 6; classified cited)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Sec 5.1; Table 2 row; Table 6 row; ref [28] title"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": "unclear", "m_finetuned": "unclear",
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": true,
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "ReConcile [29] (round-table consensus among diverse LLMs; Table 2; classified cited)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Sec 5.1; Table 2 row; ref [29] title"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": true, "m_finetuned": "unclear",
+        "m_agg": "consensus", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "MoA [6] (Mixture-of-Agents, layered; Tables 2 and 3; classified cited)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "multiple layers (NR)",
+      "calls_per_question": {"source": "reported", "typical": 19, "min": null, "max": null, "formula": "reported per question for MMLU-Pro and GPQA; layers x agents per layer NR; MedMCQA not reported", "evidence": "Sec 1; Table 3 header 'Calls'"},
+      "flags": {
+        "m_debate": true, "m_hier": true, "m_parallel": true, "m_topology": "other", "m_context": "full",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": true, "m_finetuned": "unclear",
+        "m_agg": "synthesis", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["layered_aggregation"]
+    },
+    {
+      "name": "Self-MoA [12] (MoA-style aggregation of outputs from a single model; Table 2; classified cited)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Sec 2; Table 2 row"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": true, "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": false, "m_finetuned": "unclear",
+        "m_agg": "synthesis", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "GoA-Max [5] (Graph-of-Agents, 'Max' variant; Tables 2 and 3; classified cited)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "reported", "typical": 11, "min": null, "max": null, "formula": "reported per question for MMLU-Pro and GPQA; structure NR; MedMCQA not reported", "evidence": "Table 3 header 'Calls'; Sec 5.3"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "other", "m_context": "full",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": true, "m_finetuned": "unclear",
+        "m_agg": "other", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["graph_based_collaboration"]
+    },
+    {
+      "name": "GoA-Mean [5] (Graph-of-Agents, 'Mean' variant; Table 2; classified cited)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Table 2 row"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "other", "m_context": "full",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": true, "m_finetuned": "unclear",
+        "m_agg": "other", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["graph_based_collaboration"]
+    }
+  ],
+  "backbones": [
+    {"model": "Qwen2.5-7B-Instruct (General expert)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen2.5-Coder-7B-Instruct (Code expert)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Mathstral-7B-v0.1 (Math expert)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Bio-Medical-Llama-3-8B (Biomedical expert; third-party medical fine-tune)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "finance-Llama3-8B (Finance expert)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Saul-7B-Instruct-v1 (Legal expert)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedMCQA", "variant": "EN, 4-option (A-D) prompt; medical entrance-exam MCQ", "split": "validation", "sampling": "unspecified subsample", "n_items": "NR", "text_mcq": true, "evidence": "Sec 5.1; App. E ('We sample from the validation split'; size and seed NR); App. F prompt"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["mechanism:check_node_subset (single check node enabled vs all; Table 4, incl. MedMCQA column)", "mechanism:bp_refinement_on_off (initial vs refined beliefs; Table 2)", "n_agents (ensemble size 10; Table 6; GPQA only)"],
+    "ofat": "yes"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": false},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test": false},
+  "g1": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "No MAS arm with a confirmable same-checkpoint, same-item single-agent baseline: MAS comparators' backbones and MedMCQA item set not stated (Sec 5.1; Table 2); single-agent experts share checkpoints only with the proposed ensemble, which is a control under rules §1",
+      "P2": "Calls per question reported for MAS comparators MoA and GoA-Max and for the proposed ensemble (Table 3 header 'Calls'; Sec 5.3; Table 7) - not for MedMCQA",
+      "P3": "Table 4 (check-node subsets, all four benchmarks incl. MedMCQA); Table 2 (BP on/off); Table 6 (10-model ensemble, GPQA) - components of the proposed non-interacting ensemble (see notes on P3 reading)",
+      "P4": "No difficulty strata or per-item outputs (Sec 5; App. G; code 'will be made public', Abstract)",
+      "P5": "Single values only; no repeated runs, SD, CI or tests (Tables 2-4, 6, 7)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "elig_llm_mas", "RA": "unclear", "RB": "true", "final": "unclear", "basis": "RA", "evidence": "Proposed ensemble has no LLM-to-LLM information exchange (Sec 1, Sec 3, App. F) -> control under rules §1 regardless of the 'multi-agent' framing; the only MAS arms are Table 2 comparators whose result provenance is not stated (configuration adopted from GoA [5], Sec 5.1)"},
+    {"indicator": "n_mas_arms", "RA": "9", "RB": "11", "final": "7", "basis": "neither", "evidence": "Proposed method reclassified as control (rules §1). MAS arms in the medical-MCQ experiments = Table 2 comparators with a MedMCQA column: Debate, Refine, ReConcile, MoA, Self-MoA, GoA-Max, GoA-Mean. LLM-Blender, LLM Debate and DyLAN appear only in Table 7 (MMLU domain categories), so they are not arms here (RA had merged Table 7 LLM Debate with Debate and kept DyLAN; RB kept all three)"}
+  ],
+  "notes": "Arm classification: the proposed 'Relational Aggregation' and its Majority/Anchor readouts are coded as controls (rules §1: independent answers + weighted merge, no information exchange, irrespective of the multi-agent framing); both coders had coded the proposed method as a MAS arm - corrected here. MAS comparators: the text never says whether Table 2/3/6 comparator results were produced by the authors; they are classified mas_comparator_cited because the experimental configuration is 'adopted' from GoA [5] (arXiv 2604.17148, itself in the G0 frame per disagreements.csv), the MoA call/token figures appear in Sec 1 with a citation to [6] and recur in Table 3, and no comparator implementation detail (agents, rounds, prompts, backbone assignment) is given; this avoids double-counting mechanisms with 2604.17148. ARB switch: if ARB judges them run by the authors, set the 7 arms to mas_comparator_run and eligibility.llm_mas to true. Cited-arm flags: set to 'unclear' where the paper does not describe the method (task instruction), replacing the coders' default 'false' for rag/tools/memory/fine-tuning; defining features were coded from Sec 1-2 text and reference titles only (Debate, ReConcile consensus among diverse LLMs, MoA layers + aggregator, Self-MoA single-model aggregation, GoA graph-based collaboration; Sec 1 describes [5,6] as agents that read, critique and revise each other's full-text responses across rounds). Refine and SC are listed under 'Multi-Agent' in Table 2; SC coded as self_consistency control, Refine kept as a cited MAS arm (coders agreed; a 10-agent variant exists in Table 6) with only m_selfrefine known. Excluded from arms (MMLU-only, Table 7): LLM-Blender, LLM Debate, DyLAN, 'Single Exec.', Random; Table 7 backbones not stated. Non-medical benchmarks (not listed above): MMLU (57 subjects, stratified 50/subject from test), MMLU-Pro (14 categories, 150/category from test), GPQA-Diamond (full); seeds NR. Benchmark list convention in this file: medical benchmarks only; text_mcq marks text medical-exam MCQ. Ensemble size inconsistent (6 models listed vs 3 API calls reported). Weighting/damping use per-model historical domain- and regime-conditional accuracy, calibration maps and pairwise relational reliability; the data used to estimate them are not stated. Hyperparameter values (thresholds, gamma, T_soft, T_sharp, BP iteration cap) NR. Only the belief-extraction prompt is given (App. F). backbones.used_in 'both' assumes the adopted GoA configuration applies the same 7-8B pool to the comparators (not stated explicitly). P3 reading: coded true under the literal rules §4 definition (any author-run variation of agents or mechanism components); under a MAS-only reading P3 would be false here, because the ablated system is a non-interacting ensemble and the 10-agent comparator variants (Table 6) are classified cited."
+}

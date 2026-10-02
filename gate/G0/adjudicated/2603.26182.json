@@ -1,0 +1,236 @@
+{
+  "study_key": "2603.26182",
+  "title": "ClinicalAgents: Multi-Agent Orchestration for Clinical Decision Making with Dual-Memory",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 3.1-3.3 and Fig. 1: an LLM Clinical Orchestrator activates referral/doctor/imaging/diagnosis/treatment agents and gathers their evidence and hypotheses in a shared working memory before termination; App. A and Table 9: MedQA (official US test subset) and MedBullets (official test split) text MCQ; Sec 4.1.3: all methods implemented by the authors in a unified pipeline"
+  },
+  "arms": [
+    {
+      "name": "ClinicalAgents (proposed): LLM Clinical Orchestrator with MCTS action selection and backtracking, 5-role agent pool, dual memory (working + experience)",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "dynamic",
+      "n_expert_agents": "dynamic",
+      "n_rounds": "until terminal action or confident diagnosis (early stopping); max orchestration length eta = 4",
+      "calls_per_question": {
+        "source": "NR",
+        "typical": null,
+        "min": null,
+        "max": null,
+        "formula": "not derivable: per step, orchestrator action scoring + top-K candidate actions x N rollouts (agent calls plus I_miss / I_conf scoring calls) + working-memory update, up to eta = 4 steps; K and N not reported (config 'will be released'); tokens and USD reported for MedChain only (Table 8)",
+        "evidence": "Sec 3.2 (Eq. 3-9); Sec 4.1.3 Parameters; Table 8"
+      },
+      "flags": {
+        "m_debate": false,
+        "m_hier": true,
+        "m_parallel": false,
+        "m_topology": "star",
+        "m_context": "summary",
+        "m_rag": true,
+        "m_rag_source": "experience memory: structured clinical guideline database retrieved with AGRAG (chunk + knowledge-graph entity importance; guideline source not specified) and historical case database (MedChain text-only cases as causal diagnostic chains, test cases held out); contents used for the QA datasets not described",
+        "m_tool": false,
+        "m_memory": true,
+        "m_role": true,
+        "m_role_type": "medical",
+        "m_hetero": false,
+        "m_finetuned": false,
+        "m_agg": "other",
+        "m_confidence": true,
+        "m_verify": true,
+        "m_selfrefine": true,
+        "m_abstain": false,
+        "m_early_stop": true,
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": [
+        "moderator",
+        "mcts_orchestration",
+        "evidence_triggered_backtracking",
+        "knowledge_graph",
+        "shared_working_memory"
+      ]
+    },
+    {
+      "name": "ReConcile (MAS baseline run by the authors on GPT-5.2)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 4.1.2-4.1.3; Table 9"},
+      "flags": {"m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": false, "m_agg": "consensus", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "AutoGen (MAS baseline run by the authors on GPT-5.2)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 4.1.2-4.1.3; Table 9"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MedAgents (MAS baseline run by the authors on GPT-5.2)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 2.2; Sec 4.1.2-4.1.3; Table 9"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear", "m_role": true, "m_role_type": "medical", "m_hetero": false, "m_finetuned": false, "m_agg": "synthesis", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MDAgents (MAS baseline run by the authors on GPT-5.2)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "dynamic",
+      "n_expert_agents": "dynamic",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 2.2; Sec 4.1.2-4.1.3; Table 9"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "dynamic", "m_context": "NR", "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": true},
+      "other_mechanisms": []
+    },
+    {
+      "name": "ColaCare (MAS baseline run by the authors on GPT-5.2)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 1; Sec 2.2; Table 9"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear", "m_role": true, "m_role_type": "medical", "m_hetero": false, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MedChain-Agents (task-specific MAS baseline from the MedChain paper, run by the authors on GPT-5.2)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described; adaptation to single-turn QA not described", "evidence": "Sec 4.1.2; Table 9"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single LLMs (Table 9): GPT-5.2, DeepSeek-R1, Qwen3-VL-235B, Intern-S1, Llama-4-Maverick-17B, MedGemma-4B, HuaTuoGPT-o1-7B, FineMedLM-o1-8B (prompting not described)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 4.1.2; Table 9"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Few-shot + CoT single agent (GPT-5.2; number of shots NR)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 4.1.2; Table 9"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "RAG single agent (GPT-5.2; retrieval corpus and settings NR)",
+      "arm_class": "control",
+      "control_type": "single_agent_rag",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "not described", "evidence": "Sec 4.1.2; Table 9"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "ReAct single agent (GPT-5.2)",
+      "arm_class": "control",
+      "control_type": "single_agent_tools",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "not described", "evidence": "Sec 2.1; Sec 4.1.2; Table 9"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "GPT-5.2 (version/date and reasoning setting not stated)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": "unclear", "medical_ft": false, "param_source": "NR", "used_in": "both"},
+    {"model": "DeepSeek-R1", "closed": false, "active_params_b": 37, "total_params_b": 671, "moe": true, "reasoning_model": true, "medical_ft": false, "param_source": "public", "used_in": "baseline"},
+    {"model": "Qwen3-VL-235B (A22B; Instruct vs Thinking variant not stated)", "closed": false, "active_params_b": 22, "total_params_b": 235, "moe": true, "reasoning_model": "unclear", "medical_ft": false, "param_source": "public", "used_in": "baseline"},
+    {"model": "Intern-S1", "closed": false, "active_params_b": 28, "total_params_b": 241, "moe": true, "reasoning_model": "unclear", "medical_ft": false, "param_source": "public", "used_in": "baseline"},
+    {"model": "Llama-4-Maverick-17B (128E)", "closed": false, "active_params_b": 17, "total_params_b": 400, "moe": true, "reasoning_model": false, "medical_ft": false, "param_source": "public", "used_in": "baseline"},
+    {"model": "MedGemma-4B", "closed": false, "active_params_b": 4, "total_params_b": 4, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "HuaTuoGPT-o1-7B", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": true, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "FineMedLM-o1-8B", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": true, "medical_ft": true, "param_source": "paper", "used_in": "baseline"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "official US (USMLE) subset, English; option count not stated", "split": "test (official)", "sampling": "full", "n_items": 1273, "text_mcq": true, "evidence": "App. A; Table 2; Table 9 header"},
+    {"benchmark": "MedBullets", "variant": "multiple-choice clinical QA; option count not stated", "split": "test (official)", "sampling": "full", "n_items": 308, "text_mcq": true, "evidence": "App. A; Table 2; Table 9 header"},
+    {"benchmark": "PubMedQA", "variant": "PQA-L, yes/no/maybe", "split": "test (official)", "sampling": "full", "n_items": 500, "text_mcq": false, "evidence": "App. A; Table 2 (research QA, not exam items)"},
+    {"benchmark": "PathVQA", "variant": "image VQA filtered to yes/no questions, cast to binary choice", "split": "NR", "sampling": "full", "n_items": 3362, "text_mcq": false, "evidence": "App. A; Table 2 (image-based)"},
+    {"benchmark": "MedChain", "variant": "5-stage clinical workflow (referral, test ordering, examination incl. images, diagnosis, treatment), text + image; primary benchmark", "split": "NR (image-containing subset; two-thirds randomly sampled, seed stated)", "sampling": "seeded subsample", "n_items": 2023, "text_mcq": false, "evidence": "Sec 4.1.1; Table 2-3 (not MCQ)"},
+    {"benchmark": "MedDG", "variant": "entity-centric multi-turn consultation dialogue generation", "split": "test (official)", "sampling": "full", "n_items": "NR", "text_mcq": false, "evidence": "App. A; Table 2 lists dataset size only; Table 10 (generation, not MCQ)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "mechanism:dual_memory (working + experience memory, no MCTS)",
+      "mechanism:mcts_orchestrator_with_backtracking (with working memory, no experience memory)",
+      "other:backbone_swap (Table 7)",
+      "other:test_time_compute_vs_self_consistency (Table 8)"
+    ],
+    "ofat": "no"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test": true
+  },
+  "g1": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "Table 9 / App. A: the GPT-5.2 single-LLM row and ClinicalAgents (GPT-5.2 backbone per Sec 4.1.3) on the full official MedQA US test subset and MedBullets official test split, all run in one unified pipeline",
+      "P2": "Call count neither reported nor derivable: MCTS top-K and N rollouts are not reported (Sec 3.2; Sec 4.1.3); Table 8 gives tokens/USD on MedChain only",
+      "P3": "Sec 4.3 and Table 6 (MedChain, GPT-5.2): +Dual-Memory and +Orchestrator variants vs Backbone and ALL; no MCQ-specific ablation",
+      "P4": "No difficulty-stratified or per-item results (Sec 4; App. A)",
+      "P5": "App. A: 95% CIs and paired bootstrap significance tests computed for all methods on the QA datasets (not tabulated)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "prop_topology", "RA": "other", "RB": "star", "final": "star", "basis": "RB", "evidence": "Sec 3.1-3.2 and Fig. 1: the Clinical Orchestrator is the hub that distributes tasks to and collects outputs from the agent pool, and the shared working memory is a central blackboard. Agents never message each other directly, so the graph is hub-and-spoke; only the activation order changes (MCTS). RA's own text calls it 'star-like'"},
+    {"indicator": "any_heterogeneous_models", "RA": "false", "RB": "unclear", "final": "false", "basis": "RA", "evidence": "Sec 4.1.3: 'we use GPT-5.2 as the backbone for all single-agent and multi-agent baselines, as well as ClinicalAgents', and no exception is given for ReConcile, whose original design uses diverse LLMs (reference [6] title)"},
+    {"indicator": "ctl_types", "RA": "other|self_consistency|single_agent_rag|single_agent_tools", "RB": "self_consistency|single_agent_rag|single_agent_tools", "final": "other|single_agent_rag|single_agent_tools", "basis": "neither", "evidence": "Only arms in the medical-MCQ experiments are coded (Table 9, App. A): single LLMs and Few-shot + CoT (other), RAG (single_agent_rag), ReAct (single_agent_tools). Backbone + SC-3/5/7 appears only in the MedChain efficiency analysis (Sec 4.5; Table 8), so neither coder's self_consistency arm is retained"}
+  ],
+  "notes": "Primary benchmark MedChain (5-stage workflow, not MCQ). Medical MCQ appears only in the App. A generalisation study (Table 9: MedQA, MedBullets, plus PubMedQA and image PathVQA). The ablation (Table 6), backbone sensitivity (Table 7), efficiency analysis with Backbone + SC-3/5/7 (Table 8) and backtracking statistics (Table 5) are MedChain-only. How the 5-stage workflow and MCTS orchestration are applied to single-turn QA is not described; App. A says static single-turn queries rarely trigger backtracking, and the guideline/case memory contents used for QA are not described. Hyperparameters K, N, lambda, alpha, beta, gamma, gamma_d, n_guide, n_cdc and delta are not reported (config 'will be released'); eta = 4. All methods are implemented by the authors in one pipeline with GPT-5.2 'unless otherwise specified', so the six MAS comparators are coded mas_comparator_run. Their configurations are not described, and their flags come only from the Sec 1 / Sec 2.2 descriptions (ReConcile debate/consensus, MedAgents specialist synthesis, MDAgents complexity-based team size, MedAgents/ColaCare role-playing specialists and critics); everything else is unclear. Coding choices: m_memory true because the experience memory holds a case library available across questions; it is static (pre-built from MedChain text-only cases, test cases held out, not updated from evaluated items) and also counts under m_rag. m_role_type medical: clinical workflow roles (referral, doctor, imaging, diagnosis, treatment). m_selfrefine true: the hypothesis set is iteratively revised after verification/backtracking (system-level loop, Sec 3.2). m_agg other: the final answer is the top hypothesis in working memory at the terminal action, with no voting or synthesis across agents. Model properties not stated in the paper (MoE, active/total parameters of DeepSeek-R1, Qwen3-VL-235B, Intern-S1, Llama-4-Maverick) are public facts. DeepSeek-R1, Qwen3-VL-235B and HuaTuoGPT-o1-7B were also ClinicalAgents backbones, but only on MedChain (Table 7); in the MCQ table they appear as single-LLM baselines. Gemini-2.5-Pro is only the MedChain Task 4 judge. Uncertainty for QA: CIs and paired bootstrap tests are stated but not tabulated; MedDG shows +/- of unstated origin. Only the judge prompt is in the paper; the agent prompts are in the code repository."
+}

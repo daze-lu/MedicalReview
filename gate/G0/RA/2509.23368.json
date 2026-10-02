@@ -1,0 +1,83 @@
+{
+  "study_key": "2509.23368",
+  "title": "MedCritical: Enhancing Medical Reasoning in Small Language Models via Self-Collaborative Correction",
+  "coder": "RA",
+  "paper_type": "other",
+  "eligible_signals": {
+    "llm_mas": false,
+    "text_medical_exam_mcq": "unclear",
+    "original_experiment": true,
+    "notes": "Training method for a single 7B model: Stage 1 SFT on long chain-of-thought outputs/templates from teacher QwQ-32B; Stage 2 'self-collaborative' DPO on pairs of the student's own sampled answers, labelled correct/incorrect by the teacher. 'Self-collaboration' / 'play against itself' describes how preference pairs are built during training; at inference a single model answers, with no multi-agent interaction at test time. The evaluation set is CMExam, but the paper never describes its question format (the examples shown are open-ended questions) or how answers are scored, hence text_medical_exam_mcq = unclear."
+  },
+  "mas_arms": [],
+  "control_arms": [],
+  "backbones": [
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "QwQ-32B",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "32B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "CMExam",
+      "version_or_language": "release from github.com/williamliujl/CMExam (stated to originally contain 68,000 samples); language and question format not described in the text",
+      "split": "authors' own split of 13,887 filtered samples: 3,000 train (used for SFT/DPO) + 10,887 test; results reported for train, test and total",
+      "subset": "13,887 'eligible' samples filtered from the original set (filter criteria NR)",
+      "n_items": "10,887 test (3,000 train and 13,887 total also reported)",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "same backbone",
+      "different backbone",
+      "other: teacher model QwQ-32B",
+      "other: fine-tuning variants (RawSFT, ThoughtSFT, TemplateSFT, ThoughtDPO, AnswerDPO, ExpandDPO, SelfDPO)"
+    ],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "other: SFT supervision type (teacher answers = RawSFT vs teacher CoT = ThoughtSFT vs long-CoT template = TemplateSFT)",
+      "other: source of DPO preference pairs (teacher-corrected ThoughtDPO / teacher-given-answer AnswerDPO / teacher-augmented ExpandDPO vs self-sampled SelfDPO)",
+      "other: SFT starting point for self-DPO (ThoughtSFT -> SelfDPO vs TemplateSFT -> MedCritical)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": "unclear"
+  },
+  "notes": "No MAS at inference, so mas_arms and control_arms are empty. The backbones listed are the models the proposed system is built from: student Qwen2.5-7B-Instruct, which the authors fine-tune (SFT + self-DPO) into 'MedCritical 7B'; its entry describes the base checkpoint before fine-tuning. Teacher QwQ-32B generates long-CoT data and acts as a binary correct/incorrect judge (prompt P_C) for the student's samples: 4 answers per question for SelfDPO/MedCritical. It is also evaluated as the 'Teacher' row. Because there is no MAS, the baseline fields are coded relative to the proposed fine-tuned model: the 'Student' row is its base checkpoint and all other rows are different models. Table 1 compares against external 7B-class models (Taiyi, Huatuo-o1-7B, DeepSeek-R1-Distill-Qwen-7B, Lingshu-7B, Baichuan2-7B-Chat, Apollo2-7B, with their base models listed) on the authors' split. Author-run is implied by the custom split plus Sec 4.3's statement that the same parameter settings and prompting were used for each model. Table 2 is the ablation (Student, Teacher, RawSFT, ThoughtSFT, ThoughtDPO, AnswerDPO, ExpandDPO, SelfDPO, TemplateSFT, MedCritical). Possible train/test overlap: Stage-2 DPO pairs are built on a 'sampled test dataset D_test' (Sec 3.3, Alg. 1), and results are also reported on the 3,000-item training split; how D_test relates to the 10,887-item evaluation split is not clarified. Fig. 1 shows an 'LLM as Judge' scoring step for 'result verification', but the text does not describe how answers are scored for accuracy. The long-CoT template (Sec 3.2) embeds the reference answer and a non-medical worked example; the judge prompt P_C is described but not shown. No decoding settings, seeds, repeated runs or cost figures are reported, despite the efficiency claims. The Introduction gives rounded dataset sizes (~13,000 / 3,000 / 10,000) versus exact sizes in Sec 4.1. Code/data: github.com/destinybird/SP-Huatuo ('all content mentioned is open-sourced')."
+}

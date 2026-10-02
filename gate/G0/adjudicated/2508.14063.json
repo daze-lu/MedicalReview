@@ -1,0 +1,358 @@
+{
+ "study_key": "2508.14063",
+ "title": "A Multi-Agent Approach to Neurological Clinical Reasoning",
+ "adjudicator": "ADJ-1",
+ "eligibility": {
+  "llm_mas": true,
+  "text_medical_exam_mcq": true,
+  "original_experiment": true,
+  "evidence": "Methods 'Multi-Agent Framework' and Fig. 1 (five CrewAI agents with validator feedback loop); Methods 'Multiple-Choice Question Dataset' (305 four-option board MCQs) and 'Validation Dataset' (MedQA neurology subset); Table 1 header (Base / RAG / Agentic)"
+ },
+ "arms": [
+  {
+   "name": "Neurology multi-agent framework (proposed; CrewAI; 5 agents), instantiated separately with o1, GPT-4o and LLaMA 3.3-70B",
+   "arm_class": "mas_proposed",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": 5,
+   "n_expert_agents": "n/a",
+   "n_rounds": "1 sequential pass + validator-triggered re-analysis cycles until validation passes (max NR)",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "not derivable: at least 5 agent tasks per pass, but the retrieval agent runs multiple rounds with SaveFile tool calls, the synthesis agent reads stored chunks incrementally via ReadFile, CrewAI agents may issue several LLM calls per task, and the number of validator-triggered cycles is not stated",
+    "evidence": "Methods 'Multi-Agent Framework'; Fig. 1"
+   },
+   "flags": {
+    "m_debate": false,
+    "m_hier": false,
+    "m_parallel": false,
+    "m_topology": "chain",
+    "m_context": "full",
+    "m_rag": true,
+    "m_rag_source": "Bradley and Daroff's Neurology in Clinical Practice, 8th ed. (textbook); semantic chunking 512 tokens / 128 overlap; BAAI bge-large-en-v1.5 embeddings; chromadb",
+    "m_tool": true,
+    "m_memory": false,
+    "m_role": true,
+    "m_role_type": "generic",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "other",
+    "m_confidence": "unclear",
+    "m_verify": true,
+    "m_selfrefine": false,
+    "m_abstain": false,
+    "m_early_stop": true,
+    "ctl_adaptive": true
+   },
+   "other_mechanisms": [
+    "complexity_classifier",
+    "question_decomposition",
+    "multi_round_retrieval",
+    "file_based_context_persistence",
+    "validator_feedback_loop"
+   ]
+  },
+  {
+   "name": "Base model with standardized prompt (temperature 0.7, top-p 0.9); 10 LLMs on the board set, o1/GPT-4o/LLaMA 3.3-70B on MedQA-neurology",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Methods 'Experiments Evaluation'; Table 1; eTable 4"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "RAG-enhanced single model (same neurology-textbook knowledge base); same model sets",
+   "arm_class": "control",
+   "control_type": "single_agent_rag",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call with retrieved passages (embedding retrieval not counted)",
+    "evidence": "Methods 'Experiments Evaluation'; Table 1; eTable 4"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": true,
+    "m_rag_source": "Bradley and Daroff's Neurology in Clinical Practice, 8th ed.; bge-large-en-v1.5; chromadb",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  }
+ ],
+ "backbones": [
+  {
+   "model": "OpenAI o1 (MAS, base, RAG; eTable 1 size is an author approximation)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": true,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "GPT-4o (MAS, base, RAG; eTable 1 size is an author approximation)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "LLaMA 3.3-70B via Ollama (MAS, base, RAG)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "both"
+  },
+  {
+   "model": "GPT-4o-mini (base and RAG only)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "baseline"
+  },
+  {
+   "model": "LLaMA 3.1-8B via Ollama (base and RAG only)",
+   "closed": false,
+   "active_params_b": 8,
+   "total_params_b": 8,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "DeepSeek-R1-70B via Ollama (base and RAG only)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": true,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "DeepSeek-R1-8B via Ollama (base and RAG only)",
+   "closed": false,
+   "active_params_b": 8,
+   "total_params_b": 8,
+   "moe": false,
+   "reasoning_model": true,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "OpenBioLLM-70B via Ollama (base and RAG only)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "Medllama3 V20 via Ollama (base and RAG only)",
+   "closed": false,
+   "active_params_b": 8,
+   "total_params_b": 8,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "Meditron-70B via Ollama (base and RAG only)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "baseline"
+  }
+ ],
+ "benchmarks": [
+  {
+   "benchmark": "Israeli Board Certification Exams in Neurology (new benchmark)",
+   "variant": "Hebrew originals professionally translated to English; four-option clinical-vignette MCQ; three sittings (June 2023 - September 2024); items with visual elements excluded; 13 subspecialties; complexity labels FKD/CCI/RC L1-L3",
+   "split": "n/a (evaluation-only set)",
+   "sampling": "full",
+   "n_items": 305,
+   "text_mcq": true,
+   "evidence": "Methods 'Multiple-Choice Question Dataset' and 'Classifying Questions'; Fig. 2; eTable 2; Supplement 2"
+  },
+  {
+   "benchmark": "MedQA (neurology subset)",
+   "variant": "US licensing-exam questions, English; option count not stated; all neurology-related items (LLM pre-classification + manual validation by two authors); topic filter, not random",
+   "split": "NR (pool of 1,273 questions; split not named)",
+   "sampling": "full",
+   "n_items": 155,
+   "text_mcq": true,
+   "evidence": "Methods 'Validation Dataset'; eTable 4"
+  }
+ ],
+ "ablation": {
+  "present": false,
+  "factors": [],
+  "ofat": "n/a"
+ },
+ "difficulty": {
+  "stratified": true,
+  "evidence_level": "L2",
+  "per_item_available": false
+ },
+ "uncertainty": {
+  "repeated_runs": "NR",
+  "sd_ci_or_test": true
+ },
+ "g1": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": true,
+  "evidence": {
+   "P1": "Table 1 and eTable 4: Base and RAG conditions run with the same o1, GPT-4o and LLaMA 3.3-70B checkpoints on the same 305 board items (and the same 155 MedQA-neurology items)",
+   "P2": "Not derivable (MAS arm); no call, token or cost counts",
+   "P3": "No agent-count or component ablation; backbone varies only as rows of the main evaluation",
+   "P4": "Fig. 3b and Results: base, RAG and agentic results by complexity level (FKD/CCI/RC L1-L3) assigned by a senior-neurologist panel (Methods); per-item predictions not released",
+   "P5": "Methods 'Statistical Analysis' and Table 1: Fisher's exact test vs base model"
+  }
+ },
+ "resolved_disagreements": [
+  {
+   "indicator": "ablation_present",
+   "RA": "true",
+   "RB": "false",
+   "final": "false",
+   "basis": "RB",
+   "evidence": "No component, agent-count or round ablation (Results 'Multi-Agent Framework Results'); the MAS is run on three backbones chosen by the authors after the RAG stage (Methods 'Experiments Evaluation') as rows of the main comparison, not as a separate analysis."
+  },
+  {
+   "indicator": "ablation_factors",
+   "RA": "mechanism|scale",
+   "RB": "",
+   "final": "",
+   "basis": "RB",
+   "evidence": "RA's own text states 'no agent- or component-level ablation'; the 'mechanism' token came from parsing 'component-level'. Backbone variation is part of the main design (Table 1)."
+  },
+  {
+   "indicator": "G1_P3_internal_ablation",
+   "RA": "true",
+   "RB": "false",
+   "final": "false",
+   "basis": "RB",
+   "evidence": "Follows from ablation_present = false."
+  },
+  {
+   "indicator": "prop_confidence_or_uncertainty_mechanism",
+   "RA": "false",
+   "RB": "unclear",
+   "final": "unclear",
+   "basis": "RB",
+   "evidence": "Methods: answers proceed if they 'meet validation thresholds'; what is thresholded (e.g., a confidence score) is not defined."
+  },
+  {
+   "indicator": "any_confidence_or_uncertainty_mechanism",
+   "RA": "false",
+   "RB": "unclear",
+   "final": "unclear",
+   "basis": "RB",
+   "evidence": "Single MAS arm; as above."
+  },
+  {
+   "indicator": "prop_memory",
+   "RA": "false",
+   "RB": "true",
+   "final": "false",
+   "basis": "RA",
+   "evidence": "SaveFile/ReadFile store retrieved passages per question to manage context limits (Methods 'Multi-Agent Framework'); no cross-question retention, which rules §2 requires for m_memory (the file store is coded under m_tool)."
+  },
+  {
+   "indicator": "any_memory",
+   "RA": "false",
+   "RB": "true",
+   "final": "false",
+   "basis": "RA",
+   "evidence": "Single MAS arm; as above."
+  }
+ ],
+ "notes": "Functional five-agent sequential pipeline (Complexity Classifier -> Question Interpreter -> Research Retrieval -> Answer Synthesis -> Validator, loop back to the Interpreter) with one answering agent; no debate, voting or parallel answering. n_expert_agents n/a: no domain-expert agents. Each MAS instantiation uses one backbone ('<model>-based agentic system'); the embedding model is not an agent. The Complexity Classifier 'guides subsequent processing strategies' (ctl_adaptive true, as both coders coded), but how processing differs by complexity is not described. The validator-triggered loop is coded as verification plus stopping rule, not self-refine (the answering agent is not described as revising a critiqued answer). Difficulty evidence level L2 (expert-panel complexity ratings, plan §3.5); the three-dimension framework is study-specific and not externally validated, so ARB may downgrade to L4. The MedQA-neurology subset is topic-filtered (all neurology items), not a random sample; only o1, GPT-4o and LLaMA 3.3-70B were run on it (eTable 4). Closed-model parameter counts in eTable 1 are author approximations and are recorded as NR per rules §3.3 (S6). Limitations mention the MAS's computational requirements; no cost, token or call figures. Code on GitHub; benchmark items with complexity labels in Supplement 2; prompts not printed."
+}

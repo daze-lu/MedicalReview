@@ -1,0 +1,214 @@
+{
+  "study_key": "2508.14063",
+  "title": "A Multi-Agent Approach to Neurological Clinical Reasoning",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Also contributes a new benchmark (305 text-only four-option MCQs from Israeli Neurology Board Certification Exams, Hebrew professionally translated to English) and a base-vs-RAG evaluation of 10 LLMs. External validation on a neurology subset of MedQA (US licensing questions). The MAS is a five-agent sequential CrewAI pipeline with a validator loop."
+  },
+  "mas_arms": [
+    {
+      "name": "Neurology multi-agent framework (proposed; CrewAI, 5 agents; instantiated separately with o1, GPT-4o and LLaMA 3.3-70B)",
+      "is_proposed": true,
+      "n_agents": "5",
+      "n_rounds": "single sequential pass + validator-triggered re-analysis loop (max NR)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: minimum 5 agent tasks per pass (classifier, interpreter, retrieval, synthesis, validator), but retrieval runs multiple rounds per decomposed query, synthesis reads stored chunks incrementally via a ReadFile tool, CrewAI agents may issue several LLM calls per task, and the number of validator-triggered cycles is not stated",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "sequential pipeline",
+        "critique/review",
+        "other: validator feedback loop back to the Question Interpreter"
+      ],
+      "topology": "chain",
+      "context_shared": "full",
+      "roles": "generic functional roles (e.g. critic, planner)",
+      "heterogeneous_models": false,
+      "aggregation": "other: no multi-answer aggregation; single Answer Synthesis agent output gated by the Validator",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": true,
+        "source": "Bradley and Daroff's Neurology in Clinical Practice (8th ed., 2022) textbook; semantic chunks of 512 tokens with 128 overlap, BAAI bge-large-en-v1.5 embeddings, chromadb vector store"
+      },
+      "tools": true,
+      "memory": true,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "Question Complexity Classifier categorizes reasoning complexity first; stated to guide subsequent processing (mechanism of guidance not specified)",
+        "Question Interpreter decomposes the question into medical concepts and generates a search query per concept",
+        "multiple retrieval rounds over decomposed queries",
+        "file-based persistence of retrieved passages via SaveFile/ReadFile tools to work within context limits (per-question store)",
+        "Validator checks answer against medical criteria and knowledge-base consistency and loops back to the Interpreter on discrepancies",
+        "centralized controller with JSON-structured data flow enforcing sequential execution"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "RAG-enhanced single model (same neurology-textbook RAG pipeline; run for all 10 models including the 3 MAS backbones)",
+      "type": "single_agent_rag",
+      "k_or_samples": "1"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "OpenAI o1 [MAS backbone; also base and RAG baseline]",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "~2T (author approximation for proprietary model, eTable 1)",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4o [MAS backbone; also base and RAG baseline]",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "~1.8T (author approximation for proprietary model, eTable 1)",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA 3.3-70B (via Ollama) [MAS backbone; also base and RAG baseline]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "70B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-R1-70B (via Ollama) [base and RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "70B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4o-mini [base and RAG baseline only]",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "~1.5T (author approximation for proprietary model, eTable 1)",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "OpenBioLLM-70B (via Ollama) [base and RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "70B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Meditron-70B (via Ollama) [base and RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "70B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA 3.1-8B (via Ollama) [base and RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-R1-8B (via Ollama) [base and RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "Medllama3 v20 (via Ollama) [base and RAG baseline only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Israeli Board Certification Exams in Neurology (new benchmark introduced by the authors)",
+      "version_or_language": "Hebrew originals professionally translated to English; four-option clinical-vignette MCQ; three exam periods June 2023 - September 2024 (exams 1062023, 1052024, 1092024)",
+      "split": "NR (no train/test split; whole benchmark used as evaluation set)",
+      "subset": "questions with visual elements excluded",
+      "n_items": "305",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedQA (neurology subset, external validation)",
+      "version_or_language": "US medical licensing examination questions, English; option count not stated",
+      "split": "NR (drawn from 'the original 1,273 questions in the dataset')",
+      "subset": "all neurology-related items, identified by LLM classification followed by manual validation by two authors",
+      "n_items": "155",
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "zero-shot",
+      "same backbone",
+      "different backbone",
+      "RAG single agent"
+    ],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": false,
+    "factors_varied": [],
+    "one_factor_at_a_time": "n/a"
+  },
+  "difficulty": {
+    "stratified_results": true,
+    "per_item_results_available": false,
+    "difficulty_source": "author-defined"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": true,
+    "prompts": "unclear",
+    "predictions": false
+  },
+  "notes": "Design: three conditions (Base, RAG-enhanced, Agentic) on the same items (Table 1, eTable 4); all 10 models get Base and RAG, and only 3 models chosen after the RAG evaluation (o1, GPT-4o, LLaMA 3.3-70B) get the MAS, so the MAS is compared with same-backbone Base and same-backbone RAG. The MAS (Methods 'Multi-Agent Framework', Fig 1) is a sequential pipeline: Question Complexity Classifier -> Question Interpreter -> Research Retrieval agent -> Answer Synthesis agent -> Validator, with a loop back to the Interpreter; there is one answering agent and no debate or voting. Each MAS instance appears to use a single backbone for all agents ('LLaMA 3.3-70B-based agentic system'), hence heterogeneous_models = false. Sampling: temperature 0.7, top-p 0.9 ('standardized prompts'); shot count not stated, so 'zero-shot' in baseline types is an inference from the absence of exemplars. Implementation: Python 3.11.9, crewai 0.95.0, chromadb 0.5.10, ollama 0.4.4 for local models; eTable 1 lists context window and max output tokens per model, not usage. memory = true refers only to the per-question SaveFile/ReadFile file store; there is no cross-question memory. confidence_or_uncertainty_mechanism = unclear because the Validator passes answers that 'meet validation thresholds', which are not defined. There is no component ablation; the only factor varied for the MAS is the backbone model. Difficulty strata: an author/neurologist-panel three-dimensional complexity classification (factual knowledge depth, clinical concept integration, reasoning complexity; levels L1-L3), plus results by 13 subspecialties and by exam period (eTables 3, 5-7). Statistics: Fisher's exact test vs base, F1 as secondary metric; no repeated runs reported. Benchmark questions with complexity labels are in Supplement 2; code on GitHub (moransorka1/neurological-reasoning-benchmark); prompt texts are not in the paper. The MedQA subset is described as 155 of the original 1,273 questions; 'test' split is not named. The limitations mention computational requirements, but no cost or token figures are given."
+}

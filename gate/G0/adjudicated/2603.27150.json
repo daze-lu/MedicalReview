@@ -1,0 +1,216 @@
+{
+  "study_key": "2603.27150",
+  "title": "MediHive: A Decentralized Agent Collective for Medical Reasoning",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 3.1-3.3 and Fig. 1: N LLM agents self-assign roles from peers' proposals, post independent analyses to a shared memory pool, debate on disagreement and revise their positions over fusion rounds before the final answer; Sec 4.1: MedQA (USMLE, test split) text MCQ; Sec 4.2: all methods run by the authors on Llama-3.1-70B-Instruct"
+  },
+  "arms": [
+    {
+      "name": "MediHive (proposed): N = 5 decentralized agents, self-evolving role assignment, conditional debate, iterative shared fusion, Reporter aggregation",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 5,
+      "n_expert_agents": 5,
+      "n_rounds": "2-step role assignment + 1 initial analysis + conditional debate (T_debate cycles, 'e.g., 2', only if agreement < tau_agree 'e.g., 0.8') + fusion rounds from k = 2 until agreement >= tau_agree in two consecutive rounds or max K (K NR)",
+      "calls_per_question": {
+        "source": "derived",
+        "typical": null,
+        "min": 20,
+        "max": null,
+        "formula": "N x (2 role-assignment + 1 initial analysis + T_debate if debate triggered + F fusion rounds). Minimum with no debate and the earliest stop is 5 x 4 = 20 if the initial round counts toward the two-consecutive-round rule, 25 if not; F <= K - 1 with K not reported, so there is no upper bound. The Reporter uses a deterministic rule (not counted as an LLM call)",
+        "evidence": "Sec 3.1; Sec 3.2.1-3.2.3; Sec 3.3; Sec 4.2 (N = 5)"
+      },
+      "flags": {
+        "m_debate": true,
+        "m_hier": false,
+        "m_parallel": true,
+        "m_topology": "full",
+        "m_context": "full",
+        "m_rag": false,
+        "m_rag_source": "none (closed-book)",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": true,
+        "m_role_type": "medical",
+        "m_hetero": false,
+        "m_finetuned": false,
+        "m_agg": "consensus",
+        "m_confidence": true,
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": true,
+        "ctl_adaptive": false
+      },
+      "other_mechanisms": [
+        "expert_recruitment",
+        "self_evolving_role_assignment",
+        "conditional_debate",
+        "iterative_shared_fusion",
+        "shared_memory_blackboard",
+        "confidence_weighted_vote_fallback"
+      ]
+    },
+    {
+      "name": "Centralized Multi-Agent System (author-built baseline): 1 coordinator + 5 specialist agents",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 6,
+      "n_expert_agents": 5,
+      "n_rounds": "multi-round (number NR)",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "number of discussion rounds not stated", "evidence": "Sec 4.2"},
+      "flags": {"m_debate": "unclear", "m_hier": true, "m_parallel": "unclear", "m_topology": "star", "m_context": "NR", "m_rag": false, "m_rag_source": "none (closed-book)", "m_tool": false, "m_memory": "unclear", "m_role": true, "m_role_type": "medical", "m_hetero": false, "m_finetuned": false, "m_agg": "synthesis", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": false},
+      "other_mechanisms": [
+        "moderator"
+      ]
+    },
+    {
+      "name": "MedAgents (reimplemented by the authors on Llama-3.1-70B-Instruct)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "multi-round (number NR)",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 2.2; Sec 4.2"},
+      "flags": {"m_debate": true, "m_hier": true, "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": false, "m_rag_source": "none (closed-book)", "m_tool": false, "m_memory": "unclear", "m_role": true, "m_role_type": "medical", "m_hetero": false, "m_finetuned": false, "m_agg": "synthesis", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Multiagent Debate (Du et al.; reimplemented by the authors on Llama-3.1-70B-Instruct)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "iterative debate rounds (number NR)",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "agents and rounds not stated", "evidence": "Sec 4.2"},
+      "flags": {"m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": false, "m_rag_source": "none (closed-book)", "m_tool": false, "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Zero-shot single agent (Llama-3.1-70B-Instruct)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 4.2; Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Zero-shot w/ CoT single agent (Llama-3.1-70B-Instruct)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 4.2; Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Zero-shot w/ CoT + SC (Llama-3.1-70B-Instruct)",
+      "arm_class": "control",
+      "control_type": "self_consistency",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "k samples; k NR", "evidence": "Sec 4.2; Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Few-shot single agent (Llama-3.1-70B-Instruct; number of shots NR)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Few-shot w/ CoT single agent (Llama-3.1-70B-Instruct; number of shots NR)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Few-shot w/ CoT + SC (Llama-3.1-70B-Instruct)",
+      "arm_class": "control",
+      "control_type": "self_consistency",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "k samples; k NR", "evidence": "Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Llama-3.1-70B-Instruct (all arms; serving mode not stated)", "closed": false, "active_params_b": 70, "total_params_b": 70, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "USMLE, English; paper notes four- or five-option formats, variant used not stated", "split": "test", "sampling": "full", "n_items": "NR", "text_mcq": true, "evidence": "Sec 4.1 (test split; no subsampling mentioned); Table 1 header"},
+    {"benchmark": "PubMedQA", "variant": "yes/no/maybe; closed-book (whether abstracts were given as context not stated); subset (e.g. PQA-L) not stated", "split": "test", "sampling": "full", "n_items": "NR", "text_mcq": false, "evidence": "Sec 4.1; Table 1 header (research QA, not exam items)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "n_agents",
+      "mechanism:cot_reasoning",
+      "mechanism:self_evolving_role_assignment",
+      "mechanism:confidence_weighted_vote (vs majority vote)"
+    ],
+    "ofat": "yes"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test": false
+  },
+  "g1": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "Sec 4.2 and Table 1: zero-shot (and CoT) single-agent Llama-3.1-70B-Instruct and MediHive on the same backbone, all run by the authors on the MedQA test split",
+      "P2": "Only a lower bound is derivable: fusion rounds run until stable consensus or max K, and K is not reported; tau_agree and T_debate are given only as examples (Sec 3.2.2-3.2.3)",
+      "P3": "Sec 4.3 and Table 2: CoT, role assignment and confidence-weighted voting each removed; Sec 4.4 and Fig. 4: N = 3/5/7 with other parameters held constant",
+      "P4": "No difficulty-stratified or per-item results; code and prompts only 'upon acceptance' (Code Availability)",
+      "P5": "Sec 5: no significance testing or confidence intervals; no repeated runs reported"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "prop_adaptive_routing_or_difficulty_based", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Rules section 2 codes debate entered only on disagreement as m_early_stop, not ctl_adaptive (Sec 3.2.2 conditional debate). N is fixed at 5 (Sec 4.4), and roles are self-assigned per query (coded expert_recruitment), so there is no routing by difficulty or type to a different configuration"},
+    {"indicator": "any_adaptive_routing_or_difficulty_based", "RA": "true", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "MediHive false (above); the centralized baseline has a fixed coordinator + 5 specialists (Sec 4.2), so false; MedAgents and Multiagent Debate are described in one sentence each (Sec 4.2), so unclear"},
+    {"indicator": "ctl_types", "RA": "other|self_consistency", "RB": "self_consistency", "final": "other|self_consistency", "basis": "RA", "evidence": "Table 1 single-agent arms: zero-shot, zero-shot CoT, few-shot and few-shot CoT are single-call prompting controls (other); the two '+ SC' arms are self_consistency"}
+  ],
+  "notes": "Workflow: the query goes into a shared append-only memory pool; roles are self-assigned in two steps; agents run an independent initial analysis with CoT and self-rated confidence; each agent computes agreement from the pool itself; debate (rebuttal/defense/proposal) runs for T_debate cycles only if agreement < tau_agree; fusion starts at k = 2 (full history), then k > 2 (previous round only), and stops after two consecutive rounds >= tau_agree or at K. The Reporter then applies a deterministic rule: the supermajority answer, or a confidence-weighted vote if K is reached. Whether it uses an LLM for the reasoning trace is not stated, so it is not counted as an agent. Hyperparameters appear only as examples (tau_agree 0.8, T_debate 2); K, decoding settings, the SC sample count and the few-shot exemplar count are not stated. Algorithm 1 is empty in the extracted text (extraction artefact). Corrections to both coders: (1) m_memory set false because the shared memory pool is the per-query blackboard, with no cross-question retention described (rules section 2: within-question context does not count); (2) m_early_stop true and ctl_adaptive false for disagreement-conditional debate, per rules section 2. m_selfrefine false: agents update their stance after reviewing peers' arguments in fusion, which is coded under m_debate, and there is no feedback-to-own-output revision loop (cf. 2509.23725). m_hier false: no superior agent, and the Reporter's aggregation is a deterministic rule (Sec 3.3; Conclusion). Centralized baseline m_debate unclear: it has a 'multi-round discussion', but the paper says it lacks both conditional debate and iterative fusion (Sec 4.3). Debate and fusion are not ablated (Sec 4.3), and the default N = 5 was chosen from the N-sweep on the same evaluation benchmarks (Sec 4.4). MedQA option variant and item counts are not stated. No significance tests, CIs or cost analysis (Sec 5). Code, prompts and scripts are promised 'upon acceptance' or on request. All MAS baselines were reimplemented on the same backbone, closed-book, with configurations given in one sentence each."
+}

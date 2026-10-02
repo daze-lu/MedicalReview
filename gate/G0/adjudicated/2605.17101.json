@@ -1,0 +1,165 @@
+{
+  "study_key": "2605.17101",
+  "title": "SEMA-RAG: A Self-Evolving Multi-Agent Retrieval-Augmented Generation Framework for Medical Reasoning",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 2.2, Sec 3 and Alg. 1: three role-prompted agents (I-, E-, A-Agent) run as separate calls on one shared LLM. The I-Agent's clinical schema drives the E-Agent's sufficiency-audited retrieval, and the A-Agent adjudicates the schema, final query set and evidence into a report before answering (borderline MAS, see notes). Sec 4.1.1 and Table 6: MMLU-Med, MedQA-US and MedMCQA (MIRAGE) are text exam MCQ; Table 1 is run by the authors"
+  },
+  "arms": [
+    {
+      "name": "SEMA-RAG (proposed): I-Agent (clinical schema) -> E-Agent (sufficiency-driven iterative retrieval) -> A-Agent (evidence adjudication report + answer), one shared LLM",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 3,
+      "n_expert_agents": 2,
+      "n_rounds": "single pass I -> E -> A; E-Agent retrieval loop stops on sufficiency flag, stagnation or Tmax (default Tmax = 2; 1-9 explored in Fig. 3)",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 4.8,
+        "min": 4,
+        "max": 5,
+        "formula": "1 I-Agent call + T E-Agent calls (1 <= T <= Tmax = 2) + 2 A-Agent calls (adjudication report, answer selection) = 3 + T; retrieval operations are not LLM calls; reported mean is for MedQA-US with deepseek-v3.1",
+        "evidence": "Table 5 'Calls' column; Alg. 1; Sec 4.1.3 defaults"
+      },
+      "flags": {
+        "m_debate": false,
+        "m_hier": false,
+        "m_parallel": false,
+        "m_topology": "chain",
+        "m_context": "summary",
+        "m_rag": true,
+        "m_rag_source": "Textbooks (Jin et al. 2021) + StatPearls; MedCPT dual-encoder dense retrieval with FAISS, top-k = 16 per query, up to m = 3 follow-up queries per round; question-only retrieval (MIRAGE setting)",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": true,
+        "m_role_type": "generic",
+        "m_hetero": false,
+        "m_finetuned": false,
+        "m_agg": "synthesis",
+        "m_confidence": false,
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": true,
+        "ctl_adaptive": false
+      },
+      "other_mechanisms": [
+        "clinical_schema_extraction",
+        "sufficiency_driven_iterative_retrieval",
+        "evidence_adjudication_report",
+        "document_id_dedup",
+        "role_specific_decoding_temperature"
+      ]
+    },
+    {
+      "name": "CoT single agent, no retrieval (same backbone)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "single call", "evidence": "Table 5 (MedQA-US, deepseek-v3.1); Sec 4.1.2"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MedCPT single-round retrieval (same backbone)",
+      "arm_class": "control",
+      "control_type": "single_agent_rag",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "single-round retrieval then answer; not in Table 5", "evidence": "Sec 4.1.2; Table 1"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MedRAG retrieval-fusion RAG (same backbone; official settings)",
+      "arm_class": "control",
+      "control_type": "single_agent_rag",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "single call after one retrieval", "evidence": "Table 5 (MedQA-US, deepseek-v3.1); Sec 4.1.2"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "i-MedRAG iterative follow-up-question RAG (same backbone; authors' reproduction with three fixed retrieval rounds)",
+      "arm_class": "control",
+      "control_type": "single_agent_rag",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 3, "min": null, "max": null, "formula": "three fixed retrieval rounds", "evidence": "Table 5 (MedQA-US, deepseek-v3.1); Sec 4.3.2"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "deepseek-v3.1 (provider API; thinking vs non-thinking mode not stated)", "closed": false, "active_params_b": 37, "total_params_b": 671, "moe": true, "reasoning_model": "unclear", "medical_ft": false, "param_source": "public", "used_in": "both"},
+    {"model": "kimi-k2 (provider API)", "closed": false, "active_params_b": 32, "total_params_b": 1000, "moe": true, "reasoning_model": false, "medical_ft": false, "param_source": "public", "used_in": "both"},
+    {"model": "qwen3-coder-plus (provider API product; weights not released under this name)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"},
+    {"model": "gemini-2.0-flash (provider API)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"},
+    {"model": "glm-4.0-flash (provider API)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"},
+    {"model": "gemma3:4b (App. F.2 robustness run, MedQA-US only)", "closed": false, "active_params_b": 4, "total_params_b": 4, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MMLU-Med", "variant": "MIRAGE version; 6 subtasks (clinical knowledge, medical genetics, anatomy, professional medicine, college biology, college medicine); 4-choice, English", "split": "NR (MIRAGE preprocessed set)", "sampling": "full", "n_items": 1089, "text_mcq": true, "evidence": "Sec 4.1.1; App. B.1; Table 6"},
+    {"benchmark": "MedQA", "variant": "MedQA-US (USMLE), 4-option, English; MIRAGE version", "split": "NR (MIRAGE preprocessed set)", "sampling": "full", "n_items": 1273, "text_mcq": true, "evidence": "Sec 4.1.1; App. B.2; Table 6"},
+    {"benchmark": "MedMCQA", "variant": "AIIMS / NEET-PG, 4-choice; MIRAGE version", "split": "NR (MIRAGE preprocessed set)", "sampling": "full", "n_items": 4183, "text_mcq": true, "evidence": "Sec 4.1.1; App. B.3; Table 6"},
+    {"benchmark": "PubMedQA", "variant": "PubMedQA* (MIRAGE): abstract context removed, yes/no/maybe, question-only retrieval", "split": "NR (MIRAGE preprocessed set)", "sampling": "full", "n_items": 500, "text_mcq": false, "evidence": "Sec 4.1.1; App. B.4; Table 6 (research QA, not exam items)"},
+    {"benchmark": "BioASQ-Y/N", "variant": "yes/no; MIRAGE version", "split": "NR (MIRAGE preprocessed set)", "sampling": "full", "n_items": 618, "text_mcq": false, "evidence": "Sec 4.1.1; App. B.5; Table 6 (research QA)"},
+    {"benchmark": "HealthBench", "variant": "HealthBench main, English, open-ended (A-Agent final stage adapted to free text); deepseek-v3.1 only", "split": "main", "sampling": "unspecified subsample", "n_items": 500, "text_mcq": false, "evidence": "App. F.3 (random sample, seed not stated; not MCQ)"},
+    {"benchmark": "MAQuE", "variant": "multi-turn medical dialogue; deepseek-v3.1 only", "split": "test", "sampling": "unspecified subsample", "n_items": 200, "text_mcq": false, "evidence": "App. F.3 (random sample, seed not stated; not MCQ)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "mechanism:i_agent_schema_interpretation (removed)",
+      "mechanism:e_agent_iterative_retrieval (removed -> single static retrieval)",
+      "mechanism:a_agent_adjudication (removed -> answer from evidence set)",
+      "n_rounds",
+      "other:query_breadth_m (Table 3)",
+      "other:retriever_medcpt_vs_qwen3_embedding (Table 8)",
+      "other:small_backbone_gemma3_4b (Table 9)"
+    ],
+    "ofat": "yes"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test": false
+  },
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "Table 1: CoT on the same backbone (for each of five API backbones) and SEMA-RAG on the full MIRAGE MedQA-US, MMLU-Med and MedMCQA sets, all run by the authors (Sec 4.1.2-4.1.3). Would become false if ARB reclassifies SEMA-RAG as a non-MAS control (see notes)",
+      "P2": "Table 5 reports mean LLM calls per question; Alg. 1 gives 3 + T with T <= Tmax = 2",
+      "P3": "Sec 4.3 and Table 2: each of the I-, E- and A-Agent removed (MedQA-US, PubMedQA*; deepseek-v3.1); Fig. 3: Tmax 1-9; Table 3: query breadth m",
+      "P4": "No difficulty-stratified or per-item results; no code or prediction release stated",
+      "P5": "Single run (I/E-Agent temperature 1.0); no SD, CI or tests (Sec 4)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "ctl_types", "RA": "single_agent_rag", "RB": "other|single_agent_rag", "final": "other|single_agent_rag", "basis": "RB", "evidence": "Table 1 and Sec 4.1.2: the CoT (no-retrieval) single-agent arm on the same backbone is a control of type other; MedCPT, MedRAG and i-MedRAG are single_agent_rag"},
+    {"indicator": "prop_aggregation", "RA": "synthesis", "RB": "other", "final": "synthesis", "basis": "RA", "evidence": "Sec 3.3 and App. G Fig. 6-8: the terminal A-Agent is prompted to 'Synthesize the final retrieved evidence into a concise, traceable report' (with the I-Agent schema and E-Agent query set as inputs), then selects the option from that report. With no multiple candidate answers to vote on or rank, synthesis is the closest aggregation value"}
+  ],
+  "notes": "Borderline MAS status, flagged for ARB. The three 'agents' are role prompts on one shared LLM (Sec 2.2) run as separate calls in a chain (I -> E -> A). Only the A-Agent produces an answer, and there is no discussion, debate or critique of other agents' answers; the upstream agents hand over artifacts (schema, sufficiency flags, follow-up queries). It is kept as mas_proposed, as both coders agreed, because rules section 1 limits single_llm_role_play to roles played in one call or context, and here downstream agents consume upstream outputs (the A-Agent receives the I-Agent schema and E-Agent query set). If ARB applies plan section 3.1's exclusion of 'a single LLM sequentially playing multiple roles' strictly, SEMA-RAG becomes a single_agent_rag control (an iterative RAG pipeline like i-MedRAG), and G1 P1-P3 become false for lack of a MAS arm. Coding choices: m_hier false because the A-Agent consumes a chain of upstream artifacts rather than aggregating several agents' answers; m_verify false because the E-Agent audits the retrieved evidence's coverage of the schema, not another agent's answer; m_confidence false because the binary sufficiency flag gates retrieval and is coded as m_early_stop; m_selfrefine false because the E-Agent revises retrieval queries, not answers. Cost (Table 5) and all ablations use deepseek-v3.1 only: role removal on MedQA-US and PubMedQA*; Tmax, m, retriever and efficiency on MedQA-US. Baselines 'follow their official settings', and whether MedCPT/MedRAG used the same Textbooks + StatPearls corpus is not explicit. i-MedRAG is the authors' reproduction with three fixed rounds. How the 'Retrieved Evidence Summaries' fed to the E- and A-Agents are produced is not described. The answer prompt allows fallback to parametric knowledge (Fig. 8). All backbones are served by provider APIs with no snapshot IDs or access dates (App. E); kimi-k2 and deepseek-v3.1 parameter counts and MoE status are public facts, and qwen3-coder-plus, gemini-2.0-flash and glm-4.0-flash are treated as closed API models (size NR). App. F.3 HealthBench and MAQuE runs are non-MCQ, deepseek-v3.1 only, and compare against MedRAG only. Prompts in App. G; no code link found."
+}

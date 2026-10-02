@@ -1,0 +1,248 @@
+{
+  "study_key": "2511.06727",
+  "title": "S-DAG: A Subject-Based Directed Acyclic Graph for Multi-Agent Heterogeneous Reasoning",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 3.3 (Eq. 5) and App. B.2 / Table 7: subject-expert and supporting LLM agents pass their outputs along S-DAG edges to a dominant agent that synthesises the final answer; Sec 4.1 and Table 2: author-curated multi-subject subset of MedMCQA (medical entrance-exam MCQ, text) is one of three benchmarks; Table 3-4 runs by the authors"
+  },
+  "arms": [
+    {
+      "name": "S-DAG (proposed): GNN-predicted subject DAG, profiled subject-expert LLMs from a 14-model pool, supporting -> dominant information flow",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "dynamic",
+      "n_expert_agents": "dynamic",
+      "n_rounds": "1 (single pass along the DAG; each node invoked once)",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 4.1,
+        "min": null,
+        "max": null,
+        "formula": "one LLM call per activated subject node (subject-expert, supporting and dominant agents); BERT/GNN/MLP router steps are not LLM calls; reported value is the mean over the MMLU-Pro, GPQA and MedMCQA test sets, not MedMCQA-specific; |S_Q| typically <= 5 (Sec 3.1)",
+        "evidence": "Table 4 '# LLM Calls' column (S-DAG row); App. C efficiency paragraph; Sec 3.1"
+      },
+      "flags": {
+        "m_debate": false,
+        "m_hier": true,
+        "m_parallel": true,
+        "m_topology": "dynamic",
+        "m_context": "full",
+        "m_rag": false,
+        "m_rag_source": "none",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": true,
+        "m_role_type": "medical",
+        "m_hetero": true,
+        "m_finetuned": false,
+        "m_agg": "synthesis",
+        "m_confidence": false,
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": false,
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": [
+        "expert_recruitment",
+        "trained_gnn_router",
+        "llm_subject_capability_profiling",
+        "dag_information_flow"
+      ]
+    },
+    {
+      "name": "MAD - Multi-Agent Debate on Qwen2.5-7B (baseline run by the authors; cited as Du et al. 2023 in Table 3, Liang et al. 2024 in Sec 4.1)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 3,
+      "n_expert_agents": 2,
+      "n_rounds": "1 rebuttal round per Table 8 template (statement -> rebuttal -> judge); not otherwise stated",
+      "calls_per_question": {
+        "source": "derived",
+        "typical": 5,
+        "min": null,
+        "max": null,
+        "formula": "2 statements + 2 rebuttals + 1 judge = 5, assuming each debater rebuts once as in the Table 8 template",
+        "evidence": "Table 8 'Multi-Agent Debate' prompt; Sec 4.1 Baselines"
+      },
+      "flags": {
+        "m_debate": true,
+        "m_hier": true,
+        "m_parallel": true,
+        "m_topology": "full",
+        "m_context": "full",
+        "m_rag": false,
+        "m_rag_source": "none",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": true,
+        "m_role_type": "generic",
+        "m_hetero": false,
+        "m_finetuned": false,
+        "m_agg": "judge",
+        "m_confidence": false,
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": false,
+        "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Symbolic-MoE over the LLM Pool (baseline run by the authors; Chen et al. 2025)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "top-k expert responses aggregated; k and aggregation step not described in this paper", "evidence": "Sec 2 Related Work; Sec 4.1 Baselines; Table 1"},
+      "flags": {
+        "m_debate": false,
+        "m_hier": "unclear",
+        "m_parallel": "unclear",
+        "m_topology": "NR",
+        "m_context": "NR",
+        "m_rag": false,
+        "m_rag_source": "none",
+        "m_tool": false,
+        "m_memory": "unclear",
+        "m_role": "unclear",
+        "m_role_type": "n/a",
+        "m_hetero": true,
+        "m_finetuned": false,
+        "m_agg": "other",
+        "m_confidence": "unclear",
+        "m_verify": "unclear",
+        "m_selfrefine": "unclear",
+        "m_abstain": "unclear",
+        "m_early_stop": "unclear",
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": [
+        "skill_based_top_k_expert_selection"
+      ]
+    },
+    {
+      "name": "CoT single model (Table 3): GPT-4o-mini, Qwen2.5-72B, Llama3.3-70B, Qwen2.5-7B",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Table 3; Table 8 'Single-Model Method' prompt"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Self-Refine on Qwen2.5-7B (single agent: initial answer -> self-feedback -> refine)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1 refinement cycle (Table 8 template)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 3, "min": null, "max": null, "formula": "initial answer + feedback + refine = 3 calls per Table 8 template", "evidence": "Table 3; Table 8 'Self-Refine' prompt"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MoE (Zhou et al. 2022) over the LLM Pool: single expert model selected per query",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "one routed model answers (single-agent baseline counted as 1 call)", "evidence": "Sec 4.1 Baselines; Table 3"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "GraphRouter (Feng et al. 2025) over the LLM Pool: GNN-based single-model router",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "one routed model answers (single-agent baseline counted as 1 call)", "evidence": "Sec 4.1 Baselines; Table 3"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "juntaoyuan/chemistry-assistant-13b (Llama2-13B-Chat base) [pool: Chemistry]", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "deepseek-ai/deepseek-math-7b-instruct [pool: Math]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "ContactDoctor/Bio-Medical-Llama-3-8B [pool: Biomedical]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "BioMistral/BioMistral-7B [pool: Biology]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen/Qwen2.5-Coder-7B-Instruct [pool: Computer Science]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "YiDuo1999/Llama-3-Physician-8B-Instruct [pool: Physician]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "ricdomolm/lawma-8b (Llama3-8B base) [pool: Law]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "tim9510019/Mistral-7B-Economic (zephyr 231023) [pool: Economics]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "warrencain/Business Consulting Finetune Llama 3.1 8b [pool: Business]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Doppelfelix/Deepseek-r1-history-expert (DeepSeek-R1-distill-Qwen-7B base) [pool: History]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": true, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Frrrrrrrrank/Llama-2-7b-chat-hf process-engineering fine-tune [pool: Engineering]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "dentist9111/Llama-3.1-8B-bnb-4bit psychology fine-tune (4-bit) [pool: Psychology]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "EpistemeAI/Mistral-Nemo-Instruct-12B-Philosophy-Math [pool: Philosophy]", "closed": false, "active_params_b": 12, "total_params_b": 12, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "m42-health/Llama3-Med42-8B [pool: Health]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen2.5-7B (variant not stated) [MAD, CoT and Self-Refine]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "GPT-4o-mini [CoT baseline]", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "baseline"},
+    {"model": "Qwen2.5-72B (API inference; variant not stated) [CoT baseline]", "closed": false, "active_params_b": 72, "total_params_b": 72, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "Llama3.3-70B (API inference; variant not stated) [CoT baseline]", "closed": false, "active_params_b": 70, "total_params_b": 70, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedMCQA", "variant": "author-curated multi-subject subset (LLM subject analysis with qwen-turbo-0919, 3 runs, plus manual selection); English medical entrance-exam MCQ", "split": "test (author-defined partition of the curated subset: train 396 / test 169; source MedMCQA split NR)", "sampling": "unspecified subsample", "n_items": 169, "text_mcq": true, "evidence": "Sec 4.1 Datasets; Table 2; App. A.1"},
+    {"benchmark": "MMLU-Pro", "variant": "author-curated multi-subject subset; 14 college-level subjects, English (general domain)", "split": "test (author-defined partition: train 1173 / test 503)", "sampling": "unspecified subsample", "n_items": 503, "text_mcq": false, "evidence": "Sec 4.1 Datasets; Table 2 (not medical)"},
+    {"benchmark": "GPQA", "variant": "author-curated multi-subject subset; graduate-level science, English; GPQA variant NR (general domain)", "split": "test (author-defined partition: train 302 / test 129)", "sampling": "unspecified subsample", "n_items": 129, "text_mcq": false, "evidence": "Sec 4.1 Datasets; Table 2 (not medical)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "mechanism:gnn_dag_generation (vs rule-built DAG from raw LLM subject weights)",
+      "mechanism:llm_profiling_model_selection (vs random model assignment)",
+      "mechanism:graph_topology (S-DAG vs fully connected subject graph)"
+    ],
+    "ofat": "yes"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": 3,
+    "sd_ci_or_test": true
+  },
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "Table 3 (authors' runs on the same curated MedMCQA test set): MAD on Qwen2.5-7B vs CoT on Qwen2.5-7B (same checkpoint label, same items); S-DAG is also compared with the single-model routers MoE and GraphRouter over the same LLM Pool (Sec 4.1 Implementation Details: all methods run by the authors)",
+      "P2": "Table 4 '# LLM Calls' per instance for S-DAG; App. C defines the count as one call per activated subject node",
+      "P3": "Sec 4.3, App. C and Table 4: GNN, LLM profiling and graph topology each removed or replaced (results averaged over the three benchmarks)",
+      "P4": "No difficulty-stratified or per-item results (Sec 4; App.)",
+      "P5": "Sec 4.1 Implementation Details: results averaged across three trials with standard deviations (Table 3)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "any_confidence_or_uncertainty_mechanism", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "S-DAG and MAD have no confidence mechanism (Sec 3.3; Table 8). Symbolic-MoE internals are described only as 'aggregates top-k responses based on skill relevance' (Sec 2; Sec 4.1), so its flag is unclear under rules section 3.2"},
+    {"indicator": "any_early_stopping_or_consensus_threshold", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "S-DAG is a single DAG pass and MAD follows the fixed Table 8 template, so both are false; Symbolic-MoE's procedure is not described in this paper (Sec 2; Sec 4.1), so unclear"},
+    {"indicator": "any_fine_tuned_agents", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Rules section 2 m_finetuned: the study did not train any agent LLM. Pool models are third-party Hugging Face fine-tunes (App. B.1, Table 6), MAD uses Qwen2.5-7B, and the authors trained only the BERT/GNN/MLP router (Sec 3.2; Alg. 2)"},
+    {"indicator": "any_memory", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "No cross-question memory in S-DAG or MAD (Sec 3.3; Table 8). Symbolic-MoE is not described in this paper, so unclear"},
+    {"indicator": "any_self_refine", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "S-DAG and MAD agents do not revise their own outputs (App. B.2 / Table 7; Table 8). Symbolic-MoE is not described in this paper, so unclear. Self-Refine is a single-agent control arm, not a MAS arm"},
+    {"indicator": "any_verifier_or_critic", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "No verifier in S-DAG; the MAD judge is coded as m_agg = judge (Table 8). Symbolic-MoE aggregation is not described in this paper, so unclear"},
+    {"indicator": "prop_fine_tuned_agents", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Rules section 2: third-party fine-tuned checkpoints (Table 6 Hugging Face links) do not count. RA's own notes state the authors did not fine-tune the LLMs; only the router was trained (Sec 3.2)"}
+  ],
+  "notes": "General-domain heterogeneous-reasoning paper. MedMCQA (curated multi-subject subset) is one of three benchmarks, and the ablation (Table 4) reports only averages over MMLU-Pro, GPQA and MedMCQA, with no MedMCQA-specific ablation. The '# LLM Calls' value is likewise a three-benchmark mean. Structure (App. B.2, Table 7): start-node subject-expert agents see only the question, supporting agents add upstream outputs, and the dominant agent integrates. App. A.2 allows more than one dominant subject, but how several dominant nodes yield one answer is not described. Profiling-set inconsistency: Sec 3.2 says the 200 profiling questions are 'randomly select[ed] ... from the test set', while App. A.1 describes a separately reserved set, so profiling and test items may overlap. Coding choices: (1) m_role_type coded 'medical' because agents take domain-expert personas ('You are an expert in [Subject]') chosen from a subject list that includes Medicine, Health and Biology, plus positional roles. These are academic-subject personas, not clinical specialties, and neither enum value fits exactly; ARB may prefer another value. (2) m_parallel true: several start-node agents answer independently before their outputs flow to the dominant agent. (3) Symbolic-MoE is kept as mas_comparator_run, as both coders agreed, but its status is uncertain. Table 1 marks it with no MAS collaboration, Sec 4.2 calls it a multi-agent system, and its aggregation step is not described. If its aggregation is a non-LLM weighted merge, rules section 1 would make it a majority_vote_no_interaction control. (4) MAD topology coded full (two debaters see each other's arguments; the judge sees both). m_finetuned false for all arms: pool models are third-party domain fine-tunes (BioMistral-7B, Bio-Medical-Llama-3-8B, Llama-3-Physician-8B and Llama3-Med42-8B are medical fine-tunes), and only the BERT + GNN + MLP router was trained by the authors. Non-agent models: BERT (question encoder) and qwen-turbo-0919 (subject labelling for curation and router supervision), neither listed as arm backbones. Control arms: CoT single models (4 backbones), Self-Refine (Qwen2.5-7B), and the single-model routers MoE and GraphRouter, all control_type other. MAD is cited as Du et al. 2023 in Table 3 and as Liang et al. 2024 in Sec 4.1. Decoding temperature 0.7, max output 4096 tokens; 70B/Qwen models via API, pool models run locally on A100 40GB; the seed is stated as fixed for router training only. Code on GitHub; the curated subsets are said to be released; no per-item predictions mentioned."
+}

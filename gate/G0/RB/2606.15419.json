@@ -1,0 +1,179 @@
+{
+  "study_key": "2606.15419",
+  "title": "Let LLMs Judge Each Other: Multi-Agent Peer-Reviewed Reasoning for Medical Question Answering",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Heterogeneous groups of 2-5 open LLMs: independent CoT, then cross-model peer scoring and selection of the top-rated chain. Exam MCQ sets: MedQA-USMLE and HeadQA; PubMedQA (with abstract context) also used."
+  },
+  "mas_arms": [
+    {
+      "name": "Multi-agent peer-reviewed reasoning (proposed)",
+      "is_proposed": true,
+      "n_agents": "2-5 (every subset of a 5-model pool: 10 pairs, 10 triplets, 5 quadruplets, 1 quintuplet)",
+      "n_rounds": "1 (one CoT generation stage + one peer-review stage; no iteration)",
+      "calls_per_question_reported": "30 at N=5 (stated as N + N^2 computational units, Discussion)",
+      "calls_per_question_derivable": "yes: N CoT generations + N x N peer-review judgments (each agent scores every chain, including its own) = N + N^2 (6/12/20/30 for N=2/3/4/5); self-excluded ablation: N + N(N-1) = N^2",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "critique/review",
+        "judge"
+      ],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "rank",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "0-5 rubric score plus short justification per (judge, candidate) pair; judge sees question, full reasoning trace and answer, not the ground truth",
+        "score matrix aggregated ('e.g., by mean or median') and the answer of the highest-rated reasoning chain adopted",
+        "self-evaluation included in the main method (judge not told the response is its own)",
+        "deterministic tie-breaking by initial generation order (stable sort)"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Single-model CoT (each of the 5 models)",
+      "type": "other: single-agent CoT, same backbones",
+      "k_or_samples": "1"
+    },
+    {
+      "name": "CoT-based majority voting over the same 2-5 model combinations",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "2-5 models (one CoT answer each)"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "Llama-3.1-8B (base/instruct variant not stated)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen2.5-7B (base/instruct variant not stated)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Phi-4",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "NR",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-LLM-7B (base/chat variant not stated)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-oss-20B (reasoning-effort setting NR)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "20B",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA (USMLE)",
+      "version_or_language": "USMLE-derived, English; option count NR",
+      "split": "test",
+      "subset": "",
+      "n_items": "1273",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "HeadQA",
+      "version_or_language": "Spanish healthcare professional exams (medicine, nursing, psychology, pharmacy, ...); language of items used NR",
+      "split": "test",
+      "subset": "how the 244-item test set was formed is not described",
+      "n_items": "244",
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "yes/no/maybe with the abstract provided as context",
+      "split": "test",
+      "subset": "",
+      "n_items": "500",
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "CoT",
+      "same backbone",
+      "other: CoT-based majority voting across the same 2-5 heterogeneous models"
+    ],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "number of agents: 2-5 models (Fig. 2; averaged over all combinations of each size)",
+      "other: model composition (all 26 subsets of the 5-model pool; Table 2)",
+      "mechanism component: judge prompt wording (3 prompts; Table 3; MedQA-USMLE; 15 combinations)",
+      "mechanism component: answer-generating model excluded from its own judges ('biased peer-review'; Table 4)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "1 (single pass per configuration; fixed seeds, temperature 0.1)",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Pipeline run in 3 decoupled stages (all CoT generations, then all peer reviews, then aggregation), so the CoT, majority-vote and peer-review arms share identical generations. Every agent scores every candidate chain including its own (N^2 judge calls). Aggregation described as 'e.g., by mean or median'; which statistic produced the main results is not explicit. Ties broken by generation order (same rule for majority vote); tie frequency reported in text. Tables 2 and 4 show combinations sorted/selected by test-set average accuracy (no separate validation split), i.e. configuration selection on test data. Uncertainty: 95% bootstrap CIs (1000 resamples) per cell; Fig. 2 error bars = SD across model combinations, not repeated runs; Table 3 SD = across 3 judge prompts. Runtime per phase reported (Fig. 4); compute given only in relative units (N vs N + N^2), no tokens/USD. Base vs instruct variants of Llama-3.1-8B, Qwen2.5-7B and DeepSeek-LLM-7B not stated; GPT-oss-20B reasoning effort NR; open_weights/moe/reasoning coded from model identity. Temperature 0.1, max 1,024 generated tokens, local A100 inference. HeadQA test set of 244 items; how it was formed and the language used are not described. A correlation between peer scores and single-model accuracy is reported (outcome not coded). Code on GitHub; CoT, judge and alternative judge prompts in Supplementary Material 1 (not in the extracted text)."
+}

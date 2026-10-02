@@ -1,0 +1,187 @@
+{
+  "study_key": "2609.01045",
+  "title": "AgentFactory: Towards Automated Agentic System Design and Optimization",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "LLM Debate [9] with 3 rounds is run by the authors on the complete MedQA test set with the same foundation models as all other methods (Sec 4.1; Sec 4.2; Table 1 header) = MAS arm under rules §1. The proposed AgentFactory is an automated design framework whose MedQA workflow is not described (Sec 3.3; Sec 5), so its own multi-agent status is unknown. General-domain paper; MedQA is the only medical benchmark (Sec 4.1)."
+  },
+  "arms": [
+    {
+      "name": "AgentFactory (proposed): LLM-optimizer search over (fine-tuned model, code workflow); the system produced for MedQA is not described",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR at inference (design-time search <= 20 optimization iterations)",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR (MedQA workflow not reported)", "evidence": "Sec 3.3; Sec 4.3; Table 1 header (Cost column = average inference cost across benchmarks, not calls)"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": "unclear", "m_finetuned": true,
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["search_over_architectures", "llm_optimizer_design_time_search", "automated_lora_qlora_full_fine_tuning", "multi_objective_accuracy_cost_latency", "code_based_workflow_representation"]
+    },
+    {
+      "name": "LLM Debate [9] (3 rounds; same foundation model per setting)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "3",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "n_agents x 3 rounds if every agent answers each round (n_agents NR)", "evidence": "Sec 4.2"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "ADAS [17] (automated agentic-system design baseline; discovered MedQA system not described)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Sec 2.2; Sec 4.2"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["search_over_architectures", "code_based_workflow_representation"]
+    },
+    {
+      "name": "AFlow [36] (MCTS-based workflow optimization baseline; discovered MedQA workflow not described)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Sec 2.2; Sec 4.2"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": "unclear", "m_role_type": "unclear", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["search_over_architectures", "mcts_workflow_search"]
+    },
+    {
+      "name": "IO (direct LLM invocation)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Sec 4.2; Table 1 row"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "CoT [30]",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Sec 4.2; Table 1 row"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "CoT-SC [29] (self-consistency, 5 samples)",
+      "arm_class": "control",
+      "control_type": "self_consistency",
+      "k_or_samples": "5",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 5, "min": null, "max": null, "formula": "5 samples", "evidence": "Sec 4.2"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Reflexion (single-agent self-reflection, 3 rounds)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "n/a (3 reflection rounds)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "3",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "3 rounds; calls per round NR", "evidence": "Sec 4.2"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": true,
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Llama-3.1-8B-Instruct (foundation model, setting 1; base for AgentFactory's own fine-tuning)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "GPT-4o-mini (2024-07-18) (foundation model, setting 2; also an optimizer option)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "Jin et al. 2021; region/language and option count NR", "split": "test", "sampling": "full", "n_items": "NR", "text_mcq": true, "evidence": "Sec 4.1 ('complete test sets of MedQA'); ref [18]"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["mechanism:fine_tuning_removed ('w/o fine-tuning'; Fig 5)", "mechanism:workflow_design_removed ('w/o workflow design'; Fig 5)", "other:optimizer_llm (5 optimizers; Table 2)", "other:foundation_model_setting (Llama-3.1-8B-Instruct vs GPT-4o-mini for all methods; Table 1)"],
+    "ofat": "yes"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": false},
+  "uncertainty": {"repeated_runs": 3, "sd_ci_or_test": false},
+  "g1": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "LLM Debate and IO/CoT run on the same foundation model per setting and the complete MedQA test set (Sec 4.1; Sec 4.2; Table 1 structure)",
+      "P2": "No MAS call counts: AgentFactory MedQA workflow not described; Debate agent count NR (Sec 4.2); cost column is averaged USD across benchmarks (Table 1 header)",
+      "P3": "Fig 5 ablation: w/o fine-tuning vs w/o workflow design vs full pipeline (Sec 5.3)",
+      "P4": "No difficulty strata or per-item outputs (Sec 5; no code/data statement)",
+      "P5": "'each experiment repeated three times' (Sec 5.1); no SD/CI reported"
+    }
+  },
+  "resolved_disagreements": [],
+  "notes": "No disagreement rows for this paper. AgentFactory is kept as mas_proposed with mostly 'unclear' flags (coders agreed): rules §2 vocabulary lists search_over_architectures (ADAS/AFlow type) among MAS mechanisms, but the MedQA workflow is never described (only a GSM8K Reflexion-style tool-augmented example, Fig 3, and a FinEval 'Multi-expert Cross-validation' case, Sec 5.2), so whether the evaluated MedQA system has >= 2 exchanging agents is unknown; m_finetuned = true because author-run fine-tuning is part of the full pipeline and Sec 5.3 discusses the fine-tuning component specifically for the domain benchmarks (MedQA, FinEval), i.e. the full MedQA configuration includes it. ADAS and AFlow are run by the authors with the setting's single foundation model; their discovered workflows are not described (MAS status of the discovered systems unknown). LLM Debate flags rag/tool/memory = false and ctl_adaptive = false carried from both coders (manual baseline on the foundation model only, fixed 3 rounds); verify/self-refine/confidence set to 'unclear' (not described; RA had false, RB unclear, masked in the any_ indicators). Corrections to both coders: optimizer-only LLMs (GPT-4o 2024-08-06, Claude-3.5-sonnet 2024-10-22, Gemini Pro 1.5, DeepSeek V3) are design-time optimizers that do not answer items and are removed from backbones; the author-fine-tuned Llama-3.1-8B-Instruct variants are not listed separately because their training data for MedQA are not reported (pool includes benchmark training splits and IndustryInstruction Health-Medicine, Sec 4.3). In the GPT-4o-mini setting AgentFactory may mix both foundation models (Sec 4.2). The optimizer used for Table 1 is not named. Non-medical benchmarks (not listed): MMLU and DROP (random 1,000 test items each), HumanEval, MBPP, GSM8K (full test sets), MATH (617 level-5 problems, 4 types), FinEval (full test set). Only the optimizer meta-prompt is shown (Fig 2); no code link. P3 true under both the literal and a MAS-only reading (AgentFactory components)."
+}

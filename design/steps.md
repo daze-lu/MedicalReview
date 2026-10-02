@@ -29,8 +29,8 @@
 |---|---|---|---|
 | P0 审计与决策 | 现状审计、7 项关键决定 | **☑ 完成** | — |
 | P1 protocol 冻结 | PRISMA-P 17 条、OSF 注册草稿、SHA-256 锚点 | **☑ 完成**（tag `protocol-v1.0`，commit `ce6139e`） | — |
-| P2 检索式开发 | 分面 → 8 库检索式 v1→v2→v3、12 篇 sentinel、PRESS 两轮 | **◐ 差最后一步** | **OpenAlex 每日额度耗尽，v3 未执行 → 门禁② 未最终判定** |
-| P3 正式检索 | 8 个来源逐库执行 formal 检索 | ☐ 未开始 | 等 v3 定版（依赖 P2） |
+| P2 检索式开发 | 分面 → 8 库检索式 v1→v2→v3、12 篇 sentinel、PRESS 两轮 | **☑ 完成**（2026-10-01 门禁② PASS） | — |
+| P3 正式检索 | 8 个来源逐库执行 formal 检索 | ☐ 未开始 | **已解锁**，可以开跑 |
 | P4 去重 | 自动去重 + ≥5% 人工抽查 | ◐ 程序就绪，dev 试跑过 | 等 P3 |
 | P5 筛选 | 校准 → S1 题名 → S2 摘要 → S2b 补摘要 → S3 全文 | **◐ 推到 S3 门口** | **全文尚未下载（等你逐项授权）+ ARB 抽查未判定** |
 | P6 G0 编码体系冻结 | 25 篇双人结构编码 + 裁定 + codebook | ◐ 草案完成 | **codebook_v1.0 待你确认后打 tag** |
@@ -106,7 +106,7 @@ git commit -m "chore: track formal pipeline artifacts (search, screening, gates)
 | 门禁 | 内容 | 状态 |
 |---|---|---|
 | ① | protocol 冻结先于正式检索 | ☑（A-002 以"冻结 + SHA-256 锚点"替代前瞻注册）；但 `sentinel.md` 的锚点已失配、待补登 A-007（ARB-5） |
-| ② | sentinel 召回 100% | ◐ 12 篇中 11 篇已检出，SN12(CAMEC) 等 OpenAlex |
+| ② | sentinel 召回 100% | **☑ 通过**（2026-10-01，12/12 检出、无 MISS(strategy)，记 D-013） |
 | ③ | G0 编码体系冻结先于正式提取 | ◐ 待 ARB-4 |
 | ④ | G1 可行性门禁 | ◐ 待 ARB-3 |
 
@@ -199,25 +199,26 @@ python3 search/formal/sentinel_check.py 3            # 参数是检索式版本�
 
 **第二轮结论**：8 个 v3 文件本身无需修改；R1–R5、R8–R10 已完全落实；R6、R7、R11 只缺执行与记录；参考集 2 的相对召回由 48/51 升到 **51/51**（不含 OpenAlex）。**阻断定版的只剩 OpenAlex**。
 
-### 2.4 ★ 下一步动作：执行 OpenAlex v3
+### 2.4 OpenAlex v3 执行与门禁② 判定（2026-10-01 完成）
 
-**为什么卡住**：无 API key 时 OpenAlex 按 IP 计每日免费额度，已用完。额度 **UTC 零点重置**。
+**额度**：无 API key 时 OpenAlex 按网络 IP 计每日免费额度（约 0.1 美元，检索类请求每次扣 10），UTC 零点重置。2026-09-25 当天耗尽，2026-10-01 恢复。
 
-**两个办法（选一个）**
-
-*办法一：等额度重置后直接跑*
+**执行**
 ```bash
-python3 search/formal/runners.py openalex 3 dev
+python3 search/formal/runners.py openalex 3 dev     # 主行 4,956 / 补充行 1,657 / 并集 5,568
 python3 search/formal/sentinel_check.py 3
 ```
-然后看 `search/sentinel-recall_v3.csv` 里 SN12 是否被 OpenAlex 检出。
+产出 `search/raw/openalex/openalex_dev_20261001T155202.json`。
 
-*办法二：申请 OpenAlex API key（推荐，避免反复受额度限制）*
-到 https://openalex.org/ 注册获取 polite pool 的邮箱标识或 key，写入环境变量后再跑同样两条命令。具体读法见 `search/formal/runners.py` 中 `run_openalex` 的实现。
+**门禁② 结果：PASS** —— `search/sentinel-recall_v3.csv` 中 12/12 至少被一个来源检出，且无 `MISS(strategy)`。
+- SN12（CAMEC）如预期由 OpenAlex 检出。
+- 残留两处单源漏检都是「来源元数据缺词」：SN04 在 OpenAlex 的"摘要"是代码仓库说明，SN12 在 S2 只有题名。协议明确这类非阻断，且两篇都被其他来源检出。
 
-**验收**：`search/sentinel-recall_v3.csv` 中 12/12 至少被一个来源检出 → **门禁② 通过**，在 `protocol/execution-log.md` 新增一条 E-0xx 记录，并在 `protocol/decision-log.md` 记门禁通过。
+**过程中修掉一个脚本缺陷（重要）**：第一次重跑判为 FAIL，原因不是检索式漏了，而是 `sentinel_check.py` 的 `matches()` 把 `excluded_ids` 的 PMID 排除放在 DOI 正向匹配之前 —— OpenAlex 把 SN03 勘误记录的 PMID 42746258 挂在了正文记录（DOI `…101610`）上，于是带着 sentinel 本身 DOI 的记录被当成勘误排除了。改为「DOI 命中即判定为该研究，先于 excluded_ids」后 PASS。详见 `protocol/failures.md` 2026-10-01 08:52 一行。
 
-**门禁② 通过之前不要进 P3。**
+> 这件事的教训：`excluded_ids` 这类排除规则要写成"只在没有正向匹配时生效"，否则聚合源把标识符合并到一起时会反伤。
+
+**登记**：`protocol/decision-log.md` D-013（待你签署）。
 
 ---
 

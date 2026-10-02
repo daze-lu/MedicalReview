@@ -1,0 +1,76 @@
+{
+  "study_key": "2603.24481",
+  "title": "Multi-Agent Reasoning with Consistency Verification Improves Uncertainty Calibration in Medical MCQA",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "MARC: 4 specialist-persona agents on the same Qwen2.5-7B-Instruct, each with Two-Phase self-verification, combined by an S-score-weighted vote; agents never exchange messages. Evaluated on MedQA-USMLE and MedMCQA subsets (100 and 250 items each) selected by disagreement among the paper's own 4 specialist agents. Outcome types: accuracy, ECE, AUROC (calibration is the primary focus)."
+  },
+  "mas_arms": [
+    {
+      "name": "MARC full system (Config 4: 4 specialists + Two-Phase Verification + S-Score Weighted Fusion) (proposed)",
+      "is_proposed": true,
+      "n_agents": "4",
+      "n_rounds": "1 (no inter-agent rounds; each specialist answers once, then runs 3 verification sub-calls)",
+      "calls_per_question_reported": "16 (approx.; Sec. 5.5: 4 specialists x 4 calls, stated as ~16x Config 1)",
+      "calls_per_question_derivable": "yes: 4 specialists x (1 answer + 3 verification sub-calls: question formulation, independent answering, reference answering) = 16; fusion is a non-LLM formula",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other (parallel independent agents; no inter-agent communication; formula-based fusion)",
+      "context_shared": "answer_only (fusion uses each specialist's answer letter + S-score; no inter-agent sharing)",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "vote (S-score-weighted: vote count x mean S-score of supporters)",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": true,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "Two-Phase (consistency) self-verification per specialist (Wu et al. 2024): 4 verification questions extracted from own reasoning, answered independently vs with the reasoning in context; Jaccard-based inconsistency (tau = 0.4; secondary content-word check 0.6)",
+        "S-score = verbalized initial confidence x (1 - inconsistency)",
+        "consensus-dependent calibrated confidence (unanimous: max S-score; otherwise vote-fraction blend of mean and min S-score of supporters)",
+        "five-step clinical CoT protocol in the specialist prompt",
+        "greedy decoding for specialist calls; seeded temperature sampling for verification sub-calls (T = 0.3 / 0.4 / 0.2)"
+      ]
+    }
+  ],
+  "control_arms": [
+    {"name": "C1: single specialist (respiratory persona), no verification", "type": "single_llm_role_play", "k_or_samples": "1"},
+    {"name": "C2: single specialist (respiratory) + Two-Phase Verification", "type": "other: single-agent self-verification (1 answer + 3 verification sub-calls)", "k_or_samples": "1"},
+    {"name": "C3: 4 specialists + S-score fusion without verification (S-score = raw confidence; paper: 'functions as the majority-vote baseline')", "type": "majority_vote_no_interaction", "k_or_samples": "4"},
+    {"name": "Each specialist run alone (respiratory, cardiology, neurology, gastroenterology; Table 4) + post-hoc 'Avg. 4 Specialists' row", "type": "single_llm_role_play", "k_or_samples": "1 each"}
+  ],
+  "backbones": [
+    {"model": "Qwen2.5-7B-Instruct (FP16, local checkpoint)", "checkpoint_stated": true, "open_weights": true, "params_stated": "7B", "moe": false, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false}
+  ],
+  "benchmarks": [
+    {"name": "MedQA-USMLE (MedQA-250, primary)", "version_or_language": "USMLE, English, 4-option", "split": "NR (drawn from ~10,000-question source dataset; split not named)", "subset": "high-disagreement subset (top-ranked by number of differing specialist answers) + random agreement questions per App. A.1", "n_items": "250", "sampling": "seeded subsample (criterion-based disagreement filter + seeded random agreement items; seed value not given)", "seed_stated": false},
+    {"name": "MedQA-USMLE (MedQA-100)", "version_or_language": "USMLE, English, 4-option", "split": "NR (same source pool)", "subset": "same construction as MedQA-250 (nesting with the 250 set not stated)", "n_items": "100", "sampling": "seeded subsample (criterion-based disagreement filter + seeded random agreement items; seed value not given)", "seed_stated": false},
+    {"name": "MedMCQA (MedMCQA-250)", "version_or_language": "English, 4-option, AIIMS PG / NEET-PG, 21 specialties", "split": "NR (drawn from ~49,000-question source dataset; split not named)", "subset": "high-disagreement subset + random agreement questions per App. A.1", "n_items": "250", "sampling": "seeded subsample (criterion-based disagreement filter + seeded random agreement items; seed value not given)", "seed_stated": false},
+    {"name": "MedMCQA (MedMCQA-100)", "version_or_language": "English, 4-option, AIIMS PG / NEET-PG, 21 specialties", "split": "NR (same source pool)", "subset": "same construction as MedMCQA-250 (nesting not stated)", "n_items": "100", "sampling": "seeded subsample (criterion-based disagreement filter + seeded random agreement items; seed value not given)", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "CoT", "same backbone", "other: single specialist persona without verification (C1, respiratory)", "other: each specialist alone + post-hoc average (Table 4)", "other: single specialist + Two-Phase Verification (C2)"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": ["number of agents (1 specialist vs 4 specialists)", "mechanism component: Two-Phase Verification (on/off)"],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {"stratified_results": false, "per_item_results_available": "unclear", "difficulty_source": "author-defined (items selected by disagreement among the paper's own 4 specialist agents)"},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test_reported": true},
+  "availability": {"code": true, "prompts": true, "predictions": "unclear"},
+  "notes": "2x2 factorial ablation (Sec. 3.5): C1 single respiratory specialist; C2 = C1 + Two-Phase Verification; C3 = 4 specialists + S-score fusion without verification (confidence-weighted majority vote; paper says it functions as the majority-vote baseline); C4 = full system. The 'Avg. 4 Specialists' row is a post-hoc descriptive mean of 4 independent single-specialist runs, not a runnable configuration (App. A.3-A.4). Dataset construction (App. A.1): the same 4 specialist agents (letter-only answers, max_new_tokens = 8) scan the source datasets (~10,000 MedQA, ~49,000 MedMCQA questions; split not named) with early stopping after 220 high-disagreement + 60 agreement candidates; subsets = top-ranked high-disagreement items + seeded random agreement items (seed value not given), then shuffled. Inconsistencies: Sec. 3.5 says all evaluation items are high-disagreement, App. A.1 adds agreement items; Sec. 5.5 says both datasets were pre-filtered to the 4 specialties, but no specialty filter appears in App. A.1 and MedMCQA is described as spanning 21 specialties. Whether the 100-item sets are nested in the 250-item sets is not stated. The specialist system prompt contains a '{knowledge_context}' slot whose content is never described (no retrieval is described; RAG is listed as future work). A compute-matched self-consistency comparison was not run (future work, Sec. 6). Single run with greedy decoding; uncertainty via bootstrap 95% CIs (10,000 resamples, fixed seed; App. A.3). Wall-clock minutes per configuration are reported (no tokens/USD). ECE uses 5 bins. Code and 'result files' on GitHub (whether per-item predictions are included is not stated). Control-arm rule used by this coder: plain single-call prompting baselines go under baselines.types; mechanism-bearing non-MAS comparators under control_arms."
+}

@@ -1,0 +1,270 @@
+{
+  "study_key": "2604.17148",
+  "title": "Graph-of-Agents: A Graph-Based Framework for Multi-Agent LLM Collaboration",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 3.2 and App. B prompts: selected LLM agents score each other's responses and pass messages source-to-target and target-to-source, refining answers before pooling; Sec 4.1, Table 1 and Table 3: MedMCQA (medical entrance-exam MCQ, text) in the open-pool setting and a 100-item MedMCQA sample with gpt-4o; all methods run by the authors"
+  },
+  "arms": [
+    {
+      "name": "GoA_Max (proposed): meta-LLM node sampling of top-k = 3 agents from a 6-model pool, peer-score edge sampling, bidirectional message passing, max pooling",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 4,
+      "n_expert_agents": 3,
+      "n_rounds": "1 layer: initial responses -> peer scoring -> source-to-target -> target-to-source message passing",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 11,
+        "min": null,
+        "max": 11,
+        "formula": "1 meta-LLM node sampling + k initial responses + k peer-scoring calls + (k - 1) source-to-target + (k - 1) target-to-source = 11 at k = 3; pruning (tau = 0.05) can only reduce it; model-card summaries are one-off preprocessing; value reported on MMLU-Pro (structure is dataset-independent)",
+        "evidence": "Table 2 'Calls' column; Sec 3.2.1-3.2.4 (Eq. 1-6); App. B prompts"
+      },
+      "flags": {
+        "m_debate": true,
+        "m_hier": true,
+        "m_parallel": true,
+        "m_topology": "dynamic",
+        "m_context": "full",
+        "m_rag": false,
+        "m_rag_source": "none",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": false,
+        "m_role_type": "none",
+        "m_hetero": true,
+        "m_finetuned": false,
+        "m_agg": "rank",
+        "m_confidence": "unclear",
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": false,
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": [
+        "expert_recruitment",
+        "graph_message_passing",
+        "peer_scoring_edges",
+        "edge_pruning_threshold",
+        "graph_pooling_max"
+      ]
+    },
+    {
+      "name": "GoA_Mean (proposed): as GoA_Max with relevance-weighted mean pooling by the meta-LLM",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 4,
+      "n_expert_agents": 3,
+      "n_rounds": "1 layer: initial responses -> peer scoring -> source-to-target -> target-to-source message passing -> meta-LLM pooling",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 12,
+        "min": null,
+        "max": 12,
+        "formula": "GoA_Max structure (11 at k = 3) + 1 meta-LLM pooling call; value reported on MMLU-Pro",
+        "evidence": "Table 2 'Calls' column; Sec 3.2.4 (Eq. 6); App. B Graph-Pooling prompt"
+      },
+      "flags": {
+        "m_debate": true,
+        "m_hier": true,
+        "m_parallel": true,
+        "m_topology": "dynamic",
+        "m_context": "full",
+        "m_rag": false,
+        "m_rag_source": "none",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": false,
+        "m_role_type": "none",
+        "m_hetero": true,
+        "m_finetuned": false,
+        "m_agg": "synthesis",
+        "m_confidence": "unclear",
+        "m_verify": false,
+        "m_selfrefine": false,
+        "m_abstain": false,
+        "m_early_stop": false,
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": [
+        "expert_recruitment",
+        "graph_message_passing",
+        "peer_scoring_edges",
+        "edge_pruning_threshold",
+        "graph_pooling_mean"
+      ]
+    },
+    {
+      "name": "Debate (Du et al.; 6 pool agents in Table 1, 6 gpt-4o agents in Table 3; run by the authors)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 6,
+      "n_expert_agents": 6,
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "rounds and aggregation not described", "evidence": "Table 1 caption; Table 3"},
+      "flags": {"m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": false, "m_rag_source": "none", "m_tool": false, "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": false},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Refine (Self-Refine, Madaan et al.; labelled 'Multi-Agent (6 Agents)'; run by the authors)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 6,
+      "n_expert_agents": 6,
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "multi-agent implementation not described", "evidence": "Table 1 caption; Table 3; Sec 2 ('sequential refinement')"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": false, "m_rag_source": "none", "m_tool": false, "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": true, "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": false},
+      "other_mechanisms": []
+    },
+    {
+      "name": "ReConcile (Chen et al.; 6 agents; 'confidence-based'; run by the authors)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 6,
+      "n_expert_agents": 6,
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Table 1 caption; Table 3; Sec 4.3 Table 4 label"},
+      "flags": {"m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": false, "m_rag_source": "none", "m_tool": false, "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": false, "m_agg": "consensus", "m_confidence": true, "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": false},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MoA (Mixture-of-Agents, Wang et al.; 6 proposers per layer + final aggregator; run by the authors)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 7,
+      "n_expert_agents": 6,
+      "n_rounds": "multiple proposer layers + final aggregator (L not stated; 19 calls imply L = 3)",
+      "calls_per_question": {"source": "reported", "typical": 19, "min": null, "max": null, "formula": "L layers x 6 proposers + 1 aggregator; value reported on MMLU-Pro", "evidence": "Table 2; Sec 1; Sec 3.3 (Eq. 7)"},
+      "flags": {"m_debate": true, "m_hier": true, "m_parallel": true, "m_topology": "full", "m_context": "full", "m_rag": false, "m_rag_source": "none", "m_tool": false, "m_memory": false, "m_role": false, "m_role_type": "none", "m_hetero": true, "m_finetuned": false, "m_agg": "synthesis", "m_confidence": false, "m_verify": false, "m_selfrefine": false, "m_abstain": false, "m_early_stop": false, "ctl_adaptive": false},
+      "other_mechanisms": [
+        "layered_proposer_aggregator"
+      ]
+    },
+    {
+      "name": "Self-MoA (Li et al.; labelled 6 agents; run by the authors; Table 1 only)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 6,
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Table 1 caption"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR", "m_rag": false, "m_rag_source": "none", "m_tool": false, "m_memory": "unclear", "m_role": "unclear", "m_role_type": "n/a", "m_hetero": "unclear", "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "DyLAN (Liu et al.; 8 agents; gpt-4o setting only, Table 3; run by the authors)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 8,
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "configuration not described", "evidence": "Sec 2; Sec 4.2 Scaling Up; Table 3"},
+      "flags": {"m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "dynamic", "m_context": "NR", "m_rag": false, "m_rag_source": "none", "m_tool": false, "m_memory": "unclear", "m_role": true, "m_role_type": "generic", "m_hetero": false, "m_finetuned": false, "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear", "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": true},
+      "other_mechanisms": [
+        "agent_importance_score_peer_rating"
+      ]
+    },
+    {
+      "name": "Single agent zero-shot CoT: each of the 6 pool models alone (Table 1) and gpt-4o alone (Table 3)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Table 1 caption; Table 3"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "SC - Self-Consistency (Wang et al.; labelled 'Multi-Agent (6 Agents)'; Tables 1 and 3)",
+      "arm_class": "control",
+      "control_type": "self_consistency",
+      "k_or_samples": "6 (as labelled; whether votes are over the 6 pool models or 6 samples of one model is not described)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 6, "min": null, "max": null, "formula": "k = 6 samples (self-consistency counted as k calls, rules section 4, P2)", "evidence": "Table 1 caption; Table 3"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Qwen2.5-7B-Instruct [pool: General; also meta-LLM]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen2.5-Coder-7B-Instruct [pool: Code]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Mathstral-7B-v0.1 [pool: Math]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "ContactDoctor/Bio-Medical-Llama-3-8B [pool: Biomedical]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "finance-Llama3-8B [pool: Finance]", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Saul-7B-Instruct-v1 [pool: Legal]", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "gpt-4o (Table 3 scaling setting; version/date not stated)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedMCQA", "variant": "medical entrance-exam MCQ, English; option count not stated (open 7-8B pool setting)", "split": "NR", "sampling": "unspecified subsample", "n_items": "NR", "text_mcq": true, "evidence": "Sec 4.1 Benchmarks; Table 1 header (split, size and sampling not stated; may be a full split)"},
+    {"benchmark": "MedMCQA", "variant": "100 sampled items (gpt-4o scaling setting)", "split": "NR", "sampling": "unspecified subsample", "n_items": 100, "text_mcq": true, "evidence": "Sec 4.2 Scaling Up; Table 3 header"},
+    {"benchmark": "MMLU", "variant": "57 subjects incl. medical ones, reported only in aggregate; stratified 50 per category", "split": "NR", "sampling": "unspecified subsample", "n_items": 2850, "text_mcq": false, "evidence": "Sec 4.1 (50 x 57); Table 1 (no medical-subset result)"},
+    {"benchmark": "MMLU-Pro", "variant": "14 categories; stratified 150 per category", "split": "NR", "sampling": "unspecified subsample", "n_items": 2100, "text_mcq": false, "evidence": "Sec 4.1 (150 x 14); Tables 1, 2, 5 (general domain)"},
+    {"benchmark": "GPQA", "variant": "graduate-level science QA; variant not stated", "split": "NR", "sampling": "unspecified subsample", "n_items": "NR", "text_mcq": false, "evidence": "Tables 1, 3, 5 (general domain)"},
+    {"benchmark": "MATH", "variant": "math problems (Lightman et al.)", "split": "NR", "sampling": "unspecified subsample", "n_items": "NR", "text_mcq": false, "evidence": "Table 1 (not MCQ)"},
+    {"benchmark": "HumanEval", "variant": "Python code generation", "split": "NR", "sampling": "unspecified subsample", "n_items": "NR", "text_mcq": false, "evidence": "Tables 1, 3, 4 (not MCQ)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "n_agents",
+      "mechanism:message_passing_direction_reversed",
+      "mechanism:target_to_source_step",
+      "mechanism:source_to_target_step",
+      "mechanism:relevance_edge_scoring (A_ij = 1)",
+      "other:edge_pruning_threshold_tau",
+      "other:pooling_max_vs_mean",
+      "other:backbone_swap_to_gpt-4o (Table 3)"
+    ],
+    "ofat": "yes"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test": false
+  },
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "Table 3: single-agent gpt-4o and GoA_Max on gpt-4o, same 100-item MedMCQA sample; Table 1: each pool model alone vs GoA / MAS baselines built from the same pool checkpoints on MedMCQA; all run by the authors with zero-shot CoT",
+      "P2": "Table 2 reports LLM calls per query (GoA_Max, GoA_Mean, MoA) and Sec 3.2 / App. B fix the call structure",
+      "P3": "Sec 4.4 and Table 5: message-passing direction, each direction removed, edge scoring removed, top-k = 2/3/5 (MMLU-Pro and GPQA only); Table 3: GoA_Max with 3 vs 6 agents including MedMCQA",
+      "P4": "No difficulty-stratified or per-item results (Sec 4)",
+      "P5": "No repeated runs, SD, CI or tests reported (Tables 1-5)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "ablation_factors", "RA": "agents|mechanism", "RB": "agents|mechanism|scale", "final": "agents|mechanism", "basis": "RA", "evidence": "Table 5 varies message-passing components and top-k, and Table 3 varies 3 vs 6 agents. The gpt-4o experiment (Table 3) swaps the whole pool for a closed model of unstated size, so it is a backbone swap, not a scale variation. RB's 'scale' token comes from the words 'backbone pool' in its factor text"},
+    {"indicator": "any_fine_tuned_agents", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Rules section 2: third-party fine-tuned pool checkpoints do not count (Table 1 caption lists public models); GoA 'operates purely through the prompt interface' with no training (Sec 1), and no arm involves author training"},
+    {"indicator": "any_tools", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "All methods are evaluated with zero-shot CoT prompting (Table 1 caption); no tool or code-execution component is described for any arm, including DyLAN in Table 3 (Sec 2 describes only peer-rating activation over a feed-forward agent network)"},
+    {"indicator": "ctl_types", "RA": "other|self_consistency", "RB": "self_consistency", "final": "other|self_consistency", "basis": "RA", "evidence": "Single-agent zero-shot CoT rows (6 pool models, Table 1; gpt-4o, Table 3) are controls of type other; SC is self_consistency"},
+    {"indicator": "prop_aggregation", "RA": "rank", "RB": "other", "final": "rank", "basis": "RA", "evidence": "Sec 3.2.2 and 3.2.4 (Eq. 2, 6): agents are ranked by peer-assigned relevance scores, and max pooling returns the refined response of the top-ranked source node, which is rank-based selection. GoA_Mean is coded synthesis separately"},
+    {"indicator": "prop_fine_tuned_agents", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Rules section 2 m_finetuned requires the study itself to train the agent models. GoA uses off-the-shelf pool checkpoints (Table 1 caption) and 'operates purely through the prompt interface' without fine-tuning (Sec 1). RA's own notes say there was no training by the authors"},
+    {"indicator": "prop_interaction", "RA": "critique", "RB": "", "final": "critique|discussion|hierarchical", "basis": "neither", "evidence": "App. B prompts and Sec 3.2: edge sampling has each agent score the others' responses for correctness (critique/review). Source-to-target and target-to-source prompts ask agents to refine their own answer from others' responses (discussion). Source nodes finalise after integrating the targets' refined responses, and the top source's output is returned (hierarchical, Sec 3.2.3-3.2.4)"}
+  ],
+  "notes": "General-domain multi-LLM paper. Medical MCQ appears in Table 1 (MedMCQA, open 7-8B pool) and Table 3 (gpt-4o, 100 sampled MedMCQA items). Efficiency (Table 2) is on MMLU-Pro only, ablations (Table 5) on MMLU-Pro and GPQA only, and Table 4 is a HumanEval-only fixed 3-code-agent comparison, so its models (Seed-Coder-8B-Instruct, deepseek-coder-7b-instruct-v1.5) are not listed as backbones. MedMCQA split, size and sampling are not stated for Table 1; MMLU/MMLU-Pro are stratified subsamples with no seed. Coding choices: m_debate true for GoA and MoA under the rules section 2 clause covering answer revision after multi-round exchange (GoA refinement prompts; MoA layered proposers, Eq. 7). m_hier true for GoA_Max because the top-ranked source finalises after integrating the targets' refined responses, and for GoA_Mean because the meta-LLM synthesises. m_role false: specialisation comes from distinct domain models (m_hetero), with no persona prompts. m_verify false: the peer scoring is the ranking and weighting mechanism, coded under m_agg = rank and edge weights. m_confidence unclear: the verbalised 'confidence level' in the initial JSON is used only to filter models that fail the output format (App. B). n_agents_total counts the meta-LLM (per-query node sampling, plus pooling for GoA_Mean) with the 3 selected agents. The node-sampling prompt allows a model index to repeat, and pruning can drop agents. The six MAS baselines use all 6 pool agents (Table 1) or 6 gpt-4o agents (Table 3), and their protocols (rounds, prompts, aggregation) are not described, so their flags are unclear except where named in the text (ReConcile 'confidence-based' / round-table consensus; Refine = Self-Refine). SC is labelled a 6-agent multi-agent method but coded as a self_consistency control per rules section 1. In the gpt-4o setting, how the homogeneous agents are differentiated (node sampling from model cards) is not described. m_finetuned false throughout (rules section 2). All methods use zero-shot CoT; decoding settings not stated; single run with no SD/CI; A6000 GPUs. Code on GitHub and all prompts in App. B."
+}

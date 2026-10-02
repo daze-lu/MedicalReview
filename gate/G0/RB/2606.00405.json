@@ -1,0 +1,517 @@
+{
+  "study_key": "2606.00405",
+  "title": "From Talking Words to Sharing Thoughts: Scalable Multi-LLM Aggregation via Structured Message Passing",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposed method is a logit-level multi-LLM ensemble (one forward pass per model, belief propagation on a factor graph, no inter-LLM text exchange) that the authors frame as multi-agent coordination; text-based MAS baselines (Debate, Refine, ReConcile, MoA, Self-MoA, GoA) are reported on MedMCQA. General-domain paper: MedMCQA (validation-split sample) is the only medical benchmark."
+  },
+  "mas_arms": [
+    {
+      "name": "Relational Aggregation: logit-level factor-graph belief propagation (proposed)",
+      "is_proposed": true,
+      "n_agents": "unclear: 6-model domain-expert pool listed (Sec. 5.1) vs '3 parallel API calls' per question (Tables 3, 7) with one forward pass per model (Sec. 3); 10 models in scalability run (Table 6, GPQA)",
+      "n_rounds": "1 LLM forward pass per model; belief-propagation iterations until convergence (count NR); consensus regimes skip BP (fast-path fusion)",
+      "calls_per_question_reported": "3 (Tables 3 and 7; MMLU-Pro, GPQA, MMLU; not reported for MedMCQA)",
+      "calls_per_question_derivable": "yes: N forward passes (one per ensemble member, answer-letter logits at final position); BP refinement adds 0 LLM calls; total = N",
+      "tokens_or_usd_reported": "yes",
+      "interaction": [
+        "other: no LLM-to-LLM communication; algorithmic belief propagation over output softmax distributions on a bipartite factor graph (LLMs = variable nodes, consistency constraints = check nodes)"
+      ],
+      "topology": "other: dense bipartite factor graph (each variable node linked to all regime-active check nodes)",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "other: relationally calibrated weighted fusion of post-BP beliefs (weights from domain- and regime-conditional accuracy, calibration score and pairwise relational reliability); fast-path fusion in consensus regimes",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": true,
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "epistemic signature (entropy, top-1 confidence, margin, belief shape, pairwise symmetric KL, top-1 agreement) classifying each question into 6 regimes that gate BP and check-node activation",
+        "six check-node types (margin decisiveness, calibrated confidence, dissent, domain expertise, domain-relational, distributional profiling)",
+        "adaptive asymmetric damping that protects a per-query anchor model from being overridden",
+        "per-query anchor selection by weighted domain-conditional and overall historical accuracy",
+        "belief softening (T_soft > 1) before BP and re-sharpening (T_sharp < 1) after",
+        "domain coset classification (question subject -> macro domain) from dataset metadata",
+        "requires per-model historical accuracy, calibration and pairwise relational statistics (estimation data/split NR)"
+      ]
+    },
+    {
+      "name": "Debate [9] (multi-agent debate; baseline, Table 2)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR (described as several rounds)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "debate"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "Refine [28] (Self-Refine; listed by authors under Multi-Agent; baseline, Tables 2 and 6)",
+      "is_proposed": false,
+      "n_agents": "NR (10-agent variant in Table 6, GPQA)",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "other: iterative refinement with feedback (Self-Refine [28]); multi-model use implied by 10-agent variant"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": true,
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "ReConcile [29] (baseline, Tables 2 and 6)",
+      "is_proposed": false,
+      "n_agents": "NR (10-agent variant in Table 6, GPQA)",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "discussion"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": true,
+      "aggregation": "consensus",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "MoA [6] (Mixture-of-Agents; baseline, Tables 2, 3, 6)",
+      "is_proposed": false,
+      "n_agents": "NR (10-agent variant in Table 6, GPQA)",
+      "n_rounds": "NR (multiple layers)",
+      "calls_per_question_reported": "19 (Table 3; MMLU-Pro and GPQA)",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": [
+        "hierarchical aggregation",
+        "other: agents in each layer read and revise all previous-layer full-text responses"
+      ],
+      "topology": "other: layered (each agent conditions on all outputs of the previous layer)",
+      "context_shared": "full",
+      "roles": "NR",
+      "heterogeneous_models": true,
+      "aggregation": "synthesis",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "Self-MoA [12] (baseline, Tables 2 and 6)",
+      "is_proposed": false,
+      "n_agents": "NR (10-agent variant in Table 6, GPQA)",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "hierarchical aggregation"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": false,
+      "aggregation": "synthesis",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "GoA-Max [5] (Graph-of-Agents, max variant; baseline, Tables 2 and 3)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "11 (Table 3; MMLU-Pro and GPQA)",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": [
+        "other: graph-based multi-agent collaboration; agents read, critique and revise each other's full-text responses (Sec. 1 description of [5,6]); details NR"
+      ],
+      "topology": "other: graph (details NR)",
+      "context_shared": "full",
+      "roles": "NR",
+      "heterogeneous_models": true,
+      "aggregation": "other: 'Max' variant (details NR)",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "GoA-Mean [5] (Graph-of-Agents, mean variant; baseline, Table 2)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "other: graph-based multi-agent collaboration; agents read, critique and revise each other's full-text responses (Sec. 1 description of [5,6]); details NR"
+      ],
+      "topology": "other: graph (details NR)",
+      "context_shared": "full",
+      "roles": "NR",
+      "heterogeneous_models": true,
+      "aggregation": "other: 'Mean' variant (details NR)",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "LLM-Blender [1] (Table 7, MMLU only; backbone NR)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "6.00 (Table 7; MMLU)",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "other: pairwise ranking of candidate outputs followed by generative fusion (no inter-agent dialogue)"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": true,
+      "aggregation": "other: pairwise ranking then generative fusion",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "LLM Debate [9] (Table 7, MMLU only; backbone NR)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "12.00 (Table 7; MMLU)",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "debate"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "DyLAN [30] (dynamic LLM-agent network; Table 7, MMLU only; backbone NR)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "4.39 (Table 7; MMLU)",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "other: dynamic LLM-powered agent network (details NR)"
+      ],
+      "topology": "dynamic",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Single-agent experts (each ensemble member alone): Qwen2.5-7B-Instruct, Qwen2.5-Coder-7B-Instruct, Mathstral-7B-v0.1, Bio-Medical-Llama-3-8B, finance-Llama3-8B, Saul-7B-Instruct-v1",
+      "type": "other: single model, same checkpoints as ensemble members",
+      "k_or_samples": "1"
+    },
+    {
+      "name": "SC [14] (Self-Consistency; listed by authors under Multi-Agent)",
+      "type": "self_consistency",
+      "k_or_samples": "NR"
+    },
+    {
+      "name": "Majority (Initial Belief): majority vote over ensemble members' initial predictions",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "N ensemble members (N NR)"
+    },
+    {
+      "name": "Anchor (Initial Belief): prediction of the per-query anchor model alone",
+      "type": "other: single adaptively selected model, no aggregation",
+      "k_or_samples": "1"
+    },
+    {
+      "name": "Single Exec. (Table 7, MMLU only; backbone NR)",
+      "type": "other: single execution",
+      "k_or_samples": "1"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "Qwen2.5-7B-Instruct (General expert)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen2.5-Coder-7B-Instruct (Code expert)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Mathstral-7B-v0.1 (Math expert)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Bio-Medical-Llama-3-8B (Biomedical expert; ContactDoctor)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "finance-Llama3-8B (Finance expert)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Saul-7B-Instruct-v1 (Legal expert)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MMLU",
+      "version_or_language": "57 subjects",
+      "split": "test",
+      "subset": "stratified sampling, 50 questions per subject",
+      "n_items": "NR (50 per subject x 57 subjects stated)",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "MMLU-Pro",
+      "version_or_language": "10-option, 14 categories",
+      "split": "test",
+      "subset": "stratified sampling, 150 questions per category",
+      "n_items": "NR (150 per category x 14 categories stated)",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "GPQA",
+      "version_or_language": "GPQA-Diamond",
+      "split": "Diamond",
+      "subset": "",
+      "n_items": "NR",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MedMCQA",
+      "version_or_language": "Indian medical entrance exams; zero-shot prompt with options A-D",
+      "split": "validation",
+      "subset": "sample from validation split (size and procedure NR)",
+      "n_items": "NR",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "same backbone",
+      "self-consistency",
+      "other: majority vote over ensemble members' initial beliefs (no interaction)",
+      "other: per-query anchor model alone",
+      "other: 'Single Exec.' in Table 7 (MMLU only, backbone NR)"
+    ],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "unclear"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: one check node enabled at a time (margin / calibration / dissent / agreement / domain / coset-relational only) vs all check nodes vs majority aggregation (Table 4; all four benchmarks)",
+      "mechanism component: before vs after BP refinement (Initial vs Refined Belief) for the anchor model and for majority vote (Table 2)",
+      "number of agents: ensemble size 10 (Table 6; GPQA only; added models NR)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": false,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "General-domain method paper; MedMCQA (validation-split sample, n NR) is the only medical benchmark. Proposed system: one forward pass per model reading answer-letter logits -> softmax beliefs; no text generation or inter-model text exchange; BP runs on CPU. It needs per-model historical domain-/regime-conditional accuracy, calibration curves and pairwise relational reliability; the data or split used to estimate these statistics is not stated, so overlap with evaluation items cannot be ruled out from the text. Main configuration adopted from GoA [5] (arXiv 2604.17148, also in the G0 frame). The ensemble is described as 6 domain models, but the efficiency tables report 3 API calls, so the number of active members per question is unclear. Baseline MAS arms are described only by citation: agents, rounds and backbones are not given, and the paper does not say whether their numbers were re-run or taken from prior work. The paper labels SC and Refine as 'Multi-Agent'; coded SC as a control arm and Refine as a MAS arm (a 10-agent variant exists). Table 7 (MMLU domain categories only) adds LLM-Blender, LLM Debate, DyLAN, 'Single Exec.' and Random, backbone not stated. Call/token/time efficiency reported only for MMLU-Pro and GPQA (Table 3) and API calls for MMLU (Table 7). Values of gamma, theta thresholds, T_soft, T_sharp and number of BP iterations NR. Code 'will be made public' (not available); only the belief-extraction prompt is given (Appendix F)."
+}
