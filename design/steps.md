@@ -32,7 +32,7 @@
 | P2 检索式开发 | 分面 → 8 库检索式 v1→v2→v3、12 篇 sentinel、PRESS 两轮 | **☑ 完成**（2026-10-01 门禁② PASS） | — |
 | P3 正式检索 | 8 个来源逐库执行 formal 检索 | ☐ 未开始 | **已解锁**，可以开跑 |
 | P4 去重 | 自动去重 + ≥5% 人工抽查 | ◐ 程序就绪，dev 试跑过 | 等 P3 |
-| P5 筛选 | 校准 → S1 题名 → S2 摘要 → S2b 补摘要 → S3 全文 | **◐ 推到 S3 门口** | **全文尚未下载（等你逐项授权）+ ARB 抽查未判定** |
+| P5 筛选 | 校准 → S1 题名 → S2 摘要 → S2b 补摘要 → S3 全文 | **◐ 全文已取 519/771，筛选未开始** | 252 条待你手动下载；**ARB 抽查未判定** |
 | P6 G0 编码体系冻结 | 25 篇双人结构编码 + 裁定 + codebook | ◐ 草案完成 | **codebook_v1.0 待你确认后打 tag** |
 | P7 G1 可行性门禁 | 25 篇上算 P1–P5 | ◐ 暂定结论已出 | **P4 在阈值边缘，需你决定（见 0.4）** |
 | P8 数据提取 | 双 AI 独立提取 + 核对 + 仲裁 | ☐ 未开始 | 等 S3 与 codebook |
@@ -42,11 +42,13 @@
 
 ### 0.3 现在立刻能做的三件事（按优先级）
 
-1. **授权全文下载** → 解锁 P5 的 S3（见步骤 5.5）
+1. **手动下载 `documents_s3.md` Part 3/4 里的 ★★ 项（35 条）** → 让 S3 筛选的证据更完整（见步骤 5.5.2）
 2. **完成 ARB 抽查裁定** → 解锁 S1/S2 定稿（见步骤 5.6）
 3. **裁定 G1 的 P4** 与 **确认 codebook_v1.0** → 解锁 P8（见步骤 6.3、7.2）
 
-第 1 件与第 2、3 件互不依赖，可以并行。另有一件 5 分钟的补登工作（ARB-5，见步骤 P1），不阻塞任何后续步骤但要在写论文前做掉。
+三件互不依赖，可以并行。另有两件小事：补登 A-007（ARB-5，见步骤 P1）、签署 D-010/D-011/D-012 与 D-013（见 §0.4），都不阻塞后续，但要在写论文前做掉 —— 条目 24a/24c 要如实报告偏离。
+
+**不必等你**：S3 全文筛选可以用已取到的 519 条先开始（见步骤 5.5.4），手动下载的那批后补进来，`claim_manual.py` 会认领。
 
 ### 0.4 五项必须由你（ARB）裁定的事 + 三条待你签署的决定
 
@@ -794,6 +796,14 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 | `python3 screening/tools/arb_packet.py <out.json>` | 生成 ARB 抽查用的数据包 |
 | `python3 screening/tools/carry_over.py <旧unique.jsonl> <旧merged.csv> <新unique.jsonl> <out_dir>` | 检索式升版后把已做的判定结转到新库 |
 
+### 全文获取（2026-10-01 新增）
+| 命令 | 作用 |
+|---|---|
+| `python3 screening/tools/fetch_documents.py [--manifest F] [--retry] [--route R] [--slow N] [--limit N] [--dry-run]` | 按清单下载全文到 `documents/`，抽文本，写 `retrieval_log.csv` 与 `fulltext_index.csv`。`--retry` 重试失败与无途径项；`--slow N` 把所有间隔乘 N（arXiv 大批量后需要 `--slow 30`）；索引逐条原子 upsert，中断最多丢一条 |
+| `python3 screening/tools/resolve_more_routes.py [--limit N]` | 对无途径/失败的记录查 OpenAlex `best_oa_location` 与 Europe PMC，补开放途径 → `extra_routes.csv` + `fulltext_manifest_v2.csv`（原途径只增不减） |
+| `python3 screening/tools/claim_manual.py [--dry-run]` | **手动下载后用这个**：按文件名里的标识符把 `documents/` 里的文件认领到记录，抽文本，索引状态改 `manual` |
+| `python3 screening/tools/make_s3_register.py [pool_tag]` | 生成 `documents_s3.md`（771 条按获取状态分 5 区，Part 3/4 给出应存的确切文件名） |
+
 ### 门禁与分析
 | 命令 | 作用 |
 |---|---|
@@ -817,19 +827,21 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 ## 附录 C · 当前待办清单（照此推进）
 
 ### 立刻可做
-- [ ] **ARB-1** 授权全文下载 → 跑 `fetch_fulltext.py`（步骤 5.5.2）
+- [x] ~~**ARB-1** 授权全文下载~~ → 已授权并执行，519/771 到手（步骤 5.5.1）
+- [x] ~~跑 OpenAlex v3 → 判定门禁②~~ → **门禁② PASS**（步骤 2.4）
+- [ ] 手动下载 `documents_s3.md` Part 3/4 的 ★★ 35 条，然后跑 `claim_manual.py`（步骤 5.5.2）
+- [ ] **S3 全文筛选**可以用已取到的 519 条先开始（步骤 5.5.4）
 - [ ] **ARB-2** 完成 255 条排除抽查 + 8 项待确认事项（步骤 5.6）
 - [ ] **ARB-3** 裁定 G1 的 P4 情景 A/B（步骤 7.2）
 - [ ] **ARB-4** 确认 codebook_v1.0 并打 tag（步骤 6.3）
 - [ ] **ARB-5** 补登 A-007（`sentinel.md` 冻结后改动未留痕，步骤 P1）
-- [ ] 签署 **D-010 / D-011 / D-012**（已执行但未获你确认，见 §0.4 末尾的表）
-- [ ] `git add` 396 个未跟踪文件（B 线全部产物还没进版本库，见 §0.7）
-- [ ] 申请 OpenAlex API key 或等 UTC 零点额度重置 → 跑 OpenAlex v3 → 判定门禁②（步骤 2.4）
+- [ ] 签署 **D-010 / D-011 / D-012 / D-013**（都已执行但未获你确认；D-013 是门禁② 的通过判定）
+- [x] ~~`git add` 396 个未跟踪文件~~ → 已提交 `4947e6e`（§0.7）
 
 ### 解锁后按序做
-- [ ] P3 正式检索（5 个 API + 3 个网页来源 + 引文检索 + 综述追溯）
+- [ ] **P3 正式检索**（门禁② 已通过，可以开跑）：5 个 API + 3 个网页来源 + 引文检索 + 综述追溯
 - [ ] P4 去重 + ≥5% 人工抽查
-- [ ] P5 的 S3 全文筛选 → 排除表 → 流程图计数
+- [ ] P5 的 S3 排除表 → 流程图计数
 - [ ] P8 schema 定版 → 5 篇预试 → 双人提取
 - [ ] P9 偏倚评价 6 域
 - [ ] P10 分析（复用 `main_analysis.py` / `figs.py`）
@@ -841,7 +853,8 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 - Google Scholar 在自动化环境里被拦截（A 线用浏览器做过补充检索，B 线正式检索不依赖它）
 - DBLP API 返回反机器人页
 - CNKI 只能用海外版，题名是英文译名，列表页无摘要
-- 211 篇无开放获取途径，需机构权限手动下载
+- 出版商拦非浏览器客户端：实测 medRxiv、MDPI、IEEE Access、JAMIA 这些**完全开放获取**的地址，对诚实 UA 都返回 403/202。不伪装 UA 绕过；需要真实浏览器的走 Chrome 或手动
+- 252 篇仍无法自动获取，需机构权限（IEEE 66、无 DOI 48、Springer 12、ACM 11、Elsevier 9、MDPI 8）
 
 ---
 
