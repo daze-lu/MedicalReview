@@ -1,0 +1,91 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint. Under review.
+
+Read Quietly, Think Aloud: Decoupling Comprehension and
+Reasoning in LLMs
+Yuanxin Wang, & Ganesh Venkatesh
+AppliedML, Cerebras
+{michael.wang, ganesh.venkatesh}@cerebras.net
+
+arXiv:2507.03327v1 [cs.CL] 4 Jul 2025
+
+Abstract
+Large Language Models (LLMs) have demonstrated remarkable proficiency
+in understanding text and generating high-quality responses. However, a
+critical distinction from human cognition is their typical lack of a distinct
+internal ‘reading’ or deliberation phase before ‘speaking’ (i.e., generating
+text). Humans often engage in silent reading to comprehend context and
+formulate thoughts prior to articulation. This paper investigates methods
+to imbue LLMs with a similar capacity for internal processing.
+We introduce and evaluate techniques that encourage LLMs to ‘read
+silently.’ Our findings indicate that even a straightforward approach, such
+as providing the model with an initial contextual prompt or ‘reading space’
+before it begins predicting subsequent tokens for the final output, can yield
+significant performance improvements. We further enhance this concept by
+developing a ‘reading buddy’ architecture, where an auxiliary component
+silently processes the input and provides refined contextual insights to the
+primary generation model. These approaches aim to foster deeper understanding from LLMs so that they can produce better reasoned responses,
+moving them one step closer to more human-like text processing. Our results indicate that these simple techniques can provide surprisingly strong
+impact on accuracy with multiple point accuracy boost.
+
+1
+
+Introduction
+
+The ability of Large Language Models (LLMs) to tackle complex questions has grown
+remarkably in recent times OpenAI; DeepSeek-AI (2025); Qwen (2025); Gemini et al. (2024).
+This progress has been driven by enhanced training recipes, such as online reinforcement
+learning techniques like Generative Reward Policy Optimization Shao et al. (2024), as well
+as by allocating more computation at inference time. A key breakthrough common to many
+of these advancements is giving the model dedicated space to “think” — a phase where it
+explicitly lays out a chain of reasoning before providing the final answer. This has proven
+to be a powerful mechanism for improving the fidelity and logic of generated responses.
+However, the current paradigm, with its focus on the explicit “thinking” trace, largely
+overlooks the crucial preceding step: the model’s initial comprehension and internalization
+of the context and query. There are currently no widespread methods to explicitly encourage
+an LLM to spend more time processing the input before it begins to speak. Prior work,
+such as Read Again Xu et al. (2024), indicates that providing models with more time to
+”read” and internalize information before they are required to produce a response can lead
+to significant quality improvements, highlighting a clear opportunity for exploration.
+In this work, we address this gap by proposing a novel training recipe and corresponding
+model architecture changes. These modifications are specifically designed to encourage the
+model to “read quietly” before it generates its thinking traces and final answer. We believe
+that formally incorporating a silent reading phase is a promising research direction. By
+providing the model with a superior initial comprehension of the context, we posit that
+this “silent reading” phase can amplify the benefits of test-time “thinking” and could be a
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Approach | Results | Ablation Studies | Conclusion | dataset from medical exams. Applied Sciences, 11(14):6421, 2021. | methods.
+
+=== BENCHMARK (2 sentences, first 12) ===
+- Table 2: Accuracy boost for larger Llama 3.1 70B model on scientific tasks 4 E XPERIMENT M ED QA M ED MCQA P UBMED QA GPQA MMLU L LAMA 3.1 70B + R EAD Q 66.8 74.7 69.1 69.7 79.6 80.0 37.37 38.38 78.9 79.2 Results We now present the empirical validation for our proposed R EAD Q and R EAD QB UDDY methods, with full details on our datasets and training recipe provided in Appendix A.
+- Notably, we see a very significant impact on some tasks, such as an 8 percentage point jump in accuracy on MedQA Jin et al.
+
+=== BASELINE (4 sentences, first 12) ===
+- Techniques such as Chain-of-Thought Wei et al.
+- For each comparison, the baseline is model trained on same dataset without our techniques.
+- We observe a consistent performance improvement for both the R EAD Q and R EAD QB UDDY configurations compared to the baseline model.
+- Chain-of-thought prompting elicits reasoning in large language models, 2023.
+
+=== ARCHITECTURE (2 sentences, first 12) ===
+- However, a critical distinction from human cognition is their typical lack of a distinct internal ‘reading’ or deliberation phase before ‘speaking’ (i.e., generating text).
+- We posit that explicitly modeling these two stages is a critical, yet overlooked, aspect of improving machine reasoning.
+
+=== ABLATION (3 sentences, first 12) ===
+- We suspect our current training recipe may under-train the R EAD QB UDDY variant in particular, not allowing the main model sufficient time to fully leverage the information from the buddy’s embeddings.
+- 4.2 Ablation Studies To better understand the behavior of our methods, we conduct two key ablation studies.
+- We believe that future work with a more carefully curated dataset and a fully ablated training recipe could realize even larger performance improvements from our methods.
+
+=== COST (17 sentences, first 12) ===
+- We introduce and evaluate techniques that encourage LLMs to ‘read silently.’ Our findings indicate that even a straightforward approach, such as providing the model with an initial contextual prompt or ‘reading space’ before it begins predicting subsequent tokens for the final output, can yield significant performance improvements.
+- (2024), as well as by allocating more computation at inference time.
+- (2023) prompting, test-time compute Filipczuk et al.
+- A related line of recent work has begun to explore the differential importance of tokens within a training sample Lin et al.
+- A fundamental challenge in standard autoregressive training: the initial tokens of a sequence are inherently difficult, if not impossible, to predict correctly given the lack of preceding context.
+- Consequently, the training signal becomes disproportionately dominated by the high loss from the unpredictable initial tokens.
+- By designating an initial period for comprehension where the next-token prediction loss is not applied, our work effectively instructs the model to focus on understanding before predicting, thereby sidestepping the problem of penalizing the model for failing at an inherently speculative task.
+- We implement this by applying loss masking to the first K tokens of the input sequence during training.
+- Specifically, for a given sequence, the standard autoregressive next-token prediction loss is not calculated for the first K predictions after each bos token.
+- At a minimum, it addresses the issue of training on high-variance, context-poor initial tokens.
+- These early tokens are inherently difficult to predict, and the gradients derived from them can be noisy and inefficient for learning.
+- However, for long and complex inputs, later tokens in the generated response could also benefit from a continuously available understanding of the preceding context.

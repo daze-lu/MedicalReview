@@ -1,0 +1,99 @@
+=== FIRST PAGES (title, authors, abstract) ===
+W HEN D OES L ATENT C OMMUNICATION PAY ? A C AUSAL AUDIT
+                                              OF R ELAYED KV C ACHES IN M ULTI -AGENT LLM S
+
+                                                                                                A P REPRINT
+
+
+                                                       Jiaming Cheng                        Subhransu Das                           Rajiv Ramnath
+                                                   Independent Researcher               The Ohio State University               The Ohio State University
+
+
+
+
+arXiv:2608.04893v2 [cs.CR] 27 Aug 2026
+                                                                                               A BSTRACT
+                                                  Multi-agent LLM systems relay key–value caches instead of text and credit their gains to exchanged
+                                                  “latent thoughts”. That credit is a claim about which example’s cache is relayed, not merely that one is.
+                                                  We audit it causally in released systems. The cache is replaced with deranged (mismatched-example),
+                                                  zeroed, and moment-matched random counterparts, under two regimes defined by whether the receiver
+                                                  needs the sender’s private information. Where it does, the battery reads ceiling: 100% against 23–25%
+                                                  for answer-irrelevant relays on the primary backbone, a contrast replicated across three families,
+                                                  five checkpoints, and a prose document-QA surface. Where it does not, a pre-registered five-seed
+                                                  protocol establishes equivalence within 2.8 points, a margin anchored to the audited system’s reported
+                                                  gain, under Holm-corrected TOST on GSM8K and ARC-Challenge across three Qwen3 scales and
+                                                  on MedQA at 8B (one cell shows a small detected advantage inside the margin); a second family
+                                                  shows no detected advantage. A large cache effect need not be a pairing effect. In one natural cell,
+                                                  zeroing the relay costs 14.7 points; a mismatched cache, 0.4. Nor is need sufficient: under the same
+                                                  test, delivered channels span ceiling (LatentMAS’s native relay), partial (KVComm’s layer subset),
+                                                  and no detected example-specific transfer (C2C’s released projector). Benchmark deltas do not by
+                                                  themselves establish latent-thought transmission; establishing it takes a mismatched-cache audit,
+                                                  which we release.
+
+                                         1   Introduction
+                                         When a new communication channel improves a system and the improvement is credited to what the channel transmits,
+                                         the credit is a causal claim the improvement alone cannot establish: the same benchmark delta is compatible with content
+                                         the receiver uses and with generi
+
+=== SECTION HEADINGS ===
+1   Introduction | 2     Related Work | 6     Discussion | 7     Conclusion
+
+=== BENCHMARK (18 sentences, first 12) ===
+- Where it does not, a pre-registered five-seed protocol establishes equivalence within 2.8 points, a margin anchored to the audited system’s reported gain, under Holm-corrected TOST on GSM8K and ARC-Challenge across three Qwen3 scales and on MedQA at 8B (one cell shows a small detected advantage inside the margin); a second family shows no detected advantage.
+- Holm-corrected seed-level equivalence testing bounds the cache-matching contrast within ±2.8 points, a margin operationalized from the audited system’s reported gain, on GSM8K and ARC-Challenge across three Qwen3 scales and on MedQA at 8B (one cell shows a small detected advantage inside the margin); a second family shows no detected advantage.
+- On MedQA the total effect sits almost entirely in the non-pairing terms: true versus zero is +14.7 points, against τT D = +0.4 with 90% CI [−1.34, +2.14], both seed-level means from the raw records.
+- The system’s gains are test-split figures; the GSM8K and ARC-Challenge cells use fixed training-split items (MedQA: test split), so the bound reads on the audited item sets.
+- MedQA-USMLE (4-option English test split) (Jin et al., 2020) closes the 8B family (same four-arm battery, seeds 42–46): the two-sided test does not reject (p = .65) and seed signs are mixed: pure equivalence, no directional wording.
+- Qwen3-8B MedQA 75.20 74.80 +0.40 [−1.34, +2.14] .0213 .0213 .650 eq.
+- For the raw TOST at α = .05, a cell passes at margin m exactly when its unadjusted 90% interval lies within ±m, so the smallest passing margin is the interval’s larger absolute endpoint (Table 2): 0.66 (14B ARC-Challenge), 0.98 (8B GSM8K), 1.06 (14B GSM8K), 1.08 (8B ARC-Challenge), 1.59 (4B ARC-Challenge), 1.96 (4B GSM8K), and 2.14 (8B MedQA).
+- In full, the audited cells’ tabulated per-task figures are −1.6 (GSM8K) and +2.3 (ARC-Challenge) at 4B; +1.5 (GSM8K), −0.2 (ARC-Challenge), and +0.3 (MedQA) at 8B; and +1.4 (GSM8K) and −0.3 (ARC-Challenge) at 14B.
+- Conversely, on MedQA the interval [−1.34, +2.14] is compatible with a pairing contribution the size of the system’s +0.3 figure; the licensed claim there is nothing stronger than equivalence within the operationalized margin.
+- Recom- puted from the per-seed ledger (Table 4), the seven-cell Holm-adjusted p-values are .0025 (14B ARC-Challenge), .0039 (14B GSM8K), .0048 (8B ARC-Challenge), .0068 (4B GSM8K), .0068 (8B GSM8K), .0162 (4B ARC-Challenge), and .0213 (8B MedQA).
+- All entries are exact percentages from n=500 per arm-seed; the Qwen3-8B GSM8K and ARC-Challenge cells use seeds 42–45 and 47 (the original seed 46 hit the deterministic out-of-memory failure on their L40S venue and was replaced wholesale by seed 47 per the replacement rule recorded in advance — see Appendix G); the MedQA cell, which ran on A100-SXM4-80GB, and all other cells use seeds 42–46.
+- C2C’s main pairwise-performance tables fix the receiver at Qwen3-0.6B, and the audited Qwen2.5- 7B-Instruct→Qwen3-8B configuration appears in C2C’s published evaluation only as a single untabulated point in its model-size scaling figure (MMLU-Redux, a small gain, consistent with that paper’s own observation that gains shrink for larger receivers), with no evaluation recipe shipped for the pair.
+
+=== BASELINE (10 sentences, first 12) ===
+- Debate, ensembling, and mixture-of-agents exchange visible messages and report accuracy gains from doing so (Du et al., 2024; Wang et al., 2025; Jiang et al., 2023), with self-consistency as the single-model analogue (Wang et al., 2023b) and routing deciding when collaboration is worth invoking (Chen et al., 2024; Ong et al., 2024).
+- Distinct from inter-agent relay, latent reasoning recycles hidden states within a single model (Hao et al., 2024).
+- This last arm is a validity calibration, not a medium comparison: it changes both information availability and the terminal prompt surface, and we never interpret it as a text-channel baseline.
+- The cell’s finalizer re-parses every raw output under the frozen grammar and recomputes correctness from canonical gold records; it establishes self-consistency of the attested outputs, not generation fidelity.
+- Self-consistency improves chain of thought reasoning in language models.
+- D Decomposing Relay Effects D.1 Receiver-Only Baselines A receiver-only condition — the frozen example sets, prompts, and decoding seeds with no cache relay at all — separates two readings of the zero arm’s cost that the four delivered arms cannot: whether zeroing removes genuinely useful generic state or damages the receiver through the retained interface.
+- The receiver-only condition is not the system’s “Single” baseline: it removes the relay from the receiver role while keeping the role’s prompt surface, so its placement above the delivered arms at 4B is a reading of the relay’s generic cost on those surfaces, not a reproduction failure.
+- On the multiple-choice surfaces the collision rate sits near the label-frequency baseline (132/500 = 26.4% on ARC-Challenge; 112/500 = 22.4% on MedQA) — four-option surfaces cannot fall below chance-level collision by construction — and the same null holds there.
+- The audited system’s own full-text baseline (TextMAS, text reasoning and text communication) scores higher than the hybrid arm on every reported task (e.g., 92.3 vs.
+- Latent (continuous, non-verbalized) reasoning replaces intermediate token generation with hidden- state recycling within a single model (Hao et al., 2024).
+
+=== ARCHITECTURE (45 sentences, first 12) ===
+- A C AUSAL AUDIT OF R ELAYED KV C ACHES IN M ULTI -AGENT LLM S A P REPRINT Jiaming Cheng Subhransu Das Rajiv Ramnath Independent Researcher The Ohio State University The Ohio State University arXiv:2608.04893v2 [cs.CR] 27 Aug 2026 A BSTRACT Multi-agent LLM systems relay key–value caches instead of text and credit their gains to exchanged “latent thoughts”.
+- We build that test for multi-agent LLM systems that relay internal state between agents in place of visible text.
+- 2 Related Work Multi-agent LLM collaboration.
+- Debate, ensembling, and mixture-of-agents exchange visible messages and report accuracy gains from doing so (Du et al., 2024; Wang et al., 2025; Jiang et al., 2023), with self-consistency as the single-model analogue (Wang et al., 2023b) and routing deciding when collaboration is worth invoking (Chen et al., 2024; Ong et al., 2024).
+- Latent communication in multi-agent LLM systems.
+- The lineage runs back to emergent communication in multi-agent RL (Foerster et al., 2016; Sukhbaatar et al., 2016; Lazaridou et al., 2017; Mordatch and Abbeel, 2018).
+- Concurrent with this work, Zhang and Emu (2026) audit LatentMAS’s relay on Qwen3-4B/8B (GSM8K, ARC-Challenge, MATH-500) with controlled message replacements whose other-example message parallels our deranged arm, and reach the same motivating conclusion: aggregate accuracy does not identify what a latent message contributes.
+- Concretely, LatentMAS reports an aggregate sequential gain of 2.8% over its text-based counterpart across its nine-benchmark suite (Zou et al., 2026, §4.1); we operationalize that reported figure as an equivalence margin of ±2.8 percentage points on the accuracy scale, the scale on which the system’s per-task improvements are tabulated.
+- We anchor to the aggregate rather than to per-task figures: the tabulated per-task improvements are variance-free point estimates, and on the audited Qwen3 task–backbone cells they run from −1.6 to +2.3 points, several negative — a negative claimed gain yields no margin at all.
+- 6 Discussion Receiver necessity moderates, and does not create, relay value.
+- The released instrument turns “does latent communication work?” from a benchmark-delta debate into a reusable measurement.
+- LCGuard: Latent communication guard for safe KV sharing in multi-agent systems.
+
+=== ABLATION (15 sentences, first 12) ===
+- Our audit asks the corresponding causal question for the latent variant.
+- LatentMAS’s hybrid ablation (v3, appendix Table 7) compares commu- nication media; our audit intervenes on cache content within the delivered latent interface, so both results can hold simultaneously (comparison detail in Appendix E.7).
+- We therefore construct a regime in which the receiver cannot solve the task without the relay.
+- That is exactly why control-arm accuracy on Si -determined queries falls to the level achievable without the private content.
+- 4.2 Natural Regime: Bounding the Pairing Term On GSM8K (Cobbe et al., 2021) and ARC-Challenge (Clark et al., 2018) (fixed training-split items), the receiver can solve the task without the sender.
+- The zero arm here is a geometry-preserving zero-content ablation, not removal of the cache interface; the retained geometry is specified in Appendix F.4.
+- (1) External systems are audited in one released configuration each; retrained or retuned variants could behave differently.
+- A P REPRINT E.7 Complementary Estimands: The Audited System’s Hybrid Ablation Our natural-regime equivalence bound and LatentMAS’s hybrid ablation (v3, appendix Table 7) answer different questions and can hold simultaneously.
+- The ablation’s text arm keeps latent reasoning but replaces the KV relay with decoded text truncated to the last 128 tokens; the reported drop therefore conflates the communication medium with a hard compression rule.
+- 85.5 on GSM8K), so the ablation cannot be read as text-medium harm per se.
+- The ablation matches no token or compute budget between arms and does not specify how latent thoughts are decoded into the transmitted text.
+- The cells audit three of the four feasible surfaces, taking the harder of the two ARC variants.
+
+=== COST (33 sentences, first 12) ===
+- In one natural cell, zeroing the relay costs 14.7 points; a mismatched cache, 0.4.
+- Auditing this attribution matters because the channel is not free: latent relay avoids the loss and cost of re-encoding working state as text (Zou et al., 2026; Fu et al., 2026b; Shi et al., 2026), but locks sender and receiver to compatible checkpoints (absent a learned cross-model projector) and leaves no directly human-readable transcript.
+- A large cache effect need not be a pairing effect: in one natural cell zeroing the relay costs the receiver 14.7 points while a mismatched cache makes no detectable difference.
+- All reported numbers are recomputed from r

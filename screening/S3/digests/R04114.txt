@@ -1,0 +1,106 @@
+=== FIRST PAGES (title, authors, abstract) ===
+The Fortieth AAAI Conference on Artificial Intelligence (AAAI-26)
+
+MedS3 : Towards Medical Slow Thinking with Self-Evolved Soft Dual-sided Process
+Supervision
+Shuyang Jiang1, 3 , Yusheng Liao2, 3 , Zhe Chen2, 3 , Ya Zhang2, 3, * , Yanfeng Wang2, 3 , Yu Wang2, 3, *
+1
+Fudan University
+School of Artificial Intelligence, Shanghai Jiao Tong University
+3
+Shanghai Artificial Intelligence Laboratory
+shuyangjiang23@m.fudan.edu.cn, {liao20160907,chenzhe2018,ya zhang, wangyanfeng622, yuwangsjtu}@sjtu.edu.cn
+2
+
+Abstract
+Medical language models face critical barriers to real-world
+clinical reasoning applications. However, mainstream efforts,
+which fall short in task coverage, lack fine-grained supervision for intermediate reasoning steps, and rely on proprietary
+systems, are still far from a versatile, credible and efficient
+language model for clinical reasoning usage. To this end, we
+propose MedS3 , a self-evolving framework that imparts robust
+reasoning capabilities to small, deployable models. Starting
+with 8,000 curated instances sampled via a curriculum strategy across five medical domains and 16 datasets, we use a
+small base policy model to conduct Monte Carlo Tree Search
+(MCTS) for constructing rule-verifiable reasoning trajectories.
+Self-explored reasoning trajectories ranked by node values
+are used to bootstrap the policy model via reinforcement finetuning and preference learning. Moreover, we introduce a soft
+dual process reward model that incorporates value dynamics:
+steps that degrade node value are penalized, enabling finegrained identification of reasoning errors even when the final
+answer is correct. Experiments on eleven benchmarks show
+that MedS3 outperforms the previous state-of-the-art medical model by +6.45 accuracy points and surpasses 32B-scale
+general-purpose reasoning models by +8.57 points. Additional
+empirical analysis further demonstrates that MedS3 achieves
+robust and faithful reasoning behavior.
+
+Code — https://github.com/pixas/MedSSS
+Extended version — https://arxiv.org/pdf/2501.12051
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated significant potential in the medical domain (Singhal et al. 2023;
+Nori et al. 2023), supporting tasks from clinical note generation (Biswas and Talukdar 2024; Jung et al. 2024) to precise
+diagnosis (Tu et al. 2025; Liao et al. 2024). Despite these advances, accurate reasoning is steadily fundamental to clinical
+decision-making, where diagnostic and treatment recommendations must be grounded in coherent, evidence-based logic
+chains (Cabral et al. 2024; Tordjman et al. 2025). Increasing
+efforts to enhance reasoning capabilities through chain-ofthought (Wei et al. 2022), preference learning (Rafailov et al.
+* Corresponding Authors
+Copyright © 2026, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights reserved.
+
+31319
+
+2023) and reinforcement learning (Guo et al. 2025) highlight
+that correct answers alone are insufficient without trustworthy
+reasoning processes.
+While existing approaches have demonstrated notable performance, two challenges persist. First, the training data
+used in many studies mostly consist of multiple-choice problems (Huang et al. 2025b,a), which lacks sufficient diversity
+and scale, and hence limits model robustness across different
+domains. Second, a growing dependence on large-scale proprietary models (Huang et al. 2025b) introduces practical and
+ethical considerations. Although models distilled from these
+hyper-scale teache
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluation of a reasoning step. | Dataset Collection We first filter out trees with only correct | Experiments | Experiment Setups | evaluation sets. | Data Statistics | datasets and divide them into five dimensions according to | Ablation Study | evaluation due to its small size and consequently unreliable | results highlight the benefits of both self-exploration during | Dataset | Related Works | data with QwQ (Qwen 2024). | Conclusion
+
+=== BENCHMARK (10 sentences, first 12) ===
+- 2019) without contexts, MedMCQA (Pal, Umapathi, and Sankarasubbu 2022), PubHealth (Kotonya and Toni 2020), BioMRC (Pappas et al.
+- (2022)), the medical subsets of MMLU (Hendrycks et al.
+- ‘PQA.’ denotes ‘PubMedQA’, ‘PubH.’ denotes ‘PubHealth’, ‘HFact.’ denotes ‘HealthFact’, and ‘DrugD.’ denotes ‘DrugDose’.
+- 2025) to train a PRM and Setting MedQA MedMCQA PQA.
+- 72 SEER 72 PubMedQA HealthFact 8.0 68 SC 66 Prior SoTA 8.5 9.0 PubHealth 68 66 CoT Iteration 2 21 (a) MMLU-Med BioMRC Figure 3: Interpretability evaluation for models using synthetic data, where MedS3 produces the least hallucinatory contents among other pioneering models.
+- We attribute such superiority to the dual awareness of the PRM, which is trained 31324 P-VS BoN 70 64 7.5 Scale Line SC 71 70 MedMCQA DDX-Plus PRM Performance Score R1-Distill-Llama8B UltraMedical3.1-8B MedQA Average Performance MedS³ HuatuoGPT-o1 22 23 N 24 25 26 (b) Figure 4: Scaling in (a) self-evolution iterations and (b) sampling numbers during test-time.
+- We hypothesize that the soundness of medical diagnosis step 31325 10 0 MedQA MedMCQA Healthfact DDXPlus Dataset SEER Figure 6: Three widely adopted methods to empower models with medical reasoning abilities.
+- PubMedQA: A Dataset for Biomedical Research Question Answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding.
+
+=== BASELINE (7 sentences, first 12) ===
+- To approximate realistic clinical usage and promote medical reasoning models on a broader range of clinical tasks, we curate a training corpus from 16 existing public medical datasets and divide them into five dimensions according to 31322 Baselines We choose the following three categories to serve as baselines: (1) LLMs, including GPT-3.5-turbo (OpenAI 2022), GPT-4o-mini (Achiam et al.
+- All the baselines are evaluated using CoT while MedS3 w/ PRM scores each response with the minimum step value and uses Best-of-N (N=32) to select the final response.
+- 72 SEER 72 PubMedQA HealthFact 8.0 68 SC 66 Prior SoTA 8.5 9.0 PubHealth 68 66 CoT Iteration 2 21 (a) MMLU-Med BioMRC Figure 3: Interpretability evaluation for models using synthetic data, where MedS3 produces the least hallucinatory contents among other pioneering models.
+- We leverage GPT-4o to evaluate baselines that rely on fine-tuning on synthetic datasets, including HuotuoGPT-o1, R1-DistilledLlama-8B and UltraMedical3.1-8B, where each model’s output is scored based on its medical reasonableness, logical coherence, and explainability.
+- Note that the P-VS performance is inferior to BoN, as most plau- Correct Reflect Ratio PRM Base 57% SC 49% Performance 50 CoT 40 24% 30 20 sible reasoning chains arriving at correct answers but with incorrect reasoning steps are labeled with low values by our soft dual-sided PRM.
+- We observe a steady increase in the occurring ratio from directly chain-of-thought prompting to leveraging PRM to conduct BoN evaluation, which indicates both the policy and PRM in MedS3 has been imparted with self-reflection behavior.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ARCHITECTURE (3 sentences, first 12) ===
+- 2.1 Node Selection Within each iteration, we use UCB (Winands, Björnsson, and Saito 2008) as the criterion to select a child T , which is as follows: s ln nTparent UCBT = vC + γ , (1) nT MCTS-guided Evolution Node Rollout As the PRM is not yet accurate enough to serve as a reliable critic, node values are obtained using rollouts based on reasoning trajectories so far.
+- MedCare: advancing medical LLMs through decoupling clinical alignment and knowledge aggregation.
+- Towards Hierarchical Multi-Step Reward Models for Enhanced Reasoning in Large Language Models.
+
+=== ABLATION (1 sentences, first 12) ===
+- 5 5.1 Analysis Ablation Study In this section, we validate the effectiveness of each submodule of MedS3 .
+
+=== COST (6 sentences, first 12) ===
+- Specifically, for a chosen unvisited node Tc at the k-th depth, we set a simulation budget L = max(3, Lk0 ) where L0 = 15, to encourage sufficient simulation trials when the known reasoning path is short, but expect to see a deterministic reasoning result conditioning on a long trajectory.
+- After setting the budget, we prompt the policy model π0 to directly output the answer L times under a specific prompt AnsPrompt: alc ∼ π0 ([s0 ⊕ s1 ⊕ · · · ⊕ sk ] | xAnsPrompt ), This algorithm builds upon an n-ary tree, where every root node is initialized as a multi-step reasoning start s0 =“Let s break down this problem step by step.”.
+- Termination of Search To balance the exploration cost and optimization of policy and reward models, we set two criteria to terminate the exploration.
+- At the end of each reasoning step si (typically a \n\n token), the value vi is used to derive the token label, which is learned by conditioning on all previous steps in an auto-regressive manner.
+- We manually define reflective tokens (Wait, reevaluate, recheck, however, but) and count the ratio of correct responses with these tokens on seven representative benchmarks in Fig.
+- In Computers and Games: 6th International Conference, CG 2008, Beijing, China, September 29-October 1, 2008.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- All the baselines are evaluated using CoT while MedS3 w/ PRM scores each response with the minimum step value and uses Best-of-N (N=32) to select the final response.

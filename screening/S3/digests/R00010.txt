@@ -1,0 +1,39 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Improving Reliability and Explainability of Medical Question Answering Through Atomic Fact-Checking in Retrieval-Augmented Large Language Models: Creation and Validation Study
+these authors contributed equally
+Jan C Peeken, Prof Dr med, PhD, Department of Radiation Oncology, TUM University Hospital Rechts der Isar, TUM School of Medicine and Health, Technical University of Munich, Ismaningerstr 22, Munich, Bavaria, Germany, 49 089 4140-4501; jan.peeken@tum.de
+AbstractBackgroundLarge language models (LLMs) exhibit extensive medical knowledge but are prone to hallucinations and show low fact-level explainability, limiting clinical adoption and regulatory compliance. Existing approaches, such as retrieval-augmented generation, partially address these issues by grounding answers in source documents; however, the aforementioned problems persist.ObjectiveWe propose the application of an atomic fact-checking framework designed to enhance the reliability and explainability of LLMs in medical long-form question answering. By decomposing generated answers into discrete atomic facts and verifying each against an authoritative knowledge base of medical guidelines, this approach enables precise identification and correction of incorrect statements, alongside explicit linkage to supporting literature.MethodsThe fact-checking algorithm operates within a retrieval-augmented generation framework: LLM-generated answers are decomposed into atomic facts (smallest and self-contained information units), each of which is assessed and corrected if FALSE. To determine an optimal strategy, the validation–question and answer (Q&A) set on prostate cancer treatment was tested under varying instructions. An extensive evaluation, including multireader assessments by human medical experts and the automated open Q&A benchmark AMEGA (Autonomous Medical Evaluation for Guideline Adherence), was conducted for the final pipeline. In addition to another radiooncologic test–Q&A set, anonymized real-world tumor board cases and an independent, established neurology-Q&A set were used. Given their transparency and accessibility advantages, we compared various open-source models in pairs of generalist models and their medical fine-tuned counterparts, with regard to performance and improvements by fact-checking.ResultsThe framework significantly reduced hallucinations and inaccuracies. Medical expert assessment and automated benchmarks demonstrated significant improvements in factual accuracy, achieving up to a 50% overall answer improvement and an 80% hallucination detection rate. Notably, the observed gain was strongest in real tumor-board questions—the most challenging dataset. Additionally, the framework achieved high explainability by tracing each atomic fact back to the most relevant chunks from the database, providing a granular, transparent explanation of the generated responses.ConclusionsTo conclude, we present the application of an atomic fact-checking algorithm to medical Q&A. It identifies factual inaccuracies and hallucinations in LLM-generated answers, achieving the greatest gains on clinically realistic, complex questions. Correction via fact-checking improves the overall answer quality while achieving fact-wise explainability, paving the way for more credible clinical use of LLMs.
+Abstract
+Background
+Large language models (LLMs) exhibit extensive medical knowledge but are prone to hallucinations and show low fact-level explainability, limiting clinical adoption and
+
+=== SECTION HEADINGS ===
+Abstract | Methods | Results | Conclusions | Introduction | Evaluation metric | Evaluation metricb | Discussion
+
+=== BASELINE (16 sentences, first 12) ===
+- Prompts were refined until the performance was deemed satisfactory on a validation set; this included increasing the number of few-shot examples from 0 to 1 and finally to 4.
+- Test-set evaluation used four independent blinded physician raters (AD, FB, JN, and MN), with majority voting; disagreements (2 vs 2) were resolved by a blinded fifth rater (JCP).
+- Baseline Approach In order to evaluate how well our atomic fact-checking framework performs compared to other methods, we compared it with the popular framework self-refine [17].
+- Adding few-shot examples to LLM prompts decreased the precision scores (95, 71, and 61 for 0, 1, and 4-shot settings) but increased the sensitivity (recall) scores (44, 62, and 78).
+- A simple chain-of-thought prompt using GPT-4o identified the correct chunk in 75% of cases as the first choice and in 91.9% of cases among the top 3 chunks, outperforming a complex chain-of-thought prompt (instructing the LLM to assign scores and then rank) and cosine similarity with a text-embedding model (see Figure S4 in Multimedia Appendix 1 and Table S3 in Multimedia Appendix 1 for prompts).
+- Open-Source Medical vs Nonmedical Models In the comparison of open-source medical and nonmedical models (Table 2), MedGemma 27B performed best overall, with a balanced accuracy of 90%, a sensitivity of 83%, and a total improvement in answers of 30%, outperforming even the GPT-4o baseline.
+- Comparing the fact-checking performance of multiple open-source large language models (LLMs) and the proprietary GPT-4o (the baseline used in previous experiments)a.
+- Looking at the improved overall answer quality as the main fact-checking outcome, MedGemma 27B demonstrated superior performance compared to its generalist counterpart, Gemma 3 27B, as well as the GPT-4o baseline (30% vs 20% vs 20%) and all other evaluated models.
+- Results of LLM-as-a-judge automated rubric evaluation are shown for the baseline, GPT-4o, and the best-performing open-source model based on F1-score, MedGemma 27B, in Table 3.
+- Baseline scores are for initial answers based on retrieval-augmented generation (RAG).
+- Baseline Comparison Comparison with the competing self-correcting framework self-refine [17] on AMEGA is shown in Table 4.
+- MedGemma 27B achieved notable results and improvements through fact-checking, outperforming even the GPT-4o baseline.
+
+=== ARCHITECTURE (2 sentences, first 12) ===
+- Discussion Our study introduces the first application of an atomic fact-checking framework designed to enhance the reliability and explainability of LLMs used in medical Q&A.
+- LLMs improving over time might alleviate these issues, but, as they will always be stochastic, a rigorous verification mechanism remains necessary, especially in safety-critical domains such as medicine.
+
+=== ABLATION (1 sentences, first 12) ===
+- Evaluation on the validation set revealed the best architectural strategy as 4-shot prompting for answer generation, verdicting, and fact rewriting (ablation study: Table S7 and Figure S1 in Multimedia Appendix 1).
+
+=== COST (5 sentences, first 12) ===
+- The text was chunked into overlapping segments of 512 tokens (100-token overlap) and embedded using S-PubMedBERT [13], a transformer model pretrained on PubMed abstracts, giving it an increased semantic understanding of medical concepts, making it highly suitable for our medical use case.
+- The following metrics were computed: true positive (verdict “FALSE” confirmed by a human), true negative (verdict “TRUE” confirmed by a human), false positive (verdict “FALSE” not confirmed by a human), and false negative (verdict “TRUE” not confirmed by a human).
+- Being a reasoning model (it outputs “thinking” tokens before the final response) likely helps its performance.
+- Finally, the entire fact-checking and rewriting process uses around 10 times more tokens than just the initial response generation (as shown in Table S11 of the Multimedia Appendix 1), which increases the cost and the latency of the system.
+- A more token-efficient approach for our application is currently under investigation.

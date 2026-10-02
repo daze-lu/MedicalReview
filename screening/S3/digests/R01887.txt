@@ -1,0 +1,74 @@
+=== FIRST PAGES (title, authors, abstract) ===
+SOLVE-Med: Specialized Orchestration for Leading
+Vertical Experts across Medical Specialties
+Roberta Di Marinoa,1 , Giovanni Dioguardia,1 , Antonio Romanoa,1 , Giuseppe Riccioa,1 , Mariano Baronea, * ,1 ,
+Marco Postiglioneb,1 , Flora Amatoa,1 and Vincenzo Moscatoa,1
+
+arXiv:2511.03542v1 [cs.CL] 5 Nov 2025
+
+a University of Naples Federico II, DIETI, Naples, Italy
+b Northwestern University, Department of Computer Science, Evanston, IL, United States
+
+Abstract. Medical question answering systems face deployment
+challenges including hallucinations, bias, computational demands,
+privacy concerns, and the need for specialized expertise across diverse domains. Here, we present SOLVE-Med, a multi-agent architecture combining domain-specialized small language models for
+complex medical queries. The system employs a Router Agent for
+dynamic specialist selection, ten specialized models (1B parameters
+each) fine-tuned on specific medical domains, and an Orchestrator
+Agent that synthesizes responses. Evaluated on Italian medical forum data across ten specialties, SOLVE-Med achieves superior performance with ROUGE-1 of 0.301 and BERTScore F1 of 0.697,
+outperforming standalone models up to 14B parameters while enabling local deployment. Our code is publicly available on GitHub:
+https://github.com/PRAISELab-PicusLab/SOLVE-Med.
+
+1
+
+Introduction
+
+The rapid advancement of artificial intelligence in healthcare has catalyzed the emergence of sophisticated question-answering systems
+capable of addressing complex medical queries. With the Healthcare
+Chatbots Market projected to surpass a valuation of US$ 11.8 billion by 20332 , there is an urgent need for reliable, interpretable, and
+privacy-preserving medical AI systems that can operate effectively
+within clinical workflows. Large Language Models (LLMs) have
+demonstrated remarkable capabilities in medical question answering by enabling automatic access to complex knowledge across various domains [20, 25]. However, their deployment in clinical contexts
+faces significant barriers, including hallucinations, bias, limited interpretability, high computational costs, and data privacy concerns associated with closed-source, cloud-based services [15, 18]. Small Language Models (SLMs) represent a compelling alternative paradigm
+that addresses many of these challenges. By combining compact architectures with efficient fine-tuning on domain-specific data, SLMs
+require substantially fewer computational resources for both training
+and inference while enabling local deployment, reduced energy consumption, and enhanced privacy control [6, 21]. Importantly, despite
+their reduced scale, well-tuned SLMs can deliver high task performance and generate accurate, context-aware responses even in complex medical scenarios [11]. This efficiency makes them particularly
+
+suitable for healthcare applications where resource constraints and
+data sensitivity are critical considerations. The multi-agent paradigm
+has gained considerable attention in question-answering systems, offering advantages in modularity, task separation, and system robustness [5, 8]. In medical contexts, where queries often span multiple specialties and require diverse forms of expertise, this framework enables clearer functional boundaries and more reliable outputs
+[23, 17]. However, existing approaches have not fully exploited the
+potential of combining specialized SLMs within a multi-agent architecture specifically designed for medical question answering. Here,
+we p
+
+=== SECTION HEADINGS ===
+Abstract. Medical question answering systems face deployment | Introduction | data sensitivity are critical considerations. The multi-agent paradigm | Experiments | Experimental Setup | Dataset The training data for both the Router Agent (RA) and | Results | Conclusion
+
+=== BENCHMARK (1 sentences, first 12) ===
+- [23] Hang Yang, Hao Chen, Hui Guo, Yineng Chen, Ching-Sheng Lin, Shu Hu, Jinrong Hu, Xi Wu, and Xin Wang, ‘Llm-medqa: Enhancing medical question answering through case studies in large language models’, arXiv preprint arXiv:2501.05464, (2024).
+
+=== BASELINE (2 sentences, first 12) ===
+- Context-aware Question Reformulation Medical Specialists … Mild tachycardia; likely stress-related or deconditioning; consider baseline ECG...
+- As shown in Table 1, the system outperforms several competitive baselines, including larger standalone models such as LLaMA-3.1-8BInstruct [1], Gemma-2-9B-IT [7], and Velvet-14B [3] (which is an Italian LLM).
+
+=== ARCHITECTURE (20 sentences, first 12) ===
+- Here, we present SOLVE-Med, a multi-agent architecture combining domain-specialized small language models for complex medical queries.
+- The system employs a Router Agent for dynamic specialist selection, ten specialized models (1B parameters each) fine-tuned on specific medical domains, and an Orchestrator Agent that synthesizes responses.
+- This efficiency makes them particularly suitable for healthcare applications where resource constraints and data sensitivity are critical considerations.
+- The multi-agent paradigm has gained considerable attention in question-answering systems, offering advantages in modularity, task separation, and system robustness [5, 8].
+- However, existing approaches have not fully exploited the potential of combining specialized SLMs within a multi-agent architecture specifically designed for medical question answering.
+- Here, we present SOLVE-Med (Specialized Orchestration for Leading Vertical Experts across Medical Specialties), a novel multi-agent system that addresses the specific demands of medical question answering through the strategic integration of domain-specialized SLMs.
+- ✔ At each interaction step, SOLVE-Med presents not only the final response generated by the Orchestrator Agent but also the individual outputs from the selected medical specialists, along with the confidence scores assigned by the Router Agent.
+- User Question Neurology Orchestrator Agent Cardiology 0.15 ...
+- The most relevant specialists are selected to generate candidate responses, which are then integrated by the Orchestrator Agent into a single coherent medical answer.
+- Third, an Orchestrator Agent (OA) integrates the individual outputs from the specialists into a coherent and unified final response.
+- This emphasis on recall reflects the system’s design: the Orchestrator Agent subsequently refines the response by filtering out incorrect or irrelevant contributions, thereby enhancing overall precision.
+- The specialist agents consist of a set of ten Small Language Models (SLMs), each finetuned on a distinct medical specialty using the LLaMA-3.2-1B- Instruct model [2].
+
+=== COST (5 sentences, first 12) ===
+- However, their deployment in clinical contexts faces significant barriers, including hallucinations, bias, limited interpretability, high computational costs, and data privacy concerns associated with closed-source, cloud-based services [15, 18].
+- To further enhance runtime efficiency, we employed a quantized version of the model, significantly reducing memory consumption and inference latency while preserving acceptable response quality.
+- Despite its bigger size, quantization significantly reduces memory requirements and inference latency, ensuring the model remains suitable for deployment in hardware-constrained settings.
+- Higher recall comes at the cost of lower precision and more predicted labels per question.
+- As shown in Table 2, increasing β results in higher recall at the cost of reduced precision, as expected.

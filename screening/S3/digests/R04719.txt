@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+RadLite: Multi-Task LoRA Fine-Tuning of Small Language
+Models
+for CPU-Deployable Radiology AI
+Pankaj Gupta, MD1,∗
+Kartik Bose1
+
+arXiv:2605.00421v2 [cs.CL] 4 May 2026
+
+1
+
+Postgraduate Institute of Medical Education and Research, Chandigarh, India
+∗
+
+Corresponding author: Additional Professor, Department of Radiodiagnosis and Imaging,
+Postgraduate Institute of Medical Education and Research, Chandigarh, India
+
+Abstract
+Large language models (LLMs) show promise in radiology but their deployment is limited by
+computational requirements that preclude use in resource-constrained clinical environments. We
+investigate whether small language models (SLMs) of 3–4 billion parameters can achieve strong
+multi-task radiology performance through LoRA fine-tuning, enabling deployment on consumergrade CPUs. We train Qwen2.5-3B-Instruct and Qwen3-4B on 162K samples spanning 9 radiology tasks - RADS classification across 10 systems, impression generation, temporal comparison,
+radiology NLI, NER, abnormality detection, N/M staging, and radiology Q&A - compiled from 12
+public datasets. Both models are evaluated on up to 500 held-out test samples per task with standardized metrics. Our key findings are: (1) LoRA fine-tuning dramatically improves performance
+over zero-shot baselines (RADS accuracy +53%, NLI +60%, N-staging +89%); (2) the two models exhibit complementary strengths - Qwen2.5 excels at structured generation tasks while Qwen3
+dominates extractive tasks; (3) a task-routed oracle ensemble combining both models achieves the
+best performance across all tasks; (4) few-shot prompting with fine-tuned models hurts performance,
+demonstrating that LoRA adaptation is more effective than in-context learning for specialized domains; and (5) models can be quantized to GGUF format (∼1.8–2.4GB) for CPU deployment at
+4–8 tokens/second on consumer hardware. Our work demonstrates that small, efficiently fine-tuned
+models - which we collectively call RadLite - can serve as practical multi-task radiology AI assistants deployable entirely on consumer hardware without GPU requirements. Code and models are
+available at https://github.com/RadioX-Labs/RadLite.
+
+1
+
+Introduction
+
+Radiology report interpretation requires understanding across multiple clinical contexts - from standardized classification systems (RADS) to temporal comparisons, anatomical entity recognition, and clinical
+reasoning through natural language inference. While frontier proprietary models such as GPT-5.2 and
+Gemini 3 demonstrate strong performance on clinical NLP tasks [6, 4], their deployment in clinical settings is constrained by cost, latency, data privacy concerns, and the need for internet connectivity [5].
+This is particularly problematic in resource-limited healthcare settings, rural hospitals, and regions with
+limited internet infrastructure, where on-premise AI tools could have the greatest impact.
+Recent advances in open-weight small language models (SLMs) offer a promising alternative. Models in the 3–4 billion parameter range, such as Qwen2.5-3B-Instruct [2] and Qwen3-4B [3], achieve
+impressive general-purpose performance, raising the question: can these models be efficiently adapted
+to serve as comprehensive radiology AI assistants that run entirely on consumer hardware?
+In this work, we present RadLite, a systematic study of multi-task LoRA fine-tuning [1] for radiology applications targeting CPU deployment. Our contributions are:
+1
+
+1. A comprehensive benchmark evaluating two SLMs acr
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methods | 12 datasets | Evaluation Protocol | Results | Discussion | Conclusion
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Data sourced from Radialog-Instruct [13] (open-domain radiology QA from PMC literature), LLaVA-Med [14] (biomedical QA text pairs), and MedQA-USMLE [15] (USMLE-style questions with radiology content).
+
+=== BASELINE (26 sentences, first 12) ===
+- Empirical evidence that few-shot prompting degrades fine-tuned model performance, supporting the superiority of parameter-efficient fine-tuning over in-context learning for domain specialization.
+- Our work addresses this gap by training specialized small models that outperform zero-shot baselines on the same tasks while being deployable on consumer hardware.
+- We select these models based on their strong performance on the Multi-RADS zero-shot benchmark [6], where both Qwen2.5 and Qwen3 variants ranked among the top-performing open-weight families in the 1–10B class, and to investigate whether their architectural differences affect multi-task radiology performance.
+- For zero-shot baselines, Qwen3’s thinking is disabled via the enable thinking=False parameter in the chat template; when enabled, the model exhausts generation budgets on internal reasoning and produces no answer.
+- Fine-Tuned Performance Figure 2 and Table 3 present the main comparison between zero-shot baselines and LoRA fine-tuned models across all 9 tasks.
+- Fine-tuning produces dramatic improvements across most tasks for both models: • RADS accuracy improves from 24.2% (zero-shot for both models) to 77.0% (Qwen2.5) and 76.4% (Qwen3), a +52–53 percentage point gain.
+- A surprising finding is that fine-tuning can degrade zero-shot capabilities for certain model-task combinations (Figure 3).
+- Qwen2.5’s temporal comparison drops from 0.493 (zero-shot) to 0.293 after fine-tuning, while Qwen3’s improves from 0.542 to 0.923.
+- Notably, Qwen2.5 fine-tuning hurts temporal and NER performance compared to zero-shot, while Qwen3 fine-tuning produces massive gains on the same tasks.
+- 4.4 Few-Shot Prompting Hurts Fine-Tuned Models We evaluate 3-shot prompting with the fine-tuned Qwen3-4B model on RADS assignment, selecting same-system examples from the training set.
+- Few-shot prompting reduces overall accuracy by 5.0 percentage points (0.764 → 0.714).
+- In zero-shot evaluation, Qwen3 generates extensive internal reasoning (<think...> tags) before producing outputs.
+
+=== ARCHITECTURE (7 sentences, first 12) ===
+- This is critical for clinical deployment in resource-limited settings, where dedicated GPU hardware may be unavailable.
+- This suggests that multi-task training can cause negative interference for some architectures on specific tasks, and that model architecture plays a critical role in determining which tasks benefit from fine-tuning.
+- A critical finding for clinical deployment is the error direction.
+- Critically, LoRA fine-tuning implicitly suppresses this thinking behavior.
+- Model FP16 Q4 K M Latency tok/s Qwen2.5-3B Qwen3-4B 5.8 GB 7.5 GB 1.8 GB 2.4 GB 2.6 s 4.6 s 7.7 4.4 14 5 Discussion RadLite demonstrates substantial gains across all 9 radiology tasks after LoRA fine-tuning.
+- This occurs because the shared LoRA parameters are optimized for the aggregate loss across all tasks, causing interference on tasks where the model’s zero-shot representations are already well-suited.
+- RadGraph2: Modeling Disease Progression in Radiology Reports via Hierarchical Information Extraction.
+
+=== ABLATION (2 sentences, first 12) ===
+- We select these models based on their strong performance on the Multi-RADS zero-shot benchmark [6], where both Qwen2.5 and Qwen3 variants ranked among the top-performing open-weight families in the 1–10B class, and to investigate whether their architectural differences affect multi-task radiology performance.
+- A single training epoch was chosen because the 162K-sample corpus with task-weighted sampling provides sufficient coverage of all tasks without the overfitting risk of multiple passes over the data.
+
+=== COST (20 sentences, first 12) ===
+- While frontier proprietary models such as GPT-5.2 and Gemini 3 demonstrate strong performance on clinical NLP tasks [6, 4], their deployment in clinical settings is constrained by cost, latency, data privacy concerns, and the need for internet connectivity [5].
+- Demonstration that the resulting models can be quantized to ∼1.8–2.4GB and deployed on consumer CPUs at 4–8 tokens/second, eliminating the need for GPU infrastructure.
+- The trend toward smaller, deployable models is growing [33], motivated by privacy, cost, and latency requirements.
+- CXR = Chest X-ray; CT = Computed Tomography; MRI = Magnetic Resonance Imaging; PET = Positron Emission Tomography; Multi = Multiple modalities.
+- All seven projection matrices (q proj, k proj, v proj, o proj, gate proj, up proj, down proj) are targeted rather than a subset, ensuring that both attention and feed-forward sub-modules are adapted - an empirically important choice for tasks with diverse output formats spanning free-text generation and single-token classification.
+- Maximum sequence length of 1024 tokens covers the large majority of training samples.
+- For zero-shot baselines, Qwen3’s thinking is disabled via the enable thinking=False parameter in the chat template; when enabled, the model exhausts generation budgets on internal reasoning and produces no answer.
+- This suggests fundamental architectural differences: Qwen2.5’s standard decoder excels at autoregressive text generation, while Qwen3’s architecture (with improved attention mechanisms) is better suited for extractive token-level tasks.
+- With limited generation budgets (e.g., 30 tokens for RADS), the model exhausts its budget on reasoning and fails to produce structured answers, achieving only 16% RADS validity even with 512 additional thinking tokens.
+- The fine-tuned Qwen3 model directly produces structured outputs without reasoning, because the training data contains no thinking tokens.
+- Qwen2.5-3B achieves near-real-time inference at 7.7 tokens/second, and a typical RADS query completes in approximately 2.6 seconds.
+- Both models operate well below this threshold, with Qwen2.5-3B offering the best speed–size tradeoff at 1.8 GB and 7.7 tokens/second.
+
+=== SAMPLE_SIZE (19 sentences, first 12) ===
+- 3.2 Training Data Our training corpus consists of 161,586 samples spanning 9 radiology tasks compiled from 12 publicly available datasets.
+- • Impression Generation (30,000 samples): Generating concise impression sections from radiology report findings.
+- • Radiology Q&A (30,000 samples): Answering clinical questions about radiology images and reports.
+- • Temporal Comparison (30,000 samples): Identifying changes (new, worsened, improved, resolved, unchanged) between findings across serial radiology reports.
+- • Radiology NER (25,000 samples): Extracting anatomical structures, observations (present/absent/uncertain), and change indicators from reports using the RadGraph schema.
+- • N-staging (19,554 samples): Predicting nodal staging (N0, N1, N2) from body CT reports.
+- • Abnormality Detection (14,962 samples): Multi-label classification of chest X-ray abnormalities from the MIMIC-CXR dataset labeled by CheXbert [9] (14 conditions: consolidation, edema, enlarged cardiomediastinum, fracture, lung lesion, etc.).
+- 3 • RADS Assignment (9,355 samples): Classification across 10 RADS systems - BI-RADS, PI-RADS, LI-RADS (including LR-TR treatment response), TI-RADS, CAD-RADS, VI-RADS, Lung-RADS, O-RADS, NI-RADS, and GB-RADS.
+- Initial corpus of 9,520 samples was cleaned to 9,355 through deduplication and quality filtering.
+- • M-staging (2,235 samples): Predicting metastatic staging (M0, M1) from body CT reports.
+- • Radiology NLI (480 samples): Natural language inference on radiology report sentence pairs (entailment, contradiction, neutral).
+- High-volume tasks (impression, temporal, NER, Q&A) were capped at 30,000 samples through random subsampling to prevent task dominance during training.

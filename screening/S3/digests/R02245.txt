@@ -1,0 +1,103 @@
+=== FIRST PAGES (title, authors, abstract) ===
+From Voting to Agent Collaboration: Answer-Type-Aware
+LLM Pipelines for BioASQ 14b
+Taeyun Roh1,† , Eunha Lee1,† , Wonjune Jang2,† , Sohyun Chung1,† , Junha Jung1,† and
+Jaewoo Kang1,3,*
+1
+
+Department of Computer Science and Engineering, Korea University, Seoul, 02841, Republic of Korea
+Department of Mathematics, Myongji University, Yongin, 17058, Republic of Korea
+3
+AIGEN Sciences, Seoul, 04778, Republic of Korea
+2
+
+Abstract
+
+Biomedical question answering requires not only accurate extraction of information from scientific literature but
+also reliable integration of evidence across multiple documents. This study presents a question-type-specific large
+language model (LLM) framework for BioASQ 14b Task B, designed to improve answer robustness and evidence
+grounding in biomedical question answering. Rather than applying a single prompting strategy to all questions,
+the framework selects different inference procedures for yes/no, factoid, and list questions according to their
+distinct reasoning and evaluation requirements. For yes/no questions, snippet shuffling and self-reflection are used
+to reduce sensitivity to evidence ordering and improve decision stability. For factoid questions, full-snippet input
+is combined with chain-of-thought-based in-context learning to support accurate biomedical entity identification.
+For list questions, a multi-agent architecture is employed, in which evidence extraction, candidate generation,
+answer verification, and final aggregation are handled collaboratively. Preliminary experiments on BioASQ 13b
+were used to identify effective inference strategies for each question type, and the resulting framework was
+subsequently evaluated in the official BioASQ 14b Task B challenge. In the official evaluation, our framework
+showed competitive performance across multiple batches and achieved first place in the factoid subtask of Batch 4.
+These results demonstrate the effectiveness of combining question-type-specific inference, ensemble prediction,
+and agent-based verification for reliable biomedical question answering.
+
+Keywords
+
+BioASQ 14b, LLM, Multi-Agent System, Chain-of-Thought, Prompt Engineering,
+
+1. Introduction
+Biomedical literature is expanding at a pace that makes it increasingly difficult for researchers and
+healthcare professionals to identify precise and reliable answers to specialized questions. Important
+evidence is often distributed across multiple articles, expressed using heterogeneous terminology,
+or reported in partially complementary and sometimes conflicting contexts. As a result, biomedical
+QA systems cannot rely on document retrieval alone. They must read evidence in context, connect
+findings scattered across snippets, and return answers that are concise enough for evaluation while
+still being grounded in the source literature. The BioASQ challenge has served as a major benchmark
+for advancing such capabilities by evaluating systems on biomedical semantic indexing and question
+answering tasks [1, 2]. In particular, BioASQ Task B requires systems to generate exact and ideal
+answers from evidence snippets extracted from biomedical literature, making it a suitable testbed for
+evaluating evidence-grounded reasoning in large language models (LLMs) [2, 3].
+BioASQ Task B includes several answer formats, among which yes/no, factoid, and list questions pose
+distinct reasoning challenges. Yes/no questions require a stable binary decision based on potentially
+
+CLEF 2026 Working Notes, 21 – 24 September
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 4. Methods | Method | 5. Results | 6. Limitations | 7. Conclusion
+
+=== BASELINE (16 sentences, first 12) ===
+- For factoid questions, full-snippet input is combined with chain-of-thought-based in-context learning to support accurate biomedical entity identification.
+- Keywords BioASQ 14b, LLM, Multi-Agent System, Chain-of-Thought, Prompt Engineering, 1.
+- For factoid questions, we combine full-snippet input with chain-of-thought-based in-context learning [21, 22] to support precise identification of biomedical entities.
+- Multiple LLMs are used as complementary biomedical reasoners, and their outputs are aggregated to reduce sensitivity to a single model’s prompt interpretation.
+- The main aggregation logic differs by question type: majority voting for yes/no, consensus filtering for factoid answers, and agentic evidence verification for list answers.
+- The previous baseline denotes the system that achieved state-of-the-art performance in the BioASQ-13b yes/no subtask [8].
+- We extended this baseline with self-reflection, repeated inference, and a verification agent to improve the robustness of yes/no prediction.
+- The initial answer is then determined by majority vote over the sampled outputs.
+- Because conflicting outputs indicate that the evidence may support more than one interpretation, such cases are further examined by a verification agent rather than being resolved solely by majority voting.
+- We further augment the retrieved demonstrations with verified chain-of-thought exemplars.
+- The yes/no branch benefited from repeated inference and majority voting, the factoid branch benefited from fullsnippet reasoning and multi-model consensus, and the list branch benefited from explicit evidence verification and aggregation.
+- The use of full snippets and chain-of-thought-based in-context learning helped stabilize entity extraction, but further improvements require stronger biomedical synonym normalization and abbreviation handling.
+
+=== ARCHITECTURE (26 sentences, first 12) ===
+- For list questions, a multi-agent architecture is employed, in which evidence extraction, candidate generation, answer verification, and final aggregation are handled collaboratively.
+- Keywords BioASQ 14b, LLM, Multi-Agent System, Chain-of-Thought, Prompt Engineering, 1.
+- For list questions, we employ a multi-agent collaboration architecture in which evidence extraction, candidate generation, verification, and final answer aggregation are performed in separate but coordinated stages [23, 17].
+- Given the supplied snippets, the system must determine whether the appropriate response is "yes" or "no." A representative example is: "Can tumor cells be reprogrammed into immune cells?" In many cases, arriving at a correct yes/no decision requires extracting and aggregating information from several snippets rather than depending on any single passage.
+- We did not use a single universal prompt; instead, each branch uses a prompt schema and aggregation strategy tailored to its expected answer space.
+- Multiple LLMs are used as complementary biomedical reasoners, and their outputs are aggregated to reduce sensitivity to a single model’s prompt interpretation.
+- The main aggregation logic differs by question type: majority voting for yes/no, consensus filtering for factoid answers, and agentic evidence verification for list answers.
+- These findings motivated a factoid pipeline that combines full-snippet reasoning, retrieved in-context examples, and multi-model consensus.
+- After normalizing superficial formatting differences, candidates are aggregated by voting.
+- These results motivated a collaborative list-agent pipeline for BioASQ-14b.
+- Submission variants Across batches, submission variants were used to test small changes in prompting, answer normalization, and aggregation thresholds.
+- For example, list-question variants differ in how strongly the verification feedback constrains the final list and in the precision-recall balance of the aggregation agent.
+
+=== ABLATION (18 sentences, first 12) ===
+- Therefore, we used the BioASQ-13b test set as a development benchmark to compare candidate prompting strategies, model backbones, snippet-processing methods, and agent-based variants.
+- As shown in Table 3, agent-based variants achieved the strongest performance on the BioASQ-13b development benchmark, with GPT-5.2 obtaining the best mean precision, recall, and F-measure.
+- Submission variants Across batches, submission variants were used to test small changes in prompting, answer normalization, and aggregation thresholds.
+- For example, list-question variants differ in how strongly the verification feedback constrains the final list and in the precision-recall balance of the aggregation agent.
+- Factoid variants differ mainly in in-context example selection and consensus thresholds.
+- The official result page reports these variants separately as ku_dmis1, ku_dmis2, ku_dmis3, ku_dmis4, and ku_dmis5 when submitted.
+- For each metric, the table reports the maximum score obtained among the submitted variants, with the final row showing the arithmetic mean across batches.
+- Variant Analysis Table 5 Submission variants that produced the best values in selected metric groups.
+- Ties are shown when multiple variants obtained the same value.
+- For yes/no questions, the best-performing variant was largely unchanged across submissions: ku_dmis1 achieved the best scores in Batches 1 and 2, while all variants tied in Batches 3 and 4.
+- In contrast, factoid results show greater sensitivity to variant design, particularly for MRR.
+- While strict accuracy was often shared by multiple variants, the best MRR in later batches came from more specific variants, such as ku_dmis2–5 in Batch 3 and ku_dmis3,5 in Batch 4.
+
+=== COST (5 sentences, first 12) ===
+- The F1-score is computed independently for the “yes” and “no” classes, yielding 𝐹 1𝑦 and 𝐹 1𝑛 , respectively.
+- The retrieved examples are stored in a precomputed ICL index, and two examples are inserted into the prompt at inference time.
+- Overall Performance Table 4 Best exact-answer scores on BioASQ-14b by batch, computed by taking the maximum score across submissions for each metric.
+- This design avoids applying a costly verification step to every question while still targeting uncertain samples.
+- Nentidis, et al., BioASQ at CLEF2026: The fourteenth edition of the large-scale biomedical semantic indexing and question answering challenge, in: Advances in Information Retrieval, volume 16486 of Lecture Notes in Computer Science, Springer, 2026, pp.

@@ -1,0 +1,113 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MDTace: Agentic Context Engineering
+for Multi-disciplinary Team Medical
+Consultation
+Kai Chen(B)
+
+and Yang Gao
+
+Nanjing University, 163 Xianlin Avenue, 210023 Nanjing, China
+kaichennju@smail.nju.edu.cn
+
+Abstract. Multidisciplinary team (MDT) consultations are naturally suited for
+Large Language Models but suffer from context collapse, where accumulating
+multi-round dialogues leads to the loss of fine-grained medical details. To address
+this, we propose MDTace, an agentic framework that replaces naive history stacking with stratified context engineering. MDTace utilizes a Candidate Layer for
+expert selection and a Context-Engineering Layer where a Lead Physician synthesizes structured summaries into a Bullet Playbook. With this design, the system retrieves only case-relevant structured context and prior experiences when
+reasoning about new cases, instead of injecting the lengthy full dialogue history. By establishing a reusable experiential memory pool, MDTace endows the
+multi-agent system with continual learning and generalization capabilities across
+case diagnoses. Experiments on MedQA, PubMedQA, VQA-RAD, and SLAKE
+show that MDTace consistently outperforms strong baselines on both textual and
+multimodal diagnostic tasks. Together, these results suggest that MDTace can substantially mitigate context collapse and support more stable, accurate decisions in
+complex, long-horizon clinical scenarios. The code is available at https://github.
+com/KaiChenNJ/MDTace.
+Keywords: LLMs · Multi-agent Systems · Context Engineering
+
+1 Introduction
+Single-specialty perspectives often fail to address complex diseases, necessitating
+Multidisciplinary Teams (MDTs) to integrate diverse clinical expertise [1]. While
+MDTs optimize comprehensive treatment strategies [2], their coordination is inherently
+time-consuming and prone to procedural lapses and cognitive biases [3].
+As the capabilities of general-purpose large language models continue to improve, an
+increasing number of studies directly adopt zero-shot or lightweight prompt-engineering
+approaches [4–6] to bring LLMs into medical diagnosis and MDT consultations. In real
+clinical settings, this paradigm is often more practical than relying on large-scale labeled
+data for supervised fine-tuning (SFT) [7, 8]. However, even extremely subtle errors in
+medical contexts can lead to serious adverse events [9], so a key challenge in MDT
+scenarios is how to use LLMs safely and reliably without additional model training.
+© The Author(s), under exclusive license to Springer Nature Singapore Pte Ltd. 2027
+D.-S. Huang et al. (Eds.): ICIC 2026, LNCS 16649, pp. 81–92, 2027.
+https://doi.org/10.1007/978-981-92-3403-5_6
+
+82
+
+K. Chen and Y. Gao
+
+Multi-agent methods based on LLMs can activate latent medical knowledge through
+multi-round interactions, strengthen clinical reasoning, and reduce hallucinations to
+some extent [10]. Existing work in this area mainly focuses on role configuration [11,
+12], subtask decomposition [13], clinical environment simulation [14], and the accumulation of medical experience [15]. Among these approaches, carefully designing
+and continuously updating the dialogue context is widely regarded as a key means to
+suppress hallucinations and enhance the reliability of decisions [16]. However, naive
+accumulation of multi-round dialogue history often leads to context collapse, where
+critical fine-grained medical details are lost or diluted over time (as illustrated in Fig. 1.)
+
+Fig. 1. Context collapse
+
+=== SECTION HEADINGS ===
+1 Introduction | 2 Related Work | 3 Methodology | 4 Experiments | 4.1 Datasets | Method | 5 Conclusion
+
+=== BENCHMARK (14 sentences, first 12) ===
+- Experiments on MedQA, PubMedQA, VQA-RAD, and SLAKE show that MDTace consistently outperforms strong baselines on both textual and multimodal diagnostic tasks.
+- • We demonstrate that MDTace consistently and significantly outperforms strong baselines on MedQA, PubMedQA, VQA-RAD, and SLAKE across both textual and multimodal diagnostic tasks.
+- 4 Experiments 4.1 Datasets We use four datasets: MedQA, PubMedQA, VQA-RAD, and SLAKE.
+- MedQA and PubMedQA are single-choice medical QA datasets, where the former is based on USMLEstyle questions to evaluate multidisciplinary clinical knowledge, and the latter is constructed from PubMed abstracts to assess judgments about evidence-based conclusions.
+- Comparison of MDTace with baselines on MedQA, PubMedQA, VQA-RAD, and SLAKE.
+- On MedQA, MDTace reaches 90.3%, slightly higher than Multi-expert Prompting with 89.6% and SeM-Agents with 89.2%.
+- On PubMedQA, MDTace attains 83.4%, outperforming AgentClinic at 82.5% and SeMAgents at 82.1%.
+- Removing the Primary Care Doctor reduces MedQA and PubMedQA accuracies to 85.3% and 79.2%, and lowers VQA-RAD Closed and SLAKE Open to 82.7% and 58.6%.
+- MedQA and PubMedQA drop to 83.7% and 77.7%, VQA-RAD Closed falls to 79.3%, and SLAKE Closed drops to 74.6%.
+- When Bullet Playbook is removed, MedQA decreases from 90.3% to 88.5%, PubMedQA from 83.4% to 79.9%, VQA-RAD Open and Closed to 48.4% and 80.1%, and SLAKE Open and Closed to 56.5% and 78.4%.
+- Subfigure (A) reports results on MedQA and PubMedQA.
+- (A) MedQA and PubMedQA, where Simple Summary exhibits context collapse while MDTace keeps tokens and accuracy more stable.
+
+=== BASELINE (12 sentences, first 12) ===
+- Experiments on MedQA, PubMedQA, VQA-RAD, and SLAKE show that MDTace consistently outperforms strong baselines on both textual and multimodal diagnostic tasks.
+- As the capabilities of general-purpose large language models continue to improve, an increasing number of studies directly adopt zero-shot or lightweight prompt-engineering approaches [4–6] to bring LLMs into medical diagnosis and MDT consultations.
+- • We demonstrate that MDTace consistently and significantly outperforms strong baselines on MedQA, PubMedQA, VQA-RAD, and SLAKE across both textual and multimodal diagnostic tasks.
+- TriageAgent [18] improves clinical triage accuracy through confidence-guided role assignment and evaluation, while ProAgent [19] relies on large language models to infer teammates’ intentions and dynamically revise beliefs, achieving strong performance in general zero-shot coordination tasks.
+- This process is guided by carefully designed few-shot examples, which encourage structured and interpretable outputs.
+- This automatic triage mechanism reduces interference from irrelevant specialists, avoids information redundancy and cognitive noise caused by excessive participants, and, through the use of curated few-shot cases, ensures that the specialist selection process follows stable decision logic with clear interpretability.
+- In all experiments in this section, unless otherwise specified, MDTace and all baseline methods use GPT-4o as the backbone in order to avoid confounding from model capacity differences.
+- For closed questions, the Reflector aggregates answers by majority vote, and for open-ended questions the Reflector synthesizes evidence from all rounds to produce the final conclusion.
+- Comparison of MDTace with baselines on MedQA, PubMedQA, VQA-RAD, and SLAKE.
+- Experimental results on multiple medical datasets show that MDTace achieves consistently higher and more stable performance than strong baselines on both text and multimodal diagnostic tasks, and significantly alleviates context collapse in long-horizon, multi-round consultation scenarios.
+- Yu, Y., Luo, J.: Chain-of-thought prompting for demographic inference with large multimodal models.
+- Tang, X., et al.: MedAgents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ARCHITECTURE (35 sentences, first 12) ===
+- By establishing a reusable experiential memory pool, MDTace endows the multi-agent system with continual learning and generalization capabilities across case diagnoses.
+- Keywords: LLMs · Multi-agent Systems · Context Engineering 1 Introduction Single-specialty perspectives often fail to address complex diseases, necessitating Multidisciplinary Teams (MDTs) to integrate diverse clinical expertise [1].
+- Gao Multi-agent methods based on LLMs can activate latent medical knowledge through multi-round interactions, strengthen clinical reasoning, and reduce hallucinations to some extent [10].
+- However, naive accumulation of multi-round dialogue history often leads to context collapse, where critical fine-grained medical details are lost or diluted over time (as illustrated in Fig.
+- The Lead Physician then performs a structured aggregation of the current round in the Context Engineering Layer, extracting key information along the dimensions of Consistency, Independence, Conflict, Integration, Tool usage, and long-term memory usage (longterm context), and writes it into the Experience Bullet Layer as the structured context for that round.
+- When the conclusions of multiple doctors have converged or the maximum number of discussion rounds has been reached, the consultation is terminated and a final result is produced, while the structured bullets of this consultation are packaged and stored in the long-term experience repository, the Bullet Playbook.
+- Our main contributions are as follows: MDTace: Agentic Context Engineering for Multi-disciplinary 83 • We propose MDTace, a novel agentic context engineering framework for complex multi-agent collaboration, which systematically mitigates context collapse in longhorizon dialogues such as MDT consultations.
+- • We introduce a dynamic, structured context management mechanism that preserves fine-grained, discipline-specific details across rounds, avoiding critical information loss from over-compression.
+- 2 Related Work 2.1 LM-based Multi-agent Collaboration In medical diagnosis and other high-risk decision-making scenarios, multi-agent frameworks based on LLMs are increasingly used to improve reasoning reliability and group decision quality.
+- MedAgents [11] assigns different “doctor” roles to each LLM-Agent and adopts consensus voting, but lacks fine-grained strategic constraints and can, in some cases, amplify collective hallucinations [17].
+- Similarly, frameworks like AutoForma [20] demonstrate the efficacy of LLM-based multi-agent systems in executing complex generation tasks, such as automatically translating natural language design intents into precise 3D models.
+- The framework consists of two sets of agents: specialist agents S (General Internal Medicine Doctor, General Surgeon, Obstetrician and Gynecologist, Radiologist, Pediatrician) and contextadaptation agents A (Primary Care Doctor, Lead Physician, Reflector).
+
+=== ABLATION (1 sentences, first 12) ===
+- The three ablated variants at the bottom of Table 1 clarify the role of each component.
+
+=== COST (8 sentences, first 12) ===
+- For Simple Summary, the number of summary tokens grows from almost 0 in round 1 to about 16,000 by round 9, at which point the accuracy reaches 80.6%.
+- In round 12, the token count suddenly drops to about 1,260 and the accuracy falls to 72.8%, exhibiting typical context collapse.
+- In contrast, MDTace keeps the token count around ten thousand with a MDTace: Agentic Context Engineering for Multi-disciplinary 89 Fig.
+- (A) MedQA and PubMedQA, where Simple Summary exhibits context collapse while MDTace keeps tokens and accuracy more stable.
+- Under Simple Summary, token curves show a clear cliff in the middle to late rounds, with open recall decreasing from about 45% to about 40%, and closed accuracy dropping from around 77% to roughly 62%.
+- Under MDTace, the token curves on multimodal tasks rise smoothly and then oscillate slightly at a high level, open recall remains around 55%, and closed accuracy stays above 80%.
+- There is no pattern of performance collapsing with a sudden drop in tokens, suggesting that the proposed agentic context engineering substantially alleviates context collapse.
+- Liao, J., Xu, J., He, S., Chen, Z., Yu, S., Li, Y.: AutoForma: A large language modelbased multi-agent for computer-automated design.

@@ -1,0 +1,98 @@
+=== FIRST PAGES (title, authors, abstract) ===
+EHRNavigator: A Multi-Agent System for Patient-Level Clinical Question Answering over
+Heterogeneous Electronic Health Records
+Lingfei Qian*, Mauro Giuffre*, Yan Wang, Huan He, Qianqian Xie, Xuguang Ai, Xueqing
+Peng, Fan Ma, Ruey-Ling Weng, Donald Wright, Adan Wang, Qingyu Chen, Vipina K. Keloth,
+Hua Xu*
+Abstract
+Clinical decision-making increasingly relies on timely and context-aware access to patient
+information within Electronic Health Records (EHRs), yet most existing natural language
+question-answering (QA) systems are evaluated solely on benchmark datasets, limiting their
+practical relevance. To overcome this limitation, we introduce EHRNavigator, a multi-agent
+framework that harnesses AI agents to perform patient-level question answering across
+heterogeneous and multimodal EHR data. We assessed its performance using both public
+benchmark and institutional datasets under realistic hospital conditions characterized by diverse
+schemas, temporal reasoning demands, and multimodal evidence integration. Through quantitative
+evaluation and clinician-validated chart review, EHRNavigator demonstrated strong
+generalization, achieving 86% accuracy on real-world cases while maintaining clinically
+acceptable response times. Overall, these findings confirm that EHRNavigator effectively bridges
+the gap between benchmark evaluation and clinical deployment, offering a robust, adaptive, and
+efficient solution for real-world EHR question answering.
+1. Introduction
+Electronic Health Records (EHRs) serve as comprehensive repositories of patient medical history,
+encompassing structured data such as laboratory results and medication orders, unstructured data
+such as free‑text clinical notes, and medical images [31]. In routine clinical practice, clinicians
+frequently need to query EHRs to extract relevant, time-sensitive information for decision-making
+[1]. For example, monitoring patients on broad-spectrum antibiotics requires synthesis of
+subjective clinical assessments, vital signs, and temporal trajectories in laboratory results.
+However, the volume, fragmentation, and heterogeneity of EHR data make such tasks timeconsuming and error-prone, often leading to incomplete information retrieval, particularly when
+temporal reasoning or multi-source integration is required. Studies show that physicians spend an
+average of 16 minutes and 14 seconds per encounter using EHRs, with one-third of that time
+devoted to chart review alone [32]. A scoping review highlighted that technical issues (e.g., poor
+interoperability, data integrity challenges) and usability problems (e.g., fragmented displays,
+inefficient inbox management) impair clinicians’ ability to track and interpret key patient
+information across the diagnostic workflow [27]. These challenges reflect the misalignment
+between EHR system design and clinicians’ cognitive needs, underscoring the importance of more
+efficient and intelligent query mechanisms.
+At the same time, the sheer amount of patient-level data contained in modern EHR systems further
+complicates manual review. For instance, patients in MIMIC-III, an intensive care EHR database
+
+sourced from Beth Israel Deaconess Medical Center, have an average of 45.1 clinical notes totaling
+more than 20,000 words, with some records exceeding 149,000 words (nearly 300 pages) [2,3].
+Beyond unstructured notes, each patient also has extensive structured data spanning medications,
+laboratory results, procedures, and other clinical events. Manually reviewing
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | Dataset | Data Query | Evaluation | Methods | 2. Results | framework over the corresponding vanilla LLM baseline. | 3. Discussions | 3.4 Limitations and future directions | 4. Conclusions | 5.2 Evaluation datasets | 5.3 Experiment settings | Data Availability | Methods in Natural Language Processing; 2024. p. 22315-39.
+
+=== BASELINE (32 sentences, first 12) ===
+- + Questions can be answered from notes MultimodalQA Accuracy Vanilla LLM What is the last dosage of Lasix taken by the patient with ID 125?
+- Comparative results validating that EHRNavigator significantly outperforms vanilla LLMs and RAG baselines in both execution accuracy and generative semantic alignment across (ROUGE-L for EHRNoteQA) across all benchmarks.
+- We benchmark EHRNavigator against four categories of methods: vanilla LLMs, RAG systems, pretrained language models (PLMs), and traditional text-to-SQL baselines.
+- Finally, the aggregate results in Figure 1(e) show that EHRNavigator significantly exceeds baseline performance across all four evaluation settings, validating its effectiveness under realistic operational constraints.
+- Comparative analysis of LLM performance in vanilla setting versus the EHRNavigator multi-agent decomposition framework.
+- (a): Accuracy results for the vanilla setting, the EHRNavigator, and EHRNavigator (trained) configurations, juxtaposed with the MultimodalQA Baseline (a fine-tuned model utilizing ClinicalBERT and trained on DrugEHRQA).
+- (b): Relative improvement in accuracy demonstrated by the EHRNavigator system over direct vanilla prompting.
+- First, in the Vanilla setting, models are provided with the entire discharge summary and structured table data as raw context, relying solely on their inherent reasoning without agent-driven decomposition.
+- In the Vanilla setting, LLaMA3-70B-Instruct performs poorly at 10.21%, while LLaMA3.1-70B-Instruct and GPT-4o achieve 36.86% and 39.93%, respectively.
+- Figure 2(b) shows the absolute improvements introduced by EHRNavigator over the Vanilla LLMs.
+- After training the answering model in EHRNavigator, these gains are significantly amplified, LLaMA3-70B-Instruct even improves by 69.57 points and LLaMA3.1-70B-Instruct gains 44.46 points over their respective baselines.
+- Performance analysis of EHRNavigator against vanilla LLM prompting and specialized Text-to-SQL baselines.
+
+=== ARCHITECTURE (25 sentences, first 12) ===
+- EHRNavigator: A Multi-Agent System for Patient-Level Clinical Question Answering over Heterogeneous Electronic Health Records Lingfei Qian*, Mauro Giuffre*, Yan Wang, Huan He, Qianqian Xie, Xuguang Ai, Xueqing Peng, Fan Ma, Ruey-Ling Weng, Donald Wright, Adan Wang, Qingyu Chen, Vipina K.
+- To overcome this limitation, we introduce EHRNavigator, a multi-agent framework that harnesses AI agents to perform patient-level question answering across heterogeneous and multimodal EHR data.
+- Notably, existing studies rarely examine system latency issues that critically determine whether these systems can be used at the bedside.
+- To bridge these gaps, we present EHRNavigator, an end-to-end multi-agent framework designed for real-time, patient-level QA across heterogeneous EHR data.
+- By orchestrating a coordinated network of specialized agents and external tools, EHRNavigator facilitates autonomous reasoning across both structured and unstructured modalities.
+- Multiagent orchestration designed for context-aware processing of structured, unstructured, and multimodal clinical queries.
+- Finally, the aggregate results in Figure 1(e) show that EHRNavigator significantly exceeds baseline performance across all four evaluation settings, validating its effectiveness under realistic operational constraints.
+- Comparative analysis of LLM performance in vanilla setting versus the EHRNavigator multi-agent decomposition framework.
+- This is contrasted with the EHRNavigator (no training), where models are integrated into our multi-agent layer to autonomously retrieve and synthesize evidence without task-specific training.
+- However, with retrieval, its performance surged to 30.56%, underscoring the critical nature of context management.
+- While isolated medication histories often require navigating complex visit-level hierarchies, combination queries typically focus on observing physiological trends following a discrete intervention (e.g., drug administration).
+- Information displacement within semi-structured fields accounted for 21.4% of the failures, where critical clinical facts were absent from standardized structured columns but embedded within a column with unstructured information (e.g., medication instruction), necessitating a shift to semantic text parsing that the initial SQL-based retrieval was constrained by structured schema limitations.
+
+=== ABLATION (4 sentences, first 12) ===
+- This often leads to a modality gap where unstructured notes are queried without the temporal or contextual guidance of relevant medical events provided by structured tables [45, 46].
+- The EHRNavigator (trained) variant further improves accuracy to 79.78% for LLaMA3-70BInstruct and 81.32% for LLaMA3.1-70B-Instruct.
+- Our baselines and ablation settings are matched to the three major tasks evaluated in this study, multimodal QA, structured data query, and unstructured notebased QA.
+- This design ensures that EHRNavigator can navigate diverse institutional data environments without the need for manual database re-indexing or model fine-tuning.
+
+=== COST (15 sentences, first 12) ===
+- Notably, existing studies rarely examine system latency issues that critically determine whether these systems can be used at the bedside.
+- By rigorously analyzing implementation factors, including response time and system latency in a live hospital environment, EHRNavigator establishes a practical blueprint for the deployment of autonomous AI agents within high-stakes clinical workflows.
+- The necessity of retrieval is most evident in models with restricted context windows, such as LLaMA370B-Instruct (8,192 tokens).
+- We measured end-to-end latency across three query categories to evaluate system efficiency.
+- As illustrated in Figure 6(b), the median latency for laboratory values was 11.53 s (IQR 9.91–16.38 s), which was comparable to the performance of drug dosing/timing queries at 15.47 s (IQR 11.78– 17.94 s).
+- In contrast, the laboratory-drug combination queries were the most computationally intensive, with a median latency of 17.95 s.
+- From the results in Figure 6(c), integrated lab–medication queries incurred the highest costs due to the high data density inherent in cross-event trajectories.
+- When both domains contain voluminous records, the simultaneous “JOIN” retrieval leads to a compounded boost in token consumption, necessitating more extensive reasoning cycles.
+- This phenomenon reveals a fundamental trade-off: while deeper clinical synthesis through the integration of pharmacological and physiological information is desirable, it also indicates that future system designs should avoid high-cost JOIN operations to reduce unnecessary computational overhead and improve scalability in production environments.
+- (c) Cost distribution of end-to-end expenditure (USD) per question type, visualized on a logarithmic scale to highlight variances across orders of magnitude.
+- The semantic relevance score between the question and table 𝑡$ is computed as 𝑠$ = simDϕ(𝑞), ϕ(𝑑$ )E, where sim(⋅,⋅) denotes a similarity measure such as cosine similarity.
+- Chunking is performed based on token length constraints and sentence boundaries, ensuring that each chunk remains contextually informative.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- The data is derived from a manual review of 100 cases selected from the DrugEHRQA dataset.
+- To gain deeper insights into the performance bottlenecks of the EHRNavigator framework, we conducted a rigorous manual review of 100 cases selected from the DrugEHRQA dataset.

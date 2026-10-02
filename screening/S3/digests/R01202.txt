@@ -1,0 +1,176 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Who Broke the Pipeline? Traceability
+andAccountability in Multi-Agent LLM
+SoftwareEngineering Pipelines
+Jackson Beem
+Oakland University
+Amine Barrak
+
+Oakland University
+Emna Ksontini
+University of North Carolina Wilmington
+
+Research Article
+Keywords: Multi-agent LLM pipelines, Role specialization, Accountability, Traceability, Code
+generation, Execution-based veri cation, Pipeline design
+Posted Date: April 21st, 2026
+DOI: https://doi.org/10.21203/rs.3.rs-9350097/v1
+License:   This work is licensed under a Creative Commons Attribution 4.0 International
+License. Read Full License
+
+fi
+
+Additional Declarations: No competing interests reported.
+
+Who Broke the Pipeline? Traceability and
+Accountability in Multi-Agent LLM Software
+Engineering Pipelines
+Jackson Beem1 , Amine Barrak1*, Emna Ksontini2
+1*
+
+Department of Computer Science and Engineering, Oakland
+University, Rochester, Michigan, USA.
+2
+Department of Computer Science, University of North Carolina
+Wilmington, Wilmington, North Carolina, USA.
+*Corresponding author(s). E-mail(s): aminebarrak@oakland.edu;
+Abstract
+Large language models are increasingly embedded across the DevOps pipeline,
+from planning and code generation to testing and deployment, yet multi-agent
+LLM pipelines remain opaque: errors propagate silently across stages with no
+systematic method to attribute failures to specific agents. We present a two-part
+study of traceable, accountable multi-agent pipelines with structured handoffs
+and role-level blame attribution. Part I evaluates a Planner, Executor, and Critic
+pipeline on three multiple-choice benchmarks using eight configurations of three
+frontier LLMs. Structured accountability recovers accuracy dramatically over
+unstructured pipelines (e.g., from 61.42% to 97.64%), and blame attribution
+reveals complementary role-specific aptitudes that enable data-driven model to
+role casting. Part II extends the pipeline to execution-grounded code generation
+on HumanEval, MBPP, and BigCodeBench, introducing a fourth Verifier agent.
+We find that LLM-based test evaluation is not a reliable substitute for actual test
+execution: false-fail rates reach 93%, triggering unnecessary re-generation that
+overwrites correct solutions. Replacing the LLM Critic with an execution-based
+verification harness eliminates verification harm entirely, achieves the highest
+accuracy on complex tasks, and reduces token cost by up to 57%. Test execution remains an irreplaceable component of the DevOps pipeline that cannot be
+delegated to LLM judgment alone. We further find that the Planner adds 1.8
+to 3.0 times more tokens to the pipeline without meaningful accuracy gains in
+code generation, as the Executor produces comparable output with or without
+the Planner’s formal specification.
+
+1
+
+Large Language Models Agents Pool
+
+LLM-A
+
+LLM-B
+
+…
+
+LLM-Y
+
+LLM-Z
+
+Role Assignment
+(Planner, Developer, Tester, …)
+User Prompt /
+Task Spec
+
+Planner
+
+Executor
+
+Critic
+
+LLM-A
+
+LLM-B
+
+LLM-Y
+
+Solution
+Outline
+
+Worked
+Solution
+
+Critique
+& Fixes
+
+This is wrong !
+Who is responsible
+for this error ?!
+
+Final
+Answer
+
+Fig. 1: A sequential multi-agent pipeline. A failure in the final output makes debugging
+and assigning responsibility a critical challenge.
+Keywords: Multi-agent LLM pipelines, Role specialization, Accountability,
+Traceability, Code generation, Execution-based verification, Pipeline design
+
+1 Introduction
+The field of software engineering is undergoing a significant transformation, driven by
+the rise of Large Languag
+
+=== SECTION HEADINGS ===
+Abstract | 1 Introduction | 2 Related Work | methodology, followed by shared evaluation metrics. | 3.3 Evaluation Metrics | 4 Results | Dataset | 5 Discussion and Practical Guidance | 6 Conclusion | Data Availability
+
+=== BASELINE (18 sentences, first 12) ===
+- This is a critical omission, as recent work has shown that multi-agent systems can unexpectedly underperform strong, yet simpler, single-agent baselines due to coordination overhead and these very cascading errors [10].
+- Recent work has further shown that increasing inference-time compute through self-consistency sampling or structured deliberation can improve reasoning performance at the cost of additional tokens and latency [17, 29], reframing LLM inference as a cost-accuracy trade-off problem.
+- Recent work has also shown that multi-agent systems can unexpectedly underperform simpler single-agent baselines due to coordination overhead and cascading errors [10], underscoring the need for systematic debugging methods.
+- Moving beyond single-agent refinement, AlphaCodium [15] introduces a multi-stage code generation pipeline with iterative testing and refinement, demonstrating that flow engineering with structured verification stages substantially outperforms direct prompting.
+- 3.1.3 Experimental Conditions We compare three inference regimes: (1) Single-model baselines.
+- HumanEval represents the easiest end of the difficulty spectrum and serves as a controlled baseline where we expect high accuracy from frontier models, allowing us to study pipeline dynamics under near-optimal conditions.
+- This metric answers RQ1 by comparing pipeline configurations against single-model baselines.
+- Monolithic 4.1.1 Motivation Before investing in multi-agent architectures, practitioners need evidence that decomposing inference into specialized roles yields measurable gains over a single model operating end-to-end.
+- RQ1 therefore asks two complementary questions: (i) do sequential pipelines improve over monolithic baselines, and (ii) does a structured, accountable handoff protocol matter?
+- First, each of the three models (GPT-4o, Claude Sonnet 4, Gemini 2.5 Pro) is run as a monolithic baseline, answering each benchmark item end-to-end.
+- 4.1.3 Results Table 5: Baseline performance of single models across all datasets.
+- These baselines establish the ceiling that any pipeline must approach or exceed to justify its added complexity.
+
+=== ARCHITECTURE (150 sentences, first 12) ===
+- Traceability and Accountability in Multi-Agent LLM Software Engineering Pipelines Jackson Beem1 , Amine Barrak1*, Emna Ksontini2 1* Department of Computer Science and Engineering, Oakland University, Rochester, Michigan, USA.
+- E-mail(s): aminebarrak@oakland.edu; Abstract Large language models are increasingly embedded across the DevOps pipeline, from planning and code generation to testing and deployment, yet multi-agent LLM pipelines remain opaque: errors propagate silently across stages with no systematic method to attribute failures to specific agents.
+- We present a two-part study of traceable, accountable multi-agent pipelines with structured handoffs and role-level blame attribution.
+- Part I evaluates a Planner, Executor, and Critic pipeline on three multiple-choice benchmarks using eight configurations of three frontier LLMs.
+- Replacing the LLM Critic with an execution-based verification harness eliminates verification harm entirely, achieves the highest accuracy on complex tasks, and reduces token cost by up to 57%.
+- 1 Large Language Models Agents Pool LLM-A LLM-B … LLM-Y LLM-Z Role Assignment (Planner, Developer, Tester, …) User Prompt / Task Spec Planner Executor Critic LLM-A LLM-B LLM-Y Solution Outline Worked Solution Critique & Fixes This is wrong !
+- A failure in the final output makes debugging and assigning responsibility a critical challenge.
+- Keywords: Multi-agent LLM pipelines, Role specialization, Accountability, Traceability, Code generation, Execution-based verification, Pipeline design 1 Introduction The field of software engineering is undergoing a significant transformation, driven by the rise of Large Language Models (LLMs).
+- This evolution is progressing from LLMpowered “co-pilots” that assist developers to fully autonomous, multi-agent systems capable of tackling complex software development tasks with minimal human intervention [1, 2].
+- A common architectural pattern is the sequential multi-agent pipeline, where specialized LLM-based agents collaborate in a predefined order to perform roles such as planning, development, and testing [3].
+- However, this shift to sequential agent pipelines introduces a critical software engineering challenge: the loss of transparency and the immense difficulty of debugging.
+- As illustrated in Figure 1, this turns the collaborative pipeline into a new kind of opaque system where failures are observable, but their origins are not.
+
+=== ABLATION (14 sentences, first 12) ===
+- We further find that the Planner adds 1.8 to 3.0 times more tokens to the pipeline without meaningful accuracy gains in code generation, as the Executor produces comparable output with or without the Planner’s formal specification.
+- The pipeline also supports a variant in which the Critic is removed and replaced by direct execution gating.
+- Five configurations form a controlled ablation design that isolates the contributions of the Planner, Critic, and Verifier: • Monolithic: A single LLM (Claude Sonnet 4.5) receives the problem statement and produces code end-to-end.
+- • Pipeline (Exec-Based) + Verifier [PEGV]: The four-role pipeline without the LLM Critic.
+- This configuration ablates the LLM Critic, replacing it with the execution oracle.
+- 3.2.5 Blame Attribution via Execution The blame attribution methodology is extended from Part I to accommodate execution-based correctness, the addition of the Verifier, and the Exec Gate variant.
+- The Planner’s value in code generation is assessed by comparing the pass@1 of configurations with and without the Planner (PEC vs.
+- This comparison directly ablates the Planner while holding the Executor and Critic constant.
+- The Executor-level comparison isolates where the overhead originates by measuring the Executor’s own input and output tokens with and without the Planner’s specification.
+- Table 13: Executor token consumption with and without the Planner.
+- The Planner’s contribution is task-type dependent, qualifying Part I’s finding of Planner primacy (F3): strong Executors produce comparable output with or without the Planner’s formal specification on well-defined tasks.
+- RQ6 asks: what happens when we remove the Critic entirely and let the execution oracle drive the Verifier?
+
+=== COST (74 sentences, first 12) ===
+- Traceability and Accountability in Multi-Agent LLM Software Engineering Pipelines Jackson Beem1 , Amine Barrak1*, Emna Ksontini2 1* Department of Computer Science and Engineering, Oakland University, Rochester, Michigan, USA.
+- 2 Department of Computer Science, University of North Carolina Wilmington, Wilmington, North Carolina, USA.
+- Replacing the LLM Critic with an execution-based verification harness eliminates verification harm entirely, achieves the highest accuracy on complex tasks, and reduces token cost by up to 57%.
+- We further find that the Planner adds 1.8 to 3.0 times more tokens to the pipeline without meaningful accuracy gains in code generation, as the Executor produces comparable output with or without the Planner’s formal specification.
+- • RQ3: What are the trade-offs between accuracy, cost, and latency when designing accountable sequential agent pipelines?
+- Recent work on iterative refinement and test-time compute has shown that verification and retry loops can substantially boost code correctness [15–17].
+- Similarly, research on multiagent verification has shown that scaling test-time compute through multiple verifiers can outperform simply scaling model parameters [17, 18].
+- Stronger models deliver higher accuracy and reasoning depth but incur greater cost and latency, while lighter models are faster and cheaper but less effective for planning or critical analysis [3, 27].
+- CARGO [28] introduces a confidenceaware routing system that dynamically assigns prompts to the most suitable model, managing performance-cost trade-offs without manual intervention.
+- Recent work has further shown that increasing inference-time compute through self-consistency sampling or structured deliberation can improve reasoning performance at the cost of additional tokens and latency [17, 29], reframing LLM inference as a cost-accuracy trade-off problem.
+- Moreover, our prior study [14] demonstrated that heterogeneous pipelines, in which different models fill different roles based on empirically established strengths, consistently dominate Pareto frontiers in the accuracy-cost-latency space.
+- This extension tests whether this result holds when the pipeline expands to four roles and operates in a generative code setting with substantially higher per-task costs and latency, where the compounding effect of re-generation loops amplifies the cost differential between configurations.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- When per-call cost is needed, it is computed completioni i Rout (m) and summarized by the median across itemwise as prompt 1000 Rin (m) + 1000 11 items.

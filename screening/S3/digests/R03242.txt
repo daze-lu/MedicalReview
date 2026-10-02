@@ -1,0 +1,137 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Article
+
+Collaborative Medical Intelligence: A State-Machine-Based
+Multi-Agent Architecture for Multimodal Diagnostic Reasoning
+Xueyan Zhang 1,2 , Xin Nie 1, * , Yuankun Liu 1
+1
+
+2
+
+*
+
+and Zongjun Wang 2
+
+Faculty of Data Science, City University of Macau, Macau 999078, China; d23092100093@cityu.edu.mo (X.Z.);
+d22092100201@cityu.edu.mo (Y.L.)
+School of Information Work Office, Shandong Youth University of Political Science, Jinan 250103, China;
+080617@sdyu.edu.cn
+Correspondence: d23092100179@cityu.edu.mo
+
+Abstract
+Medical artificial intelligence systems often rely on a single model, which may give inconsistent answers and does not reflect the team-based nature of clinical consultation. This study
+develops a collaborative framework in which several agents analyze a medical question
+from different professional perspectives, discuss the evidence, vote on the proposed answer,
+and revise unresolved questions up to three times. Each step and stopping condition is
+recorded in a time-ordered workflow so that the decision process can be reviewed. The
+framework was evaluated on three regional versions of a medical examination dataset and
+three medical image question-answering datasets. It achieved an accuracy of 80.1% on the
+Mainland examination dataset and produced the highest reported results among the evaluated systems on ADAM. Stronger image models performed better on ACRIMA and Covid
+CT, showing that collaboration remains limited by the underlying visual model. Additional
+model-based quality scores are reported only as exploratory results because they were not
+validated by an independent model or human experts. These findings show that structured
+collaboration can make medical artificial intelligence workflows more transparent.
+Keywords: Multi-agent System (MAS); medical diagnosis; artificial intelligence (AI); state
+machine; collaborative reasoning
+MSC: 92B20
+
+1. Introduction
+
+Academic Editor: Duarte Valério
+Received: 12 June 2026
+Revised: 2 July 2026
+Accepted: 7 July 2026
+Published: 16 July 2026
+Copyright: © 2026 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+
+Medical errors remain a major patient-safety concern and account for more than
+250,000 deaths annually in the United States [1]. Diagnostic bias, failures in team communication, and the difficulty of interpreting complex clinical evidence all contribute to these
+errors [2]. Clinicians must also work with a growing range of data, including electronic
+health records, medical images, genomic information, and real-time monitoring signals [3].
+Decision-support systems that can organize this evidence may help reduce workload and
+support safer diagnosis.
+Large language models (LLMs) can interpret natural language, perform several forms
+of reasoning, and combine information from different sources [4]. These capabilities have
+led to their use in clinical decision support, medical question answering, and computeraided diagnosis [5]. A single model, however, may produce hallucinated facts or inconsistent answers, which limits its suitability for high-stakes diagnostic use [6]. Most current
+
+Attribution (CC BY) license.
+
+Mathematics 2026, 14, 2562
+
+https://doi.org/10.3390/math14142562
+
+Mathematics 2026, 14, 2562
+
+2 of 26
+
+systems also omit an important feature of clinical practice: multidisciplinary teams compare interpretations, question assumptions, and discuss difficult cases before r
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | Evaluation Emphasis | 3. Methodology | 4. Experiments | Framework | framework | 5. Discussion | Limitations and Analyses Not Supported by the Archived Data | 6. Conclusions | result directly without the thought process.” | Discussion | results.
+
+=== BENCHMARK (14 sentences, first 12) ===
+- It models multidisciplinary consultation through role-specific analysis, discussion, and strict-majority voting; represents each finite diagnostic run as a temporally unrolled DAG with auditable routing and termination; and evaluates the framework on multilingual MedQA and three medical VQA subsets, including same-backbone comparisons and an explicit account of reliability limitations.
+- Textual Diagnostic Dataset: MedQA We use MedQA [25] to assess clinical reasoning across languages.
+- The evaluation includes the English MedQA-USMLE subset and the simplified- and traditionalChinese MedQA-MCMLE subsets based on licensing examinations from Mainland China and Taiwan.
+- Cross-Regional Evaluation and Metric Analysis Table 4 reports the listed metrics across the three MedQA subsets.
+- On Mainland MedQA, Multi_Agent records a multiple-choice accuracy of 0.801 and an F1-score of 0.582, compared with 0.558 and 0.443 for Vibe-Thinker.
+- Experimental results on MedQA dataset across different regions.
+- On Taiwan MedQA, the proposed configuration records an F1-score of 0.528, compared with 0.268 for Qwen3-8B in the reported run.
+- On US MedQA, its precision and recall are 0.515 and 0.514.
+- Exploratory Qwen3-8B judge scores across Mainland, Taiwan, and US versions of MedQA.
+- Vibe-Thinker Multi-Agent (Ours) 38.16 47.00 41.98 45.86 78.46 63.23 72.08 68.90 68.27 83.69 75.56 82.55 81.06 77.02 85.20 Figure 3 visualizes the quantitative and judge-rated MedQA results across the three regional subsets.
+- MedQA evaluation across three regional subsets.
+- The experiments report answer-key performance on MedQA, ACRIMA, ADAM, and Covid CT, along with secondary Qwen3-8B judge scores.
+
+=== BASELINE (10 sentences, first 12) ===
+- A single model, however, may produce hallucinated facts or inconsistent answers, which limits its suitability for high-stakes diagnostic use [6].
+- It models multidisciplinary consultation through role-specific analysis, discussion, and strict-majority voting; represents each finite diagnostic run as a temporally unrolled DAG with auditable routing and termination; and evaluates the framework on multilingual MedQA and three medical VQA subsets, including same-backbone comparisons and an explicit account of reliability limitations.
+- MedAgents organizes multidisciplinary experts into iterative zero-shot discussions across medical question-answering benchmarks [18].
+- Each dimension is scored from 0 to 100 using zero-shot prompting.
+- Our Multi_Agent framework is compared against various baseline LLMs.
+- On ACRIMA, the Multi-Agent framework reports the same accuracy as one MiniCPM baseline (0.735) and remains 12.6 percentage points below Qwen3-VL-8B.
+- No corrected rerun was available; so, a constrained-decoding rerun is required for a fair baseline comparison.
+- The workflow combines generated routing labels, multi-specialty role assignment, specialist discussion, strict-majority voting, bounded rewriting, conditional moderator summarization, and failure at the iteration limit.
+- These prompt templates describe observable inputs, outputs, and transitions without relying on disclosure of hidden chain-of-thought.
+- MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning.
+
+=== ARCHITECTURE (88 sentences, first 12) ===
+- This study develops a collaborative framework in which several agents analyze a medical question from different professional perspectives, discuss the evidence, vote on the proposed answer, and revise unresolved questions up to three times.
+- Stronger image models performed better on ACRIMA and Covid CT, showing that collaboration remains limited by the underlying visual model.
+- These findings show that structured collaboration can make medical artificial intelligence workflows more transparent.
+- Keywords: Multi-agent System (MAS); medical diagnosis; artificial intelligence (AI); state machine; collaborative reasoning MSC: 92B20 1.
+- Multi-agent systems (MASs) offer one way to represent this collaborative process.
+- Multiagent frameworks have also been used for task planning and interaction in embodied intelligence and robotics [10,11].
+- This study proposes a multi-agent diagnostic framework based on temporally unrolled DAG executions.
+- The workflow combines task classification, dynamic role assignment, discussion, and gated voting.
+- It models multidisciplinary consultation through role-specific analysis, discussion, and strict-majority voting; represents each finite diagnostic run as a temporally unrolled DAG with auditable routing and termination; and evaluates the framework on multilingual MedQA and three medical VQA subsets, including same-backbone comparisons and an explicit account of reliability limitations.
+- Multi-agent systems have been studied as a means of improving reasoning on complex tasks.
+- In embodied intelligence, role specialization and consensus mechanisms support task planning and environmental interaction [9,10].
+- Recent work has begun to specialize agent collaboration for medicine.
+
+=== ABLATION (9 sentences, first 12) ===
+- In a clinical-diagnosis setting, the MultiAgent Conversation framework uses doctor agents and a supervisor to conduct rare-disease consultations and reports that supervisor ablation reduces diagnostic performance [21].
+- Compared with MAC, it evaluates both examination-style question answering and medical images, whereas MAC provides a more focused rare-disease consultation study with a dedicated supervisor ablation.
+- The same-backbone standalone comparison controls only the text backbone; it is not a factorial ablation of classification, role allocation, voting, rewriting, and moderation.
+- They should also report module-wise ablations, path-fidelity measures, role-specific temperature tests, confidence intervals from repeated independent generations, consensus-polarization and non-convergence strata, and correlations with blinded expert ratings.
+- The same-backbone comparison is limited and cannot replace module-level ablation, and the ACRIMA results show that performance depends on the visual backbone.
+- Further validation requires per-cycle provenance, controlled ablations, repeated runs, role-specific decoding studies, and independent expert review.
+- Output the result directly without the thought process.” Role provisioning: “Given the modality type {modality_type}, disease type(s) {disease_type}, and patient question {question}, identify the relevant specialist doctor(s), radiologic technologist(s), and other specialist(s) from the perspective of a General Practitioner.
+- Output the result directly without the thought process.” Structured extraction: “Extract the relevant medical roles and tasks.
+- The attending’s assessment that no harm will occur does not by itself remove the duty to consider disclosure.
+
+=== COST (10 sentences, first 12) ===
+- These capabilities have led to their use in clinical decision support, medical question answering, and computeraided diagnosis [5].
+- These outputs are generated labels rather than values computed by a deterministic classifier; so, the prompt call is not represented as a mathematical function.
+- Covid CT contains computed tomography scans for binary COVID-19 classification based on findings that include ground-glass opacities and consolidation.
+- Because the generation script used unconstrained free text and did not enforce an option token, the reported value of 0.045 is affected by generation and answer-extraction failure.
+- MiniCPM was retained as the primary vision component to preserve the originally executed resource configuration and to study orchestration under a compar- https://doi.org/10.3390/math14142562 Mathematics 2026, 14, 2562 14 of 26 atively lightweight local backbone; substituting Qwen3-VL-8B would change both the backbone and computational budget and would constitute a different experiment.
+- Future experiments should record nk , vi , role identities, answer changes, correctness, convergence status, decoding settings, run identifiers, latency, and judge output at every round.
+- Multi-agent coordination also increases inference latency and cannot recover visual features that a weaker vision backbone fails to detect.
+- It does not establish a dataset-wide team-size distribution, per-agent votes, rewrite frequency, convergence rate, latency, or run-to-run variability.
+- The role list is generated at inference time, but the archived CSV files retain only the question, options or ground truth, and final answer.
+- In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition; IEEE: Piscataway, NJ, USA, 2024; pp.

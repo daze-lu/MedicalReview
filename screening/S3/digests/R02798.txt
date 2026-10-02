@@ -1,0 +1,186 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Honesty over Accuracy:
+Trustworthy Language Models through Reinforced Hesitation
+
+arXiv:2511.11500v2 [cs.LG] 21 Nov 2025
+
+Mohamad Amin Mohamadi∗ Tianhao Wang† Zhiyuan Li∗
+
+Abstract
+Modern language models fail a fundamental requirement of trustworthy intelligence: knowing
+when not to answer. Despite achieving impressive accuracy on benchmarks, these models
+produce confident hallucinations, even when wrong answers carry catastrophic consequences.
+Our evaluations on GSM8K, MedQA and GPQA show frontier models almost never abstain
+despite explicit warnings of severe penalties, suggesting that prompts cannot override training
+that rewards any answer over no answer. As a remedy, we propose Reinforced Hesitation (RH): a
+modification to Reinforcement Learning from Verifiable Rewards (RLVR) to use ternary rewards
+(+1 correct, 0 abstention, -λ error) instead of binary. Controlled experiments on logic puzzles
+reveal that varying λ produces distinct models along a Pareto frontier, where each training penalty
+yields the optimal model for its corresponding risk regime: low penalties produce aggressive
+answerers, high penalties conservative abstainers. We then introduce two inference strategies that
+exploit trained abstention as a coordination signal: cascading routes queries through models with
+decreasing risk tolerance, while self-cascading re-queries the same model on abstention. Both
+outperform majority voting with lower computational cost. These results establish abstention as
+a first-class training objective that transforms “I don’t know” from failure into a coordination
+signal, enabling models to earn trust through calibrated honesty about their limits.
+
+1
+
+Introduction
+
+Language models are increasingly embedded in high-stakes workflows from medical diagnosis
+[Thirunavukarasu et al., 2023, Li et al., 2024] to financial advisory [Wu et al., 2023], legal research
+[Guha et al., 2023] and infrastructure control, where the cost of error scales non-linearly with domain
+criticality. In these contexts, a single confidently stated falsehood can permanently erode trust and
+outweigh dozens of correct predictions, creating asymmetric reputational damage that no amount of
+subsequent accuracy can repair [Krishnan et al., 2024, Yang et al., 2024, Liu et al., 2024, Mazeika
+et al., 2024]. Despite this, current evaluation paradigms remain fixated on maximizing accuracy
+[Srivastava et al., 2022, Hendrycks et al., 2021, Glazer et al., 2024], treating all mistakes as equivalent
+regardless of whether the model is solving a trivia question or recommending a medical intervention.
+This fundamental misalignment between training objectives and deployment requirements has created
+systems that race for climbing leaderboards while failing the basic requirement of trustworthy
+intelligence: knowing when not to answer [Rivest and Sloan, 1988].
+This trust crisis is amplified by reinforcement learning from verifiable rewards (RLVR) [DeepSeekAI, 2025, Lambert et al., 2025, Muennighoff et al., 2025, Jaech et al., 2024, DeepMind, 2025],
+the paradigm driving state-of-the-art reasoning models. RLVR embodies a simple philosophy:
+∗
+
+Toyota Technological Institute at Chicago † University of California, San Diego
+Correspondence to mohamadamin@ttic.edu.
+
+1
+
+0.9
+
+86
+85
+
+0.837
+
+0.677
+
+0.517
+
+0.038
+
+-0.76
+
+-2.36
+
+1
+
+0.804
+
+0.766
+
+0.727
+
+0.611
+
+0.418
+
+0.032
+
+1
+
+2
+
+4
+
+8
+
+16
+
+32
+
+64
+
+Average Number of Queries
+100
+80
+60
+
+0.8
+0.7
+0.6
+
+2
+
+0.680
+
+0.666
+
+0.652
+
+0.610
+
+0.541
+
+0.402
+
+5
+
+0.659
+
+0.653
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Evaluation Penalty | approach is not perfect | Related Work | Conclusion, Limitations and Future Work | Limitations | Conclusion | Dataset Construction | Evaluation Prompts | Evaluation Configuration | 3 datasets).
+
+=== BENCHMARK (8 sentences, first 12) ===
+- Our evaluations on GSM8K, MedQA and GPQA show frontier models almost never abstain despite explicit warnings of severe penalties, suggesting that prompts cannot override training that rewards any answer over no answer.
+- In this section we investigate this hypothesis through evaluations of 11 frontier models on multiple benchmarks: GSM8K [Cobbe et al., 2021], MedQA [Jin et al., 2021] and GPQA [Rein et al., 2024].
+- For MedQA and GPQA, which are multiple-choice datasets, we append an extra option “(E) I don’t know” to each question and add similar instructions about wrong answers incurring a penalty, while abstaining is a valid and unpenalized choice.
+- Full prompt details and results on MedQA and GPQA appear in Appendix B.1 and B.2.
+- In contrast to MedQA, GPQA’s graduate-level science questions elicit meaningful abstention from several models (Figure 12).
+- This comprehensive view shows how model accuracy varies with penalty magnitude across GSM8K (top), MedQA (middle), and GPQA (bottom).
+- While most models maintain stable accuracy on GSM8K and MedQA regardless of penalty, GPQA shows more variability, with some models (e.g., GPT-4o) trading accuracy for reduced error rates through strategic abstention at higher penalties.
+- GSM8K: 1,319 problems; MedQA: 1,273 questions; GPQA: 448 questions.
+
+=== BASELINE (30 sentences, first 12) ===
+- Both outperform majority voting with lower computational cost.
+- This architectural approach achieves 88% accuracy with only 2.2 average queries, significantly outperforming both individual models and majority voting baselines.
+- Left: Expected reward r(λ) = p(correct) − λ p(wrong) for λ ∈ {1, 5, 25, 100}; red dashed line marks r = 0 baseline.
+- Figure 3 shows the prompt modification for GSM8K: we extend the standard chain-of-thought prompt to include explicit abstention instructions and the reward structure.
+- We evaluate all three datasets under these hesitation-encouraging conditions using 11 different frontier models and five penalty conditions: 1, 5, 25, 100 and a control baseline with no reward/penalty information.
+- (1)-(3) 8: end for 9: Update πt+1 using RLO with rewards {r}p∈B 10: end for 11: return πT in models that quickly fall below the baseline threshold of always abstaining.
+- The baseline model (trained with λtrain = 0) achieves the highest reward (0.837) when errors are free (λeval = 0) but catastrophically fails when errors become costly, plummeting to -2.36 at λeval = 20.
+- The baseline model (λ = 0) achieves 84% accuracy across all problems.
+- Dashed lines represent majority voting applied on models trained with different penalties, solid lines represent cascading.
+- Right: Wrong rates remain controlled at 11.5%, competitive with the baseline while having higher coverage.
+- The power of casading becomes clear in Figure 8 where it’s compared with the well-known baseline of majority voting.
+- The λ = 0 baseline remains flat as it never abstains.
+
+=== ARCHITECTURE (23 sentences, first 12) ===
+- 1 Introduction Language models are increasingly embedded in high-stakes workflows from medical diagnosis [Thirunavukarasu et al., 2023, Li et al., 2024] to financial advisory [Wu et al., 2023], legal research [Guha et al., 2023] and infrastructure control, where the cost of error scales non-linearly with domain criticality.
+- We can leverage this information to route queries to appropriate specialists or alternative approaches, transforming uncertainty into productive collaboration.
+- In a broader perspective, an abstention not only enables collaboration between models, but ultimately between AI systems and human experts, which can be far more valuable.
+- Despite their different mechanisms where one models user preferences and the other focuses on verifiable truth, both share a critical blind spot: neither provides a training signal for when not to answer.
+- Behavioral measures disaggregate responses into four categories: correct, wrong, I don’t know (abstention), and format violations.
+- Cascading transforms this apparent limitation into architectural strength by arranging models into a risk-tolerance hierarchy, mirroring the medical triage system we described earlier.
+- When verification is costly (human mathematicians checking proofs) or impossible to aggregate (distinct code solutions), this efficiency becomes essential.
+- This shows that Reinforced Hesitation doesn’t create a hierarchy of quality, but a spectrum of specialization.
+- Where self-cascading exploits randomness within a single model and voting seeks agreement across identical samples, cascading combines models with different strengths into a collaborative pipeline.
+- Unlike majority voting which requires evaluating all responses to reach consensus, selfcascading implements early exit: the first non-abstention terminates search.
+- Middle: IDK rates remain persistently high despite aggregation.
+- Right: Wrong rates decrease through consensus filtering.
+
+=== ABLATION (1 sentences, first 12) ===
+- Across models and penalty settings, hesitation remains vanishingly rare while accuracy is largely invariant to the wronganswer penalty.
+
+=== COST (38 sentences, first 12) ===
+- Both outperform majority voting with lower computational cost.
+- 1 Introduction Language models are increasingly embedded in high-stakes workflows from medical diagnosis [Thirunavukarasu et al., 2023, Li et al., 2024] to financial advisory [Wu et al., 2023], legal research [Guha et al., 2023] and infrastructure control, where the cost of error scales non-linearly with domain criticality.
+- This problem compounds with verification costs that vary by orders of magnitude (milliseconds for trivia, hours for formal proofs [Chen et al., 2025a], expert review for medical decisions) yet the reward signal remains uniformly binary.
+- The penalty parameter λ ≥ 0 encodes both domain-specific consequences and verification costs, explicitly trading off mistakes against abstentions [Sayedi et al., 2010]: high values for medical diagnosis where errors are catastrophic, low values for creative tasks where exploration matters.
+- This suggests that these models become more prone to confidently wrong answers rather than learning to defer, hinting that accuracy-maximization at training time overrides the model’s own epistemic signals at inference time (see Appendix B.4 for examples).
+- where λ > 0 encodes the domain-specific cost of errors.
+- This minimal modification can transform the accuracy-maximization nature of RLVR into a cost-aware decision making process aligned with real-world consequences.
+- To maintain format integrity, we apply a schema penalty of −0.5λ for violations (missing tags, malformed answers, or going over the 4096 token limit set for model’s response), preventing reward gaming while teaching proper structure.
+- Computational metrics include mean response length, clipping frequency (truncation at 4096 tokens), and parsing errors.
+- Right: Response length decreases with higher penalties, compressing from 3000+ tokens to 1200-2200 tokens as models learn concise uncertainty expression.
+- Beyond shaping abstention decisions, the penalty λ enforces response compression through its interaction with our 4096 token limit: a constraint chosen for computational feasibility given that Qwen3-1.7B often generates reasoning chains far longer than 4096 tokens.
+- All models begin training with approximately 40% clipping rates, generating verbose chains averaging 3000+ tokens.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- All models are trained with the following configuration: • Optimizer: AdamW with β1 = 0.9, β2 = 0.999, ϵ = 10−8 , weight decay 0 • Learning rate: 2 × 10−6 • Batch size: 256 samples per iteration, 8 rollouts per sample.
+- GSM8K: 1,319 problems; MedQA: 1,273 questions; GPQA: 448 questions.

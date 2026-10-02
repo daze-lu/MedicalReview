@@ -1,0 +1,71 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Talk Before You Retrieve: Agent-Led Discussions for Better RAG in
+                                                                            Medical QA
+
+                                                            Xuanzhao Dong1* , Wenhui Zhu1* , Hao Wang2* , Xiwen Chen2* ,
+                                                                       Peijie Qiu3 , Rui Yin1 , Yi Su4 , Yalin Wang1
+                                                   1
+                                                     Arizona State University, 2 Clemson University, 3 Washington University in St.Louis
+                                                                                4
+                                                                                  Banner Alzheimer’s Institute
+                                                                                         Correspondence: xdong64@asu.edu
+
+
+
+                                                                     Abstract                                  Can I use ibuprofen to                 •   ( General Drug Info ) …
+                                                                                                               a patient with a history     RAG       •   ( Isolated Ulcer Info ) …
+                                                                                                               of gastric ulcers?                     •   ( Mild Side Effect ) …
+                                                 Medical question answering (QA) is a
+                                                                                                                                                                 VS
+                                                 reasoning-intensive task that remains challeng-
+                                                                                                                                    Human
+
+
+
+
+arXiv:2504.21252v1 [cs.CL] 30 Apr 2025
+                                                                                                                                                  •   (Drug Mechanism) …
+                                                 ing for large language models (LLMs) due                                                         •   (Serious Side Effect) …
+                                                                                                                                                  •   (Contraindications and
+                                                 to hallucinations and outdated domain knowl-                                                     •
+                                                                                                                                                      Guidelines) …
+                                                                                                                                                      (Alternative Medications) …
+
+                                                 edge. Retrieval-Augmented Generation (RAG)
+                                                 provides a promising post-training solution by
+                                                 leveraging external knowledge. However, exist-           Figure 1: The illustration of difference between RAG
+                                                 ing medical RAG systems suffer from two key              and human for a medical query
+
+=== SECTION HEADINGS ===
+limitations: (1) a lack of modeling for human- | Discussion Turn 𝒋 | setup, engaging diverse medical expertise in an it- | 4   Experiments | 5         Conclusion
+
+=== BENCHMARK (6 sentences, first 12) ===
+- In this situation, there children will be affected is 100% is a 25% chance that the or 1 in 1 … both parents would offspring will have a normal pass on the mutant allele … genotype, a 50% probability (Proper Reasoning) of a heterozygous state … LLMs (e.g., GPT-3.5) (C) Agent (e.g., medical geneticist) Figure 2: Preliminary experiments on the MMLU-Med benchmark.
+- … tissues, and blood gas analysis interpretation are key … Figure 4: Example from the MedQA-US benchmark comparing MedRAG (A) and Discuss-RAG (B).
+- If U returns a MMLU-Med 71.53% 77.23% +5.70% MedQA-US 62.45% 66.85% +4.40% negative judgment, an alternative retrieval strategy BioASQ 58.61% 75.28% +16.67% is triggered (e.g., a CoT-based prompt (Wei et al., PubMedQA 35.60% 47.80% +12.20% 2022) is used as a fallback in our implementation).
+- 16.67% on the BioASQ dataset and 12.20% on It is important to emphasize that both compo- PubMedQA.
+- trieval ability of our method on four medical QA 5 Conclusion benchmark datasets: MMLU-Med (Hendrycks et al., 2020), MedQA-US (Jin et al., 2021), In this work, we propose Discuss-RAG, an agent- BioASQ (Tsatsaronis et al., 2015), and Pub- led framework designed to enhance the response ac- MedQA (Jin et al., 2019).
+- Pubmedqa: A dataset agents Hi do not communicate directly with one for biomedical research question answering.
+
+=== BASELINE (3 sentences, first 12) ===
+- If U returns a MMLU-Med 71.53% 77.23% +5.70% MedQA-US 62.45% 66.85% +4.40% negative judgment, an alternative retrieval strategy BioASQ 58.61% 75.28% +16.67% is triggered (e.g., a CoT-based prompt (Wei et al., PubMedQA 35.60% 47.80% +12.20% 2022) is used as a fallback in our implementation).
+- Medcpt: Contrastive pre-trained transformers involves prompting multiple LLM-based agents, with large-scale pubmed search logs for zero-shot biomedical information retrieval.
+- Chain-of-thought prompting elicits rea- Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan soning in large language models.
+
+=== ARCHITECTURE (15 sentences, first 12) ===
+- Our method in- promising approach to address the aforementioned troduces a summarizer agent that orchestrates a team of medical experts to emulate multi- limitations (Borgeaud et al., 2022; Guu et al., 2020; turn brainstorming, thereby improving the rel- Izacard and Grave, 2020).
+- To better understand the influence of doc- rizer agent collaborates with a team of specialized ument selection, we selected three representative medical agents to generate progressively refined questions (Q1 , Q2 , Q3 ) across different k values and context-rich background insights, which are and subject domains.
+- In the case of Q3 , retrieved like reference retrieval through multi-agent discus- snippets emphasize the 25% probability associated sion and iterative summarization.
+- Maybe performance should Snippets 𝑺𝟏 … 𝑺𝒌 make it much easier for Discussion Turn 𝒋 organizations to justify investments in ...
+- After the discussion concludes, better medical RAG: (1).
+- While a single role-based a verifier agent V is introduced to evaluate the agent can benefit retrieval quality, can a multi-agent consistency and sufficiency of the final summary setup, engaging diverse medical expertise in an it- T m .
+- The verifier produces a distilled, verification- erative, self-refining discussion, yield a more com- passed summary D, which is subsequently used for prehensive and contextually rich background?
+- tor, and a health economist), who collaborate with 3 Methodology the summarizer C to share their insights for the per- formance measurement system.
+- The conversation Our method contain two components: (1) A human- terminates either when the maximum number of like multi-turn discussion and summarization mod- discussion rounds m is reached, or when all agents ule.
+- Notably, all agents in Multi-turn Discussion and summarization.
+- This this module are explicitly instructed not to answer module simulates a collaborative brainstorming the original query or infer a final conclusion.
+- This process between a team of medical experts and design ensures that the process remains focused on a summarizer (acting as a moderator).
+
+=== COST (2 sentences, first 12) ===
+- However, their reliance on next-token pre- tice are more likely to recall and apply relevant diction makes them susceptible to generating hal- clinical knowledge (e.g., drug contraindications) to lucinated responses (Ji et al., 2023).
+- This introduces additional computational and engineering costs.

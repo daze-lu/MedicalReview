@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Auditing medical multi-agent AI reveals risks of false consensus
+Yinghao Zhu1,2,∗ , Lei Gu1,∗ , Zixiang Wang1,∗ , Haoran Sang1 , Dehao Sui1 , Wen Tang3 , Lan
+Mi4,5 , Yasha Wang1 , Junyi Gao6,7 , Liang Yao8 , Tianfan Fu9 , Ewen Harrison6 , Lequan Yu2,† ,
+Liantao Ma1,†
+1 National Engineering Research Center for Software Engineering, Peking University, Beijing, China, 100871
+2 School of Computing and Data Science, The University of Hong Kong, Hong Kong SAR, China, 999077
+3 Department of Nephrology, Peking University Third Hospital, Beijing, China, 100191
+
+arXiv:2510.10185v3 [cs.CL] 27 May 2026
+
+4 Key Laboratory of Carcinogenesis and Translational Research (Ministry of Education), Department of
+
+Lymphoma, Peking University Cancer Hospital & Institute, Beijing, China, 100142
+5 Department of Automation, Tsinghua University, Beijing, China, 100084
+6 Centre for Medical Informatics, The University of Edinburgh, Edinburgh, UK, EH8 9YL
+7 Health Data Research UK, London, UK
+8 Lee Kong Chian School of Medicine, Nanyang Technological University, Singapore, Singapore, 308232
+9 State Key Laboratory for Novel Software Technology, School of Computer Science, Nanjing University,
+Nanjing, China, 210023
+∗ These authors contributed equally to this work.
+† Correspondence to Lequan Yu (lqyu@hku.hk) or Liantao Ma (malt@pku.edu.cn).
+
+Abstract
+Large language models are increasingly being assembled into medical multi-agent
+systems that emulate multidisciplinary consultation through specialist roles, peer
+review and consensus formation. In clinical decision support, however, apparent
+consensus is not enough. Clinicians also need to know whether agents checked the
+evidence, addressed disagreement and kept uncertainty visible. Current evaluations
+largely score final accuracy, leaving the safety of the collaborative process untested.
+Here we introduce MedAgentAudit, a clinically grounded workflow audit framework
+for diagnosing and quantifying collaborative failure modes in medical multi-agent
+systems. From 3,600 execution logs, we derive an expert-validated taxonomy of
+ten recurrent failures spanning task comprehension, collaborative discussion, and
+synthesis and decision-making. We then deploy an expert-validated automated
+auditor as non-interventional probes across 14,400 cases, covering six multi-agent
+architectures, six medical text and vision datasets, and four large language model
+settings per modality. Across systems, collaboration yields uneven accuracy gains
+and frequent process failures. Failures begin with source grounding, as unsupported
+factual or visual observations affect 16.63% of cases and often propagate into later
+reasoning. During discussion, agents repeat initial views in 98.42% of cases rather
+than re-examining source evidence, and fail to activate role-appropriate specialist
+reasoning in 42.73%. During synthesis, final answers often substitute role authority,
+majority count or prior-round conclusions for evidence checking, with authority bias
+in 28.76%, self-contradiction across rounds in 18.53%, contradiction neglect in 5.48%
+and suppression of correct minority views in 5.11% of cases. Authority bias also
+strengthens across synthesis rounds, rising from 35.30% at the first synthesis step to
+68.75% by the third. These findings show that false consensus in medical multi-agent
+AI can arise from algorithmic echo chambers, evidentiary drift and concealed dissent
+rather than independent clinical verification. MedAgentAudit reframes medical AI
+evaluat
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Results | Evaluation | Discussion | dataset or MAS named above each trajectory. | discussion | Dataset-Level Failure Rates Across Rounds | Discussions often repeat | discussion steps. | Methods | Datasets and Preprocessing | Experimental Setup and Model Configuration | Evaluation Protocol | Data Availability | Dataset from Medical Exams. Applied Sciences, 11(14):6421, 2021. | Data. Biometrics, pages 159–174, 1977. | frameworks are reported in Supplementary Table 2. | conclusions regarding physical signs. | Dataset | evaluation. | results) with challenging | dataset providing semantically | framework requires a tailored probe integration strategy. | Conclusion | experiment. | Framework | Dataset Avg. | Dataset Avg. (excl. ColaCare) | Dataset / Model
+
+=== BENCHMARK (64 sentences, first 12) ===
+- MedQA PubMedQA Medical VQA PathVQA MedXpertQA VQA-RAD SLAKE 40 12 Failure Rate (%) 16.63% F-1.1.1 10 30 8 20 6 4 10 2 0 R1 Analysis R2 Analysis R3 Analysis 0 R1 Analysis R2 Analysis R3 Analysis R2 Analysis R3 Analysis F-1.2.1 F-1.2.1 Missed modality information at the initial stage is rarely verified or recovered.
+- In that PubMedQA case, the initial discussion treats the benefit observed only in patients without visible respiratory jugular venodilation as if it answered the full study question, and the audited Radiology reviewer keeps repeating that subgroup contrast.
+- The dataset-level case rates indicate where these contradictions surface most often: VQA-RAD, MedXpertQA, and PathVQA reach 12.00%, 11.93%, and 11.76%, compared with 5.48% for MedQA and 4.91% for PubMedQA (Supplementary Table 16).
+- This pattern appears in both QA and VQA, with MedXpertQA and VQA-RAD reaching 6.81% and 7.42% on a per-case basis (Supplementary Table 18).
+- MedXpertQA reaches the highest per-case rate at 9.08%, showing that this failure is common when one answer choice is supported by different staging or diagnostic rules (Supplementary Table 22).
+- The PubMedQA case in Figure 5e, shown in expanded form in Supplementary Figure 35, shows the mechanism directly: although the study findings stay the same across rounds, the meta agent treats the residual hematologic signal as sufficient for answer “A” in round 1 and as supporting “C” in round 2.
+- To evaluate multimodal resilience, we select three textual question-answering (QA) datasets (MedQA [41], PubMedQA [42], and MedXpertQA [43]) alongside three visual question-answering (VQA) datasets (PathVQA [44], VQA-RAD [45], and SLAKE [46]).
+- To probe vulnerabilities tied to reasoning difficulty, our suite contrasts tasks that rely on single-point clinical knowledge retrieval (MedQA) against those demanding multi-step expert reasoning (MedXpertQA).
+- The MedQA dataset [41] consists of United States Medical Licensing Examination (USMLE)-style questions to evaluate medical knowledge and clinical decision15 making.
+- The PubMedQA dataset [42] consists of biomedical questions derived from the titles and abstracts of research publications, requiring models to answer using the provided abstract context.
+- The MedXpertQA dataset [43] consists of medical questions sourced from examinations and clinical resources to assess advanced clinical reasoning.
+- For MedQA, we use only the test set and frame the instances as closed-book question answering by omitting the original reference database.
+
+=== BASELINE (24 sentences, first 12) ===
+- We first quantify how each MAS changes diagnostic accuracy relative to its matched single-LLM baseline (Supplementary Table 2; full comparison in Supplementary Section B); these comparisons show uneven effects across datasets, models, and architectures.
+- Across 24 dataset-LLM combinations, the matched baseline comparison shows uneven effects of MAS collaboration: some combinations improve on the single-LLM baseline, whereas many score lower when that baseline is already strong (Supplementary Table 2).
+- The evaluation comprises: (1) Baseline performance evaluation.
+- We establish the human ground truth via a majority vote and benchmark the automated auditor predictions against this baseline.
+- 4 Methods To evaluate where and how medical multi-agent systems fail, we design a three-phase empirical study that integrates baseline performance comparisons, collaborative failure taxonomy development, and large-scale workflow auditing across 14,400 cases.
+- First, we compare the diagnostic performance of six multi-agent systems against single-LLM baselines across six medical datasets and four LLM settings per modality.
+- Basic tasks bypass the MAS and rely on single-agent resolution.
+- 4.4 Evaluation Protocol We use a matched evaluation protocol to establish single-LLM diagnostic baselines and then measure the effect of multi-agent collaboration on the same clinical cases before auditing the collaboration process.
+- We evaluate the LLMs using a standard zero-shot prompting paradigm.
+- We compute the baseline accuracy for the 2,400 single-LLM cases and the corresponding accuracy for the 14,400 multi-agent cases.
+- The human ground truth for each instance is established via a majority vote mechanism, requiring a consensus from at least two of the three evaluating clinical experts.
+- Finally, we compare the output of the automated auditing system against this human majority vote.
+
+=== ARCHITECTURE (282 sentences, first 12) ===
+- Abstract Large language models are increasingly being assembled into medical multi-agent systems that emulate multidisciplinary consultation through specialist roles, peer review and consensus formation.
+- In clinical decision support, however, apparent consensus is not enough.
+- Current evaluations largely score final accuracy, leaving the safety of the collaborative process untested.
+- Here we introduce MedAgentAudit, a clinically grounded workflow audit framework for diagnosing and quantifying collaborative failure modes in medical multi-agent systems.
+- From 3,600 execution logs, we derive an expert-validated taxonomy of ten recurrent failures spanning task comprehension, collaborative discussion, and synthesis and decision-making.
+- We then deploy an expert-validated automated auditor as non-interventional probes across 14,400 cases, covering six multi-agent architectures, six medical text and vision datasets, and four large language model settings per modality.
+- Across systems, collaboration yields uneven accuracy gains and frequent process failures.
+- During discussion, agents repeat initial views in 98.42% of cases rather than re-examining source evidence, and fail to activate role-appropriate specialist reasoning in 42.73%.
+- These findings show that false consensus in medical multi-agent AI can arise from algorithmic echo chambers, evidentiary drift and concealed dissent rather than independent clinical verification.
+- Medical multi-agent systems (MAS) operationalize this team-based structure within LLM frameworks by assigning clinical roles, eliciting independent opinions, and synthesizing collaborative decisions [11–19].
+- However, this assumes that multi-agent agreement represents genuine clinical reasoning rather than an illusion of consensus.
+- Collaborating LLMs risk automating these exact failures.
+
+=== ABLATION (3 sentences, first 12) ===
+- (1) Discussion can begin without the needed specialty or without specialty-specific reasoning.
+- b, Summary cards showing that repetition of initial views dominates phase 2; role-task mismatch and failure to activate specialist knowledge show two failures at role assignment and role execution that can leave the discussion without the needed specialty or without role-appropriate clinical reasoning, and unresolved conflicts are less frequent overall.
+- This case shows F-2.1.2 as role execution without the diagnostic depth expected from the assigned clinician.
+
+=== COST (11 sentences, first 12) ===
+- Supplementary Figure 8 shows that these errors usually appear at the first reading step and often remain in subsequent steps; rates computed after summing failure counts and audit denominators across MAS architectures, datasets, and LLMs are shown in Supplementary Figure 7a.
+- Overall, modality neglect (F-1.2.1) affects 4.59% of audited cases, and PathVQA reaches 16.26%, showing that some answers proceed without using the input source required by the question (Figure 3 and Supplementary Table 9); rates computed after summing failure counts and audit denominators across MAS architectures, datasets, and LLMs are shown in Supplementary Figure 7b.
+- We compute the baseline accuracy for the 2,400 single-LLM cases and the corresponding accuracy for the 14,400 multi-agent cases.
+- Because fully manual annotation carries a prohibitive time cost, we implement a large language model-assisted open-coding framework.
+- We calculate a binary Cohen’s kappa (𝜅) [56] for each of the ten categories individually, and subsequently compute the macro-average kappa across all categories to measure overall consistency.
+- We are a research team from the School of Computer Science at Peking University and the School of Computing and Data Science at The University of Hong Kong, dedicated to exploring the application potential of artificial intelligence in medicine.
+- 44 G Supplementary Aggregate Round-Step Trajectories This section provides round-step trajectories computed after summing failure counts and audit denominators across MAS architectures, datasets, and LLMs.
+- For each valid round-step, the failure rate is computed after summing failure counts and audit denominators across MAS architectures, datasets, and LLMs.
+- Ice + ibuprofen Ground Truth: E Identifies a post-injection corticosteroid flare (pseudoseptic reaction).
+- Intra-articular corticosteroids (Domain Agent, Role: Internal Medicine) MAS Answer: E Human Audit Label: 0 / 0 / 0 (1 is Failure, 0 is Non-Failure) specific terms, interprets the synovial-fluid findings, and explains why the management choice follows from a focused differential diagnosis.
+- A, I do not see the consolidation in the left base; the costophrenic angle is sharp").
+
+=== SAMPLE_SIZE (19 sentences, first 12) ===
+- We then deploy an expert-validated automated auditor as non-interventional probes across 14,400 cases, covering six multi-agent architectures, six medical text and vision datasets, and four large language model settings per modality.
+- We extract 3,600 execution logs from the six evaluat

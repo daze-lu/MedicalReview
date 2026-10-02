@@ -1,0 +1,129 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Thinking Like a Clinician: A Cognitive AI Agent for Clinical Diagnosis via
+Panoramic Profiling and Adversarial Debate
+
+arXiv:2604.23605v1 [cs.AI] 26 Apr 2026
+
+Zhiqi Lv1,2 * , Duofan Tu1,2 * , Jun Li3 , Mingyue Zhao1,2 , Heqin Zhu1,2 , Wenliang Li1,2 , Shaohua Kevin Zhou1,2,4,5†
+1
+School of Biomedical Engineering, Division of Life Sciences and Medicine,
+University of Science and Technology of China, Hefei, Anhui, 230026, P.R. China
+2
+Suzhou Institute for Advanced Research, University of Science and Technology of China,
+Suzhou, Jiangsu, 215123, P.R. China
+3
+Key Lab of Intelligent Information Processing of Chinese Academy of Sciences (CAS),
+Institute of Computing Technology, CAS, Beijing, PR China
+4
+Jiangsu Provincial Key Laboratory of Multimodal Digital Twin Technology,
+Suzhou, Jiangsu, 215123, P.R. China
+5
+State Key Laboratory of Precision and Intelligent Chemistry, USTC
+{lvzq, duofantu,mingyuezhao,zhuheqin,wenliangli}@mail.ustc.edu.cn,
+lijun206@mails.ucas.ac.cn, skevinzhou@ustc.edu.cn
+Abstract
+The application of large language models
+(LLMs) in clinical decision support faces significant challenges of "tunnel vision" and diagnostic hallucinations present in their processing
+unstructured electronic health records (EHRs).
+To address these challenges, we propose a
+novel chain-based clinical reasoning framework, called DxChain, which transforms the
+diagnostic workflow into an iterative process
+by mirroring a clinician’s cognitive trajectory
+that consists of "Memory Anchoring", "Navigation" and "Verification" phases. DxChain
+introduces three key methodological innovations to elicit the potential of LLM: (i) a ProfileThen-Plan paradigm to mitigate cold-start hallucinations by establishing a panoramic patient
+baseline, (ii) a Medical Tree-of-Thoughts (MedToT) algorithm for strategic look ahead planning and resource aware navigation, and (iii) a
+Dialectical Diagnostic Verification procedure
+utilizing "Angel-Devil" adversarial debates to
+resolve complex evidence conflicts. Evaluated on two real world benchmarks, MIMICIV-Ext Cardiac Disease and MIMIC-IV-Ext
+CDM, DxChain achieves state-of-the-art performances in both diagnostic accuracy and
+logical consistency, offering a modular and
+reliable architecture for next-generation clinical AI. The code is at https://anonymous.
+4open.science/r/Dx-Chain.
+
+1
+
+Introduction
+
+Artificial intelligence applications in healthcare,
+particularly in clinical decision support systems
+(CDSS), are undergoing a profound paradigm
+*
+†
+
+Equal contribution
+Corresponding author
+
+shift (Liu et al., 2025; Elhaddad and Hamam, 2024;
+Wiest et al., 2025). Although large language models (LLMs) have demonstrated remarkable potential in processing massive volumes of medical text,
+directly deploying them in real world clinical workflows still faces substantial challenges (Teo et al.,
+2025; Hager et al., 2024; Jiang et al., 2025b). Most
+existing studies remain focused on static medical
+question answering benchmarks such as MedQA,
+and various multi-agent frameworks such as MedAgents (Tang et al., 2024) and MDAgents (Kim et al.,
+2024) are predominantly evaluated on structured
+multiple choice datasets. In contrast, real world
+clinical diagnosis is an inherently dynamic and
+unstructured reasoning process: physicians must
+extract salient clues from noisy electronic health
+records (EHRs), construct a differential diagnosis
+under conditions of incomplete information, and
+iteratively revise their hypotheses in light of newly
+acquired evidence (
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | Experiments and Results | Datasets | Evaluation Metrics | Experiment settings | Ablation Study | dataset. For this experiment, we selecte 1,000 cases | results are summarize in Table 6. | Conclusion | Limitations | evaluation is confined to two specific benchmarks | Evaluation, 54(1):57–72. | Dataset Details | dataset | evaluation standards, we maintain the unstructured | Result Details
+
+=== BENCHMARK (2 sentences, first 12) ===
+- Most existing studies remain focused on static medical question answering benchmarks such as MedQA, and various multi-agent frameworks such as MedAgents (Tang et al., 2024) and MDAgents (Kim et al., 2024) are predominantly evaluated on structured multiple choice datasets.
+- 4 Experiments and Results 4.1 Datasets Current research on medical AI agents predominantly evaluates performance on static benchmarks consisting of medical licensing exam questions, such as MedQA and USMLE (Teo et al., 2025; Hager et al., 2024).
+
+=== BASELINE (17 sentences, first 12) ===
+- They exhibit a form of "tunnel vision" prematurely locking onto a single hypothesis while neglecting alternative possibilities or fall prey to "red herrings" producing diagnostic hallucinations by over interpreting chronic baselines or incidental anomalies as acute pathological signals (Zhu et al., 2025; Ranji, 2024).
+- Traditional Chain-of-Thought (CoT) approaches mimic a straight path from symptom to diagnosis.
+- This module acts as a cognitive anchor, synthesizing a "panoramic" patient baseline from long term history before diagnosis begins, effectively filtering out chronic noise.
+- However, direct EHR processing often triggers "cold-start hallucinations" where agents over interpret acute symptoms while neglecting chronic baselines (Liu et al., 2024).
+- To mitigate this, we adopt a Profile-Then-Plan strategy, where Phase I focuses on the Profiling stage to establish a panoramic baseline.
+- Crucially, Pbase is not a latent vector but a structured natural language description explicitly disentangled into three dimensions: Pbase = {Cacute , Cchronic , Rrisk } (2) Here, the architecture explicitly disentangles the clinical picture into Acute Presentations (Cacute ), Chronic Baseline (Cchronic ), and Risk Factors (Rrisk ).
+- Unlike linear Chain-of-Thought (CoT) methodologies that rely on static procedural emulation, our architecture adopts a Medical Treeof-Thoughts (Med-ToT) approach to implement a Dynamic Cognitive Simulation paradigm.
+- 4.3 Experiment settings We evaluate our proposed method and various baselines, including standard prompting techniques and recent medical agents, using GPT-4.1-Mini and GPT-5-Nano as backbone models.
+- Despite this complexity, our method achieves State-of-the-Art (SOTA) accuracy for the Primary Diagnosis, significantly outperforming baselines.
+- Using GPT-4.1-Mini as the backbone with a fixed temperature of 0.1, we compare the baseline against incremental configurations with modules added progressively.
+- This indicates that the global patient representation effectively mitigates "cold-start hallucinations" enabling the model to capture chronic conditions and non chief complaints that are often overlooked by the baseline.
+- Standard Chain-of-Thought baselines frequently exhibit “tunnel vision”, sacrificing broad background retention for sharper local focus; in contrast, our ablation study confirms that structural decoupling of reasoning phases is the key driver of the gains.
+
+=== ARCHITECTURE (47 sentences, first 12) ===
+- Most existing studies remain focused on static medical question answering benchmarks such as MedQA, and various multi-agent frameworks such as MedAgents (Tang et al., 2024) and MDAgents (Kim et al., 2024) are predominantly evaluated on structured multiple choice datasets.
+- Finally, to resolve evidence conflicts, we implement a Selective Dialectical Diagnostic Verification "AngelDevil" debate.
+- Role-playing frameworks leverage LLMs to simulate clinical collaboration.
+- propose MedAgents (Tang et al., 2024), where agents assume expert identities to reach consensus through multi-round discussions without parameter updates.
+- Addressing efficiency, MDAgents (Kim et al., 2024) adaptively assigns collaboration structures from single clinicians to multidisciplinary teams based on task complexity.
+- Beyond role-playing, recent research explores workflow-based and tool-augmented agents to simulate clinical procedures (Lyu et al., 2025; Fallahpour et al., 2025; Jin et al., 2025).
+- Despite advances in role-playing and toolaugmented clinical agents, resolving conflicting evidence remains challenging, motivating debate based verification.
+- Multi-agents debate (MAD) serves as a verification layer via adversarial critique and cross examination.
+- MoodAngels applies MAD to psychiatric diagnosis by triggering pro/con debate and a judge upon disagreement, improving robustness under symptom overlap and uncertainty (Xiao et al., 2025).
+- ED2D couples debate with retrieval to enforce evidence grounding beyond medicine (Han et al., 2025).
+- Phase II performs state aware navigation over a Tree-of-Thoughts execution graph, integrating RAG, search, and specialist agents.
+- Phase III winnows and arbitrates candidate diagnoses via judge checks and MAD (Multi-Agent Debate: "Angel-Devil") to synthesize the final output.
+
+=== ABLATION (6 sentences, first 12) ===
+- Similarly, MAM (Zhou et al., 2025b) addresses multi-modal complexity by decomposing tasks into specialized roles to process diverse data modalities without retraining unified models.Nevertheless, their linear execution lacks a "Look ahead" mechanism for mental simulation, often resulting in "premature closure" without the ability to backtrack.
+- 4.5 4.6 Ablation Study To validate the effectiveness of the core modules in DxChain Memory Anchoring, Navigation, and Dialectical Verification, we conducte an ablation study on the MIMIC-IV-Ext Cardiac Disease dataset.
+- Table 3: Ablation study on MIMIC-IV-Ext Cardiac (N=1000).
+- Standard Chain-of-Thought baselines frequently exhibit “tunnel vision”, sacrificing broad background retention for sharper local focus; in contrast, our ablation study confirms that structural decoupling of reasoning phases is the key driver of the gains.
+- In particular, Phases I–II (Profile Then Plan + Med-TOT) provide complementary benefits preserving a panoramic patient context while sharpening acute condition identification thereby reducing cold-start hallucinations in unstructured EHR processing (as shown in the earlier ablations).
+- These results suggest that DxChain maintains a relatively consistent performance without the need for intensive hyperparameter tuning, providing a stable foundation for further exploration in diverse clinical scenarios.
+
+=== COST (7 sentences, first 12) ===
+- To reduce cost and avoid harmful reversals, iMAD selectively activates MAD using uncertainty signals from structured self-critique (Fan et al., 2025).
+- Upon receiving new clinical observations (Ot ), which correspond to actual EHR data points or test results, an LLM based evaluator computes a conflict score between the observation and the prior expectation Et .
+- Formally, it invokes a constrained LLM with a Pydantic based JSON schema and computes a verdict vector that includes: (i) a per diagnosis diagnosis_status label ("Confident", "Ambiguous", or "Incorrect"), (ii) a list of ambiguity_points that require further debate, and (iii) a set of diagnoses_to_remove for hypotheses deemed incompatible with the available evidence.
+- Second, we separately report BERTScore based evaluation as an additional semantic metric, computed independently from the STS protocol and not sharing its thresholding rule.
+- By shifting from passive token prediction to active, stateful inquiry, DxChain validates that simulating the process of clinical cognition, specifically the iterative loop of planning, acting, and reflecting is the key to achieving reliable decision support in high noise environments.
+- Additionally, the iterative nature of the reasoning and adversarial debate mechanisms inevitably increases computational overhead and inference latency compared to standard methods.
+- In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 7654–7662.
+
+=== SAMPLE_SIZE (4 sentences, first 12) ===
+- For the MIMICIV-Ext Cardiac Disease dataset, we employ a case based retrieval strategy where the first 500 cases serve exclusively as the retrieval corpus.
+- Conversely,for the MIMIC-IV-Ext CDM dataset, all 2,400 cases are used directly as the test set for every method.Given the large test sets and low temperature setting, all experiments use a single run to ensure reliable results.
+- For this experiment, we selecte 1,000 cases with indices 501–1500.
+- Table 3: Ablation study on MIMIC-IV-Ext Cardiac (N=1000).

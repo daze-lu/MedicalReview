@@ -1,0 +1,102 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedicalAgentsBench for Complex Medical Reasoning: Comparing Internalized
+                                         Reasoning Models versus Externalized Agent-based Frameworks
+                                         Yanjun Shao1,8,10 , Xiangru Tang2,10 , Jiwoong Sohn3,10 , Jiapeng Chen1,8,10 , Yuxuan Liao8 , Jiayi
+                                         Zhang2 , Jinyu Xiang2 , Fang Wu4 , Yilun Zhao2 , Chenglin Wu2 , Wenqi Shi5 , Arman Cohan2 , and
+                                         Mark Gerstein ORCID: 0000-0002-9746-37191,2,6,7,8,9,*
+                                         1
+                                           Program in Computational Biology & Biomedical Informatics, Yale University, New Haven, CT 06520, USA
+                                         2
+                                           Department of Computer Science, Yale University, New Haven, CT 06520, USA
+                                         3
+                                           Department of Biosystems Science and Engineering, ETH Zurich, 4058 Basel, Switzerland
+                                         4
+                                           Department of Computer Science, Stanford University, Stanford, CA 94305, USA
+                                         5
+                                           Department of Bioinformatics, UT Southwestern Medical Center, Dallas, TX 75390, USA
+                                         6
+                                           Department of Molecular Biophysics and Biochemistry, Yale University, New Haven, CT 06520, USA
+                                         7
+                                           Department of Statistics & Data Science, Yale University, New Haven, CT 06520, USA
+                                         8
+                                           Department of Biomedical Informatics & Data Science, Yale University, New Haven, CT 06520, USA
+                                         9
+                                           Lead contact
+                                         10
+                                            These authors contributed equally
+
+
+
+
+arXiv:2503.07459v3 [cs.CL] 16 Jun 2026
+                                         *
+                                           Correspondence: pi@gersteinlab.org
+
+
+
+                                         SUMMARY
+                                         Complex medical reasoning requires integrating heterogeneous clinical evidence across mul-
+                                         tiple inference steps. Large language models (LLMs) now approach this through two routes:
+                                         internalized reasoning and externalized agent scaffolding (frameworks that decompose prob-
+                                         lems collaboratively amongst multiple LLMs). To determine whether these routes are exclusive
+                                         or complementary, we introduce MedicalAgentsBench, a filtered benchmark of 862 complex clin-
+                                         ical questions drawn from the union of eight medical datasets via difficulty-aware curation and
+                                         contamination screening. Evaluating three internalized reasoning models (DeepSeek-R1, o1-
+                                         mini, and o3-mini), seven base models, and nine externalized agent-based methods, we find
+
+=== SECTION HEADINGS ===
+INTRODUCTION | RESULTS | Data contamination analysis | DISCUSSION | Limitations of the study | METHODS | Evaluation tasks and datasets | Data and code availability | Discussion-based agent frameworks | Dataset       κ    Dataset             κ    Dataset            κ | Dataset: MedBullets
+
+=== BENCHMARK (63 sentences, first 12) ===
+- Popular benchmarks like MedQA 8 , PubMedQA 9 , and MedMCQA 10 established the foundation with standardized multiple-choice questions from medical licensing exams and PubMed abstracts.
+- The ecosystem further matured with comprehensive collections such as MultiMedQA 19 , which combines seven distinct medical datasets.
+- Drawing from eight established medical datasets (MedQA 8 , PubMedQA 9 , MedMCQA 10 , MedBullets 44 , MMLU 45 , MMLU-Pro 46 , MedExQA 47 , and MedXpertQA 48 ), we sys- tematically construct a challenging subset of 862 questions (average token length: 147.4) that fo- cuses on complex reasoning scenarios.
+- As shown in Table 3, while models achieve high accuracy on the Full set (e.g., GPT-4o: 88.2% on MedQA), their performance drops significantly on our Hard subset (e.g., GPT-4o: 32.2%), confirming that the selected questions demand deeper analytical processing and multi-step medical reasoning.
+- 3 Quantitative evaluations Most models struggle with our challenging benchmark, with even powerful systems like GPT-4o achieving only 32.2% accuracy on MedQA and 18.1% on MedExQA in our Hard subset.
+- Amid these challenges, DeepSeek-R1 demonstrates remarkable performance, achieving the highest scores on five datasets (MedMCQA: 30.9%, MMLU: 43.7%, MMLU-Pro: 36.8%, MedExQA: 26.0%, and MedXpertQA-U: 26.3%).
+- Similarly, o3-mini excels on two datasets (MedQA: 52.9% and MedBullets: 50.3%).
+- In the full distributions of generalist benchmarks such as MMLU and MMLU-Pro, reasoning depth is bottom-heavy, with a predominance of Level 1 and Level 2 questions solvable via direct fact retrieval or single-step deduction.
+- For example, in MedXpertQA, the Hard subset effectively removes direct- recall questions and concentrates on scenarios that require integrating patient history, vital signs, 4 and diagnostic findings to arrive at a diagnosis or management decision.
+- Even for case-based datasets such as MedBullets, which already operate at relatively high reasoning levels, the Hard split further emphasizes Level 5 reasoning involving conflicting clinical evidence or subtle con- traindications.
+- In contrast, several open-source models (DeepSeek-R1, QwQ-32B, Llama- 3.3-70B) exhibit substantially higher scores, with some reproducing question texts at over 95% character-level accuracy on MMLU and MMLU-Pro (60–90% similarity range).
+- A manual review of high-similarity cases in MedMCQA and MedExQA attributed some elevated scores to shared standard medical terminology rather than direct data leakage.
+
+=== BASELINE (33 sentences, first 12) ===
+- Traditional prompt- ing techniques, such as Chain-of-Thought (CoT) and Self-Consistency (SC) 33,34 , aim to elicit intermediate reasoning steps by prompting models to explicitly verbalize multi-step logical infer- ences before producing a final answer, with SC further improving robustness through aggregat- ing multiple independently sampled reasoning paths.
+- Advanced prompting methods, including domain-specific approaches such as MedPrompt 35 , extend this paradigm by introducing struc- tured self-reflection, diversity, or multi-round prompting within a single model instance, but typ- ically yield only incremental performance gains in complex medical reasoning settings.
+- While agent-based approaches can substantially enhance reasoning performance by externalizing deliberation and verification beyond a single model forward pass, they also introduce increased system complexity and com- putational overhead.
+- In this work, we use the term reasoning models to refer to LLMs whose pa- rameters are explicitly optimized, via reinforcement learning, chain-of-thought supervision, or distillation, to perform multi-step reasoning internally, rather than relying on external orches- tration or tool-based decomposition.
+- In effect, these models amortize reasoning into their parameters: training-time optimization shifts more of the cognitive work upstream, so complex inference can be executed within a single model call at deployment time 38 .
+- Agent frameworks substantially improve base models: for instance, GPT-4o + AFlow (29.8% average) outperforms bare GPT-4o zero-shot by a wide mar- gin.
+- Critically, layering agent workflows on top of reasoning models yields further gains: o3-mini + MDAgents achieves the highest over- all accuracy (35.1%), followed by o3-mini + MultiPersona (34.1%) and o3-mini + CoT (32.7%), all surpassing bare o3-mini by 5–7 percentage points.
+- This indicates that agents add value even when the underlying model is already strong, likely by introducing diverse reasoning paths and catching errors that a single model pass would miss.
+- Traditional prompting gains from CoT-SC over CoT are inconsistent on this hard subset, and domain-specific methods like MedPrompt lack consistency across datasets (see Table 4 for full per-dataset results).
+- The same pattern holds at the top of the frontier: o3-mini zero-shot (27.8%) improves to o3-mini + CoT (32.7%) and then to o3-mini + MDAgents (35.1%), each step adding both accuracy and cost.
+- We note, however, that this analysis considers only inference cost; the training cost required to develop reasoning capabili- ties (e.g., reinforcement learning, chain-of-thought distillation) is not publicly disclosed by model providers and may be substantial.
+- At the high-performance end, internalized reasoning models combined with agent methods (o3-mini + CoT, o3-mini + MDAgents) dominate the frontier.
+
+=== ARCHITECTURE (43 sentences, first 12) ===
+- Large language models (LLMs) now approach this through two routes: internalized reasoning and externalized agent scaffolding (frameworks that decompose prob- lems collaboratively amongst multiple LLMs).
+- KEYWORDS medical reasoning, large language models, multi-agent systems, clinical decision-making, eval- uation INTRODUCTION Clinical reasoning often requires synthesizing heterogeneous evidence (patient history, labora- tory values, imaging findings) across multiple inferential steps to arrive at a diagnosis or man- agement decision.
+- More recently, agent- based frameworks such as MedAgents 31 and MDAgents 32 have shown promise by leveraging collaborative multi-agent systems for complex medical decision-making.
+- As summarized in Table 1, existing methods can be broadly categorized into traditional prompting, advanced prompting, discussion-based agent frameworks, and agentic workflow optimization methods, reflecting in- creasing degrees of reasoning externalization and structural optimization.
+- Traditional prompt- ing techniques, such as Chain-of-Thought (CoT) and Self-Consistency (SC) 33,34 , aim to elicit intermediate reasoning steps by prompting models to explicitly verbalize multi-step logical infer- ences before producing a final answer, with SC further improving robustness through aggregat- ing multiple independently sampled reasoning paths.
+- In con- trast, discussion-based agent frameworks such as MedAgents 31 and MDAgents 32 externalize reasoning by coordinating multiple specialized agents that engage in explicit discussion, consul- tation, and cross-verification, decomposing complex medical reasoning into collaborative sub- tasks such as hypothesis generation and evidence evaluation.
+- Beyond discussion-based agent frameworks, agentic workflow optimization methods 36,37 further automate the design of agent interaction structures by algorithmically optimizing reasoning workflows and control strategies, rather than relying on fixed, hand-designed agent protocols.
+- MedAgentBoard 42 benchmarks multi-agent collaboration against conventional methods across diverse medical tasks.
+- Critically, layering agent workflows on top of reasoning models yields further gains: o3-mini + MDAgents achieves the highest over- all accuracy (35.1%), followed by o3-mini + MultiPersona (34.1%) and o3-mini + CoT (32.7%), all surpassing bare o3-mini by 5–7 percentage points.
+- Among individual methods, automated workflow optimization (AFlow) and multi-persona prompt- ing (MultiPersona) achieve the strongest results when applied to base models, while discussion- based agent frameworks (MedAgents, MDAgents) show their greatest value when paired with reasoning models.
+- This reflects the efficiency of in- ternalized reasoning at deployment time, where multi-step inference is compiled into the model’s parameters rather than orchestrated through repeated API calls.
+- DISCUSSION The central finding of this study is that internalized reasoning and externalized agent scaffold- ing are not substitutes but complements.
+
+=== ABLATION (1 sentences, first 12) ===
+- MMLU-Pro 46 818 57.4 3–10 Harder MMLU variant emphasizing deeper reasoning.
+
+=== COST (55 sentences, first 12) ===
+- Pareto analysis shows this combination dominates the cost–performance frontier; moreover, lightweight optimization on inexpensive models offers an entry point for resource-constrained settings.
+- Second, inconsistent and subjective sampling practices across prior studies 31,32 prevent reliable cross-method comparison, particularly between approaches that differ substan- tially in cost and inference structure.
+- Third, existing benchmarks rarely evaluate performance jointly with computational cost and inference time, despite these factors being central to the design trade-offs of agent-based systems.
+- Drawing from eight established medical datasets (MedQA 8 , PubMedQA 9 , MedMCQA 10 , MedBullets 44 , MMLU 45 , MMLU-Pro 46 , MedExQA 47 , and MedXpertQA 48 ), we sys- tematically construct a challenging subset of 862 questions (average token length: 147.4) that fo- cuses on complex reasoning scenarios.
+- Cost-performance analysis Our evaluation examines both model architecture efficiency and reasoning method effectiveness through a cost-performance lens.
+- Base model cost-efficiency As shown in Figure 4, the ten base models occupy markedly different positions in accuracy–cost space across the eight datasets.
+- In each panel, the red dashed frontier identifies non-dominated models that achieve the best accuracy attainable at a given inference cost, whereas points below the frontier are strictly inefficient rela

@@ -1,0 +1,147 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Orchestrating Intelligence: Confidence-Aware Routing for Efficient
+Multi-Agent Collaboration across Multi-Scale Models
+Jingbo Wang1 , Sendong Zhao1 * , Jiatong Liu1 , Haochun Wang1 , Wanting Li2 , Bing Qin1 , Ting Liu1
+1
+Research Center for Social Computing and Information Retrieval,
+Harbin Institute of Technology, China
+2
+the Institute of Automation of the Chinese Academy of Sciences, China
+{jingbowang,sdzhao}@ir.hit.edu.cn
+Static Multi-Agent System Dynamic Multi-Agent Routing Dynamic Multi-Agent Routing across
+with Shared LLM
+with Shared LLM
+Multi-Scale Models (Ours)
+
+arXiv:2601.04861v2 [cs.AI] 24 Jan 2026
+
+Abstract
+
+LLM POOL
+
+While multi-agent systems (MAS) have demonstrated superior performance over single-agent
+approaches in complex reasoning tasks, they
+often suffer from significant computational inefficiencies. Existing frameworks typically
+deploy large language models (LLMs) uniformly across all agent roles, failing to account
+for the varying cognitive demands of different reasoning stages. We address this inefficiency by proposing OI-MAS framework, a
+novel multi-agent framework that implements
+an adaptive model-selection policy across a heterogeneous pool of multi-scale LLMs. Specifically, OI-MAS introduces a state-dependent
+routing mechanism that dynamically selects
+agent roles and model scales throughout the
+reasoning process. In addition, we introduce
+a confidence-aware mechanism that selects appropriate model scales conditioned on task
+complexity, thus reducing unnecessary reliance
+on large-scale models. Experimental results
+show that OI-MAS consistently outperforms
+baseline multi-agent systems, improving accuracy by up to 12.88% while reducing cost by
+up to 79.78%.
+
+1
+
+Role Router
+
+Router
+
+Role Router
+
+Router
+
+Role Router
+
+Qwen2.5 3B
+Qwen2.5 7B
+Llama3.1 8B
+Llama3.1 70B
+
+Model Router
+
+Right agent!
+Right model!
+
+Figure 1: Paradigm comparison of static multi-agent
+systems, dynamic multi-agent routing with a shared
+LLM backbone, and dynamic multi-agent routing across
+a multi-scale LLM pool.
+
+credibly expensive and slow. Because these agents
+have to talk back and forth, check each other’s
+work, and call the LLM multiple times, the costs
+add up quickly. Often, these systems use a “onesize-fits-all” approach, using a massive, expensive
+LLM model for every single step, even when a
+smaller, faster LLM model could do the job just as
+well.
+So far, researchers have tried to lower these costs
+in two main ways. First, some have focused on
+streamlining the “team meeting” by optimizing
+how agents are organized (Zhang et al., 2024a;
+Zhuge et al., 2024). The second approach is “agent
+routing”, where the system tries to be more selective by only calling on the specific agents needed
+for a certain task (Dang et al., 2025; Zhang et al.,
+2025a). These methods improve who is working
+and how they collaborate, however, as illustrated in
+Figure 1, they overlook a fundamental issue: they
+tend to use the same massive, top-tier LLM for every single step. Because these systems lack flexibility in model scale, the cost savings remain limited.
+Even the simplest, most repetitive sub-tasks end
+up consuming the most expensive computational
+power available. In reality, many sub-tasks in multiagent systems are simple enough for small mod-
+
+Introduction
+
+The rise of LLM agents in recent years has achieved
+great success in planning (Qiao et al., 2024; Song
+et al., 2023), mathematical reasoning (Wang et al.,
+2022; Swan et al., 2023), code generation (Zhang
+et al
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Works | Methodology | Method | Experiments | Experimental Setup | experiments are conducted on NVIDIA A100 80G | Methods such as AFlow tend to rely on large-scale | Dataset | Ablation Study | Conclusion | Limitations | Dataset Description
+
+=== BENCHMARK (3 sentences, first 12) ===
+- For professional reasoning, we include MedQA (Jin et al., 2021) for medical exam-style questions and GPQA (Rein et al., 2024) for graduate-level physics reasoning.
+- Removing Conf (·) leads to a pronounced performance degradation on both MedQA and MBPP, indicating that this component plays a critical role in maintaining overall task accuracy.
+- MedQA consists of medical examination questions designed to evaluate professional-domain reasoning.
+
+=== BASELINE (15 sentences, first 12) ===
+- Experimental results show that OI-MAS consistently outperforms baseline multi-agent systems, improving accuracy by up to 12.88% while reducing cost by up to 79.78%.
+- 59.23 64.39 57.10 68.71 66.80 73.30 54.81 69.15 59.35 65.35 67.14 73.47 70.55 78.23 Table 1: Performance comparison with vanilla models and baseline multi-agent systems.
+- Baselines We compare our approach with several representative multi-agent reasoning baselines.
+- (5) MasRouter (Yue et al., 2025): Constructs multi-agent systems by routing collaboration modes, agent roles, and LLM back5 Wall-Clock Latency per Query (s) 200 192.62 175 150 130.68 125 96.24 100 75 39.31 50 25 0 MaAS LLM-Debate Aflow 36.82 23.12 GPTSwarm MasRouter OI-MAS(Ours) Figure 4: Wall-clock latency of OI-MAS and baselines on the GPQA benchmark.
+- Figure 3: The comparison of accuracy and inference cost across four benchmarks, where different marker shapes denote different baseline categories.
+- yond single-model baselines, OI-MAS also outperforms multi-agent baselines on nearly all benchmarks, demonstrating that its advantage does not stem from backbone scale alone, but from more effective coordination between agent roles and model capacities.
+- All experiments are conducted on NVIDIA A100 80G GPUs with vLLM for accelerated inference, and all baselines are evaluated under identical hardware and decoding settings to ensure fair comparison.
+- Compared with all baseline multi-agent systems, OI-MAS reduces inference cost by 17.05%–78.47% in terms of the average inference cost over the four benchmarks, while maintaining or improving overall accuracy.
+- While MasRouter introduces routing, its model selection Main Results Superior Performance As reported in Table 1, OI-MAS consistently outperforms all vanilla backbone models of different scales across the five benchmarks, with accuracy gains ranging from 9.52% to 21.13%.
+- This highlights the limitation of single-model inference, which relies on a fixed model and lacks explicit role specialization.
+- Reduced Latency OI-MAS achieves markedly lower per-query wall-clock inference latency than all compared multi-agent baselines.
+- As shown in Table 2, OI-MAS achieves a Pass@1 of 91.46%, surpassing the strongest baseline MaAS.
+
+=== ARCHITECTURE (55 sentences, first 12) ===
+- We address this inefficiency by proposing OI-MAS framework, a novel multi-agent framework that implements an adaptive model-selection policy across a heterogeneous pool of multi-scale LLMs.
+- Experimental results show that OI-MAS consistently outperforms baseline multi-agent systems, improving accuracy by up to 12.88% while reducing cost by up to 79.78%.
+- Figure 1: Paradigm comparison of static multi-agent systems, dynamic multi-agent routing with a shared LLM backbone, and dynamic multi-agent routing across a multi-scale LLM pool.
+- These methods improve who is working and how they collaborate, however, as illustrated in Figure 1, they overlook a fundamental issue: they tend to use the same massive, top-tier LLM for every single step.
+- However, some tasks are too complex for just one “brain.” To solve this, researchers have started building multi-agent teams that work together, each playing a specific role like a group of human experts (Hong et al., 2023; Qian et al., 2024; Wu et al., 2024; Chen et al., 2024c; Jiang et al., 2025b).
+- els (e.g., drafting or aggregation), whereas harder sub-tasks often require large-scale models (e.g., planning or revision) (Ong et al., 2024; Ye et al., 2025).
+- This suggests a new direction for improving multi-agent efficiency: incorporating model selection into agent routing, leading to flexible usage of different scales of LLMs.
+- The efficacy of this new joint model-agent routing paradigm depends on a critical challenge: How can the system know, in the middle of a complex conversation, when it needs a large-scale model and when it can get away with a smaller one?
+- It either plays it too safe and uses expensive models for everything, or it becomes overconfident and uses a small model for a critical step, causing the entire mission to fail.
+- To solve these problems, we introduce Orchestrating Intelligence Multi-agent System (OI-MAS), a framework that treats multiagent reasoning like a symphony performance.
+- In this paper, we move away from the “one-sizefits-all” approach to AI teams and offer a more strategic way to build multi-agent systems.
+- 2 Related Works 2.1 Multi-Agent Systems Multi-agent systems (MAS) have evolved from static, hand-crafted frameworks to more flexible and dynamic approaches that adapt to changing task requirements (Liu et al., 2024; Chen et al., 2024d; Wang et al., 2024; Qiu et al., 2025; Wang et al., 2025a).
+
+=== ABLATION (1 sentences, first 12) ===
+- 5.2 Ablation Study 5.4 Hyperparameter Sensitivity Analysis In Figure 7, we analyze the sensitivity of our method to the cost penalty coefficient λ and the collaboration turn parameter L on the GPQA benchmark.
+
+=== COST (54 sentences, first 12) ===
+- Experimental results show that OI-MAS consistently outperforms baseline multi-agent systems, improving accuracy by up to 12.88% while reducing cost by up to 79.78%.
+- Because these agents have to talk back and forth, check each other’s work, and call the LLM multiple times, the costs add up quickly.
+- So far, researchers have tried to lower these costs in two main ways.
+- Because these systems lack flexibility in model scale, the cost savings remain limited.
+- Our experiments show that this “symphonic” approach allows for much smarter resource use, beating existing systems in accuracy while cutting down costs and wait times significantly.
+- By using the right model for the right job, OI-MAS doesn’t just cut costs and reduce lag—it actually improves accuracy by making sure the most powerful models are focused exactly where they are needed most.
+- Despite these advancements, these methods often treat model selection as a fixed decision, failing to fully leverage multi-scale models for optimized performance and cost efficiency.
+- LLM Routing LLM routing has been extensively studied as a principled approach to balancing predictive performance and computational cost when multiple LLMs are available.
+- More recent approaches extend routing to larger model pools by learning routing policies that estimate, for each input, the utility of several candidate backbones under a performance-cost objective and select the model with the highest predicted utility (Lu et al., 2024; Zhang et al., 2025d; Chen et al., 2024b), but these methods are still designed for singleagent settings.
+- The second stage allocates how these planned operations should be executed by assigning each role a backbone model whose scale matches its functional demands under a performance-cost trade-off.
+- 3.3 Confidence-Aware Optimization The optimization objective of our multi-agent reasoning system is to balance reasoning performance with computational cost.
+- We define the confidence of this state as the average token log-probability of the generated sequence: Role Routing At each reasoning turn t, the system determines which reasoning roles should be activated based on the current state st .

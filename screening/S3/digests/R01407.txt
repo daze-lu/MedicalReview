@@ -1,0 +1,102 @@
+=== FIRST PAGES (title, authors, abstract) ===
+DrugClaw and DrugAudit: A Primary-Source-Grounded Agent and
+                                          Authority-Aware Benchmark for Drug-Information Question Answering
+
+                                                      Qing Wang1* , Bo Li2* , Jialu Liang1 , Daling Shi1 , Bob Zhang2 , Qianqian Song1#
+                                                 1
+                                                     Department of Health Outcomes and Biomedical Informatics, College of Medicine, University of Florida, Florida,
+                                                                                                         USA
+                                                     2
+                                                       PAMI Research Group, Department of Computer and Information Science, Faculty of Science and Technology,
+                                                                                      University of Macau, Taipa, Macau, China
+                                                                               *
+                                                                                 Co-first authors. # Correspondence: qsong1@ufl.edu
+
+
+
+                                                                     Abstract                                    Tool-augmented agents (Huang et al., 2025; Gao
+                                                                                                              et al., 2024; OpenAI, 2025a) partially close this gap,
+                                                 Drug-information question answering is a high-
+
+
+
+
+arXiv:2606.01434v1 [cs.CL] 31 May 2026
+                                                 stakes setting where hallucinated facts can mis-             but on drug-information tasks two failure modes
+                                                 lead clinical decision-making and the prove-                 are endemic. Tool-rich systems often skip the reg-
+                                                 nance of each cited fact matters as much as                  ulatory primary source and cite whichever URL
+                                                 the fact itself. We present DrugClaw, a multi-               the search returns first; bare LLMs answer fluently
+                                                 agent retrieval-augmented system that queries                without citations and fabricate plausible numerics.
+                                                 a registry of drug and pharmacovigilance skills              A deeper gap is at the evaluation layer: existing
+                                                 via a reflection-driven state-machine workflow               biomedical QA scoring grades surface answer cor-
+                                                 and returns answers grounded in primary reg-
+                                                                                                              rectness but does not distinguish a citation to an
+                                                 ulatory or peer-reviewed records. We also
+                                                 contribute DrugAudit, a 3,772-item authority-                FDA Label from a citation to a downstream aggre-
+                                                 aware benchmark with an evaluation panel that                gator wrapper of that same Label – the very distinc-
+
+=== SECTION HEADINGS ===
+datasets. The MedQA track restricts MedQA- | result rests on two design moves applicable beyond
+
+=== BENCHMARK (14 sentences, first 12) ===
+- subsets of MedQA (751) and PubMedQA (512), DrugClaw is top-1 on every column of This paper makes four contributions.
+- It queries plus drug-related MedQA and PubMedQA.
+- The MedQA track restricts MedQA- where ρt+1 ∈ [0, 1] scores coverage, completeness, USMLE (Jin et al., 2021) to stems that mention source quality, consistency and actionability; the at least one drug name drawn from a 14,000- regression penalty fires only when ρt+1 < rt (Ap- entry drug lexicon, yielding 751 five-way multiple- pendix B); and λ is small.
+- The single OpenAI-compatible client configured with PubMedQA track applies the same lexical filter to GPT-5-mini, matching the planner backbone of the abstracts of PubMedQA (Jin et al., 2019), yield- every comparison system for fairness; implementa- ing 512 items scored by three-way yes/no/maybe tion details are in Appendix F.
+- It preserves the original USMLE step distribution on MedQA and 4.1 Datasets the original yes/no/maybe class balance on Pub- Our evaluation spans three complementary tracks.
+- MedQA, and the filtered subsets are no easier than The principal evidence-grounded track is Dru- their parents under the direct-LLM upper baseline gAudit, a purpose-built drug-information question- (GPT-5 reaches the same accuracy on the filtered answering corpus of 3,772 items derived from nine subsets as on the full sets within sampling noise).
+- Graph mode marginally outperforms linear across the panel (+2.9/+9.6 pp on the two judges, +1.0/+3.3 pp on MedQA / PubMedQA, than Llama: Llama-Yes / gpt-oss-No accounts for +0.6/+3.2 pp on EI), but the two represent a real 53% of off-diagonal cases (Appendix C), reflecting architectural trade-off rather than two points on judge stringency on short prose rather than fac- one curve.
+- On the drug-related adopted externally or other groups publish compa- MedQA and PubMedQA subsets, DrugClaw-graph rable resources.
+- Pubmedqa: A dataset for Ivan Vulić, Anna Korhonen, and Nigel Collier.
+- Medmcqa: A large-scale Poulton, Viktor Kerkez, and Robert Stojnic.
+- The closed- site regimes: regression halts the loop when the form MedQA and PubMedQA tracks behave dif- next step makes the answer worse, while conver- ferently: the DrugClaw-graph CI overlaps with the gence halts it when the next step no longer moves best baseline CI, so the +1.8 pp and +2.9 pp leads, the score.
+- The closed-form MedQA and PubMedQA leads, by contrast, fall inside the best-baseline CI band: we therefore characterise these tracks as competitive rather than statistically dominant, and note that the authority-aware Evidence Index is the load-bearing claim of Table 1.
+
+=== BASELINE (25 sentences, first 12) ===
+- (2023) established LLM-as- Biomni, DeepEvidence (Wang et al., 2025) and judge as a scalable substitute for human ratings; ToolUniverse as the directly comparable agentic follow-up work has documented self-preference baselines.
+- MedQA, and the filtered subsets are no easier than The principal evidence-grounded track is Dru- their parents under the direct-LLM upper baseline gAudit, a purpose-built drug-information question- (GPT-5 reaches the same accuracy on the filtered answering corpus of 3,772 items derived from nine subsets as on the full sets within sampling noise).
+- Every item car- 2025), a deep-research style baseline that inter- ries a gold answer in natural language, a list of leaves search and citation; ToolUniverse (Gao et al., gold citations (source database, evidence snippet, 2024); a direct LLM with GPT-5-mini; and a direct field-level locator, and URL), and metadata tag- LLM with GPT-5 as an upper-baseline reference.
+- Bold = column max; underline = runner-up; cells shaded blue mark the best baseline per column; the bottom ∆DC (pp) row reports the per-column lead of the best DrugClaw variant over that best baseline.
+- Calibrated refusal (91 to 97% of three-fold evidence-density advantage over every DrugClaw’s “insufficient evidence” verdicts align baseline (Appendix L).
+- with a gold “no data”, against 1 to 5% for baselines) 6.2 Calibrated Refusal as a Feature and a two-to-three-fold evidence density (3.78 to 5.09 vs.
+- best baseline by +1.8 pp and +2.9 pp respectively.
+- Both leads sit inside the best-baseline bootstrap Reflection-mechanism settings.
+- (2) is realised through the two trast, separate cleanly from the best-baseline CIs stopping rules of Appendix B rather than a continu- on both judges.
+- not overlap with the best baseline’s CI, so the head- Together the two rules curb over-retrieval in oppo- line lead is significant at α = 0.05.
+- The closed- site regimes: regression halts the loop when the form MedQA and PubMedQA tracks behave dif- next step makes the answer worse, while conver- ferently: the DrugClaw-graph CI overlaps with the gence halts it when the next step no longer moves best baseline CI, so the +1.8 pp and +2.9 pp leads, the score.
+- The bottom row indicates whether the best DrugClaw variant’s CI separates from the best baseline’s CI (no overlap = statistically significant lead at α = 0.05).
+
+=== ARCHITECTURE (19 sentences, first 12) ===
+- the headline table: composite Evidence Index DrugClaw, an authority-grounded multi-agent under both judges, judge-mediated answer cor- system.
+- Tool-augmented agents operationalises the upstream-vs-aggregator distinc- (Schick et al., 2023; Yao et al., 2023; Patil et al., tion that the guideline-passage unit cannot express.
+- a, Motivating clinical query and the core innovations: multi-agent state machine with reflection, sandboxed Code Agent, claim-evidence graph, regression-penalised reflection update, and primary- source traceability across 70+ resources.
+- Distinguishing pri- gold citation resolves to the correct database, lo- mary regulatory or peer-reviewed records from cator, and snippet, and the LLM auditor scores downstream aggregator wrappers is the central op- answer-citation consistency on a per-item rubric.
+- Each bucket carries a candidate “Yes” when the gold answer itself re- weight w(b) ∈ {1.0, 0.7, 0.5} encoding the stan- ports no data and the candidate refuses on the same dard primary-to-aggregator hierarchy: 1.0 for regu- grounds.
+- The citation-side metrics (Primary, Faith.) and the bucket-and-upstream equivalence rule that underlies them operationalise the primary-vs-aggregator source hierarchy codified by evidence-based medicine reporting standards (Page et al., 2021; Guyatt et al., 2008; Guideline, 2003).
+- The cost and latency, DrugClaw-linear/-graph run at upward shift is concentrated on items for which 14/46 s ($0.012/$0.025 per query at GPT-5-mini), DrugClaw cites a primary upstream source while against 32/54 s for Biomni and DeepEvidence (Ap- the gold is an aggregator: 212 CPIC citations on pendix K).
+- DrugClaw’s closed-registry design separates primary records from aggregator wrap- exposes the largest fraction of primary-upstream pers, and judges whose model families underlie no citations, and the same mechanism yields a two-to- candidate system.
+- Grade: an In International conference on learning representa- emerging consensus on rating quality of evidence and tions, volume 2024, pages 9112–9141.
+- What disease frequency truncation for multi-agent reinforcement does this patient have?
+- The next-generation ming through LLM multi-agent collaboration.
+- multi-agent dual-evolving context retrieval.
+
+=== ABLATION (8 sentences, first 12) ===
+- and graph-structured (Wu et al., 2025) variants have been adapted to clinical settings most visi- Comprehensive empirical comparison.
+- 1 to a single pass a probe budget; DEGRADED when partial data is without GBld or Rerk and without the reflection available but the skill should be deprioritised; MISS - loop, prioritising sub-minute latency.
+- Bold = column max; underline = runner-up; cells shaded blue mark the best baseline per column; the bottom ∆DC (pp) row reports the per-column lead of the best DrugClaw variant over that best baseline.
+- in the lenient regime, and EI under |rt+1 − rt | < ε=0.1, capturing the case where re- both judges, the best DrugClaw variant’s CI does flection has stabilised without strictly regressing.
+- Table 4 isolated ablation that varies (τsuff , ε, Tmax ) jointly reports a complementary robustness check on the is deferred to a follow-up; we expect τsuff and authority bucket weights and the upstream-of rela- Tmax to dominate the calibrated-refusal vs.
+- The bottom row indicates whether the best DrugClaw variant’s CI separates from the best baseline’s CI (no overlap = statistically significant lead at α = 0.05).
+- “ITT” is intention-to-treat rect LLM (GPT-5) in every variant.
+- Under both rules, Drug- remains top-1 on EILlama across all four variants with Claw takes top-1 on EI under both judges; only the best leads in the +8.7 to +14.3 pp range.
+
+=== COST (22 sentences, first 12) ===
+- We address these with an 1 https://anonymous.4open.science/r/ equivalence-bucket rule, a token-Jaccard semantic DrugClaw-01A3/README.md overlap, and a faithfulness rate (§4).
+- 1 to a single pass a probe budget; DEGRADED when partial data is without GBld or Rerk and without the reflection available but the skill should be deprioritised; MISS - loop, prioritising sub-minute latency.
+- We replace strict sub- For DrugAudit answer correctness we adopt the string matching with token-Jaccard at threshold LLM-as-judge protocol of Zheng et al.
+- (2023) and θ = 0.3 over length-≥ 3 non-stop-word tokens, Liu et al.
+- (2023), with a prompt that encodes four the standard token-overlap measure adopted by the explicit rules.
+- “n = 23”), of four tokens or fewer, so the new metric strictly continuous values within a 5% rounding tolerance, generalises that practice.
+- Neither fam- closure), if its snippet shares at least two non-stop- ily underlies any of the candidate systems, which word tokens with any gold snippet, or if its snippet eliminates the most direct form of self-preference shares at least two such tokens with the gold an- bias (Panickssery et al., 2024).
+- The cost and latency, DrugClaw-linear/-graph run at upward shift is concentrated on items for which 14/46 s ($0.012/$0.025 per query at GPT-5-mini), DrugClaw cites a primary upstream source while against 32/54 s for Biomni and DeepEvidence (Ap- the gold is an aggregator: 212 CPIC citations on pendix K).
+- The disagreement concen

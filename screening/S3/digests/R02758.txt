@@ -1,0 +1,134 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MEDDxAgent: A Unified Modular Agent Framework for
+Explainable Automatic Differential Diagnosis
+Daniel Rose1 , Chia-Chien Hung2 , Marco Lepri2 ,
+Israa Alqassem2 , Kiril Gashteovski2, 3 and Carolin Lawrence2
+1
+University of California, Santa Barbara
+2
+NEC Laboratories Europe, Heidelberg, Germany
+3
+CAIR, Ss. Cyril and Methodius University of Skopje, North Macedonia
+danielrose@ucsb.edu
+{Chia-Chien.Hung, Marco.Lepri,
+Israa.Alqassem, Kiril.Gashteovski, Carolin.Lawrence}@neclab.eu
+
+arXiv:2502.19175v2 [cs.CL] 13 Jun 2025
+
+Abstract
+Differential Diagnosis (DDx) is a fundamental yet complex aspect of clinical decisionmaking, in which physicians iteratively refine
+a ranked list of possible diseases based on
+symptoms, antecedents, and medical knowledge. While recent advances in large language
+models (LLMs) have shown promise in supporting DDx, existing approaches face key limitations, including single-dataset evaluations,
+isolated optimization of components, unrealistic assumptions about complete patient profiles, and single-attempt diagnosis. We introduce a Modular Explainable DDx Agent
+(MEDDxAgent) framework designed for interactive DDx, where diagnostic reasoning
+evolves through iterative learning, rather than
+assuming a complete patient profile is accessible. MEDDxAgent integrates three modular
+components: (1) an orchestrator (DDxDriver),
+(2) a history taking simulator, and (3) two specialized agents for knowledge retrieval and diagnosis strategy. To ensure robust evaluation,
+we introduce a comprehensive DDx benchmark covering respiratory, skin, and rare diseases. We analyze single-turn diagnostic approaches and demonstrate the importance of
+iterative refinement when patient profiles are
+not available at the outset. Our broad evaluation demonstrates that MEDDxAgent achieves
+over 10% accuracy improvements in interactive
+DDx across both large and small LLMs, while
+offering critical explainability into its diagnostic reasoning process.
+
+1
+
+Introduction
+
+Differential Diagnosis (DDx) is a crucial step in
+medical decision-making, where doctors systematically narrow down the most likely diagnosis from
+a range of possible diseases (Rhoads et al., 2017).
+In real-world clinical practice, DDx is essential
+because it accounts for uncertainty in the diagnosis (Henderson et al., 2012). It’s also incredibly
+
+?
+History
+Taking
+Simulator
+
+Knowledge
+Retrieval
+Agent
+
+Diagnosis
+Strategy
+Agent
+
+Action
+
+Thought
+
+DDxDriver
+
+Observation
+
+Environment
+Input:
+Patient Data
+
+Output:
+DDx
+
+Figure 1: MEDDxAgent facilitates differential diagnosis by iteratively narrowing down a patient’s possible
+disease. DDxDriver acts as the central orchestrator. It
+receives an interactive environment via a simulator (History Taking) and can access two agents (Knowledge
+Retrieval, Diagnosis Strategy).
+
+challenging given the large number of potential
+diseases, rapidly evolving medical knowledge, and
+the fact that symptoms and antecedents can point
+to multiple diseases (Winter et al., 2024). Expert
+clinicians rely on pattern recognition and past experience to narrow down potential diseases. However,
+the complexity and variability of real-world clinical presentations have prompted recent research
+into computational frameworks that use large language models (LLMs) to improve the DDx process
+(Fansi Tchango et al., 2022a; Zhou et al., 2024).
+Though LLM-based systems have shown
+promise in improving diagnostic assistance, existing methods face several limitations: (1) reliance
+on single-dataset evalua
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experimental Setup | dataset statistics are in Appendix A. | Evaluation Metrics | setup, since in the real world the full patient profile might not | experiment with 1 to 3 iterations, with 5 questions | Evaluation Results | dataset and LLM. The values of ∆ are consistently | results show that MEDDxAgent can operate well in | Related Work | methods streamline clinical workflows to improve | Conclusions | Limitations | Data and Digital Oncology, 4:100042. | framework for clinical use of large language models | Dataset
+
+=== BASELINE (28 sentences, first 12) ===
+- First, in the zero-shot setting, the LLM predicts the most probable diagnoses solely based on the current patient.
+- Second, in the few-shot setting, the diagnosis 3 https://pubmed.ncbi.nlm.nih.gov/ strategy agent utilizes additional patient cases to guide its predictions, enabling more context-aware diagnostic reasoning.
+- First, in a standard few-shot approach, a fixed set of patient examples are selected as references and provided to the model alongside the current patient profile.
+- Second, the dynamic few-shot approach improves upon this by selecting reference cases based on similarity metrics, ensuring that the most relevant patients are included.
+- We also integrate Chain-of-Thought (CoT) reasoning (Wei et al., 2022), guiding the model to explicitly reason through intermediate clinical steps before predicting a diagnosis.
+- CoT can be combined with both standard and dynamic few-shot approaches, with a stepwise rationale for each diagnosis.
+- Inspired by MedPrompt (Nori et al., 2023b), we extend CoT by incorporating structured, exampledriven reasoning, where each reference case includes both a diagnosis and an associated CoT explanation.
+- The integration of CoT enables the system to better handle complex cases with diagnostic uncertainty, such as specific skin diseases in iCRAFT-MD which share common symptoms.
+- By distinguishing between zero-shot and few-shot inference strategies, plus dynamic adaptation through embeddings and reasoning techniques, the diagnosis strategy agent aims to enhance both accuracy and generalizability.
+- For dynamic few-shot, we use BioClinicalBERT (BERT) (Alsentzer et al., 2019) and BGE - BASE - EN - V 1.5 (BAII) (Xiao et al., 2024) embeddings, based on the structure proposed by Wu et al.
+- Namely, dynamic few-shot with BAII embeddings performs the best on DDxPlus and RareBench, where relevant patient examples offer reliable contextual cues to likely diseases.
+- In contrast, iCraft-MD benefits more from zero-shot CoT, which enables structured reasoning through complex clinical vignettes.
+
+=== ARCHITECTURE (19 sentences, first 12) ===
+- MEDDxAgent integrates three modular components: (1) an orchestrator (DDxDriver), (2) a history taking simulator, and (3) two specialized agents for knowledge retrieval and diagnosis strategy.
+- Our broad evaluation demonstrates that MEDDxAgent achieves over 10% accuracy improvements in interactive DDx across both large and small LLMs, while offering critical explainability into its diagnostic reasoning process.
+- DDxDriver acts as the central orchestrator.
+- It consists of (1) DDxDriver that acts as the central orchestrator; (2) a history taking simulator which enables an iterative environment; and (3) two individual agents – knowledge retrieval and diagnosis strategy – to support the diagnostic process.
+- (ii) We introduce an orchestrator (DDxDriver) as a unified interface, ensuring iterative learning and interactive optimizations between agents, as well as monitoring of the decision-making process.
+- (v) The code is publicly available.2 prises a central orchestrator (DDxDriver), a history taking simulator, and two specialized diagnostic agents dedicated to knowledge retrieval and diagnosis strategy.
+- In the following, we introduce the design of simulator (§ 2.1), agents (§ 2.2), orchestrator (DDxDriver) (§ 2.3), and iterative learning mechanism (§ 2.4).
+- 2 https://github.com/nec-research/meddxagent 2.1 Simulator History taking is a critical first step in differential diagnosis, where clinicians gather essential information by asking patients questions about their symptoms, medical history, and lifestyle factors.
+- MEDDxAgent unifies a central orchestrator (DDxDriver), a simulator (History Taking) and two agents (Knowledge Retrieval, Diagnosis Strategy).
+- 2.3 Orchestrator Inspired by the concept of a unified interface layer from previous work (Gioacchini et al., 2024), we introduce DDxDriver as the central coordination hub in the MEDDxAgent framework (Figure 1).
+- For each patient case i, we average the progress in rank (ri,t − ri,t+1 ) over N iterations of differential diagnosis, then aggregate over M patients.
+- Additionally, MEDDxAgent logs all intermediate reasoning, action, and observations, providing critical insight into its DDx process (Figure 3).
+
+=== ABLATION (1 sentences, first 12) ===
+- This allows us to isolate the effectiveness of the reasoning mechanisms without the confounding factor of incomplete information.
+
+=== COST (5 sentences, first 12) ===
+- We sample 100 patients from each dataset at a fixed random seed, due to the cost of experiments and excessive time for reasoning steps.
+- First, we compute the average rank of the correct disease, which represents the model’s 4 Interactive DDx is a more complex information-seeking setup, since in the real world the full patient profile might not be accessible initially.
+- The process is initialized with the number of turns n of the history taking simulator, coupled with either (a) knowledge retrieval agent only (KR), (b) diagnosis strategy agent only (DS), or (c) MEDDxAgent 6 We do not run all possible settings in the interactive environment due to cost reasons.
+- (5) MEDDxAgent requires significant communication among components and tools (i.e., DDxDriver, agents, patient profiles, web search, ...), allowing higher latency and computational cost for more thorough reasoning and improved diagnostic accuracy.
+- Future deployments could reduce latency through strategies like parallelism, caching, memory optimization, model selection, and prompt engineering.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- This is based on prior clinical studies that indicate physicians typically ask fewer than 15 questions per consultation (Ely et al., 1999).
+- We illustrate the trend for changing n in Figure 4 and find that gains also plateau around n=10-15 questions, reinforcing the optimal balance between information gathering and diagnostic efficiency (Ely et al., 1999).

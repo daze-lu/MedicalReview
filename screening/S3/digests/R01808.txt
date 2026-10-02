@@ -1,0 +1,215 @@
+=== FIRST PAGES (title, authors, abstract) ===
+HELENA: Hierarchical Sparse Coordination over a Union of Complementary
+Topologies for MAS
+Zhifang Mao1, 3 , Linyao Zheng1,2, * , Xuhang Shi1, 3 , Xiuquan Hou2
+1
+
+XiaoLab
+Xi’an Jiaotong University
+3
+Beijing University of Posts and Telecommunications * Corresponding author
+2
+
+arXiv:2608.04634v1 [cs.MA] 5 Aug 2026
+
+Abstract
+LLM-based multi-agent systems (MAS) typically optimize a
+single topology, restricting reasoning to a narrow trajectory
+and limiting comprehensive analytical capacity. Naively merging multiple topologies into a composite graph introduces
+redundant noise propagation across irrelevant connections, degrading solution quality. To address this dilemma, we propose
+Hierarchical Sparse Coordination over a Union of Complementary Topologies for MAS (HELENA), a multi-agent
+framework that balances diverse reasoning paths with sparse
+task-dependent execution. HELENA constructs a union MAS
+graph from complementary candidate topologies selected via
+Monte Carlo Tree Search and Determinantal Point Process,
+broadening the reasoning trajectory for comprehensive analysis of complex problems. A Hierarchical Sparse Coordination
+module then activates only a sparse subgraph at each step
+while agents exchange compressed latent briefs to suppress
+redundant noise propagation. Finally, a Local Self-Refinement
+stage identifies decision units with discrepancy evidence and
+rewrites them only when contrastive evidence simultaneously
+confirms a reliable solution-side failure and a challenger-side
+improvement. Experiments across eight benchmarks show that
+HELENA achieves state-of-the-art results on all benchmarks,
+with an average gain of 3.47% ↑ over the strongest baseline and
+up to 10.34% ↑ on MMLU-Pro, achieving larger improvements
+on harder benchmarks at a reasonable additional cost.
+
+1
+
+Introduction
+
+LLM-based Multi Agents System(MAS), which integrate language generation with decision-making and action-execution,
+have shown impressive performance across tasks ranging
+from reasoning and code generation to video gaming (Park
+et al. 2026) and autonomous driving (Liu et al. 2025). More
+importantly, combining multiple agents into a collaborative
+team consistently outperforms individuals on complex tasks
+(Wan et al. 2026; Yang et al. 2026). MAS can thus exhibit
+collective intelligence shaped by collaboration topology and
+information sharing.
+Despite these advances, existing methods for automated
+multi-agent workflow construction typically optimize a
+single topology, as in MetaGPT (Hong et al. 2024),
+GPTSwarm (Zhuge et al. 2024), and G-designer (Zhang
+et al. 2025c). This paradigm faces a fundamental bottleneck
+due to its reliance on a single topology, leading to a narrow
+reasoning trajectory and preventing a comprehensive analysis
+Copyright © 2027, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights reserved.
+
+Group Agent 1
+
+View 1
+
+USER QUERY
+How many
+ears and feet
+does the
+elephant have?
+
+Inference
+
+2 ears ✅
+2 feet ❌
+
+Single Topology Bottleneck
+
+Group Agent 2
+
+1 ear ❌
+View 2
+
+Supported node
+A. Unified MAS Client Pool
+
+Inference
+
+2 ear
+
+Suppressed path
+
+4 feet
+
+4 feet
+1 ear
+
+RESPONSE 2
+The elephant
+has 1 ear and 4
+feet.
+
+C. Sparse Graph
+
+B. Composite Graph
+2 feet
+
+merge
+
+4 feet ✅
+
+Activated path
+
+Noisy node
+
+2 feet
+
+RESPONSE 1
+The elephant
+has 2 ears and
+2 feet.
+
+1 ear
+
+1 feet
+
+1 feet
+
+2 ear
+
+2 ear
+
+Initial Dense Response
+
+×
+
+1 ears, 4 feet
+
+selection
+���� > 0
+
+Sparse
+Response
+
+2 ears, 4 feet✓
+
+Figure 1: Problem Illustrati
+
+=== SECTION HEADINGS ===
+Abstract | framework that balances diverse reasoning paths with sparse | Introduction | Related Work | Method | Experiments | Experiment Setup | Datasets. We evaluate HELENA on eight widely used | Ablation Study and Sensitivity Analysis | Method category | Conclusion | Methods in Natural Language Processing. | Framework with Agent Team Optimization. In Conference | Evaluation runs
+
+=== BENCHMARK (12 sentences, first 12) ===
+- Experiments across eight benchmarks show that HELENA achieves state-of-the-art results on all benchmarks, with an average gain of 3.47% ↑ over the strongest baseline and up to 10.34% ↑ on MMLU-Pro, achieving larger improvements on harder benchmarks at a reasonable additional cost.
+- For general knowledge and professional reasoning, we use MMLU (Hendrycks et al.
+- The performance margin consistently widens with task difficulty: HELENA outperforms H-Swarms by 10.34% ↑ points on MMLU-Pro and exceeds MasRouter by 6.85% ↑ points on MATH-Lv5.
+- On standard datasets, HELENA remains in the low-cost region (2.44M tokens on MATH, 2.32M tokens on MMLU) while achieving the best accuracy.
+- As reasoning complexity increases, HELENA adaptively scales computation: relative cost increases to 1.25× on MATH-Lv5 and 1.40× on MMLU-Pro.
+- Method Code generation Mathematical reasoning Knowledge / professional MBPP HumanEval GSM8K MATH SVAMP MATH-Lv5 MMLU MMLU-Pro Single-Agent Self-Refine (Madaan et al.
+- MATH-Lv5 denotes the Level-5 subset of MATH, and MMLU-Pro denotes the harder professionalknowledge variant of MMLU.
+- Variant Mathematical reasoning Knowledge / professional MBPP Code generation HumanEval GSM8K MATH SVAMP MATH-Lv5 MMLU MMLU-Pro Avg.
+- Its removal triggers the largest collapse of 3.52% ↓, with 5.61% ↓ on MATH-Lv5 and 4.5% ↓ on MMLU-Pro.
+- Benchmark GPT-4o-mini Qwen3-32B Qwen3-8B MMLU 88.37 87.92↓0.45 84.12↓4.25 GSM8K 97.39 96.85↓0.54 94.23↓3.16 HumanEval 95.20 92.75↓2.45 86.34↓8.86 MBPP 88.73 86.90↓1.83 81.08↓7.65 MATH 78.29 77.86↓0.43 72.84↓5.45 MATH-L5 68.21 67.74↓0.47 61.92↓6.29 MMLU-Pro 79.34 78.62↓0.72 73.41↓5.93 SVAMP 95.48 94.91↓0.57 92.16↓3.32 Avg.
+- HELENA transfers well to open-source models: Qwen3-32B remains within 1 point of GPT-4o-mini on complex reasoning benchmarks, including MATH, MATH Level 5, and MMLU-Pro, while Qwen3-8B also benefits consistently from the same coordination framework across all eight benchmarks.
+- MMLUPro: A More Robust and Challenging Multi-Task Language Understanding Benchmark.
+
+=== BASELINE (8 sentences, first 12) ===
+- Experiments across eight benchmarks show that HELENA achieves state-of-the-art results on all benchmarks, with an average gain of 3.47% ↑ over the strongest baseline and up to 10.34% ↑ on MMLU-Pro, achieving larger improvements on harder benchmarks at a reasonable additional cost.
+- We compare HELENA with representative single-agent, protocol-based, automated agentic, and graphstructured MAS baselines listed in Table 1.
+- As shown in Table 1, HELENA achieves the best results on all evaluated benchmarks, with an average gain of 3.47% ↑ over the strongest baseline.
+- All baselines are independently reproduced by us using the same gpt-4o-mini backbone, benchmark instances, decoding settings, and evaluation scripts.
+- Red arrows denote the absolute improvement over the strongest reproduced baseline.
+- Method Code generation Mathematical reasoning Knowledge / professional MBPP HumanEval GSM8K MATH SVAMP MATH-Lv5 MMLU MMLU-Pro Single-Agent Self-Refine (Madaan et al.
+- Across eight benchmarks, it improves the strongest baseline by 3.47% ↑ on average and up to 10.34% ↑.
+- We use gpt-4o-mini as the default backbone model for all agents in HELENA and for comparable baselines with available implementations.
+
+=== ARCHITECTURE (42 sentences, first 12) ===
+- To address this dilemma, we propose Hierarchical Sparse Coordination over a Union of Complementary Topologies for MAS (HELENA), a multi-agent framework that balances diverse reasoning paths with sparse task-dependent execution.
+- A Hierarchical Sparse Coordination module then activates only a sparse subgraph at each step while agents exchange compressed latent briefs to suppress redundant noise propagation.
+- 1 Introduction LLM-based Multi Agents System(MAS), which integrate language generation with decision-making and action-execution, have shown impressive performance across tasks ranging from reasoning and code generation to video gaming (Park et al.
+- More importantly, combining multiple agents into a collaborative team consistently outperforms individuals on complex tasks (Wan et al.
+- MAS can thus exhibit collective intelligence shaped by collaboration topology and information sharing.
+- Despite these advances, existing methods for automated multi-agent workflow construction typically optimize a single topology, as in MetaGPT (Hong et al.
+- Rank-and-fuse (Jiang, Ren, and Lin 2023), consensus (Chen, Saha, and Bansal 2024), and mixture-style systems confirm that aggregating multiple candidates improves robustness (Wang et al.
+- As shown in Figure 1, this raises a critical yet under-explored dilemma: How to maintain composite reasoning perspectives in MAS while mitigating the propagation of irrelevant noise?
+- We propose HELENA, which builds a union graph from reliable and complementary topologies, then controls noise propagation during inference through Hierarchical Sparse Coordination and Local Self-Refinement.
+- 2 3 We model a multi-agent system as a directed collaboration graph G = (V, E), where V = {v1 , .
+- 2025c), MacNet studies scalable graph-organized collaboration (Qian et al.
+- Early LLM-based multiagent systems rely on pre-defined collaboration or aggregation protocols (Wu et al.
+
+=== ABLATION (17 sentences, first 12) ===
+- In HELENA, topology search is instantiated as a query-conditioned variant of policy-value MCTS (Silver et al.
+- Different prompt settings are retained as variants of the aligned node.
+- 5.4 Ablation Study and Sensitivity Analysis We conduct ablations on four key components of HELENA: local refinement, union graph construction, latent memory, and the global controller.
+- Table 2 reports the results, where each variant disables one component while keeping the remaining system unchanged.
+- MATH-Lv5 denotes the Level-5 subset of MATH, and MMLU-Pro denotes the harder professionalknowledge variant of MMLU.
+- Variant Mathematical reasoning Knowledge / professional MBPP Code generation HumanEval GSM8K MATH SVAMP MATH-Lv5 MMLU MMLU-Pro Avg.
+- Table 4: Controlled noise propagation with the union graph and the Active Edge pre-injection state fixed across variants.
+- The w/o HSC variant disables both levels.
+- 0.950 83 5.5 Noise Variant Survival ↓ Reach@1 ↓ Reach@2+ ↓ Final Flip ↓ HELENA 34.7 14.6 5.3 4.1 w/o sparse activation 34.7 33.8 21.9 10.4 100.0 41.6 17.8 12.7 w/o memory composer w/o HSC 100.0 92.4 68.7 29.6 Transferability Analysis Table 5 presents cross-backbone results.
+- For every injection run, the query, injected record, injection source, union graph, and pre-injection state are identical across variants.
+- Let A = {HELENA, w/o sparse activation, w/o memory composer, w/o HSC} denote the evaluated variants.
+- HELENA enables both HSC levels; w/o sparse activation retains the memory composer but executes all union edges; w/o memory composer retains sparse edge activation but bypasses memory selection; and w/o HSC disables both levels, yielding dense union-graph execution with the full private memory available to each active node.
+
+=== COST (45 sentences, first 12) ===
+- Experiments across eight benchmarks show that HELENA achieves state-of-the-art results on all benchmarks, with an average gain of 3.47% ↑ over the strongest baseline and up to 10.34% ↑ on MMLU-Pro, achieving larger improvements on harder benchmarks at a reasonable additional cost.
+- It also maintains favorable cost efficiency across model backbones.
+- While these methods improve over individual LLMs, their manually specified and task-agnostic protocols limit adaptability across domains and resource budgets.
+- The valid terminal topologies found within search budget B constitute the query-specific candidate pool C(Q).
+- Implementation details and budget controls are provided in Appendix A.1.
+- Observed topology utilities are computed only from training examples.
+- 5.3 Cost Analysis Obs.❷ Difficulty-Adaptive Token Efficiency.
+- Figure 3 shows that HELENA achieves a favorable cost–accuracy trade-off across benchmarks of varying difficulty.
+- On standard datasets, HELENA remains in the low-cost region (2.44M tokens on MATH, 2.32M tokens on MMLU) while achieving the best accuracy.
+- As reasoning complexity increases, HELENA adaptively scales computation: relative cost increases to 1.25× on MATH-Lv5 and 1.40× on MMLU-Pro.
+- This result confirms its effectiveness but does not show whether the gain comes from complementary reasoning paths or greater communication cost.
+- The gain therefore comes from reliable and nonredundant reasoning paths rather than a larger communication budget or arbitrary diversity.

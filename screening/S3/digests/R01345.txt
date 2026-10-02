@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MAPLE: Elevating Medical Reasoning from
+Statistical Consensus to Process-Led Alignment
+Kailong Fan1,3⋆ , Anqi Pu2 ⋆ , Yichen Wu3† , Wanhua Li2 , Yicong Li2 ,
+Hanspeter Pfister2 , Huafeng Liu1 , Xiang Li3 , Quanzheng Li3 , and Ning Guo3
+
+arXiv:2603.08987v1 [cs.LG] 9 Mar 2026
+
+1
+
+Zhejiang University, 2 Harvard University, 3 Harvard Medical School
+†
+Corresponding author: yiwu6@mgh.harvard.edu
+
+Abstract. Recent advances in medical large language models have explored Test-Time Reinforcement Learning (TTRL) to enhance reasoning. However, standard TTRL often relies on majority voting (MV) as
+a heuristic supervision signal, which can be unreliable in complex medical scenarios where the most frequent reasoning path is not necessarily
+the clinically correct one. In this work, we propose a novel and unified
+training paradigm that integrates medical process reward models with
+TTRL to bridge the gap between test-time scaling (TTS) and parametric model optimization. Specifically, we advance the TTRL framework
+by replacing the conventional MV with a fine-grained, expert-aligned
+supervision paradigm using Med-RPM. This integration ensures that reinforcement learning is guided by medical correctness rather than mere
+consensus, effectively distilling search-based intelligence into the model’s
+parametric memory. Extensive evaluations on four different benchmarks
+have demonstrated that our developed method consistently and significantly outperforms current TTRL and standalone PRM selection. Our
+findings establish that transitioning from stochastic heuristics to structured, step-wise rewards is essential for developing reliable and scalable
+medical AI systems.
+Keywords: Medical Reasoning · Test-time Reinforcement Learning
+
+1
+
+Introduction
+
+Large language models (LLMs) are increasingly studied for medical decision
+support, including radiology interpretation [1, 15, 24], clinical question answering [17, 19], and multi-step diagnostic reasoning [2, 4]. In these safety-critical
+settings, errors are not merely utility-degrading but can translate into clinically
+inappropriate decisions [10, 7], so improving reasoning reliability is a primary
+requirement rather than an optional enhancement. Medical reasoning further
+differs from many general-domain tasks because correct answers often depend
+on a sequence of clinically grounded intermediate judgements, where early mistakes can cascade and become difficult to recover from.
+⋆
+
+Equal contribution.
+
+2
+
+Fan, Pu et al.
+
+A common approach to improve reliability is TTS [27, 9], where the model
+samples multiple reasoning trajectories and aggregates them using self-consistency,
+typically implemented as MV. This strategy can reduce variance when errors are
+mostly independent, but it has a structural limitation: frequency is not a proxy
+for clinical correctness when the sampled trajectories share correlated misconceptions or systematically omit key evidence. In medical problems, such a correlation is plausible because many trajectories are produced by the same model,
+share the same bind spots, and can converge to the same incorrect but internally
+coherent explanation [5]. As a result, the most frequent reasoning path can still
+be wrong even when it appears consistent. Recent works therefore move from
+outcome-only aggregation to process-level verification [12, 21], using external or
+auxiliary verifiers to judge intermediate steps. Medical process reward models,
+such as Med-PRM [23], provide a clinically aligned signal by evalu
+
+=== SECTION HEADINGS ===
+Introduction | Experiment Settings | Ablation Study | Conclusion
+
+=== BENCHMARK (11 sentences, first 12) ===
+- We evaluate medical reasoning and diagnostic capability on four representative benchmarks: 1) MedQA.
+- Professional-level multiple-choice questions sourced from the USMLE, requiring multi-step clinical reasoning.
+- Medical categories from MMLU in a standardized multiple-choice format.
+- By leveraging BOM, MAPLE achieves SOTA performance among all 8B models, obtaining 73.02% on MedQA, 66.00% on MedMCQA, and 83.00% on DDXPlus.
+- 2 further indicating larger improvements on MedMCQA, DDXPlus, and MMLU-Med under MV where structured step-by-step reasoning is rewarded; ii) Reasoning-distilled models.
+- Results are reported on MedQA (USMLE-style), MedMCQA, DDXPlus, and MMLU-Med.
+- Accuracy (%) Italic: MAPLE gain over Llama3.1 Llama3.1 (MV, 8B) MAPLE (MV, 8B) QwQ (MV, 32B) 100 +7.15 90.5 90 84.9 89.8 83.3 +4.00 80 78.0 75.0 74.0 +0.00 70 68.2 68.2 +3.00 63.0 65.0 60.0 60 50 MedQA MedMCQA DDXPlus MMLU-Med Fig.
+- Built on Llama3.1 (8B) as backbone, MAPLE consistently outperforms its base model and surpasses QwQ (32B) on DDXPlus and MMLU-Med despite being 4× smaller in model size.
+- Test-time scaling curves on MedMCQA under : MV, BoM, and SC+RM.
+- As shown in Table 2, comparing TTRL (69.84% on MedQA) against MAPLE (BoM) (73.02%), incorporating MedPRM-guided reward during test-time optimization yields consistent improvements across all benchmarks, confirming that process-level medical reward is essential.
+- MAPLE achieves state-of-the-art performance among 8B models, outperforming its Llama3.1 backbone, reasoning-distilled and PRM-only baselines, and even surpassing QwQ (32B) on DDXPlus and MMLUMed despite being 4× smaller in parameter scale.
+
+=== BASELINE (13 sentences, first 12) ===
+- However, standard TTRL often relies on majority voting (MV) as a heuristic supervision signal, which can be unreliable in complex medical scenarios where the most frequent reasoning path is not necessarily the clinically correct one.
+- A common approach to improve reliability is TTS [27, 9], where the model samples multiple reasoning trajectories and aggregates them using self-consistency, typically implemented as MV.
+- A dominant line of work samples multiple solutions and aggregates them via consensus (e.g., Self-Consistency) or selection (e.g., Best-of-M with a reward model) [20, 18].
+- The scored candidates are aggregated through a Self-Consistency with Reward Model reranking (SC+RM) mechanism to produce a pseudo label ŷ.
+- At a high level, MAPLE consists of three stages executed at test time for each input x: (1) sample multiple trajectories from πθ and score them with the PRM; (2) estimate a pseudo label â using PRM-guided self-consistency; (3) update πθ MAPLE 5 with a reinforcement learning objective that encourages trajectories consistent with â.
+- (7) Intuitively, PRM-guided self-consistency provides a medically grounded pseudosupervision target â, and reinforcement learning internalizes this target by shifting probability mass toward trajectories that yield â.
+- 4 Experimental Results 4.1 Experiment Settings Baselines.
+- 2 present a comprehensive comparison of MAPLE against representative baselines across four medical QA benchmarks.
+- MAPLE demonstrates consistent advantages across four comparison axes: i) Backbone baselines.
+- compared to the most direct baseline Med-PRM (BoM), MAPLE achieves further gains of 1.59%, 3.00%, 4.00%, and 6.49%, suggesting its benefit comes not only from improved candidate selection but from online policy updates that enhance generated reasoning chains beyond what static reranking can exploit; and iv) Larger models.
+- Majority Voting Accuracy (%) 64.0 Best-of-M 63.0 61.5 62.0 SC + RM 64.0 62.0 60.0 60.0 60.0 58.5 58.0 58.0 57.0 56.0 1 2 4 8 16 32 Number of Rollouts (M) 64 1 2 4 8 16 32 64 Number of Rollouts (M) Llama3.1-8B 1 2 4 8 16 32 64 Number of Rollouts (M) MAPLE Fig.
+- MAPLE achieves state-of-the-art performance among 8B models, outperforming its Llama3.1 backbone, reasoning-distilled and PRM-only baselines, and even surpassing QwQ (32B) on DDXPlus and MMLUMed despite being 4× smaller in parameter scale.
+
+=== ARCHITECTURE (14 sentences, first 12) ===
+- MAPLE: Elevating Medical Reasoning from Statistical Consensus to Process-Led Alignment Kailong Fan1,3⋆ , Anqi Pu2 ⋆ , Yichen Wu3† , Wanhua Li2 , Yicong Li2 , Hanspeter Pfister2 , Huafeng Liu1 , Xiang Li3 , Quanzheng Li3 , and Ning Guo3 arXiv:2603.08987v1 [cs.LG] 9 Mar 2026 1 Zhejiang University, 2 Harvard University, 3 Harvard Medical School † Corresponding author: yiwu6@mgh.harvard.edu Abstract.
+- This integration ensures that reinforcement learning is guided by medical correctness rather than mere consensus, effectively distilling search-based intelligence into the model’s parametric memory.
+- In these safety-critical settings, errors are not merely utility-degrading but can translate into clinically inappropriate decisions [10, 7], so improving reasoning reliability is a primary requirement rather than an optional enhancement.
+- A common approach to improve reliability is TTS [27, 9], where the model samples multiple reasoning trajectories and aggregates them using self-consistency, typically implemented as MV.
+- Recent works therefore move from outcome-only aggregation to process-level verification [12, 21], using external or auxiliary verifiers to judge intermediate steps.
+- Instead of optimizing toward what the model most frequently says, MAPLE optimizes toward what the medical verifier judges as correct along the reasoning process, thereby aligning test-time learning with clinical validity rather than consensus.
+- A dominant line of work samples multiple solutions and aggregates them via consensus (e.g., Self-Consistency) or selection (e.g., Best-of-M with a reward model) [20, 18].
+- The scored candidates are aggregated through a Self-Consistency with Reward Model reranking (SC+RM) mechanism to produce a pseudo label ŷ.
+- To obtain a conservative trajectory-level confidence, we aggregate step scores via a worst-step rule: Si = min si,t .
+- (3) t This design reflects the safety-critical nature of medical reasoning, where a single incorrect intermediate step may invalidate the final conclusion.
+- We then group trajectories by their predicted answers and compute an aggregated confidence for each answer: R(a) = X wi , G(a) = {i | ai = a}.
+- Differential diagnosis benchmark constructed from patient antecedents and structured symptoms (categorical/multi-choice with hierarchical organization), requiring identification of the correct pathology from candidate diagnoses.
+
+=== ABLATION (1 sentences, first 12) ===
+- Ablation study on model components across four benchmarks.
+
+=== COST (11 sentences, first 12) ===
+- First, performance gains must be repeatedly paid for with sampling and reranking at inference time, which limits scalability under tight latency or cost budgets.
+- Increasing computation at inference time has become a practical way to elicit stronger reasoning from LLMs, often complementing or even rivaling gains from scaling model size [18, 8].
+- Per-sampel rewards R(yi , ŷ) are then computed by the candidate and pseudo label, and the resulting reward signals are used to update the policy model online via policy optimization.
+- We then group trajectories by their predicted answers and compute an aggregated confidence for each answer: R(a) = X wi , G(a) = {i | ai = a}.
+- 89.8%), highlighting the parameter efficiency of scaling test-time compute.
+- MAPLE (red) consistently outperforms the Llama3.1-8B backbone (blue) across different rollout budgets M , with the shaded region highlighting the performance gap.
+- 3 shows that as rollouts M increase from 1 to 64, MAPLE consistently outperforms the Llama3.1-8B backbone under all decoding strategies, indicating robust gains across inference budgets.
+- MAPLE 5 9 Conclusion We propose MAPLE, a test-time training method for medical reasoning that replaces MV pseudo-supervision with step-wise rewards from a medical process reward model, delivering consistent and robust gains across rollout budgets on four medical QA benchmarks.
+- Ji, Y., Li, J., Ye, H., Wu, K., Xu, J., Mo, L., Zhang, M.: A survey of test-time compute: From intuitive inference to deliberate reasoning (2025) 10.
+- Snell, C., Lee, J., Xu, K., Kumar, A.: Scaling llm test-time compute optimally can be more effective than scaling model parameters.
+- Zhang, L., Hosseini, A., Bansal, H., Kazemi, M., Kumar, A., Agarwal, R.: Generative verifiers: Reward modeling as next-token prediction.

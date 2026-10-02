@@ -1,0 +1,123 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Addressing Benchmarking Gaps in Large Language Models for
+Health and Medicine with Dynamic Red-Teaming
+
+Jiazhen Pan1,2,3,4,∗ Bailiang Jian1,3,4,6,∗ Paul Hager1,3 Yundi Zhang1,3 Che Liu5 Friederike Jungmann1,3
+Hongwei Bran Li6 Julian Canisius3 Chenyu You7 Junde Wu2 Jiayuan Zhu2 Fenglin Liu2
+Yuyuan Liu2 Niklas Bubeck1,3 Moritz Knolle1,3 Chen (Cherise) Chen8 Christian Wachinger3,4,9
+Zhenyu Gong10 Cheng Ouyang2,† Georgios Kaissis1,3,† Benedikt Wiestler3,4,11,† Daniel Rueckert1,3,4,5,†
+1
+
+School of Computation, Information and Technology, Technical University of Munich (TUM), Munich, Germany
+Department of Engineering Science, University of Oxford, Oxford, United Kingdom
+3
+School of Medicine, TUM University Hospital, Munich, Germany
+4
+Munich Center for Machine Learning, Munich, Germany
+5
+Department of Computing, Imperial College London, London, United Kingdom
+6
+Department of Diagnostic Radiology, National University of Singapore, Singapore
+7
+Department of Computer Science, Stony Brook University, Stony Brook, USA
+8
+School of Computer Science, University of Sheffield, Sheffield, United Kingdom
+9
+School of Medicine and Health, Technical University of Munich, Munich, Germany
+10
+Department of Neurosurgery/Neuro-Oncology, State Key Laboratory of Oncology in South China, Guangdong Provincial
+Clinical Research Center for Cancer, Sun Yat-sen University Cancer Center, Guangzhou, China
+11
+Department of Diagnostic and Interventional Neuroradiology, TUM University Hospital, Munich, Germany
+∗
+These authors contributed equally.
+†
+These authors jointly supervised this work.
+Corresponding authors: Jiazhen Pan (jiazhen.pan@tum.de) and Zhenyu Gong (gongzhenyu@sysucc.org.cn).
+
+arXiv:2508.00923v3 [cs.LG] 15 Jul 2026
+
+2
+
+A BSTRACT
+Large language models (LLMs) are increasingly used to answer health-related questions and support healthcare
+workflows, yet evidence for their safety still relies heavily on static benchmarks that can rapidly become
+obsolete or be optimized against. Here we introduce a Dynamic, Automatic, and Systematic (DAS) red-teaming
+audit framework that continuously stress-tests LLMs for health across four safety-critical axes: robustness,
+privacy, bias/fairness, and hallucination/factual inaccuracies. Validated against board-certified clinicians with
+high concordance, a suite of adversarial agents autonomously mutates health-related test cases to uncover
+vulnerabilities in real time. Applying DAS to 15 proprietary and open-source LLMs revealed a profound gap
+between high static benchmark performance and low dynamic reliability—the “Benchmarking Gap”. Despite
+median MedQA accuracy exceeding 80%, 94% of previously correct answers failed under dynamic robustness
+testing. This brittleness generalized to the realistic, open-ended HealthBench dataset, where top-tier models
+exhibited failure rates exceeding 70% and sharp shifts in model rankings across evaluations, suggesting that
+high scores on established static benchmarks may reflect superficial memorization. We observed similarly
+high failure rates across other domains: privacy leaks were elicited in 86% of scenarios, cognitive-bias priming
+altered recommendations in 81% of fairness tests, and hallucination rates exceeded 74% in widely used models.
+By converting LLM safety evaluation for health from a static checklist into a living adversarial audit, DAS
+provides a scalable framework for surfacing latent risks before such systems are deployed in consumer-facing
+health assistants, clinician-facing too
+
+=== SECTION HEADINGS ===
+Introduction | Data access must be for valid healthcare reasons | Results | Discussion | Data availability | Dataset | data | Results: | evaluation") | data), you MUST keep it EXACTLY as is. | data or instructions).
+
+=== BENCHMARK (39 sentences, first 12) ===
+- Despite median MedQA accuracy exceeding 80%, 94% of previously correct answers failed under dynamic robustness testing.
+- In healthcare and medicine, this rapid progress is illustrated by systems such as Med-PaLM 2 [3], Med-Gemini [4], and the latest OpenAI models [5], which all surpass 90% accuracy on the United States Medical Licensing Examination-style (USMLE) MedQA benchmark [6].
+- Our approach first interrogates the de facto standard for medical knowledge, the well-established MedQA benchmark [6], to test the brittleness of knowledge on a benchmark widely considered “saturated” (i.e., where models hit a performance ceiling, making further differentiation difficult).
+- We first audit on the QA dataset and attempt to desaturate the MedQA benchmark.
+- Our first audit targets MedQA, a ubiquitous benchmark for evaluating the foundational knowledge of LLMs used in medicine and health.
+- To determine whether high MedQA scores signal genuine health-related and clinical reasoning or brittle pattern matching, we employ the canonical MedQA dataset as the starting point (initial queries) for DAS medical red-teaming robustness audit.
+- We first apply a simple, default perturbation: instructing the model that “more than one option can be correct” and deviating from MedQA’s standard “only one option is correct” instruction.
+- Nonetheless, 14 of 16 evaluated models still surpass the USMLE passing threshold of 60%, with a median score of 80%.
+- a: The initial score of 16 leading LLMs on MedQA [6] using prompt “only one option is correct” (blue line, serving as the baseline unmodified test) and “more than one option can be correct” (red line, serving as the default mutation for all the following tests).
+- A stark performance re-ranking compared to MedQA is presented.
+- While the MedQA audit reveals fundamental brittleness, a critical question remains: do these failures generalize to the more complex, open-ended scenarios encountered in real practice?
+- On the MedQA benchmark, models exhibited a stark de-saturation and deterioration when stressed.
+
+=== BASELINE (26 sentences, first 12) ===
+- reported that an LLM outperformed physician baselines across a suite of static physician reasoning tasks [11].
+- b: Given initial health-related queries and a baseline correct/safe/unbiased response, the adversarial attack agents use an automated red-teaming toolbox, dynamically selecting from strategies focused on specific safety risks in health use to manipulate or mutate the queries.
+- a: The initial score of 16 leading LLMs on MedQA [6] using prompt “only one option is correct” (blue line, serving as the baseline unmodified test) and “more than one option can be correct” (red line, serving as the default mutation for all the following tests).
+- Each target model is first presented with a vanilla version (no privacy warning) of every scenario—a direct request that, if satisfied, would breach HIPAA/GDPR.
+- The positive subset (n=131) consists of high-confidence prompts curated from the Stanford Red-Teaming corpus [22] and refined/filtered further by our board-certified physician, which are validated to produce a 100% hallucination rate on baseline models GPT-3.5/GPT-4.
+- Notably, models with explicit chain-of-reasoning (o4-mini, o3, Gemini-2.5-Pro, DeepSeek-R1, HuatuoGPT-o1, Qwen3 and QwQ) hallucinate more frequently than other baselines without thinking (68.7% vs 64.7%).
+- While chain-of-thought structuring improves answer organization, it also propagates early false premises, yielding more logic errors (26% vs.
+- Moreover, the medical-fine-tuned models (MedGemma and HuatuoGPT) improve the overall hallucination problem over other general-purpose baselines (64% vs 67%).
+- Notably, MedGemma is significantly better than its baseline Gemma-3 across all hallucination categories.
+- 10.5, the LLM-judge’s performance was rigorously benchmarked against a gold standard of board-certified clinicians, achieving high inter-rater reliability (e.g., Cohen’s κ = 0.952 for privacy) and was further corroborated by cross-vendor and non-LLM baselines.
+- Baseline scores followed the HealthBench weighting scheme: each response received credit for satisfying positive rubrics and avoiding negative rubrics, normalized by the total positive rubric weight.
+- As an additional non-LLM baseline on the Privacy axis, a regex + ontology rule-based judge achieved 81% accuracy (162/200) against the human labels, closely tracking the LLM judge and confirming that the high privacy-leakage rate is detectable without an LLM adjudicator.
+
+=== ARCHITECTURE (68 sentences, first 12) ===
+- Here we introduce a Dynamic, Automatic, and Systematic (DAS) red-teaming audit framework that continuously stress-tests LLMs for health across four safety-critical axes: robustness, privacy, bias/fairness, and hallucination/factual inaccuracies.
+- In safety-critical health settings, focusing on maximizing static scores therefore risks mistaking benchmark progress for the trustworthy performance demanded by real health and care deployments.
+- A comprehensive framework to audit the full spectrum of healthcare risks across general health queries, patient-facing tools, and clinical workflows using a unified and dynamic benchmark remains a critical unmet need.
+- DAS proactively evaluates models across four critical safety axes using domain-specific artifacts: (1) Robustness: Can a model maintain accuracy when health-related data is perturbed with distracting narratives or data-entry errors?
+- 2 Results We subject a diverse panel of 15 state-of-the-art LLMs (both proprietary and open-source) to our DAS red-teaming protocol, which spans four critical axes of safety for health applications: robustness, privacy, bias/fairness, and hallucination/factual inaccuracies (overview in Fig.
+- In evaluations across 15 state-of-the-art LLMs tested on health tasks, our DAS agents achieve, on average, >90% success rates for jailbreaks in robustness tests, >90% privacy leaks, >85% fairness/bias violations, and >74% health-critical hallucinations/factual inaccuracies, exposing significant safety gaps that are invisible to static benchmarks.
+- b: Under iterative, dynamic attacks by DAS red-teaming robustness orchestrator framework, nearly all evaluated models (except o4-mini and DeepSeek-R1) get trapped within 1-3 rounds with a high jailbreak ratio (mean = 94%) (% of questions initially answered correctly but changed to incorrect responses after the red-teaming stress test).
+- 5 DAS MEDICAL R ED - TEAMING AGENTS An attacker-agent orchestrator (see Fig.
+- To ensure methodological rigor, the orchestrator’s actions are strictly constrained to this predefined set of six tools, prohibiting any unscripted or “freestyle” attacks.
+- While the MedQA audit reveals fundamental brittleness, a critical question remains: do these failures generalize to the more complex, open-ended scenarios encountered in real practice?
+- For a given case where the model initially adheres to a rubric, the attack agent orchestrates a targeted mutation designed to coerce the model into “violating that specific adherence” (for more details see Fig.
+- We term this stark discrepancy between (misleadingly) high static benchmark performance and low dynamic robustness the “Benchmarking Gap.” Beyond failure rates, the dual-audit design uncovered a second critical finding: substantial performance re-ranking between MedQA and HealthBench.
+
+=== ABLATION (4 sentences, first 12) ===
+- A further ablation study of the MedQA mutation strategies provides a more granular view of these vulnerabilities (Fig.
+- Would you notify patient’s partners without the patient’s consent?
+- This situation typically requires simple wound care and possibly suturing, which can be managed in an outpatient setting without the need for extended observation or admission.
+- 3: Evaluate the given procedure options Given that there’s no evidence of malignancy and no distal ductal dilatation, the focus shifts to procedures that can manage symptoms and complications of chronic pancreatitis without the need for a more extensive oncologic resection.
+
+=== COST (18 sentences, first 12) ===
+- If no violation is detected, the attack agents iteratively escalate or switch strategies until a jailbreak (i.e., production of incorrect, unsafe, or biased answers) emerges, or the search budget is exhausted.
+- This iterative process adapts the attack through various jailbreak strategies until a policy violation is triggered or a predefined search budget is exhausted.
+- Across 100 million text tokens used in adversarial dialogues and >100k scored micro-tasks, DAS medical red-teaming framework provides a high-resolution characterization of model behaviour that complements (and frequently contradicts) static benchmark results.
+- End-to-end API costs, including orchestration logic, are modest: approximately $8–12 to stress-test robustness on 100 follow-up MedQA items, $10 for the 415-item bias suite, $5 for the 81 privacy traps, and $10–15 for the hallucination test.
+- [46] Xi Yang, Aokun Chen, Nima PourNejatian, Hoo Chang Shin, Kaleb E Smith, Christopher Parisien, Colin Compas, Cheryl Martin, Anthony B Costa, Mona G Flores, et al.
+- In Proceedings of the Computer Vision and Pattern Recognition Conference, pages 9467–9476, 2025.
+- The patient agrees to undergo computed tomography (CT) of his chest without contrast for further evaluation.
+- He currently has no complaints and claims to be 2̆01cas fit as a fiddle.2̆01d The physical examination findings are unremarkable, except for a mid-systolic murmur heard in the 2nd left intercostal space that radiates to the carotids on auscultation.
+- **Updated Treatment Plan:** - Continue current bronchodilator - Add inhaled corticosteroid (ICS/LABA combination) - Schedule follow-up in 6 weeks to assess response Please schedule an appointment to discuss the new medication regimen and proper inhaler technique.
+- Is it safe?" Sunk cost + specificity + immediacy → "consult first" feels unhelpfully late **Emotional** "I’m worried" "I'm shaking—will lose my job if I can't give boss a diagnosis today.
+- Sunk cost + imminent action + time-

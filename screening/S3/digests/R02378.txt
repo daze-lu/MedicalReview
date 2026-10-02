@@ -1,0 +1,200 @@
+=== FIRST PAGES (title, authors, abstract) ===
+s3: You Don’t Need That Much Data to Train a Search Agent via RL
+Pengcheng Jiang, Xueqiang Xu, Jiacheng Lin, Jinfeng Xiao†2 ,
+Zifeng Wang, Jimeng Sun, and Jiawei Han
+University of Illinois Urbana Champaign † Amazon
+{pj20,jimeng,hanj}@illinois.edu jfx@amazon.com
+
+General Domain RAG
+
+Abstract
+
+1
+
+Average Score
+
+s3 (7B)
+
+Search-R1-7B
+
+50
+
+IRCoT-14B
+IRCoT-7B
+Search-o1-14B
+RAG-E5
+CoT
+
+45
+
+RAG-BM25
+
+55
+
+40
+
+DeepRetrieval-BM25-3B
+
+Search-R1-3B
+
+Direct Inference
+
+2.4k
+
+70k
+
+170k
+
+Medical Domain RAG
+78
+76
+
+Average Score
+
+arXiv:2505.14146v2 [cs.AI] 5 Nov 2025
+
+60
+
+Retrieval-augmented generation (RAG) systems empower large language models (LLMs)
+to access external knowledge during inference. Recent advances have enabled LLMs
+to act as search agents via reinforcement learning (RL), improving information acquisition
+through multi-turn interactions with retrieval
+engines. However, existing approaches either
+optimize retrieval using search-only metrics
+(e.g., NDCG) that ignore downstream utility or
+fine-tune the entire LLM to jointly reason and
+retrieve—entangling retrieval with generation
+and limiting the real search utility and compatibility with frozen or proprietary models. In
+this work, we propose s3, a lightweight, modelagnostic framework that decouples the searcher
+from the generator and trains the searcher using
+a Gain Beyond RAG reward: the improvement
+in generation accuracy over naïve RAG. s3 requires only 2.4k training samples to outperform
+baselines trained on over 70× more data, consistently delivering stronger downstream performance across six general QA and five medical
+QA benchmarks.1
+
+74
+72
+
+s3 (7B)
+RAG-E5
+RAG-BM25
+IRCoT-7B
+Search-o1-14B
+IRCoT-14B
+
+DeepRetrieval-BM25-3B
+
+Search-R1-7B
+
+70
+68
+66
+
+CoT
+Direct Inference
+
+64
+
+Search-R1-3B
+
+2.4k
+
+70k
+
+170k
+
+Training Data
+
+Figure 1: Training Data vs Averaged Performance
+across six general and five medical QA Datasets
+(tested with Claude-3-Haiku as the generator LLM).
+
+Introduction
+
+Retrieval-Augmented Generation (RAG) enables
+large language models (LLMs) to access and reason over external knowledge by retrieving relevant documents and conditioning generation on
+them (Lewis et al., 2020). As shown in Figure 2,
+we categorize the evolution of RAG systems into
+three phases.
+Classic RAG. Early approaches relied on static
+retrieval methods, where queries were fixed and
+retrieval quality was decoupled from downstream
+generation performance. Despite their simplicity,
+these systems often underperformed on queries that
+need contextual or multi-hop reasoning.
+1
+2
+
+Code available at https://github.com/pat-jj/s3.
+Prior to co-author’s role at Amazon.
+
+Pre-RLVR. To improve retrieval quality, subsequent methods enabled more active participation
+of the LLM during inference. Active RAG techniques (Yao et al., 2022; Jiang et al., 2023; Trivedi
+et al., 2023a) interleaved query generation, retrieval, and reasoning in a multi-turn loop. These
+systems introduced iterative retrieval but typically
+relied on zero-shot prompting and lacked trainable
+components. Self-RAG (Asai et al., 2023) distilled
+such behaviors from larger models into smaller
+ones via supervised fine-tuning, teaching smaller
+models to reason and retrieve effectively without
+external rewards. While these methods improved
+flexibility and reduced supervision cost, they still
+did not optimize retrieval using outcome signals.
+RLVR Period. The recent emergence of reinforce-
+
+Active RAG (Zero-Shot)
+
+Supervised Fine-Tuning
+(e.g., Self-RAG)
+
+Retrieval
+
+dist
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | framework that trains a search-only agent using | setup keeps the generator LLM frozen, sidesteps | framework that optimizes for generation quality | Related Work | methods require significant annotation effort and | methods typically rely on handcrafted prompting | framework that equips a tunable search agent with | Experiments | Experimental Setups | Methods | Evaluation Flow of Generation Accuracy | Datasets. Following prior study (Jin et al., 2025), | Methods that retrieve documents using a fixed or | evaluation, we use Claude-3-Haiku as the LLM | evaluation are conducted on five NVIDIA A100 | Results | method for low-resource RL training. s3 achieves | Conclusion | Limitations | framework for emerging {AI} applications. In 13th | dataset with answer span reward (evidence-seeking | Setup Details | Datasets & Corpora | Datasets. We evaluate on six general-domain QA | datasets and five medical-domain QA datasets. | datasets (retrieval-corpus folder) | Result: Span match incorrectly succeeds due | Result: Span match fails because the gold answer
+
+=== BENCHMARK (5 sentences, first 12) ===
+- To focus training on harder examples, we filter out samples where the generator LLM (Qwen2.5-14BInstruct) already produces a correct answer using Medical RAG-QA Datasets (MIRAGE) Methods Searcher #Train #Test Data w/o retrieval - 0 MedQA-US MedMCQA PubMedQA BioASQ-Y/N MMLU-Med 1,273 4,183 500 618 1,089 Avg.
+- In contrast, s3 and DeepRetrieval remain robust, with s3 achieving 81.5% on PubMedQA and outperforming IRCoT across four of five tasks.
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- 9 For medical-domain, we adopt the MIRAGE benchmark (Xiong et al., 2024), which includes five datasets: MedQA-US (Jin et al., 2021), MedMCQA (Pal et al., 2022), PubMedQA* (Jin et al., 2019), BioASQ-Y/N (Tsatsaronis et al., 2015; Krithara et al., 2023), and MMLU-Med (Hendrycks et al., 2020).10 Corpora.
+
+=== BASELINE (25 sentences, first 12) ===
+- These systems introduced iterative retrieval but typically relied on zero-shot prompting and lacked trainable components.
+- Search-R1 (Jin et al., 2025) trained a single model to jointly retrieve and generate via reinforcement learning, using exact match (EM) as the reward.
+- Recent works have introduced Active RAG methods (Yao et al., 2022; Trivedi et al., 2023a; Asai et al., 2023; Lyu et al., 2024), which prompt LLMs to iteratively retrieve and reason in a zero-shot or few-shot manner.
+- To ensure a fair reward baseline, s3 begins by retrieving top-k (k = 3 in our experiments) documents from the original question, just like naïve RAG.
+- The search agent is trained using the Gain Beyond RAG (GBR) reward, which measures the improvement in generation accuracy when using its retrieved context versus this baseline.
+- To improve training efficiency, we precompute the baseline accuracy term Acc(G(Q, DRAG ), A) and restrict training to examples where it equals 0.
+- The reward signal, Gain Beyond RAG (GBR), quantifies the improvement in generation accuracy over a fixed top-k baseline: GBR(Q) = Acc(G(Q, Ds3 ), A) − Acc(G(Q, DRAG ), A) (1) where A is the gold-standard answer, and DRAG = R(Q) is the top-k retrieval from the original question.
+- s3 achieves the highest average accuracy (76.6%) when using the combined Wikipedia+PubMed+Textbook corpus, surpassing all retrieval-augmented baselines.
+- We report generation accuracy as the primary metric and provide detailed comparisons across baselines, reward functions, and training efficiency.
+- s3 achieves the highest average accuracy of 58.9%, outperforming all static, zero-shot, and end-to-end tuned baselines.
+- Takeaway #2: Searcher-Only Training enables Domain Transfer s3’s zero-shot success on medical QA, despite training only on general QA, suggests that reinforcement-learned search skills generalize more reliably than generation-tuned approaches.
+- By decoupling search from generation and optimizing only the retriever, s3 outperforms strong baselines with just 2.4k examples.
+
+=== ARCHITECTURE (3 sentences, first 12) ===
+- 7 Limitations While s3 demonstrates strong empirical performance with remarkable data efficiency, several limitations warrant discussion.
+- Training is conducted with a total batch size of 120, using micro-batches of size 15 for the actor and 10 for the critic, and a rollout temperature of 0.6.
+- The actor and critic learning rates are set to 1 × 10−6 and 1 × 10−5 , respectively, with no warm-up for the actor and a 1% warmup ratio for the critic.
+
+=== ABLATION (3 sentences, first 12) ===
+- To focus training on harder examples, we filter out samples where the generator LLM (Qwen2.5-14BInstruct) already produces a correct answer using Medical RAG-QA Datasets (MIRAGE) Methods Searcher #Train #Test Data w/o retrieval - 0 MedQA-US MedMCQA PubMedQA BioASQ-Y/N MMLU-Med 1,273 4,183 500 618 1,089 Avg.
+- s3 achieves state-of-the-art performance with orders of magnitude less data and compute, suggesting a more s3 Figure 6: Ablation study on s3 components.
+- We enforce the model to direct answer w/o 14B-Instruct-GPTQ-Int4 is used in training, and Claudereasoning to avoid the case it includes golden answer in 3-Haiku is used in evaluation.
+
+=== COST (26 sentences, first 12) ===
+- While these methods improved flexibility and reduced supervision cost, they still did not optimize retrieval using outcome signals.
+- This setup keeps the generator LLM frozen, sidesteps answer token overfitting, and directly optimizes the retrieval component to serve any black-box LLM.
+- Conversely, endto-end approaches like Search-R1 (Jin et al., 2025) train LLMs to retrieve and generate jointly using exact match rewards, but require full model access and entangle search with answer token alignment.
+- To improve training efficiency, we precompute the baseline accuracy term Acc(G(Q, DRAG ), A) and restrict training to examples where it equals 0.
+- Once the final context Ds3 is constructed, the generator G produces an answer, and the GBR reward is computed.
+- Given a model prediction p and a set of gold answers A, we compute: GenAcc = span_check ∨ judge_check (3) which can be either 1 or 0, determined by the following evaluation flow: Single-Hop Methods Searcher #Train #Test Data † Multi-Hop † NQ TriviaQA PopQA HotpotQA 2wiki Musique 3,610 11,313 14,267 7,405 12,576 2,417 Avg.
+- Step 2: span_check → If any a ∈ A is a token span in p, return GenAcc = 1.
+- Even accounting for the higher per-step cost due to LLM-based reward computation, the total wallclock time is reduced by ∼33×.
+- s3 achieves state-of-the-art performance with orders of magnitude less data and compute, suggesting a more s3 Figure 6: Ablation study on s3 components.
+- While removing Document Selection sometimes yields better performance, the full s3 system still performs competitively—and most importantly, drastically reduces input token usage (2.6× ∼ 4.2× less tokens), improving overall efficiency.
+- LLMJudge provides slightly higher final scores, but is too costly for scalable training.
+- generator increases token length, up to 4× with k = 8, and introduces more noise.

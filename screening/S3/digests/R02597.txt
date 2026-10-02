@@ -1,0 +1,141 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2608.09934v1 [cs.CL] 20 May 2026
+
+LLM Agents Factory: Retrieval of Domain-Specific LLM Agents
+Vitalii Belov*
+
+Artyom Sosedka
+
+Andrey Sakhovskiy
+
+Sber AI
+Moscow, Russian Federation
+Moscow Institute of Physics and
+Technology
+Dolgoprudny, Russian Federation
+belov.vitalii@phystech.edu
+
+Sber AI
+Moscow, Russian Federation
+National University of Science and
+Technology MISIS
+Moscow, Russian Federation
+m1801239@edu.misis.ru
+
+Sber AI
+Moscow, Russian Federation
+Skolkovo Institute of Science and
+Technology
+Moscow, Russian Federation
+andrey.sakhovskiy@gmail.com
+
+Elizaveta Kovtun
+
+Artyom Boyarskikh
+
+Semen Budennyy
+
+Sber AI
+Moscow, Russian Federation
+Skolkovo Institute of Science and
+Technology
+Moscow, Russian Federation
+Elizaveta.Kovtun@skoltech.ru
+
+Sber AI
+Moscow, Russian Federation
+boyarskikhae@gmail.com
+
+Sber AI
+Moscow, Russian Federation
+Artificial Intelligence Research
+Institute
+Moscow, Russian Federation
+sanbudenny@sberbank.ru
+
+Abstract
+
+1
+
+Large language model (LLM) agents improve task performance
+by decomposing problems into role-specialized behaviors. However, their practical deployment is often limited by the computational cost and instability associated with the on-the-fly agent
+design for each user request. To address this, we present LLM
+Agents Factory, a retrieval-based framework that constructs domainspecific and Wikipedia-grounded agents on demand using a base
+of over 20K predetermined agent profiles. Our framework supports two modes: (1) agent profile retrieval via semantic search and
+(2) distillation into a compact model fine-tuned for direct agent
+generation. Experiments on MMLU, BIG-bench, and BIG-bench
+Hard in a single-agent scenario demonstrate that our retrievalbased agent construction surpasses non-agent baselines in accuracy while matching AutoGen generation quality with a 120B backbone at a substantially lower inference cost. Our work reveals
+that retrieval from a structured agent repository provides a costefficient, accurate, and controllable alternative to dynamic agent
+generation, responding to the strict demands of industrial applications. We provide the implementation code and the agent base in
+https://huggingface.co/frontier-ai/llm-agent-factory.
+
+Recent LLMs [1, 27] show remarkable capabilities across a wide
+range of tasks, including open-domain question-answering [42],
+on-demand retrieval [3], and multi-step reasoning [37]. In practical deployments, LLM-powered production systems often operate
+under strict constraints regarding latency, effectiveness, and controllability [6]. For this reason, LLM agents with explicit specifications
+are increasingly viewed as a promising approach for a broad spectrum of industry tasks [33]. Such specifications typically encompass
+a role or persona assignment that constrains the model’s behavioral
+policy, along with a set of available tools that enable the invocation
+of external functions.
+Despite empirical evidence justifying the advantages of agentbased approaches over standalone LLMs [41], the on-the-fly generation of agents introduces pronounced limitations that can be
+detrimental in industrial settings. First, dynamic agent construction
+impairs both interpretability and controllability, since the obtained
+agent profiles are not based on any task-specific ontologies or formal domain knowledge [43]. Second, the agent creation process
+can exhibit high volatility in the properties of the generated entities [7] because of the stochastic nature of LLM inference. Such
+instability i
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | results in 220K ((𝑞, 𝑎)) query-agent pairs where 𝑞 is an input and 𝑎 | Results | 4 Experiments | 4.1 Experimental Setup | datasets and shows faster inference. On MMLU and BIG-bench, ALR | Evaluation Data. In order to evaluate our methods against | Evaluation Setup. We use accuracy as the primary metric to | Discussion and Limitations | Conclusion | Data Mining. 4951–4961.
+
+=== BENCHMARK (6 sentences, first 12) ===
+- Experiments on MMLU, BIG-bench, and BIG-bench Hard in a single-agent scenario demonstrate that our retrievalbased agent construction surpasses non-agent baselines in accuracy while matching AutoGen generation quality with a 120B backbone at a substantially lower inference cost.
+- (3) Profile Generation: Given a (domain, role) pair, an LLM is prompted to generate up to 5 (persona, description) pairs LLM Agents Factory: Retrieval of Domain-Specific LLM Agents SIGIR ’26, July 20–24, 2026, Melbourne, VIC, Australia Table 1: Main results on MMLU, BIG-bench, and BBH using a fixed solver 𝑀 (GPT-OSS 120B, 𝑡=0.3).
+- On MMLU and BIG-bench, ALR exceeds non-agent LLM inference, indicating that the approach produces more task-relevant agent specifications.
+- In order to evaluate our methods against baselines and various experimental setups, we chose three benchmarks covering diverse domains and levels of difficulty, namely MMLU [10], BIG-bench [31], and BIG-bench Hard (BBH) [32].
+- On MMLU and BIG-bench, singleagent setups (ALR and ALR-Distill) achieve the highest accuracy (82.3% and 85.7%, respectively) while two-agent approaches perform better on the harder BBH dataset.
+- Experiments across MMLU, BIG-bench, and BBH demonstrate that lightweight retrieval mechanisms can surpass dynamic agent generation while reducing token consumption and latency by up to 3x and 4x, respectively.
+
+=== BASELINE (13 sentences, first 12) ===
+- Experiments on MMLU, BIG-bench, and BIG-bench Hard in a single-agent scenario demonstrate that our retrievalbased agent construction surpasses non-agent baselines in accuracy while matching AutoGen generation quality with a 120B backbone at a substantially lower inference cost.
+- Methods are grouped into baselines and our methods (ALR + distilled generator).
+- 3.4 ALR Setups Using the LLM Agents Factory, we consider two agentic usage scenarios: (i) single-agent, where the chosen agent profile 𝑎 is applied to backbone LLM, e.g., persona and description are explicitly in an LLM’s system prompt; (ii) multi-agent case, where the model is prompted with a set of 𝐾 profiles: 𝐴 = {𝑎 1, .
+- For the single-agent case, we use two approaches: retrieval-based ALR and fine-tuning-based ALR-Distill.
+- • ALR-RAG + Qwen generator: prompts an LLM with two profiles (𝑎, 𝑎 ′ ), each obtained via the single-agent approach: (i) 𝑎 from ALR and (ii) 𝑎 ′ generated by Qwen (either in a zero-shot or supervised ALR-Distill setting).
+- • Qwen3-4B Zero-shot: a compact Qwen3-4B LLM generates an agent profile from the user request.
+- Compared to AutoGen, which relies on runtime profile generation, retrieval-based ALR shows consistently higher accuracy while introducing minor token and runtime overhead compared to the non-agent baseline.
+- In order to evaluate our methods against baselines and various experimental setups, we chose three benchmarks covering diverse domains and levels of difficulty, namely MMLU [10], BIG-bench [31], and BIG-bench Hard (BBH) [32].
+- For the single-agent setup, the fine-tuned ALR-Distill performs on par with retrieval-based ALR while doubling token consumption and marginally increasing latency.
+- From our results, the relative effectiveness of single-agent and multi-agent setups depends on task complexity.
+- The AutoGen baseline follows the same profile schema used in our repository: role, persona, description, and tool fields are generated at runtime, while the solver backbone and decoding settings are kept fixed.
+- Self-Consistency Improves Chain of Thought Reasoning in Language Models.
+
+=== ARCHITECTURE (12 sentences, first 12) ===
+- Therefore, these challenges indicate that the dynamic generation of agents presents critical obstacles for real-world systems.
+- Multi-Agent Orchestration and Automatic Agent Design.
+- Multi-agent LLM systems benefit from role specialization, planning, and critique, with frameworks enabling dynamic agent creation and coordination [18, 24, 39].
+- However, on-the-fly agent generation can dominate latency and token cost and is sensitive to orchestration details.
+- Most existing open-source systems are orchestration toolkits rather than end-to-end solutions that jointly optimize agent construction and execution under cost constraints.
+- 3.4 ALR Setups Using the LLM Agents Factory, we consider two agentic usage scenarios: (i) single-agent, where the chosen agent profile 𝑎 is applied to backbone LLM, e.g., persona and description are explicitly in an LLM’s system prompt; (ii) multi-agent case, where the model is prompted with a set of 𝐾 profiles: 𝐴 = {𝑎 1, .
+- For the multi-agent case, we propose two approaches: • ALR Top-K: retrieves Top-𝐾 agents (e.g.
+- From our results, the relative effectiveness of single-agent and multi-agent setups depends on task complexity.
+- MPNet consistently performs best in LLM Agents Factory: Retrieval of Domain-Specific LLM Agents 6 Discussion and Limitations Our evaluation isolates the effect of agent construction by fixing the downstream solver and varying only the mechanism used to obtain an agent profile.
+- Future work will extend ALR with metadata-aware retrieval over explicit schema fields such as domain, role, and tools, and with hierarchical orchestration that invokes multi-agent reasoning only when task complexity justifies the additional cost.
+- Our work addresses key limitations of runtime agent generation for industrial LLM systems: it improves interpretability through structured domain and role labels, improves reproducibility through deterministic retrieval SIGIR ’26, July 20–24, 2026, Melbourne, VIC, Australia over a validated agent base, and substantially reduces the token overhead introduced by long orchestration prompts.
+- AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation.
+
+=== ABLATION (1 sentences, first 12) ===
+- Both variants enable cost-effective agent construction compared to dynamic generation with large backbones.
+
+=== COST (30 sentences, first 12) ===
+- However, their practical deployment is often limited by the computational cost and instability associated with the on-the-fly agent design for each user request.
+- Experiments on MMLU, BIG-bench, and BIG-bench Hard in a single-agent scenario demonstrate that our retrievalbased agent construction surpasses non-agent baselines in accuracy while matching AutoGen generation quality with a 120B backbone at a substantially lower inference cost.
+- Our work reveals that retrieval from a structured agent repository provides a costefficient, accurate, and controllable alternative to dynamic agent generation, responding to the strict demands of industrial applications.
+- In practical deployments, LLM-powered production systems often operate under strict constraints regarding latency, effectiveness, and controllability [6].
+- This dependency increases token consumption and, consequently, the operational costs.
+- The principal contributions of our approach are a substantial reduction in latency and token consumption, while yielding competitive or even superior accuracy compared to prior approaches.
+- Keywords LLM Agents; Retrieval-Augmented Systems; Low-Latency AI Systems * Corresponding author.
+- We position agent construction as an IR problem over a structured repository of agent profiles (personas, constraints, tools), enabling fast selection and low-cost refinement.
+- However, complex prompting or expensive runtime interventions [16, 35], requiring multiple LLM calls for a single request, may significantly increase inference time and token consumption, prohibiting deployment in real-world systems.
+- However, on-the-fly agent generation can dominate latency and token cost and is sensitive to orchestration details.
+- Most existing open-source systems are orchestration toolkits rather than end-to-end solutions that jointly optimize agent construction and execution under cost constraints.
+- In LLM Agents Factory, the construction of the agent base is aimed at two primary goals: (i) reduce the computational cost of LLM agentic systems by pregenerating a comprehensive set of possible agents; (ii) enhance agent interpretability by grounding an agent’s domain to the Wikipedia category system [9, 38].

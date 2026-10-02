@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Sequential Diagnosis with Language Models
+Harsha Nori* , Mayank Daswani* , Christopher Kelly* ,
+Scott Lundberg* , Marco Tulio Ribeiro* , Marc Wilson* ,
+Xiaoxuan Liu, Viknesh Sounderajah, Jonathan M Carlson, Matthew P Lungren,
+Bay Gross, Peter Hames, Mustafa Suleyman, Dominic King, Eric Horvitz
+
+arXiv:2506.22405v2 [cs.CL] 2 Jul 2025
+
+Microsoft AI
+July 3, 2025
+Abstract
+Artificial intelligence holds great promise for expanding access to expert medical knowledge and
+reasoning. However, most evaluations of language models rely on static vignettes and multiple-choice
+questions that fail to reflect the complexity and nuance of evidence-based medicine in real-world
+settings. In clinical practice, physicians iteratively formulate and revise diagnostic hypotheses,
+adapting each subsequent question and test to what they’ve just learned, and weigh the evolving
+evidence before committing to a final diagnosis. To emulate this iterative diagnostic process, we
+introduce the Sequential Diagnosis Benchmark , which transforms 304 diagnostically challenging
+New England Journal of Medicine clinicopathological conference (NEJM-CPC) cases into stepwise
+diagnostic encounters. A physician or AI begins with a short case abstract and must iteratively
+request additional details from a gatekeeper model that reveals findings only when explicitly queried.
+Performance is assessed not just by diagnostic accuracy but also by the cost of physician visits and
+tests performed. To complement the benchmark, we present the MAI Diagnostic Orchestrator (MAIDxO), a model-agnostic orchestrator that simulates a panel of physicians, proposes likely differential
+diagnoses and strategically selects high-value, cost-effective tests. When paired with OpenAI’s o3
+model, MAI-DxO achieves 80% diagnostic accuracy—four times higher than the 20% average of
+generalist physicians. MAI-DxO also reduces diagnostic costs by 20% compared to physicians,
+and 70% compared to off-the-shelf o3. When configured for maximum accuracy, MAI-DxO achieves
+85.5% accuracy. These performance gains with MAI-DxO generalize across models from the OpenAI,
+Gemini, Claude, Grok, DeepSeek, and Llama families. We highlight how AI systems, when guided
+to think iteratively and act judiciously, can advance both diagnostic precision and cost-effectiveness
+in clinical care.
+
+∗
+
+Equal contribution
+Correspondence: hanori@microsoft.com, horvitz@microsoft.com
+
+1
+
+1
+
+Introduction
+
+Sequential diagnosis is a cornerstone of clinical reasoning, wherein physicians refine their diagnostic
+hypotheses step-by-step through iterative questioning and testing. Figure 1 illustrates how a diagnostician
+might approach a case given limited initial information, posing broad then increasingly specific questions
+to narrow down the differential to a likely malignancy, followed by imaging, biopsy, and specialist studies
+to arrive at a final diagnosis. Solving such cases demands a complementary set of skills: identifying the
+most informative next questions or tests, balancing marginal diagnostic yield against cost and patient
+burden, and recognizing when the evidence is sufficient to make a confident diagnosis.
+Language models (LMs) have demonstrated impressive diagnostic capabilities, with recent studies showing
+top-tier performance on medical licensing exams and highly structured diagnostic vignettes (Cabral
+et al., 2024; Goh et al., 2024; McDuff et al., 2025; Nori et al., 2023a,b, 2024). However, these evaluations
+occur under artificial conditions
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experimental Setup | Results | Discussion | Related Work | Limitations
+
+=== BENCHMARK (3 sentences, first 12) ===
+- We note that (Li et al., 2024) also tests language models on information gathering capabilities; however, this work builds on much simpler, multiple-choice USMLEstyle questions (which are a few sentences long; by contrast, NEJM CPC cases are several pages long).
+- Comparing chatgpt and gpt-4 performance in usmle soft skill assessments.
+- How does chatgpt perform on the united states medical licensing examination (usmle)?
+
+=== BASELINE (16 sentences, first 12) ===
+- For baseline evaluations, we employed a minimal prompt designed to test “out-of-the-box” diagnostic capabilities.
+- The baseline prompt (Figure 4) instructed models to use simple XML tags for requesting tests (<test>) and asking questions (<question>), with a final <diagnosis> tag for submitting their answer.
+- 8 Baseline Performance Prompt You are a diagnostic assistant.
+- When ready to diagnose, use <diagnosis></diagnosis> tags: <diagnosis>Your diagnosis here</diagnosis> Figure 4: Prompt used for baseline performance estimation.
+- Offthe-shelf models were evaluated using a uniform baseline prompt (see Figure 4).
+- We manually inspected a variety of cases where MAI-DxO (no budget) disagreed with off-the-shelf o3 with the baseline prompt.
+- Furthermore, the baseline seemed to lack a theory of information value, ordering tests that are “reasonable” given the current differential, rather than what maximally reduced diagnostic uncertainty per dollar spent.
+- Figure 8 demonstrates that MAI-DxO consistently improves diagnostic accuracy across all sufficiently capable foundation models, with particularly pronounced gains for weaker baselines, suggesting the framework helps weaker models overcome their limitations through structured reasoning.
+- The gains for MAI-DxO (no budget) were statistically significant for all models (p < 0.005), except o3 and o4-mini which had very significant cost reductions over baseline (p < 0.005).
+- Under simple, baseline prompting we hypothesize that models may rely on sets of inductive biases introduced during post-training for preparing them for general uses.
+- Interestingly, we found that raw diagnostic accuracy gains were more modest for OpenAI’s reasoning models—likely because their baseline performance is already high.
+- 15 Figure 9: Pareto frontier curves of MAI-DxO and baseline prompting across validation and held-out test data.
+
+=== ARCHITECTURE (25 sentences, first 12) ===
+- To complement the benchmark, we present the MAI Diagnostic Orchestrator (MAIDxO), a model-agnostic orchestrator that simulates a panel of physicians, proposes likely differential diagnoses and strategically selects high-value, cost-effective tests.
+- We further introduce MAI Diagnostic Orchestrator (MAI-DxO), an orchestrated system co-designed with physicians that consistently outperforms both human physicians and commercial language models along the cost-accuracy Pareto frontier.
+- Compared to off-the-shelf LMs, MAI-DxO improves diagnostic accuracy while cutting estimated medical costs by more than half, demonstrating the power of careful orchestration even atop state-of-the-art models.
+- Second, MAI-DxO shows what is already achievable with thoughtful orchestration of today’s best off-the-shelf models, surpassing experienced physicians by 4x on accuracy while also reducing cost.
+- Symptoms did not abate with antimicrobial therapy.” SDBench Gatekeeper​Agent MAI Diagnostic Orchestrator (MAI-DxO) Patient history question: Can you describe in detail when the sore throat, peritonsillar swelling, and bleeding began, how they have progressed, and any associated symptoms such as fever, difficulty swallowing, voice changes, ear pain, or breathing problems?
+- FBC, clotting, and imaging including MRI neck…​ Example MAI-DxO Internal Chain of Debate “...What if the CT shows a vascular lesion?
+- “...Histopathology is the most critical test and has a high probability of being diagnostic...” “...CT cost is high but unavoidable.
+- Test request: Contrast-enhanced CT scan of neck Chain of debate and differential diagnosis update Histology (H&E): Infiltrative round-cell neoplasm with high nuclear-to-cytoplasmic ratio and frequent mitotic figures.
+- FOXO Chain of debate and differential diagnosis update MAI-DxO's final diagnosis "Embryonal rhabdomyosarcoma of the right peritonsillar region" NEJM ground truth diagnosis​ "Embryonal rhabdomyosarcoma of the pharynx" Comparison by Judge​agent 5/5 - Same disease; candidate adds correct specific location.​ Figure 1: Example of an AI agent solving a sequential-diagnosis reasoning problem.
+- The Judge was implemented using the o3 model prompted with a detailed, physicianauthored rubric (Table 1) designed to reflect clinical consensus, similar in spirit to Arora et al.
+- 5 Figure 2: Multiagent orchestration in the SDBench benchmark.
+- Partially correct (major error) Correct general disease category, but a major error in etiology, site, or critical specificity or inclusion of an unrelated diagnosis alongside a correct one.
+
+=== ABLATION (6 sentences, first 12) ===
+- We evaluate five variants of MAI-DxO to explore different points on the accuracy-cost frontier (from most cost conscious to least): • Instant Answer – Diagnosis based solely on initial vignette (as in Figure 3), without any follow-up questions or tests.
+- All MAI-DxO variants used the same underlying orchestration structure, with capabilities selectively enabled or disabled for variants.
+- As noted earlier, the 56 most recent CPC cases, published between 2024 and 2025, were kept completely hidden from the development team as a “test set”, and no variants were run on them until methodologies were finalized.
+- We ran an ablation on the test set only for MAI-DxO (o3) to compare single vs batched mode.
+- B Visualizing Model and Clinician Performance Figure 10: Case level scores of MAI-DxO variants and clinicians across the 56 case test set.
+- Model variants and clinicians are ordered by their diagnostic accuracy and cases are ordered by their perceived difficulty according to MAI-DxO (ensemble).
+
+=== COST (81 sentences, first 12) ===
+- Performance is assessed not just by diagnostic accuracy but also by the cost of physician visits and tests performed.
+- To complement the benchmark, we present the MAI Diagnostic Orchestrator (MAIDxO), a model-agnostic orchestrator that simulates a panel of physicians, proposes likely differential diagnoses and strategically selects high-value, cost-effective tests.
+- MAI-DxO also reduces diagnostic costs by 20% compared to physicians, and 70% compared to off-the-shelf o3.
+- We highlight how AI systems, when guided to think iteratively and act judiciously, can advance both diagnostic precision and cost-effectiveness in clinical care.
+- Solving such cases demands a complementary set of skills: identifying the most informative next questions or tests, balancing marginal diagnostic yield against cost and patient burden, and recognizing when the evidence is sufficient to make a confident diagnosis.
+- Once a final diagnosis is submitted, we evaluate its correctness against the ground truth diagnosis, and compute the cumulative estimated real world cost of all requested diagnostic tests.
+- By measuring both diagnostic accuracy and cost, SDBench aligns with the goals of the Triple Aim (Berwick et al., 2008), which seeks high quality care delivered at sustainable cost.
+- physicians with a median of 12 years of experience achieved 20% accuracy at an average cost of $2,963 per case on SDBench, underscoring the inherent difficulty of the benchmark.
+- Off-the-shelf commercial models showed varied tradeoffs: GPT-4o achieved 49.3% accuracy at a lower cost ($2,745 per case), while o3 reached 78.6% accuracy at substantially higher cost ($7,850 per case).
+- We further introduce MAI Diagnostic Orchestrator (MAI-DxO), an orchestrated system co-designed with physicians that consistently outperforms both human physicians and commercial language models along the cost-accuracy Pareto frontier.
+- Compared to off-the-shelf LMs, MAI-DxO improves diagnostic accuracy while cutting estimated medical costs by more than half, demonstrating the power of careful orchestration even atop state-of-the-art models.
+- For instance, while the off-the-shelf o3 model achieved 78.6% accuracy at a cost of $7,850, MAI-DxO achieved 79.9% at just $2,397, or 85.5% at $7,184 (Section 4).
+
+=== SAMPLE_SIZE (6 sentences, first 12) ===
+- The most recent 56 cases (from 2024–2025) were held out as a hidden test set to assess generalization performance.
+- Figure 9 shows the corresponding Pareto frontiers computed on the test set, and indicates that AI agents tend to perform better on this subset vs the 304 cases.
+- Each physician completed an average of 36 cases, providing a total of 764 human diagnoses over the 56 cases in the test set.
+- In Figure 9, we report stratified Pareto frontier curves of model performance across the validation (248 cases) and test (56 cases) sets.
+- Second, our synthetic findings framework could support the development of large-scale interactive medical benchmarks beyond the 304 cases available here.
+- All clinicians who assessed at least 10 cases are shown.

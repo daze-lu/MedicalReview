@@ -1,0 +1,187 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Patient-Zero: Scaling Synthetic Patient Agents to
+Real-World Distributions without Real Patient Data
+
+1
+
+Yunghwei Lai1 Ziyue Wang1 Weizhi Ma2 * Yang Liu1,2∗
+Dept. of Comp. Sci. & Tech., Institute for AI, Tsinghua University
+2
+Institute for AI Industry Research (AIR), Tsinghua University
+
+Abstract
+
+Current Limitation
+
+Patient-Zero (Our Approach)
+Accurate
+
+arXiv:2509.11078v2 [cs.AI] 6 Jan 2026
+
+Synthetic data generation with Large Language
+Models (LLMs) has emerged as a promising
+solution in the medical domain to mitigate data
+scarcity and privacy constraints. However, existing approaches remain constrained by their
+derivative nature, relying on real-world records,
+which pose privacy risks and distribution biases. Furthermore, current patient agents face
+the Stability-Plasticity Dilemma, struggling to
+maintain clinical consistency during dynamic
+inquiries. To address these challenges, we introduce Patient-Zero, a novel framework for
+ab initio patient simulation that requires no real
+medical records. Our Medically-Aligned Hierarchical Synthesis framework generates comprehensive and diverse patient records from abstract clinical guidelines via stratified attribute
+permutation. To support rigorous clinical interaction, we design a Dual-Track Cognitive
+Memory System to enable agents dynamically
+update memory while preserving logical consistency and persona adherence. Extensive evaluations show that Patient-Zero establishes a
+new state-of-the-art in both data quality and interaction fidelity. In human expert evaluations,
+senior licensed physicians judge our synthetic
+data to be statistically indistinguishable from
+real human-authored data and higher in clinical quality. Furthermore, downstream medical reasoning model trained on our synthetic
+dataset shows substantial performance gains
+(MedQA +24.0%; MMLU +14.5%), demonstrating the practical utility of our framework.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have shown remarkable capabilities in generative tasks (OpenAI,
+2024; Zhang et al., 2025), increasingly being used
+for synthetic data construction across various domains (Li et al., 2023b; Guo and Chen, 2024; Nahid
+and Hasan, 2024; Karst et al., 2024). In the medical
+* Correspondence to Weizhi Ma (mawz@tsinghua.edu.cn),
+Yang Liu (liuyang2011@tsinghua.edu.cn)
+
+Diverse
+Consistent
+
+Real
+Medical
+Records
+
+LLM Modify / Privacy
+Augmentation Risk !
+
+Inaccurate and
+Limited Diversity
+Unnatural &
+Inconsistent
+Behaviour
+
+Narrow
+Distribution
+
+No Allergies
+I had Peanut
+Reaction !
+
+Contradictory Interaction
+
+Medical
+Knowledge
+Base
+
+Record
+Synthesis
+
+Demographic
+Alignment
+
+Zero
+Privacy
+Risk
+
+Real World
+Distribution
+
+Persona &
+Dynamic
+Memory
+Consistent & Empathetic Interaction
+
+Demographic Paradigm: Single Seed × Multi-step Variations
+⇒ Massive Diverse Real World Distribution
+Single Base
+Knowledge
+Seed
+
+×
+
+⇒
+
+Massive
+Unique
+Patient
+Profiles
+
+Demographic Attribute Permutations
+
+Figure 1: Our Patient-Zero Paradigm. While conventional methods are constrained by the derivative nature
+of real-world data, such as privacy risks and distribution
+biases, our framework enables ab initio patient simulation. Instead of using sensitive medical records as seed,
+Patient-Zero constructs patient agents from scratch
+using medical knowledge, achieving zero privacy risk
+while maintaining clinical consistency throughout synthetic data generation and interactive simulation.
+
+field, high-quality synthetic data offers a promising
+solution for high costs and strict privacy con
+
+=== SECTION HEADINGS ===
+Abstract | data to be statistically indistinguishable from | dataset shows substantial performance gains | Introduction | Related Work | Data sources include verified medical literature, reports | Experimental Setup | Datasets We constructed a large-scale synthetic | Evaluation Metrics A multi-facet protocol is | Method | Ablation Baselines | framework, we compare Patient-Zero against its | ablation baseline. Direct synthesis often yields | Conclusion | framework designed to bridge the gap between | Limitations | Methodology-wise, the primary limitation of our | data required to maximize clinical utility without | data or private health information (PHI) is utilized | evaluation tasks. | Data Governance and Compliance This study | limitations. In Proceedings of the 2023 Conference | Data Construction Details | method combining Factor Analysis of Mixed | Data (FAMD) with k-Nearest Neighbors (KNN). | Evaluation Metrics Definition | Framework and Hardware We conducted all | framework (Sheng et al., 2025), utilizing efficient | dataset. We configured a global training batch size | Evaluation Protocol
+
+=== BENCHMARK (6 sentences, first 12) ===
+- Furthermore, downstream medical reasoning model trained on our synthetic dataset shows substantial performance gains (MedQA +24.0%; MMLU +14.5%), demonstrating the practical utility of our framework.
+- 3) Downstream Utility: Accuracy improvements on MedQA and MMLU.
+- 75 AI Generated Pass Rate: 50.0% 50.0% 50 Pass Rate: 57.1% 42.9% Random Guess (50%) 25 50.0% 57.1% (RQ3) Downstream Clinical Utility 0 Real­World Data Patient­Zero (Ours) To evaluate downstream utility, we trained Qwen38B (Yang et al., 2025) on Patient-Zero and assessed it on two clinical reasoning benchmarks: MedQA (Jin et al., 2020) and MMLU (Hendrycks et al., 2021).
+- As shown in Table 3, training on our synthetic data yields substantial gains over the base model (+24.0% on MedQA; +14.5% on MMLU).
+- All downstream evaluations were performed on established public benchmarks, including MedQA and MMLU.
+- The evaluation protocol was standardized on a randomly sampled subset of 200 questions from the US English test sets for MedQA dataset (Jin et al., 2020) and MMLU (Hendrycks et al., 2021) of medical topics.
+
+=== BASELINE (21 sentences, first 12) ===
+- Evaluation Metrics A multi-facet protocol is used to assess the three research questions across distinct state-of-the-art baselines: 1) Data Quality: We evaluate the synthesized records across Linguistic Quality (Perplexity, Distinct-4), Semantic Diversity (Self-BLEU, Entity Diversity), and Clinical Validity (Consistency, Completeness).
+- (see Appendix C.1 for baseline configurations and Appendix C.2 for metrics calculation methodologies).
+- Small gain subscripts denote the performance gain compared to the ablation baseline using the same backbone, while real-world data serves as the Gold Standard.
+- Traditional synthetic baselines often suffer from mode collapse and clinical accuracy degradation due to privacy noise injection.
+- 2) Superiority over Direct Synthesis To validate the necessity of our Hierarchical Synthesis framework, we compare Patient-Zero against its ablation baseline.
+- 3) Holistic Metric Balance While MERA baselines achieve lower Perpelxity (PPL) at the cost of lexical richness, with repetitive generic medical phrasing.
+- 1) Resolving the Stability-Plasticity Dilemma Our framework effectively resolves the trade-off between clinical consistency and conversational fidelity (Table 2), surpassing state-of-the-art agent baselines across all metrics.
+- Small gain subscripts denote the absolute performance gain compared to the ablation baseline (without Dual-Track Cognitive Memory).
+- Under the same setup, a model trained on real data performs similarly, while model trained on PatientZero surpasses medical-LLM baselines, indicating that our synthetic data provides training utility comparable to real data (see Appendix C.3 for detailed downstream training implementation).
+- (b) 4.5 Human Expert Evaluation To assess the clinical validity of our synthetic data, we employed senior licensed physicians from toptier hospitals to evaluate Patient-Zero against real clinical data and baseline models.
+- Hollow circles (◦) represent real-world baseline; solid circles (•) represent Patient-Zero; the connecting lines indicate alignment gaps.
+- Patient-Zero achieves the highest overall score, outperforming both the MERAQwen (Ibrahim et al., 2025) synthetic baseline and real data (CMA) in Figure 4(b).
+
+=== ARCHITECTURE (31 sentences, first 12) ===
+- Our Medically-Aligned Hierarchical Synthesis framework generates comprehensive and diverse patient records from abstract clinical guidelines via stratified attribute permutation.
+- In this work, we propose Patient-Zero as an effective solution to this challenge, which is a novel hierarchical generation framework that synthesizes medically-aligned patient records without relying on any real patient data.
+- It employs a hierarchical process anchored in clinical guidelines, leveraging epidemiological attribute permutations to evolve abstract disease concepts into granular patient records.
+- The first prioritizes behavioral and psychological fidelity, such as cognitive models and role-playing scenarios (Wang et al., 2024; Louie et al., 2024; Lee et al., 2025; Du et al., 2024; Wasenmüller et al., 2024), while the second emphasizes clinical accuracy and reasoning reliability, ensuring the agent provides factually correct and logically sound responses (Yu et al., 2025; Li et al., 2024).
+- Formally, we define the framework through two coupled modules: a Medically-Aligned Hierarchical Synthesis protocol (Section 3.1) that constructs static patient records, and an Dual-Track Cognitive Memory System (Section 3.2) that controls the agent behavior and memory evolution via logic verification.
+- 3.1 Medically-Aligned Hierarchical Synthesis Traditional approaches formulate patient generation as a derivative task, using existing real-world patient records p(xpatient |xrecord ).
+- Specifically, we organize the high-dimensional attribute space A into a hierarchical taxonomy comprising four core dimensions based on the Social Determinants of Health (SDOH) (World Health Organization, 2024).
+- As highlighted in recent surveys, a critical challenge is preventing hallucinations during the transformation of raw events into memory facts (Tan et al., 2025b,a).
+- The global verification V(rt , Mt ) aggregates these pairwise judgments via a strict priority logic (C ≻ E ≻ N ): V(rt , Mt ) =  C     E     N ∃f ∈ Mt , ϕ(rt , f ) = C   ∄f ∈ Mt , ϕ(rt , f ) = C   ∧ ∃f ∈ Mt , ϕ(rt , f ) = E ∀f ∈ Mt , ϕ(rt , f ) = N (4) where Mt = Msem ∪ Mtepi .
+- The dataset covers 98 distinct disease types, ranging from common chronic conditions to critical acute emergencies.
+- 1) Breaking the Privacy-Utility Trade-off A critical challenge in patient data synthesis is the trade-off between privacy protection and data utility.
+- 2) Superiority over Direct Synthesis To validate the necessity of our Hierarchical Synthesis framework, we compare Patient-Zero against its ablation baseline.
+
+=== ABLATION (11 sentences, first 12) ===
+- Small gain subscripts denote the performance gain compared to the ablation baseline using the same backbone, while real-world data serves as the Gold Standard.
+- 2) Superiority over Direct Synthesis To validate the necessity of our Hierarchical Synthesis framework, we compare Patient-Zero against its ablation baseline.
+- The substantial gain of +18.64% and +25.39% in consistency and recall in the ablation confirms that our Dual-Track Cognitive Memory is essential for long-horizon coherence.
+- Our framework outperforms EvoPatient (Du et al., 2024) and Patient-Ψ (Wang et al., 2024) in both Hallucination Rate and Inducibility Resistance, while improving +28.05% resistance and reduce 8.63% hallucination over the ablation.
+- Small gain subscripts denote the absolute performance gain compared to the ablation baseline (without Dual-Track Cognitive Memory).
+- • Ablation Baselines: To validate the necessity of our Hierarchical Synthesis, we compare our framework against an approach without hierarchical constraints, using proprietary models: GPT-5 (gpt-5-2025-08-07), Gemini2.5-Pro, and Claude-Sonnet-4 (claude-sonnet4-20250514).
+- Baselines for Interaction Fidelity (RQ2) To evaluate the dynamic performance of the patient agent during medical consultations, we compare against state-of-the-art agents and internal architectural ablations: • State-of-the-art Medical Agents: 1) EvoPatient (Du et al., 2024): Uses evolutionary algorithms to iteratively optimize patient profiles for diagnostic realism.
+- w/o Dual-Track Cognitive Memory: The full framework but with the NLI-Verifier loop removed, accepting all generated responses without consistency checks.
+- Examination Results • Genetics: Targeted next-generation sequencing of NF1/NF2 (mean on-target coverage 312x; 99.2% of coding bases >50x) identified a heterozygous truncating variant in NF1: c.2041C>T (p.Arg681*), variant allele fraction 47% in peripheral blood leukocytes.
+- No pathogenic or likely pathogenic variants were detected in NF2.
+- Sanger confirmation of the NF1 variant was positive.
+
+=== COST (9 sentences, first 12) ===
+- field, high-quality synthetic data offers a promising solution for high costs and strict privacy constraints in real-world patient data (Goncalves et al., 2020a).
+- 3) Holistic Metric Balance While MERA baselines achieve lower Perpelxity (PPL) at the cost of lexical richness, with repetitive generic medical phrasing.
+- Computers in Biology and Medicine, 168:107738.
+- In Proceedings of the Twentieth European Conference on Computer Systems, EuroSys ’25, page 1279–1297.
+- Frontiers of Computer Science, 19(9):199348.
+- The generation configuration allowed for a maximum prompt length of 2048 tokens and a maximum response length of 2048 tokens, ensuring sufficient context window for complex clinical reasoning.
+- The null hypothesis H0 posits that there is no statistically significant difference between the two distributions: tional similarity rather than insufficient sample power, we computed effect size metrics including Cramér’s V and Total Variation Distance (TVD).
+- • Spinal Angiography: Selective catheter spinal angiography: right T9 intercostal/radiculomedullary artery injection demonstrates

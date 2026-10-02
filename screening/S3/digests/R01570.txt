@@ -1,0 +1,132 @@
+=== FIRST PAGES (title, authors, abstract) ===
+D ISCO UQ: Structured Disagreement Analysis for
+Uncertainty Quantification in LLM Agent Ensembles
+Bo Jiang
+Temple University
+bo.jiang@temple.edu
+
+Abstract
+
+theorem (de Condorcet, 1785) and the wisdom-ofcrowds literature (Surowiecki, 2005). When agents
+disagree, majority voting assigns a confidence proportional to the vote margin—3-to-2 yields 60%,
+4-to-1 yields 80%.
+This approach, however, treats all 3-to-2 disagreements identically, discarding the rich semantic information in agents’ reasoning. Consider two
+questions where three out of five agents agree: in
+one case, the minority agents use entirely different
+evidence and produce weak arguments; in the other,
+the minority introduces compelling new information that the majority overlooked, and all agents
+share the same evidence base but diverge at the
+final conclusion. These two scenarios carry very
+different implications for the reliability of the majority vote, yet vote counting assigns them the same
+confidence.
+We introduce D ISCO UQ (DisagreementStructure Confidence for Uncertainty Quantification), a framework that moves beyond vote
+counting by analyzing the structure of inter-agent
+disagreement. Our key insight is that disagreement among LLM agents has a rich internal
+structure—characterized by what evidence agents
+share, where in their reasoning they diverge, how
+strong the minority’s arguments are, and how the
+agents’ representations cluster geometrically—that
+is highly informative of whether the majority vote
+is correct.
+D ISCO UQ extracts two complementary families
+of features from multi-agent outputs: (1) Linguistic structure features, obtained by prompting the
+LLM to analyze the disagreement pattern (evidence
+overlap, minority argument strength, divergence
+depth, etc.), and (2) Embedding geometry features, computed from the cosine-distance structure
+of agent reasoning embeddings (cluster distance,
+dispersion, cohesion, etc.). These features are combined through simple classifiers to produce calibrated confidence estimates.
+
+arXiv:2603.20975v1 [cs.CL] 21 Mar 2026
+
+Multi-agent LLM systems, where multiple
+prompted instances of a language model independently answer questions, are increasingly
+used for complex reasoning tasks. However,
+existing methods for quantifying the uncertainty of their collective outputs rely on shallow voting statistics that discard the rich semantic information in agents’ reasoning. We
+introduce D ISCO UQ, a framework that extracts and leverages the structure of interagent disagreement—both linguistic properties
+(evidence overlap, argument strength, divergence depth) and embedding geometry (cluster distances, dispersion, cohesion)—to produce well-calibrated confidence estimates. We
+propose three methods of increasing complexity: D ISCO UQ-LLM (logistic regression on
+LLM-extracted structure features), D ISCO UQEmbed (logistic regression on embedding geometry), and D ISCO UQ-Learn (a neural network combining all features). Evaluated on
+four diverse benchmarks (StrategyQA, MMLU,
+TruthfulQA, ARC-Challenge) with a 5-agent
+system using Qwen3.5-27B, D ISCO UQ-LLM
+achieves an average AUROC of 0.802, outperforming the best baseline (LLM Aggregator,
+0.791) while being substantially better calibrated (ECE 0.036 vs. 0.098). The learned
+features generalize across benchmarks with
+near-zero performance degradation and provide
+the largest improvements where they are most
+needed: in the ambiguous “weak disagreement”
+tier where simple vote counting fails.
+
+1
+
+Introduction
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | approach to aggregating their outputs is majority | Related Work | Method | Experimental Setup | Results | Evaluation Metrics | methods provide substantial gains. On MMLU’s | methods across four benchmarks. | Discussion | Conclusion | Limitations
+
+=== BENCHMARK (7 sentences, first 12) ===
+- Evaluated on four diverse benchmarks (StrategyQA, MMLU, TruthfulQA, ARC-Challenge) with a 5-agent system using Qwen3.5-27B, D ISCO UQ-LLM achieves an average AUROC of 0.802, outperforming the best baseline (LLM Aggregator, 0.791) while being substantially better calibrated (ECE 0.036 vs.
+- • MMLU (Hendrycks et al., 2021): 746 multiplechoice questions from three subjects (logical fallacies, philosophy, professional medicine).
+- Results 0.8 AUROC AUROC Evaluation Metrics 5 0.9 1.0 Mmlu 1.0 0.9 0.4 AUROC 4.4 Arc Challenge 1.0 0.5 Unanimous Strong VC VE 0.4 Weak VerbConf SC ECD DUQ-LLM Strong Unanimous DUQ-Embed Weak DUQ-Learn Figure 1: AUROC by disagreement tier across benchmarks.
+- On MMLU’s weak tier (252 questions), M1 achieves AUROC 0.814 vs.
+- D ISCO UQ-LLM (M1) achieves the highest average AUROC (0.802), significantly outperforming all baselines including B6 LLM Aggregator (0.791, p<0.05 on StrategyQA, MMLU, and TruthfulQA).
+- On MMLU, M1 achieves Coverage@95 of 0.656 (i.e., 65.6% of questions can be answered at ≥95% accuracy), compared to 0.404 for B1 Vote Count.
+- On MMLU’s weak tier, we observe a clear gradient across M1 confidence groups: lowconfidence questions have 17.9% accuracy while high-confidence questions have 84.6% accuracy, demonstrating that M1’s structured features produce highly discriminative confidence scores even in the most challenging subset of questions.
+
+=== BASELINE (20 sentences, first 12) ===
+- When agents disagree, majority voting assigns a confidence proportional to the vote margin—3-to-2 yields 60%, 4-to-1 yields 80%.
+- These two scenarios carry very different implications for the reliability of the majority vote, yet vote counting assigns them the same confidence.
+- Our key insight is that disagreement among LLM agents has a rich internal structure—characterized by what evidence agents share, where in their reasoning they diverge, how strong the minority’s arguments are, and how the agents’ representations cluster geometrically—that is highly informative of whether the majority vote is correct.
+- Evaluated on four diverse benchmarks (StrategyQA, MMLU, TruthfulQA, ARC-Challenge) with a 5-agent system using Qwen3.5-27B, D ISCO UQ-LLM achieves an average AUROC of 0.802, outperforming the best baseline (LLM Aggregator, 0.791) while being substantially better calibrated (ECE 0.036 vs.
+- The standard approach to aggregating their outputs is majority voting, a strategy grounded in the Condorcet jury 1 We make the following contributions: • We formalize the notion of disagreement structure in multi-agent LLM systems as a set of linguistically and geometrically motivated features.
+- Self-consistency (Wang et al., 2023) applies ensemble-like reasoning to chain-of-thought prompting.
+- , ŷK ) and the vote confidence cvote = |{k : ŷk = ŷ}|/K form the baseline.
+- 4.3 Baselines We compare against six baselines: • B1: Vote Count.
+- B6 is a strong baseline that has access to the same information as our methods but processes it through a single forward pass rather than structured feature extraction.
+- Note that B6 selects its own answer (which may differ from the majority vote), so its correctness is judged against B6’s answer.
+- D ISCO UQ-LLM (M1) achieves the highest average AUROC (0.802), significantly outperforming all baselines including B6 LLM Aggregator (0.791, p<0.05 on StrategyQA, MMLU, and TruthfulQA).
+- D ISCO UQ-Learn (M3) is the second-best method overall (0.790), while D ISCO UQ-Embed (M2) performs on par with the best non-LLM baseline B5 (0.773 vs.
+
+=== ARCHITECTURE (18 sentences, first 12) ===
+- arXiv:2603.20975v1 [cs.CL] 21 Mar 2026 Multi-agent LLM systems, where multiple prompted instances of a language model independently answer questions, are increasingly used for complex reasoning tasks.
+- Evaluated on four diverse benchmarks (StrategyQA, MMLU, TruthfulQA, ARC-Challenge) with a 5-agent system using Qwen3.5-27B, D ISCO UQ-LLM achieves an average AUROC of 0.802, outperforming the best baseline (LLM Aggregator, 0.791) while being substantially better calibrated (ECE 0.036 vs.
+- 1 Introduction Multi-agent LLM systems, in which several rolespecialized instances of a language model independently reason about the same question, have emerged as a powerful paradigm for improving both accuracy and robustness (Du et al., 2024; Liang et al., 2024; Li et al., 2024).
+- The standard approach to aggregating their outputs is majority voting, a strategy grounded in the Condorcet jury 1 We make the following contributions: • We formalize the notion of disagreement structure in multi-agent LLM systems as a set of linguistically and geometrically motivated features.
+- 3 Method 3.1 Multi-Agent System Given a question q with ground truth y ∗ , we deploy K=5 role-specialized agents {a1 , .
+- (2024) show that multi-agent debate improves factuality, and Liang et al.
+- (2025) provide a taxonomy of multiagent system failure modes (MAST), identifying communication breakdowns and cascading errors; our work is complementary, quantifying when such failures are likely rather than categorizing them post-hoc.
+- (2025) study how multi-agent architectures scale across configurations but do not address uncertainty estimation.
+- These works focus on improving the accuracy or understanding the failures of multi-agent systems; our focus is on quantifying the uncertainty of the consensus.
+- A two-layer MLP (32 hidden units, ReLU, dropout 0.3) on all 17 features (vote confidence, mean verbalized confidence, 3 AUROC by Confidence Tier • B6: LLM Aggregator.
+- However, B6 LLM Aggregator is the strongest method in the weak tier overall (average weaktier AUROC 0.736 vs.
+- D ISCO UQ-LLM (M1) achieves the highest average AUROC (0.802), significantly outperforming all baselines including B6 LLM Aggregator (0.791, p<0.05 on StrategyQA, MMLU, and TruthfulQA).
+
+=== ABLATION (7 sentences, first 12) ===
+- only .676 .658 (−.018) .674 (−.002) .637 (−.039) Agent count (M1) 3 agents 4 agents 5 agents .569 .617 .637 Table 3: Ablation on StrategyQA.
+- Feature Ablation We conduct ablation studies on StrategyQA (Table 3).
+- Agent count ablation shows a clear relationship: more agents provide richer disagreement signals (3 agents: 0.569, 5 agents: 0.637).
+- Ali Heydari, Yao Yan, Zhihan Zhang, Yuchen Zhuang, Mark Malhotra, Paul Pu 8 Feature Ablation: LLM Liang, Hae Won Park, Yuzhe Yang, Xuhai Xu, Yilun Du, Shwetak Patel, Tim Althoff, Daniel McDuff, and Xin Liu.
+- Feature Ablation: EMBED - dd_early - vote_confidence - minority_argument_strength - geo_overall_dispersion - evidence_overlap full full - geo_majority_centrality - minority_new_info - geo_majority_cohesion + vc+majority_confidence_language Lorenz Kuhn, Yarin Gal, and Sebastian Farquhar.
+- Figure 5: Feature importance from ablation studies.
+- Feature Importance Across Benchmarks Figure 5 shows the ablation-based feature importance.
+
+=== COST (14 sentences, first 12) ===
+- Token-level methods use output probabilities (Jiang et al., 2021), but these are unavailable through many API interfaces.
+- 2024) and compute seven geometric features from the cosine-distance structure of the resulting embedding vectors: • Overall dispersion: mean pairwise cosine distance across all K agents.
+- 4.2 Models Our primary agent model is Qwen3.5-27B (Yang et al., 2025), served via vLLM with temperature 0.7 and max tokens 800 for agent responses.
+- 6.2 Configuration Cost vs Performance Trade-off DUQ-LLM LLMAgg DUQ-Embed ECD VC VE SC 0.80 DUQ-Learn 0.75 Average AUROC VerbConf 0.70 0.65 0.60 0.55 0.50 0 2000 4000 6000 8000 10000 12000 Extra LLM Calls (total across all benchmarks) 14000 16000 Figure 4: Cost (extra LLM calls) vs.
+- M1 offers the best cost-performance tradeoff.
+- 6.3 Cost-Performance Analysis Figure 4 and Table 4 show the computational overhead of each method.
+- M1 is remarkably cost-efficient: it requires only 1,624 extra LLM calls (one per non-unanimous 6 Method Extra calls Tok/q AUROC 0 0 1,624 2,750 13,750 15,374 0 0 2,799 1,387 623 3,422 .770 .773 .802 .791 .724 .790 B1: Vote Count M2: D ISCO UQ-Embed M1: D ISCO UQ-LLM B6: LLM Agg.
+- When the minority introduces genuinely new evidence (enew high) Table 4: Computational cost vs.
+- M3’s higher cost (15,374 calls) stems from requiring both structure analysis and verbalized confidence.
+- Despite this, its AUROC (0.790) does not exceed M1’s, suggesting that the additional features and model complexity are not worth the cost in this regime.
+- M1 offers the best costperformance tradeoff for production systems: it requires only one extra LLM call per ambiguous question (1,624 calls for 2,750 questions) while achieving the best AUROC and calibration.
+- For cost-sensitive applications, M2 achieves strong calibration (ECE 0.040) with zero additional LLM calls.
+
+=== SAMPLE_SIZE (5 sentences, first 12) ===
+- In total, we evaluate on 2,750 questions spanning yes/no and multiple-choice formats, covering knowledge retrieval, multi-step reasoning, antihallucination, and science reasoning.
+- On MMLU’s weak tier (252 questions), M1 achieves AUROC 0.814 vs.
+- On TruthfulQA’s strong tier (243 questions), M1 reaches AUROC 0.902, demonstrating that linguistic structure features capture finegrained disagreement signals even when agents narrowly agree.
+- M1 offers the best costperformance tradeoff for production systems: it requires only one extra LLM call per ambiguous question (1,624 calls for 2,750 questions) while achieving the best AUROC and calibration.
+- On StrategyQA, high evidence overlap combined with late divergence yields 60.3% accuracy (116 questions), while low evidence overlap yields Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc V.

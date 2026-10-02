@@ -1,0 +1,141 @@
+=== FIRST PAGES (title, authors, abstract) ===
+PPAI: Enabling Personalized LLM Agent
+Interoperability for Collaborative Edge Intelligence
+Zile Wang1,∗ , Qianli Liu1,∗ , Kaibin Guo2 , Haodong Wang1 , Jian Lin1 , Zicong Hong1 and Song Guo1
+
+arXiv:2605.18067v1 [cs.CL] 18 May 2026
+
+1
+
+Department of Computer Science and Engineering, The Hong Kong University of Science and Technology, Hong Kong
+2
+School of Software Engineering, Sun Yat-Sen University, China
+zwangox@connect.ust.hk, qianli.liu@connect.ust.hk, guokb@mail2.sysu.edu.cn, hwanghb@connect.ust.hk,
+jlindc@connect.ust.hk, congcong@ust.hk, songguo@cse.ust.hk
+
+Abstract—Deploying large language model (LLM) on edge
+device enables personalized LLM agents for various users. The
+growing availability of diverse personalized agents presents a
+unique opportunity for peer-to-peer (P2P) collaboration, wherein
+each user can delegate tasks beyond the local agent’s expertise to
+remote agents more suited for the specific query. This paper introduces PPAI, the first personalized LLM agent interoperability
+system, which enables users to collaborate with each other based
+on agent specialization. However, the ever-changing pool of agents
+and their interchangeable capacity introduce new challenges
+when it comes to matching queries to agents and balancing loads,
+compared with existing P2P systems. Therefore, we propose a
+scalable query-agent pair scoring mechanism based on prototypes
+to identify suitable agents within a P2P network with churn.
+Moreover, we propose a multi-agent interoperability Bayesian
+game to balance local demand and global efficiency, when changes
+in remote agent load occur too quickly to be observed. Finally,
+we implement a prototype of PPAI and demonstrate that it
+substantially broadens the range of tasks that could be carried
+out while maintaining load balance. On average, it achieves an
+accuracy improvement of up to 7.96% across multiple tasks, while
+reducing latency by 16.34% compared to the baseline.
+Index Terms—Large language model, agent interoperability,
+peer-to-peer computing, collaborative intelligence.
+
+I. I NTRODUCTION
+The rapid proliferation of AI-capable PCs, fueled by advances in on-device GPUs and dedicated AI accelerators, is
+reshaping the computing landscape. Modern consumer-grade
+devices now possess the capacity to run sophisticated large
+language models (LLM) locally, enabling the deployment
+of LLM-based agents at the edge [1]–[4]. To enable these
+LLM agents to handle specialized tasks or domains, users
+can personalize their local agent via fine-tuning [5]–[7] and
+retrieval-augmented generation (RAG) [8], [9]. While both
+approaches create opportunities for the flourishing of diverse
+personalized LLM-based agents at the edge.
+Given this growing ecosystem of diverse personalized LLM
+agents, exploring peer-to-peer (P2P) collaboration emerges as
+∗ Equal contribution.
+
+This research was supported by fundings from the Hong Kong RGC General
+Research Fund (152169/22E, 152228/23E, 162161/24E, 162116/25E), Research Impact Fund (No. R5060-19, No. R5011-23), Collaborative Research
+Fund (No. C1042-23GF), NSFC/RGC Collaborative Research Scheme (Grant
+No. 62461160332 & CRS HKUST602/24), Areas of Excellence Scheme
+(AoE/E-601/22-R), and the InnoHK (HKGAI). Corresponding authors: Zicong
+Hong, Song Guo.
+
+Agent Components
+
+Agent 1
+Agent 2
+
+Agent 3
+
+Prompt
+
+LLM Model
+
+Knowledge
+Base
+
+Tools
+
+Agent 4
+
+Fig. 1: Our vision for PPAI: Two decades ago, P2P networks
+(e.g. BitTorrent) allowed users to obtain files they did not
+have locally by d
+
+=== SECTION HEADINGS ===
+Abstract—Deploying large language model (LLM) on edge | Result | limitations identified in prior work (§ II) and our findings in | method (§ V-B). Then we introduce the pair scoring method | datasets/RyokoAI/ShareGPT52K
+
+=== BENCHMARK (15 sentences, first 12) ===
+- 2: Comparison of model accuracies across representative MMLU tasks.
+- 3: Task counts where each agent ranks as the top-1, top-2, or top-3 performer across MMLU tasks.
+- Figure 3 quantifies how often each agent ranks as top-1, top-2, or top-3 across MMLU tasks, revealing that only a few agents dominate the top ranks while most rarely appear among the best.
+- These agents exhibit systematic differences in their competencies across diverse MMLU tasks.
+- It shows the accuracy drop on MMLU tasks when falling back from the best to the second-best agent (“1 to 2”) and from the second- to the third-best (“2 to 3”).
+- Requests data are drawn from these datasets: 1) MMLU [45] is a benchmark that covers 57 general tasks, 2) GSM8K [46] consists of grade school math word problems, 3) MedQA [47] contains questions from medical exams, ARC-C [48] contains grade-school level science questions and AGIEval [49] contains 18 tasks from general exams like Gaokao, GRE and SAT.
+- We combine data from MMLU, GSM8K, MedQA and ARC-C and allocate 75% of examples to train the prototype-gating network and 25% as user queries, while 1 https://github.com/vllm-project/vllm 2 https://libp2p.io/ AGIEval serves as an out-of-distribution (OOD) benchmark with rich categories of tasks.
+- RouterDC achieves strong accuracy on certain tasks but exhibits inconsistent results on datasets like GSM8K and MedQA, reflecting the limitations of its centralized router design.
+- 7: Comparison of candidate models and our method’s accuracies across all MMLU tasks.
+- 8: Comparison of processing time under varying arrival rate λ on MMLU.
+- Figure 7 visualizes the accuracy distribution across all MMLU task categories, providing a fine-grained perspective on how each approach generalizes over diverse domains.
+- Figure 8 examines system behavior with different arrival rate λ on MMLU.
+
+=== BASELINE (13 sentences, first 12) ===
+- On average, it achieves an accuracy improvement of up to 7.96% across multiple tasks, while reducing latency by 16.34% compared to the baseline.
+- • Our proposed system demonstrate evident improvement based on collaboration between small agents and improve average accuracy up to 7.96% on multiple tasks while re- ducing processing time by 16.34% than baseline method under high user demand simulation.
+- 2) Multi-agent Collaboration: To enable performance beyond single agent, multi-agent frameworks have emerged as a promising paradigm for combining specialized capabilities across multiple models.
+- Inspired by few-shot classification methods [37]– [39], which recognize new classes by computing prototype representations from few-shot labeled examples without retraining, we can solve query–agent routing by prototype representations.
+- There are three baselines of multi-agents serving: 1) Majority voting [50] is gathering outputs of all agents based on voting, 2) RouterDC [13] trains a central router to predict suitable agent, 3) KABB [14] construct a knowledge graph and assign queries to pre-defined expert agents.
+- Results Table I summarizes the comparative performance of our system against both single-agent serving and multi-agent baselines under arrival rate of λ = 10.
+- Majority voting is robust and stable by aggregating outputs from all agents, but suffers from high latency due to issuing redundant queries.
+- In contrast, our approach attains the highest average accuracy across most tasks while substantially reducing inference latency compared to baseline.
+- We observe that the single-agent configuration rapidly becomes a bottleneck: as λ increases beyond 40, the processing time escalates sharply due to queuing delays at the overloaded agent.
+- 0.74 Average Latency (ms) 22 Accuracy 20 0.72 18 16 50 100 500 Number of Agents 1000 Accuracy (%) Single Agent KABB Ours Process Time (ms) Process Time (ms) Fig.
+- Zemel, “Prototypical networks for few-shot learning,” in NeurIPS, 2017.
+- Hospedales, “Learning to compare: Relation network for few-shot learning,” in CVPR, 2018.
+
+=== ARCHITECTURE (36 sentences, first 12) ===
+- The growing availability of diverse personalized agents presents a unique opportunity for peer-to-peer (P2P) collaboration, wherein each user can delegate tasks beyond the local agent’s expertise to remote agents more suited for the specific query.
+- This paper introduces PPAI, the first personalized LLM agent interoperability system, which enables users to collaborate with each other based on agent specialization.
+- Moreover, we propose a multi-agent interoperability Bayesian game to balance local demand and global efficiency, when changes in remote agent load occur too quickly to be observed.
+- Index Terms—Large language model, agent interoperability, peer-to-peer computing, collaborative intelligence.
+- Given this growing ecosystem of diverse personalized LLM agents, exploring peer-to-peer (P2P) collaboration emerges as ∗ Equal contribution.
+- R5011-23), Collaborative Research Fund (No.
+- C1042-23GF), NSFC/RGC Collaborative Research Scheme (Grant No.
+- To achieve dynamic agent interoperability in a large-scale network, we propose a P2P Agent Interoperability (PPAI) system tailored for agent-to-agent collaborative task execution as shown in Figure 1.
+- By establishing a P2P collaborative system where each user only deploys one specialized agent locally, these agents coordinate to solve a wider variety of tasks, effectively leveraging the collective expertise of the network with minimized resource footprints.
+- • Our proposed system demonstrate evident improvement based on collaboration between small agents and improve average accuracy up to 7.96% on multiple tasks while re- ducing processing time by 16.34% than baseline method under high user demand simulation.
+- Recent advances have demonstrated the potential of LLM agents across diverse application scenarios, including Mind2Web [15] for real-world websites tasks, SWE-agent [16] for automated software engineering, and MetaGPT [17] for multi-agent collaborative programming.
+- These agents operating independently without constant server connectivity are ideal for latency-sensitive or privacy-critical scenarios.
+
+=== COST (29 sentences, first 12) ===
+- On average, it achieves an accuracy improvement of up to 7.96% across multiple tasks, while reducing latency by 16.34% compared to the baseline.
+- We introduce Cost of Delegation to analyze local utility maximization with latency estimation based on belief distribution.
+- These agents operating independently without constant server connectivity are ideal for latency-sensitive or privacy-critical scenarios.
+- If queries are always routed to the top-performing agent, these few nodes would quickly become overloaded, increasing latency and creating congestion bottlenecks, especially under heavy traffic.
+- Allocating queries among near-optimal agents helps prevent overload predicted cost constraints.
+- First, the query–agent pair scoring module (§ V) represents queries and agents in a shared latent space and computes their semantic compatibility.
+- When a new query arrives at a user, the query–agent pair scoring module first computes the semantic compatibility between the query and all agents, producing a shortlist of candidate agents.
+- Such design allows us to compute compatibility scores between queries and agents based on prototype-anchored coordinates within a compact latent space, ensuring adaptability to churning.
+- (a) Queries and agents are projected into a shared prototype space, where their coordinates relative to pretrained prototypes are computed to obtain relevance scores.
+- The relevance score for prototype ck is computed as: h(q)⊤ Ck , ∥h(q)∥2 ∥Ck ∥2 pj = [p(j, 1), p(j, 2), .
+- When an agent is updated, it recomputes its capability vector using the same query set and broadcasts the update with the timestamp and an update flag.
+- When a new agent joins the system, it computes its initial capability vector and broadcasts it with a join flag and the timestamp.

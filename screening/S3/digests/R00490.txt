@@ -1,0 +1,83 @@
+=== FIRST PAGES (title, authors, abstract) ===
+KERAP: A Knowledge-Enhanced Reasoning Approach for Accurate
+Zero-shot Diagnosis Prediction Using Multi-agent LLMs
+Yuzhang Xie, MS1 , Hejie Cui, PhD2 , Ziyang Zhang, BS1 , Jiaying Lu, PhD1 ,
+Kai Shu, PhD1 , Fadi Nahab, MD1 , Xiao Hu, PhD1 , Carl Yang, PhD1
+1
+Emory University, Atlanta, GA; 2 Stanford University, Palo Alto, CA;
+
+arXiv:2507.02773v2 [cs.AI] 6 Jul 2025
+
+Abstract
+Medical diagnosis prediction plays a critical role in disease detection and personalized healthcare. While machine
+learning (ML) models have been widely adopted for this task, their reliance on supervised training limits their ability to
+generalize to unseen cases, particularly given the high cost of acquiring large, labeled datasets. Large language models (LLMs) have shown promise in leveraging language abilities and biomedical knowledge for diagnosis prediction.
+However, they often suffer from hallucinations, lack structured medical reasoning, and produce useless outputs. To
+address these challenges, we propose KERAP, a knowledge graph (KG)-enhanced reasoning approach that improves
+LLM-based diagnosis prediction through a multi-agent architecture. Our framework consists of a linkage agent for
+attribute mapping, a retrieval agent for structured knowledge extraction, and a prediction agent that iteratively refines diagnosis predictions. Experimental results demonstrate that KERAP enhances diagnostic reliability efficiently,
+offering a scalable and interpretable solution for zero-shot medical diagnosis prediction.
+Introduction
+Medical diagnosis prediction, which is the task of predicting a patient’s future health risks based on their historically
+observed medical data such as electronic health records (EHRs), plays a vital role in enabling accurate healthcare and
+early interventions.1, 2 Various machine learning (ML) models, such as random forests, XGBoost, and neural networks,
+have been widely used for diagnosis prediction.3 However, their reliance on supervised training limits their ability to
+make a prediction for an unseen case without an explicit training process, which is called as “zero-shot prediction
+ability”. This capability is particularly crucial in scenarios where labeled medical data is scarce. Moreover, acquiring expert-labeled medical records is costly and time-intensive. Therefore, exploring zero-shot diagnosis prediction
+methods is essential for developing scalable and efficient predictive solutions.4
+Recently, Large Language Models (LLMs) have shown promise in achieving zero-shot diagnosis prediction by leveraging their unprecedented language understanding abilities and rich biomedical knowledge.5, 6 By modeling patient
+healthcare data, LLMs can uncover hidden patterns in patient records, improving predictions for conditions such as
+stroke, cardiovascular diseases, and cognitive decline.7, 8 However, LLMs still face significant challenges. They lack
+structured medical reasoning capabilities, meaning they are unable to systematically process and infer relationships
+between medical concepts in a way that aligns with humans’ clinical decision-making process. Moreover, they are
+susceptible to hallucinations-generating plausible yet inaccurate predictions—which pose serious concerns in highstakes clinical environments.9 Additionally, LLMs sometimes become ineffective for certain cases since they may
+blindly classify all cases as high-risk to minimize potential errors, leading to biased and useless predictions.10 To
+ensure reliability and clinical applicab
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | Experiments | Conclusion
+
+=== BASELINE (28 sentences, first 12) ===
+- Experimental results demonstrate that KERAP enhances diagnostic reliability efficiently, offering a scalable and interpretable solution for zero-shot medical diagnosis prediction.
+- This reduces cognitive overload for a single model and allows for more structured, task-specific optimizations.
+- In this work, we propose KERAP, a KG-enhanced multi-stage reasoning approach for accurate zero-shot diagnosis prediction using LLMs.
+- In our experiments, KERAP demonstrates superior performance, achieving higher accuracy and reliability in zero-shot scenarios.
+- For example, Direct Prompting serves as a basic approach, eliciting immediate responses from LLMs.
+- More advanced Step-by-Step techniques, such as Chain-of-Thought,17 decompose problems into logical intermediate steps.
+- However, these approaches often struggle with adaptability to unseen cases, as they either depend on simple direct prompting, require extensive labeled data for fine-tuning or training, or lack structured multi-step reasoning to iteratively refine predictions.
+- Finally, the prediction agent AP R integrates patient records with the extracted structured knowledge and employs multi-stage reasoning to perform zero-shot diagnosis prediction, producing a clear “YES” or “NO” outcome.
+- We evaluate the performance of KERAP against the following baseline methods: • Direct Prompting: Directly prompting LLM with patient’s EHR data.
+- For the zero-shot diagnosis experiments, we primarily use the Azure OpenAI Service with the GPT-4o-mini model, except for the baseline method ”Pre-trained Medical LLM”, which utilizes the specialized medical model HuatuoGPT2-7B.
+- Table 1: Zero-shot Performance (%) of LLM-based diagnosis prediction methods (mean±std across five runs).
+- Baseline methods, including Direct Prompting, Step-by-Step Prompting, and Pre-trained Medical LLM, perform poorly, with Accuracy and F1-score all below 50%.
+
+=== ARCHITECTURE (11 sentences, first 12) ===
+- To address these challenges, we propose KERAP, a knowledge graph (KG)-enhanced reasoning approach that improves LLM-based diagnosis prediction through a multi-agent architecture.
+- KERAP operates through a multi-agent architecture: a linkage agent, a retrieval agent, and a prediction agent.
+- It adopts a multi-agent architecture, with GPT-4o-mini supporting each agent.
+- MIMIC-III is a public dataset containing over 53,000 patient records from critical care units at Beth Israel Deaconess Medical Center between 2001 and 2012.
+- – Multi-agent collaboration: Unlike methods that merely extract KG paths as text prompts, KERAP employs a more sophisticated medical reasoning process.
+- It utilizes a multi-agent framework that decomposes complex medical reasoning into specialized tasks, allowing collaboration between different agents.
+- In both cases, the prompts integrate information from the KG, extracted by the linkage and retrieval agents, which collaborate with the prediction agent.
+- By integrating a multi-agent framework consisting of a linkage agent, a retrieval agent, and a prediction agent, KERAP effectively connects patient data with structured medical knowledge and refines its diagnostic reasoning through multi-stage conversational steps.
+- Future work may explore further optimizations in multi-agent collaboration and expanding KG-based reasoning to a broader range of medical conditions.
+- Llms-based few-shot disease predictions using ehr: A novel approach combining predictive agent reasoning and critical agent instruction.
+- MIMIC-III, a freely accessible critical care database.
+
+=== COST (18 sentences, first 12) ===
+- While machine learning (ML) models have been widely adopted for this task, their reliance on supervised training limits their ability to generalize to unseen cases, particularly given the high cost of acquiring large, labeled datasets.
+- Moreover, acquiring expert-labeled medical records is costly and time-intensive.
+- To connect the predicted disease entity d from EHR with the relevant KG entity x, we leverage a linkage agent ALK inspired by PromptLink.16 To design effective and cost-efficient prompts within the constraints of context length, linking candidates are first generated before the linkage agent performs entity disambiguation.
+- Then we compute the cosine similarity SIM ∈ [0, 1] between Zlm,d and Zlm,x , selecting the top-LC candidates (where LC = 10) with the highest similarity scores as linking candidates.
+- Considering dataset imbalance, the F1-score is computed as a weighted average across both classes.
+- Table 2: Comparison of cost and efficiency of different LLM-based diagnosis prediction methods.
+- Reported costs represent the total across all datasets, averaged over five runs.
+- Among the methods, Pre-trained Medical LLM incurs the lowest token and time costs, as it is open-source and runs inference locally.
+- For other methods, token costs are estimated based on GPT-4o-mini pricing 2 .
+- 2 The API price is from https://platform.openai.com/docs/pricing by-Step Prompting require the fewest tokens and have the lowest costs.
+- In contrast, KG-Augmented Prompting and Iterative Prompting involve more complex reasoning, leading to higher token usage and longer computation times.
+- Our proposed method, KERAP, exhibits the highest token consumption (72.05 million), token cost ($11.20), and time cost (17.59h), reflecting its more complex reasoning.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- For a fair comparison, we hold out a fixed test set of 500 samples for all methods and report the average Accuracy and F1-score across four datasets.
+- However, this improvement comes at the cost of requiring a substantial amount of high-quality labeled data—typically 500–1000 samples.

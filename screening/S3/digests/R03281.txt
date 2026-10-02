@@ -1,0 +1,133 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Process Reward Agents for Steering Knowledge-Intensive Reasoning
+
+Jiwoong Sohn * 1 Tomasz Sternal * 1 Kenneth Styppa * 1 2 Torsten Hoefler † 1 Michael Moor † 1
+
+arXiv:2604.09482v2 [cs.AI] 1 Jun 2026
+
+Abstract
+
+1. Introduction
+Despite the success of large reasoning models (LRMs), the
+absence of mechanisms for validating intermediate reasoning steps remains a major challenge to reliable reasoning,
+particularly in high-stakes domains such as healthcare. In
+contrast to formal proofs or software programs, where each
+step can be mechanically checked against axioms, syntactic
+rules, or compiler constraints, medical reasoning rarely admits rigorous verification. This limitation is consequential,
+as clinically correct decisions must be defensible throughout
+the entire reasoning trace, not only in the final answer.
+
+Reasoning in knowledge-intensive domains
+remains challenging as intermediate steps are
+often not locally verifiable: unlike math or
+code, evaluating step correctness may require
+synthesizing clues across large external knowledge sources. As a result, subtle errors can
+propagate through reasoning traces, potentially
+never to be detected. Prior work has proposed
+process reward models (PRMs), including
+retrieval-augmented variants, but these methods
+operate post hoc, scoring completed trajectories,
+which prevents their integration into dynamic
+inference procedures.
+Here, we introduce
+Process Reward Agents (PRA), an inferencetime method for providing domain-grounded,
+online, step-wise rewards to a frozen policy. In
+contrast to prior retrieval-augmented PRMs,
+PRA enables search-based decoding to rank and
+prune candidate trajectories at every generation
+step. Experiments on multiple medical reasoning
+benchmarks demonstrate that PRA consistently
+outperforms strong baselines, achieving 81.9%
+accuracy on MedQA with Qwen3-4B, a new
+state of the art at the 4B scale. Importantly,
+PRA generalizes to unseen frozen policy models
+ranging from 0.5B to 8B parameters, improving
+their accuracy by up to 25.7% without any
+policy model updates. More broadly, PRA
+suggests a paradigm in which frozen reasoners
+are decoupled from domain-specific reward
+modules, allowing the deployment of new
+backbones in complex domains without retraining. All code and data are publicly available
+at https://process-reward-agents.
+github.io/.
+
+Establishing correctness often requires synthesizing multiple, layered sources of evidence, including primary scientific literature, clinical guidelines, and institution-specific
+protocols, within a landscape of knowledge that evolves
+continuously. Consequently, it becomes prohibitively expensive to repeatedly fine-tune each new LRM backbone to
+remain aligned with updated medical knowledge. Likewise,
+simply injecting retrieved documents into the policy context,
+thereby bloating it, does not guarantee that the model will
+attend to the right evidence at the right time, nor does it
+provide a mechanism to detect and correct mistakes as they
+emerge.
+Prior work has explored the use of process reward models
+(PRMs) (Yun et al., 2025; Jiang et al., 2025) in medical
+reasoning. Med-PRM trains a process reward model for
+post hoc evaluation of policy-generated reasoning traces,
+incorporating external medical evidence via retrieval. Meanwhile, Med-S3 jointly trains a policy model and a reward
+model through a self-evolving framework, but does not incorporate search. Importantly, both approaches rely on post
+hoc evaluation, as reward signals are applied o
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | datasets from The Lancet and The New England Journal of | 4. Experiments | Datasets and Knowledge Base We use MedQA (Jin et al., | Method | data, yielding 50% of reasoning steps labeled as requiring | methods use the same frozen Qwen3-4B-Instruct policy model and | evaluation and can be viewed as a practical upper bound on | 6. Conclusion | datasets. We further showed that PRA generalizes across
+
+=== BENCHMARK (17 sentences, first 12) ===
+- Experiments on multiple medical reasoning benchmarks demonstrate that PRA consistently outperforms strong baselines, achieving 81.9% accuracy on MedQA with Qwen3-4B, a new state of the art at the 4B scale.
+- In particular, PRA achieves 81.9% accuracy on MedQA with Qwen34B-Instruct, representing state-of-the-art performance at the 4B scale.
+- Additionally, we show that PRA generalizes to unseen, frozen policy models spanning 0.5B to 8B parameters, improving MedQA accuracy by up to 25.7%.
+- We evaluate in-distribution performance on the MedQA test split (Jin et al., 2020), ensuring that all evaluation questions are held out from the training set.
+- To assess generalization, we further evaluate on several out-of-distribution datasets, including Medbullets (Chen et al., 2025), MedMCQA (Pal et al., 2022), MMLU-Med (Hendrycks et al., 2021; Singhal et al., 2023), GPQA (Rein et al., 2023), and clinical case datasets from The Lancet and The New England Journal of Medicine (Thapa et al., 2025).
+- Experimental Setup Datasets and Knowledge Base We use MedQA (Jin et al., 2020) to construct the training dataset.
+- PRA outperforms direct answering, chain-of-thought (CoT), and retrievalaugmented generation (RAG) baselines on the in-distribution MedQA benchmark and six out-of-distribution benchmarks, achieving the best average score overall.
+- To the best of our knowledge, our framework is the first to enable a 4B-scale model to exceed 80% accuracy on MedQA, establishing new state- where ϵglobal is set to the median of |∆m| across all training data, yielding 50% of reasoning steps labeled as requiring search.
+- 5 Process Reward Agents for Steering Knowledge-Intensive Reasoning MedQA Policy Method Acc.
+- Performance on MedQA under inference time scaling.
+- For example, on Qwen2.5-0.5B-Instruct, PRA improves MedQA accuracy from 28.4 to 54.1, corresponding to a 90.5% relative improvement over chain-ofthought.
+- Ablation of outcome-level and process-level inferencetime usage of the same trained PRA on MedQA.
+
+=== BASELINE (25 sentences, first 12) ===
+- Experiments on multiple medical reasoning benchmarks demonstrate that PRA consistently outperforms strong baselines, achieving 81.9% accuracy on MedQA with Qwen3-4B, a new state of the art at the 4B scale.
+- Under a matched policy sampling budget, PRA consistently outperforms strong decoding baselines.
+- Under matched policy sampling budgets, PRA continues to improve with inference-time scaling, whereas self-consistency saturates early.
+- The PRA consists of two components: an action controller µact ϕ and rwd a reward scoring function µϕ , both implemented as separate token-level readouts from a single model with shared parameters ϕ.
+- This retrieval configuration is fixed and used consistently across all experiments, including training, inference, ablations, and baseline comparisons.
+- Baselines We compare against standard reasoning and retrieval baselines.
+- Direct prompting generates answers without explicit reasoning.
+- CoT uses Chain-of-Thought prompting to elicit step-by-step reasoning.
+- For each baseline, we also evaluate with Self-Consistency (SC), which samples multiple reasoning paths and selects the most frequent answer.
+- PRA outperforms direct answering, chain-of-thought (CoT), and retrievalaugmented generation (RAG) baselines on the in-distribution MedQA benchmark and six out-of-distribution benchmarks, achieving the best average score overall.
+- Using Qwen3-4B-Instruct as the base policy model, PRA improves over the strongest baseline, RAG + SC, by 5.2 points on average.
+- Results We evaluate PRA against reasoning and retrieval baselines across seven medical benchmarks (Table 1).
+
+=== ARCHITECTURE (6 sentences, first 12) ===
+- A critical challenge for process reward models is generalization across policies.
+- PRA-Guided Tree Search Our knowledge base aggregates multiple medical corpora, including medical textbooks (Singhal et al., 2023), StatPearls (Xiong et al., 2024), clinical practice guidelines (Chen et al., 2023), and a rare disease corpus (Wang et al., 2024).
+- In contrast, Self-Consistency is constrained by the policy’s initial sampling distribution and can only aggregate over completed samples.
+- For process-level, we aggregate step-wise rewards post hoc using different reduction operators (min, max, or average).
+- PRA, which integrates reward agent training and retrieval, achieves the highest accuracy (81.9), demonstrating that training the reward agent is critical for effective inference-time scaling with beam search and retrieval of external evidence.
+- Your task is to critically assess only the last reasoning step, considering its logical coherence, medical validity, and consistency with the evidence.
+
+=== ABLATION (9 sentences, first 12) ===
+- Prior work has proposed process reward models (PRMs), including retrieval-augmented variants, but these methods operate post hoc, scoring completed trajectories, which prevents their integration into dynamic inference procedures.
+- Ablations on reward granularity and timing indicate that these gains are driven by applying rewards at intermediate steps rather than only at completion.
+- This retrieval configuration is fixed and used consistently across all experiments, including training, inference, ablations, and baseline comparisons.
+- Ablation of outcome-level and process-level inferencetime usage of the same trained PRA on MedQA.
+- All PRA variants share identical reward model parameters; only the timing and granularity of reward application differ.
+- Ablation study of PRA training and search on MedQA.
+- Ablation on Training Table 3 isolates the effects of reward agent, training, and search while keeping the policy model fixed to Qwen3-4BInstruct.
+- Ablation on Inference We further investigate whether the gains from PRA arise primarily from improved reward modeling or from how rewards are applied at inference time.
+- Ablation studies indicate that these gains arise primarily from applying process-level rewards online during generation rather than from post hoc scoring alone.
+
+=== COST (32 sentences, first 12) ===
+- Under a matched policy sampling budget, PRA consistently outperforms strong decoding baselines.
+- Reward Models Reward modeling provides an interface for allocating additional compute at inference time.
+- Under matched policy sampling budgets, PRA continues to improve with inference-time scaling, whereas self-consistency saturates early.
+- Early work relied on human-annotated reasoning traces, but the high cost and limited scalability of expert annotation motivated automated alternatives.
+- This has motivated retrievalbased methods that provide curated and up-to-date evidence at inference time (Zakka et al., 2024; Kim et al., 2025b; Gao et al., 2026).
+- This interaction can steer the policy at inference time, enabling more robust and controllable reasoning, particularly in knowledge-intensive domains like medicine.
+- The PRA consists of two components: an action controller µact ϕ and rwd a reward scoring function µϕ , both implemented as separate token-level readouts from a single model with shared parameters ϕ.
+- (4) The resulting step-wise rewards r̂t steer tree search at inference time, ranking and pruning candidate trajectories online during generation.
+- For fair comparison, SC samples 64 traces, which match the compute budget of our PRA with beam search (B = 4, branching factor b = 16).
+- For each step, we instruct the teacher model to classify the reasoning step as either correct(1) or incorrect(0) by emitting a single token (prompt in Appendix Figure 8).
+- This allows PRA to learn when retrieval is necessary, enabling selective search at inference time.
+- We compute search labels using the log-probabilities obtained from these two evaluations.

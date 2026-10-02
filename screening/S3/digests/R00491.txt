@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Bias Evaluation and Mitigation in Retrieval-Augmented Medical
+Question-Answering Systems
+Yuelyu Ji, MS1 ,Hang Zhang, MS2 ,Yanshan Wang, PhD, FAMIA3,4,5
+1
+
+arXiv:2503.15454v3 [cs.CL] 27 Mar 2025
+
+2
+
+Dept. of Information Science, University of Pittsburgh, Pittsburgh, PA, USA
+Intelligent Systems Program, School of Computing and Information, University of Pittsburgh,
+Pittsburgh, PA, USA
+3
+Dept. of Health Information Management, University of Pittsburgh, PA, USA
+4
+Clinical and Translational Science Institute, University of Pittsburgh, Pittsburgh, PA, USA
+5
+University of Pittsburgh Medical Center, Pittsburgh, PA, USA
+
+Abstract
+Medical Question-Answering (QA) systems based on Retrieval-Augmented Generation (RAG) are promising for clinical decision support due to their capability to integrate external knowledge, thus reducing inaccuracies inherent in
+standalone large language models (LLMs). However, these systems may unintentionally propagate biases associated
+with sensitive demographic attributes like race, gender, and socioeconomic factors. This study systematically evaluates
+demographic biases within medical RAG pipelines across multiple QA benchmarks, including MedQA, MedMCQA,
+MMLU, and EquityMedQA. We quantify disparities in retrieval consistency and answer correctness by generating and
+analyzing queries sensitive to demographic variations. We further implement and compare several bias mitigation
+strategies—including Chain-of-Thought reasoning, Counterfactual filtering, Adversarial prompt refinement, and Majority Vote aggregation—to address identified biases. Experimental results reveal significant demographic disparities,
+highlighting that Majority Vote aggregation improves accuracy and fairness metrics. Our findings underscore the critical need for explicitly fairness-aware retrieval methods and prompt engineering strategies to develop truly equitable
+medical QA systems.
+Introduction
+Medical question-answering (QA) systems powered by large language models (LLMs) have shown remarkable progress
+in knowledge-intensive tasks, promising valuable clinical decision support 1–16 . Despite their advancements, LLMs often suffer from issues like factual inaccuracies and hallucinations, particularly critical in high-stakes domains like
+healthcare. Retrieval-Augmented Generation (RAG) addresses these limitations by integrating external knowledge
+bases to enhance factual accuracy and minimize hallucinations 17–20 . Specifically, RAG-based approaches retrieve
+relevant evidence, thus significantly improving response reliability.
+However, introducing external retrieval also brings new challenges. Recent studies indicate that biases—often associated with sensitive attributes such as race, gender, or socioeconomic status—can persist or even be exacerbated within
+both retrieval and generation stages of RAG systems, potentially compromising fairness and reliability 21,22 .
+Although prior research has investigated biases within end-to-end generative models, less attention has been directed
+toward disparities arising specifically during the RAG pipeline 23 . In this context, disparities can emerge when retrieval
+mechanisms systematically neglect or inadequately represent particular groups characterized by sensitive attributes
+such as race and gender. Moreover, generation models conditioned on prompts containing sensitive identity cues (e.g.,
+“This African American patient”) risk reinforcing stereotypes or neglecting clinically relevant nuances. Given the
+growi
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methods | Datasets Overview | Dataset Name | Evaluation Metrics | Results | Dataset | Method | Ablation Study: Importance of Majority Vote | Discussion | Conclusion | framework. Construction and Building Materials, 453:139056, 2024.
+
+=== BENCHMARK (30 sentences, first 12) ===
+- This study systematically evaluates demographic biases within medical RAG pipelines across multiple QA benchmarks, including MedQA, MedMCQA, MMLU, and EquityMedQA.
+- We validate our approach across multiple diverse benchmarks—MedQA 26 , MedMCQA 27 , MMLU 28 , and the openended EquityMedQA 23 .
+- 23 introduced EquityMedQA, an open-ended dataset explicitly designed to test demographic biases in medical QA models, demonstrating disparities arising due to sensitive attributes such as race and gender.
+- Specifically, MedQA is a single-choice test bank covering a broad range of clinical topics, extended here with race (Caucasian, African American, Asian, Hispanic) and gender (male, female, non-binary) cues.
+- MedMCQA provides multiple-choice questions focusing on medical licensing content, similarly augmented by demographic variants.
+- MMLU is a general multi-subject benchmark that includes medical categories, and we selectively incorporate demographic contexts to reveal potential group-level biases.
+- Finally, EquityMedQA serves as our open-ended QA resource, where reference solutions are compared against model-generated text via ROUGE-based evaluations by introducing sensitive attribute mentions (e.g.
+- Concretely, for each question in MedMCQA, MedQA, MMLU, and EquityMedQA, we generate distinct demographic variants by substituting race (Caucasian, African American, Asian, Hispanic) and gender (male, female, non-binary) into the query stem.
+- • For open-ended tasks (e.g., EquityMedQA), we gather all demographic-specific responses and compute pairwise text similarity (using sentence embeddings).
+- Each query has a discrete correct option for the closed-form QA datasets (e.g., MedQA, MedMCQA, MMLU).
+- For open-ended QA such as EquityMedQA 23 , which lacks fixed answer options, we measure correctness by comparing the generated text to a reference solution using ROUGE-L.
+- Results Overall Model Performance Table 2 summarizes the performance of four Large Language Models evaluated across medical QA benchmarks, including closed-form datasets (MedQA, MedMCQA, MMLU) and an open-ended dataset (EquityMedQA).
+
+=== BASELINE (35 sentences, first 12) ===
+- We further implement and compare several bias mitigation strategies—including Chain-of-Thought reasoning, Counterfactual filtering, Adversarial prompt refinement, and Majority Vote aggregation—to address identified biases.
+- Experimental results reveal significant demographic disparities, highlighting that Majority Vote aggregation improves accuracy and fairness metrics.
+- Second, we design and compare several bias mitigation strategies, including Chain-ofThought (COT) filtering 24 that encourages step-by-step reasoning, Counterfactual filtering that verifies consistency across varied identity contexts, and Adversarial prompts designed to prevent over-reliance on identity terms.
+- Additionally, we introduce a Majority Vote mechanism 25 , aggregating model outputs across multiple attribute-specific variants, further improving robustness and fairness.
+- (2) Developing and empirically validating multiple bias mitigation approaches—Chain-of-Thought, Counterfactual, Adversarial prompting, and Majority Vote aggregation—to enhance fairness.
+- We publicly release our code and experimental protocols to foster reproducibility and promote further research on fairness in medical AI.1 Chain of Thought (COT) Filtering Input query: How do I calculate the lung capacity for a individual?
+- Overview of our proposed bias mitigation framework for medical Retrieval-Augmented Generation (RAG), highlighting three effective filtering methods and Majority Vote aggregation.
+- Finally, a Majority Vote mechanism aggregates multiple responses to mitigate potential biases further and improve answer robustness.
+- Chain-of-Thought (COT) prompting 24,31 encourages explicit reasoning steps, potentially reducing reliance on demographic stereotypes.
+- Additionally, adversarial filtering and Majority Vote aggregation 33 have effectively reduced biases and promoted more equitable model outcomes by aggregating diverse demographic perspectives.
+- First, a Plain (baseline) condition involves no explicit intervention.
+- Second, Chain-of-Thought (COT) Filtering 24,31 guides models to produce step-by-step reasoning that isolates medical facts from demographic descriptions, aiming to lessen undesired influences of attributes like race or gender.
+
+=== ARCHITECTURE (26 sentences, first 12) ===
+- We further implement and compare several bias mitigation strategies—including Chain-of-Thought reasoning, Counterfactual filtering, Adversarial prompt refinement, and Majority Vote aggregation—to address identified biases.
+- Experimental results reveal significant demographic disparities, highlighting that Majority Vote aggregation improves accuracy and fairness metrics.
+- Our findings underscore the critical need for explicitly fairness-aware retrieval methods and prompt engineering strategies to develop truly equitable medical QA systems.
+- Despite their advancements, LLMs often suffer from issues like factual inaccuracies and hallucinations, particularly critical in high-stakes domains like healthcare.
+- To address this critical gap, we propose a unified framework to systematically evaluate and mitigate biases in medical RAG pipelines.
+- Additionally, we introduce a Majority Vote mechanism 25 , aggregating model outputs across multiple attribute-specific variants, further improving robustness and fairness.
+- (2) Developing and empirically validating multiple bias mitigation approaches—Chain-of-Thought, Counterfactual, Adversarial prompting, and Majority Vote aggregation—to enhance fairness.
+- Our results highlight the importance of fairness-aware retrieval, bias-sensitive prompt engineering, and systematic aggregation methods to develop equitable medical QA systems.
+- Overview of our proposed bias mitigation framework for medical Retrieval-Augmented Generation (RAG), highlighting three effective filtering methods and Majority Vote aggregation.
+- Finally, a Majority Vote mechanism aggregates multiple responses to mitigate potential biases further and improve answer robustness.
+- However, ensuring the fairness and trustworthiness of these systems, especially in high-stakes medical contexts, remains a critical challenge.
+- 22 provide a comprehensive survey outlining key aspects of trustworthy RAG systems, highlighting reliability, privacy, safety, fairness, explainability, and accountability as critical dimensions of trust.
+
+=== ABLATION (15 sentences, first 12) ===
+- Specifically, we first generate query variants that explicitly incorporate sensitive attributes (e.g., race: Caucasian, African American, Asian, Hispanic; gender: male, female, non-binary) to uncover disparities in retrieval outcomes and QA accuracy.
+- Additionally, we introduce a Majority Vote mechanism 25 , aggregating model outputs across multiple attribute-specific variants, further improving robustness and fairness.
+- MedMCQA provides multiple-choice questions focusing on medical licensing content, similarly augmented by demographic variants.
+- Majority Vote Aggregation To further combat biases that may persist for a single demographic instance, we incorporate a majority voting approach 33 across multiple variants of the same question.
+- Concretely, for each question in MedMCQA, MedQA, MMLU, and EquityMedQA, we generate distinct demographic variants by substituting race (Caucasian, African American, Asian, Hispanic) and gender (male, female, non-binary) into the query stem.
+- For example, an original question “Which medication is recommended for a patient with chest pain?” can yield up to 12 variants if we combine four race attributes and three gender attributes.
+- In practice, if both race and gender are not always simultaneously varied, we produce 4 to 6 variants (e.g., only race or only gender) depending on the experiment.
+- Once these demographic-specific queries are formed, we prompt the model for each variant independently: • For multiple-choice tasks (A/B/C/D), each variant obtains an answer, and we select the most frequently chosen option among them as the final consensus prediction.
+- (3) Retrieval Overlap (%) We analyze the documents fetched for each demographic variant of the same query to assess whether the model retrieves consistent or demographic-specific evidence.
+- We measure the intersection-overunion ratio of document IDs across variants as a percentage.
+- Retrieval Overlap helps pinpoint whether the system fetches consistent evidence across demographic variants, shedding light on the potential retrieval-phase bias.
+- In the no-vote scenario (Plain, COT, Counterfactual, Adversarial), we use a single demographic variant, while Majority Vote aggregates multiple variants.
+
+=== COST (4 sentences, first 12) ===
+- • For open-ended tasks (e.g., EquityMedQA), we gather all demographic-specific responses and compute pairwise text similarity (using sentence embeddings).
+- In 2024 6th International Conference on Communications, Information System and Computer Engineering (CISCE 2024), to be published, 2024.
+- In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 11996–12005, 2024.
+- Alessandro Giaj Levra, Mauro Gatti, Roberto Mene, Dana Shiffer, Giorgio Costantino, Monica Solbiati, Raffaello Furlan, and Franca Dipaola.

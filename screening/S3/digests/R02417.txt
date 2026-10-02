@@ -1,0 +1,97 @@
+=== FIRST PAGES (title, authors, abstract) ===
+SEMA-RAG: A Self-Evolving Multi-Agent Retrieval-Augmented
+                                                          Generation Framework for Medical Reasoning
+
+                                                                  Yongfeng Huang1 * Ruiying Chen2 * James Cheng1†
+                                                    1
+                                                        CSE, The Chinese University of Hong Kong 2 Wuhan University of Technology
+                                                             {yfhuang22,jcheng}@cse.cuhk.edu.hk 355227@whut.edu.cn
+
+
+
+                                                                   Abstract                         (RAG), which incorporates external authoritative
+                                                                                                    evidence to support the generation process, has
+
+
+
+
+arXiv:2605.17101v2 [cs.CL] 29 May 2026
+                                                 Retrieval-Augmented Generation (RAG) is            been widely adopted to mitigate these risks (Lewis
+                                                 widely employed to mitigate risks such as hallu-
+                                                                                                    et al., 2020).
+                                                 cinations and knowledge obsolescence in medi-
+                                                 cal question answering, yet its predominantly
+                                                                                                                          Average Best Baseline                   SEMA-RAG
+                                                 single-round, static retrieval paradigm mis-
+                                                 aligns with the multi-stage process of clinical           (%)
+
+                                                 reasoning. This compressed workflow induces
+                                                                                                         90             86.5
+                                                 two structural deficiencies: question-to-query                  84.3                  83.3                                         83.1
+                                                 translation often lacks clinically grounded se-         80                     77.0                                         78.3
+                                                 mantic interpretation, and retrieval lacks it-
+                                                                                                                                                        70.3
+                                                 erative sufficiency feedback, making it diffi-          70
+                                                                                                                                              64.5
+                                                 cult to form reliable evidence chains. We
+                                                 argue that both issues stem from a deeper               60                                                           56.3
+                                                 cause—overloading a single reasoning chain                                                                    50.8
+                                                 with heterogeneous tasks of interpret
+
+=== SECTION HEADINGS ===
+4     Experiments | Limitations | Method                    MedCPT | experiments, we keep the I-Agent and E-Agent | Method      Avg.   Acc.   Comp. | conclusion.
+
+=== BENCHMARK (31 sentences, first 12) ===
+- amination datasets (MMLU-Med (Hendrycks et al., Iteration terminates when st = 1, t = Tmax , or 2021), MedQA-US (Jin et al., 2020), MedMCQA stagnation occurs (i.e., Qt+1 = ∅).
+- Upon termina- (Pal et al., 2022)) and two biomedical research tion, we obtain the closed evidence set, record the QA datasets (PubMedQA* (Jin et al., 2019) and actual number of iterations T ≤ Tmax , and store BioASQ-Y/N (Tsatsaronis et al., 2015; Krithara the self-evolving trajectory: et al., 2023)).
+- Following MIRAGE’s fil- tering and preprocessing pipeline, we retain only 3.3 A-Agent as an Evidence Arbiter discrete biomedical classification questions, use A-Agent adjudicates evidence by organizing the PubMedQA* (with the original evidence context converged set C ∗ into a traceable evidence report removed), and apply question-only retrieval for all and generating a discrete answer from it.
+- I-Agent E-Agent A-Agent MedQA-US PubMedQA* 91 ✗ ✓ ✓ 85.47 54.20 90.10 89.95 89.87 ✓ ✗ ✓ 83.58 50.80 90 ✓ ✓ ✗ Accuracy (%) 86.49 53.60 ✓ ✓ ✓ 89.95 59.20 89 88.45 Table 2: Role-wise removal results of SEMA-RAG on 88 87.67 MedQA-US and PubMedQA* (deepseek-v3.1).
+- 87 86.57 SEMA-RAG (m = 3) 4.3.1 Resolving Ambiguous Queries with 86 1 2 3 5 7 9 I-Agent Max Iterations (Tmax ) Table 2 shows that removing the I-Agent con- sistently degrades performance, indicating that Figure 3: Impact of max iterations Tmax (fix m = 3) on question-to-query translation benefits from clini- MedQA-US (deepseek-v3.1).
+- tently performs best across both MedQA-US and Variant MedQA-US (%) hospital-acquired spectra and performs targeted follow-up retrieval, and the A-Agent consolidates SEMA-m1 (m = 1) 86.72 SEMA-m2 (m = 2) 89.00 the resulting evidence and maps it to the candidate SEMA-m3 (m = 3) 89.95 set, yielding the correct choice Staphylococcus au- reus (Option D).
+- Overall, the case shows how task Table 3: Effect of query breadth m (fix Tmax = 2) on decoupling with sufficiency-driven self-evolving MedQA-US (deepseek-v3.1).
+- retrieval helps form a more reliable evidence chain and prevents premature decisions under insufficient PubMedQA*.
+- Because SEMA-RAG Building on the depth analysis in Figure 3, we employs sufficiency-driven early stopping, we re- examine how the per-round query breadth m af- port per-question averages over the MedQA-US fects E-Agent’s exploration.
+- We therefore use Tmax = 2 and m = 3 as the default setting in subsequent Table 5: Efficiency comparison on MedQA-US experiments, balancing coverage and efficiency.
+- First, Comparison SEMA-RAG consistently improves decision qual- Table 4 shows a representative MedQA-US case ity over single-round baselines.
+- Methods MedQA-US Question 0024 Context: A 62-year-old patient has been hospitalized for a week due to a stroke.
+
+=== BASELINE (21 sentences, first 12) ===
+- cinations and knowledge obsolescence in medi- cal question answering, yet its predominantly Average Best Baseline SEMA-RAG single-round, static retrieval paradigm mis- aligns with the multi-stage process of clinical (%) reasoning.
+- clinical reasoning: clinicians often first interpret Across five benchmarks and five LLM back- patient narratives as searchable clinical questions, bones, SEMA-RAG improves the strongest then progressively gather and verify information baseline by +6.46 accuracy points on average, measured per backbone.
+- straints difficult to articulate explicitly (Soldaini et al., 2017); and (ii) the retrieval process lacks sentative baselines in terms of average accuracy on mechanisms for sufficiency assessment and feed- each benchmark when averaged over multiple un- back, hindering self-evolving iterative convergence derlying LLMs.
+- We selected three representative methods for All methods are evaluated in a zero-shot setting.
+- Other baselines ploys CoT (Wei et al., 2022), relying solely on follow their official settings.
+- Ablating any single agent leads to a evidence.
+- This suggests that expanding the query set (#) (#) (s) (%) (#) helps cover complementary evidence gaps in early CoT 1.0 0.0 2.5 77.53 713.7 MedRAG 1.0 1.0 3.2 77.14 2264.9 exploration, while additional branches beyond a i-MedRAG 3.0 9.0 8.8 74.78 21516.6 moderate breadth tend to introduce overlapping or SEMA-RAG 4.8 3.4 9.5 89.95 19488.4 low-yield retrievals.
+- First, Comparison SEMA-RAG consistently improves decision qual- Table 4 shows a representative MedQA-US case ity over single-round baselines.
+- baseline i-MedRAG, SEMA-RAG achieves a more In the Baseline block, MedRAG relies on a sin- favorable accuracy–efficiency trade-off, indicating gle round of static retrieval.
+- Staphylococcus aureus BASELINE : M ED RAG Retrieved Evidence: "Community-acquired pneumonia (CAP) is most frequently caused by Streptococcus pneumoniae..." ; "Stroke patients are at risk for aspiration pneumonia..." Analysis & Answer: The patient presents with typical signs of pneumonia.
+- Self-RAG: Learning QA benchmarks and five LLM backbones, SEMA- to Retrieve, Generate, and Critique through Self- RAG consistently outperforms strong baselines, Reflection.
+- improving the strongest baseline by an average of +6.46 accuracy points, while ablations verify the ne- Xiaolan Chen, Jiayang Xiang, Shanfu Lu, Yexin Liu, Mingguang He, and Danli Shi.
+
+=== ARCHITECTURE (20 sentences, first 12) ===
+- To this end, we propose SEMA-RAG, Figure 1: Benchmark-level accuracy averaged over five a Self-Evolving Multi-Agent RAG framework LLM backbones.
+- When question interpretation, • We propose SEMA-RAG, a multi-agent RAG evidence exploration, and answer adjudication are framework for medical question answering, tightly coupled, the cognitive load increases and the which models clinical reasoning processes via steps become interdependent, making it hard for the role division and collaboration.
+- For simplicity, we use the term "self-evolving" in the re- 2.2 Multi-Agent Roles and Abstraction mainder of the paper to refer to this intra-test-time We employ role-based division of labor, with three setting.
+- agents collaborating to complete the medical ques- To this end, we propose SEMA-RAG (Self- tion answering process: I-Agent handles question Evolving Multi-Agent RAG).
+- and role specialization, decomposing complex Three agents share the same underlying lan- clinical reasoning into three collaborative mod- guage model, differentiated solely by role-specific ules: Interpreter Agent (I-Agent) maps unstruc- prompts.
+- Without this step, queries often remain underspecified and 4.4 Further Analysis fail to surface implicit constraints, which increases the chance that retrieval drifts toward generic, 4.4.1 Synergy of the Multi-Agent Architecture symptom-level evidence rather than the decision- Table 2 shows that the full SEMA-RAG consis- critical clinical setting.
+- clear drop, suggesting that the gains do not come 4.6 Cost and Efficiency Analysis from one isolated module but from role-specialized collaboration that mirrors the staged clinical work- Table 5 compares methods in terms of both accu- flow: I-Agent anchors clinically grounded interpre- racy and inference cost.
+- Second, these gains comparing MedRAG and SEMA-RAG, where the come with a moderate overhead relative to single- decisive cue is the temporal constraint (hospital pass methods, as expected from multi-agent, multi- day 7), pointing to a hospital-acquired rather than round inference.
+- Prediction: D ✓ Table 4: A case of how SEMA-RAG helps deepseek-v3.1 find the correct answer on MedQA-US (Question 0024) by making the key clinical constraint explicit and retrieving decision-critical evidence, while MedRAG’s single-round retrieval leads to a misleading rationale.
+- with medical dual encoders and RAG pipelines, yet still follow a retrieve-once-then-answer pattern, 5.2 Agentic Collaboration in Medicine which often falls short on questions requiring multi- Multi-agent systems enhance complex-task solving hop evidence integration and clinically constrained through role specialization and coordination (Guo reasoning (Jiang et al., 2023; Trivedi et al., 2023).
+- However, with- multi-role clinical collaboration improves diagno- out explicit clinical intent and constraints model- sis and decision quality.
+- ing, iterations may devolve into shallow rewrites, However, prior healthcare multi-agent work largely centers on deliberation under the assump- higher than single-round methods.
+
+=== ABLATION (8 sentences, first 12) ===
+- To unpack the source of these gains, we next gain comes from a self-evolving, sufficiency-driven present a core component analysis.
+- Without E-Agent, the system loses explicit suffi- 4.3 Core Component Analysis ciency feedback and is more prone to stop with In this section, we quantitatively evaluate the con- partially covered evidence, leaving key constraints tributions of the three roles in SEMA-RAG via unresolved.
+- Specifically, we com- To configure this loop, we vary the maximum pare the full framework with three variants: (i) exploration depth Tmax with m = 3.
+- Figure 3 sug- w/o I-Agent, which removes the question inter- gests that most of the benefit is captured within pretation module and directly uses the raw ques- two rounds, with performance peaking around tion as the initial retrieval query; (ii) w/o E-Agent, Tmax ∈ {2, 3}; beyond that, deeper exploration which removes the self-evolving retrieval mecha- saturates and can introduce noise.
+- tently performs best across both MedQA-US and Variant MedQA-US (%) hospital-acquired spectra and performs targeted follow-up retrieval, and the A-Agent consolidates SEMA-m1 (m = 1) 86.72 SEMA-m2 (m = 2) 89.00 the resulting evidence and maps it to the candidate SEMA-m3 (m = 3) 89.95 set, yielding the correct choice Staphylococcus au- reus (Option D).
+- Ablating any single agent leads to a evidence.
+- improving the strongest baseline by an average of +6.46 accuracy points, while ablations verify the ne- Xiaolan Chen, Jiayang Xiang, Shanfu Lu, Yexin Liu, Mingguang He, and Danli Shi.
+- - Merge obvious synonyms, near-duplicates, or simple morphological variants into one canonical medical expression when possible.
+
+=== COST (5 sentences, first 12) ===
+- Here, I-Agent does not merely rephrase the input medical Linearize(·) is a parameter-free function without ques

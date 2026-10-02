@@ -1,0 +1,112 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ArgMed-Agents: Explainable Clinical Decision Reasoning
+with LLM Disscusion via Argumentation Schemes
+Shengxin Hong, Liang Xiao, Xin Zhang, Jianxia Chen,
+
+arXiv:2403.06294v3 [cs.AI] 28 Dec 2024
+
+Hubei University of Technology, Wuhan, China
+lx@mail.hbut.edu.cn
+
+Abstract—There are two main barriers to using large language
+models (LLMs) in clinical reasoning. Firstly, while LLMs exhibit
+significant promise in Natural Language Processing (NLP) tasks,
+their performance in complex reasoning and planning falls short
+of expectations. Secondly, LLMs use uninterpretable methods to
+make clinical decisions that are fundamentally different from
+the clinician’s cognitive processes. This leads to user distrust. In
+this paper, we present a multi-agent framework called ArgMedAgents, which aims to enable LLM-based agents to make explainable clinical decision reasoning through interaction. ArgMedAgents performs self-argumentation iterations via Argumentation
+Scheme for Clinical Discussion (a reasoning mechanism for
+modeling cognitive processes in clinical reasoning), and then
+constructs the argumentation process as a directed graph representing conflicting relationships. Ultimately, use symbolic solver
+to identify a series of rational and coherent arguments to support
+decision. We construct a formal model of ArgMed-Agents and
+present conjectures for theoretical guarantees. ArgMed-Agents
+enables LLMs to mimic the process of clinical argumentative
+reasoning by generating explanations of reasoning in a selfdirected manner. The setup experiments show that ArgMedAgents not only improves accuracy in complex clinical decision
+reasoning problems compared to other prompt methods, but
+more importantly, it provides users with decision explanations
+that increase their confidence.
+Index Terms—Clinical Decision Support, Large Language
+Model, Multi-Agent System, Explainable AI
+
+I. I NTRODUCTION
+Large Language Models (LLMs) [1] have received a lot
+of attention for their human-like performance in a variety of
+domains. In the medical field especially, preliminary studies
+have shown that LLMs can be used as clinical assistants for
+tasks such as writing clinical texts [2], providing biomedical
+knowledge [3] and drafting responses to patients’ questions
+[4]. However, the following barriers to building an LLMbased clinical decision-making system still exist: (i) LLMs
+still struggle to provide secure, stable answers when faced
+with highly complex clinical reasoning tasks [5]. (ii) There is
+a perception that LLMs use unexplainable methods to arrive
+at clinical decisions (known as black boxes), which may have
+led to user distrust [6].
+To address these barriers, exploring the capabilities of LLMs
+in argumentative reasoning is a promising direction. Argumentation is a means of conveying a compelling point of view
+that can increase user acceptance of a position. Its considered
+a fundamental requirement for building Human-Centric AI
+[7]. As computational argumentation has become a growing
+area of research in Natural Language Processing (NLP) [8],
+
+researchers have begun to apply argumentation to a wide
+range of clinical reasoning applications, including analysis of
+clinical discussions [9], clinical decision making [10]–[12],
+address clinical conflicting [13]. In the recent past, some work
+has assessed the ability of LLMs in argumentation reasoning
+[14], [15] or non-monotonic reasoning [16]. Although LLMs
+show some potential for computational argumentation, more
+results show that LLMs
+
+=== SECTION HEADINGS ===
+Abstract—There are two main barriers to using large language | results show that LLMs perform poorly in logical reasoning | method. | abstract arguments A, and a binary attack relation R. Given an | Discussion (ASCD). The concept of Argumentation Scheme | conclusion (c) substantiated by these premises, and variables | Conclusion: Decision D should be considered | Framework | Conclusion: Paroxetine should be considered | Conclusion: Considering the patient's symptoms and the potential side | Conclusion: Trazodone should be considered | framework will be very large (containing erroneous arguments | Method | methods on MedQA and PubMedQA datasets. | data indicates that in 63% of cases where ArgMed-Agents | approach struggles to formalize iterative results effectively to | limitations. We suggest the following future directions for | dataset for biomedical research question answering,” 2019.
+
+=== BENCHMARK (13 sentences, first 12) ===
+- We conducted experiments on two datasets, including MedQA [24] and PubMedQA [25].
+- 2: An example from the MedQA USMLE dataset, with the entire process of ArgMed-Agents reasoning about the clinical problem.
+- Next, we use an example from MedQA to illustrate how Definition 4 is applied in ArgMed-Agents.
+- Each agent is configured with specific parameters: the temperature is set to 0.0, as well as a dialogue limit of 8 and the maximum number of decisions allowed for ArgMedAgents to generate limit of 4 (because the MedQA dataset is multiple choice with only four options), which is to prevent the agents from getting into loops with each other.
+- Datasets The following two datasets were used to assess the accuracy and explainability of ArgMed-Agents clinical reasoning: MedQA [24]:Answering multiple-choice questions derived from the United States Medical License Exams (USMLE).
+- • PubMedQA [25]: A biomedical question and answer (QA) dataset collected from PubMed abstracts.
+- The task • Model GPT-3.5-turbo GPT-4 Method MedQA PubMedQA Direct 52.7 68.4 CoT 48.0 71.5 ArgMed-Agents 62.1 78.3 Direct 67.8 72.9 CoT 71.4 77.2 ArgMed-Agents 83.3 81.6 TABLE I: Results of the accuracy of various clinical reasoning methods on MedQA and PubMedQA datasets.
+- of PubMedQA is to answer yes/no/maybe research questions using the corresponding abstracts (e.g., Do preoperative statins reduce atrial fibrillation after coronary artery bypass graft surgery).
+- It is pertinent to highlight that while datasets such as MedQA and PubMedQA contained biomedical general knowledge quiz-type questions, we intentionally excluded this subset during the example selection process.
+- Table I presents the accuracy outcomes for MedQA and PubMedQA, contrasting ArgMed-Agents with various baselines under direct generation and Chain of Thought (CoT) configurations.
+- Direct 0.53 CoT 0.59 ArgMed-Agents 0.87 Direct 0.68 CoT 0.73 ArgMed-Agents 0.91 Knowledge-based CDSS 0.95 TABLE II: Predict accuracy (Pre.) with reasoning record of different models and methods in 100 MedQA examples.
+- We documented the input (i.e., questions) and reasoning process for 100 examples in MedQA (e.g., COT’s chain of reasoning, RDF inference nodes in knowledge-based CDSS and the complete dialogue between ArgMed-Agents and the corresponding argumentation framework).
+
+=== BASELINE (18 sentences, first 12) ===
+- To better align with real-world application scenarios, our study focused on a zero-shot setting.
+- The results show that ArgMed-Agents achieves better performance in both accuracy and explainability compared to direct generation and Chain of Thought (CoT).
+- Settings We implemented different types of agents in ArgMedAgents using the APIs GPT-3.5-turbo and GPT-4 provided by OpenAI [1], and according to our setup, the LLM Agents are implemented with the same LLM and different few-shot prompts.
+- The task • Model GPT-3.5-turbo GPT-4 Method MedQA PubMedQA Direct 52.7 68.4 CoT 48.0 71.5 ArgMed-Agents 62.1 78.3 Direct 67.8 72.9 CoT 71.4 77.2 ArgMed-Agents 83.3 81.6 TABLE I: Results of the accuracy of various clinical reasoning methods on MedQA and PubMedQA datasets.
+- To establish a baseline for comparison, we employed GPT direct generation alongside Chain of Thought (CoT) as outlined in [31].
+- Table I presents the accuracy outcomes for MedQA and PubMedQA, contrasting ArgMed-Agents with various baselines under direct generation and Chain of Thought (CoT) configurations.
+- Notably, evaluations employing GPT-3.5-turbo and GPT-4 models revealed that our proposed ArgMed-Agents notably enhanced accuracy in clinical decision reasoning tasks compared to CoT and other baselines.
+- Intriguingly, through multiple experiment repetitions, we observed instances where integrating CoT resulted in an unexpected decline in performance.
+- This phenomenon might stem from the propensity of LLMs to experience hallucinatory behaviors, exacerbated by CoT’s potential to perpetuate such hallucinations indefinitely.
+- Direct 0.53 CoT 0.59 ArgMed-Agents 0.87 Direct 0.68 CoT 0.73 ArgMed-Agents 0.91 Knowledge-based CDSS 0.95 TABLE II: Predict accuracy (Pre.) with reasoning record of different models and methods in 100 MedQA examples.
+- With this, our experimental setup is as follows: We set the direct generation explanation and COT as the baseline and the knowledge-based CDSS as the benchmark of what we expect explainability of ArgMed-Agents to be close to.
+- We documented the input (i.e., questions) and reasoning process for 100 examples in MedQA (e.g., COT’s chain of reasoning, RDF inference nodes in knowledge-based CDSS and the complete dialogue between ArgMed-Agents and the corresponding argumentation framework).
+
+=== ARCHITECTURE (34 sentences, first 12) ===
+- In this paper, we present a multi-agent framework called ArgMedAgents, which aims to enable LLM-based agents to make explainable clinical decision reasoning through interaction.
+- ArgMedAgents performs self-argumentation iterations via Argumentation Scheme for Clinical Discussion (a reasoning mechanism for modeling cognitive processes in clinical reasoning), and then constructs the argumentation process as a directed graph representing conflicting relationships.
+- Index Terms—Clinical Decision Support, Large Language Model, Multi-Agent System, Explainable AI I.
+- As computational argumentation has become a growing area of research in Natural Language Processing (NLP) [8], researchers have begun to apply argumentation to a wide range of clinical reasoning applications, including analysis of clinical discussions [9], clinical decision making [10]–[12], address clinical conflicting [13].
+- symbolic solvers, APIs, retrieval tools, etc.) [20], [21], multiagent interactions [22] and novel algorithmic frameworks [23].
+- Motivated by these concepts, we present ArgMed-Agents, a multi-agent framework designed for explainable clinical decision reasoning.
+- We formalised the cognitive process of clinical discussion using an argumentation scheme for clinical discussion (ASCD) as a prompt strategy for interactive reasoning by LLM agents.
+- In summary, we take following contribution: • We present a novel multi-LLM agent framework called ArgMed-Agents for complex clinical reasoning tasks.
+- Arguments are presented through LLM simulations of clinical discussions and reasoning results are solved through formal computational models, which avoids the cumulative errors of LLM logical reasoning and improves the safety of clinical reasoning.
+- Argumentation Scheme for Clinical Discussion Our approach utilises the notion of computational argumentation for to support reasoning.
+- In this section, we provide a summary of these endeavors, focusing on Argumentation Schemes for Clinical Discussion (ASCD).
+- A pivotal aspect of the argumentation scheme is the delineation of Critical Questions (CQs) pertinent to AS.
+
+=== ABLATION (1 sentences, first 12) ===
+- Our approach enhances LLMs to be able to perform explainable clinical decision reasoning without the need for expert involvement in knowledge encoding.
+
+=== COST (2 sentences, first 12) ===
+- This CDSS consist of computer-interpretable guidelines in the form of Resource Description Framework (RDF) [34] and the corresponding inference engine.
+- Guida, “Analysis of clinical discussions based on argumentation schemes,” Procedia Computer Science, vol.

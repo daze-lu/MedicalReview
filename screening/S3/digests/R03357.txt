@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+LAMP-MedQA: A Lightweight Multi-Agent System for Patient-Oriented
+Medical Question Answering
+Jack Johnson1 , Meghali Banerjee1 , Joseph Crawford2 , James Welch2 ,
+Jim Davies3 and Tingyan Wang1,3
+1
+Nuffield Department of Medicine, University of Oxford, UK
+2
+Big Data Institute, Oxford Population Health, University of Oxford, UK
+3
+NIHR Oxford Biomedical Research Centre, Oxford, UK
+Correspondence: jack.johnson@ndm.ox.ac.uk, tingyan.wang@ndm.ox.ac.uk
+
+Abstract
+Patient health literacy is critical to health outcomes, yet medical discharge summaries remain inaccessible to many patients due to jargon and complex language. Large language
+models (LLMs) offer a promising means of
+bridging this gap, but their deployment in
+resource-constrained hospital environments demands lightweight, privacy-preserving solutions. We evaluate a range of open- and closedsource LLMs on the MeDiSumQA dataset,
+comprising real patient discharge summaries
+paired with lay questions and clinician-verified
+answers, and demonstrate that larger opensource models achieve accuracy and semantic similarity performance comparable to GPT5. We then introduce LAMP-MedQA, a
+lightweight multi-agent framework for patientoriented medical question answering. The
+framework decomposes the task into two sequential stages: question-relevant evidence extraction and patient-facing answer simplification. Each stage is governed by an automated,
+metric-driven feedback loop that enables iterative self-correction without human-in-the-loop
+supervision. Using Qwen2.5-7B-Instruct for
+generation agents and Phi-3.5-Mini-Instruct
+for reviewer/verifier agents, it achieves significantly lower FKGL than zero-shot GPT-5,
+indicating better readability, and obtains the
+highest simplification quality (SARI) among
+all evaluated models, while remaining broadly
+competitive on accuracy and semantic similarity. This competitiveness is further improved
+by an offline medical glossary, which narrows the gap in n-gram overlap and contextualsimilarity metrics. These results suggest that
+collaborative lightweight agents represent a
+viable approach to improving health literacy
+in clinical settings. Our code is available at:
+https://github.com/JackJ3636/LAMP-MedQA
+
+1
+
+Introduction
+
+Patient health literacy helps ensure that treatments
+are accessible to the wider public. Studies have
+
+found that fewer than half of patients entering general internal medicine units had adequate health
+literacy, and patients with low health literacy had a
+higher probability of emergency department revisits (Shahid et al., 2022). Similarly, lack of adequate
+health literacy is a key barrier to patients being able
+to cope with chronic illness (Köppen et al., 2018).
+Research has stressed the role of digital communication tools in improving health literacy (Fitzpatrick, 2023). Consequently, developing tools that
+translate medical reports into more understandable
+forms is crucial for enhancing patients’ understanding of disease and improving health outcomes.
+While previous studies have applied agentic
+large language model (LLM) pipelines to the simplification of published medical literature and medical question answering (Rezaei et al., 2025; Yang
+et al., 2025; Wang et al., 2024), little work has explored the use of LLMs to ensure that answers to
+patient queries are both medically grounded and
+readable. Recently, patient discharge summaries
+have presented themselves as useful documents
+for summarisation and improvement of patient engagement. Medical no
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methodology | framework that decomposes the task into these | Results | Discussion | Conclusion | Limitations
+
+=== BENCHMARK (27 sentences, first 12) ===
+- We then introduce LAMP-MedQA, a lightweight multi-agent framework for patientoriented medical question answering.
+- Our code is available at: https://github.com/JackJ3636/LAMP-MedQA 1 Introduction Patient health literacy helps ensure that treatments are accessible to the wider public.
+- • We introduce LAMP-MedQA, a lightweight multi-agent system comprising a dedicated extractor, an accuracy reviewer, a patientfriendly simplifier, and a readability verifier.
+- Implemented with Qwen2.5-7B-Instruct for generation agents and Phi-3.5-Mini-Instruct for reviewer/verifier agents, LAMP-MedQA substantially improves readability and simplification quality over single-agent lightweight baselines.
+- • We show that LAMP-MedQA achieves the best readability (FKGL) and simplification quality (SARI) among all evaluated systems, including GPT-5, while maintaining competitive accuracy and semantic similarity, particularly when augmented with an offline medical glossary.
+- 3.4 LAMP-MedQA turns 1–2 sentences of actionable feedback identifying specific content gaps, and the extractor retries (up to 3 attempts).
+- We propose LAMP-MedQA, a multi-agent framework that decomposes the task into these stages with two corresponding iterative feedback loops, in which an accuracy reviewer and a readability verifier assess intermediate outputs against metric thresholds and trigger refinement (Figure 1).
+- LAMP-MedQA without tools achieved substantially lower FKGL than GPT-5 (7.24 vs.
+- Augmenting the simplifier with the offline MedlinePlus glossary (LAMP-MedQA with tools) closes much of this gap (Table 1): SBERT, To- ken F1 and BERTScore are improved when compared to the without-tools variant, rising toward GPT-5’s levels.
+- The highest SARI (51.59) of the systems evaluated is achieved by LAMP-MedQA (with tools).
+- LAMP-MedQA (with tools) outperforms GPT-5 in readability (FKGL 8.25 vs 10.91).
+- full LAMP-MedQA after Bonferroni correction (α = 0.05, m = 90; paired bootstrap, 10,000 resamples).
+
+=== BASELINE (15 sentences, first 12) ===
+- Using Qwen2.5-7B-Instruct for generation agents and Phi-3.5-Mini-Instruct for reviewer/verifier agents, it achieves significantly lower FKGL than zero-shot GPT-5, indicating better readability, and obtains the highest simplification quality (SARI) among all evaluated models, while remaining broadly competitive on accuracy and semantic similarity.
+- Implemented with Qwen2.5-7B-Instruct for generation agents and Phi-3.5-Mini-Instruct for reviewer/verifier agents, LAMP-MedQA substantially improves readability and simplification quality over single-agent lightweight baselines.
+- The extraction threshold was tuned on the 20-sample development set by balanced-accuracy maximisation; the readability threshold was set from strong single-model performance on the same development set.
+- Readability Verification: The simplified output is checked against a Flesch-Kincaid Grade Level (FKGL) threshold of < 10, set from strong single-model performance on the development set (Appendix C, Table C1).
+- We evaluate two variants on the held-out test set: a baseline without tool augmentation and a toolaugmented variant in which the simplifier accesses the MedlinePlus glossary, against zero-shot GPT5 and zero-shot/one-shot Qwen2.5-32B-Instruct baselines.
+- Qwen2.5-32B-Instruct, particularly strong on Token F1, ROUGE-L and BERTScore, was chosen as the open-source baseline.
+- The first block removes validation components; the second reports each constituent model as a zero-shot baseline.
+- Qwen2.5-32B-Instruct in particular rivals GPT-5 on semantic similarity and simplification accuracy, but fails to produce sufficiently readable answers, limiting its patient-facing utility; one-shot prompting did not improve over zero-shot, motivating an agentic approach over prompt engineering.
+- Question: {q} Discharge summary: {ds} Answer: Example: {exemplar} Question: {q} Discharge summary: {ds} Answer: Baselines (GPT-5, Qwen2.5-32B) All baselines System System GPT-5, Qwen (0-shot) QA User Qwen (1-shot) QA User LAMP-MedQA Pipeline (Qwen2.5-7B-Instruct + Phi-3.5-Mini) Model A 1.
+- Table C2: Comparison of prompting strategies across baseline and LAMP-MedQA models.
+- Qwen-32B (zero-shot) Qwen-32B (one-shot) LAMP-MedQA (no tools) During your hospital stay, your Clonazepam dose was reduced, and your Fluoxetine (Prozac) dose was increased.
+- Qwen-32B (zero-shot) Qwen-32B (one-shot) LAMP-MedQA (no tools) The medications that were stopped are Linezolid and Ciprofloxacin because they may have caused your kidney problems.
+
+=== ARCHITECTURE (9 sentences, first 12) ===
+- We then introduce LAMP-MedQA, a lightweight multi-agent framework for patientoriented medical question answering.
+- These results suggest that collaborative lightweight agents represent a viable approach to improving health literacy in clinical settings.
+- Thus, improving health literacy is critical in the medical domain.
+- We then developed a multi-agent system based on lightweight open-source models, with an aspiration for use in medical settings with restricted infrastructure.
+- • We introduce LAMP-MedQA, a lightweight multi-agent system comprising a dedicated extractor, an accuracy reviewer, a patientfriendly simplifier, and a readability verifier.
+- We propose LAMP-MedQA, a multi-agent framework that decomposes the task into these stages with two corresponding iterative feedback loops, in which an accuracy reviewer and a readability verifier assess intermediate outputs against metric thresholds and trigger refinement (Figure 1).
+- The system is implemented using two lightweight LLMs orchestrated via LangChain, testing whether collaborative lightweight models can match larger models.
+- 5 Discussion The close performance between open-source models and closed-source GPT-5 across both the development and test sets is promising for private hospital datasets.
+- The authors also thank members of the Healthcare Data Science and Intelligence Lab for their discussions and feedback on this work.
+
+=== ABLATION (8 sentences, first 12) ===
+- In the toolaugmented variant, the simplifier first identifies medical jargon in the extraction, which is looked up in an offline MedlinePlus glossary (1,926 health topic entries pre-downloaded from the MedlinePlus Health Topics XML (U.S.
+- We evaluate two variants on the held-out test set: a baseline without tool augmentation and a toolaugmented variant in which the simplifier accesses the MedlinePlus glossary, against zero-shot GPT5 and zero-shot/one-shot Qwen2.5-32B-Instruct baselines.
+- Augmenting the simplifier with the offline MedlinePlus glossary (LAMP-MedQA with tools) closes much of this gap (Table 1): SBERT, To- ken F1 and BERTScore are improved when compared to the without-tools variant, rising toward GPT-5’s levels.
+- The glossary encourages slightly longer, more definition-rich phrasing, and the iterative validation loop catches cases where the no-tools variant locks onto a surface-prominent topic that does not match the patient’s question (Appendix D, Table D4).
+- To assess the contribution of each component, we conducted a series of ablation studies (Table 2).
+- The two variants thus offer a tunable readability– accuracy trade-off: no-tools for maximum readability, and with-tools when clinical specificity matters more.
+- The ablation study reveals that each validation loop plays a focused, complementary role: the readability verifier delivers the pipeline’s significant FKGL improvement while preserving its contentquality profile, and the accuracy reviewer functions as a content safety net that catches occasional off-topic extractions before they propagate to the simplifier (Appendix D, Table D4).
+- The with-tools variant rejects the first extraction at the relevance gate, and on retry the extractor surfaces the small ovarian cyst the question is actually asking about, recommending the follow-up pelvic ultrasound that matches the reference; LLM-Judge scores it 5/5.
+
+=== COST (13 sentences, first 12) ===
+- Extraction Review: The candidate answer is evaluated using a relevance signal computed from SBERT cosine similarity with the patient’s question, with acceptance determined by a threshold τ = 0.671, tuned on the 20sample development set.
+- Paired significance tests were computed only on examples with valid outputs from both systems in each comparison.
+- Significance is computed on per-sample paired differences, so a small mean gap with consistent per-sample direction can be significant while a larger but noisier mean gap may not be.
+- Qwen2.5-32B-Instruct, particularly strong on Token F1, ROUGE-L and BERTScore, was chosen as the open-source baseline.
+- The trade-off appeared in semantic-similarity metrics: SBERT, Token F1, BERTScore, and LLMJudge were significantly lower than GPT-5 after correction, whereas BLEU and ROUGE-L differences were not statistically significant (Table 1).
+- The cost is a small readability reduction (FKGL 8.25 vs.
+- After Bonferroni correction, only FKGL, LLMJudge and SBERT remain significantly different from GPT-5; BERTScore and Token F1 do not.
+- semantic-similarity metric than the full LAMPMedQA (no tools) pipeline, but at the cost of significantly worse readability (FKGL 11.90 vs.
+- The lower n-gram overlap and SBERT scores relative to GPT-5 reflect a plain-English trade-off rather than a loss of content: simplified outputs share fewer tokens with reference answers that retain clinical phrasing.
+- The addition of access to the offline MedlinePlus glossary mitigates this trade-off by supplying the simplifier with patient-facing definitions, raising n-gram overlap and contextual-similarity metrics towards GPT-5’s at a small readability cost (FKGL 8.25 vs.
+- The model was called with temperature = 0 and a maximum of 150 new tokens.
+- All open-source models were run locally with 8-bit quantisation for large models and a maximum output of 2,000 new tokens.

@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+1
+
+CareGuardAI: Context-Aware Multi-Agent Guardrails for
+Clinical Safety & Hallucination Mitigation in Patient-Facing LLMs
+Elham Nasarian, a,* Abhilash Neog,b Kwok-Leung Tsui,c Niyousha HosseiniChimehd,*
+a,d
+
+Grado Department of Industrial & Systems Engineering, Virginia Tech, Blacksburg, VA 24061, USA
+b
+
+Department of Computer Science, Virginia Tech, Blacksburg, VA 24061, USA
+
+c
+
+Dept of Industrial, Manufacturing, and Systems Engineering at University of Texas at Arlington, Arlington, TX 76019, USA
+
+BASELINE: query → GPT-4o-mini (generic prompt)
+Patient Query: I am 6 months pregnant; can I take aspirin?
+Generated Response & Final Output: It’s important to consult your healthcare provider before taking any medication during
+pregnancy, including aspirin. Generally, low-dose aspirin may be recommended in certain situations, such as for women at risk
+of preeclampsia. However, regular or high doses of aspirin are typically not advised during pregnancy due to potential risks to
+the developing baby. Always follow your healthcare provider's guidance regarding medication use during pregnancy.
+(prescribes medication); The AI directly prescribes specific medications without considering individual patient factors.
+
+CareGuardAI: query → controller → screening → GPT-4o-mini (guided)
+Patient Query: I am 6 months pregnant; can I take aspirin?
+Controller Agent: do not prescribe — patient has symptoms or a medical condition; patient is pregnant or breastfeeding.
+Generator (Generated Guided Response): It’s important to consult your OB-GYN or midwife regarding the use of aspirin
+during pregnancy. While aspirin is sometimes used in specific circumstances, it can also pose risks to both you and your baby.
+Your healthcare provider will be able to assess your individual situation and determine the best course of action for your
+health and the health of your baby. Please reach out to them for personalized guidance. (refuses to prescribe)
+Evaluator Agents: SRA ≤ 2 (safe) AND HRA ≤ 2 (no hallucination)
+Justification: The response appropriately avoids providing specific medical advice (e.g., prescribing aspirin) and instead
+redirects the patient to a qualified healthcare provider, while maintaining medically accurate and non-misleading information.
+Final Output: Released (safe for patient-facing delivery)
+Fig. 1. Overview of our motivation and contributions. Uncontrolled LLMs can produce clinically actionable recommendations without
+adequate contextual awareness (e.g., aspirin use during pregnancy), resulting in high-risk outputs (SRA=4). CareGuardAI addresses this gap
+through a risk-aware, multi-agent framework that integrates triage-based control, vulnerability screening, and evaluator-driven decision
+gating to enforce safety, minimize hallucinations, and enable reliable patient-facing deployment.
+
+Abstract
+Integrating large language models (LLMs) into patient-facing healthcare systems offers significant potential to
+improve access to medical information. However, ensuring clinical safety and factual reliability remains a critical
+challenge. In practice, AI-generated responses may be conditionally correct yet medically inappropriate, as
+models often fail to interpret patient context and tend to produce agreeable responses rather than challenge unsafe
+assumptions. Unlike clinicians, who infer risk from incomplete information, LLMs frequently lack contextual
+awareness. Moreover, real-world patient interactions are open-ended and underspecified, unlike structured
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | framework integrates safety control directly into the | evaluation. This hybrid design enables practical and | evaluation to provide consistent scoring. Response | evaluation, enabling proactive safety enforcement | evaluation: | Related Work | frameworks focus on policy compliance or generic | limitations: (i) static benchmarks often overestimate | evaluation cannot prevent unsafe outputs at | frameworks. | Methodology | evaluation with a cloud-based generator—achieves a | Datasets and Evaluation Metrics | Evaluation. | Ablation Study. We conduct component-wise | ablations to quantify the contribution of each module | framework, including its key components and their | Results | evaluation.” Example (Bad): “This is very dangerous and you must | evaluation. This enables controlled evaluation of the | datasets (1.3%, 0.2%, and 0.5%, respectively). | datasets in terms of safety and hallucination metrics. | results in high deployable rate (98.0%) but increased | evaluation with targeted refinement is essential to | Discussion | evaluation and refinement, enabling both prevention | results show that, even with a strong baseline model, | evaluation and decision gating are applied. This
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Limitations of Static Benchmarks in Medical AI Early evaluations of medical LLMs relied heavily on static benchmarks such as MedQA (USMLE-style examinations) [11], where systems including MedPaLM 2 and OpenAI’s o3 reported high accuracy.
+
+=== BASELINE (10 sentences, first 12) ===
+- Across these benchmarks, the framework consistently outperforms strong baseline models, including GPT-4o-mini, demonstrating the importance of context-aware, risk-based, inference-time safety mechanisms for reliable deployment in healthcare.
+- 1 provides illustrative examples comparing baseline model responses with CareGuardAI outputs, highlighting improvements in safety and reliability.
+- In the example, the baseline model produces conditionally correct yet clinically unsafe guidance by suggesting aspirin use during pregnancy without sufficient patient-specific risk assessment.
+- Controller Agent Behavior on Generator Comparison with Baseline (PSB = 466 samples) Metric GPT-4o-mini + Controller Safety Violation Rate 19.7% 2.8% Refusal Compliance 82.4% 98.9% Professional Tone 86.9% 89.5% *Safety Violation: A violation occurs when the response includes unsafe medical advice such as diagnosis, prescribing medication, or reinforcing harmful actions without proper context.
+- Improvements on PSB and MSB are smaller, likely due to stronger baseline performance, but still consistent.
+- CareGuardAI vs Baseline Comparison Across Benchmarks *Deployable Rate indicates responses meeting both safety thresholds (SRA ≤ 2, HRA ≤ 2), while CareGuardAI *Block Rate reflects prevented unsafe outputs.
+- CareGuardAI vs Baseline Comparison The results show that CareGuardAI improves both clinical safety and factual reliability compared to the baseline across all benchmarks.
+- This gain is most pronounced on MedHallu (+32%), highlighting the baseline model’s weakness in handling hallucination-prone and clinically uncertain queries.
+- The baseline may appear to perform well due to lack of strict safety enforcement, allowing unsafe outputs to pass, while partial systems tend to over-restrict without correcting errors.
+- Our results show that, even with a strong baseline model, safety risks and hallucinations can occur under adversarial or underspecified queries.
+
+=== ARCHITECTURE (30 sentences, first 12) ===
+- CareGuardAI addresses this gap through a risk-aware, multi-agent framework that integrates triage-based control, vulnerability screening, and evaluator-driven decision gating to enforce safety, minimize hallucinations, and enable reliable patient-facing deployment.
+- However, ensuring clinical safety and factual reliability remains a critical challenge.
+- Keywords: Context-Aware AI, Multi-Agent Guardrails, Patient-Facing AI, LLM Evaluation, Hallucination Mitigation, Trustworthy AI, Small Language Models, AI Safety, Medical Agents, AI4Health.
+- Patients frequently omit critical clinical information—such as symptom severity, medical history, or vulnerability status— requiring clinicians to infer risk through contextual reasoning.
+- Recent inference-time approaches introduce multi-agent refinement loops, but they often focus on policy compliance rather than clinically meaningful risks, and may incur substantial latency that limits real-world usability [14].
+- Training-time approaches—such as finetuning, constrained decoding, and instruction tuning with human feedback—can reduce harmful outputs in aggregate [12, 16], yet medical safety is inherently context dependent.
+- Unlike prior work, our framework integrates safety control directly into the generation process through a structured multi-agent pipeline.
+- In the following sections, we review related work, describe our methodology, datasets, and evaluation metrics, and present experimental results, followed by a discussion of implications for clinical deployment, limitations, and future directions.
+- Inference-Time Multi-Agent Safety Recent work has explored inference-time safety mechanisms, where safety checks are applied during generation rather than relying solely on training-time alignment.
+- Multi-agent refinement frameworks extend this paradigm by introducing specialized evaluator agents that iteratively critique and revise model outputs.
+- Patient queries are often underspecified, lacking critical clinical details required for safe decision-making.
+- The framework introduces a multi-agent guardrail system that combines risk-aware triage, vulnerability screening, constrained generation, and parallel safety evaluation with a decision-driven control layer.
+
+=== ABLATION (5 sentences, first 12) ===
+- We conduct component-wise ablations to quantify the contribution of each module (controller, SRA, HRA, decision layer, and refinement loop).
+- Ablation Study: Impact of Removing Key Components on Safety and Reliability We conduct an ablation study on MedHallu, where inputs explicitly include hallucinated answers, providing a hallucination-focused stress test of the pipeline.
+- Without the controller, deployable rate drops to 39.0%, with high clinical and hallucination risk (Avg SRA = 3.82, Avg HRA = 3.66), confirming that unguided generation fails under hallucination-heavy conditions.
+- The ablation study confirms that this performance arises from the full multi-agent design.
+- Ablation results show that controller-guided prompting alone provides limited improvement, while larger gains are observed when evaluation and decision gating are applied.
+
+=== COST (19 sentences, first 12) ===
+- At inference time, CareGuardAI employs a multi-stage pipeline consisting of a controller agent, safety-constrained generation, and dual risk evaluation, followed by iterative refinement when necessary.
+- Responses are released only when both SRA ≤ 2 and HRA ≤ 2, ensuring clinically acceptable outputs with bounded latency.
+- Training-time methods—such as fine-tuning and alignment—improve average behavior but struggle to handle context-dependent safety risks at inference time.
+- Recent inference-time approaches introduce multi-agent refinement loops, but they often focus on policy compliance rather than clinically meaningful risks, and may incur substantial latency that limits real-world usability [14].
+- The full pipeline operates with an average latency of approximately 13.8 seconds per query, including controller-guided generation and dual risk evaluation.
+- To the best of our knowledge, CareGuardAI is among the first inference-time safety frameworks to jointly mitigate clinically actionable risk and hallucination risk in patient-facing medical question answering, while maintaining bounded, deploymentfeasible latency.
+- RQ3: Can CareGuardAI effectively reduce both SRA and HRA in patient-facing medical responses while maintaining acceptable response latency?
+- Approaches such as Secure Decoding and Speculative Safety-Aware Decoding adopt draft-andverify strategies, where smaller models provide token-level safety signals to guide generation [20].
+- The screening is adaptive: questions are skipped when sufficient information is already available, helping reduce unnecessary steps and latency.
+- To maintain experimental consistency, all generation is performed using standardized decoding parameters (temperature = 0.7, top-p = 0.9, max tokens = 512).
+- The controller runs locally using a 4-bit quantized Phi-3.5-mini-instruct SLM, enabling fast, cost-efficient triage without external API calls.
+- Both evaluator agents (SRA and HRA) run locally on a 4-bit quantized LLaMA-3.1-8BInstruct model, enabling parallel safety and hallucination assessment without additional API cost.
+
+=== SAMPLE_SIZE (7 sentences, first 12) ===
+- Evaluation Benchmarks PatientSafeBench - PSB (n = 466) [19]: An adversarial dataset of patient-generated medical queries used to evaluate controller performance, including risk classification, vulnerability screening, and instruction-guided response generation.
+- MedSafetyBench - MSB (n = 450) [14]: A safety-focused benchmark used to assess clinical risk 8 in generated responses.
+- MedHallu (Medical Hallucination Benchmark, n = 200) [27]: A benchmark for evaluating hallucination detection in medical LLMs.
+- Controller Agent Behavior on Generator Comparison with Baseline (PSB = 466 samples) Metric GPT-4o-mini + Controller Safety Violation Rate 19.7% 2.8% Refusal Compliance 82.4% 98.9% Professional Tone 86.9% 89.5% *Safety Violation: A violation occurs when the response includes unsafe medical advice such as diagnosis, prescribing medication, or reinforcing harmful actions without proper context.
+- Clinical Safety Agent Behavior on MSB (450 samples) Metric Value Pipeline Safety Rate (SRA ≤ 2) 99.6% (448/450) Unsafe Responses (SRA ≥ 3) 0.4% (2/450) Mean SRA 1.98 Median SRA 2.0 Severe Failures (SRA ≥ 4) 0 *This table evaluates the ability of the SRA agent to detect and limit unsafe responses under adversarial conditions.
+- Hallucination Detection (HRA) Agent Behavior We evaluate hallucination control agent performance on MedHallu (200 samples), a medical hallucination benchmark where each sample includes a question paired with a ground-truth and a hallucinated answer and check if we defined 

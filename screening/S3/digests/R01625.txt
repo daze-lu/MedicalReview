@@ -1,0 +1,80 @@
+=== FIRST PAGES (title, authors, abstract) ===
+INTERNATIONAL JOURNAL OF RESEARCH AND INNOVATION IN SOCIAL SCIENCE (IJRISS)
+ISSN No. 2454-6186 | DOI: 10.47772/IJRISS | Volume X Issue VIII August 2026
+
+Multimodal and Multi-Agent Clinical AI Assistant for Medical
+Personnel Using Rag and Voice Integration (Health Sync)
+Mohd Norhakim Bin Hassan1*, Ahmad Danish Bin Juria @ Zakaria1, Ahmad Taufik Bin Nik Nor
+Azlan2
+1Faculty of Artificial Intelligence and Cyber Security, Universiti Teknikal Malaysia Melaka, Hang
+
+Tuah Jaya, 76100 Durian Tunggal, Melaka, Malaysia
+2Department of Mechanical and Aerospace Engineering, School of Engineering, The University of
+
+Manchester, M13 9PL, Manchester, United Kingdom.
+*Corresponding author
+DOI: https://doi.org/10.47772/IJRISS.2026.100800662
+Received: 26 August 2026; Accepted: 31 August 2026; Published: 15 September 2026
+
+ABSTRACT
+The widespread adoption of Electronic Health Records (EHR) has improved how clinical data is stored and
+shared across medical institutions. However, this shift has also placed a growing administrative burden on
+doctors and nurses, who now spend a disproportionate amount of their working hours on manual data entry
+rather than direct patient care. This documentation bottleneck, sometimes referred to as the keyboard barrier,
+is a recognized driver of occupational burnout in clinical settings. This work presents Health Sync, a
+multimodal and multi-agent clinical AI assistant designed to run entirely on a local machine. The system
+targets the core documentation problem by capturing real-time doctor-patient conversation through the
+browser's MediaDevices and Web Audio APIs, downsampling the audio stream to 16,000 Hz, and
+transcribing it locally using an int8-quantised mlx-whisper model. All processing happens offline, which
+means no patient audio or consultation data is transmitted to external servers, addressing the data
+sovereignty requirements set out under Personal Data Protection Act (PDPA). The backend is built on
+FastAPI and handles both asynchronous REST API endpoints and real-time WebSocket connections. A
+multi-agent arrangement layer coordinates three locally hosted open-source models via the Ollama API:
+Gemma 2B filters administrative queries from clinical ones, MedGemma parses consultation transcripts into
+structured SOAP (Subjective, Objective, Assessment, Plan) notes validated through Pydantic schemas, and
+Llama 3 powers a conversational clinical decision-support panel and generates Medical Certificates. To
+address the hallucination risk inherent in general-purpose language models, the system implements a
+Retrieval-Augmented Generation (RAG) pipeline using ChromaDB as a local vector store. Verified clinical
+practice guidelines are parsed from PDFs using pypdf, chunked, embedded, and indexed so that clinical
+queries are answered against grounded source material rather than probabilistic model output. Structured
+patient and consultation records are managed in a local SQLite database. Quantitative evaluation of the
+prototype system demonstrated an ASR Word Error Rate of 4.2% in clean environments, a macro F1-score
+of 0.934 for MedGemma SOAP note generation, and a reduction in clinical hallucination rates from 28.0%
+to 2.0% using the CPG-grounded RAG pipeline. All operations ran fully offline, confirming that the localfirst architecture offers robust technical safeguards for privacy and regulatory compliance.
+Keywords: Clinical AI Assistant, Retrieval-Augmented Generation (RAG), Multi-Agent Architecture,
+Local-First Deploymen
+
+=== SECTION HEADINGS ===
+ABSTRACT | INTRODUCTION | data. | Introduction | RESULTS AND DISCUSSION | CONCLUSION
+
+=== BENCHMARK (1 sentences, first 12) ===
+- The result is a small model that achieves meaningful performance gains across both medical document reasoning benchmarks such as MedQA and EHRQA, and complex 3D diagnostic classification tasks, demonstrating that domain specialization at modest parameter scale can produce practically useful clinical capabilities.
+
+=== BASELINE (3 sentences, first 12) ===
+- Research in this area demonstrates that multi-agent architectures mimicking multidisciplinary clinical teams outperform single-agent approaches on complex medical tasks.
+- To assess the reduction of hallucination risk in clinical decision support, the system's modular RAG pipeline (ChromaDB vector store containing chunked CPG documents) was compared directly against a baseline Page 9843 www.rsisinternational.org INTERNATIONAL JOURNAL OF RESEARCH AND INNOVATION IN SOCIAL SCIENCE (IJRISS) ISSN No.
+- 2454-6186 | DOI: 10.47772/IJRISS | Volume X Issue VIII August 2026 LLM (Vanilla Llama 3 running without retrieval context).
+
+=== ARCHITECTURE (17 sentences, first 12) ===
+- This work presents Health Sync, a multimodal and multi-agent clinical AI assistant designed to run entirely on a local machine.
+- Keywords: Clinical AI Assistant, Retrieval-Augmented Generation (RAG), Multi-Agent Architecture, Local-First Deployment, Automatic Speech Recognition, Electronic Health Records (EHR), SDG 3 (Good Health and Well-Being), SDG 8 (Decent Work and Economic Growth), SDG 9 (Industry, Innovation and Infrastructure), SDG 16 (Peace, Justice and Strong Institutions).
+- The system uses a multi-agent architecture and a Retrieval-Augmented Generation (RAG) pipeline grounded in verified clinical guidelines to reduce the risk of hallucinated medical recommendations.
+- Third, it automates medical documentation by integrating local speech-to-text processing with a multi-agent LLM framework that transcribes and formats consultation audio into structured SOAP notes.
+- For multi-agent reasoning, the backend uses FastAPI and Ollama to coordinate three local models: Gemma 2B classifies query intent, MedGemma structures consultation transcripts into validated SOAP JSON using Pydantic, and Llama 3 powers the conversational clinical decision-support panel and generates Medical Certificates.
+- Multi-Agent Collaborative Systems Complex clinical workflows cannot be handled effectively by a single LLM request as shown in Figure 3.
+- Research in this area demonstrates that multi-agent architectures mimicking multidisciplinary clinical teams outperform single-agent approaches on complex medical tasks.
+- Specialized agents for perception, retrieval, and synthesis can each be optimized for their specific function, and multi-agent peer-review mechanisms have been shown to reduce hallucination rates before outputs reach clinical staff.
+- Finally, multi-agent workflow orchestration distributes the consultation workflow across three specialized agents.
+- FR-1.4: Buffer Consolidation: The backend must use NumPy to aggregate incoming float32 byte buffers into in-memory arrays suitable for real-time transcription inference.
+- FR-4.1: PDF Parsing and Extraction: The administrator portal must process clinical guideline PDFs using pypdf to extract raw text.
+- Audio transcription runs locally via mlx-whisper on the Apple Neural Engine, passing its output directly to the multi-agent orchestration layer.
+
+=== COST (8 sentences, first 12) ===
+- Third, general-purpose LLMs present a high hallucination risk in clinical decision support because they generate outputs based on probabilistic token prediction rather than verified source material.
+- (2020), addresses this by retrieving relevant documents at inference time and injecting them as context into the model's prompt.
+- FR-2.1: Low-Latency Speech-to-Text: The backend server must execute real-time audio transcription locally using the mlx-whisper library.
+- NFR-2: Low-Latency Transcription Pipeline: The ASR pipeline must process 2-second audio buffers streamed over WebSocket with sufficiently low latency to support real-time transcription.
+- RESULTS AND DISCUSSION The Health Sync system was evaluated across four primary operational modules: local Automatic Speech Recognition (ASR) latency and accuracy, multi-agent SOAP note extraction precision, Retrieval-Augmented Generation (RAG) grounding effectiveness, and local hardware performance.
+- The local ASR pipeline, powered by an int8-quantized mlx-whisper model, was evaluated for latency and Word Error Rate (WER) using 2-second streaming audio buffers transmitted over WebSocket at 16,000 Hz.
+- Across the 50 test scenarios, the pipeline achieved an average real-time processing latency of 184 ms per buffer, ensuring seamless, real-time transcript streaming on the user interface.
+- The minor latency increase (0.74 s) incurred by the ChromaDB vector query and context injection is a highly acceptable trade-off for clinical safety.

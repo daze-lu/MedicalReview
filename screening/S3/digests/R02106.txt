@@ -1,0 +1,100 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint
+
+S AMPLE , D ON ’ T S EARCH :
+R ETHINKING T EST-T IME A LIGNMENT FOR L ANGUAGE
+M ODELS
+Gonçalo Faria1 , Noah A. Smith1,2
+University of Washington, 2 Allen Institute for AI
+gfaria@cs.washington.edu
+
+arXiv:2504.03790v2 [cs.CL] 18 Dec 2025
+
+1
+
+A BSTRACT
+Increasing test-time computation has emerged as a promising direction for improving language model performance, particularly in scenarios where model finetuning
+is impractical or impossible due to computational constraints or private model
+weights. However, existing test-time search methods using a reward model (RM)
+often degrade in quality as compute scales, due to the over-optimization of what
+are inherently imperfect reward proxies. We introduce QA LIGN, a new test-time
+alignment approach. As we scale test-time compute, QA LIGN converges to sampling from the optimal aligned distribution for each prompt. By adopting recent
+advances in Markov chain Monte Carlo for text generation, our method enables
+better-aligned outputs without modifying the underlying model or even requiring
+logit access. We demonstrate the effectiveness of QA LIGN on mathematical reasoning benchmarks (GSM8K and GSM-Symbolic) using a task-specific RM, showing
+consistent improvements over existing test-time compute methods like best-of-n
+and majority voting. When applied with more realistic RMs trained on the T ÜLU 3
+preference dataset, QA LIGN outperforms direct preference optimization (DPO),
+best-of-n, majority voting, and weighted majority voting on a diverse range of
+datasets (GSM8K, MATH500, IFEval, MMLU-Redux, and TruthfulQA). A practical solution to aligning language models at test time using additional computation
+without degradation, our approach expands the limits of the capability that can be
+obtained from off-the-shelf language models without further training.
+
+1
+
+I NTRODUCTION
+
+Language models (LMs) have demonstrated remarkable capabilities through learning from human
+preferences (Stiennon et al., 2022; Fernandes et al., 2023; Kaufmann et al., 2023; Peters & Schaal,
+2007; Peng et al., 2019; Korbak et al., 2022b;a; Go et al., 2023). However, there are a number of
+problems with deploying a single aligned model: alignment approaches typically average multiple
+human preferences, constructing a monolithic preference model and target policy. Furthermore,
+approaches to adapting these models through finetuning have become increasingly impractical,
+requiring enormous computational resources. They are entirely impossible when model weights are
+private, as with many state-of-the-art models (OpenAI, 2024; Anthropic, 2024; Gemini, 2024).
+While conventional alignment methods optimize a single model for aggregate performance across a
+distribution of prompts and then produce a random generation during inference, researchers have
+found great improvement from scaling the amount of compute expended at test time for each prompt
+(Brown et al., 2024; Snell et al., 2024). Here, multiple outputs are generated and then used to
+produce a final answer either via reward maximization (known as “best-of-n,” or BoN; Gao et al.,
+2022; Stiennon et al., 2020; Fernandes et al., 2022), majority voting (MV; Wang et al., 2023b) or
+weighted majority voting (WMV; Li et al., 2023). While promising, existing search-based methods
+face fundamental limitations (Liu et al., 2024; Wu et al., 2024; Zhang et al., 2023; Xie et al., 2023):
+as inference compute scales, these methods over-optimize learned reward models (RMs), which are
+inherently impe
+
+=== SECTION HEADINGS ===
+methods we generate 1024 solutions per problem. | Data and RM will be provided upon publication. | Method | Dataset
+
+=== BENCHMARK (4 sentences, first 12) ===
+- When applied with more realistic RMs trained on the T ÜLU 3 preference dataset, QA LIGN outperforms direct preference optimization (DPO), best-of-n, majority voting, and weighted majority voting on a diverse range of datasets (GSM8K, MATH500, IFEval, MMLU-Redux, and TruthfulQA).
+- 1 Preprint SFT-BoN SFT-MV SFT-WMV DPO-MV SFT-QAlign 0.55 Avg Test Error 0.50 0.45 0.40 0.35 21 23 25 27 211 29 Inference FLOPS per question (×1012.9) Figure 1: Average error rate across multiple evaluation datasets (GSM8K, MATH500, MMLU-Redux, TruthfulQA, and IFEval) as a function of inference-time floating point operations (FLOPS) in log scale.
+- 7 Preprint Method MATH500 GSM8K TQA MMLU-Redux IFEval (0 shot, CoT) (0 shot, CoT) (MC2, 0 shot, CoT) (0 shot, CoT) (prompt loose) Avg T ÜLU 3-8B-SFT BON MV WMV QA LIGN 31.6 49.4 53.0 60.4 74.3 86.3 85.2 88.2 45.3 43.7 46.1 48.5 57.1 59.4 62.2 62.2 59.3 72.6 49.5 77.6 53.5 62.3 59.2 67.4 T ÜLU 3-8B-DPO MV 55.8 87.9 45.4 62.7 76.2 65.6 Table 1: Overview of the results on general alignment.
+- 22 Preprint F.1 GSM8K DATASET Solve the following grade school math problem step-by-step: <{question}> F.2 MATH-500 DATASET Solve the following math problem step-by-step: <{question}> Present the answer in LaTex format: \boxed{Your answer} F.3 M ULTIPLE C HOICE DATASETS (TQA, MMLU) Choose the correct answer to the following multiple-choice question about <{subject}>.
+
+=== BASELINE (16 sentences, first 12) ===
+- We demonstrate the effectiveness of QA LIGN on mathematical reasoning benchmarks (GSM8K and GSM-Symbolic) using a task-specific RM, showing consistent improvements over existing test-time compute methods like best-of-n and majority voting.
+- When applied with more realistic RMs trained on the T ÜLU 3 preference dataset, QA LIGN outperforms direct preference optimization (DPO), best-of-n, majority voting, and weighted majority voting on a diverse range of datasets (GSM8K, MATH500, IFEval, MMLU-Redux, and TruthfulQA).
+- While conventional alignment methods optimize a single model for aggregate performance across a distribution of prompts and then produce a random generation during inference, researchers have found great improvement from scaling the amount of compute expended at test time for each prompt (Brown et al., 2024; Snell et al., 2024).
+- Here, multiple outputs are generated and then used to produce a final answer either via reward maximization (known as “best-of-n,” or BoN; Gao et al., 2022; Stiennon et al., 2020; Fernandes et al., 2022), majority voting (MV; Wang et al., 2023b) or weighted majority voting (WMV; Li et al., 2023).
+- We compare QA LIGN with T ÜLU 3-8B-SFT against four baselines: ▲ majority vote (MV) T ÜLU 3-8B-DPO, and applied to T ÜLU 3-8B-SFT the methods best-of-n (BoN), MV, and weighted MV (WMV) .
+- While current approaches rely on variational inference to learn a single model qθ (y | x) (Eq.
+- A principled way to select a final response from the generated candidate set S from π(y | x) is by selecting the most common element (mode) i.e., via majority voting (MV; Wang et al., 2023b).
+- Finally, in §3.3, we describe best-of-n sampling (BoN), a simple and widely used baseline approach for test-time alignment that does not explicitly optimize an MBR objective but instead selects a single high-reward sample from the base model.
+- In the LM literature, this procedure, for the specific case of tasks with well-defined final answers (i.e., the utility metric u(y, y ′ ) is defined as an exact match), the MBR output is the same as weighted majority voting (WMV; Li et al., 2023).
+- BoN has emerged as a strong baseline in the literature, requiring no additional training, while still 5 Preprint achieving compelling performance.
+- We selected pairs based on ground truth answers.2 Baselines We compare against BoN, and WMV sampling applied to L LAMA -3.1-8B-I NSTRUCT using our trained RM and MV from samples from L LAMA -3.1-8B-I NSTRUCT.
+- We compare QA LIGN with L LAMA -3.1-8B-I NSTRUCT against three baselines also applied to L LAMA -3.1-8BI NSTRUCT: best-of-n (BoN), majority vote (MV), and weighted MV (WMV).
+
+=== ARCHITECTURE (3 sentences, first 12) ===
+- While conventional alignment methods optimize a single model for aggregate performance across a distribution of prompts and then produce a random generation during inference, researchers have found great improvement from scaling the amount of compute expended at test time for each prompt (Brown et al., 2024; Snell et al., 2024).
+- Peer: A collaborative language model, 2022.
+- Shepherd: A critic for language model generation, 2023a.
+
+=== COST (44 sentences, first 12) ===
+- However, existing test-time search methods using a reward model (RM) often degrade in quality as compute scales, due to the over-optimization of what are inherently imperfect reward proxies.
+- As we scale test-time compute, QA LIGN converges to sampling from the optimal aligned distribution for each prompt.
+- We demonstrate the effectiveness of QA LIGN on mathematical reasoning benchmarks (GSM8K and GSM-Symbolic) using a task-specific RM, showing consistent improvements over existing test-time compute methods like best-of-n and majority voting.
+- While conventional alignment methods optimize a single model for aggregate performance across a distribution of prompts and then produce a random generation during inference, researchers have found great improvement from scaling the amount of compute expended at test time for each prompt (Brown et al., 2024; Snell et al., 2024).
+- While promising, existing search-based methods face fundamental limitations (Liu et al., 2024; Wu et al., 2024; Zhang et al., 2023; Xie et al., 2023): as inference compute scales, these methods over-optimize learned reward models (RMs), which are inherently imperfect proxies (Gao et al., 2022).
+- 1 Preprint SFT-BoN SFT-MV SFT-WMV DPO-MV SFT-QAlign 0.55 Avg Test Error 0.50 0.45 0.40 0.35 21 23 25 27 211 29 Inference FLOPS per question (×1012.9) Figure 1: Average error rate across multiple evaluation datasets (GSM8K, MATH500, MMLU-Redux, TruthfulQA, and IFEval) as a function of inference-time floating point operations (FLOPS) in log scale.
+- The T ÜLU 3-8B-DPO model results from preference finetuning T ÜLU 3-8B-SFT (approximately 1.75 × 1019 FLOPs).
+- The costs of this process are not accounted for in this plot.
+- • • • • In this paper, we introduce QA LIGN, a test-time alignment method that converges to sampling from the optimal aligned distribution (defined in §1 as the true target for existing RLHF methods) for each prompt, individually, as the test-time compute budget is increased.
+- In our experiments (§4), we compare QA LIGN with existing test-time compute methods on mathematical reasoning benchmarks (GSM8K, Cobbe et al., 2021, and GSM-Symbolic, Mirzadeh et al., 2024), by training a task-specific RM (§4.1), and using it to increase the capability of L LAMA 3.18B-I NSTRUCT (Llama, 2024).
+- We obtain a consistent reduction in error as we scale inference time computation across scales, as shown in Figure 2.
+- Unlike BoN, QA LIGN’s performance does not degrade as we increase the compute per question.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Since the acceptance rate is a function of σr (x)/β (where σr (x) is the distribution of rewards under the base model), we selected this value to achieve approximately 50% acceptance rate based on tuning with 128 samples from the GSM8K training data.
+- As with the mathematical reasoning experiments, we tuned the β parameter (in this case, β = 0.5), for T ÜLU 38B-RM, using 128 samples from the GSM8K training data to achieve an average acceptance rate of 50%, and using the same β for all datasets.

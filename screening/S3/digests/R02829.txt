@@ -1,0 +1,124 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Master’s Thesis
+
+
+                                        Decision Protocols in Multi-Agent Large Language
+                                                      Model Conversations
+
+
+
+
+arXiv:2607.05477v1 [cs.MA] 6 Jul 2026
+                                                            Lars Benedikt Kaesberg
+
+
+
+
+                                                         In Fulfillment of the Requirements
+                                                                   for the Degree of
+                                                                   Master of Science
+
+
+
+                                                     Main Examiner:       Prof. Dr. Bela Gipp
+                                                     Second Examiner:     Dr. Terry Lima Ruas
+                                                     Supervisor:          Jan Philip Wahle
+
+
+
+                                                                       GippLab
+                                                       Georg August University of Göttingen
+                                                             Göttingen, December 2024
+Contents
+1. Introduction                                                                                          1
+
+2. Related Work                                                                                          5
+   2.1. Decision-Making . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        5
+   2.2. LLMs and Agents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        6
+   2.3. Multi-Agent Frameworks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         7
+   2.4. Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       8
+
+3. Methodology                                                                                           9
+   3.1. Multi-Agent Discussion Framework . . . . . . . . . . . . . . . . . . . . . . . . . . .           9
+   3.2. Datasets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    15
+
+4. Experiments                                                                                          17
+   4.1. Performance of Decision Protocols . . . . . . . . . . . . . . . . . . . . . . . . . . .         19
+   4.2. Answer Diversity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      24
+   4.3. Alterations in Decision Protocols . . . . . . . . . . . . . . . . . . . . . . . . . . . .       28
+   4.4. Challenge of Final Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       31
+   4.5. Compute Time . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        33
+
+5. Epilogue                                                                                             35
+   5.1. Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      35
+   5.2. Future Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       36
+   5.3. Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     37
+
+6. References                                                                                           38
+
+A. Results                                                                                                i
+
+B. Prompts
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | 3. Methodology | experiment-specific parameters can be found in Appendix C. | 4. Experiments | results. | experiment. | discussion was created using simple voting. | Result Simple Voting | Result Cumulative Voting | Result Approval Voting | Result Ranked Voting | Result Judge | Result
+
+=== BENCHMARK (22 sentences, first 12) ===
+- Unlike previous work that used a single decision protocol or tested them on limited datasets, this study systematically examines their impact on a diverse set of tasks, ranging from knowledge-based datasets (MMLU, MMLU-Pro, GPQA) and logic-based datasets (StrategyQA, MuSR, Math-lvl-5, SQuAD 2.0).
+- There are the Knowledge-based Datasets like MMLU, MMLU-Pro and GPQA.
+- MMLU was chosen because it covers a wide range of topics from algebra to religion with relatively simple questions [14].
+- To test these decision protocols on more difficult questions that also require a bit more reasoning, GPQA and MMLU-Pro were selected.
+- For some datasets like MMLU, GPQA, and Math-lvl-5, this is only by a small margin.
+- The data in Table 4 shows the number of turns that are needed for each decision protocol to reach a final decision for the MMLU dataset.
+- The consensus decision protocols require only one to two rounds to reach consensus and still achieve a higher task performance because these results are based on the MMLU dataset.
+- 79.33% 14.33% 4.83% 1.00% 0.50% 54.6 ± 3.6 Unanimity 59.50% 21.67% 12.67% 3.50% 2.67% 54.2 ± 1.0 Table 4: Number of rounds needed for each decision protocol to reach a final decision for the MMLU dataset.
+- These datasets are MMLU, MMLU-Pro, StrategyQA, and SQuAD 2.0, as they showed good results and provide an even mix between knowledge and logic-based datasets.
+- Similarly to the last experiment, all these experiments are run only on the StrategyQA, MMLU, MMLU-Pro, and SQuAD 2.0 datasets due to limited computing resources.
+- Experiments StrategyQA MMLU MMLU-Pro SQuAD 2.0 Percentage of Challenged Answers 100% 90% 80% 70% 60% 50% 40% 30% 20% 10% 0% Only Solution Discussion History Additional Prompted Irrelevant Prompted Wrong Information Answer Answer Figure 12: Percentage of agents challenging the final results after being presented with different levels of information.
+- The experiment was performed on the StrategyQA, MMLU, MMLU-Pro and SQuAD 2.0 dataset.
+
+=== BASELINE (52 sentences, first 12) ===
+- One of the first approaches is the so-called Chain-of-Thought (CoT) from Wei et al.
+- Other approaches without additional training can be roughly divided into three categories: self-consistency [43], which involves generating multiple reasoning paths and selecting the most consistent answer; self-refinement [24], which allows the model to iteratively improve its own reasoning and answers; and multi-agent discussions.
+- The method is effective because it combines the strengths of self-consistency and self-refinement, mirroring how humans solve complex problems by 1 openai.com/index/introducing-openai-o1-preview 2 Decision Protocols in Multi-Agent Large Language Model Conversations 1.
+- When challenging the final solution of the decision protocol with a single agent, it can be seen that these agents can detect incorrect answers and, if provided with enough reasoning details from the discussion, can understand the solution.
+- This approach significantly outperforms the baseline but also uses different LLMs for each agent.
+- [46] introduced a very simple method called Chain-of-Thought (CoT), which requires only a small change to the prompt.
+- [43] introduced a new method called self-consistency.
+- Here, one model creates many diverse answers to the same problem, also utilizing CoT.
+- This approach showed a good improvement over the baseline.
+- In my work, I integrate CoT prompting and persona-based role-playing into multi-agent discussions, drawing on the strengths of self-refinement and self-consistency.
+- This paradigm has inspired recent advances in multi-agent frameworks within artificial intelligence, where agents work together to solve problems beyond the capability of any single agent [6], [9].
+- Do I use CoT to improve performance, or does this result in too long answers?
+
+=== ARCHITECTURE (303 sentences, first 12) ===
+- Master’s Thesis Decision Protocols in Multi-Agent Large Language Model Conversations arXiv:2607.05477v1 [cs.MA] 6 Jul 2026 Lars Benedikt Kaesberg In Fulfillment of the Requirements for the Degree of Master of Science Main Examiner: Prof.
+- Helsinki, December 31th, 2024 Decision Protocols in Multi-Agent Large Language Model Conversations 1.
+- Multi-Agent Systems (MAS) offer a promising solution by distributing tasks among specialized agents to improve the overall task performance.
+- This can reduce training costs at the expense of increased test time due to the discussion and decision- making process.
+- The decision protocol is a critical component of MAS because it specifies how multiple agents collaborate to create a final solution.
+- This thesis introduces the Multi-Agent LLM (MALLM) framework, which implements and evaluates various decision protocols, namely voting, consensus, and judge decision mechanisms, to simulate multi-agent discussions for conversational task solving.
+- The results indicate that consensus protocols excel in knowledge-intensive domains while voting and judge protocols are more effective for logic-based tasks.
+- Keywords: Large Language Models, Multi-Agent Systems, Decision Protocols, Test- Time Compute, Reasoning 1.
+- Consequently, 1 Decision Protocols in Multi-Agent Large Language Model Conversations 1.
+- Introduction researchers are exploring a range of strategies beyond scaling, such as prompting techniques [46] and collaborative frameworks [15], [48], to further boost task performance without the need for continually larger models.
+- Other approaches without additional training can be roughly divided into three categories: self-consistency [43], which involves generating multiple reasoning paths and selecting the most consistent answer; self-refinement [24], which allows the model to iteratively improve its own reasoning and answers; and multi-agent discussions.
+- In multi-agent discussions, each agent generates a solution, and these solutions are refined and improved through iteration during the discussion.
+
+=== ABLATION (2 sentences, first 12) ===
+- AI Usage Card xli I hereby declare that I have written this thesis independently without any help from others and without the use of documents or aids other than those stated.
+- Introduction researchers are exploring a range of strategies beyond scaling, such as prompting techniques [46] and collaborative frameworks [15], [48], to further boost task performance without the need for continually larger models.
+
+=== COST (29 sentences, first 12) ===
+- Introduction Abstract Improving the task performance of Large Language Models (LLMs) is essential, yet scaling these models faces significant challenges such as diminishing returns and high costs.
+- This can reduce training costs at the expense of increased test time due to the discussion and decision- making process.
+- Keywords: Large Language Models, Multi-Agent Systems, Decision Protocols, Test- Time Compute, Reasoning 1.
+- As the benefits of training larger LLMs remain unclear, and the costs and environmental impact continue to rise, many researchers are looking for alternative methods to improve task performance instead of scaling the model size [23].
+- This revealed that not only increasing compute power for training larger LLMs but also for inference (i.e., generating answers), can significantly enhance task performance [36].
+- Advancements in reasoning capabilities and computation cost allow the usage of LLMs to simulate multi-agent discussions and use them to decide on the final solution [51].
+- Most of them rely on increasing computational cost during inference to get better results [36].
+- I also take a look at the additional compute time needed for these multi-agent conversations.
+- The first one depends on the log-probabilities of the LLM output tokens.
+- They are combined using the equation t∈tokens(a) exp (logprob(t)) P clogprob (a) = , |a| Here, clogprob (a) represents the confidence of an agent in its final response a.
+- The function iterates over all tokens in a, calculating the mean probability of each token.
+- Since the exponential function is the inverse of the logarithm, it transforms the log probabilities back to probabilities, yielding values between 0 and 1 for each token.

@@ -1,0 +1,143 @@
+=== FIRST PAGES (title, authors, abstract) ===
+CALM: Unleashing the Cross-Lingual Self-Aligning Ability of
+Language Model Question Answering
+Yumeng Wang2
+
+Zhiyuan Fan2 Qingyun Wang1 Yi R. (May) Fung2 * Heng Ji1∗
+University of Illinois Urbana-Champaign, 2 HKUST
+ywanglu@connect.ust.hk yrfung@ust.hk hengji@illinois.edu
+1
+
+arXiv:2501.18457v2 [cs.CL] 10 Feb 2025
+
+Abstract
+Large Language Models (LLMs) are pretrained
+on extensive multilingual corpora to acquire
+both language-specific cultural knowledge and
+general knowledge. Ideally, while LLMs
+should provide consistent responses to cultureindependent questions across languages, we
+observe significant performance disparities. To
+address this, we explore the Cross-Lingual SelfAligning ability of Language Models (CALM)
+to align knowledge across languages. Specifically, for a given question, we sample multiple
+responses across different languages, and select the most self-consistent response as the
+target, leaving the remaining responses as negative examples. We then employ direct preference optimization (DPO) to align the model’s
+knowledge across different languages. Evaluations on the MEDQA and X-CSQA datasets
+demonstrate CALM’s effectiveness in enhancing cross-lingual knowledge question answering, both in zero-shot and retrieval-augmented
+settings. We also found that increasing the number of languages involved in CALM training
+leads to higher accuracy and consistency. We
+offer a qualitative analysis of how cross-lingual
+consistency can enhance knowledge alignment
+and explore the method’s generalizability1 .
+
+1
+
+Introduction
+
+LLMs have been pre-trained on various knowledge
+domains in multiple languages, capturing extensive
+world knowledge (Yu et al., 2024). This knowledge
+can be either sociocultural-dependent (Sun et al.,
+2023; Liu et al., 2025) or sociocultural-independent
+(Tang et al., 2024; Huang et al., 2024a). Ideally, LLMs should deliver consistent responses to
+the sociocultural-independent questions. However,
+due to the imbalance of the pretraining data, such
+knowledge is not well-aligned (Qi et al., 2023; Xu
+*
+
+Corresponding author.
+The source code and data of this paper is available on
+https://github.com/wangym2/CALM.
+1
+
+Cross-lingual bidirectional
+knowledge alignment
+1 Horner’s sign is caused by which
+
+of the following causes?
+Ask the same question in different languages:
+
+(D) Paralysie du nerf oculomoteur
+(C) 眼副交感神经麻痹
+(A) Ocular sympathetic nerve palsy
+
+3
+
+The main clinical features of tentorial
+notch herniation are
+
+Ask the same question in different languages:
+
+(B) Le trouble de la conscience survient plus tôt
+(B) 意识障碍发生较早
+
+(C) Respiratory arrest occurs earlier
+
+2 For lumbar puncture in supine position, the
+
+normal value of cerebrospinal fluid pressure is?
+
+Parametric
+knowledge in English
+
+Ask the same question in different languages:
+
+(A) 0.78～1.76kPa
+(A) 0.78～1.76kPa
+(A) 0.78～1.76kPa
+
+Parametric knowledge
+in non-English
+languages
+
+Figure 1: Knowledge is not well-aligned across languages. (1) represents knowledge encoded in English
+that is difficult to retrieve from other languages. (2) is
+the knowledge that is already well-aligned across languages. (3) is the knowledge encoded in other languages
+that is difficult to retrieve in English. Ideally, we want
+all the culture-independent knowledge to fall into (2).
+
+et al., 2024; Wu et al., 2025a). Research indicates
+that LLMs exhibit varying proficiency when addressing the same task across different languages
+(Xu et al., 2024; Huang et al., 2024b). This variability stems from the d
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Method | Experiment and Results | Datasets and Metrics | Results | Discussion | methods do not significantly outperform CALM, | Conclusion | Limitations | Data source | dataset selection in Section 3.1. 11.6k and 10k
+
+=== BENCHMARK (18 sentences, first 12) ===
+- Evaluations on the MEDQA and X-CSQA datasets demonstrate CALM’s effectiveness in enhancing cross-lingual knowledge question answering, both in zero-shot and retrieval-augmented settings.
+- We conduct experiments on the challenging MEDQA (Jin et al., 2020) and the multilingual XCSQA (Lin et al., 2021) datasets, each representing general knowledge and commonsense knowledge.
+- On average, CALM boosts the accuracy on MEDQA and X-CSQA by +3.76% and +5.55% respectively.
+- The full result of MEDQA can be found in Table 9.
+- Given an input question q, we optimize the following objective: 70 60 50 40 30 20 en Llama3-8B-Instruct medqa_us medqa_zh_cn x_csqa 70 60 50 40 30 20 cn fr Mistral-7B-Instruct voting Self-RAG 80 60 40 medqa_us medqa_zh_cn x_csqa 20 medqa_us x_csqa Figure 3: Visualization of mono-lingual (EN, ZH-CN, FR) percentage accuracy against the multilingual majority voting accuracy.
+- LDPO (πθ ; πref ) = E(q, pw , pl ) ∼    πθ (pw |q) πθ (pl |q) D log σ β log − β log πref (pw |q) πref (pl |q) 3 Experiment and Results 3.1 Datasets and Metrics We perform experiments on the following datasets: • MEDQA: Zero-shot question answering, and Self-RAG’s noisy evidence retrieval (Jin et al., 2020) over multiple evidence on medical multichoice questions.
+- Notably, the performance gain in X-CSQA surpasses that of MEDQA, which is likely due to the involvement of more languages participating, thereby activating more internal knowledge.
+- 4 Discussion 4.3 4.1 Accuracy of the positive samples Cross-dataset generalizability To evaluate the generalizability, we conduct cross-dataset experiments by training models on X-CSQA and testing them on MEDQA, and vice versa.
+- MEDQA Model Llama3-SFT w/ GT Llama3-DPO w/ GT Self-RAG-SFT w/ GT Self-RAG-DPO w/ GT Mistral-SFT w/ GT Mistral-DPO w/ GT X-CSQA EN ZH EN ZH FR 62.5 62.5 63.6 64.5 50.9 52.4 58.8 59.3 62.3 63.8 36.9 38.1 73.5 74.0 73.0 73.2 53.8 54.3 51.6 51.8 63.8 64.1 60.1 55.0 Table 2: Two additional baselines: DPO and SFT with ground truth.
+- 4.2 SFT and DPO with ground truth Using ground truth from X-CSQA and MEDQA, we evaluate supervised SFT and DPO, retaining only preference pairs and SFT data where positive samples match ground truth.
+- MEDQA Model Llama3-8B Mistral-7B X-CSQA EN FR ZH-CN EN ZH-CN 73.4 70.8 62.7 55.1 53.8 55.6 60.9 52.9 57.9 37.2 Table 3: We investigate the cross-dataset generalizability.
+- The table shows the result of training on MEDQA and testing on X-CSQA, or training on X-CSQA and testing on MEDQA.
+
+=== BASELINE (20 sentences, first 12) ===
+- Evaluations on the MEDQA and X-CSQA datasets demonstrate CALM’s effectiveness in enhancing cross-lingual knowledge question answering, both in zero-shot and retrieval-augmented settings.
+- First, we sample a variety of multi- lingual Chain-of-Thought (CoT) outputs from the models.
+- Next, we conduct majority voting on the sampled outputs in different languages, selecting the answer with the highest vote as positive.
+- • We conduct experiments in both zero-shot Chainof-Thought and retrieval augmented settings, utilizing Llama3-8B-Instruct (Dubey et al., 2024), Self-RAG (Asai et al., 2023), and Mistral-7BInstruct-v0.2 (Jiang et al., 2023).
+- 2 Method To encourage cross-lingual consistency, CALM samples a variety of Chain-of-Thought (CoT) (Wei et al., 2024; Kojima et al., 2024) responses from different languages, and leverages response consistency (Wang et al., 2023; Wu et al., 2025b) as the learning signal.
+- Our method comprises multilingual response sampling, self-consistency-based preference pair construction, and multilingual knowledge alignment.
+- CoT answer generation We apply multiple path decoding with temperature T = 1 on each variant of the question q∗i for all i = 1, ..., N and * be any language in {en, en2f r, en2cn} to generate m pairs of CoT explanations and answers {(r*ij , y*ij )}m j=1 , where y denotes one of the predicted choice (A, B, C,...).
+- The model is instructed to output an “Explanation” followed by an “Answer” to conform with the CoT format (Wei et al., 2024).
+- 2.2 Self-consistency based preference pair construction Self-consistency CALM assumes that the answer with the most votes reflects the highest model confidence (Xiong et al., 2024; Kabra et al., 2023), making it more likely to be correct (Wang et al., 2023).
+- use majority voting to identify the most popular option ŷi from all multilingual answers, though ŷi may not necessarily match the ground truth answer.
+- Given an input question q, we optimize the following objective: 70 60 50 40 30 20 en Llama3-8B-Instruct medqa_us medqa_zh_cn x_csqa 70 60 50 40 30 20 cn fr Mistral-7B-Instruct voting Self-RAG 80 60 40 medqa_us medqa_zh_cn x_csqa 20 medqa_us x_csqa Figure 3: Visualization of mono-lingual (EN, ZH-CN, FR) percentage accuracy against the multilingual majority voting accuracy.
+- LDPO (πθ ; πref ) = E(q, pw , pl ) ∼    πθ (pw |q) πθ (pl |q) D log σ β log − β log πref (pw |q) πref (pl |q) 3 Experiment and Results 3.1 Datasets and Metrics We perform experiments on the following datasets: • MEDQA: Zero-shot question answering, and Self-RAG’s noisy evidence retrieval (Jin et al., 2020) over multiple evidence on medical multichoice questions.
+
+=== ARCHITECTURE (6 sentences, first 12) ===
+- (2024b) enhanced the multilingual culture commonsense reasoning by implementing a multi-agent framework to aggregate the knowledge from diverse languages.
+- In this work, we focus on leveraging multilingual knowledge aggregation by adopting preference optimization for model tuning.
+- Hence, we aggregate the internal knowledge of both English and non-English languages.
+- 4 Discussion 4.3 4.1 Accuracy of the positive samples Cross-dataset generalizability To evaluate the generalizability, we conduct cross-dataset experiments by training models on X-CSQA and testing them on MEDQA, and vice versa.
+- We observe that CALM is more effective when more languages are involved in the training, due to internal knowledge aggregation.
+- 1+ 1> 2: Can large language models serve as crosslingual knowledge aggregators?
+
+=== ABLATION (2 sentences, first 12) ===
+- CoT answer generation We apply multiple path decoding with temperature T = 1 on each variant of the question q∗i for all i = 1, ..., N and * be any language in {en, en2f r, en2cn} to generate m pairs of CoT explanations and answers {(r*ij , y*ij )}m j=1 , where y denotes one of the predicted choice (A, B, C,...).
+- Our approach utilizes the model’s own outputs to perform cross-lingual alignment without the need for human annotations.

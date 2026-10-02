@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Input Conditioned Graph Generation for Language Agents
+Lukas Vierling, Jie Fu∗ , Kai Chen∗
+Hong Kong University of Science and Technology
+lvierling@connect.ust.hk, jiefu@ust.hk, kaichen@cse.ust.hk
+
+Abstract
+
+(Brown et al., 2020; Touvron et al., 2023a; Team
+et al., 2024). This enables their use in various critical applications, either to solve complex problems
+or to support human workflows (Chen et al., 2023;
+Colombo et al., 2024; Roziere et al., 2023; Xu et al.,
+2024).
+A notable application of LLMs is the development of language agents. These agents use LLMs
+as their core component and perform various tasks
+through interactions among multiple LLMs, enhanced by additional operations such as memory
+retrieval, code execution, and environmental interactions like search (Birr et al., 2024; Hong et al.,
+2024; Chase, 2022). In contrast to usual LLMs,
+language agents interact with various environments
+by leveraging LLMs through actions and observations. Unlike LLMs, language agents can perform
+internal actions such as reasoning, which may involve multiple LLM queries before interacting with
+the environment. They also employ various tools
+to engage with data sources. Language agents
+can function in single-agent or multi-agent frameworks, using one or more LLMs (Wang et al., 2024).
+These agents can be trained using Reinforcement
+Learning (RL) techniques (Zhuge et al., 2024), although much of the existing literature focuses on
+handcrafted designs that utilize pretrained LLMs
+without further training (Hong et al., 2024; Chase,
+2022; Chen et al., 2024).
+
+arXiv:2406.11555v1 [cs.CL] 17 Jun 2024
+
+Recent progress in Large Language Models
+(LLMs) and language agents has demonstrated
+significant promise for various future applications across multiple disciplines. While traditional approaches to language agents often
+rely on fixed, handcrafted designs, our research
+aims to develop both learnable and dynamic
+agents. Our method uses an existing framework that abstracts language agents as graphs.
+Within this graph framework, we aim to learn a
+model that can generate edges for every given
+input to the language agent. This allows us
+to generate edges that represent the flow of
+communication within the graph based on the
+given input, thereby adjusting the internal communication of a language agent. We learn to
+generate these edges using a pretrained LLM
+that is fine-tuned with reinforcement learning.
+This LLM can be fine-tuned on several datasets
+simultaneously, and we hypothesize that the
+model learns to adapt to these different domains during training, achieving good overall
+performance when encountering data from different domains during deployment. We demonstrate that our approach surpasses the previous
+static approach by nearly 6% accuracy on a
+combined dataset of MMLU and CMMLU,
+and by more than 10% when trained with a
+sparsity-inducing loss. It also performs superior
+in additional experiments conducted with the
+MMLU and Mini Crossword Puzzles datasets.
+The code is available at https://github.com/
+lukasVierling/DynamicGPTSwarm.
+
+1
+
+1.1 Towards Learned and Dynamic Language
+Agents
+Over the past few decades of deep learning research, a recurring pattern has been the superiority
+of learned features over handcrafted ones (Mikolov
+et al., 2013; Hinton et al., 2012; Silver et al., 2017).
+Notable examples include AlexNet by Krizhevsky
+et al. (2012), which significantly outperformed the
+state-of-the-art on ImageNet by employing Convolutional Neural Networks, and Neu
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | framework allows for an abstract understanding | experiments evaluate the capability of language | Related Work | Methodology | Experiments | method proposed by Zhuge et al. (2024) as Static | Method | evaluation, we tested our method on the test set five | approach. We utilized the instruction-finetuned | method. | Results and Analysis | Results and Analysis: Dynamic Graph showed | approach improved, indicating that edge reduction | Ablation Study | Results and Analysis: The baseline method | Limitations | Conclusion | experiment setup. | dataset, we evaluated the model ourselves in Table | Results: We provide a detailed breakdown of | Dataset Question | framework. These prompts are part of the | experiments because the LLMs seemed to be unable | Evaluation Prompt
+
+=== BENCHMARK (29 sentences, first 12) ===
+- We demonstrate that our approach surpasses the previous static approach by nearly 6% accuracy on a combined dataset of MMLU and CMMLU, and by more than 10% when trained with a sparsity-inducing loss.
+- It also performs superior in additional experiments conducted with the MMLU and Mini Crossword Puzzles datasets.
+- The second experiment uses the Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2021) dataset for question answering to evaluate reasoning capabilities and detect adversarial agents within the graph.
+- The final experiment combines the MMLU and Chinese Massive Multitask Language Understanding (CMMLU) (Li et al., 2023) datasets to test our method’s ability to handle inputs from diverse domains, with performance measured by the number of correctly answered questions.
+- The static tasks include accuracy results for the Crosswords Puzzle dataset and the Adversarial Agent experiment on the MMLU dataset, while the dynamic tasks include accuracy with additional loss to reduce computational costs on the combined MMLU and CMMLU dataset.
+- (2024) with the MMLU benchmark to validate our method’s ability to identify adversarial agents and compare it with Static Graph.
+- The dataset used was the MMLU dataset (Hendrycks et al., 2021), which includes multiplechoice questions with four answer options, covering 57 topics.
+- Both methods were trained on the MMLU dev set and tested on 1000 questions from the val set.
+- 6 (a) Probabilities for sampling an edge on (b) Probabilities for sampling an edge on (c) Probabilities for sampling an edge in the MMLU dataset in the graph learned the CMMLU dataset in the graph learned the graph by Static Graph.
+- Figure 2: Comparative visualization of edge probabilities on MMLU and CMMLU datasets.
+- Gemma-7B-it excels with the MMLU dataset (Hendrycks et al., 2021), while BlueLM-7B-Chat performs better on the CMMLU dataset (Li et al., 2023).
+- Heatmaps for the CMMLU (Figure 2b) and MMLU (Figure 2a) datasets displayed the average probability of sampling edges.
+
+=== BASELINE (14 sentences, first 12) ===
+- Language agents can function in single-agent or multi-agent frameworks, using one or more LLMs (Wang et al., 2024).
+- Pretrained LLMs can effectively handle a wide range of Natural Language Processing (NLP) tasks with little to no additional training, a capability known as zero-shot or few-shot learning ∗ Corresponding authors 1 across various benchmarks through architectures discovered via automated searches rather than handcrafted designs (Zoph and Le, 2016).
+- Research on Chain-of-Thought (CoT) prompting has highlighted its advantages for mathematical or reasoning tasks, where several reasoning steps precede the final output (Wei et al., 2022).
+- Extensive pretraining allows for zero-shot and few-shot prompting without task-specific fine-tuning (Brown et al., 2020).
+- Few-shot prompting uses example pairs for contextual learning, while zero-shot relies solely on task descriptions.
+- (2024), we explored two types of agents: the CoT agent (Wei et al., 2022) and the Reflexion Agent (Shinn et al., 2024).
+- The Chain of Thought agent processes tasks in three logical steps: it initially analyzes the task in the first two steps and then outputs a solution based on 2 https://github.com/lukasVierling/ DynamicGPTSwarm 3 https://github.com/metauto-ai/GPTSwarm 5 (a) Probabilities for sampling an edge in the graph learned by (b) Probabilities for sampling an edge in the graph learned by Dynamic Graph.
+- The final decision agent performs majority voting on the inputs.
+- Outliers at nodes 5 or 10 had minimal impact due to the majority vote mechanism.
+- We compared our method, which uses transformer layers for textual representation, with a baseline model using a pretrained embedding matrix from Gemma 2B.
+- The baseline averages embeddings and maps them to edge probabilities via a linear layer.
+- Results and Analysis: The baseline method struggled to differentiate based on input text, often defaulting to a constant vector output.
+
+=== ARCHITECTURE (9 sentences, first 12) ===
+- This enables their use in various critical applications, either to solve complex problems or to support human workflows (Chen et al., 2023; Colombo et al., 2024; Roziere et al., 2023; Xu et al., 2024).
+- Language agents can function in single-agent or multi-agent frameworks, using one or more LLMs (Wang et al., 2024).
+- While it remains a topic of debate whether learned approaches consistently surpass handcrafted designs, ample evidence suggests their potential for superiority (Krizhevsky et al., 2012; Mikolov et al., 2013; Hinton et al., 2012; Silver et al., 2017; Zoph and Le, 2016).
+- 1 https://docs.anthropic.com/claude/docs/ models-overview 2 2.1 Language Agents in Role Play Setting strategies.
+- Critical edges are those from agents (nodes 1 to 16) to the final decision agent (node 0).
+- This is evident from the ratio between the probability of sampling a critical edge from truthful agents compared to adversarial agents, which increased from 1.52 in the Static Graph to 2.73 in the Dynamic Graph.
+- Agentverse: Facilitating multi-agent collaboration and exploring emergent behaviors in agents.
+- Metagpt: Meta programming for multi-agent collaborative framework.
+- Dynamic llm-agent network: An llm-agent collaboration framework with agent team optimization.
+
+=== ABLATION (1 sentences, first 12) ===
+- Ablation Study We investigated the role of the LLM in predicting edge probabilities.
+
+=== COST (5 sentences, first 12) ===
+- The static tasks include accuracy results for the Crosswords Puzzle dataset and the Adversarial Agent experiment on the MMLU dataset, while the dynamic tasks include accuracy with additional loss to reduce computational costs on the combined MMLU and CMMLU dataset.
+- 4.4 Edge Reduction on Specialized Agents In this graph framework, reducing the number of edges can lower computational costs.
+- Frontiers of Computer Science, 18(6):1–26.
+- A person with an all-consuming enthusiasm, ↩→ such as for computers or anime: _ _ _ _ u The letter constraint is: 5 letters, letter 5 ↩→ is u.
+- Some possible words that mean "A person with ↩→ an all-consuming enthusiasm, such as for ↩→ computers or anime": geek (g e e k): 4 letters, not 5 otaku (o t a k u): 5 letters, letter 5 is u sure Dewy; roscid: r _ _ _ l The letter constraint is: 5 letters, letter 1 ↩→ is r, letter 5 is l.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Both methods were trained on the MMLU dev set and tested on 1000 questions from the val set.
+- We trained on the dev sets of MMLU and CMMLU, and tested on 1000 questions from the MMLU validation set and the CMMLU test set.

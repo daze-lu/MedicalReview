@@ -1,0 +1,138 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Multi-Agent Collaborative Intelligence: Dual-Dial Control for
+Reliable LLM Reasoning
+
+Edward Y. Chang, Ethan Y. Chang
+Stanford University, UIUC
+
+arXiv:2510.04488v1 [cs.AI] 6 Oct 2025
+
+Abstract
+Multi-agent debate often wastes compute by
+using a fixed adversarial stance, aggregating
+without deliberation, or stopping on heuristics. We introduce MACI, an active controller
+with two independent dials that decouple information from behavior: an information dial
+that gates evidence by quality, and a behavior dial that schedules contentiousness from
+exploration to consolidation. A moderator
+tracks disagreement, overlap, evidence quality, and argument quality, and halts when
+gains plateau. We provide theory-lite guarantees for nonincreasing dispersion and provable termination, with a budget-feasible scheduler. Across clinical diagnosis and news-bias
+tasks, MACI improves accuracy and calibration while reducing tokens, and converts residual uncertainty into precision RAG plans that
+specify what to retrieve next. We use a crossfamily LLM judge (CRIT) as a conservative
+soft weight and stop signal, validated for order invariance and judge-swap stability; stability depends on using high-capability judges.
+MACI turns debate into a budget-aware, measurable, and provably terminating controller.
+
+1
+
+Introduction
+
+Despite intense interest, multi-agent debate has seen
+limited progress in theory or practice. Unmoderated
+or ad hoc collaboration lacks provable termination,
+calibrated uncertainty, and cost control [Cemri et al.,
+2025]. Common approaches use a fixed adversarial
+stance [Liang et al., 2024], aggregate without deliberation [Wang et al., 2023], or stop on heuristics, which
+wastes compute and locks in early errors.
+
+explore alternatives, and later rounds should consolidate on well-supported conclusions. This demands
+two independent controls—what information enters
+(evidence gating) and how agents interact (behavioral
+stance)—together with principled stopping that detects
+convergence.
+Beyond single-dial modulation. Prior work introduced contentiousness modulation [Chang, 2023a,b],
+showing that behavior matters, but a single dial is
+insufficient. Systems need concurrent control over information quality and interaction intensity, and they
+must stop when additional debate yields diminishing
+returns. The CRIT framework [Chang, 2023a] evaluates arguments but has not been coupled to systematic
+stopping.
+MACI: Dual dials with measured stopping. We
+present MACI (Multi-Agent Collaborative Intelligence),
+an active controller with two orthogonal dials. The
+information dial (τ ) gates evidence by quality, and
+the behavior dial (CL) schedules contentiousness from
+exploration to consolidation. A moderator tracks four
+signals—disagreement (DJS ), overlap (O)1 , evidence
+quality (Q), and argument quality (CRIT)—and halts
+when gains plateau. Beyond prediction, MACI translates residual uncertainty into precision RAG: targeted
+acquisition plans that specify what to retrieve next.
+Guarantees and scheduler. Under gated averaging
+with smoothing, dispersion is nonincreasing and the
+plateau test terminates in O(1/ε) rounds, improving
+to O(log(1/ε)) under a contraction condition (Lem. 1,
+Prop. 2, Appx. M). A
+budget-feasible UCB scheduler
+√
+over (∆α, ∆γ) achieves Õ( KT ) no-regret with zero
+expected budget violation (Prop. 1, Appx. L).
+Empirical highlights. On clinical diagnosis with
+1,500 cases spanning 100+ diseases, MACI improves
+Acc@1 by +3.9 pp over majority vote and +3.7
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Method | Related Work | conclusions with calibrated confidence under a fixed | Evaluation with LLM judges. Independent LLM | Results #1: MACI vs. single models. Every | Dataset and protocol. Kaggle Symptom– | Results #2: MACI ablation. MACI relies on three | Results #3: MACI vs. competing schemes. | Dataset and setup. We use 619 scandal articles | Results #1: Narrowing partisan gaps. Partisan | Results #2: Which controls matter (ablations). | Results #3: Signal convergence and behavioral | Conclusion | Limitations and directions. | Methods in Natural Language Processing (EMNLP), | Evaluation. 20 bootstrap resamples for confidence | Dataset. 619 scandal-focused articles with partisan | Evaluation criteria. Each argument is rated on | Limitations. CRIT relies on LLM evaluators that | Results | conclusion. | Discussion This example demonstrates MACI’s | Results on Democrat scandals | Results on Republican scandals | Ablations and diagnostics to report | Setup and notation
+
+=== BASELINE (26 sentences, first 12) ===
+- On clinical diagnosis with 1,500 cases spanning 100+ diseases, MACI improves Acc@1 by +3.9 pp over majority vote and +3.7 pp 1 The control problem.
+- Method Info Gate Behavior Ctrl Stopping Signals Aggregation methods Majority Vote Choi et al.
+- opposition [Irving et al., 2018], yet implementations often collapse to majority opinions or underperform strong single models [Wang et al., 2024b, Smit et al., 2024, Estornell and Liu, 2024, Choi et al., 2025b].
+- SelfConsistency [Wang et al., 2023] and majority voting aggregate sampled chains with fixed behavior.
+- • Prior capture: Single models fixate on highfrequency patterns and confirm early impressions.
+- For small multiple-choice tasks (|Y| ≤ 5), majority voting typically suffices.
+- Baselines: best single; majority vote (20); self-consistency (20); fixedcontentiousness debate [Liang et al., 2024].
+- Majority voting is unreliable in large output spaces (Appx.
+- Against debate/aggregation baselines, MACI is more accurate and better calibrated with fewer tokens (Table 4): +3.9 pp over majority vote and +3.7 pp over Liang et al.
+- Method Acc@1 MRR ECE Brier Tokens (103 ) Rounds Single best Majority vote (20) Self-consistency (20) Liang et al.
+- Controls (CRIT and Q gates, CL schedul- Conclusion 8 On clinical diagnosis (1,500 cases), MACI improves accuracy (+3.9 pp over majority vote; +3.7 pp over fixed-contentiousness) and calibration (ECE 0.081 vs.
+- Selfconsistency improves chain of thought reasoning in language models.
+
+=== ARCHITECTURE (123 sentences, first 12) ===
+- Multi-Agent Collaborative Intelligence: Dual-Dial Control for Reliable LLM Reasoning Edward Y.
+- Chang Stanford University, UIUC arXiv:2510.04488v1 [cs.AI] 6 Oct 2025 Abstract Multi-agent debate often wastes compute by using a fixed adversarial stance, aggregating without deliberation, or stopping on heuristics.
+- A moderator tracks disagreement, overlap, evidence quality, and argument quality, and halts when gains plateau.
+- MACI turns debate into a budget-aware, measurable, and provably terminating controller.
+- 1 Introduction Despite intense interest, multi-agent debate has seen limited progress in theory or practice.
+- Unmoderated or ad hoc collaboration lacks provable termination, calibrated uncertainty, and cost control [Cemri et al., 2025].
+- Common approaches use a fixed adversarial stance [Liang et al., 2024], aggregate without deliberation [Wang et al., 2023], or stop on heuristics, which wastes compute and locks in early errors.
+- Systems need concurrent control over information quality and interaction intensity, and they must stop when additional debate yields diminishing returns.
+- We present MACI (Multi-Agent Collaborative Intelligence), an active controller with two orthogonal dials.
+- A moderator tracks four signals—disagreement (DJS ), overlap (O)1 , evidence quality (Q), and argument quality (CRIT)—and halts when gains plateau.
+- Reliable multi-agent reasoning requires active modulation.
+- Table 1: Multi-agent orchestration methods: architectural comparison.
+
+=== ABLATION (13 sentences, first 12) ===
+- CRIT is order invariant and stable under cross-family judge swaps (Appx.
+- Improvements in accuracy, calibration, and efficiency across two domains, with complete ablations and transcripts.
+- Hence we use cross-family judges, mask agent identity, require span-grounded justifications, and aggregate small judge panels (K≥3) with reliability weighting; judge-swap and order-swap checks, plus a CRIT-free controller variant, indicate that stopping and weights are not driven by a single evaluator.
+- Empirical Validation We evaluate MACI in two domains, clinical diagnosis (G1) and news bias detection (G2), measuring accuracy, calibration, and cost, with ablations and case studies.
+- We use the unconstrained setting: models output free-text diagnoses from 100+ 5 Results #2: MACI ablation.
+- Table 3: Ablations on clinical diagnosis.
+- (Uniform weights = no reliability weighting) Variant Acc@1 ∆ ECE ∆ MACI (full) No schedule (high) No schedule (low) No Q gate Uniform weights 77.8 73.9 71.8 72.6 74.8 – 3.9 6.0 5.2 3.0 0.081 0.112 0.099 0.121 0.094 – 0.031 0.018 0.040 0.013 Figure 1 (internal signals).
+- These gains align with the ablation evidence.
+- Method 7 Results #2: Which controls matter (ablations).
+- Variant MAD ∆ ECE ∆ MACI (full) No schedule (high) No schedule (low) No Q gate Uniform weights 0.12 0.31 0.26 0.29 0.18 – 0.19 0.14 0.17 0.06 0.093 0.134 0.118 0.141 0.107 – 0.041 0.025 0.048 0.014 ing, DJS and O stopping) transfer across evidence types and label structures.
+- CRIT is order-invariant and stable under cross-family judge swaps (2–3% winner flips; Appx.
+- MACI use: reporting and ablation studies, calibration assessment— not a primary control signal due to asymmetry and sensitivity to probability shifts.
+
+=== COST (76 sentences, first 12) ===
+- Chang Stanford University, UIUC arXiv:2510.04488v1 [cs.AI] 6 Oct 2025 Abstract Multi-agent debate often wastes compute by using a fixed adversarial stance, aggregating without deliberation, or stopping on heuristics.
+- We provide theory-lite guarantees for nonincreasing dispersion and provable termination, with a budget-feasible scheduler.
+- Across clinical diagnosis and news-bias tasks, MACI improves accuracy and calibration while reducing tokens, and converts residual uncertainty into precision RAG plans that specify what to retrieve next.
+- MACI turns debate into a budget-aware, measurable, and provably terminating controller.
+- Unmoderated or ad hoc collaboration lacks provable termination, calibrated uncertainty, and cost control [Cemri et al., 2025].
+- Common approaches use a fixed adversarial stance [Liang et al., 2024], aggregate without deliberation [Wang et al., 2023], or stop on heuristics, which wastes compute and locks in early errors.
+- A budget-feasible UCB scheduler √ over (∆α, ∆γ) achieves Õ( KT ) no-regret with zero expected budget violation (Prop.
+- 0.103), and uses 19% fewer generation tokens.
+- [Liang et al., 2024] maintain fixed adversarial intensity throughout, wasting tokens when contention becomes unproductive.
+- For highstakes applications, reliability justifies cost.
+- Coordinate multiple LLM agents to explore meaningfully and then consolidate on well-supported conclusions with calibrated confidence under a fixed token budget.
+- • Cost sprawl: Long chains consume budget without proportional gains.
+
+=== SAMPLE_SIZE (9 sentences, first 12) ===
+- On clinical diagnosis with 1,500 cases spanning 100+ diseases, MACI improves Acc@1 by +3.9 pp over majority vote and +3.7 pp 1 The control problem.
+- E.7; n=100, 2–3% winner flips; α=0.68); we use it as a soft weight and part of a compound stop rule, not a hard oracle.
+- We validate order invariance and judge-swap stability (n=100; 2–3% winner flips) and report tentatively acceptable agreement (Krippendorff’s α=0.68).
+- Kaggle Symptom– Disease [Tharmalingam, 2023]: 1,500 cases across 30 diseases.
+- Controls (CRIT and Q gates, CL schedul- Conclusion 8 On clinical diagnosis (1,500 cases), MACI improves accuracy (+3.9 pp over majority vote; +3.7 pp over fixed-contentiousness) and calibration (ECE 0.081 vs.
+- We swap the primary judge family (for example, replace Gemini with Claude) on n=100 debates and recompute winner rankings.
+- We reverse debater presentation order (A→B becomes B→A) for n=50 arguments.
+- Judge-swap reports both k=2 and k=3 outcomes for n=100.
+- JS Table 18 samples 15 articles to compare judgments from Democrats (D), Republicans (R), MACI (S), and one-shot baselines from Claude (c) and GPT-4 (g).

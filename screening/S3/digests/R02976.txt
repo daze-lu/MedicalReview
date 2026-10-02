@@ -1,0 +1,117 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Unsolvability Ceiling in Multi-LLM Routing:
+An Empirical Study of Evaluation Artifacts
+
+arXiv:2605.07395v1 [cs.LG] 8 May 2026
+
+Saloni Garg
+Independent Researcher
+San Francisco, California, USA
+
+Amit Sagtani
+San Francisco State University
+San Francisco, California, USA
+
+Abstract
+Efficient routing across multiple LLMs is central to cost-effective deployment,
+enabling better trade-offs between cost, latency, and quality. Prior work has attributed substantial routing headroom to an “unsolvability ceiling”: a non-trivial
+fraction of queries that no single model in the pool can solve correctly. In this
+paper, we present a large-scale study of multi-tier LLM routing with over 206,000
+query-model pairs across six diverse benchmarks (MMLU, MedQA, HumanEval,
+MBPP, Alpaca, ShareGPT) using the Gemma 4 and Llama 3.1 model families.
+Evaluating with both LLM-as-a-judge and exact-match metrics, we show that a
+substantial portion of reported unsolvability stems from evaluation artifacts rather
+than fundamental model limitations. We identify three primary sources: (i) systematic judge biases favoring specific response styles and verbosity, (ii) truncation
+under fixed generation budgets, and (iii) output format mismatches. Through
+dual-judge validation and exact-match grounding, we consistently reduce measured
+unsolvability across tasks. We introduce a decomposition framework that attributes
+failures to these artifacts, revealing consistent patterns across domains and model
+families. These artifacts also distort supervision signals for routing models. Standard routers trained on oracle labels are highly sensitive to class imbalance and
+frequently collapse to the majority class (∼79% smallest-tier optimal), a behavior
+confirmed via random-feature and shuffled-label controls. This leads to a 13-17
+percentage point opportunity cost in routing performance. We provide actionable
+recommendations, including dual-judge validation, exact-match anchoring, and
+cost-sensitive objectives for more robust evaluation and training. Our findings
+suggest that existing routing headroom estimates are substantially inflated, calling
+into question many reported gains and underscoring the need for reliable protocols
+in multi-LLM systems.
+
+1
+
+Introduction
+
+The problem of routing queries to the most cost-effective language model capable of answering them
+correctly has attracted significant research interest. FrugalGPT [Chen et al., 2023] demonstrated
+that cascading queries across models of increasing capability can reduce cost by up to 98% while
+matching the best individual model’s performance. RouteLLM [Ong et al., 2025] introduced a
+training framework for binary routers using human preference data, achieving over 2× cost savings
+on standard benchmarks. A central assumption underlying these gains is that routing headroom is
+real and recoverable: a non-trivial fraction of queries are genuinely unsolvable by the cheapest model
+but solvable by larger ones, and that this gap can be exploited by routing systems.
+This assumption rests on the quality of the evaluation used to measure it. When routing headroom
+is estimated from LLM-as-a-judge scores, the measured headroom reflects not only genuine model
+capability differences but also any systematic tendencies of the judge to reward or penalize model
+outputs for reasons unrelated to correctness. When it is estimated from fixed-budget inference, the
+
+measured headroom reflects not only model capability but also truncation effects that pr
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluation artifacts rather than fundamental model limitations. | Experimental Setup | Evaluation misalignment | Evaluation Framework and Artifact Decomposition | Discussion | Limitations | Related Work | Conclusion | evaluation.
+
+=== BENCHMARK (51 sentences, first 12) ===
+- In this paper, we present a large-scale study of multi-tier LLM routing with over 206,000 query-model pairs across six diverse benchmarks (MMLU, MedQA, HumanEval, MBPP, Alpaca, ShareGPT) using the Gemma 4 and Llama 3.1 model families.
+- We validate judge scores against exact-match accuracy on two benchmarks with verifiable gold labels (MMLU, MedQA), run cross-family validation with Llama-3.1-8B and Llama-3.1-70B, and train three router variants to characterize how evaluation artifacts propagate into routing model training.
+- Our judge (a state-of-the-art 26B mixture-of-experts model) diverges systematically from exact-match ground truth on both knowledge benchmarks, but in opposite directions: it assigns lower scores than exact-match on MMLU by 10-24 pp across all tiers, and higher scores than exact-match on MedQA for large models by up to 6 pp.
+- Per-source maximum token budgets are binding for MMLU (65% truncation rate) and MedQA (57% truncation rate).
+- Parse failures on MMLU range from 5.4% to 12.4% across tiers; on MedQA from 0.6% to 5.2%.
+- MMLU is 9,951 queries after deduplication (49 duplicates removed).
+- N Source 2.2 ShareGPT Alpaca MedQA MMLU MBPP HumanEval 16,318 15,000 10,000 9,951 256 164 Total 51,689 Split Avg.
+- Per-source maximum token budgets: HumanEval and MBPP: 1,024; Alpaca, ShareGPT, MedQA: 512; MMLU: 256.
+- These budgets are binding for MMLU (65% truncation rate) and MedQA (57% truncation rate), constituting Artifact 2 analyzed in Section 5.2.
+- Artifact Primary Signal Benchmarks Direction Evaluation misalignment Judge-exact-match divergence MMLU, MedQA Truncation Truncation rate score corr.
+- Parse failure rate × MMLU (65%), MedQA (57%) MMLU (5-12%), MedQA (1-5%) Judge lower on MMLU (−10 to −24 pp); higher on MedQA large models (+5-6 pp) Inflates apparent unsolvability Format mismatch 3.3 Inflates apparent unsolvability for smaller tiers Evaluation Framework and Artifact Decomposition Primary judge (LLM-as-judge).
+- For MMLU and MedQA (both multiple-choice benchmarks with gold-label correct answers), we extract the predicted answer letter (A/B/C/D) and compare against the gold label.
+
+=== BASELINE (4 sentences, first 12) ===
+- Prior work has attributed substantial routing headroom to an “unsolvability ceiling”: a non-trivial fraction of queries that no single model in the pool can solve correctly.
+- All three variants match the majority-class baseline (79.3%) with near-zero recall on non-E2B tiers.
+- All variants match or minimally exceed the majority-class baseline; recall on non-E2B tiers is near zero.
+- Variant Majority baseline feat_lr feat_mlp distilbert Acc ECE Brier R[E4B] R[26B] R[31B] 79.3% 79.27% 79.30% 79.40% N/A 0.012 0.049 0.051 N/A 0.353 0.362 0.332 0% 0% 0% 0% 0% 0% 0% 3.6% 0% 0% 0% 0% Table 15: Sanity checks confirming routing collapse mechanism.
+
+=== ARCHITECTURE (8 sentences, first 12) ===
+- Our findings suggest that existing routing headroom estimates are substantially inflated, calling into question many reported gains and underscoring the need for reliable protocols in multi-LLM systems.
+- Table 6 disaggregates reported unsolvability by source.
+- The headline 17.0% aggregate figure conceals opposing benchmark-level corrections: MMLU unsolvability is overstated by judge metrics; MedQA unsolvability is understated.
+- Table 12 reports overall score=2 rates; Table 13 disaggregates by source.
+- 9 Discussion 9.1 Recommendations for Robust Routing Evaluation Dual-judge validation.
+- RouterArena [Lu et al., 2025] provides comprehensive router comparison across 9 domains and 44 categories; their finding that aggregate metrics hide domain and difficulty nuances is strongly consistent with our results.
+- We recommend dual-judge validation, exact-match anchoring, truncation-aware generation budgets, and cost-sensitive training objectives as the minimum protocol for reliable multi-LLM routing evaluation.
+- RouterBench: A benchmark for multi-LLM routing system.
+
+=== ABLATION (8 sentences, first 12) ===
+- We validate judge scores against exact-match accuracy on two benchmarks with verifiable gold labels (MMLU, MedQA), run cross-family validation with Llama-3.1-8B and Llama-3.1-70B, and train three router variants to characterize how evaluation artifacts propagate into routing model training.
+- 3.4 Router Training Three variants predict the optimal tier label (E2B, E4B, 26B-A4B, or 31B) for each query.
+- This reflects a known evaluation misalignment on domain-specialized tasks: the judge rewards the surface properties of expert discourse without the domain knowledge required to verify factual correctness of the terminal answer.
+- All three variants match the majority-class baseline (79.3%) with near-zero recall on non-E2B tiers.
+- Feature ablation (all 13 features, no length features, length features only) all yield 79.27-79.30% accuracy and 0% recall on non-E2B tiers, confirming routing decisions are independent of the provided features.
+- All variants match or minimally exceed the majority-class baseline; recall on non-E2B tiers is near zero.
+- Variant Majority baseline feat_lr feat_mlp distilbert Acc ECE Brier R[E4B] R[26B] R[31B] 79.3% 79.27% 79.30% 79.40% N/A 0.012 0.049 0.051 N/A 0.353 0.362 0.332 0% 0% 0% 0% 0% 0% 0% 3.6% 0% 0% 0% 0% Table 15: Sanity checks confirming routing collapse mechanism.
+- All three router variants collapse to majority-class prediction (79.3%), with near-zero 11 recall on non-E2B tiers; random-feature and shuffled-label controls confirm this is caused entirely by the label marginal.
+
+=== COST (49 sentences, first 12) ===
+- We identify three primary sources: (i) systematic judge biases favoring specific response styles and verbosity, (ii) truncation under fixed generation budgets, and (iii) output format mismatches.
+- This leads to a 13-17 percentage point opportunity cost in routing performance.
+- We provide actionable recommendations, including dual-judge validation, exact-match anchoring, and cost-sensitive objectives for more robust evaluation and training.
+- 1 Introduction The problem of routing queries to the most cost-effective language model capable of answering them correctly has attracted significant research interest.
+- FrugalGPT [Chen et al., 2023] demonstrated that cascading queries across models of increasing capability can reduce cost by up to 98% while matching the best individual model’s performance.
+- RouteLLM [Ong et al., 2025] introduced a training framework for binary routers using human preference data, achieving over 2× cost savings on standard benchmarks.
+- When it is estimated from fixed-budget inference, the measured headroom reflects not only model capability but also truncation effects that prevent models from completing responses.
+- Per-source maximum token budgets are binding for MMLU (65% truncation rate) and MedQA (57% truncation rate).
+- The opportunity cost (routing performance achievable with dual-judge oracle labels and cost-sensitive objectives versus collapsed routers) is 13-17 percentage points across knowledge-intensive benchmarks.
+- E4B and 26B-A4B share approximately equal active parameter counts (∼4B per forward pass), predicting near-identical inference latency.
+- The MoE model’s 26B total parameters encode substantially more knowledge than a 4B dense model: equal inference cost, substantially different knowledge capacity.
+- The 26B-A4B MoE model activates only ∼4B parameters per forward pass (equal active compute to E4B) while carrying 26B total parameters of knowledge capacity.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Training uses the Alpaca train split (n = 12,000); evaluation uses the Alpaca test split (n = 3,000).
+- 7 Cross-Family Validation We run Llama-3.1-8B (full dataset, n = 51,682) and Llama-3.1-70B (stratified sample, n = 10,722) through the same pipeline.

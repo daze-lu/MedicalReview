@@ -1,0 +1,116 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) | 979-8-3315-6701-9/26/$31.00 ©2026 IEEE | DOI: 10.1109/ICASSP55912.2026.11461952
+
+GAME-THEORETIC INSIGHTS INTO MULTI-AGENT LLM DEBATE FOR ENHANCED
+CLINICAL QUESTION ANSWERING
+Sweekar Sudhakara1* , Sagar Sudhakara2*
+1
+
+Qualcomm Technologies, Inc., San Diego, USA
+
+2
+
+University of Southern California, Los Angeles, USA
+
+sweesudh@qti.qualcomm.com, sagarsud@usc.edu
+
+ABSTRACT
+
+Index Terms— Multi-Agent Debate, LLMs, Collaborative game, Clinical QA systems, MedQA.
+
+aggregating their answers by majority vote amplifies accuracy, echoing the Condorcet jury effect. If agents also estimate confidence, a LLM judge-based aggregation can further
+refine decisions. We additionally propose an early stopping
+rule: if strong consensus emerges early, the debate terminates,
+saving computation.
+Our contributions are threefold: (I) We formalize MAD as
+a cooperative game and prove basic guarantees: majority voting improves accuracy (Theorem 1), and confidence-weighted
+aggregation is optimal under calibration (Theorem 2). (II)
+We design an algorithmic framework where multiple Claude
+agents adopt distinct personas, exchange arguments for limited rounds, and either vote or defer to a judge, with an earlystopping rule to improve efficiency (Proposition 1). (III) On
+the MedQA dataset [3], MAD with 3 agents consistently outperforms single-shot and chain-of-thought prompting across
+five Claude variants. For example, Claude Sonnet 3.7 reaches
+90% accuracy with MAD vs. 88% with CoT, the strongest
+result in our tests. Analysis of debate dynamics further shows
+high early-stop rates (up to 85%) and improved confidence,
+aligning with our theoretical predictions.
+
+1. INTRODUCTION
+
+2. RELATED WORK
+
+Recent advances in large language models have led to impressive performance on medical question answering tasks
+[1], including the USMLE medical board exams. For example, GPT-4 has demonstrated expert-level scores on medical
+benchmarks without domain-specific tuning [2]. Despite this
+progress, ensuring reliability and accuracy of answers in clinical applications remains critical. A single LLM reasoning
+in isolation may produce incorrect or uncalibrated answers,
+which is problematic in high-stakes domains like healthcare.
+One promising direction to improve reliability is to have multiple agents reason and debate, cross-examining each other’s
+conclusions before finalizing an answer.
+In this paper, we investigate whether a MAD framework
+can improve clinical QA. The key idea is that multiple agents
+bring diverse reasoning paths and can catch each other’s mistakes. When agents are more likely than not to be correct,
+
+Prompting and chain-of-thought reasoning: Prompting techniques [4] that elicit intermediate reasoning steps have improved the performance of single-agent QA. [5] introduced
+Chain-of-Thought (CoT) prompting, which enables LLMs
+to break down problems into step-by-step reasoning, significantly boosting accuracy on complex tasks. Building on
+CoT, [6] proposed a self-consistency decoding strategy: by
+sampling multiple reasoning paths and taking a majority vote
+among their answers [7], one can ensemble the model with
+itself and improve reliability. These works [8, 9] inspire our
+baseline comparisons (CoT and self-consensus) and highlight
+the benefit of aggregating multiple reasoning attempts, albeit
+from one model.
+Multi-agent debate and collaboration: Engaging multiple agents in
+
+=== SECTION HEADINGS ===
+ABSTRACT | result in our tests. Analysis of debate dynamics further shows | 1. INTRODUCTION | 2. RELATED WORK | conclusions before finalizing an answer. | 5. RESULTS AND DISCUSSION | 6. CONCLUSION | limitation, early stopping and adaptive routing can capture
+
+=== BENCHMARK (8 sentences, first 12) ===
+- (III) On the MedQA dataset [3], MAD with 3 agents consistently outperforms single-shot and chain-of-thought prompting across five Claude variants.
+- RELATED WORK Recent advances in large language models have led to impressive performance on medical question answering tasks [1], including the USMLE medical board exams.
+- We implement MAD for multiple-choice medical questions (MedQA) and evaluate it across five frontier language models, comparing single-shot prompting, chain-of-thought (CoT), and MAD with 2 or 3 agents.
+- Medical question answering: The MedQA dataset [3] provides a challenging benchmark of multiplechoice medical exam questions.
+- Recent large models [12, 13, 14] have made great strides on this task: e.g., fine-tuned models like Med-PaLM and general models like GPT-4 reach or exceed the passing score on USMLE-style questions [2].
+- PROBLEM SETUP We focus on multiple-choice clinical question answering, specifically the USMLE-style questions from MedQA.
+- Accuracy on MedQA (50 sampled hard questions for targeted stress test), reported with 95% bootstrap confidence intervals.
+- Experiments on MedQA with five Claude models confirmed these predictions: MAD with three agents consistently outperformed single-shot and CoT prompting, achieving up to 90% accuracy on Claude Sonnet 3.7.
+
+=== BASELINE (34 sentences, first 12) ===
+- aggregating their answers by majority vote amplifies accuracy, echoing the Condorcet jury effect.
+- Our contributions are threefold: (I) We formalize MAD as a cooperative game and prove basic guarantees: majority voting improves accuracy (Theorem 1), and confidence-weighted aggregation is optimal under calibration (Theorem 2).
+- (III) On the MedQA dataset [3], MAD with 3 agents consistently outperforms single-shot and chain-of-thought prompting across five Claude variants.
+- 88% with CoT, the strongest result in our tests.
+- When agents are more likely than not to be correct, Prompting and chain-of-thought reasoning: Prompting techniques [4] that elicit intermediate reasoning steps have improved the performance of single-agent QA.
+- [5] introduced Chain-of-Thought (CoT) prompting, which enables LLMs to break down problems into step-by-step reasoning, significantly boosting accuracy on complex tasks.
+- Building on CoT, [6] proposed a self-consistency decoding strategy: by sampling multiple reasoning paths and taking a majority vote among their answers [7], one can ensemble the model with itself and improve reliability.
+- These works [8, 9] inspire our baseline comparisons (CoT and self-consensus) and highlight the benefit of aggregating multiple reasoning attempts, albeit from one model.
+- Our game-theoretic analysis shows that majority voting improves accuracy, confidence-weighted aggregation (e.g., with an LLM judge) is optimal under calibration, and early stopping yields efficiency with little loss.
+- We implement MAD for multiple-choice medical questions (MedQA) and evaluate it across five frontier language models, comparing single-shot prompting, chain-of-thought (CoT), and MAD with 2 or 3 agents.
+- MAD with 3 agents consistently outperforms singleshot and CoT, reaching 90% accuracy on Claude Sonnet 3.7 (vs.
+- Chain-of-Thought (CoT): The agent is prompted to produce a step-by-step reasoning (“think step by step”) and then an answer.
+
+=== ARCHITECTURE (50 sentences, first 12) ===
+- aggregating their answers by majority vote amplifies accuracy, echoing the Condorcet jury effect.
+- If agents also estimate confidence, a LLM judge-based aggregation can further refine decisions.
+- We additionally propose an early stopping rule: if strong consensus emerges early, the debate terminates, saving computation.
+- Our contributions are threefold: (I) We formalize MAD as a cooperative game and prove basic guarantees: majority voting improves accuracy (Theorem 1), and confidence-weighted aggregation is optimal under calibration (Theorem 2).
+- Analysis of debate dynamics further shows high early-stop rates (up to 85%) and improved confidence, aligning with our theoretical predictions.
+- Despite this progress, ensuring reliability and accuracy of answers in clinical applications remains critical.
+- One promising direction to improve reliability is to have multiple agents reason and debate, cross-examining each other’s conclusions before finalizing an answer.
+- These works [8, 9] inspire our baseline comparisons (CoT and self-consensus) and highlight the benefit of aggregating multiple reasoning attempts, albeit from one model.
+- Multi-agent debate and collaboration: Engaging multiple agents in deliberation has been explored to enhance factual accuracy and alignment.
+- [10] first proposed AI debate as a safety technique, where two agents argue and a human judge decides the winner, incentivizing truthful answers.
+- We study multi-agent debate (MAD), where multiple LLM agents critique and aggregate each other’s answers.
+- Our game-theoretic analysis shows that majority voting improves accuracy, confidence-weighted aggregation (e.g., with an LLM judge) is optimal under calibration, and early stopping yields efficiency with little loss.
+
+=== ABLATION (3 sentences, first 12) ===
+- (III) On the MedQA dataset [3], MAD with 3 agents consistently outperforms single-shot and chain-of-thought prompting across five Claude variants.
+- This is a variant of Condorcet’s Jury Theorem.
+- Bars compare normalized early stop rate, average rounds run, and normalized average confidence across Claude model variants.
+
+=== COST (5 sentences, first 12) ===
+- Moreover, early consensus allows most debates to end in early rounds, reducing latency.
+- Proposition 1 establishes that, under mild assumptions, introducing an early stopping criterion substantially reduces the number of debate rounds—and thus computational and token costs—while preserving accuracy.
+- The main drawback is cost, but early stopping and adaptive routing (invoking MAD only when a confidence proxy is low) can capture most of the accuracy gains at reduced cost.
+- Debate dynamics further showed that stronger models are more confident and decisive, with high early-stop rates leading to reduced latency while preserving accuracy.
+- While cost remains a limitation, early stopping and adaptive routing can capture most of the gains at lower expense.

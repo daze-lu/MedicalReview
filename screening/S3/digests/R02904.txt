@@ -1,0 +1,80 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedCoRAG: Interpretable Hepatology Diagnosis via Hybrid Evidence Retrieval and
+Multispecialty Consensus
+Zheng Lia , Jiayi Xua , Zhikai Hua , Hechang Chenb , Lele Congc , Yunyun Wangd,∗, Shuchao Panga,e,∗
+a School of Cyber Science and Engineering, Nanjing University of Science and Technology, Nanjing, 210094, China
+b School of Artificial Intelligence, Jilin University, Changchun, 130015, China
+c Department of Neurology, China-Japan Union Hospital of Jilin University, Changchun, 130033, China
+d Department of Anesthesiology, China-Japan Union Hospital of Jilin University, Changchun, 130033, China
+
+arXiv:2603.05129v1 [cs.AI] 5 Mar 2026
+
+e School of Computing, Macquarie University, Sydney, NSW 2109, Australia
+
+Abstract
+Diagnosing hepatic diseases accurately and interpretably is critical, yet it remains challenging in real-world clinical settings. Existing AI approaches for clinical diagnosis often lack transparency, structured reasoning, and deployability. Recent efforts have
+leveraged large language models (LLMs), retrieval-augmented generation (RAG), and multi-agent collaboration. However, these
+approaches typically retrieve evidence from a single source and fail to support iterative, role-specialized deliberation grounded in
+structured clinical data. To address this, we propose MedCoRAG (i.e., Medical Collaborative RAG), an end-to-end framework
+that generates diagnostic hypotheses from standardized abnormal findings and constructs a patient-specific evidence package by
+jointly retrieving and pruning UMLS knowledge graph paths and clinical guidelines. It then performs Multi-Agent Collaborative
+Reasoning: a Router Agent dynamically dispatches Specialist Agents based on case complexity; these agents iteratively reason over
+the evidence and trigger targeted re-retrievals when needed, while a Generalist Agent synthesizes all deliberations into a traceable
+consensus diagnosis that emulates multidisciplinary consultation. Experimental results on hepatic disease cases from MIMIC-IV
+show that MedCoRAG outperforms existing methods and closed-source models in both diagnostic performance and reasoning
+interpretability.
+Keywords: Clinical Decision Support, Large Language Models, Retrieval-Augmented Generation, Multiple Agents
+
+1. Introduction
+In the era of AI-driven precision medicine, accurate and interpretable diagnosis of hepatic diseases from real-world Electronic Health Records (EHRs) is vital but challenging. Early
+detection, which enables timely intervention, is crucial to prevent irreversible damage and significantly improve outcomes.
+However, these conditions often present with vague, overlapping symptoms [1]. This clinical urgency demands not only reliable but also transparent methods that translate complex EHR
+data into actionable and explainable diagnostic insights.
+Large language models have demonstrated impressive capabilities on general medical benchmarks [2, 3] and offer a
+promising foundation for clinical AI. However, when deployed
+on real-world EHR data such as MIMIC-IV [4], they face significant hurdles in the hepatology context: their knowledge is
+static and potentially outdated, sometimes yielding confident
+yet incorrect diagnoses [5, 6, 7]. More critically, their reasoning
+processes lack traceable, step-by-step justification—making it
+∗ Corresponding author
+
+Email addresses: lizheng050427@163.com (Zheng Li),
+xujiayi041109@163.com (Jiayi Xu), huzhikai1115@163.com (Zhikai
+Hu), chenhc@jlu.edu.cn (Hechang Chen),
+congll18@mails.jlu.ed
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | data into actionable and explainable diagnostic insights. | 2. Related Work | framework that dynamically emulates hepatology MDT | 3. Methodology | 4. Experiments | Data and code availability | 6. Conclusion
+
+=== BASELINE (4 sentences, first 12) ===
+- Early multiagent frameworks established role-based clinical collaboration through zero-shot role playing [11], argumentation-driven explainability [18], or simulated clinical environments [15, 30].
+- Analysis We compare MedCoRAG against a comprehensive set of baselines spanning model scale and reasoning architecture, all evaluated on the same test set using identical clinical narratives.
+- Evaluated on real-world hepatic cases from MIMIC-IV, MedCoRAG outperforms a wide range of baselines, demonstrating superior diagnostic performance and reasoning explainability.
+- Gerstein, Medagents: Large language models as collaborators for zero-shot medical reasoning, in: Findings of the Association for Computational Linguistics: ACL 2024, 2024, pp.
+
+=== ARCHITECTURE (45 sentences, first 12) ===
+- Recent efforts have leveraged large language models (LLMs), retrieval-augmented generation (RAG), and multi-agent collaboration.
+- To address this, we propose MedCoRAG (i.e., Medical Collaborative RAG), an end-to-end framework that generates diagnostic hypotheses from standardized abnormal findings and constructs a patient-specific evidence package by jointly retrieving and pruning UMLS knowledge graph paths and clinical guidelines.
+- It then performs Multi-Agent Collaborative Reasoning: a Router Agent dynamically dispatches Specialist Agents based on case complexity; these agents iteratively reason over the evidence and trigger targeted re-retrievals when needed, while a Generalist Agent synthesizes all deliberations into a traceable consensus diagnosis that emulates multidisciplinary consultation.
+- However, raw KG paths often contain irrelevant or implausible links, and these methods still fail to incorporate context-sensitive guidance from clinical practice guidelines—such as diagnostic criteria or evidence hierarchies.
+- Meanwhile, emerging multi-agent frameworks aim to emulate multidisciplinary consultation by deploying specialized agents that collaboratively debate differentials through iterative dialogue [3, 11, 12].
+- (3) Static RAG & Multi-Agent Systems Diagnosis Diagnosis Madical Guide Knowledge Graph (4) MedCoRAG (Ours) Hybrid RAG Pruned Pruned Knowledge Mecica Graph Guide Iterative Retrieval Complex • We conduct comprehensive experiments on hepatic disease cases from the MIMIC-IV dataset.
+- Collaborative Reasoning Reports EHR Data Simple Diagnosis and Reasons Figure 1: Comparative Overview of Medical Diagnostic Reasoning Frameworks 2.
+- To address these gaps, we propose MedCoRAG (i.e., Medical Collaborative RAG), a hybrid RAG and multi-agent framework that grounds multidisciplinary clinical reasoning [19] in unified evidence synthesis.
+- In complex cases, the system dynamically dispatches relevant specialist agents such as Hepatology or Oncology based on clinical context; these specialists perform iterative reasoning over the evidence package and trigger targeted retrievals whenever current evidence is insufficient.
+- The Generalist Agent ultimately produces a single, traceable consensus diagnosis through holistic adjudication of all specialist inputs, deliberation history, and unresolved uncertainties.
+- To summarize, our contributions are as follows: Multi-Agent Systems for Clinical Collaboration.
+- Early multiagent frameworks established role-based clinical collaboration through zero-shot role playing [11], argumentation-driven explainability [18], or simulated clinical environments [15, 30].
+
+=== ABLATION (3 sentences, first 12) ===
+- Notably, disabling multi-agent deliberation (w/o MA) reduces F1 by 9.42 points compared to the full model, indicating that agent interaction plays a critical role in refining diagnostic hypotheses.
+- Similarly, omitting clinical guides (w/o CG) or the knowledge graph (w/o KG) results in F1 scores below 74, suggesting that structured external evidence is essential for accurate reasoning.
+- The relatively stronger performance of w/o TD (F1: 74.48) implies that while teacher-guided distillation further enhances performance, the core gains stem from the integration of authoritative knowledge and collaborative agent 5.3.
+
+=== COST (6 sentences, first 12) ===
+- In the first stage, a bi-encoder computes dense embeddings for queries and guideline segments, and uses cosine similarity to retrieve the Top-K most relevant segments (K = 8).
+- The calibrated confidence score s(t) i , which quantifies diagnostic plausibility, is computed as: s(t) i =  1 X (i) I oa = S , |Ai | a∈A 4.
+- The student model is fine-tuned via supervised learning with LoRA [54] for three epochs, using a cosine-decayed learning rate initialized at 5 × 10−5 , an effective batch size of 8 via gradient accumulation, and a maximum sequence length of 11,000 tokens, all in bf16 precision on a single A800 GPU.
+- Deployment Cost and Efficiency The one-time cost to construct the teacher-generated training dataset using Qwen3-Max is $24.53, with no recurring expenses thereafter.
+- At inference time, MedCoRAG exhibits predictable latency: cases requiring multi-agent collaborative reasoning take an average of 33.36 seconds, while simpler cases handled by a single generalist agent complete in just 9.95 seconds.
+- Costello, The impact of multidisciplinary team meetings on patient assessment, management and outcomes in oncology settings: a systematic review of the literature, Cancer treatment reviews 42 (2016) 56–72.

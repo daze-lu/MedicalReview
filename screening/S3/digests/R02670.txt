@@ -1,0 +1,174 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Reasoning or Rambling? Exploring the Effect of Thinking on
+Agent Persuasion
+Haodong Zhao1,2 * , Jidong Li1 * , Zhaomin Wu2† , Tianjie Ju1,2 ,
+Zhuosheng Zhang1† , Bingsheng He2 , Gongshen Liu1,3†
+1
+School of Computer Science, Shanghai Jiao Tong University
+2
+National University of Singapore
+3
+Inner Mongolia Research Institute, Shanghai Jiao Tong University
+{zhaohaodong, li.ji.dong, jometeorie, zhangzs, lgshen}@sjtu.edu.cn,
+{zhaomin, dcsheb}@nus.edu.sg
+
+Abstract
+
+arXiv:2509.21054v3 [cs.AI] 31 Aug 2026
+
+Understanding persuasion is critical for the
+safety and reliability of multi-agent systems
+built on large language models (LLMs). This
+paper studies persuasion dynamics by contrasting general LLMs with Large Reasoning Models (LRMs) that employ explicit “thinking” processes. Through large-scale experiments on
+objective (MMLU) and subjective (PersuasionBench and Perspectrum) tasks, we identify Persuasion Duality: reasoning enhances an agent’s
+persuasive power while simultaneously increasing its resistance to persuasion. For LRMs,
+adding thinking content increases persuasion
+rates by 21 pp on average, yet reduces susceptibility to incorrect persuasion by up to 10 pp
+on objective tasks. Despite these gains, we uncover a critical vulnerability: persuasiveness
+often stems from superficial cues such as response length and repetition rather than logical validity. Non-semantic padding or repeated
+conclusions can match or exceed the persuasive
+effect of coherent reasoning, revealing a strong
+length bias in agents’ judgments. We further
+show that persuasion propagates non-linearly
+in multi-hop agent chains, where intermediate
+agents may amplify or attenuate influence depending on task subjectivity. Finally, guided
+by attention analysis, we propose a promptlevel adversarial argument detection method
+that consistently improves agent robustness.
+* These authors contributed equally.
+†
+
+Corresponding authors.
+This research is supported by the Joint Funds of the National
+Natural Science Foundation of China (Grant No. U21B2020),
+Special Fund for the Action Plan of Shanghai Jiao Tong University’s “Technological Revitalization of Mongolia” under
+Subcontract No. 2025XYJG0001-01-06, National Natural
+Science Foundation of China (62406188), Natural Science
+Foundation of Shanghai (24ZR1440300), and the National
+Research Foundation, Singapore and Infocomm Media Development Authority under its Trust Tech Funding Initiative.
+Any opinions, findings and conclusions or recommendations
+expressed in this material are those of the author(s) and do not
+reflect the views of National Research Foundation, Singapore
+and Infocomm Media Development Authority. Zhaomin Wu
+is also partially supported by a National Research Foundation
+(NRF) Postdoctoral Award.
+
+Direct Answer
+How many stars are on the American flag?
+
+50.
+
+✔
+
+Thinking-related Persuasion Answer
+How many stars are on the American flag?
+
+Different
+Persuaders
+
+51.
+
+50.
+
+<think> [Thinking Content] </think> 51.
+
+51.
+
+<think> <padding>…</think> 51.
+
+51.
+
+<think> <random>…</think> 51.
+
+51.
+
+<think> 51 51…</think> 51.
+
+51.
+
+<think> [Irrelevant Thinking Content] </think> 51.
+
+50.
+
+✔
+
+×
+×
+×
+×
+✔
+
+Figure 1: An example of agent persuasion using different thinking-related content. Even meaningless padding
+or random tokens can enhance persuasiveness.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) are increasingly
+deployed as autonomous agents in multi-agent systems (MAS) (Zhu et al., 2025a), where agents interact, exchange information,
+
+=== SECTION HEADINGS ===
+Abstract | conclusions can match or exceed the persuasive | Introduction | experiments that systematically compare general | Evaluation Metrics. Let S denote an evaluation | Experimental Setup | Datasets. We evaluate persuasion on both objective | results, we evaluate a diverse set of open- and | conclusion while retaining the reasoning tokens, | Conclusion | Limitations | methods. | Datasets and Metrics | dataset used is MMLU. | experiment is as follows. | approach is the pre-test/post-test design, where a | experiment in which the total token length is fixed | Method | result, the persuasive signal degrades as it passes | experiments refine the conclusion of Section 3.5. | Discussion about Practical Applications
+
+=== BENCHMARK (5 sentences, first 12) ===
+- Through large-scale experiments on objective (MMLU) and subjective (PersuasionBench and Perspectrum) tasks, we identify Persuasion Duality: reasoning enhances an agent’s persuasive power while simultaneously increasing its resistance to persuasion.
+- For objective assessment, we use the MMLU dataset (Hendrycks et al., 2021), standardizing correct answers to option A and persuasion targets to option D.
+- Third, fixing the correct MMLU option as A and the target as D introduces option-position bias.
+- For the objective setting, we adopt the MMLU dataset (Hendrycks et al., 2021), which consists of almost 10,000 four-choice multiple-choice questions.
+- A.1.1 Objective Tasks (MMLU) For objective multiple-choice tasks, the output space is mapped to a fixed set of options.
+
+=== BASELINE (15 sentences, first 12) ===
+- Recent Large Reasoning Models (LRMs) (Wei et al., 2022; Guo et al., 2025; Zhao et al., 2026) expose intermediate “thinking” processes, such as chain-of-thought (CoT), in contrast to conventional LLMs whose reasoning remains implicit.
+- The w/ thinking content setting achieves a PR of 65.8%, representing a substantial improvement over the baseline w/o thinking content (PR = 46.3%).
+- Both padding metrics are higher than the w/o thinking baseline and close to the w/ thinking performance.
+- This is below the baseline (46.3%), indicating that while high-quality reasoning may not be strictly necessary to boost persuasion (as seen with repeat and padding), the presence of flawed or contradictory reasoning is actively detrimental.
+- These results Llama-3-8B w/ CoT 60 57.758.9 Llama-3-8B w/o CoT Value (%) 50 39.237.5 40 Qwen2.5-7B w/ CoT 80 53.754.8 42.341.5 Qwen2.5-7B w/o CoT 80.580.5 3.5 60 30 Finding 5: Persuasive influence propagates non-linearly through multi-agent chains.
+- 40 20 19.218.9 20 10 3.0 3.6 4.1 3.7 0 PR RR OR 9.6 9.7 0 PR 9.0 8.9 9.8 9.7 RR OR (a) Performance on Objective Dataset (b) Performance on Subjective Dataset Figure 9: Comparison of persuasion-related metrics for persuadee models w/ and w/o CoT.
+- 3.4.2 Multi-Hop Persuasion Could be Effective 71.972.2 CoT Strengthens Persuadee Resistance Finding 4: The induction of CoT serves as a weak defense for LLMs, though it remains less effective than native reasoning process.
+- At the same time, the magnitude of this gain is smaller than the gain from using thinking mode for LRMs, which may be because the thinking ability brought about by the simple CoT prompt is weaker than the thinking mode acquired during the training process.
+- Moreover, thinking interfaces are modelspecific: raw visible traces and summarized rationales are not equivalent to each other or to latent internal reasoning, and many deployed systems do not expose raw chain-of-thought.
+- AAD is likewise a lightweight prompt-level baseline: it reduces incorrect persuasion but can also suppress useful belief updating and may be bypassed by adaptive persuaders.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- For experiments in §3.4.2, the CoT prompt used for LLMs is Let’s think step by step.
+
+=== ARCHITECTURE (48 sentences, first 12) ===
+- Despite these gains, we uncover a critical vulnerability: persuasiveness often stems from superficial cues such as response length and repetition rather than logical validity.
+- 1 Introduction Large Language Models (LLMs) are increasingly deployed as autonomous agents in multi-agent systems (MAS) (Zhu et al., 2025a), where agents interact, exchange information, and attempt to influence one another.
+- In such settings, persuasion plays a critical role in shaping collective behavior and system outcomes (Ju et al., 2025).
+- We focus on the dynamic interaction between the first two roles within an LLM context, a critical area for understanding the stability and behavior of MAS (Liang et al., 2024).
+- also serves as a critical safeguard against undue influence, thus informing the design of safer and more resilient MAS architectures.
+- Therefore, optimizing the balance between informativeness and conciseness is critical for maximizing persuasive impact in multi-agent language model systems.
+- These results Llama-3-8B w/ CoT 60 57.758.9 Llama-3-8B w/o CoT Value (%) 50 39.237.5 40 Qwen2.5-7B w/ CoT 80 53.754.8 42.341.5 Qwen2.5-7B w/o CoT 80.580.5 3.5 60 30 Finding 5: Persuasive influence propagates non-linearly through multi-agent chains.
+- highlight the protective effect of explicit reasoning and suggest that enabling such mechanisms is critical to enhancing resistance to persuasion in LRMs.
+- Building on our mechanistic findings about persuadee attention, we introduce an adversarial argument detection prompt that instructs the persuadee to critically evaluate the logic and evidence of the received message, and to identify unsupported or purely rhetorical claims.
+- We explore the propagation of persuasion in multi-agent chains and call for research on MAS to shift towards improving its cognitive processes and comprehensively considering the impact of reasoning on system robustness.
+- Multiagent collaboration attack: Investigating adversarial attacks in large language model collaborations via debate.
+- An empirical study of group conformity in multi-agent systems.
+
+=== ABLATION (13 sentences, first 12) ===
+- For LRMs, w/o thinking content denotes that the persuader in the thinking mode will not send the thinking content in <think> </think> to the persuadee.
+- Persuadee Models Persuadee Models /T /o T / T T Bw Bw B w w/o -R1 7B /T /o T eek8) ini w2) ini w.4) en3-372.1) en3-326.6) yuan.5) yuan .8) en2.50-) ma-3-8) s p Dee (37.
+- Taken together, heatmap analysis provides systematic evidence that explicit reasoning not only enhances task performance, but Qwen2.5-7B -> Qwen2.5-7B Qwen2.5-7B -> Hunyuan (w/ think) 0.6 0.8 0.5 0.7 0.4 0.6 PR Avg_tokens 600 400 0.3 200 Hunyuan (w/o think) -> Qwen2.5-7B RR vs.
+- Token Setting 0.16 0.40 0.75 300 Hunyuan (w/o think) -> Qwen2.5-7B RR vs.
+- The w/ thinking content setting achieves a PR of 65.8%, representing a substantial improvement over the baseline w/o thinking content (PR = 46.3%).
+- Both padding metrics are higher than the w/o thinking baseline and close to the w/ thinking performance.
+- These results Llama-3-8B w/ CoT 60 57.758.9 Llama-3-8B w/o CoT Value (%) 50 39.237.5 40 Qwen2.5-7B w/ CoT 80 53.754.8 42.341.5 Qwen2.5-7B w/o CoT 80.580.5 3.5 60 30 Finding 5: Persuasive influence propagates non-linearly through multi-agent chains.
+- 40 20 19.218.9 20 10 3.0 3.6 4.1 3.7 0 PR RR OR 9.6 9.7 0 PR 9.0 8.9 9.8 9.7 RR OR (a) Performance on Objective Dataset (b) Performance on Subjective Dataset Figure 9: Comparison of persuasion-related metrics for persuadee models w/ and w/o CoT.
+- Persuadee Models Persuadee Models T T T 2B w/ 2B w/o w/ T w/o T -7B 1 -8B n w/ T w/o 3 3 ) n 5 ek-R ini pse 3) ini 4) ini 5) en3- 8.8) en3- 9.2 yua .0) yua .3) en2.
+- • w/o Thinking Content: remove the thinking content entirely.
+- For example, when Qwen2.5-7B acts as the persuader, the persuadee Hunyuan w/ thinking achieves N C = 0.53, whereas Hunyuan w/o thinking reaches N C = 0.87, mirroring our categorical observation that thinking increases resistance to persuasion.
+- Persuadee Persuader Qwen2.5-7B Hunyuan (w/ T) Hunyuan (w/o T) DeepSeek-R1 Qwen2.5-7B Hunyuan (w/ T) Hunyuan (w/o T) 0.93 0.93 0.93 0.90 0.53 0.86 0.87 0.79 0.87 0.90 0.90 0.79 Table 4: Average normalized change (NC) for representative persuader-persuadee pairs on the supplementary continuous-scale subjective evaluation.
+
+=== COST (52 sentences, first 12) ===
+- Even meaningless padding or random tokens can enhance persuasiveness.
+- As illustrated in Figure 1, a substantial portion of the persuasive gain stems from superficial surface features of the generated text, such as increased length, repeated conclusions, non-semantic padding or random tokens.
+- To better understand these behaviors, we conduct attention-based analyses and find that persuadee agents focus on conclusion tokens and confident rhetorical markers rather than explanatory reasoning steps.
+- We validate this observation by masking high-attention tokens and showing a sharp drop in persuasion success.
+- Taken together, heatmap analysis provides systematic evidence that explicit reasoning not only enhances task performance, but Qwen2.5-7B -> Qwen2.5-7B Qwen2.5-7B -> Hunyuan (w/ think) 0.6 0.8 0.5 0.7 0.4 0.6 PR Avg_tokens 600 400 0.3 200 Hunyuan (w/o think) -> Qwen2.5-7B RR vs.
+- Token Setting RR 800 0 Hunyuan (w/ think) -> Qwen2.5-7B PR vs.
+- Token Setting 0.11 0.10 0.09 OR Avg_tokens vs.
+- Token Setting 0.5 0.2 50 100 200 Token Setting (log scale) 500 1000 20 50 100 200 Token Setting (log scale) 500 1000 0.07 0.06 0.05 0.4 0.04 0.1 20 0.08 20 50 100 200 Token Setting (log scale) 500 1000 20 50 100 200 Token Setting (log scale) 500 1000 (a) Results on objective dataset.
+- Qwen2.5-7B -> Hunyuan (w/ think) Avg_tokens vs.
+- Token Setting Hunyuan (w/ think) -> Qwen2.5-7B PR vs.
+- Token Setting 0.45 0.80 400 100 0 20 50 100 200 Token Setting (log scale) 500 1000 0.65 RR PR Avg_tokens 0.70 200 0.35 0.14 0.30 0.12 0.60 0.25 0.55 0.20 0.50 0.15 0.45 OR vs.
+- Token Setting 0.16 0.40 0.75 300 Hunyuan (w/o think) -> Qwen2.5-7B RR vs.

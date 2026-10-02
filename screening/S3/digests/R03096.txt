@@ -1,0 +1,107 @@
+=== FIRST PAGES (title, authors, abstract) ===
+BIT.UA-AAUBS at ArchEHR-QA 2026: Evaluating Open-Source and
+Proprietary LLMs via Prompting in Low-Resource QA
+Richard A. A. Jonker∗† , Alexander Christiansen∗ , Alexandros Maniatis∗ ,
+Rúben Garrido† , Rogério Braunschweiger de Freitas Lima∗ ,
+Roman Jurowetzki∗ , and Sérgio Matos†
+Aalborg University Business School
+Fibigerstræde 2, Aalborg East 9220, Denmark
+{raaj, ach22, amania24, rlima23, roman}@business.aau.dk
+∗
+
+IEETA, DETI, LASI, University of Aveiro
+Campus Universitário de Santiago, Aveiro 3810-193, Portugal
+{richard.jonker, rubengarrido, aleixomatos}@ua.pt
+
+arXiv:2605.03618v1 [cs.CL] 5 May 2026
+
+†
+
+Abstract
+This paper presents the joint participation of the BIT.UA and AAUBS groups in the ArchEHR-QA 2026 shared
+task, which focuses on clinical question answering and evidence grounding in a low-resource setting. Due to the
+absence of training data and the strict data privacy constraints inherent to the healthcare domain (e.g. GDPR),
+we investigate the capabilities of Large Language Models (LLMs) without weight updates. We evaluate several
+state-of-the-art proprietary models and locally deployable open-source alternatives using various prompt engineering
+strategies, including task decomposition, Chain-of-Thought, and in-context learning. Furthermore, we explore majority
+voting and LLM-as-a-judge ensembling techniques to maximize predictive robustness. Our results demonstrate
+that while proprietary models exhibit strong resilience to prompt variations, domain-adapted open-source models
+(such as MedGemma 3 27B) achieve highly competitive performance when paired with the right prompt. Overall,
+our prompt-based approach proved highly effective, securing 1st place in Subtask 4 (evidence citation alignment)
+and 3rd place in Subtask 3 (patient-friendly answer generation). All code, results, and prompts are available on our
+GitHub repository: https://github.com/bioinformatics-ua/ArchEHR-QA-2026.
+Keywords: Clinical Question Answering, Electronic Health Records, Large Language Models, Prompt Engineering, Biomedical NLP
+
+1.
+
+Introduction
+
+Patients increasingly seek to understand their
+health conditions and clinical course by reviewing their electronic health records (EHRs). However, clinical notes are notoriously complex, lengthy,
+and filled with medical jargon, making it difficult
+for patients to extract clear, accurate answers to
+their questions. The ArchEHR-QA 2026 (Soni
+and Demner-Fushman, 2026b,a) Shared Task addresses this by challenging systems to perform
+grounded question answering (QA) directly from
+patient-specific EHRs. Unlike general health QA,
+this task emphasizes that clinical grounding ensures generated answers are explicitly linked to
+supporting evidence within the clinical notes.
+The ArchEHR-QA 2026 challenge is divided into
+four sequential Subtasks: interpreting a verbose patient question into a concise clinical query (Subtask
+1), identifying relevant evidence sentences from
+the EHR (Subtask 2), generating a patient-friendly
+answer (Subtask 3), and aligning the generated
+answer with the underlying clinical evidence (Subtask 4). Developing supervised models for these
+highly specialized steps is difficult due to the lack
+of annotated data.
+
+To overcome the lack of extensive training data,
+our team participated in all four Subtasks by exploring a purely generative approach. We evaluated
+a wide variety of Large Language Models (LLMs),
+encompassing both open-source and proprietary
+architectures, relying entirely on prompting strateg
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | discussion with Section 7 concluding our findings. | Methodology | Results | data, an overfitting effect to the highly constrained | evaluation development set, we believed that this | Discussion | Conclusion | Limitations | Data Science Academy (DDSA) under grant | data and on the free movement of such data, | data generators for augmentation-enhanced | dataset for benchmarking automatic visit note
+
+=== BASELINE (35 sentences, first 12) ===
+- We evaluate several state-of-the-art proprietary models and locally deployable open-source alternatives using various prompt engineering strategies, including task decomposition, Chain-of-Thought, and in-context learning.
+- Furthermore, we explore majority voting and LLM-as-a-judge ensembling techniques to maximize predictive robustness.
+- Models such as GPT-4, Gemini, and Claude have demonstrated remarkable zero-shot and few-shot capabilities across complex medical tasks, including clinical summarization, diagnostic reasoning, and patient-friendly translation (Thirunavukarasu et al., 2023; Singhal et al., 2023).
+- Foundational techniques like few-shot In-Context Learning (ICL) (Brown et al., 2020) and strict lexical constraints (Schall and de Melo, 2025) help anchor model outputs to specific source texts.
+- For complex clinical reasoning tasks, decomposing instructions via Task Decomposition (Zhou et al., 2023) and Chain-ofThought (CoT) prompting (Wei et al., 2022) have proven highly effective at imporving general performance.
+- Evaluating the true viability of these open-weights models against state-of-the-art proprietary baselines remains a critical area of ongoing research.
+- Depending on the complexity of the Subtask, we applied zeroshot prompting, few-shot ICL, lexical constraints, Task Decomposition, and CoT pipelines.
+- Prompt 1 established baseline zero-shot constraints (15-word limit, third-person perspective).
+- Prompt 2 introduced lexical constraints to preserve exact medical terminology, to avoid paraphrasing, and Prompt 3 tested a few-shot alternative, providing 2 examples.
+- Prompt 10 combined this sequential extraction with few-shot ICL to maximize terminology retention while adhering to brevity limits.
+- Prompts 7 and 8 introduced additional reasoning constraints (CoT) to improve transparency, but the increased prompt complexity destabilized output formatting.
+- • Ensemble Aggregation: To finalize predictions, we employed a majority voting ensemble across multiple LLMs (Dietterich, 2000).
+
+=== ARCHITECTURE (11 sentences, first 12) ===
+- Section 6 provides a discussion with Section 7 concluding our findings.
+- Evaluating the true viability of these open-weights models against state-of-the-art proprietary baselines remains a critical area of ongoing research.
+- • Ensemble Aggregation: To finalize predictions, we employed a majority voting ensemble across multiple LLMs (Dietterich, 2000).
+- This approach introduced instability across sentences and required complex post-hoc aggregation.
+- • Ensemble Aggregation: Because all fewshot examples were drawn from the 20-case development set, individual prompt configurations risked overfitting.
+- In Case 29, it ignored the primary clinical note regarding deep vein thrombosis treatment, instead generating an unrelated discussion about Coumadin and alcohol use.
+- Mitigating these incomplete citations will require prompting and retrieval strategies that explicitly encourage aggregating complementary evidence.
+- Discussion In this work, we aimed to evaluate the limits of LLMs in the extreme low-resource biomedical setting of the ArchEHR competition, relying primarily on prompt engineering and model selection rather than supervised fine-tuning.
+- This shrinking performance gap is critical for the healthcare domain, where data privacy regulations often strictly prohibit sending sensitive patient data to external API endpoints.
+- Our findings also highlight critical dynamics for the real-world deployment of clinical AI.
+- While we demonstrated that local, open-weights models like MedGemma 3 27B show strong promise, bridging the performance gap between secure local models and proprietary systems remains a critical ethical and technical imperative for the field.
+
+=== ABLATION (1 sentences, first 12) ===
+- In a variant, answer sentences were additionally prefixed with e.g.
+
+=== COST (6 sentences, first 12) ===
+- All other models were accessed via API endpoints (OpenRouter), incurring a total cost of $109.45 USD for the duration of the competition.
+- Running multiple inferences per query effectively multiplies operational costs or latency by a factor of the ensemble size.
+- Finally, while ensembling techniques such as majority voting and LLM-as-a-judge provided the marginal gains necessary for competitive leaderboard positioning, their associated computational costs and latency make them inefficient for scalable, real-world clinical deployment.
+- The financial constraints associated with commercial API costs limited our ability to perform evaluate every prompt variation across all available proprietary models.
+- The hidden cost of structure: How constrained decoding affects language model performance.
+- Running these models locally requires substantial compute resources (often exceeding 140GB of VRAM), which is impractical for most standard biomedical deployments.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Methodology Given the extreme low-resource constraints of this competition, comprising a development set of only 20 samples, our methodology strictly utilizes prompt engineering over traditional fine-tuning.
+- This validation phase identified our top-performing configurations, 1 https://huggingface.co/khazarai/ Bio-8B-it 2 https://huggingface.co/Echelon-AI/ Med-Qwen2-7B which were subsequently applied to the hidden test set (comprising 47 samples for Subtasks 1-3 and 147 samples for Subtask 4) to generate the official results.

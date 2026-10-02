@@ -1,0 +1,112 @@
+=== FIRST PAGES (title, authors, abstract) ===
+HealthLoopQA: A Context-Aware Question Answering Benchmark for
+Interpreting Wearable Monitoring Data in Diabetes Care
+Yuchen Niu1 * , Yanan Ma2, 4 * , Srinivasan Nandakumar5 , Maolin Chen3, 5 ,
+Viktor Schlegel4, 5 , Kexin Wei5 , Ling Cheng5 , Anna Bird 5 ,
+Anil Anthony Bharath5 , Siew-Kei Lam1
+1
+4
+
+Nanyang Technological University, 2 Mayo Clinic, 3 National University of Singapore
+The University of Manchester, 5 Imperial College London, Imperial Global Singapore
+*
+These authors contributed equally to this work.
+Correspondence: yuchen017@e.ntu.edu.sg
+
+1
+
+arXiv:2609.06976v1 [cs.LG] 7 Sep 2026
+
+Abstract
+
+Introduction
+
+Out of millions of people with diabetes, many are
+increasingly relying on continuous glucose monitors (CGMs) and automatic insulin delivery (AID)
+systems, i.e., wearable physiological closed-loop
+control systems that automatically adjust insulin
+delivery based on continuous blood glucose (BG)
+measurements to maintain BG in a target range, to
+reduce self-management burden and improve clinical outcomes (Collyns et al., 2021; Renard, 2022;
+Godoi et al., 2023). The monitoring data collected
+from these systems are essential for assessing therapy effectiveness, identifying hazards, and informing proactive adjustments (Millson and Hammond,
+2020; Kapadia, 2024). Yet, the high-volume data
+stream (e.g., BG measures every 5 minutes) and
+complex interactions among physiology, therapy,
+and behavioral context pose challenges for patients
+and clinicians in meaningfully and effectively interpreting (Mackett et al., 2023).
+Traditional physiological signal analysis tasks,
+like classification and forecasting, target narrow
+objectives and fail to provide open-ended insights.
+Recent work has explored Large Language Models
+(LLMs)-based medical wearable monitoring assistants (MWMAs) through prompting, fine-tuning,
+and agentic frameworks, demonstrating encouraging performance in translating physiological signals into personalized health insights (Chan et al.,
+2024; Liu et al., 2023; Kim et al., 2024; Böhi and
+Gashi, 2024; Cosentino et al., 2024; Pawana et al.,
+2025; Khasentino et al., 2025; Feli et al., 2025;
+Merrill et al., 2024; Fang et al., 2024).
+Despite this potential, there is a critical gap in
+benchmark tools to evaluate their reasoning capabilities and analytical rigor in diverse monitoring
+tasks, which are critical to safely guide clinical
+decisions. Existing medical wearable questionanswering (QA) benchmarks primarily assess statistical summaries or short-horizon classification
+
+As medical wearables become integrated into
+daily chronic disease care, effectively interpreting longitudinal monitoring data is essential
+for patients and clinicians to understand health
+trends, detect safety-critical events, and make
+informed decisions. While large language models (LLMs) show promise for transforming this
+streaming physiological data into personalized
+health insights, evaluating their reasoning capability and analytical rigor in diverse monitoring
+tasks remains a fundamental challenge. Existing medical wearable question answering (QA)
+benchmarks primarily assess short-horizon
+classification or statistical summaries, largely
+ignoring the long-term patterns, therapeutic and
+behavioural contexts, and potential system failures inherent in real-world deployments. To
+address this, we introduce HealthLoopQA, a
+comprehensive diagnostic benchmark for evaluating LLM reasoning over continuous diabetes monitoring data. Grounded in a novel
+taxonomy of eleven
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | data in daily-life monitoring, but mainly focused | data, but posed generic questions not tailored to | data.csv | data, bolus | Evaluation | frameworks | data, and contextual integration of patient-specific | data schemas are provided in Appendix F. | Experiments and Results | Experimental Setup | data and timestamps are directly incorporated as | Limitations | Conclusion | Data Mining, pages 635–645. | datasets with prediction benchmarks. arXiv preprint | discussions to resolve disagreements and ensure | data. | Data details | Method | Data simulation settings | Experiment setting | Data Type & Internal Structure | Abstract semantic task type
+
+=== BASELINE (33 sentences, first 12) ===
+- 4.2 Quantitative Results The overall performance across baselines and reasoning dimensions is presented in Table 2, while the nested atomic reasoning performance can be found in Appendix Table 4.
+- As shown in Figure 4, agent-based baselines consistently outperform the prompting-based Gemini baseline.
+- Notably, equipping Gemini with agent tools substantially improves its overall We test two different frameworks that serve as baselines: (i) Prompting-based baseline: Monitoring data and timestamps are directly incorporated as text as part of the prompt.
+- (ii) Agent-based baseline: Monitoring data are provided as attached CSV files together with the prompt, allowing the model to iteratively generate and execute Python code for data analysis.
+- We evaluate Gemini-Flash-3.1 on both prompting- and agent-based frameworks, and GPT-5.4 and Claude-Sonnet-4.6 on the agent baseline.
+- For timeseries tasks (PM, AD, and PD), agent-based models outperform the prompting-based Gemini baseline, particularly on AD, where Gemini achieves only 21.2 on the simulated dataset compared to substantially higher scores from GPT, Claude, and GeminiAgent.
+- The inconsistent performance of Gemini-Agent on realworld PD is primarily due to two reasons: (1) real-world prediction depends heavily on patientspecific local trends, where direct prompting can sometimes produce more accurate short-horizon estimates than agentic decomposition.
+- We conduct a detailed analysis of reasoning patterns and failure modes for both prompting-based and agent-based baselines, mainly based on reasoning traces generated by GPT models.
+- Prompting-based baseline We manually reviewed the reasoning traces across all 30-day questions for Patient 0 and found that the models failed to produce the expected reasoning traces for most of the questions.
+- 4.3.2 Agent-based baseline From analyzing the reasoning traces of QA samples with incorrect answers, besides minor boundary or numerical misalignment, we observed the following task-specific failure patterns in different time series tasks.
+- Agent-based baselines generally performed well on PM reasoning tasks; however, some errors still exist and mainly stemmed from semantic misunderstandings of event recognition and unit interpretation.
+- Our extensive evaluation of state-ofthe-art LLMs baselines highlights critical divergences: while frontier models demonstrate strong proficiency in surface-level data description and Suhana Bedi, Hejie Cui, Miguel Fuentes, Alyssa Unell, Michael Wornow, Juan M Banda, Nikesh Kotecha, Timothy Keyes, Yifan Mai, Mert Oez, and 1 others.
+
+=== ARCHITECTURE (10 sentences, first 12) ===
+- Despite this potential, there is a critical gap in benchmark tools to evaluate their reasoning capabilities and analytical rigor in diverse monitoring tasks, which are critical to safely guide clinical decisions.
+- Existing medical wearable questionanswering (QA) benchmarks primarily assess statistical summaries or short-horizon classification As medical wearables become integrated into daily chronic disease care, effectively interpreting longitudinal monitoring data is essential for patients and clinicians to understand health trends, detect safety-critical events, and make informed decisions.
+- Furthermore, we identify a broader phenomenon of In-context Laziness under long-context prompting, highlighting critical open challenges in deploying LLMs for rigorous long-horizon medical reasoning.
+- We benchmark state-of-the-art LLMs using both promptingbased and agentic inference frameworks, revealing critical limitations in longitudinal physiological reasoning, including failures in complex temporal pattern mining and an “in-context laziness” phenomenon under longcontext prompting.
+- HealthLoopQA comprises 127 distinct tasks that cover the proposed task taxonomy, carefully curated and cross-verified in collaboration with experts in time series analysis, cybersecurity, NLP and diabetes care.
+- SMAPE normalizes errors relative to the scale of the values, making it suitable for aggregating performance across variables with different ranges.
+- 4.3 Reasoning Pattern and Failure Analysis In real-world applications, the underlying reasoning process is critical for deriving reliable answers.
+- Our extensive evaluation of state-ofthe-art LLMs baselines highlights critical divergences: while frontier models demonstrate strong proficiency in surface-level data description and Suhana Bedi, Hejie Cui, Miguel Fuentes, Alyssa Unell, Michael Wornow, Juan M Banda, Nikesh Kotecha, Timothy Keyes, Yifan Mai, Mert Oez, and 1 others.
+- These categories were refined through multiple internal discussions to resolve disagreements and ensure consistency among authors.
+- Each pattern is implemented through explicit manipulations within the simulation loop, such as perturbing CGM values, altering basal insulin delivery, replaying historical events, or dropping sensor signals, enabling systematic evaluation of anomaly detection, fault reasoning, and safety-critical interpretability.
+
+=== ABLATION (2 sentences, first 12) ===
+- We present two case studies across prompting strategies (structured prompting, timelined prompting, and agent-based strategy), as well as ablation settings using varying lengths of CGM data (30day, 7-day, and 1-day).
+- Similar patterns were observed in the ablation analysis and reasoning comparisons across baselines on the PM task (Table 6 and Table 5).
+
+=== COST (7 sentences, first 12) ===
+- meal data, bolus Insulin pump State faults CGM sensor Send glucose readings Computed insulin dose CGM faults Controller Control algorithm faults on smartphone/pump (a) Closed-loop Data Simulation <Precise result> Descriptive Time series Process Mining Anomaly Detection Prediction Past Present Future 2.
+- we rely on QA as a diagnostic tool (Srivastava et al., 2023), rather than performing costly humancentred experiments or evaluating task performance by offline proxy tasks (Bedi et al., 2025), that are mired with common NLG evaluation pitfalls (Gatt and Krahmer, 2018; Huang et al., 2021) and not always predict application performance (Doshi-Velez and Kim, 2017).
+- The reasoning effort for GPT-5.4 and Gemini is set to low, while Claude-Sonnet-4.6 uses adaptive thinking mode with a maximum reasoning budget of 8,192 tokens.
+- Computers & Chemical Engineering, 130:106565.
+- For example, to answer “What’s the peak blood glucose level on day 20?”, the model needs to first retrieve the blood glucose values on day 20 (TR) and then compute the peak value (QC).
+- “Adaptive” reasoning is enabled with “low” effort and maximum tokens is set to 8192.
+- For Gemini flash 3.1, we use the CodeAct (Wang et al., 2024) framework to control the token consumption and setup the agent workflow.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- For simulated data, we generate 30-day moni- Finally, 1,044 QA pairs are randomly sampled from the 16 virtual patients to maintain an approximately balanced distribution across time series tasks, together with 472 samples from the realworld dataset, contributing to an overall 1,516 QA instances for evaluation.

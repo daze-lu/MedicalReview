@@ -1,0 +1,123 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ReM-MoA: Reasoning Memory Sustains Mixture-of-Agents Scaling
+Heng Ping1,* , Arijit Bhattacharjee2 , Peiyu Zhang1 , Shixuan Li1 , Wei Yang1 ,
+Ali Jannesari2 , Nesreen Ahmed3 , Paul Bogdan1,*
+1
+University of Southern California; 2 Iowa State University; 3 Cisco AI Research
+*
+Correspondence: hping@usc.edu, pbogdan@usc.edu
+
+arXiv:2606.24437v1 [cs.AI] 23 Jun 2026
+
+Abstract
+
+width should provide a natural path toward scalable
+collective reasoning. In practice, however, existing
+MoA systems fail to sustain gains as architectures
+deepen, often degrading, plateauing, or saturating
+after only a few layers.
+Existing MoA variants attempt to sustain scaling through three broad strategies. The first strategy, information consolidation, curates the inputs
+of each layer to reduce redundancy, exemplified
+by RMoA (Xie et al., 2025), which selects a diverse subset of prior outputs and forwards only the
+inter-layer residuals between adjacent layers. The
+second, inter-agent interaction, exemplified by AttentionMoA (Wen et al., 2026), enables agents to
+refine each other within a layer through naturallanguage attention. The third, quality-guided selection, exemplified by VeriMoA (Ping et al., 2025a),
+maintains a global cache of the highest-scoring solutions but requires domain-specific verifiers such
+as hardware description language simulators, limiting its applicability to specialized tasks.
+While these methods differ architecturally, none
+sustains performance as MoA depth increases.
+Three mechanisms drive this scaling collapse (Xie
+et al., 2025; Wen et al., 2026). First, raw interlayer concatenation propagates both useful reasoning and accumulated errors, allowing mistakes to
+compound across depth. Second, architectures with
+only local inter-layer communication fail to preserve strong reasoning trajectories generated earlier in the hierarchy. Third, as agents consume
+increasingly similar accumulated context, exploration diversity collapses and agents converge toward redundant solution paths, undermining the
+core benefit of multi-agent reasoning (Zhang et al.,
+2025; Li et al., 2025b). More importantly, retaining
+memory alone is insufficient: exposing all agents
+to identical accumulated reasoning can itself accelerate convergence toward repetitive trajectories.
+Sustained MoA scaling therefore requires simultaneously preserving high-quality reasoning across
+
+Mixture-of-Agents (MoA) architectures improve inference-time scaling by organizing
+multiple LLM agents into layered reasoning
+pipelines. However, existing MoA variants
+fail to sustain gains as depth increases, exhibiting degradation, early plateauing, or saturation.
+We propose ReM-MoA, a memory-augmented
+MoA framework that sustains scaling through
+two mechanisms: (1) a Ranked Reasoning
+Memory that persistently stores and ranks reasoning traces from all layers using a comparative Reviewer Agent, and (2) a Curated Diversified Memory Routing scheme that exposes
+different agents to distinct combinations of successful and failed traces, preserving exploration
+diversity while propagating high-quality reasoning. We further introduce an optional multidomain Reviewer distillation pipeline that improves ranking quality through frontier-model
+supervision. Across five reasoning benchmarks
+spanning math, formal logic, code, knowledge,
+and commonsense, ReM-MoA consistently outperforms prior MoA variants across both depth
+and width scaling, and its advantage widens
+with depth, establishing structured cross-layer
+reasonin
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | experiment, MBPP), for which we report pass@1. | Experiments | Results (RQ1) | Ablation Studies (RQ2) | Conclusion | framework that overcomes the scaling limitations | Limitations | framework also incurs L·N + L + 1 LLM calls per | Experimental Setup Details | dataset’s publicly available training split, while
+
+=== BENCHMARK (13 sentences, first 12) ===
+- Standard MoA (Wang et al., 2025) peaks at shallow depths and then degrades, with the drop reaching nearly 10 percentage points on MMLU-redux.
+- AttentionMoA (Wen et al., 2026) improves but saturates before deeper layers (with slight late decline on MMLU-redux), since intralayer attention promotes convergence among the layer’s agents.
+- Width scaling exhibits the same hierarchy at smaller magnitude: Standard MoA still degrades on MMLU-redux, while RMoA and 4 ReM-MoA ReM-MoA addresses the failure patterns observed in Section 3 through three interconnected components: a Ranked Reasoning Memory M, a curated diversified memory routing scheme Π, and an optional reviewer distillation pipeline.
+- Because the train- MMLU-redux (Gema et al., 2025) (knowledge), ing distribution matches the traces ReM-MoA actu- the formal_logic subject of MMLU (Hendrycks ally produces at inference, the resulting Rθ∗ learns et al., 2020) (formal logic), CRUX (Gu et al., 2024) to judge exactly the distribution of traces it will (code understanding), and HellaSwag (Zellers encounter at deployment.
+- Training data consists of 100 problems each from MATH, ARCChallenge (Clark et al., 2018), MedQA (Jin et al., 2021), MBPP (Austin et al., 2021), and HellaSwag (500 problems total); ReM-MoA is run on each at L = 3, N = 3, yielding 1,500 (problem, layertraces) training tuples.
+- AttentionMoA saturates on four benchmarks and plateaus on MMLU-redux (peaking at L=5 then slightly declining), with per-step gain shrinking to ≤ 0.1 at L=9, indicating intra-layer convergence among agents.
+- On knowledge-heavy MMLU-redux and common-sense HellaSwag, where headroom is smaller, ReM-MoA still leads at every L but saturates due to limited remaining ceiling.
+- Standard MoA degrades on all five benchmarks, peaking by L=3 and losing 9.1 points on MMLU-redux (61.5 → 52.4), 4.0 on MATH, 3.0 on CRUX, 2.7 on HellaSwag, and 1.4 on Formal Logic by L=9.
+- RMoA plateaus on MMLU- Distillation extends sustained scaling to all benchmarks.
+- Distillation also flips the Trend label on the three cells where ReM-MoA still saturated (MMLU-redux and HellaSwag depth, MMLU-redux width), all moving to ↑↑.
+- This transfer property explains why ReM-MoA∗ in Table 1 generalizes to the three unseen evaluation domains (MMLUredux, Formal Logic, CRUX).
+- Removing rationales costs only −1.52 at L=9 but preserves the trend pattern fully (MATH, Formal Logic, and CRUX still sustain, MMLU-redux and HellaSwag still saturate), indicating that rationales act as refinement rather than scaffolding.
+
+=== BASELINE (11 sentences, first 12) ===
+- Among inference-time strategies, multi-LLM collaboration leverages collective reasoning by aggregating outputs from multiple agents, with paradigms ranging from majority voting (Wang et al., 2022) to multi-agent debate (Du et al., 2024; Liang et al., 2024).
+- All baselines share our proposer pool and aggregator, retaining each baseline’s original hyperparameters.
+- ReM-MoA outperforms every baseline across all configurations.
+- Quantitatively, ReM-MoA’s gap over the strongest baseline grows from +0.84 at L=1 to +4.92 at L=9 (5.9×); against Standard MoA it expands from +2.72 to +18.44 (6.8×).
+- The widening holds against all three baselines across the five benchmarks.
+- Baseline failure modes are confirmed on all five benchmarks.
+- Across five reasoning benchmarks under both depth and width scaling, ReM-MoA outperforms all baselines in every configuration, and the advantage over baselines widens, rather than diminishes, as depth grows.
+- ReMMoA still leads all baselines at N =8 without visible saturation, but compute constraints prevented probing larger widths.
+- Reviewer distillation adds a onetime training cost and assumes access to a frontiermodel teacher, but is optional: the off-the-shelf ReM-MoA without distillation already outperforms all baselines (Tables 1 and 2).
+- Self-consistency improves chain of thought reasoning in language models.
+- Auditing multi-agent LLM reasoning trees outperforms majority vote and LLM-as-judge.
+
+=== ARCHITECTURE (37 sentences, first 12) ===
+- Second, architectures with only local inter-layer communication fail to preserve strong reasoning trajectories generated earlier in the hierarchy.
+- Third, as agents consume increasingly similar accumulated context, exploration diversity collapses and agents converge toward redundant solution paths, undermining the core benefit of multi-agent reasoning (Zhang et al., 2025; Li et al., 2025b).
+- Across five reasoning benchmarks spanning math, formal logic, code, knowledge, and commonsense, ReM-MoA consistently outperforms prior MoA variants across both depth and width scaling, and its advantage widens with depth, establishing structured cross-layer reasoning memory as a key missing mechanism for scalable multi-agent inference.
+- Among inference-time strategies, multi-LLM collaboration leverages collective reasoning by aggregating outputs from multiple agents, with paradigms ranging from majority voting (Wang et al., 2022) to multi-agent debate (Du et al., 2024; Liang et al., 2024).
+- A more recent paradigm, Mixture-ofAgents (MoA) (Wang et al., 2025), organizes N proposer agents into L stacked layers followed by a final aggregator, enabling iterative refinement across depth.
+- At each layer, proposer agents generate reasoning traces, and a Reviewer Agent (Zheng et al., 2023) comparatively evaluates these traces by assigning scores together with targeted rationales.
+- ReM-MoA therefore treats MoA scaling as a joint quality-diversity preservation problem rather than solely an aggregation or interaction problem.
+- As an optional enhancement, the Reviewer Agent can be further improved through frontier-model distillation (Hinton et al., 2015), where a strong teacher model supervises a smaller reviewer finetuned using parameter-efficient LoRA (Hu et al., 2022).
+- Our contributions are as follows: pipeline further upgrades the Reviewer Agent through multi-domain training.
+- Within information consolidation, beyond RMoA (Xie et al., 2025), SMoA (Li et al., 2025a) sparsifies agent interactions via dedicated judge and moderator agents, while Self-MoA (Li et al., 2025b) instead argues quality dominates diversity, aggregating samples from a single strong model.
+- Within inter-agent interaction, beyond AttentionMoA (Wen et al., 2026), DEI (Zhang et al., 2025) ensembles specialist agents with complementary expertise.
+- These observations motivate structured cross-layer reasoning memory as a critical mechanism for sustained MoA scaling.
+
+=== ABLATION (24 sentences, first 12) ===
+- Existing MoA variants attempt to sustain scaling through three broad strategies.
+- However, existing MoA variants fail to sustain gains as depth increases, exhibiting degradation, early plateauing, or saturation.
+- Across five reasoning benchmarks spanning math, formal logic, code, knowledge, and commonsense, ReM-MoA consistently outperforms prior MoA variants across both depth and width scaling, and its advantage widens with depth, establishing structured cross-layer reasoning memory as a key missing mechanism for scalable multi-agent inference.
+- • Across five reasoning benchmarks (math, formal logic, code, knowledge, and commonsense), ReM-MoA consistently outperforms prior MoA variants across all tested depth and width configurations, with the performance gap widening rather than diminishing as the architecture scales.
+- 2 Related Work Mixture-of-Agents variants.
+- Building on the original MoA framework (Wang et al., 2025), several variants extend the three paradigms from Section 1.
+- No prior MoA variant maintains a structured cross-layer memory of reasoning traces accessible to subsequent layers.
+- The three patterns above instantiate the failure mechanisms outlined in Section 1 and show that existing variants violate the quality-diversity balance of Equation (1) as MoA scales.
+- Specific variants modify aspects of this structure (Section 2).
+- Figure 1 plots the accuracy of three representative MoA variants under two natural scaling axes: layer depth (top row, L from 1 to 9 with width fixed at N = 3) and layer width (bottom row, N from 3 to 8 with depth fixed at L = 3).
+- All variants share the same heterogeneous proposer pool: Qwen-2.5-7B, Qwen-2.5Coder-7B, and Llama-3.1-8B.
+- Experiments We evaluate ReM-MoA against existing MoA variants to answer three research questions: Reviewer Agent.
+
+=== COST (8 sentences, first 12) ===
+- Removing rationales costs only −1.52 at L=9 but preserves the trend pattern fully (MATH, Formal Logic, and CRUX still sustain, MMLU-redux and HellaSwag still saturate), indicating that rationales act as refinement rather than scaffolding.
+- ReMMoA still leads all baselines at N =8 without visible saturation, but compute constraints prevented probing larger widths.
+- ReM-MoA invokes one Reviewer call per layer, giving an inference cost of L · N + L + 1 LLM calls, on par with RMoA’s Residual Agent and substantially lower than AttentionMoA’s per-agent intra-layer attention (∼ 2L · N ).
+- Reviewer distillation adds a onetime training cost and assumes access to a frontiermodel teacher, but is optional: the off-the-shelf ReM-MoA without distillation already outperforms all baselines (Tables 1 and 2).
+- Scaling LLM test-time compute optimally can be more effective than scaling model parameters.
+- Traces are filtered by length (50 to 2,000 tokens) before training to remove degenerate generations.
+- The full distillation pipeline—one Multi-FT plus five LOO variants (Appendix C.1)—requires approximately 12 A100-hours of training compute in total.
+- Maximum new tokens per call: 2,048 for proposers and aggre- Proposer Prompt At layer 1, the proposer receives only the problem.

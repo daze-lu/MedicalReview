@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Asclepius: An Adaptive Harness for Long-Horizon Clinical Agents
+Grace Chang Yuan1 , Xiaoman Zhang2 , Sung Eun Kim2 , Luyang Luo2 , Pranav Rajpurkar2
+1
+
+2
+
+Massachusetts Institute of Technology, Cambridge, MA
+Department of Biomedical Informatics, Harvard Medical School, Boston, MA
+Correspondence: yuangc@mit.edu, pranav_rajpurkar@hms.harvard.edu
+
+Abstract
+
+arXiv:2609.13543v1 [cs.AI] 11 Sep 2026
+
+LLM agents are predominantly benchmarked
+on short, single-task trajectories, yet real deployments run for hours under contention, surfacing a different class of failures. We use
+the Clinical Environment Simulator (CES), in
+which an agent manages an entire emergencydepartment shift under continuous time and
+resource pressure, as a testbed: long-horizon
+execution failures manifest measurably in a single rollout under structured, multi-dimensional
+grading. On CES, current agents reach the
+correct diagnosis in most cases yet fail to
+deliver complete and timely critical actions,
+revealing an execution gap. We attribute
+this gap to three long-horizon failure modes,
+each operationalized as a per-trace counter:
+instruction-adherence drift, treatment incompleteness, and a severity-equity gap in timeliness. We then introduce A SCLEPIUS, an
+adaptive agent scaffolding with a self-evolving
+harness that rewrites the operating manual between shifts from trace-level feedback, an externalized clinical skills library for high-stakes
+regimen knowledge, and three isolated subagents that partition per-turn decisions across
+the patient queue. On held-out batches never
+observed during harness evolution, A SCLE PIUS improves critical-action correctness by
+22% (p = 0.024) over a strong baseline agent
+framework while preserving diagnostic accuracy, with consistent gains across five LLM
+judges from three model families; on the full
+ten-batch set, improvements reach 25% on critical actions and 13% on timeliness. The three
+failure modes form a coupled bottleneck: decisive reductions appear only when all three
+components act together.
+
+1
+
+Introduction
+
+From Short-Horizon to Long-Horizon Agent Deployment. Progress in LLM agents has been driven
+largely by short-horizon, single-task benchmarks
+where success is scored at the end of a brief trajec-
+
+tory. Yet real deployments demand sustained competent execution across hours of interleaved tasks
+under contention, where a different class of failures
+emerges that is invisible to per-task accuracy but
+dominates end-of-shift performance. We use the
+Clinical Environment Simulator (CES) (Luo et al.,
+2026) as our testbed: a long-horizon emergencydepartment shift in which patients arrive on staggered schedules with hidden deterioration thresholds, vitals evolve continuously, and the agent must
+interleave diagnosis with time-sensitive interventions under contention for limited beds and staff.
+Performance is graded along four dimensions: diagnosis, critical actions, timeliness, and disposition.
+Gaps in Current Agents. We evaluate four configurations representative of current agent practice on
+CES: three raw frontier-model agents (Codex (OpenAI, 2025a), Gemini (Google, 2025), and Claude
+Code (Anthropic, 2025a)) and a stronger baseline
+that wraps Claude Code in an MCP-based clinical tool interface with a hand-crafted operating
+manual. The tool-using configuration substantially
+outperforms the raw agents, yet a striking asymmetry persists across all four: diagnostic accuracy is
+high (4.39/5) while critical-action scores remain below 3.0/5 (2.94
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Results. We evaluate Asclepius on ten patient | Related Work | Evaluation of LLMs in medicine has progressed | evaluation dominated by the diagnosis dimension. | methods operate on single-prompt input/output | Experimental Setup | Results | framework by 0.28 overall, attributing substantial | Conclusion | Limitations | evaluation. Nature Medicine, 32(3):820–827. Perspective. | Evaluation Design | results, and any specialist consultations requested. | framework and full Asclepius on each of the ten
+
+=== BASELINE (56 sentences, first 12) ===
+- On held-out batches never observed during harness evolution, A SCLE PIUS improves critical-action correctness by 22% (p = 0.024) over a strong baseline agent framework while preserving diagnostic accuracy, with consistent gains across five LLM judges from three model families; on the full ten-batch set, improvements reach 25% on critical actions and 13% on timeliness.
+- We evaluate four configurations representative of current agent practice on CES: three raw frontier-model agents (Codex (OpenAI, 2025a), Gemini (Google, 2025), and Claude Code (Anthropic, 2025a)) and a stronger baseline that wraps Claude Code in an MCP-based clinical tool interface with a hand-crafted operating manual.
+- The dominant pattern equips agents with external tools and skill libraries: ReAct interleaves tool calls with chain-of-thought reasoning (Yao et al., 2023), Toolformer fine-tunes the model to invoke APIs autonomously (Schick et al., 2023), and Voyager introduces a learned, growable skill library for embodied agents (Wang et al., 2024).
+- 3.2 Baseline Agents We compare against two baseline configurations.
+- Claude Code appears in both baselines: as a raw model here, and as the underlying model of the framework below.
+- A stronger baseline wraps Claude Code in an MCP-based clinical tool interface and a hand-crafted operating manual.
+- To test whether results depend on the choice of grader, we additionally re-grade every patient under the baseline and full Asclepius configurations (120 patients per configuration) with four further judges spanning three model families: Claude Sonnet 4.5 (Anthropic, 2025b), Claude Sonnet 5 (Anthropic, 2026b), Gemini 3.1 Pro (Google, 2026), and GPT-5 (OpenAI, 2025c).
+- Full simulator mechanics, baseline agent config- uration details, and evaluation rubrics are provided in Appendices A, B, and D, respectively.
+- 5.3 Configurations We compare two primary configurations and several ablations: • Raw single-agent: a frontier model invoked with only the simulator tool interface and a minimal task description, with no handcrafted operating manual, no skills, no subagents, and no harness evolution.
+- • Baseline agent configuration: the strongest agent baseline we have on CES, comprising a single frontier LLM, the simulator tool interface, and a hand-crafted operating manual (Appendix B).
+- • Asclepius: our full system (Section 4), wrapping the baseline configuration with the selfevolving harness, skills, and subagents.
+- For component ablations we evaluate Asclepius variants that add the three components one at a time on top of the baseline configuration.
+
+=== ARCHITECTURE (45 sentences, first 12) ===
+- On CES, current agents reach the correct diagnosis in most cases yet fail to deliver complete and timely critical actions, revealing an execution gap.
+- On held-out batches never observed during harness evolution, A SCLE PIUS improves critical-action correctness by 22% (p = 0.024) over a strong baseline agent framework while preserving diagnostic accuracy, with consistent gains across five LLM judges from three model families; on the full ten-batch set, improvements reach 25% on critical actions and 13% on timeliness.
+- Performance is graded along four dimensions: diagnosis, critical actions, timeliness, and disposition.
+- The tool-using configuration substantially outperforms the raw agents, yet a striking asymmetry persists across all four: diagnostic accuracy is high (4.39/5) while critical-action scores remain below 3.0/5 (2.94/5) and timeliness while higher, still trails at 3.34/5.
+- Pooled across all ten batches, Asclepius delivers gains on critical actions (+25%, p < 0.001) and timeliness (+13%, p < 0.01) while preserving diagnostic accuracy.
+- On the four held-out batches alone (n = 48 patients), the critical-action gain remains significant (+0.63, p = 0.024); overall (+0.19) and timeliness (+0.31) remain positive but not significant.
+- Multi-agent variants extend this paradigm by simulating entire hospitals (Li et al., 2024; Fan et al., 2025) or expanding tool use into therapeutic and rare-disease reasoning (Gao et al., 2025; Zhao et al., 2026).
+- A recent survey of agent externalization identifies self- evolving harnesses, in which the orchestration logic itself is rewritten between rollouts, as an emerging direction (Zhou et al., 2026).
+- Asclepius shares this proposer-overtraces design, but evolves a natural-language operating manual rather than harness code, over multihour, multi-patient clinical rollouts with structured per-dimension feedback (diagnosis, critical actions, timeliness, disposition) rather than a scalar reward.
+- The agent interacts with the simulator through an EHR-style interface and is graded by an LLM judge along four dimensions on a 1–5 scale: diagnosis, critical actions, timeliness, and disposition.
+- , Mt }: each candidate’s manual, aggregate, and per-batch scores, per-patient judge rows, per-turn action records, and LLM call audit logs.
+- In the acting variant, subagents have direct MCP access within their scope (the triage subagent rooms patients, the diagnosis subagent commits dispositions and consults, the treatment subagent places missing orders); the Main Agent serves as a coordinator that selects which subagent to invoke at each turn.
+
+=== ABLATION (35 sentences, first 12) ===
+- Component ablations show that no single component closes the execution gap on its own.
+- Multi-agent variants extend this paradigm by simulating entire hospitals (Li et al., 2024; Fan et al., 2025) or expanding tool use into therapeutic and rare-disease reasoning (Gao et al., 2025; Zhao et al., 2026).
+- In the advisory variant, subagents have no MCP tool access; they receive a structured snapshot of simulator state and return a textual recommendation that the Main Agent parses and executes.
+- In the acting variant, subagents have direct MCP access within their scope (the triage subagent rooms patients, the diagnosis subagent commits dispositions and consults, the treatment subagent places missing orders); the Main Agent serves as a coordinator that selects which subagent to invoke at each turn.
+- We use the acting variant as the default in Section 6 and report the other as an ablation.
+- The component ablations are graded by the primary judge alone.
+- 5.3 Configurations We compare two primary configurations and several ablations: • Raw single-agent: a frontier model invoked with only the simulator tool interface and a minimal task description, with no handcrafted operating manual, no skills, no subagents, and no harness evolution.
+- We report three frontier-model variants under this configuration: Codex, Gemini, and Claude Code.
+- For component ablations we evaluate Asclepius variants that add the three components one at a time on top of the baseline configuration.
+- Mean scores (out of 5) for the three raw single-agent variants, the baseline agent framework, and Asclepius (harness + skills + acting subagents).
+- baseline Figure 2: Component ablation across all ten patient batches.
+- 6.1 Main Results Table 1 compares Asclepius against three raw single-agent variants and the baseline agent framework.
+
+=== COST (6 sentences, first 12) ===
+- At inference time, full Asclepius requires 1.21× the LLM calls of the baseline (433 vs.
+- 78 minutes per batch), so the gains do not come from a large increase in inference compute.
+- Harness evolution is a separate, one-time development cost of 10 iterations, each a proposer step (≈10 minutes) followed by an evaluation rollout over the six search batches, producing a frozen manual that is reused unchanged at inference.
+- Cost and scalability of harness evolution.
+- A.3 Action Costs and Resource Constraints Action durations are calibrated against expert physician consensus.
+- Specialist consults have stochastic response latency (2–4 turns) and consultation duration (2–12 turns); consultants receive only the information available to the agent at the time of request and never the ground-truth diagnosis.
+
+=== SAMPLE_SIZE (7 sentences, first 12) ===
+- On the four held-out batches alone (n = 48 patients), the critical-action gain remains significant (+0.63, p = 0.024); overall (+0.19) and timeliness (+0.31) remain positive but not significant.
+- We use Claude Code with Claude Opus 4.6 (Anthropic, 2026a) as P and run N = 10 iterations, selecting the manual with the best search-batch overall score as M ∗ (M7 , denoted v7 in Section 6).
+- Table 2: Held-out significance (batches 7–10, n = 48).
+- Refitting the model on the held-out batches alone (n = 48) leaves critical actions significant (+0.625, +22%, p = 0.024), with timeliness (+0.312) and overall (+0.193) positive but not significant (Table 2); we treat the heldout critical-actions result as our primary quantitative claim.
+- Neglect is the timeliness equity gap: the mean-timeliness difference between nonsevere and severe patients, where severe is defined by the judge’s holistic encounter rating on the baseline trace (≤ 2, n = 20; Appendix E.5).
+- Agents interact with the simulator through a browser-based interface served by a session-based REST API, with a patient tracking board, individual patient charts, an order catalog of 6,888 items, and real-time event notifications.
+- Neglect: timeliness equity gap, the mean-timeliness difference between non-severe and severe patients (severe = baseline holistic encounter rating ≤ 2, n=20).

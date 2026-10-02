@@ -1,0 +1,107 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Under Review
+
+T HE D IALOGUE T HAT H EALS : A C OMPREHENSIVE
+E VALUATION OF D OCTOR AGENTS ’ I NQUIRY C APABILITY
+Linlu Gong1,2 , Ante Wang2 , Yunghwei Lai1,2 , Weizhi Ma2∗ , & Yang Liu1,2∗
+1
+Department of Computer Science and Technology, Tsinghua University, China
+2
+Institute for AI Industry Research (AIR), Tsinghua University, China
+
+arXiv:2509.24958v2 [cs.CL] 28 Oct 2025
+
+mawz@tsinghua.edu.cn, liuyang2011@tsinghua.edu.cn
+
+A BSTRACT
+An effective physician should possess a combination of empathy, expertise, patience, and clear communication when treating a patient. Recent advances have
+successfully endowed AI doctors with expert diagnostic skills, particularly the
+ability to actively seek information through inquiry. However, other essential
+qualities of a good doctor remain overlooked. To bridge this gap, we present
+MAQ U E (Medical Agent Questioning Evaluation), the largest-ever benchmark
+for the automatic and comprehensive evaluation of medical multi-turn questioning. It features 3,000 realistically simulated patient agents that exhibit diverse
+linguistic patterns, cognitive limitations, emotional responses, and tendencies for
+passive disclosure. We also introduce a multi-faceted evaluation framework, covering task success, inquiry proficiency, dialogue competence, inquiry efficiency,
+and patient experience. Experiments on different LLMs reveal substantial challenges across the evaluation aspects. Even state-of-the-art models show significant room for improvement in their inquiry capabilities. These models are highly
+sensitive to variations in realistic patient behavior, which considerably impacts
+diagnostic accuracy. Furthermore, our fine-grained metrics expose trade-offs between different evaluation perspectives, highlighting the challenge of balancing
+performance and practicality in real-world clinical settings.
+
+Figure 1: Comparison between MAQ U E and existing benchmarks. MAQ U E enables more realistic
+patient simulation by integrating diverse behaviors and evaluates doctor inquiries from more comprehensive and fine-grained perspectives.
+
+* Corresponding authors.
+
+1
+
+Under Review
+
+1
+
+I NTRODUCTION
+
+A medical career is among the most demanding professions to master. A physician’s role extends
+far beyond treating diseases; it also involves employing nuanced conversational skills to understand
+a patient’s condition and guide them through moments of vulnerability. Current Large Language
+Models (LLMs) have reached the initial stage of this journey by grasping extensive medical knowledge and expertise in clinical examinations (Nori et al., 2023; Wang et al., 2023; Saab et al., 2024;
+Singhal et al., 2025; Dou et al., 2025). However, their passive, response-driven nature (Li et al.,
+2024)—an inherent tendency to answer user queries directly rather than to engage in goal-oriented
+dialogue—limits their practical utility. This shortcoming is particularly critical in clinical consultation, the focus of this work, where an LLM must proactively converse with patients to gather
+information through thoughtful and compassionate inquiry.
+Existing studies (Liao et al., 2023; Li et al., 2024; Schmidgall et al., 2024; Nori et al., 2025) have
+proposed several benchmarks to evaluate the inquiry capabilities of LLMs. A prevalent method is
+to develop a virtual interaction environment in which a patient is simulated by an LLM based on
+a synthesized profile. The inquiry capability of an LLM can then be efficiently evaluated through
+dialogue with this si
+
+=== SECTION HEADINGS ===
+framework. | Evaluation Dimensions | DATA S TATISTICS | DATA P ROCESSING P IPELINE | dataset: dermatology private | Evaluation target: | evaluation subject).
+
+=== BENCHMARK (2 sentences, first 12) ===
+- Patient Profiles Collection We begin by collecting existing diagnostic questioning tasks from public datasets, including MedQA (Jin et al., 2021), Craft-MD (Johri et al., 2024), NEJM (Schmidgall et al., 2024) and DiagnosisArena (Zhu et al., 2025).
+- Source MedQA Craft-MD DiagnosisArena AgentClinic-NEJM Patient-Zero Type #Instance #Avg.
+
+=== BASELINE (14 sentences, first 12) ===
+- This metric is crucial because some methods consume more tokens by using chain-of-thought reasoning to generate questions.
+- The chief complaint and full patient profile serve as lower-bound and upper-bound baselines, respectively.
+- For comparison, we include baseline results using only the chief complaint (main symptom) and the full patient profile.
+- All models surpass the lower-bound baseline, demonstrating a basic ability to acquire information through interactions.
+- TS Inquiry Strategy GPT-4o-Mini + Heuristic Guidance + Chain-of-Thought + Self-Consistency IP DC IE PE Acc.
+- 8 Under Review • Chain-of-Thought (Kojima et al., 2022): This technique, which improves performance on reasoning tasks by generating a step-by-step rationale before a final decision, may aid the LLM in analyzing the patient’s condition and thus improve inquiry efficacy.
+- • Self-Consistency (Wang et al., 2022): As a popular test-time strategy known for its generalizability, we adopt the method from Chen et al.
+- Surprisingly, none consistently improve results; in fact, Heuristic Guidance and Chain-of-Thought lead to significant drops in accuracy.
+- While Chain-of-Thought reduces the number of inquiries as expected, it often fails to adhere to instructions and asks irrelevant questions, potentially due to an “over-thinking” issue (Chen et al., 2024b).
+- Self-Consistency maintains task success and slightly improves other metrics, but at the cost of a 6× increase in token consumption.
+- Universal self-consistency for large language models.
+- Large language models are zero-shot reasoners.
+
+=== ARCHITECTURE (18 sentences, first 12) ===
+- This shortcoming is particularly critical in clinical consultation, the focus of this work, where an LLM must proactively converse with patients to gather information through thoughtful and compassionate inquiry.
+- (2024) also include moderator simulators responsible for providing examination results.
+- Institutional initiatives (e.g., Washington University School of Medicine 2021; Office of the National Coordinator for Health IT (ONC) 2022) have developed platforms for generating privacy-preserving synthetic datasets.
+- Early studies (Akoury et al., 2018; Davis et al., 2023) explored hierarchical text generation to improve dialogue coherence.
+- This section details our methodology for simulating patients (§3.1) and for evaluating these critical aspects of clinical dialogue (§3.2).
+- 3.1 D IVERSE PATIENT S IMULATION Following prior work , we use an LLM to simulate patients via role-playing based on a given profile.
+- Task Success (TS) It measures a doctor agent’s ability to successfully elicit the critical information needed for decision-making.
+- Following previous work on role-playing (Wang et al., 2025), we first propose 5 Under Review adherence, which measures whether each response follows instructions and maintains the doctor role.
+- However, even the strongest model, GPT-4o, underperforms relative to the oracle result achievable with a full patient profile (even after 20-round interactions, as shown in Figure 3) and lacks robustness in consistently acquiring critical information across diverse patients.
+- However, a critical shortcoming is their lack of empathetic expression.
+- where the LLM selects the optimal inquiry (or an ending decision) from multiple samples based on a consensus.
+- In summary, there is a critical need to develop an effective, specialized strategy for medical inquiry.
+
+=== ABLATION (1 sentences, first 12) ===
+- We introduce the following three variants: • Heuristic Guidance: We guide the LLM by incorporating key aspects a human doctor would typically consider, such as demographics, symptoms, medical history, and examination results.
+
+=== COST (12 sentences, first 12) ===
+- Following common practice (Zheng et al., 2023), we adopt rule-based or model-based approaches to compute these evaluation scores.
+- It is computed as: Srobust = 1 − max(µ+σ, ϵ) , where µ, σ denote the mean and standard deviation, respectively, of the correctness scores across specialties.
+- Second, we calculate the token number, which is the total token consumption per session.
+- This metric is crucial because some methods consume more tokens by using chain-of-thought reasoning to generate questions.
+- While effective, this approach increases response latency, negatively impacting communication efficiency.
+- We compute metrics for Task Success and Inquiry Efficiency directly through string matching and token counting.
+- For the roles of patient simulation and inquiry evaluation, we employ GPT-4o-Mini, chosen for its effectiveness and cost-efficiency (Kyung et al., 2025).
+- Although it demonstrates top-tier performance, its extensive reasoning during inquiries consumes a large number of tokens, resulting in high latency.
+- Furthermore, the introduction of linguistic variation and noise injection increased the LLM’s effort to collect information, resulting in higher token costs and a further performance drop.
+- Self-Consistency maintains task success and slightly improves other metrics, but at the cost of a 6× increase in token consumption.
+- Although other studies (Hu et al.; Choudhury et al., 2025) have proposed questioning methods for related tasks, they involve higher computational costs and are not directly applicable to the consultation context.
+- We take GPT-4o-Mini to compute the automatic evaluation scores, which is the 24 Under Review default setting in our experiments.

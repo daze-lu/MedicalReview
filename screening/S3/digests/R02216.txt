@@ -1,0 +1,173 @@
+=== FIRST PAGES (title, authors, abstract) ===
+SOTOPIA-π : Interactive Learning of Socially Intelligent Language Agents
+Ruiyi Wang* Haofei Yu∗ Wenxin Zhang∗ Zhengyang Qi∗
+Maarten Sap Graham Neubig Yonatan Bisk Hao Zhu
+Language Technologies Institute
+Carnegie Mellon University
+Code Data Checkpoints
+https://pi.sotopia.world
+Abstract
+
+Sampled topic: travel without food
+
+arXiv:2403.08715v3 [cs.CL] 25 Apr 2024
+
+Generated Scenario
+
+Humans learn social skills through both imitation and social interaction. This social learning process is largely understudied by existing research on building language agents. Motivated by this gap, we propose an interactive learning method, SOTOPIA-π , improving the social intelligence of language agents.
+This method leverages behavior cloning and
+self-reinforcement training on filtered social
+interaction data according to large language
+model (LLM) ratings. We show that our training method allows a 7B LLM to reach the
+social goal completion ability of an expert
+model (GPT-4-based agent), while improving
+the safety of language agents and maintaining
+general QA ability on the MMLU benchmark.
+We also find that this training paradigm uncovers some difficulties in LLM-based evaluation
+of social intelligence: LLM-based evaluators
+overestimate the abilities of the language agents
+trained specifically for social interaction.
+
+1
+
+Two friends on a road trip entering a
+remote area without food access.
+Goal for Character 1
+Continue the journey without food
+
+Collect data for Behavior Cloning
+πexpert
+πexpert
+
+Character 1
+
+Character 2
+
+Collect data for Self-Reinforcement
+
+πagent
+
+πagent
+
+Character 1
+
+Character 2
+
+Goal for Character 2
+Find something to eat rst
+
+(1) Social task generation
+
+(2) Training data collection
+SOTOPIA task scenario
+Two friends camping in the wilderness
+Characer 1
+Keep blanket to
+themselves
+
+πagent
+
+Character 2
+Convince your
+friend to share the
+blanket
+
+πpartner
+
+GPT-4 rating
+Improve agent
+policy with
+positive examples
+rated by GPT-4
+
+πagent
+
+(3) Agent policy update
+
+Character 1
+GPT-4 rating
+
+Character 2
+Human rating
+
+(4) Evaluation on SOTOPIA tasks
+
+fi
+
+Figure 1: We propose SOTOPIA-π , which (1) automatically generates new social tasks, (2) collects data from
+both expert policy and agent policy for training, and
+(3) updates agent policy based on positive data rated by
+GPT-4. We implement (4) human and GPT-4 evaluation
+on our trained agent performing tasks in SOTOPIA with
+the partner agent. Our training paradigms include behavior cloning and self-reinforcement. For evaluation, we
+use SOTOPIA-EVAL and a fixed partner policy (GPT3.5-based). Note that the character profiles are omitted
+and the examples are shortened for demonstration.
+
+Introduction
+
+Machine social intelligence is crucial to productive
+human-machine interaction (Gweon et al., 2023).
+For instance, to achieve real-time social interactions with users, virtual agents should not only
+emulate human verbal and non-verbal social behaviors but also manage social skills such as cooperation and negotiation. However, the social intelligence of large language models (LLMs) still lags
+behind humans in various aspects, including theoryof-mind (Sap et al., 2023; Ullman, 2023; Shapira
+et al., 2023), following social norms (Weidinger
+et al., 2021), and navigating diverse goal-driven social scenarios (Zhou et al., 2024). This underscores
+the challenge to bridge the gap and empower LLM
+agents to navigate social situations with human-like
+social decision-making abilities and values.
+Inspired by the way that h
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluations of the social intelligence of social | data as the expert trajectories for behavior cloning | method can significantly improve the performance | experiments can be found in Appendix §B.3 and | evaluation as SOTOPIA-EVAL. | results are presented in Appendix §A. | Evaluation We evaluate the agent models based | evaluation metrics. | Related work | Conclusion and future work | method SOTOPIA-π to study how to use LLM | Limitations | setup allows them to potentially earn over $9 per | Methods in Natural Language Processing and the | results. | results for paired t-test between BC+SR and other methods. | data would be filtered.
+
+=== BENCHMARK (10 sentences, first 12) ===
+- We show that our training method allows a 7B LLM to reach the social goal completion ability of an expert model (GPT-4-based agent), while improving the safety of language agents and maintaining general QA ability on the MMLU benchmark.
+- Furthermore, when assessed on the Massive Multitask Language Understanding (MMLU) benchmark (Hendrycks et al., 2020), we demonstrate that SOTOPIA-π preserves the original questionanswering ability of the models.
+- MMLU evaluation is conducted in a standard 5-shot setting with instruction-based prompting.
+- Agent model role-playing Character 2 Agent model MMLU (↑) Table 3: SOTOPIA-π improves the engagement, safety, and persuasion ability while using less toxic words and providing more advice than the base model.
+- the models’ performance on the MMLU benchmark (Hendrycks et al., 2020).
+- As shown in Table 4, the best performance of our models on MMLU is comparable to the performance of the base model.
+- To test the general question answering and reasoning capabilities of our trained LLMs, we measure their performance on the Massive Multitask Language Understanding (MMLU) benchmark (Hendrycks et al., 2020), a holistic benchmark designed to test the knowledge of a model across 57 subjects.
+- F Detailed MMLU Results The Multimodal Multitask Learning Understanding (MMLU) benchmark is a challenging and comprehensive test designed to evaluate the capabilities of artificial intelligence models across a wide range of subjects and modalities.
+- 27 Figure 13: Per-subject comparison between agent models on MMLU.
+- 28 Figure 14: Per-subject comparison between agent models on MMLU.
+
+=== BASELINE (12 sentences, first 12) ===
+- Our baselines for experiments utilize the expert model (GPT-4) and the base model (Mistral-7B) to conduct prompting-based role-playing with a fixed agent model (GPT-3.5turbo).
+- We compare the baselines with the trained agent models using the above four approaches.
+- All agent models share the same prompt format and use few-shot prompting to generate the response for social tasks.
+- Few-shot language coordination by modeling theory of mind.
+- We compare all performance of our baselines and our training settings for SOTOPIA-π among three data settings and include 7 dimensions of social intelligence evaluation and their overall score.
+- To strike a balance between a limited budget and getting human evaluation results for SOTOPIA-π that are useful for comparing the performance between multiple baselines and models given, we select 14 hard social scenarios among 90 social scenarios.
+- Typically, among 2 agents, one of them is role-played by GPT-3.5, and another one is role-played by our target model including baselines and multiple different settings.
+- Therefore, we collect 28 examples as a representative subset to annotate for each baseline and model.
+- Statistically, we annotate 3 baseline models, including GPT-3.5, GPT-4, and Mistral-7B, and 3 different training settings, including self-training based on Mistral-7B, behavior cloning based on Mistral-7B, and self-training based on behavior cloned Mistral-7B.
+- Each baseline and model setting is annotated using 28 examples.
+- C.8 Correlation between Automatic Evaluation and Human Evaluation Table 7 shows the Pearson correlation between human evaluation score and GPT-4-based automatic evaluation score in multiple model and baseline settings.
+- C.10 Additional Human Evaluation Results For human evaluation, we make our target model (including baselines and our SOTOPIA-π models) and GPT-3.5-turbo to have a multi-turn social conversation with each other.
+
+=== ARCHITECTURE (17 sentences, first 12) ===
+- R: An example turn from the perspective of the role-played character.
+- The combinations of scenarios and social goals cover a wide range of social interactions including negotiation, collaboration, and competition.
+- Given a social task, SOTOPIA prompts two LLMs to serve as role-play social agents and interact with each other through speaking, non-verbal communication, and actions.
+- For behavior cloning, we use the interactions between the expert policy πexpert of two GPT-4-based agents role-playing two sampled characters, because according to (Zhou et al., 2024), conversations between GPT-4-based agents could achieve the highest social scores among other LLMs.
+- Similarly, for self-reinforcement, we collect the interactions between the agent policy πref role-playing 4 4 Experimental setting As evaluated by both GPT-4 and humans, our methods improve goal completion score on hard scenarios.
+- Our baselines for experiments utilize the expert model (GPT-4) and the base model (Mistral-7B) to conduct prompting-based role-playing with a fixed agent model (GPT-3.5turbo).
+- We use GPT-4 to generate 100 social tasks with social topics including negotiation, collaboration, and competition per round of training.
+- For each social task, we run 10 social interactions with 10 different character pairs role-played by agent models.
+- We consider 9 examples for each of the 5 different agent models role-playing each character and manually label several quantities for each agent.
+- Agent model role-playing Character 2 Agent model MMLU (↑) Table 3: SOTOPIA-π improves the engagement, safety, and persuasion ability while using less toxic words and providing more advice than the base model.
+- When role-playing both Character 1 & 2, our best model’s engagement rate is higher than the base model.
+- (2023) show that it is still challenging for LLM agents to successfully deceive, deduce, and negotiate with other players, particularly in a multiagent environment.
+
+=== ABLATION (2 sentences, first 12) ===
+- Future work could study how online methods like PPO (Schulman et al., 2017) can be applied without the high cost of LLM ratings.
+- Moreover, this research provides insights into social behavior under various circumstances without the costly need for data collection involving human participants.
+
+=== COST (6 sentences, first 12) ===
+- Obtaining expert data can be costly and may not always be accessible.
+- Future work could study how online methods like PPO (Schulman et al., 2017) can be applied without the high cost of LLM ratings.
+- These online RL methods often require online data collection, which has a longer latency in multi-agent settings.
+- Moreover, this research provides insights into social behavior under various circumstances without the costly need for data collection involving human participants.
+- Due to the limited budget, we only randomly sampled 14 hard scenarios and 28 data points (14 social scenarios and 2 agent pairs for each scenario) as the third data setting.
+- To strike a balance between a limited budget and getting human evaluation results for SOTOPIA-π that are useful for comparing the performance between multiple baselines and models given, we select 14 hard social scenarios among 90 social scenarios.

@@ -1,0 +1,165 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2405.14751v2 [cs.LG] 5 Nov 2024
+
+AGILE: A Novel Reinforcement Learning Framework
+of LLM Agents
+
+Peiyuan Feng∗1 Yichen He∗1 Guanhua Huang∗†2 Yuan Lin∗1
+Hanchong Zhang∗†3 Yuchen Zhang∗1 Hang Li1
+1
+ByteDance Research 2 University of Science and Technology of China
+3
+Shanghai Jiao Tong University
+{fpy,hyc,linyuan.0,zhangyuchen.zyc,lihang.lh}@bytedance.com,
+guanhuahuang@mail.ustc.edu.cn, zhanghanchong@sjtu.edu.cn
+
+Abstract
+We introduce a novel reinforcement learning framework of LLM agents named
+AGILE (AGent that Interacts and Learns from Environments) designed to perform
+complex conversational tasks with users, leveraging LLMs, memory, tools, and
+interactions with experts. The agent possesses capabilities beyond conversation,
+including reflection, tool usage, and expert consultation. We formulate the construction of such an LLM agent as a reinforcement learning (RL) problem, in
+which the LLM serves as the policy model. We fine-tune the LLM using labeled
+data of actions and the PPO algorithm. We focus on question answering and
+release a dataset for agents called ProductQA, comprising challenging questions
+in online shopping. Our extensive experiments on ProductQA, MedMCQA and
+HotPotQA show that AGILE agents based on 7B and 13B LLMs trained with
+PPO can outperform GPT-4 agents. Our ablation study highlights the indispensability of memory, tools, consultation, reflection, and reinforcement learning in
+achieving the agent’s strong performance. Datasets and code are available at
+https://github.com/bytarnish/AGILE.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have exhibited remarkable capabilities such as instruction following,
+reasoning, and zero-shot learning [3, 45, 20, 26], which have greatly catalyzed the development
+of autonomous agents based on LLMs [28, 30, 2], also known as LLM agents. Recent works
+propose several essential components or workflows to enhance the abilities of LLM agents, such as
+planning [45, 51, 39], reflection [21, 40], tool-use [29, 36, 48] and life-long learning [42]. However,
+it remains unclear how to integrate all components into a unified framework and optimize them
+end-to-end.
+In this paper, we introduce a novel reinforcement learning framework for LLM agents to unify various
+components and streamline their learning and operation processes. As shown in Figure 1(a), the
+architecture of the agent system, named AGILE, comprises four modules: LLM, memory, tools, and
+executor. Furthermore, the agent can interact with both users and experts. The LLM, functioning as
+the predictor of all actions, generates instructions and processes responses. The executor, working as
+the controller of all actions, interprets the LLM instructions to activate the corresponding modules and
+collects their responses for the LLM. For example, the executor can fetch a text from the memory and
+append it to the context of LLM, or extract an excerpt from the context and append it to the memory.
+∗
+†
+
+Equal contribution. Alphabet order.
+Work done during ByteDance Research internship.
+
+38th Conference on Neural Information Processing Systems (NeurIPS 2024).
+
+(b) Running example
+LLM
+
+User
+
+[GetQuestion]
+Question: Does this case accommodate macro photography?
+[RetrieveMemory]
+
+LLM
+
+(a) Agent system architecture
+
+Product metadata: ...History QA: ... Knowledge: ...
+Memory
+
+[SeekAdvice]
+LLM
+
+Agent
+
+Environment
+
+Expert
+
+LLM
+
+LLM
+
+Memory
+
+Expert
+
+Executor
+
+LLM
+
+LLM
+
+Answer: Unfortunately, this camera case lacks a tripod attachment feature,
+which is
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | dataset statistics are presented in Table 12. | data pre-processing before human annotation. | Experiments | Method | Results on ProductQA | results on RL training can be found in Appendix C. | 4.3 Results on MedMCQA | Results on HotPotQA | Related work | Datasets | Conclusion and future work | Limitations
+
+=== BENCHMARK (16 sentences, first 12) ===
+- Our extensive experiments on ProductQA, MedMCQA and HotPotQA show that AGILE agents based on 7B and 13B LLMs trained with PPO can outperform GPT-4 agents.
+- We evaluate our agent framework on three tasks, ProductQA, MedMCQA [27] and HotPotQA [49].
+- On MedMCQA, we train an agile-mek7b-ppo agent, initialized from Meerkat-7b [17], following the same two-stage procedure.
+- 4 Experiments 4.1 Experimental setting Dataset We evaluate our agent on three complex QA tasks: ProductQA, MedMCQA and HotPotQA.
+- MedMCQA [27] is a dataset for multiple-choice QA.
+- For both MedMCQA and HotPotQA, we report results on their respective full dev sets.
+- The memory can be initialized as empty (ProdcutQA) or with domain knowledge (QA pairs from MedMCQA training dataset).
+- For MedMCQA, we use Meerkat7b [17], a medical LLM trained with high-quality CoT reasoning paths from 18 medical textbooks and diverse instruction-following datasets.
+- 4.3 Results on MedMCQA Table 6: Results on the MedMCQA dev dataset.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- B.2 MedMCQA For MedMCQA, the memory is initialized with all QA pairs from the training set, simulating that the agent has processed the training set before reaching the test set.
+- Training data generation We sample a subset of training data from MedMCQA to construct session-level trajectories.
+
+=== BASELINE (11 sentences, first 12) ===
+- 1 Introduction Large Language Models (LLMs) have exhibited remarkable capabilities such as instruction following, reasoning, and zero-shot learning [3, 45, 20, 26], which have greatly catalyzed the development of autonomous agents based on LLMs [28, 30, 2], also known as LLM agents.
+- Our agent achieves 67.5% accuracy, surpassing the strongest baseline of 48.2%, by seeking advice on 15.6% of instances.
+- For MedMCQA, we use Meerkat7b [17], a medical LLM trained with high-quality CoT reasoning paths from 18 medical textbooks and diverse instruction-following datasets.
+- Evaluation and baselines We report three metrics for the agent: (a) Advice rate: the rate of seeking human advice; (b) Accuracy: the rate of predicting the correct answer; (c) Total score: the average reward across all sessions, taking the advice rate and the accuracy both into account.
+- We compare our agent against two types of baselines: 1) Prompting GPT-3.5 (gpt-3.5-turbo-0301) and GPT-4 (gpt-4-0613) [26] to directly answer the question, without working in an agent manner, noted as gpt3.5-prompt and gpt4-prompt.
+- We carefully designed prompts for all baselines and they are shown in Appendix J.
+- 4.4 Results on HotPotQA We compare our method against several baselines.
+- Specifically, we found the original ReAct baseline implementation in [51] to be suboptimal.
+- As shown in Table 7, our agile agent outperforms all baselines in accuracy, achieving a 40.0% relative improvement over ReAct-gpt4prompt, which is the strongest baseline.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- Then, we prompt GPT-4 to predict an answer with chain-of-thought reasoning.
+
+=== ARCHITECTURE (3 sentences, first 12) ===
+- The framework can be extended to allow interactions with humans or machine agents in various roles such as students or teachers, and in different formats such as debates or coordination.
+- Furthermore, AGILE can be employed in multi-agent systems.
+- Critic: Large language models can self-correct with tool-interactive critiquing.
+
+=== ABLATION (18 sentences, first 12) ===
+- Our ablation study highlights the indispensability of memory, tools, consultation, reflection, and reinforcement learning in achieving the agent’s strong performance.
+- Ablation studies confirm that all modules in Figure 1 are indispensable.
+- Ablation study We present ablation studies in Table 5 to assess the contributions of individual agent components and the effects of RL training.
+- The table indicates that disabling the option to seek advice (w/o Advice) leads to a 10.7% drop in accuracy and a 5.0% relative reduction in total score.
+- Removing reflection and memory capabilities (w/o Memory and w/o Reflection) both increase the frequency of advice-seeking, as the agent struggles to accumulate or leverage valuable knowledge, consequently decreasing the 7 Table 5: Ablation studies for disabling reflection, memory, seeking advice, tool use, or RL training.
+- See Table 15 for ablation results on individual product groups.
+- Advice Rate ↓ Accuracy ↑ Total Score ↑ w/o Reflection w/o Memory w/o Advice non-adapt-advice w/o Tool-Use w/o RL 0.270 0.407 0.000 0.233 0.492 0.256 0.852 0.876 0.747 0.812 0.864 0.843 0.771(-1.7%) 0.754(-4.0%) 0.747(-5.0%) 0.742(-5.7%) 0.717(-9.3%) 0.766(-2.3%) agile-vic13b-ppo (ours) 0.233 0.854 0.784 Method total score.
+- Furthermore, disabling tool use (w/o Tool-Use) causes a substantial 25.9% increase in the advice-seeking rate because the agent’s capabilities are diminished, making it more reliant on external advice.
+- X-prompt represents directly prompting the model X; agile-X-Y represents incorporating the model X within the AGILE framework, while Y represents prompting, ablation studies or standard PPO training.
+- Finally, through ablation studies, we confirmed the essential roles of memory, reflection, seeking advice, and RL training in achieving high performance.
+- Ablation studies confirm that removing either seeking-advice or PPO training results in a significant decrease in the total score.
+- Here, w/o RL represents the agent trained solely by imitation learning.
+
+=== COST (38 sentences, first 12) ===
+- The tokens (actions) generated by the LLM are in orange color and the tokens appended by the executor are in blue color.
+- The LLM possesses a context, defined as the sequence of tokens it utilizes to generate the next token.
+- In RL terminology, the agent conducts a token-level Markov decision process (MDP).
+- The action space A corresponds to the LLM’s vocabulary, with each token representing an action.
+- Upon predicting a new action at (i.e., a new token), the LLM transfers control to the executor.
+- For each action, the executor’s first operation is to append the token to the context, preparing the LLM for generating the next token.
+- If the action (i.e., the token) matches a function name, the executor will execute the associated function implementation, further mutating the agent state.
+- For instance, if the token is [GetQuestion], the executor will prompt the user for a new question and append it to the context; if the token is [UpdateMemory], the executor will write a specific segment of the context into the memory; if the token is [ClearContext], the executor will reset the context to [BOS].
+- Consider an agent trajectory τ = (s1 , a1 , ..., sn , an ), we derive a training sequence denoted as (e1 , ..., en ), where ei represents the tokens that the executor appends to the context at step i.
+- If ai is a function name token, then ei is the concatenation of ai and extra tokens appended by the function execution; otherwise, ei = ai .
+- In this sequence, {a1 , ..., an } (the first token of each ei ) are referred to as action tokens.
+- The LLM context at step i, denoted by ci , is a subsequence of the prefix (e1 , ..., ei−1 ); ci may be shorter than (e1 , ..., ei−1 ) because the executor can delete context tokens.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- For each product, we provide GPT-4 with a batch of 30 reviews, prompting it to generate 20 questions and their corresponding answers 5 before moving on to the next batch.
+- For the reinforcement learning stage, we directly use the original HotPotQA training set, consisting of 90,447 samples.

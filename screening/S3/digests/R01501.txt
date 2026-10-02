@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedAgentSim: Self-Evolving Multi-Agent
+Simulations for Realistic Clinical Interactions
+Mohammad Almansoori∗,† , Komal Kumar∗ , and Hisham Cholakkal
+
+arXiv:2503.22678v2 [cs.CL] 1 Oct 2025
+
+Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE
+{mohammad.almansoori, komal.kumar, hisham.cholakkal}@mbzuai.ac.ae
+∗
+Equal contribution † Corresponding author
+
+Abstract. In this work, we introduce MedAgentSim, an open-source
+simulated clinical environment with doctor, patient, and measurement
+agents designed to evaluate and enhance LLM performance in dynamic
+diagnostic settings. Unlike prior approaches, our framework requires doctor agents to actively engage with patients through multi-turn conversations, requesting relevant medical examinations (e.g., temperature, blood
+pressure, ECG) and imaging results (e.g., MRI, X-ray) from a measurement agent to mimic the real-world diagnostic process. Additionally, we
+incorporate self improvement mechanisms that allow models to iteratively refine their diagnostic strategies. We enhance LLM performance
+in our simulated setting by integrating multi-agent discussions, chain-ofthought reasoning, and experience-based knowledge retrieval, facilitating
+progressive learning as doctor agents interact with more patients. We also
+introduce an evaluation benchmark for assessing the LLM’s ability to
+engage in dynamic, context-aware diagnostic interactions. While MedAgentSim is fully automated, it also supports a user-controlled mode, enabling human interaction with either the doctor or patient agent. Comprehensive evaluations in various simulated diagnostic scenarios demonstrate the effectiveness of our approach. Our codebase, simulation environment, and benchmark datasets are publicly available on the project
+page: https://medagentsim.netlify.app/.
+Keywords: Multi Agents · Visual Agents · Self Improving Agents.
+
+1
+
+Introduction
+
+Advancements in Large Language Models (LLMs) and Vision-Language Models
+(VLMs) have shown promising capabilities across various medical tasks, achieving human-level performance on several medical benchmarks [17]. These models
+have demonstrated the ability to encode clinical knowledge [25,29], retrieve relevant medical literature [33], and achieve high accuracy in single-turn medical
+question-answering tasks [2,12,17,32]. However, current medical LLM assessments often rely on static evaluation benchmarks, where models are provided
+with complete patient information and tasked with answering predefined questions, sometimes with multiple-choice options [8]. These assessments often fail to
+capture the complexity of real-world doctor-patient interactions, where diagnosis
+
+2
+
+M. Almansoori et al.
+
+is not a single-step process but a dynamic, multi-turn dialogue. Such multi-turn
+doctor-patient interactions are important in clinical scenarios, as patients often
+struggle to describe their symptoms accurately due to limited medical knowledge,
+ambiguous perceptions, or communication barriers [16]. Consequently, physicians
+play an active role in structuring these interactions, posing clarifying questions,
+and refining their assessments as new information emerges [35].
+
+Doctor starts
+day in office
+
+Patient exhibits
+symptoms
+
+Agents start
+conversation
+
+Patients searches
+for doctor
+
+Doctor performs
+medical tests
+
+Multi-agent doctor
+discussion
+
+(a) Screenshot of our simulation environment showing (b) The sequential prodoctor-patient interaction phase, where the doctor agent gression of the sim
+
+=== SECTION HEADINGS ===
+Abstract. In this work, we introduce MedAgentSim, an open-source | Introduction | discussion | Methodology: MedAgentSim | Experiments | Results and Analysis. Table 1 compares the performance of the baseline | Ablation Study | Evaluation Metric | Result | Conclusion
+
+=== BENCHMARK (4 sentences, first 12) ===
+- Our study leveraged a diverse set of both open-source models available on Hugging Face [3] and proprietary models, tested across three primary benchmarks: NEJM [24], MedQA [8], and MIMIC-IV [9].
+- MedQA comprises 106 simulated diagnostic scenarios, while its extended variant, MedQA Extended, contains 214 distinct cases.
+- In MedQA, it achieves 70.8% with LLaMA 3.3, while the best-performing baseline model records 62.3%.
+- Similarly, in MedQA Extended, MedAgentSim attains 72.0%, a notable increase over the 63.6% baseline.
+
+=== BASELINE (21 sentences, first 12) ===
+- A multi-agent diagnostic pipeline that improves baseline LLM performance by incorporating self-improvement mechanisms, including multi-agent discussion, chain-of-thought (COT) [31] reasoning, and experience-based knowledge retrieval.
+- Ground Truth Diagnosis Predicted Diagnosis Yes Majority Vote Ensembling Diagnosis correct?
+- Medical Record Buffer Experience Record Buffer Records Store Module Experience Record Buffer Reflection Phase Chain-ofThought Test Results kNN Few-Shot Second diagnosis correct?
+- Here, past doctor-patient interactions are analyzed through memory buffers, retrieving relevant cases as few-shot examples to enrich the current dialogue.
+- A team of doctor agents then evaluates this enhanced conversation using COT reasoning and majority-vote ensembling to reach a consensus, producing a well-informed diagnosis.
+- This baseline framework is referred to as Multi-Agent Clinic [24].
+- These assessments are aggregated and refined using COT [31] reasoning and majority-vote ensembling [17], producing a final diagnosis.
+- Table 1 compares the performance of the baseline Multi-Agent Clinic and our proposed MedAgentSim across key medical benchmarks, covering both language-based and vision-based tasks.
+- The results show that MedAgentSim significantly outperforms the baseline across all benchmarks, particularly in multi-modal tasks.
+- In the NEJM benchmark, MedAgentSim achieves 26.7% with LLaMA 3.3, a substantial improvement over the baseline Multi-Agent Clinic, where models struggle to exceed 20.0%.
+- This gap widens in NEJM Extended, where MedAgentSim reaches 28.3% with LLaMA 3.3, surpassing the best baseline performance of 24.2%.
+- In MedQA, it achieves 70.8% with LLaMA 3.3, while the best-performing baseline model records 62.3%.
+
+=== ARCHITECTURE (19 sentences, first 12) ===
+- MedAgentSim: Self-Evolving Multi-Agent Simulations for Realistic Clinical Interactions Mohammad Almansoori∗,† , Komal Kumar∗ , and Hisham Cholakkal arXiv:2503.22678v2 [cs.CL] 1 Oct 2025 Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE {mohammad.almansoori, komal.kumar, hisham.cholakkal}@mbzuai.ac.ae ∗ Equal contribution † Corresponding author Abstract.
+- We enhance LLM performance in our simulated setting by integrating multi-agent discussions, chain-ofthought reasoning, and experience-based knowledge retrieval, facilitating progressive learning as doctor agents interact with more patients.
+- Keywords: Multi Agents · Visual Agents · Self Improving Agents.
+- Doctor starts day in office Patient exhibits symptoms Agents start conversation Patients searches for doctor Doctor performs medical tests Multi-agent doctor discussion (a) Screenshot of our simulation environment showing (b) The sequential prodoctor-patient interaction phase, where the doctor agent gression of the simulation gathers clinical information via multi-turn conversation.
+- However, these approaches deviate from real-world clinical practice, as doctor agents are provided witha pre-compiled, complete medical report of the patient, rather than doctor agents Multi-Agent Simulations for Realistic Clinical Interactions 3 actively gathering patient information through interactive consultations.
+- Furthermore, these simulations lack the ability to incorporate medical image-based diagnostic resources such as X-Rays and CT scans, which are critical in real medical decision-making.
+- A multi-agent LLM framework for realistic doctor-patient dialogue, where the doctor starts with no prior knowledge of the patient’s condition and need to ask questions for gathering relevant patient information.
+- A multi-agent diagnostic pipeline that improves baseline LLM performance by incorporating self-improvement mechanisms, including multi-agent discussion, chain-of-thought (COT) [31] reasoning, and experience-based knowledge retrieval.
+- A team of doctor agents then evaluates this enhanced conversation using COT reasoning and majority-vote ensembling to reach a consensus, producing a well-informed diagnosis.
+- This baseline framework is referred to as Multi-Agent Clinic [24].
+- The doctor agent must actively extract relevant de- Multi-Agent Simulations for Realistic Clinical Interactions 5 tails through questioning.
+- A multiagent system processes the updated input, where multiple doctor agents independently assess the case and propose diagnoses.
+
+=== ABLATION (1 sentences, first 12) ===
+- MedQA comprises 106 simulated diagnostic scenarios, while its extended variant, MedQA Extended, contains 214 distinct cases.
+
+=== COST (1 sentences, first 12) ===
+- Team, M.A.: Mistral small 3: A latency-optimized 24b-parameter model (2025), available at https://mistral.ai/news/mistral-small-3 27.

@@ -1,0 +1,108 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Silence is Not Consensus:
+                                         Disrupting Agreement Bias in Multi-Agent LLMs via
+                                              Catfish Agent for Clinical Decision Making
+
+
+                                                     Yihan Wang1,∗, Qiao Yan1,∗, Zhenghao Xing1,∗ †, Lihao Liu2,‡, Junjun He3 ,
+
+
+
+
+arXiv:2505.21503v1 [cs.CL] 27 May 2025
+                                                             Chi-Wing Fu1 , Xiaowei Hu3,§, and Pheng-Ann Heng1
+                                                                         1
+                                                                           The Chinese University of Hong Kong
+                                                                 2
+                                                                     Amazon 3 Shanghai Artificial Intelligence Laboratory
+
+
+
+                                                                                         Abstract
+
+                                                    Large language models (LLMs) have demonstrated strong potential in clinical
+                                                    question answering, with recent multi-agent frameworks further improving diag-
+                                                    nostic accuracy via collaborative reasoning. However, we identify a recurring issue
+                                                    of Silent Agreement, where agents prematurely converge on diagnoses without
+                                                    sufficient critical analysis, particularly in complex or ambiguous cases. We present
+                                                    a new concept called Catfish Agent, a role-specialized LLM designed to inject
+                                                    structured dissent and counter silent agreement. Inspired by the “catfish effect” in
+                                                    organizational psychology, the Catfish Agent is designed to challenge emerging
+                                                    consensus to stimulate deeper reasoning. We formulate two mechanisms to encour-
+                                                    age effective and context-aware interventions: (i) a complexity-aware intervention
+                                                    that modulates agent engagement based on case difficulty, and (ii) a tone-calibrated
+                                                    intervention articulated to balance critique and collaboration. Evaluations on nine
+                                                    medical Q&A and three medical VQA benchmarks show that our approach con-
+                                                    sistently outperforms both single- and multi-agent LLMs frameworks, including
+                                                    leading commercial models such as GPT-4o and DeepSeek-R1.
+
+
+                                         1       Introduction
+                                                   “Without contraries is no progression.” — W ILLIAM B LAKE
+
+                                         Progress often emerges not from agreement but from conflict, when ideas clash and debate arises,
+                                         before a better solution is derived. This insight resonates deeply in collaborative reasoning.
+                                         Large Language Models (LLM
+
+=== SECTION HEADINGS ===
+Abstract | 1       Introduction | 2   Related Works | Method                                                      MMLU | 5.4   Ablation Study | 7     Conclusion | Conclusion:
+
+=== BENCHMARK (17 sentences, first 12) ===
+- Models like [1, 10, 4, 41, 30, 32, 20, 33, 36, 9, 7] have achieved strong performance on benchmarks like MedQA [15] and PubMedQA [16].
+- To assess this issue, we analyze the hard set from MedAgentBench [39], focusing on two widely-used benchmarks: MedQA [15] and PubMedQA [16].
+- More critically, a large portion of their diagnostic failures are attributable to silent agreement: for MedAgents, 61.9% of failures on MedQA and 90.7% on PubMedQA; for MDAgents, 68.1% and 64.0%, respectively.
+- Chi-squared tests [35] further confirm that silent agreement significantly impacts diagnostic accuracy 3 Table 1: Silent behavior analysis across MedQA and PubMedQA.
+- MedAgentsBench is built from eight diverse medical Q&A datasets, including MedQA [15], PubMedQA [16], MedMCQA [34], MedBullets [3], MedExQA [19], and MedXpertQA [54].
+- Note that MedXpertQA consists of MedXpert-U and MedXpert-R, with each subset focusing on understanding and reasoning.
+- It also integrates six medical tasks from MMLU [12] and MMLU-Pro [46].
+- This suggests that broad reasoning capabilities provide greater benefits than narrow domain knowledge, especially in high-level diagnostic tasks such as MedXpertQA.
+- For instance, on MMLU-Pro (4o-mini), we achieve 32.0%, far exceeding MedAgents (3.0%) and MDAgents (9.0%), highlighting the effectiveness of our disturbance-enhanced collaboration even with weaker backbones.
+- Multi-agent frameworks typically struggle on benchmarks such as MMLU-Pro and MedXpert-R, with prior methods (e.g., MDAgent) achieving only 8.0% on MMLU-Pro (4o) and 4.0% on MedXpert-R (4o).
+- On the MMLU subset, all 8 Table 5: Ablation study on the Catfish Agent’s placement and tone design.
+- 5.4 Ablation Study To assess the contribution of each component in our framework, we conduct ablation studies on the MedQA dataset using GPT-4o as the base agent model.
+
+=== BASELINE (18 sentences, first 12) ===
+- 2 question-answering (VQA) benchmarks [54, 52, 11], comparing it with both single-agent LLMs (e.g., GPT-4o [1], DeepSeek-R1 [10], HuatuoGPT-o1 [4]) and multi-agent medical frameworks (e.g., MedAgent [40], MDAgent [18]).
+- Recent work has begun exploring interaction-based improvements, including CoT prompting and collaborative diagnosis [21, 18].
+- All experiments are conducted via the OpenAI API3 in a strict zero-shot setting, without any fine-tuning or gradient updates.
+- (i) Our method is the first to integrate CoT-style reasoning into a structured multi-agent framework that supports multi-turn deliberation under 3 https://platform.openai.com 4 The overall average accuracy improvement is computed by first averaging accuracy across all tasks and then calculating the relative gain over DeepSeek-R1, resulting in a 39.2% improvement.
+- Methods are grouped into four categories (Baseline-Prompting, Advanced-Prompting, Search-Agent, Multi-Agent).
+- By embedding CoT reasoning into each agent’s decision process and introducing structured dissent via a Catfish Agent, our system not only improves diagnostic accuracy but also offers a novel paradigm for modeling disagreement, iterative reasoning, and collaboration, which are the key characteristics of expert clinical teams.
+- For example, o3-mini and DeepSeek-R1 achieve significantly higher accuracy than their non-reasoning counterparts, indicating that explicit intermediate reasoning steps, such as Chain-of-Thought (CoT), are highly effective in complex medical tasks.
+- Our (MedAgents, MDAgents), (ii) prompting-based method consistently outperforms GPT-4o and methods (baseline-prompting and advanced- multi-agent baselines.
+- In contrast, our method achieves 50.0% and 21.0% respectively, outperforming all agent-based baselines and matching or exceeding strong prompting and search- based alternatives.
+- As shown in Table 4, our method outperforms both the GPT-4o baseline (the base model of our agents) and prior multi-agent frameworks across all benchmarks.
+- Following our earlier categorization, we focus on intermediate questions, where silent agreement behavior is most likely to occur, unlike basic cases (single-agent) and advanced ones (forced responses).
+- We investigate the effectiveness of Catfish Agent placements through four configurations: (i) no Catfish Agent (baseline), (ii) embedded in the Moderator only, (iii) embedded in the Team only, and (iv) embedded in both Moderator and Team (our full configuration).
+
+=== ARCHITECTURE (125 sentences, first 12) ===
+- However, we identify a recurring issue of Silent Agreement, where agents prematurely converge on diagnoses without sufficient critical analysis, particularly in complex or ambiguous cases.
+- Inspired by the “catfish effect” in organizational psychology, the Catfish Agent is designed to challenge emerging consensus to stimulate deeper reasoning.
+- We formulate two mechanisms to encour- age effective and context-aware interventions: (i) a complexity-aware intervention that modulates agent engagement based on case difficulty, and (ii) a tone-calibrated intervention articulated to balance critique and collaboration.
+- Evaluations on nine medical Q&A and three medical VQA benchmarks show that our approach con- sistently outperforms both single- and multi-agent LLMs frameworks, including leading commercial models such as GPT-4o and DeepSeek-R1.
+- 1 Introduction “Without contraries is no progression.” — W ILLIAM B LAKE Progress often emerges not from agreement but from conflict, when ideas clash and debate arises, before a better solution is derived.
+- This insight resonates deeply in collaborative reasoning.
+- To enhance diagnostic robustness, recent work has proposed LLM-based multi-agent frameworks, where multiple specialized agents interact to simulate medical teamwork [40, 18, 42, 5].
+- However, achieving effective collaboration among LLM agents for clinical decision making remains a significant challenge.
+- In practice, we observe a phenomenon we call Silent Agreement, where a group of medical agents converge prematurely on the same diagnosis, without debate, evaluation, or exploration of alternatives.
+- Silence Response Catfish Agent Moderator Agent Medical Expert Agent Figure 1: An example clinical misdiagnosis case resulted from Silent Agreement.
+- Although the agents initially select different options, they remained silent in subsequent discussion, resulting in the misdiagnosis.
+- Our method actively disrupts such silent agreement with the designated catfish agent in multi-agent collaborative reasoning and successfully produces the correct outcome.
+
+=== ABLATION (3 sentences, first 12) ===
+- On the MMLU subset, all 8 Table 5: Ablation study on the Catfish Agent’s placement and tone design.
+- 5.4 Ablation Study To assess the contribution of each component in our framework, we conduct ablation studies on the MedQA dataset using GPT-4o as the base agent model.
+- We investigate whether the Catfish Agent’s tone impacts its effectiveness by comparing a neutral variant with a strategically challenging one, as detailed in Sec.
+
+=== COST (8 sentences, first 12) ===
+- Each agent, the Moderator, Catfish Agent, and domain-specific Experts, is instantiated through separate API calls, with roles defined by struc- tured prompts incorporating system instructions and dialogue history.
+- Default API parameters (temperature, top_p) are employed, with no explicit constraint on max_tokens.
+- (i) Our method is the first to integrate CoT-style reasoning into a structured multi-agent framework that supports multi-turn deliberation under 3 https://platform.openai.com 4 The overall average accuracy improvement is computed by first averaging accuracy across all tasks and then calculating the relative gain over DeepSeek-R1, resulting in a 39.2% improvement.
+- All silence-related metrics are computed exclusively within the intermediate subset, where such dynamics are more observable.
+- In Chinese Conference on Pattern Recognition and Computer Vision, pages 61–75, 2024.
+- GPT-4o mini: advancing cost-efficient intelligence, 2024.
+- https://openai.com/index/ gpt-4o-mini-advancing-cost-efficient-intelligence/.
+- https://openai.com/index/ openai-o1-mini-advancing-cost-efficient-reasoning/.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- For each, we select 50 samples balanced by complexity: 12 basic, 25 intermediate, and 13 advanced cases, enabling comprehensive evaluation across difficulty levels.

@@ -1,0 +1,173 @@
+=== FIRST PAGES (title, authors, abstract) ===
+E IGEN -1: A DAPTIVE M ULTI -AGENT R EFINE MENT WITH M ONITOR -BASED RAG FOR S CIENTIFIC
+R EASONING
+Xiangru Tang1,∗, Wanghan Xu2,∗ , Yujie Wang1,∗ , Zijie Guo3,∗ , Daniel Shao1 , Jiapeng Chen1 ,
+Cixuan Zhang1 , Ziyi Wang1 , Lixin Zhang1 , Guancheng Wan4 , Wenlong Zhang6 , Lei Bai6 ,
+Zhenfei Yin7 , Philip Torr7 , Hanrui Wang4,8 , Di Jin8
+1
+
+arXiv:2509.21193v1 [cs.CL] 25 Sep 2025
+
+4
+
+Yale University 2 Shanghai Jiao Tong University 3 Fudan University
+University of California, Los Angeles 6 Shanghai AI Lab 7 University of Oxford
+
+8
+
+Eigen AI
+
+A BSTRACT
+Large language models (LLMs) have recently shown strong progress on scientific
+reasoning, yet two major bottlenecks remain. First, explicit retrieval fragments
+reasoning, imposing a hidden “tool tax” of extra tokens and steps. Second, multiagent pipelines often dilute strong solutions by averaging across all candidates. We
+address these challenges with a unified framework that combines implicit retrieval
+and structured collaboration. At its foundation, a Monitor-based retrieval module
+operates at the token level, integrating external knowledge with minimal disruption
+to reasoning. On top of this substrate, Hierarchical Solution Refinement (HSR)
+iteratively designates each candidate as an anchor to be repaired by its peers, while
+Quality-Aware Iterative Reasoning (QAIR) adapts refinement to solution quality.
+On Humanitys Last Exam (HLE) Bio/Chem Gold, our framework achieves 48.3%
+accuracy—the highest reported to date, surpassing the strongest agent baseline by
+13.4 points and leading frontier LLMs by up to 18.1 points, while simultaneously
+reducing token usage by 53.5% and agent steps by 43.7%. Results on SuperGPQA
+and TRQA confirm robustness across domains. Error analysis shows that reasoning
+failures and knowledge gaps co-occur in over 85% of cases, while diversity analysis
+reveals a clear dichotomy: retrieval tasks benefit from solution variety, whereas
+reasoning tasks favor consensus. Together, these findings demonstrate how implicit
+augmentation and structured refinement overcome the inefficiencies of explicit tool
+use and uniform aggregation. The code is available at https://github.com/
+tangxiangru/Eigen-1.
+
+1
+
+I NTRODUCTION
+60
+
+Eigen-1 (48.3%)
+
+50
+40
+30
+20
+10
+0
+
+Figure 1: HLE Bio/Chem Gold overall accuracy. On the 149-problem HLE Bio/Chem Gold split
+(Pass@1, auto-judged by o3-mini), our system attains 48.3% accuracy, exceeding the strongest
+agent baseline (SciMaster) by +13.4 points and leading frontier LLMs by up to +18.1 points.
+∗
+
+Equal contribution.
+
+1
+
+Query: In population genetics, how can we estimate the effective
+population size from sample polymorphism data?
+Error Type 1: Over Confident, No RAG
+
+Error Type 2: RAG Calling Disrupted Reasoning
+
+Answer: Okay, I know this is a
+<population genetics>
+problem. Effective population
+size is calculated through
+formula
+. So if
+can be estimated from
+polymorphism data, I can just
+plug it into the formula and
+got:
+...
+
+Answer: This looks like a
+<population genetics estimation
+problem>. I think it involves
+Watterson’s estimator, but I am not
+entirely sure of the exact formula.
+I don’t want to make a mistake…
+maybe I should call retrieval.
+
+Correctness:
+
+Actually, the correct formula
+is
+. So the
+answer is [wrong] .
+
+<code>
+output = RAG("Watterson's estimator")
+</code>
+
+Okay, so
+. But now I need
+to re-align my reasoning: how to
+connect back to the original problem
+statement?
+Interrupted Thinking
+
+[Execuation Error]
+
+Figure 2: Population genetic
+
+=== SECTION HEADINGS ===
+framework uses DeepSeek61.74 | discussion) with consistent formatting across papers. | results=web search(keywords) | results=web parse(link, query) | Evaluation Dimensions | conclusions. | Evaluation Instructions: | Conclusion kept by QAIR:
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Recent advances in large language models have enabled impressive performance on a spectrum of reasoning benchmarks, from general-purpose evaluations such as MMLU [21] and mathematical problem solving [9; 43] to domain-specific tasks including ScienceQA [38], MedQA [29], and GPQA [42].
+
+=== BASELINE (25 sentences, first 12) ===
+- On Humanitys Last Exam (HLE) Bio/Chem Gold, our framework achieves 48.3% accuracy—the highest reported to date, surpassing the strongest agent baseline by 13.4 points and leading frontier LLMs by up to 18.1 points, while simultaneously reducing token usage by 53.5% and agent steps by 43.7%.
+- On the 149-problem HLE Bio/Chem Gold split (Pass@1, auto-judged by o3-mini), our system attains 48.3% accuracy, exceeding the strongest agent baseline (SciMaster) by +13.4 points and leading frontier LLMs by up to +18.1 points.
+- This tool tax compounds quickly: solving population genetics problems requires Watterson estimators requires 8-10 such interruptions, doubling the number of agent steps compared to a baseline without information retrieval (see Table 3) while reducing coherence.
+- Chain-of-Note [57] produces reading notes, RAT [51] couples retrieval with thought generation, IRCoT [49] interleaves retrieval with chain-of-thought, and ReAct [54] unifies reasoning with action.
+- Baseline LLMs exhibit two characteristic errors: (1) confidently recalling the wrong formula (θ = 2Ne µ) and deriving an incorrect effective population size, or (2) retrieving the correct formula (θ = 4Ne µ) via explicit RAG but failing to reintegrate it into the original reasoning chain, a classic case of tool tax.
+- Baseline multi-agent synthesis averages across candidates, often propagating contradictions or omitting critical intermediates.
+- 4.2 M AIN R ESULTS In the HLE Bio / Chem dataset, our system achieves 48.3% accuracy (Pass@1), substantially outperforming the strongest baseline Grok-4 (30.2%) by nearly 18 absolute points and more than doubling the performance of general purpose models such as GPT-5 (22.8%) and Claude Opus 4.1 (21.5%).
+- For more results of baseline models, please refer to Appendix A.7.
+- 20 10 0 Vanilla Vanna HippoRAG LightRAG RAG Methods Within the Monitor-based RAG framework, we experimented with four retrieval backends: Vanilla [17], Vanna, HippoRAG [28], and LightRAG [18].
+- The baseline configuration uses five parallel Proposers with access to a generic web search tool but without any paper retrieval (no RAG).
+- The baseline system without external knowledge achieves 25.3% accuracy, underscoring the limitations of parametric knowledge alone for graduate-level science problems.
+- The baseline configuration uses five parallel Proposers with web search but without external paper retrieval (no RAG).
+
+=== ARCHITECTURE (59 sentences, first 12) ===
+- Second, multiagent pipelines often dilute strong solutions by averaging across all candidates.
+- We address these challenges with a unified framework that combines implicit retrieval and structured collaboration.
+- On top of this substrate, Hierarchical Solution Refinement (HSR) iteratively designates each candidate as an anchor to be repaired by its peers, while Quality-Aware Iterative Reasoning (QAIR) adapts refinement to solution quality.
+- Error analysis shows that reasoning failures and knowledge gaps co-occur in over 85% of cases, while diversity analysis reveals a clear dichotomy: retrieval tasks benefit from solution variety, whereas reasoning tasks favor consensus.
+- Together, these findings demonstrate how implicit augmentation and structured refinement overcome the inefficiencies of explicit tool use and uniform aggregation.
+- Through comprehensive analysis of error patterns across 149 HLE Bio/Chem problems, we identify two fundamental architectural limitations: (1) the fragmentation of logical flow through explicit tool invocation, and (2) the inefficiency of democratic multi-agent collaboration.
+- Simultaneously, most current multi-agent systems [4; 52] employ rigid democratic workflows: generation, criticism, synthesis, selection, treating all solutions equally regardless of quality.
+- This contradicts both cognitive science research on hierarchical expert reasoning [8; 32] and observations of scientific collaboration where ideas naturally organize into anchors and support [14].
+- Hierarchical Solution Refinement (HSR) rotates each candidate solution as an anchor and applies peer-informed repair from the remaining candidates, allowing structured cross-solution refinement rather than uniform averaging.
+- While our experiments focus on integration within a multi-agent reasoning framework, the design of Monitor-based RAG is 2 model-agnostic and can in principle be incorporated into other reasoning systems without architectural modification.
+- Solution pattern analysis further validates our framework: retrieval tasks benefit from diversity, whereas reasoning tasks favor consensus.
+- These results demonstrate that eliminating the tool tax and embracing hierarchical collaboration enables both superior performance and computational efficiency, with potential implications that might extend beyond scientific reasoning to any domain requiring complex knowledge integration with logical inference.
+
+=== ABLATION (7 sentences, first 12) ===
+- More recent variants such as REPLUG [45] and In-Context RALM [41] improve robustness via black-box integration, but they lack adaptivity when knowledge needs emerge mid-reasoning.
+- Beyond accuracy, we log total generated tokens and agent steps in the ablation experiments, as quantitative measures of the tool tax.
+- 4.3 C OMPONENT A NALYSIS To understand the contribution of each architectural component, we performed systematic analysis on the full HLE Bio/Chem benchmark (149 problems), considering both incremental build-up and component ablation (Table 3).
+- 8 Table 3: Component analysis from two perspectives on the full HLE Bio/Chem benchmark (149 problems).
+- (b) Component ablation: each module is removed from the full system.
+- The ablation analysis further validates these findings: removing the Monitor results in a significant increase in the number of tokens and agent steps; and omitting HSR or QAIR lowers final performance to 44.8% and 43.7%, respectively.
+- – Each paragraph must be strictly grounded in the provided text, define acronyms upon first use, include concrete details when available (tasks, datasets, sample sizes, metrics, effect sizes, confidence intervals, ablations, baselines, hyperparameters, assumptions, limitations), written in neutral third-person factual style, and able to stand alone without context from other paragraphs.
+
+=== COST (33 sentences, first 12) ===
+- First, explicit retrieval fragments reasoning, imposing a hidden “tool tax” of extra tokens and steps.
+- At its foundation, a Monitor-based retrieval module operates at the token level, integrating external knowledge with minimal disruption to reasoning.
+- On Humanitys Last Exam (HLE) Bio/Chem Gold, our framework achieves 48.3% accuracy—the highest reported to date, surpassing the strongest agent baseline by 13.4 points and leading frontier LLMs by up to 18.1 points, while simultaneously reducing token usage by 53.5% and agent steps by 43.7%.
+- The problem persists in all RAG paradigms: single-round approaches [1; 45] cannot adapt to emerging needs, iterative systems [27; 44] compound interruption costs, and reasoningaware methods [51; 55] remain bound by explicit invocation, as shown in Figure 2.
+- We present E IGEN -1, an efficient agent framework that unifies Monitor-based RAG eliminates tool tax through implicit augmentation, operating continuously at the token level to detect knowledge gaps via semantic uncertainty, generate contextual queries, and inject information seamlessly.
+- Our system achieves 48.3% accuracy in Humanity’s Last Exam Bio/Chem Gold, surpassing SciMaster [4] (34.9%) by 13.4 percentage points while reducing token consumption by 53.5% and agent steps by 43.7%.
+- These improve grounding but typically incur 35× more API calls.
+- While more integrated, they still depend on explicit tool calls, fragmenting reasoning and increasing latency.
+- Unlike step-level methods that pause to query, Monitor-based RAG operates globally at the token level: it monitors uncertainty signals and implicitly injects evidence into context, reducing retrieval overhead while preserving reasoning continuity.
+- Single-round RAG is efficient but inadaptable; iterative RAG improves grounding but increases latency; reasoning-aware RAG offers tighter coupling yet still relies on explicit calls.
+- Monitor-based RAG integrates evidence implicitly at the token level, improving continuity and efficiency.
+- This overlapping design ensures that uncertainty markers that cross boundaries are not missed while keeping latency low.
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- T OOL TAX Q UANTIFICATION Reasoning Type (n=392) 1.0 Consistency vs Accuracy by Question Type 1.0 Correlation: 0.840 Slope: 0.851 Samples: 392 0.8 0.8 0.6 0.4 0.2 0.0 0.0 0.6 0.4 0.2 Trend (r=0.840) 95% Confidence 0.2 0.4 0.6 Average Pairwise Consistency Score 0.8 1.0 0.0 0.0 Trend (r=0.881) 95% Confidence 0.2 0.4 0.6 Average Pairwise Consistency Score 0.8 1.0 Figure 8: Diversity vs.
+- 6 Information Retrieval Type (n=339) Correlation: 0.881 Slope: 0.369 Samples: 339 Average Accuracy Score The computational burden of explicit tool invocation extends beyond simple latency.
+- Randomly sample n=20 items from HLE Bio/Chem (stratified by topic and difficulty), prioritizing free-response questions where judging is more nuanced than multiple choice.

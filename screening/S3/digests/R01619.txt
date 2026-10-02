@@ -1,0 +1,129 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Beyond Test-Time Compute Strategies: Advocating
+Energy-per-Token in LLM Inference
+Patrick Wilhelm
+
+Thorsten Wittkopp
+
+Odej Kao
+
+patrick.wilhelm@tu-berlin.de
+BIFOLD
+Technische Universität Berlin
+Berlin, Germany
+
+t.wittkopp@tu-berlin.de
+Technische Universität Berlin
+Berlin, Germany
+
+odej.kao@tu-berlin.de
+Technische Universität Berlin
+Berlin, Germany
+
+arXiv:2603.20224v1 [cs.CL] 4 Mar 2026
+
+Abstract
+Large Language Models (LLMs) demonstrate exceptional performance across diverse tasks but come with substantial energy and computational costs, particularly in request-heavy
+scenarios. In many real-world applications, the full scale
+and capabilities of LLMs are often unnecessary, as Small
+Language Models (SLMs) can provide accurate responses
+for simpler text generation tasks. When enhanced with advanced reasoning strategies, such as Chain-of-Thought (CoT)
+prompting or Majority Voting, SLMs can approach the performance of larger models while reducing overall computational
+requirements. However, these strategies can also introduce
+additional energy costs, creating an energy-accuracy tradeoff. Our analysis examines these trade-offs in test-time compute strategies for smaller models compared to larger ones,
+using the MMLU benchmark. Additionally, we explore the
+input-output token dynamics of transformer architectures,
+which result in nonlinear hardware energy operation curves
+for LLMs. To bridge AI research with its physical impact,
+we propose energy efficiency metrics, including Energy-perToken, as complements to traditional accuracy benchmarks.
+Beyond model selection, we propose controlled reasoning
+in CoT token generation, using operating curves to regulate reasoning depth dynamically. This vision integrates a
+energy-aware routing mechanism, ensuring that model selection and inference strategies balance accuracy for sustainable
+AI deployment.
+CCS Concepts: • Hardware; • Power and energy; • Impact
+on the environment;
+
+Permission to make digital or hard copies of all or part of this work for
+personal or classroom use is granted without fee provided that copies
+are not made or distributed for profit or commercial advantage and that
+copies bear this notice and the full citation on the first page. Copyrights
+for components of this work owned by others than the author(s) must
+be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific
+permission and/or a fee. Request permissions from permissions@acm.org.
+EuroMLSys’25, Rotterdam, Netherlands
+© 2025 Copyright held by the owner/author(s). Publication rights licensed
+to ACM.
+ACM ISBN 979-8-4007-1538-9/2025/03
+https://doi.org/10.1145/3721146.3721953
+
+Keywords: Sustainable AI, LLM Inference, Test-Time Compute Strategies, Query-Routing
+ACM Reference Format:
+Patrick Wilhelm, Thorsten Wittkopp, and Odej Kao. 2025. Beyond
+Test-Time Compute Strategies: Advocating Energy-per-Token in
+LLM Inference. In The 5th Workshop on Machine Learning and Systems (EuroMLSys ’25), March 30-April 3, 2025, Rotterdam, Netherlands.
+ACM, New York, NY, USA, 8 pages. https://doi.org/10.1145/3721146.
+3721953
+
+1
+
+Introduction
+
+As AI models become more accessible and integrated into
+IT systems, sustainability and computational concerns are
+growing. Recent research shows, that the energy demand of
+global data centers is projected to reach 1,000 TWh by 2026 1 ,
+fueled in part by the rapid expansion of AI technologies. Additionally, related carbon
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | dataset scale, and computational power, leading to a constant | Datasets, Models and Hardware | experiments, we used the datasets MMLU and MT-Bench. | data samples are processed simultaneously. Larger batches | dataset 2 . We allowed to reason up to 5 steps and generate a | approach the accuracy of their larger counterparts, and in | Discussion: A Solution for | Conclusion | approach the accuracy of larger models for complex tasks | approach per query.
+
+=== BENCHMARK (7 sentences, first 12) ===
+- Our analysis examines these trade-offs in test-time compute strategies for smaller models compared to larger ones, using the MMLU benchmark.
+- For our experiments, we used the datasets MMLU and MT-Bench.
+- In MMLU, all LLMs generate only a single output token per query, whereas for MT-Bench, we evaluate the metrics for token generations to account for varying computational demands.
+- • Massive Multitask Language Understanding (MMLU)[7]: The MMLU dataset is a benchmark designed to evaluate the multitask accuracy of language models.
+- The MMLU dataset was used as the evaluation benchmark, with each task designed to answer with only a single output token, A, B, C or D.
+- This controlled environment ensured that the observed differences in performance and energy consumption stemmed solely from model and the test-time compute strategy.Table 1 presents a comparative analysis of the accuracy and energy consumption of different Llama models across various MMLU categories.
+- Accuracy and energy consumption (in kJ) of the Llama 1B model processing the MMLU benchmark.
+
+=== BASELINE (33 sentences, first 12) ===
+- When enhanced with advanced reasoning strategies, such as Chain-of-Thought (CoT) prompting or Majority Voting, SLMs can approach the performance of larger models while reducing overall computational requirements.
+- Beyond model selection, we propose controlled reasoning in CoT token generation, using operating curves to regulate reasoning depth dynamically.
+- • Test-time strategies like Chain-of-Thought Prompting boost accuracy in smaller models but come with high energy costs, making larger models more energy efficient in comparison.
+- Chain-of-Thought (CoT) prompting enables stepwise reasoning, improving performance on complex tasks [34, 35].
+- Variants such as Majority Voting and Best-of-N further enhance accuracy by generating multiple responses and selecting the most probable one [15, 29, 33].
+- Finally, we apply Chain-of-Thought reasoning to the 1B LLaMA 3.2 model and compare its accuracy and energy consumption against the zero-shot performance of both the vanilla 1B model and the LLaMA 8B.
+- • RQ3: How do test-time compute strategies, such as Majority Voting and Chain-of-Though Prompting, affect the trade-off between accuracy and energy consumption?
+- Beyond Test-Time Compute Strategies: Advocating Energy-per-Token in LLM Inference 4.3 Trade-Off between Accuracy and Energy Consumption A simple way to improve the model quality during test-time is to aggregate multiple outputs of an SLM, called majority voting or self-consistency decoding [33].
+- For Chain-of-Thought Prompting we used the same schemata as Meta published in their release of the LLaMa 3.2 family to evaluate on the MATH500 dataset 2 .
+- The baseline model, Llama 1B, is compared against two variants: Majority Voting (MV) and Chain-of-Thought (CoT), along with the Llama 8B model.
+- The percentage changes in accuracy and energy consumption relative to the Llama 1B baseline, provide insights into the efficiency and effectiveness of different inference strategies.
+- Majority Voting (MV) slightly improves accuracy, with increases ranging from +0% (Math) to +19% (Engineering).
+
+=== ARCHITECTURE (5 sentences, first 12) ===
+- Despite these improvements, most studies do not report computational costs or energy usage during inference, leaving a critical gap in understanding inference efficiency.
+- Beyond Test-Time Compute Strategies: Advocating Energy-per-Token in LLM Inference 4.3 Trade-Off between Accuracy and Energy Consumption A simple way to improve the model quality during test-time is to aggregate multiple outputs of an SLM, called majority voting or self-consistency decoding [33].
+- 5 Discussion: A Solution for Energy-Efficient Query Routing We highlight the fundamental trade-off between accuracy and energy efficiency for five different LLMs.
+- For high-accuracy critical queries, CoT remains an option, particularly in Math, where it boosts accuracy by 281%.
+- From Efficiency Gains to Rebound Effects: The Problem of Jevons’ Paradox in AI’s Polarized Environmental Debate.
+
+=== ABLATION (4 sentences, first 12) ===
+- Variants such as Majority Voting and Best-of-N further enhance accuracy by generating multiple responses and selecting the most probable one [15, 29, 33].
+- These strategies are applied exclusively to the smaller variant of the LLaMA 3.2 architecture (1B parameters).
+- The baseline model, Llama 1B, is compared against two variants: Majority Voting (MV) and Chain-of-Thought (CoT), along with the Llama 8B model.
+- On the other hand, Llama 8B consistently outperforms all Llama 1B variants, with accuracy improvements ranging from 47% (Computer Science) to 350% (Math) while maintaining a more moderate energy increase of 35-65%.
+
+=== COST (87 sentences, first 12) ===
+- However, these strategies can also introduce additional energy costs, creating an energy-accuracy tradeoff.
+- Our analysis examines these trade-offs in test-time compute strategies for smaller models compared to larger ones, using the MMLU benchmark.
+- Additionally, we explore the input-output token dynamics of transformer architectures, which result in nonlinear hardware energy operation curves for LLMs.
+- To bridge AI research with its physical impact, we propose energy efficiency metrics, including Energy-perToken, as complements to traditional accuracy benchmarks.
+- Beyond model selection, we propose controlled reasoning in CoT token generation, using operating curves to regulate reasoning depth dynamically.
+- ACM ISBN 979-8-4007-1538-9/2025/03 https://doi.org/10.1145/3721146.3721953 Keywords: Sustainable AI, LLM Inference, Test-Time Compute Strategies, Query-Routing ACM Reference Format: Patrick Wilhelm, Thorsten Wittkopp, and Odej Kao.
+- Beyond Test-Time Compute Strategies: Advocating Energy-per-Token in LLM Inference.
+- Research from cloud providers such as AWS and Google confirms that inference frequently surpasses training in energy consumption, especially in high-demand, lowlatency applications [22].
+- Recent research breakthrough in cost efficient LLM training by DeepSeek does not necessarily reduce resource consumption - instead, it often drives greater adoption and usage, known as the Jevons paradox.[4].
+- One might expect that Energy Consumption per Token during inference would be consistent for models with 1 IEA Electricity Report 2024, https://www.iea.org/reports/electricity-2024 EuroMLSys’25, March 30-April 3, 2025, Rotterdam, Netherlands identical parameter sizes.
+- Our key findings include the following: • Different LLM architectures have different energy efficiencies in token processing.
+- • LLM computations are influenced by the transformerbased autoregressive generation of tokens.

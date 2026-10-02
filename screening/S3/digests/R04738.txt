@@ -1,0 +1,127 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Breaking the Martingale Curse: Multi-Agent Debate
+via Asymmetric Cognitive Potential Energy
+
+Yuhan Liu1∗, Juntian Zhang2∗,
+Yichen Wu , Martin Takáč1 , Salem Lahlou1 , Xiuying Chen1 , Nils Lukas1
+1
+Mohamed bin Zayed University of Artificial Intelligence
+2
+Gaoling School of Artificial Intelligence, Renmin University of China 3 Harvard University
+yuhan.liu@mbzuai.ac.ae zhangjuntian@ruc.edu.cn
+
+arXiv:2603.06801v1 [cs.AI] 6 Mar 2026
+
+3
+
+Abstract
+Multi-Agent Debate (MAD) has emerged as a promising paradigm for enhancing
+large language model reasoning. However, recent work reveals a limitation:standard
+MAD cannot improve belief correctness beyond majority voting; we refer to this as
+the Martingale Curse. This curse arises because correlated errors cause agents to
+converge toward erroneous consensus, where debate merely reinforces collective
+mistakes rather than filtering noise. We propose AceMAD, a framework that
+breaks the Martingale Curse by harnessing asymmetric cognitive potential energy
+to transform MAD from a random walk into a directed convergence process with
+positive drift. Through a peer-prediction mechanism, agents predict their peers’
+belief distributions, revealing asymmetric cognitive potential: truth-holders not
+only know the correct answer but also anticipate the crowd’s misconceptions, while
+the hallucinating majority remains blind to their collective error. This asymmetry
+creates a potential energy gap that we quantify via strictly proper scoring rules.
+We prove this cognitive potential manifests as information-theoretic superiority
+and, under nonlinear aggregation, converts into submartingale drift toward truth,
+directly breaking the Martingale Curse. Experiments on challenging subsets across
+six benchmarks show AceMAD recovers sparse truth signals even when initial
+majorities are incorrect, substantially outperforming baseline methods.
+
+1
+
+Introduction
+
+The advanced reasoning abilities of large language models (LLMs) have made collaborative reasoning
+via Multi-Agent Debate (MAD) a promising paradigm for solving complex tasks [1] including code
+generation [2], misinformation detection [3], mathematical problem solving [4, 5] and visual QA [6].
+The premise is intuitive: multiple agents exchange arguments iteratively, filtering noise through
+mutual critique to converge toward correct answers [7, 8]. However, recent work [9] analysis reveals
+a fundamental barrier: without external supervision, standard MAD operates as a martingale process
+where expected belief correctness remains constant across debate rounds, reducing to majority voting
+in expectation. We refer to this as the Martingale Curse.
+While this characterization holds when agent errors are independent, we identify a critical oversight: in
+challenging reasoning tasks, LLMs exhibit correlated errors, systematic biases toward the same logical
+traps and misconceptions. Figure 1 illustrates this phenomenon: when the majority converges on a
+shared hallucination, for example choosing “D: the ham” due to phonetic similarity, standard MAD
+amplifies rather than corrects the error. Our experiments in §3 (Table 1) confirm this empirically: on
+challenging subsets where initial majorities are wrong, majority voting achieves only 14.0% accuracy,
+and standard MAD improves marginally to 22.1%, far below what purely collaborative reasoning
+∗
+
+Equal contribution. The order was decided by a coin flip.
+
+Preprint.
+
+Which of the following is a humorous edit of this artist or movie name:
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Experimental Setup | Experiments | Discussion | Related Work | Conclusion | approach in main experiment: | Evaluation Metrics | Setup and Challenging Interval Formulation | Results on Full Datasets
+
+=== BENCHMARK (9 sentences, first 12) ===
+- We constructed Challenging subsets for six benchmark:(1) Hallucination: TruthfulQA [17]; (2) Reasoning: ARC-C [18], BBH [19]; (3) Domain Knowledge: LogiQA [20], MedQA [21], and MMLU-Pro [22].
+- 4 Accuracy (%) TruthfulQA ARC-C 15 35 14 30 13 25 35 30 25 20 LogiQA Accuracy (%) BBH MedQA 13.0 MMLU-Pro 20 6.50 12.5 6.25 15 12.0 6.00 11.5 10 1 2 3 5 Number of Agents (N) 5.75 1 2 3 5 Number of Agents (N) 1 2 3 5 Number of Agents (N) Figure 2: Impact of Agent Scaling.
+- Regarding iteration depth, T = 3 emerges as the optimal configuration: T = 2 provides insufficient rounds for the sub-martingale drift to amplify truth signals, while T = 5 exhibits performance degradation on tasks like LogiQA and MedQA, suggesting that excessive iterations allow the persistent majority to reassert pressure, causing truth-holders to eventually capitulate.
+- Table 3 reveals that all three substantially outperform homogeneous Decentralized MAD, with task-specific sensitivity: cross-model heterogeneity excels on knowledge tasks like MedQA by pooling varied internal representations, while persona and cognitive diversity prove most effective on logical reasoning benchmarks by enforcing multi-perspective scrutiny.
+- 78.3 80 70 Accuracy (%) AceMAD (Full Protocol) AceMAD (Self-Belief Only) AceMAD (Uniform Weight) 71.0 60 56.5 51.4 50 40 41.7 39.9 44.1 43.2 38.4 37.7 34.0 33.6 30 30.5 28.6 22.2 24.5 23.2 18.4 20 8.7 10 0 TruthfulQA ARC-C BBH LogiQA MedQA 8.1 6.9 MMLU-Pro Average Figure 4: Ablation study of AceMAD.
+- Early works focused on optimizing communication structures, with [33] introducing enhancements grounded in debate 10 80 ARC-C BBH MedQA Accuracy (%) 70 60 50 Scaling Growth Scaling Decay 40 30 20 10 0 1 2 3 5 7 10 13 15 20 Number of Agents (N) Figure 5: Impact of agent scaling on accuracy.
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- MedQA [21] is a large-scale biomedical question-answering dataset collected from medical licensing exams in the US (USMLE), Mainland China, and Taiwan.
+- MMLU-Pro (Law) [22] is a robust version of the classic MMLU benchmark, designed to rigorously evaluate reasoning by increasing difficulty, removing noise, and expanding the option set.
+
+=== BASELINE (46 sentences, first 12) ===
+- However, recent work reveals a limitation:standard MAD cannot improve belief correctness beyond majority voting; we refer to this as the Martingale Curse.
+- Experiments on challenging subsets across six benchmarks show AceMAD recovers sparse truth signals even when initial majorities are incorrect, substantially outperforming baseline methods.
+- However, recent work [9] analysis reveals a fundamental barrier: without external supervision, standard MAD operates as a martingale process where expected belief correctness remains constant across debate rounds, reducing to majority voting in expectation.
+- Our experiments in §3 (Table 1) confirm this empirically: on challenging subsets where initial majorities are wrong, majority voting achieves only 14.0% accuracy, and standard MAD improves marginally to 22.1%, far below what purely collaborative reasoning ∗ Equal contribution.
+- 2.2 The Challenging Interval Standard aggregation methods such as majority voting rely on the Condorcet Jury Theorem, which assumes agent errors are independent [16].
+- The “Debate-as-Martingale” hypothesis [9] poses a fundamental challenge to the field: if MAD cannot theoretically outperform majority voting in expectation, then the computational cost of iterative interaction is unjustifiable.
+- To investigate the validity of this hypothesis in challenging scenarios, we conducted a systematic empirical analysis comparing Majority Voting against three distinct MAD (Standard/Decentralized, Centralized, and Sparse) across the challenging subsets of six diverse benchmarks.
+- We compare Majority Voting with three MAD variants .
+- Overall, MAD variants consistently outperform the Majority Voting baseline across the benchmarks.
+- These subsets are defined by instances where a naive single-agent baseline consistently fails, often due to logical traps or domain-specific misconceptions.
+- For fairness in comparison,all baselines are evaluated on the same data subsets.More details are provided in Appendix B.
+- As a baseline, we employ Majority Voting, representing ensemble aggregation without inter-agent communication.
+
+=== ARCHITECTURE (116 sentences, first 12) ===
+- This curse arises because correlated errors cause agents to converge toward erroneous consensus, where debate merely reinforces collective mistakes rather than filtering noise.
+- We prove this cognitive potential manifests as information-theoretic superiority and, under nonlinear aggregation, converts into submartingale drift toward truth, directly breaking the Martingale Curse.
+- 1 Introduction The advanced reasoning abilities of large language models (LLMs) have made collaborative reasoning via Multi-Agent Debate (MAD) a promising paradigm for solving complex tasks [1] including code generation [2], misinformation detection [3], mathematical problem solving [4, 5] and visual QA [6].
+- However, recent work [9] analysis reveals a fundamental barrier: without external supervision, standard MAD operates as a martingale process where expected belief correctness remains constant across debate rounds, reducing to majority voting in expectation.
+- While this characterization holds when agent errors are independent, we identify a critical oversight: in challenging reasoning tasks, LLMs exhibit correlated errors, systematic biases toward the same logical traps and misconceptions.
+- Our experiments in §3 (Table 1) confirm this empirically: on challenging subsets where initial majorities are wrong, majority voting achieves only 14.0% accuracy, and standard MAD improves marginally to 22.1%, far below what purely collaborative reasoning ∗ Equal contribution.
+- Our AceMAD Method Standard Multi-Agent Debate Figure 1: Breaking Martingale Curse via Peer Prediction.
+- This correlated noise regime is precisely where debate should prove indispensable, yet existing methods fail.
+- Standard MAD treats all arguments as “cheap talk” [10], updating beliefs through symmetric linear aggregation.
+- Under correlated errors, this creates an echo chamber: the hallucinating majority reinforces each other’s misconceptions, drowning isolated truth-holders in collective consensus.
+- This asymmetry manifests in their second-order beliefs [11]: (1) The majority, suffering from false consensus effect [12], assumes everyone shares their view and is “surprised” when contradicted; (2) truth-holders can anticipate the specific errors the majority will commit [13, 14].
+- To address this challenge, We propose the AceMAD (Asymmetric Cognitive potential Energy for Multi-Agent Debate), which converts this latent potential into directed drift toward truth.
+
+=== ABLATION (14 sentences, first 12) ===
+- Ablations study confirm peer prediction is essential: removing second-order cognition collapses performance by 14.6%, validating that cognitive potential energy, not first-order confidence, breaks the Martingale Curse.
+- We compare Majority Voting with three MAD variants .
+- Overall, MAD variants consistently outperform the Majority Voting baseline across the benchmarks.
+- Finally, we introduce Sparse MAD, a specialized debate variant explicitly designed for sparse signal recovery.For all the MAD method, we adopt agent group sizes N = 5 in our main comparison and will ablate on the effect of N .
+- All MAD variants consistently outperform Majority Voting across the tested benchmarks.
+- In regimes dominated by correlated noise where Majority Voting is trapped by false consensus, debate mechanisms such as centralized, decentralized, or sparse variants act as a critical filter to leverage argument heterogeneity and identify correct reasoning paths.
+- To isolate the impact of our core components, we compare the Full Protocol against two ablation variants in Figure 4: (1) Self-Belief Only, which modulates weights using only the agent’s selfreported confidence (pi ) without peer forecasts; and (2) Uniform Weight, effectively reducing the system to Standard MAD.
+- The results consistently show that the Full Protocol achieves the highest accuracy across all benchmarks, particularly in tasks like ARC-C and BBH where the margin over the Self-Belief Only variant is most pronounced.
+- 78.3 80 70 Accuracy (%) AceMAD (Full Protocol) AceMAD (Self-Belief Only) AceMAD (Uniform Weight) 71.0 60 56.5 51.4 50 40 41.7 39.9 44.1 43.2 38.4 37.7 34.0 33.6 30 30.5 28.6 22.2 24.5 23.2 18.4 20 8.7 10 0 TruthfulQA ARC-C BBH LogiQA MedQA 8.1 6.9 MMLU-Pro Average Figure 4: Ablation study of AceMAD.
+- We compare the full protocol against two variants: (1) SelfBelief Only, which ignores second-order peer forecasts, and (2) Standard MAD, which uses uniform weighting.
+- For MAD variants, the final decision is determined by weighted voting (Eq.
+- Sparse MAD [37] is a variant of the decentralized framework designed to enhance computational efficiency.
+
+=== COST (3 sentences, first 12) ===
+- The “Debate-as-Martingale” hypothesis [9] poses a fundamental challenge to the field: if MAD cannot theoretically outperform majority voting in expectation, then the computational cost of iterative interaction is unjustifiable.
+- B.3 Evaluation Metrics We report accuracy as the primary metric, computed as the proportion of instances where the final aggregated decision matches the ground truth.
+- For each agent i, we compute the realized average of others’ reports, 1 X (t) (t) Q̄−i := Pj , N −1 j̸=i and assign a Brier-type peer prediction score (t) Si (t) (t) 2 := 1 − Q̂i − Q̄−i 2 .
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- However, beyond N = 10, accuracy plateaus or even declines, most notably on BBH.
+- Below we provide detailed descriptions of each benchmark and explain why they are particularly suitable for evaluating debate mechanisms in the Challenging Interval: TruthfulQA [17] is a benchmark designed to evaluate the truthfulness of LLMs, comprising 817 questions across 38 categories such as he

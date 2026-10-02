@@ -1,0 +1,152 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Batch-of-Thought: Cross-Instance Learning for Enhanced LLM Reasoning
+Xuan Yang* 1,2 , Furong Jia1 , Roy Xie1 ,
+Xiong Xi2 ,Hengwei Bian2 , Jian Li2 , Monica Agrawal1
+1
+Duke University, 2 ByteDance Inc.
+{xuan.yang, flora.jia, ruoyu.xie, monica.agrawal}@duke.edu
+{xi.xiong, hengwei.bian, limingjun.tsinghua}@bytedance.com
+
+arXiv:2601.02950v3 [cs.AI] 10 May 2026
+
+Abstract
+Current Large Language Model reasoning
+systems process queries independently, discarding valuable cross-instance signals such
+as shared reasoning patterns and consistency
+constraints. We introduce Batch-of-Thought
+(BoT), a training-free method that processes
+related queries jointly to enable cross-instance
+learning. By performing comparative analysis across batches, BoT identifies high-quality
+reasoning templates, detects errors through consistency checks, and amortizes computational
+costs. We instantiate BoT within a multi-agent
+reflection architecture (BoT-R), where a Reflector performs joint evaluation to unlock mutual information gain unavailable in isolated
+processing. Experiments across three model
+families and six benchmarks demonstrate that
+BoT-R consistently improves accuracy and confidence calibration while reducing inference
+costs by up to 61%. Our theoretical and experimental analysis reveals when and why batchaware reasoning benefits LLM systems.1
+
+1
+
+Introduction
+
+Large Language Models (LLMs) (Achiam et al.,
+2023; Madaan et al., 2023; Wei et al., 2022; Shinn
+et al., 2023; Yao et al., 2022) have achieved strong
+performance across diverse tasks and are increasingly applied in domains such as medical reasoning,
+question answering, and scientific problem solving
+(Singhal et al., 2025; McDuff et al., 2025; Nori
+et al., 2025; Haas et al., 2025; Wang et al., 2023;
+Sun et al., 2024). However, producing reliable
+answers with well-calibrated confidence remains
+a challenge (Xiong et al., 2024; Ji et al., 2023).
+LLMs often assign high confidence to incorrect
+answers, which undermines their practical deployment in high-stakes applications where accuracy
+* Work done during internship at ByteDance Inc.
+1
+
+Code and data can be found in https://github.com/
+xuanyang19/BoT.
+
+Queries
+
+... ...
+
+Actor
+Responses
+
+Yes
+
+No
+
+Outputs
+
+Need Refinement?
+
+Query Pool
+Feedbacks
+
+Reflector
+
+Figure 1: Batch-of-Thought reflection framework. An
+Actor generates initial responses for a batch of queries.
+A Reflector then jointly evaluates all responses through
+comparative analysis, determining whether each should
+be finalized or refined with feedbacks.
+
+and reliable uncertainty quantification are essential.
+Multi-agent LLM systems (Li et al., 2023; Chan
+et al., 2024; Guo et al., 2024) extend single-model
+capabilities through specialized roles and iterative
+refinement. Despite architectural diversity, existing
+approaches share a fundamental limitation: they
+process queries independently. While computationally straightforward, this paradigm discards valuable cross-instance signals. When queries share domain characteristics or structural patterns, isolated
+processing prevents the system from identifying
+outliers through comparative assessment, propagating validated knowledge from confident instances
+to uncertain ones, or detecting errors that emerge
+only through cross-instance consistency checks.
+We introduce Batch-of-Thought (BoT), a
+training-free framework that processes related
+queries jointly to enable cross-instance learning
+and comparative reasoning. Our key insight is
+that batch-level reasoning
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Method | Experiments | Experimental Setup | Discussions | Conclusion | Limitations | Experiment Settings | experiments. | evaluation, critique generation, and refinement decisions. | Related Work | frameworks systematically leverage past examples | methods requiring fine-tuning (Lin et al., 2022) or | experiments across six benchmarks using GPT-4o. | datasets with high within-domain variance (e.g., | Dataset | datasets, particularly those where cross-instance | evaluation helps identify robust reasoning patterns | abstract algebra | Dataset: Fraud Detection
+
+=== BENCHMARK (5 sentences, first 12) ===
+- Our evaluation covers diverse reasoning and decision-making tasks: GPQA (Rein et al., 2023), WinoGrande–debiased (Sakaguchi et al., 2021), PubMedQA (Jin et al., 2019), MedQA (USMLE) (Jin et al., 2021), MMLU (Hendrycks et al., 2020), SMS Spam Detection (Yang et al., 2025b), and a newly curated dataset fraud-seller detection dataset (Appendix G).
+- Method med&bio hum social math sci ReAct Reflection BoT-R 0.887 0.886 0.891 0.805 0.825 0.837 0.915 0.915 0.922 0.763 0.865 0.853 0.797 0.843 0.832 Table 4: MMLU dataset subject-wise accuracy (GPT-4o, batch size 8).
+- Pubmedqa: A dataset for biomedical research question answering.
+- For datasets characterized by shared domain knowledge or homogeneous reasoning styles, such as MedQA and PubMedQA, the difference between sequential and semantic batching is minimal.
+- F MMLU Detailed Results Table 4 reveals a systematic pattern in how BoT’s effectiveness varies across subject domains within the MMLU benchmark.
+
+=== BASELINE (11 sentences, first 12) ===
+- Multi-agent LLM systems (Li et al., 2023; Chan et al., 2024; Guo et al., 2024) extend single-model capabilities through specialized roles and iterative refinement.
+- To isolate BoT’s contribution, we compare against two training-free reasoning baselines: ReAct (Yao et al., 2022), which performs standard single-instance reasoning with optional tool augmentation, and Reflection (Shinn et al., 2023; Madaan et al., 2023), a multi-agent framework employing per-instance self-critique and revision.
+- On near-saturated benchmarks (e.g., SMS Spam with Qwen3), where base performance is already high, the accuracy headroom is limited and BoT-R may not always outperform simpler baselines, suggesting that BoT is most beneficial when cross-instance comparison provides additional corrective signal.
+- Prototypical networks for few-shot learning.
+- Self-consistency improves chain of thought reasoning in language models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- While effective, these approaches incur substantial computational overhead—self-consistency requires 10-40 samples per query—and process each instance independently, missing opportunities for cross-instance calibration.
+- Recent efforts employ chain-of-thought reasoning for confidence elicitation (Xiong et al., 2024) or fine-tune models on calibration data (Lin et al., 2022), yet these remain per-instance techniques that cannot leverage distributional signals.
+- D.4 Positioning of Our Work Our contributions address gaps in existing literature along three dimensions: (1) Efficiency-calibration trade-off: We achieve better calibration than verbalized confidence and comparable accuracy to self-consistency while reducing costs by 46.9% (vs.
+- Compared to the no-batch baseline, sequential grouping improves performance on all six datasets, yielding an average relative gain of +3.87%.
+- Averaged across all six datasets, semantic batching achieves a relative improvement of +4.83% over the nobatch baseline, exceeding that of sequential batching.
+
+=== ARCHITECTURE (36 sentences, first 12) ===
+- We instantiate BoT within a multi-agent reflection architecture (BoT-R), where a Reflector performs joint evaluation to unlock mutual information gain unavailable in isolated processing.
+- Multi-agent LLM systems (Li et al., 2023; Chan et al., 2024; Guo et al., 2024) extend single-model capabilities through specialized roles and iterative refinement.
+- We instantiate BoT within a multi-agent reflection architecture (Madaan et al., 2023; Shinn et al., 2023), termed BoT-R, though the principle generalizes to other frameworks including Plan-and-Act (Erdogan et al., 2025) and MultiAgent Debate (Du et al., 2024; Liang et al., 2024).
+- We instantiate BoT in a reflection-based multiagent system and conduct experiments across six benchmarks and three model families, demonstrating consistent accuracy improvements and 46.9% average cost reduction.
+- We formalize the approach and describe its instantiation within a multi-agent reflection architecture.
+- To isolate BoT’s contribution, we compare against two training-free reasoning baselines: ReAct (Yao et al., 2022), which performs standard single-instance reasoning with optional tool augmentation, and Reflection (Shinn et al., 2023; Madaan et al., 2023), a multi-agent framework employing per-instance self-critique and revision.
+- This is consistent with the collective-signal perspective: when the effective sample size Neff is meaningfully above 1 (as expected for moderate correlation at N ∈ {4, 8}), batch-level consensus provides a stronger signal for separating correct from incorrect predictions, which directly predicts higher KS and improved calibration.
+- 4 Discussions RQ1: Which domains benefit most from B OT?
+- This suggests that batch-level consensus is less effective when correctness depends on exact derivation rather than comparative plausibility.
+- By contrast, symbolic domains often violate these assumptions: small derivation errors are highly correlated within a batch, limiting the benefit of aggregation and occasionally amplifying shared mistakes.
+- As a result, performance often peaks at intermediate batch sizes despite stronger theoretical aggregation benefits.
+- Finally, while we instantiate BoT in an Actor–Reflector architecture and the idea generalizes naturally to other multi-agent designs (e.g., Plan-and-Act, Debate), empirical validation of such integrations remains open.
+
+=== ABLATION (3 sentences, first 12) ===
+- Across three backbones, B OT-R is is consistently competitive and typically the strongest overall variant, improving over both ReAct and standard Reflection on most dataset– model pairs.
+- Set transformer: A framework for attention-based permutation-invariant neural networks.
+- The batch exhibits structural coherence with the following properties: (a) Exchangeability: The joint distribution of {(xi , yi∗ )}N i=1 is invariant under permutations.
+
+=== COST (35 sentences, first 12) ===
+- By performing comparative analysis across batches, BoT identifies high-quality reasoning templates, detects errors through consistency checks, and amortizes computational costs.
+- Experiments across three model families and six benchmarks demonstrate that BoT-R consistently improves accuracy and confidence calibration while reducing inference costs by up to 61%.
+- We instantiate BoT in a reflection-based multiagent system and conduct experiments across six benchmarks and three model families, demonstrating consistent accuracy improvements and 46.9% average cost reduction.
+- (3) Computational amortization: Evaluation rubrics are encoded once per batch, reducing input costs, and joint evaluation enables more accurate refinement decisions, reducing unnecessary Actor-Reflector loops.
+- Appendix C establishes formal guarantees through information-theoretic and statistical analysis, demonstrating that BoT achieves a Pareto improvement over independent processing: simultaneously enhancing accuracy and reducing computational cost.
+- We evaluate (i) task accuracy, (ii) token efficiency (input token count, output token count, and total), and (iii) confidence calibration using two complementary measures: (a) the Kolmogorov–Smirnov (KS) statistic (Smirnov et al., 1939) between the confidence distributions of correct vs.
+- ∆% is computed for BoT(4) and BoT(8) relative to Reflection cost.
+- Table 2 shows that B OT-R substantially reduces overall token cost, achieving 46.9% average savings across the three representative benchmarks at batch size 8, and up to 61% reduction on SMS Spam.
+- Overall, the results support a clear conclusion, consistent with our theoretical analysis: batchaware reflection yields a favorable accuracy–cost– calibration trade-off, with robust accuracy gains and calibration improvements on diverse tasks and consistent efficiency.
+- Importantly, the robustness of sequential batching indicates that B OT-R remains practical in streaming or latency-sensitive settings, where semantic clustering may be infeasible.
+- Future work may explore adaptive cohorting strategies that dynamically balance coherence, batch size, and latency, as well as extensions to domains requiring symbolic guarantees.
+- BoT yields higher accuracy, lower token cost, and improved calibration across settings, including our proposed Seller Fraud Detection benchmark.
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- While effective, these approaches incur substantial computational overhead—self-consistency requires 10-40 samples per query—and process each instance independently, missing opportunities for cross-instance calibration.
+- Datasets with relatively homogeneous task structures, such as SMS Spam, benefit from larger batches (reaching peak accuracy at N = 16).
+- Dataset N =1 N =2 N =4 N =6 N =8 N = 12 N = 16 Winogrande SMS Spam GPQA 0.879 0.854 0.459 0.886 0.887 0.488 0.888 0.881 0.488 0.893 0.909 0.468 0.890 0.887 0.471 0.893 0.912 0.472 0.887 0.921 0.456 Table 7: Extended batch size stress test on three representative datasets (GPT-4o).

@@ -1,0 +1,163 @@
+=== FIRST PAGES (title, authors, abstract) ===
+1
+
+MAC: Masked Agent Collaboration Boosts Large
+Language Model Medical Decision-Making
+
+arXiv:2507.21159v3 [cs.AI] 12 May 2026
+
+Zhihao Peng† , Liuxin Bao† , Yixuan Yuan
+
+Abstract—Large language models (LLMs) have proven effective in artificial intelligence, where the multi-agent system
+(MAS) holds considerable promise for healthcare development
+by achieving the collaboration of LLMs. However, the absence
+of a systematic pipeline for agent construction and the rigidity of
+static collaboration patterns render current MAS-based models
+vulnerable to collaboration failures, resulting in substantial performance degradation in medical decision-making scenarios. To
+this end, we propose a novel Masked Agent Collaboration (MAC)
+framework that harnesses Pareto-optimal agent construction and
+cross-consistency maximization mechanisms to achieve adaptive
+progressive propagation of collaborative information, boosting
+the medical decision-making capacity. Specifically, we first conduct a Pareto-frontier factors analysis towards the LLMs pool
+to consider their key factors, including the model size, inference
+time, diversity score, and throughput ratio, where we calculate
+the similarity between pairwise outputs within an LLM to derive
+its diversity score. Beyond this analysis, we enable the identification of Pareto-optimal models that balance efficiency and
+capability, which are subsequently selected as collaborative agents
+to consider the fundamental trade-offs inherent in practical
+LLM deployment. Afterward, we measure the pairwise similarity
+between the outputs from collaborative agents to determine their
+cross-consistency values, subsequently masking out the agent with
+the lowest cross-consistency value to eliminate the output that is
+likely semantically inconsistent. Finally, we conduct collaboration
+of agents by achieving adaptive progressive propagation, where
+each agent aggregates the outputs of unmasked agents from
+the previous layer as its input to generate the corresponding
+output via prompt engineering. Evaluations confirm the effectiveness of our MAC, notably outperforming the multi-agent
+collaboration model (composed of 70B-141B open-access LLMs)
+by 16.55% and Claude Haiku 4.5 by 5.29% on NEJMQA.
+Our code is available at github.com/CUHK-AIM-Group/MACMasked-Agent-Collaboration.
+Index Terms—Large Language Model, Multi-Agent System,
+Pareto Frontier, Cross-Consistency Maximization, Adaptive Progressive Propagation, Healthcare
+
+I. I NTRODUCTION
+In recent decades, considerable efforts have been made in
+developing traditional machine learning approaches and deep
+learning-based models, enhancing the accuracy and accessibility of medical decision-making healthcare systems [1]–[5]. For
+example, in neuroimaging, an advanced 3D convolutional neural network has been presented to perform rapid and automated
+screening of non-contrast head computed tomography scans
+† These authors contributed equally to this work.
+This work was supported in part by . (Corresponding author: Yixuan Yuan.)
+L. Bao is with the School of Automation, Hangzhou Dianzi University,
+Hangzhou 310018, China (e-mail: lxbao@hdu.edu.cn).
+Z. Peng and Y. Yuan are with the Department of Electronic Engineering,
+Chinese University of Hong Kong, Shatin 000000, China (e-mail: zhihao.peng@cityu.edu.hk; yxyuan@ee.cuhk.edu.hk).
+
+(a) Single LLM
+
+(b) Debate
+[ICML’23]
+
+(c) MoA
+[ICLR’25]
+
+(d) MAC (Ours)
+
+Input
+
+Input
+
+Input
+
+Input
+
+𝐋𝐋𝟏𝟏
+
+Output
+
+𝐋𝐋𝟏𝟏
+
+𝐋𝐋𝟏𝟏
+
+𝐋𝐋𝟏𝟏
+
+𝐋𝐋𝟏𝟏
+
+Output
+
+𝐋𝐋𝑲𝑲
+
+𝐋𝐋𝑲𝑲
+
+𝐋𝐋𝑲𝑲
+
+𝐋𝐋𝟏𝟏
+
+𝐋𝐋
+
+=== SECTION HEADINGS ===
+framework that harnesses Pareto-optimal agent construction and | approach is theoretically justified by the sub-modularity of the | dataset, the algorithm first identifies the initial Pareto front | Dataset | Datasets. To evaluate the medical decision-making capacity of | datasets. | results with underline. | framework. | limitations in their model size. Although MoA surpasses | Ablation Study of PAC and CCM Strategies. We conduct | framework, we analyze the impact of different masked agent | data (e.g., hematocrit drop, BUN rise, calcium levels, base | conclusion that the degree cannot be fully calculated with the | frameworks. He has published over 10 papers in
+
+=== BENCHMARK (13 sentences, first 12) ===
+- Dataset NEJMQA MMLUPH MedQA Samples 655 818 1273 Options 4 10 5 Avg./Max.
+- To evaluate the medical decision-making capacity of LLMs, we employ three publicly available medical datasets: NEJMQA [17], MMLUPH [58], and MedQA [59], as summarized in Table I.
+- MedQA is a specialized question-answering benchmark designed to evaluate and advance the capabilities of LLMs, which consists of a large collection of queries sourced from real-world medical examinations, as well as queries reflecting clinical practice.
+- Prompt Template for MMLUPH The following are multiple choice questions (with answers) about health.
+- Prompt Template for MedQA The following are multiple choice questions about medical knowledge.
+- For example, on MedQA, our approach improves 8.01% over Claude Haiku 4.5 on ACC, 8.04% on F1, 7.44% on PRE, 2.80% on SPE, and 9.80% on MCC.
+- 7) and MMLUPH in eight medical specialties (Fig.
+- In contrast, our method obtains the best performance on NEJMQA and MMLUPH across physicianoriented disciplines, verifies the effectiveness of the proposed framework.
+- 8: (b) Comparisons across diverse disciplines on MMLUPH.
+- MMLU-Pro-health TABLE VII: Comparison of different metrics for diversity calculation across various LLMs.
+- Model Phi4 14B Qwen2.5 14B Qwen2.5 32B QWQ 32B Openthinker 32B Deepseek-R1 32B Ours CCor 1.20 1.19 0.00 0.00 1.24 1.21 1.24 KPC 1.13 1.05 0.00 0.00 1.25 1.12 1.36 MA 1.21 1.19 0.00 0.01 1.24 1.17 1.32 CA 1.69 1.74 0.25 0.26 1.83 1.77 1.91 AR 67.00 67.67 0.00 0.00 67.33 67.33 70.33 TABLE XI: Performance comparisons on MMLU-Pro Math.
+- Specifically, the evaluation is conducted on the MMLU-Pro Math dataset, which comprises 1,351 questions with 10 answer options for each question.
+
+=== BASELINE (8 sentences, first 12) ===
+- Tinfer is the inference time of a single agent.
+- The experimental results are listed in Table V, where the first row denotes the baseline [7], the second and third row denote the variant of the baseline that exploits the PAC and CCM strategies, respectively, and the fourth row is our method, denoted as Ours.
+- Masked Strategy Baseline Random Soft-weighting Sequence Ours ACC 54.35 61.22 66.11 66.11 72.06 F1 54.82 61.33 64.29 66.22 72.13 PRE 55.62 61.53 62.76 66.98 73.11 SPE 87.85 89.66 97.56 91.00 92.59 MCC 39.15 48.17 55.93 54.93 62.98 Fig.
+- The ‘baseline’ refers to layers without a masked agent strategy, where all agents participate in the aggregation.
+- Zhou et al., “Chain-of-thought prompting elicits reasoning in large language models,” NeurIPS, vol.
+- Zhou, “Self-consistency improves chain of thought reasoning in language models,” arXiv:2203.11171, 2022.
+- Gerstein, “Medagents: Large language models as collaborators for zero-shot medical reasoning,” in Findings of the Association for Computational Linguistics: ACL 2024, 2024, pp.
+- Joshi, “Few shot chainof-thought driven reasoning to prompt llms for open-ended medical question answering,” in Findings of the Association for Computational Linguistics: EMNLP 2024, 2024, pp.
+
+=== ARCHITECTURE (94 sentences, first 12) ===
+- 1 MAC: Masked Agent Collaboration Boosts Large Language Model Medical Decision-Making arXiv:2507.21159v3 [cs.AI] 12 May 2026 Zhihao Peng† , Liuxin Bao† , Yixuan Yuan Abstract—Large language models (LLMs) have proven effective in artificial intelligence, where the multi-agent system (MAS) holds considerable promise for healthcare development by achieving the collaboration of LLMs.
+- However, the absence of a systematic pipeline for agent construction and the rigidity of static collaboration patterns render current MAS-based models vulnerable to collaboration failures, resulting in substantial performance degradation in medical decision-making scenarios.
+- To this end, we propose a novel Masked Agent Collaboration (MAC) framework that harnesses Pareto-optimal agent construction and cross-consistency maximization mechanisms to achieve adaptive progressive propagation of collaborative information, boosting the medical decision-making capacity.
+- Beyond this analysis, we enable the identification of Pareto-optimal models that balance efficiency and capability, which are subsequently selected as collaborative agents to consider the fundamental trade-offs inherent in practical LLM deployment.
+- Afterward, we measure the pairwise similarity between the outputs from collaborative agents to determine their cross-consistency values, subsequently masking out the agent with the lowest cross-consistency value to eliminate the output that is likely semantically inconsistent.
+- Finally, we conduct collaboration of agents by achieving adaptive progressive propagation, where each agent aggregates the outputs of unmasked agents from the previous layer as its input to generate the corresponding output via prompt engineering.
+- Evaluations confirm the effectiveness of our MAC, notably outperforming the multi-agent collaboration model (composed of 70B-141B open-access LLMs) by 16.55% and Claude Haiku 4.5 by 5.29% on NEJMQA.
+- Our code is available at github.com/CUHK-AIM-Group/MACMasked-Agent-Collaboration.
+- Index Terms—Large Language Model, Multi-Agent System, Pareto Frontier, Cross-Consistency Maximization, Adaptive Progressive Propagation, Healthcare I.
+- (a) Single LLM (b) Debate [ICML’23] (c) MoA [ICLR’25] (d) MAC (Ours) Input Input Input Input 𝐋𝐋𝟏𝟏 Output 𝐋𝐋𝟏𝟏 𝐋𝐋𝟏𝟏 𝐋𝐋𝟏𝟏 𝐋𝐋𝟏𝟏 Output 𝐋𝐋𝑲𝑲 𝐋𝐋𝑲𝑲 𝐋𝐋𝑲𝑲 𝐋𝐋𝟏𝟏 𝐋𝐋𝟏𝟏 𝐋𝐋𝟏𝟏 𝐋𝐋𝑲𝑲 𝐋𝐋𝑲𝑲 𝐋𝐋𝑲𝑲 𝐋𝐋𝒊𝒊 𝐋𝐋𝒊𝒊 𝐋𝐋𝟏𝟏 𝐋𝐋𝒊𝒊 𝐋𝐋𝑲𝑲 𝐋𝐋𝒊𝒊 𝐋𝐋𝒊𝒊 𝐋𝐋𝟏𝟏 𝐋𝐋𝑲𝑲 𝐋𝐋𝒊𝒊 𝐋𝐋𝒊𝒊 Output 𝐋𝐋𝑲𝑲 Output 𝐋𝐋𝒊𝒊 𝐋𝐋𝑨𝑨 Output 𝐋𝐋𝟏𝟏 𝐋𝐋𝑨𝑨 Output Fig.
+- 1: Illustration of (a) single LLM and MAS-based framework architectures, including (b) Debate [6], (c) MoA [7], and (d) MAC (Ours).
+- Different colors represent different agents with responses, where Li and LA denote the i-th agent and the agent for aggregation, respectively, and K denotes the number of agents in the MAS.
+
+=== ABLATION (7 sentences, first 12) ===
+- We also developed a variant called Ours w/ GPTs, which prioritizes high-quality outputs by using heterogeneous LLMs Claude Haiku 4.5, GPT-5.1, and Gemini 2.5 Flash as the collaborative agents to evaluate the effectiveness of the proposed adaptive progressive propagation architecture.
+- Experimental Analyses We conduct ablation studies to evaluate the effectiveness of Pareto-optimal agent construction (PAC) and cross-consistency maximization (CCM) strategies and further analyze the influence of different masked mechanisms.
+- Ablation Study of PAC and CCM Strategies.
+- We conduct comprehensive ablation studies with five evaluation metrics to investigate the proposed PAC and CCM strategies.
+- The experimental results are listed in Table V, where the first row denotes the baseline [7], the second and third row denote the variant of the baseline that exploits the PAC and CCM strategies, respectively, and the fourth row is our method, denoted as Ours.
+- From Table V, we have the following 11 TABLE V: The ablation study of the proposed PAC and CCM term on NEJMQA, where % and !
+- Without these additional data points, we cannot fully calculate the score or determine severity beyond the initial two points.
+
+=== COST (32 sentences, first 12) ===
+- Specifically, we first conduct a Pareto-frontier factors analysis towards the LLMs pool to consider their key factors, including the model size, inference time, diversity score, and throughput ratio, where we calculate the similarity between pairwise outputs within an LLM to derive its diversity score.
+- For example, in neuroimaging, an advanced 3D convolutional neural network has been presented to perform rapid and automated screening of non-contrast head computed tomography scans † These authors contributed equally to this work.
+- In lung cancer screening, a deep learning algorithm that analyzes current and prior low-dose computed tomography scans has demonstrated the ability to match or even surpass the performance of radiologists in predicting malignancy risk [2].
+- Indiscriminately employing multiple LLMs may yield marginal accuracy gains at unacceptable costs in inference time and throughput, hindering practical utility.
+- Conversely, over-prioritizing cost by selecting only small, fast LLMs can compromise diagnostic reliability.
+- Specifically, we first perform a Pareto-frontier factor analysis on the pool of candidate LLMs by assessing model size, inference time, diversity score, and throughput ratio to achieve the fundamental trade-offs inherent towards real-world deployment.
+- 3 We develop the Pareto-optimal agent construction mechanism that evaluates candidate LLMs across multiple competing objectives, including model size, inference time, diversity score, and throughput, to systematically trade off performance and efficiency towards MASoriented adaptable real-world deployment.
+- In this work, we first consider four key factors of LLMs, including the model size, inference time, diversity score, and throughput ratio, to form a heuristic pipeline that captures the essential trade-offs in practical deployment.
+- Specifically, model size and inference time represent critical resource constraints, i.e., storage and computational efficiency, while diversity score and throughput ratio represent task performance requirements, i.e., quality and creativity of outputs.
+- , mN }, each model mi is characterized by its model size zi , inference time ti , diversity score di (details in Sec.
+- III-A2), and token throughput ri = τi /ti with τi being its output token.
+- For any given pair of outputs, take O1 and O1 1 2 (|O1 | ≤ |O1 |) as an example, we compute their similarity by finding the best matching substring of O21 that aligns with O11 .
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Model Phi4 14B Qwen2.5 14

@@ -1,0 +1,67 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Assessing Eligibility for Anticancer Drug Health Insurance Reimbursement Using Large Language Models: Benchmark Development and Comparative Study
+these authors contributed equally
+Ju-Hyun Kim, MD, PhD, Department of Obstetrics and Gynecology, University of Ulsan College of Medicine, Asan Medical Center, 88, Olympic-ro 43-gil, Songpa-gu, Seoul, 05505, Republic of Korea, 82 10-9668-6227; smilekako@naver.com
+AbstractBackgroundAdministrative costs in the health care system are driven in part by complex insurance eligibility determinations. Large language models (LLMs) are increasingly used for health insurance–related queries, yet their reliability for structured logical reasoning over coverage criteria has not been systematically evaluated.ObjectiveThis study aimed to develop a benchmark for anticancer drug reimbursement eligibility determination and evaluate whether LLMs can reliably perform eligibility verification.MethodsWe constructed a benchmark based on South Korea’s National Health Insurance reimbursement guidelines for 3 gynecologic cancers (cervical, uterine, and ovarian), using a tristate adjudication framework (eligible, ineligible, and undeterminable). Three gynecologic oncology experts and a utilization review nurse validated the benchmark. Six LLMs from 3 providers (Anthropic, Google, and OpenAI) were evaluated using the official guideline document as input. Each case was evaluated 3 times per model, with final predictions determined by majority vote, and performance was compared across the 3 outcome classes.ResultsThe benchmark comprises 74 anticancer regimens with 222 cases. Overall verification accuracy ranged from 77.9% to 88.7% across the 6 models. Eligible and ineligible cases were classified with high recall (86.5%‐98.6%), but undeterminable cases showed a marked decline across all models (44.6%‐70.3%). Performance varied by cancer type, with uterine cancer showing the lowest undeterminable recall (16.7%), corresponding to the highest guideline complexity. Undeterminable cases were predominantly misclassified as eligible rather than ineligible. The tristate framework enabled logic-based error analysis of 235 incorrect predictions, revealing information gap-filling as the dominant failure pattern (n=196, 83.4%), followed by criterion misapplication (n=20, 8.5%) and false uncertainty (n=19, 8.1%). Subtype analysis indicated that information gap-filling errors were concentrated at hierarchical elements of the guideline. Sensitivity analyses showed that converting the guideline document to structured text degraded performance, while web search–enabled condition (0%‐3.2% tool invocation across models) and structure-guided prompting did not produce significant changes from baseline.ConclusionsIn this benchmark, LLMs classified clearly eligible and ineligible cases with relatively high recall but showed limited reliability on undeterminable cases. The dominant error pattern was information gap-filling, in which models inferred eligibility rather than withholding judgment. These findings indicate that LLMs, in their current form, should be deployed as supervised decision-support tools rather than as independent adjudicators in reimbursement review.
+Abstract
+Background
+Administrative costs in the health care system are driven in part by complex insurance eligibility determinations. Large language models (LLMs) are increasingly used for health insurance–related queries, yet their reliability for structured logical reasoning over
+
+=== SECTION HEADINGS ===
+Abstract | Methods | Results | Conclusions | Introduction | Discussion | Limitations | Conclusion | Data curation: JS | Methodology: JS, TK, JHK
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Comparison With Prior Work Most LLM benchmarks in the medical domain have focused on knowledge assessment through multiple-choice examinations such as MedQA [21], while real-world task evaluation remains scarce [22].
+
+=== BASELINE (11 sentences, first 12) ===
+- Each case was evaluated 3 times per model, with final predictions determined by majority vote, and performance was compared across the 3 outcome classes.ResultsThe benchmark comprises 74 anticancer regimens with 222 cases.
+- Sensitivity analyses showed that converting the guideline document to structured text degraded performance, while web search–enabled condition (0%‐3.2% tool invocation across models) and structure-guided prompting did not produce significant changes from baseline.
+- A final predicted label for each case was determined by majority voting across the 3 runs.
+- Pairwise comparisons of correctness between the baseline and each sensitivity condition were then performed using McNemar test, with Benjamini-Hochberg correction for the false discovery rate.
+- Recall by model with 95% CI (n=74 per class, majority vote).
+- Misclassification direction for undeterminable cases by model (majority vote, n=74 per model).
+- Neither condition produced a statistically significant change from baseline in any model (all q>.05).
+- Second, enabling web search did not produce a statistically significant change from baseline for any model (all q>.05), with models defaulting to the provided guideline rather than calling the search tool.
+- A direct human performance baseline, in which experts solve the same cases under identical conditions, would also be valuable to contextualize LLM accuracy against expert-level performance.
+- Large language model performance per class with majority voting (n=74 per class; 95% CI).
+- Sensitivity analysis results with pairwise comparisons against baseline using McNemar test with Benjamini-Hochberg correction.
+
+=== ARCHITECTURE (11 sentences, first 12) ===
+- Subtype analysis indicated that information gap-filling errors were concentrated at hierarchical elements of the guideline.
+- Despite this high level of use, large language models (LLMs) often produce hallucinations and other errors that can lead to critical mistakes, especially in medical domains [13,14].
+- After clinical expert review, all benchmark cases were independently reviewed by a utilization review nurse, and discrepancies were resolved through consensus while preserving the balanced class structure.
+- These discrepancies were resolved through consensus while preserving the balanced class structure.
+- Reimbursement guidelines are organized hierarchically (Textbox 2), and model performance varied with structural complexity.
+- The web search–enabled condition assessed the effect of additional information access alongside the guideline document, while the structure-guided prompt condition incorporated the hierarchical levels of the guideline (Textbox 2) into the prompt and instructed models to verify each eligibility condition step by step against the corresponding level.
+- Discussion Principal Results This study developed a benchmark for anticancer drug reimbursement eligibility determination covering 3 gynecologic cancers and used it to evaluate 6 LLMs from 3 providers.
+- Case-level outcomes are derived from the aggregation of condition-level states.
+- Third, structure-guided prompting did not produce a statistically significant improvement for any of the 6 models (all q>.05), indicating that explicit structural guidance combined with step-by-step per-condition verification was insufficient to overcome the inherent limitations in hierarchical guideline reasoning observed in this benchmark.
+- However, whereas these benchmarks test whether models can detect missing information within a self-contained question, our benchmark additionally requires models to extract eligibility conditions from a hierarchically structured guideline document and then determine whether the patient scenario provides sufficient information to evaluate each condition.
+- Methodologically, agentic approaches that iteratively verify each condition against the guideline may improve accuracy on complex hierarchical structures.
+
+=== COST (11 sentences, first 12) ===
+- Abstract Background Administrative costs in the health care system are driven in part by complex insurance eligibility determinations.
+- Introduction In the United States, billing- and insurance-related activities were estimated to cost approximately US $471 billion annually, representing roughly 18% of national health expenditure [1].
+- At the provider level, billing- and insurance-related costs account for 3% to 25% of professional revenue depending on the type of clinical encounter [2].
+- Alongside this rapid cost increase, eligibility criteria for anticancer drugs have become increasingly complicated, requiring simultaneous assessment of multiple clinical variables—such as tumor type, prior regimen sequences, biomarker thresholds, and performance scores—connected by nested AND/OR conditions [11].
+- To capture run-to-run consistency of the models, accuracy was recorded to compute mean and SD.
+- Token usage nevertheless increased substantially: OpenAI models showed approximately 4500 additional input tokens per case from the embedded tool specification, while Claude models produced longer reasoning.
+- Under South Korea’s retrospective claims review structure, ineligibility identified during postadministration audit can result in full denial of previously reimbursed drug costs, with the burden shifted to the prescribing institution.
+- Because high-cost agents such as immune checkpoint inhibitors, antiangiogenic agents, and poly (ADP-ribose) polymerase inhibitors are reimbursed under exception-coverage provisions for severe diseases, even a small number of misclassifications can accumulate into substantial losses.
+- Given that per-cycle costs typically range from KRW 3‐6 million (approximately US $2200‐$4400), cumulative nonrecoverable costs can reach tens of millions of KRW per patient.
+- Although the per-case inference cost itself is minimal (approximately US $0.002‐$0.10 across the 6 models), an erroneous determination at this cost can still translate into substantial financial losses through retrospective denial.
+- This pattern indicates that in realistic scenarios where authoritative source documents are accessible to the LLM, the models rely on the provided context, and enabling the search tool neither improved nor degraded outcomes while increasing inference cost.
+
+=== SAMPLE_SIZE (13 sentences, first 12) ===
+- Each case was evaluated 3 times per model, with final predictions determined by majority vote, and performance was compared across the 3 outcome classes.ResultsThe benchmark comprises 74 anticancer regimens with 222 cases.
+- The tristate framework enabled logic-based error analysis of 235 incorrect predictions, revealing information gap-filling as the dominant failure pattern (n=196, 83.4%), followed by criterion misapplication (n=20, 8.5%) and false uncertainty (n=19, 8.1%).
+- Results The benchmark comprises 74 anticancer regimens with 222 cases.
+- The benchmark comprises 222 cases derived from national reimbursement guidelines for 3 gynecologic cancers (74 regimens × 3 outcome classes).
+- Ninety-five percent CIs for accuracy, precision, and recall were calculated by Wilson method, and those for the F1-score were obtained by bootstrapping (n=1000).
+- A total of 74 anticancer regimens (15 cervical, 17 uterine, and 42 ovarian) were each assigned 3 outcome scenarios, yielding 222 cases.
+- Benchmark composition by cancer type (N=222).
+- Three-way ties across runs were rare, occurring in only 1 case out of all model evaluations (222 cases × 6 models).
+- Recall by model with 95% CI (n=74 per class, majority vote).
+- Misclassification direction for undeterminable cases by model (majority vote, n=74 per model).
+- The second most common error type was criterion misapplication (n=20, 8.5%), in which models classified cases as eligible despite 1 or more clearly not-met conditions or, conversely, classified cases as ineligible despite all conditions being met.
+- Third, false uncertainty (n=19, 8.1%) refers to cases where models inferred undeterminable despite sufficient information to adjudicate eligible or ineligible.

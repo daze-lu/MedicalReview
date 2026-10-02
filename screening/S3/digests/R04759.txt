@@ -1,0 +1,124 @@
+=== FIRST PAGES (title, authors, abstract) ===
+1
+
+Tool-MAD: A Multi-Agent Debate Framework for Fact Verification
+with Diverse Tool Augmentation and Adaptive Retrieval
+
+arXiv:2601.04742v1 [cs.CL] 8 Jan 2026
+
+Seyeon Jeong1 , Yeonjun Choi1 , JongWook Kim2 , Beakcheol Jang1
+1
+Graduate School of Information, Yonsei University, Seoul, Republic of Korea
+2
+Department of Computer Science, Sangmyung University, Seoul, Republic of Korea
+
+Abstract—Large Language Models (LLMs) suffer from hallucinations and factual inaccuracies, especially in complex reasoning
+and fact verification tasks. Multi-Agent Debate (MAD) systems
+aim to improve answer accuracy by enabling multiple LLM
+agents to engage in dialogue, promoting diverse reasoning and
+mutual verification. However, existing MAD frameworks primarily rely on internal knowledge or static documents, making them
+vulnerable to hallucinations. While MADKE introduces external
+evidence to mitigate this, its one-time retrieval mechanism limits
+adaptability to new arguments or emerging information during
+the debate. To address these limitations, We propose ToolMAD, a multi-agent debate framework that enhances factual
+verification by assigning each agent a distinct external tool,
+such as a search API or RAG module. Tool-MAD introduces
+three key innovations: (1) a multi-agent debate framework where
+agents leverage heterogeneous external tools, encouraging diverse
+perspectives, (2) an adaptive query formulation mechanism that
+iteratively refines evidence retrieval based on the flow of the
+debate, and (3) the integration of Faithfulness and Answer
+Relevance scores into the final decision process, allowing the
+Judge agent to quantitatively assess the coherence and question
+alignment of each response and effectively detect hallucinations. Experimental results on four fact verification benchmarks
+demonstrate that Tool-MAD consistently outperforms state-ofthe-art MAD frameworks, achieving up to 5.5% accuracy
+improvement. Furthermore, in medically specialized domains,
+Tool-MAD exhibits strong robustness and adaptability across
+various tool configurations and domain conditions, confirming
+its potential for broader real-world fact-checking applications.
+Index Terms—LLM, Multi-Agent Debate, Fact Verification.
+
+I. I NTRODUCTION
+
+L
+
+ARGE Language Models (LLMs) have recently achieved
+strong performance across various NLP tasks [1]–[3],
+such as dialogue generation, summarization, and knowledge extraction. However, they often suffer from hallucination—producing confident yet factually incorrect content [4].
+To mitigate this issue, prompt-based single-agent methods such as Chain-of-Thought (CoT) [5] and self-reflection
+[6] guide reasoning or incorporate external tools like the
+Wikipedia API. While simple and effective, these approaches
+often fail to revise incorrect answers, a limitation referred to
+as Degeneration of Thought [7].
+Recently, multi-agent debate frameworks have been proposed to overcome this by enabling multiple LLMs to engage in argumentation and mutual verification [7], [8]. While
+promising, existing methods typically rely on static documents
+or internal model knowledge and still base final decisions
+This work was supported by the National Research Foundation of Korea
+(NRF) funded by Korean Government under Grant RS-2023-00273751.
+
+Fig. 1. Comparison of MAD [7], MADKE [9] and the proposed ToolMAD: Unlike MAD and MADKE, which relies on a fixed document pool
+for retrieval, Tool-MAD dynamically retrieves external documents at each
+round through query formulati
+
+=== SECTION HEADINGS ===
+framework [11]: faithfulness, which measures how well an | framework that empowers agents to verify factual claims | discussion; however, the evidence pool remains unchanged | evaluation pipelines. More recent frameworks such as | conclusions, the system progressively refines its reasoning, | framework [25] to augment agent reasoning with relevant | framework [11]: faithfulness and answer relevance. These two | DATASETS USED IN T OOL -MAD, CATEGORIZED BY TASK TYPE AND | Dataset | datasets: FEVER [27] and FEVEROUS [28], which are based | framework beyond fact verification, we additionally include | FRAMEWORKS ON M ED QA AND P UB M ED QA. B OLD INDICATES THE | results. Tool-MAD, using the lightweight GPT-4o-mini as its | results are presented in Table IV. | results and maintains consistent performance even when the | experiments to evaluate the effectiveness of dynamic query | framework to dynamically filter out low-quality responses | evaluation metrics but also as internal signals for determining | evaluation of factual precision in long form text generation,” arXiv | Data, 2021, pp. 2614–2627.
+
+=== BENCHMARK (10 sentences, first 12) ===
+- To evaluate the flexibility of our framework beyond fact verification, we additionally include medical QA datasets such as MEDQA [31] and PubMedQA [32], which focus on domain-specific clinical and biomedical reasoning.
+- Model MAD MADKE Tool-MAD MedQA 58.0 74.0 77.0 PubMedQA 22.5 21.5 29.0 results.
+- We evaluate our framework on two medical QA datasets: MEDQA, which focuses on clinical multiple-choice questions, and PubMedQA, which targets biomedical fact verification.
+- To test the framework’s extensibility across tools, we configure the MEDQA experiment using a PubMed-based RAG corpus, while the PubMedQA setting replaces the standard search API with OpenAlex [38], an open scholarly database.
+- In the PubMedQA pipeline, the agent extracts keywords from each query, retrieves three relevant abstracts, summarizes them using BERT [39], and incorporates the summaries into the debate.
+- Detailed information on the PubMedQA workflow is provided in the figure 7.
+- Notably, while MADKE performs worse than MAD on PubMedQA despite incorporating external knowledge, Tool-MAD achieves strong results and maintains consistent performance even when the underlying tools are changed.
+- Beyond these quantitative results, the strong performance of Tool-MAD on both MEDQA and PubMedQA can be attributed to the complementary nature of its heterogeneous retrieval sources.
+- Workflow diagram of the paper retrieval API used in the PubMedQA experiment 80.0 Exact match score (%) 75.0 72.5 73.0 71.0 70.0 Accuracy Peak 1 2 3 Debate Rounds 4 w QF w/o QF 77.5 77.5 77.5 Exact Match Score (%) 73.0 72.0 71.0 70.0 69.0 68.0 67.0 66.0 65.0 71.5 69.0 67.5 65.0 62.0 62.5 60.0 FEVER FEVEROUS FAVIQ 61.0 AVERITEC Fig.
+- Lu, “Pubmedqa: A dataset for biomedical research question answering,” arXiv preprint arXiv:1909.06146, 2019.
+
+=== BASELINE (25 sentences, first 12) ===
+- To mitigate this issue, prompt-based single-agent methods such as Chain-of-Thought (CoT) [5] and self-reflection [6] guide reasoning or incorporate external tools like the Wikipedia API.
+- • We comprehensively evaluate Tool-MAD on four benchmark datasets for fact verification, as well as two additional datasets for medical QA tasks, consistently surpassing competitive multi-agent debate baselines.
+- Other works have explored more complex multi-agent coordination strategies, such as majority voting, argument diversification, or structured deliberation trees.
+- RECONCILE [14] positions agents as participants in a roundtable discussion, integrating confidenceweighted consensus to avoid dominance by a single agent.
+- Consistency-based factuality approaches, including self-consistency [18] and re-asking [19], evaluate factual correctness by measuring the stability of model outputs rather than relying solely on external grounding.
+- However, existing tool-augmented systems overwhelmingly adopt a single-agent perspective and use tools in a one-shot or sequential fashion.
+- Unlike previous methods that rely primarily on static evidence or single-agent reasoning, Tool-MAD incorporates iterative retrieval of external evidence and dynamic interactions among multiple specialized agents.
+- 7 TABLE II S TRUCTURAL COMPARISON OF BASELINE REASONING FRAMEWORKS .
+- Model CoT (Zero-shot) Single-Agent (ReAct) MAD MADKE Tool-MAD Reasoning O O O O O Multi-Agent X X O O O Retrieval X O X O O Query Formulation X O X X O TABLE III M AIN RESULTS ON FOUR FACT VERIFICATION DATASETS (FEVER, FEVEROUS, FAVI-Q, AND AV ERI T E C).
+- Model DeepseekR1 GPT-4o GPT-4o-mini + CoT(Zero-shot) + Single Agent(ReAct) + MAD + MADKE + Tool-MAD Llama-3.3-70B(Inst) + CoT(Zero-shot) + Single Agent(ReAct) + MAD + MADKE + Tool-MAD FEVER 71.0 69.5 62.0 66.5 62.0 71.0 72.0 73.0 69.5 71.0 73.5 54.0 62.5 74.0 FEVEROUS 67.5 54.5 37.0 31.0 24.0 36.5 66.0 71.5 49.0 51.0 51.0 31.5 61.0 77.0 A.
+- Baseline Model We evaluate Tool-MAD by comparing it with single agent reasoning and multi-agent debate baselines.
+- A brief summary is provided below: • Zero-shot CoT [36] : Zero-shot CoT is to induce reasoning with the prompt “Let’s think step by step”.
+
+=== ARCHITECTURE (117 sentences, first 12) ===
+- Multi-Agent Debate (MAD) systems aim to improve answer accuracy by enabling multiple LLM agents to engage in dialogue, promoting diverse reasoning and mutual verification.
+- While MADKE introduces external evidence to mitigate this, its one-time retrieval mechanism limits adaptability to new arguments or emerging information during the debate.
+- To address these limitations, We propose ToolMAD, a multi-agent debate framework that enhances factual verification by assigning each agent a distinct external tool, such as a search API or RAG module.
+- Index Terms—LLM, Multi-Agent Debate, Fact Verification.
+- Recently, multi-agent debate frameworks have been proposed to overcome this by enabling multiple LLMs to engage in argumentation and mutual verification [7], [8].
+- on LLM-generated debate history, which remains vulnerable to hallucination.
+- To enhance factual grounding, MADKE [9] introduced static external retrieval before the debate.
+- However, this evidence remains fixed during discussion, limiting the agents’ ability to adapt to new claims or knowledge gaps that emerge throughout the debate.
+- Moreover, prior debate frameworks typically assume that evidence retrieved before the discussion is sufficient for the entire process, overlooking the dynamic nature of argumentation.
+- In human debates, participants routinely refine their claims and gather new evidence when confronted with counterarguments or inconsistencies.
+- Without a mechanism for iterative retrieval, debate agents remain restricted by the limitations of their initial evidence set.
+- In this paper, we introduce Tool-MAD, a dynamic multiagent debate framework designed to enhance factual verification by enabling agents to leverage heterogeneous ex- 2 ternal tools such as search APIs and Retrieval-Augmented Generation (RAG) modules, thereby promoting diverse perspectives [10].
+
+=== ABLATION (10 sentences, first 12) ===
+- B OLD INDICATES THE HIGHEST E XACT M ATCH SCORE WITHIN EACH BASE MODEL GROUP ( ABOVE : GPT-4 VARIANTS AND D EEP S EEK R1; BELOW: LL A MA).
+- We also utilize GPT-4o [33], a larger variant of GPT-4o-mini, for performance comparison.
+- Workflow diagram of the paper retrieval API used in the PubMedQA experiment 80.0 Exact match score (%) 75.0 72.5 73.0 71.0 70.0 Accuracy Peak 1 2 3 Debate Rounds 4 w QF w/o QF 77.5 77.5 77.5 Exact Match Score (%) 73.0 72.0 71.0 70.0 69.0 68.0 67.0 66.0 65.0 71.5 69.0 67.5 65.0 62.0 62.5 60.0 FEVER FEVEROUS FAVIQ 61.0 AVERITEC Fig.
+- Ablation Study In particular, configurations like RAG+RAG or S EARCH+S EARCH outperformed the VANILLA setup, but still fell short of the hybrid configuration (RAG+S EARCH).
+- 10 80.0 77.5 Exact Match Score (%) 75.0 72.5 70.0 73.0 70.5 Faithfulness w Stability Score w/o Stability Score 77.5 FEVEROUS 73.0 71.5 FAVIQ 69.0 0.8 0.6 0.7 Correct Incorrect 0.9 1.0 FEVER FAVIQ Answer Relevance FEVEROUS 0.8 0.6 0.7 Correct Incorrect 0.9 1.0 FEVER 67.5 65.0 62.0 61.5 62.5 60.0 FEVER FEVEROUS FAVIQ AVERITEC Fig.
+- Effect of Query Formulation We conducted ablation experiments to evaluate the effectiveness of dynamic query formulation.
+- To isolate the impact of this mechanism, we compare the standard Tool-MAD setup with dynamic query updates at each round (w/ Query Formulation) to a variant that uses only the initial claim for retrieval throughout all rounds (w/o Query Formulation).
+- Effect of Stability Score We conducted ablation experiments to assess the effectiveness of incorporating faithfulness and answer relevance (stability score) as dynamic evaluation signals.
+- To isolate the impact of this score-based filtering, we compare the standard Tool-MAD configuration that utilizes faithfulness and answer relevance scores to guide debate progression (w/ Scoring Feedback) with a variant that skips scorebased validation and progresses through all rounds regardless of response quality (w/o Scoring Feedback).
+- Across diverse fact-verification and medical QA benchmarks, Tool-MAD achieved up to 35% performance gains over existing debate systems, with ablation studies confirming the importance of tool diversity, dynamic query formulation, and our Stability 12 Score, which functions as an internal control signal rather than a retrospective metric.
+
+=== COST (6 sentences, first 12) ===
+- At inference time, each query returns the top three most semantically relevant documents, providing agents with targeted supporting evidence.
+- The faithfulness score F is then computed as the proportion of supported statements: P|S| v(si , c(q)) F = i=1 .
+- We compute embeddings for the original question q and each generated question qi , and calculate their cosine similarity:  sim(q, qi ) = cos e(q), e(qi ) .
+- Both metrics are computed at every debate round.
+- Due to the computational cost of multi-round multi-agent debate—where each query triggers multiple LLM inferences—conducting large-scale repeated trials is prohibitively expensive.
+- Rather than selecting based on majority or repetition, the system computes stability scores for both answers at every round and tends to choose the label whose supporting answer VI.

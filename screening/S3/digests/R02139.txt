@@ -1,0 +1,128 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Diverse LLMs or Diverse Question Interpretations?
+That is the Ensembling Question
+Rafael Rosales
+Intel Labs
+Munich, Germany
+rafael.rosales@intel.com
+
+arXiv:2507.21168v1 [cs.CL] 25 Jul 2025
+
+Abstract
+Effectively leveraging diversity has been shown
+to improve performance for various machine
+learning models, including large language models (LLMs). However, determining the most
+effective way of using diversity remains a challenge. In this work, we compare two diversity
+approaches for answering binary questions using LLMs: model diversity, which relies on
+multiple models answering the same question,
+and question interpretation diversity, which relies on using the same model to answer the
+same question framed in different ways. For
+both cases, we apply majority voting as the
+ensemble consensus heuristic to determine the
+final answer. Our experiments on boolq, strategyqa, and pubmedqa show that question interpretation diversity consistently leads to better
+ensemble accuracy compared to model diversity. Furthermore, our analysis of GPT and
+LLaMa shows that model diversity typically
+produces results between the best and the worst
+ensemble members without clear improvement.
+
+1
+
+Introduction and Related Work
+
+A common goal of embedding diversity into a design is to create a system from multiple components that fail in complementary ways leading to
+more robustness and better performance (Avizienis
+and Kelly, 1984). The concept of design diversity
+has also been applied to machine learning in various ways (Gong et al., 2019; Tang et al., 2006;
+Pugh et al., 2016; Rosales et al., 2023; Khadka
+et al., 2021; Miret et al., 2022), including model
+ensembling (Breiman, 1996; Wang et al., 2017;
+Chan et al., 2021; Pitis et al., 2023; Jiang et al.,
+2023) where inference is performed on multiple
+models and the outcome is a function of the individual outputs, such as majority voting. For language modeling, Mixture-of-Experts (Yuksel et al.,
+2012; Jiang et al., 2024; Yüksel et al., 2012; Ravaut
+et al., 2022) is another application of design diversity, where the architecture of a single LLM
+
+Santiago Miret
+Intel Labs
+Santa Clara, U.S.A.
+santiago.miret@intel.com
+
+consists of separate expert subnets. Diversity has
+also been investigated within In-Context Learning
+(ICL) techniques (Dong et al., 2024), such as in
+the use of diverse reasoning paths (Li et al., 2023;
+Wang et al., 2023), Tree of Thoughts (Yao et al.,
+2023), results fusion (Yu et al., 2023), and also for
+domain-specific language modeling applications
+(Song et al., 2023; Lála et al., 2023; Gonzales et al.,
+2024). Useful diversity, however, is not straightforward to obtain, as greater disagreement does not
+necessarily lead to better performance. A system
+with useful diversity consists of components that
+have failure diversity, i.e., when failures are not
+positively correlated, such that when one component fails the others can compensate for it. Littlewood and Miller (1989) showed that systems
+obtained from methodologies that follow diverse
+design decisions can yield negatively correlated
+failures, whereas merely independently developed
+systems will (on average) not achieve negatively
+correlated failures.
+Ensembles of independently developed LLMs
+may suffer from shared failure patterns, limiting
+gains in question-answering accuracy due to positively correlated errors. Several methods address
+LLM selection for diverse ensembles. Jiang et al.
+(2023) propose pairwise comparisons based on a
+scoring metric, follow
+
+=== SECTION HEADINGS ===
+Abstract | Introduction and Related Work | Methodology | Experiments | Results | Datasets Three datasets of binary questions are | Conclusions | Limitations and Ethical Concerns | Limitations | Datasets The work at hand has been evaluated | limitations. Although the number of ‘yes’ and ‘no’ | Dataset details | result. However, please note that in this code, the | data is not in that format. The data is in the format
+
+=== BENCHMARK (8 sentences, first 12) ===
+- Our experiments on boolq, strategyqa, and pubmedqa show that question interpretation diversity consistently leads to better ensemble accuracy compared to model diversity.
+- Datasets Three datasets of binary questions are extracted from the following benchmarks: a) boolq (Clark et al., 2019) b) strategyqa (Geva et al., 2021), and c) pubmedqa (Jin et al., 2019).
+- Figure 3 shows that when voting across interpretations, the ensemble score is above or close to the best member score most of the time, except the untuned llama2 and llama3 models in the pubmedqa dataset.
+- Furthermore, the improvement of the ensemble is significant for the LLaMA models in boolq and strategyqa datasets, and a slight improvement on the llama3-i model on pubmedqa.
+- Task boolq pubmedqa strategyqa Model gpt3.5 gpt3.5-i gpt4 llama2 llama3i llama3 gpt3.5 gpt3.5-i gpt4 llama2 llama3i llama3 gpt3.5 gpt3.5-i gpt4 llama2 llama3i llama3 Baseline 54.89 60.58 80.43 46.54 57.06 51.19 29.21 42.02 68.54 41.80 46.97 55.06 58.86 60.17 74.89 50.74 56.77 52.62 Interp.
+- Pubmedqa: A dataset for biomedical research question answering.
+- • strategyqa: All 2290 questions from the StrategyQA train dataset (Geva et al., 2021) and • pubmedqa: A total of 445 questions from a %50 split of the PQA-L yes/no questions in the PubMedQA dataset (Jin et al., 2019).
+- BoolQ and StrategyQA are open domain questions and PubMedQA is specific to biomedicine.
+
+=== BASELINE (19 sentences, first 12) ===
+- For both cases, we apply majority voting as the ensemble consensus heuristic to determine the final answer.
+- Even binary questions in popular datasets such as BoolQ (Clark et al., 2019) often exhibit ambiguity; in a random sample, we identified 33% as ambigu- Figure 1: Interpretation diversity: An LLM generates three interpretations of a question, answers each, and the final answer is chosen by majority voting.
+- Majority voting is then performed on the answer’s summary.
+- A majority vote is cast over the resulting answers from the same model, ensuring that only interpretation—and not model—diversity is at play.
+- In contrast, model diversity (Fig.2) holds the interpretation constant and aggregates answers from multiple distinct LLMs via majority voting.
+- 4 Results Dataset-wise accuracy for answers to a) direct questions (baseline), b) interpreted questions, and c) voting variants is shown in Table 1.
+- Prompting To produce differing interpretations of questions without introducing model variability (see Figure 1), we used a single model (gpt35) alongside the prompt template pmulti−step1 , as detailed in Appendix C, and each independent model subsequently provides answers for the set of re-interpreted questions.
+- Majority Voting From the responses of the six models to all question interpretations, two different classes of ensembles are created: • Across interpretations—Ensemble of answers to three different interpretations from a single model.
+- Example: {gpt35t::interpret1, gpt35t::interpret2, gpt35t::interpret3} Figure 3: Voting across interpretations: Majority voting accuracy (white) vs.
+- Task boolq pubmedqa strategyqa Model gpt3.5 gpt3.5-i gpt4 llama2 llama3i llama3 gpt3.5 gpt3.5-i gpt4 llama2 llama3i llama3 gpt3.5 gpt3.5-i gpt4 llama2 llama3i llama3 Baseline 54.89 60.58 80.43 46.54 57.06 51.19 29.21 42.02 68.54 41.80 46.97 55.06 58.86 60.17 74.89 50.74 56.77 52.62 Interp.
+- 72.63 66.27 77.89 39.39 61.35 49.48 78.43 99.78 81.80 4.72 73.03 38.65 64.89 52.27 69.69 53.76 55.46 51.62 Vote-Model 77.31 51.16 92.81 41.80 68.03 54.15 Table 1: Average scores per dataset for models answering the baseline, individual interpretations, and voting variants.
+- Figure 4: Voting across models: Majority voting accuracy (white crossed rectangle).
+
+=== ARCHITECTURE (4 sentences, first 12) ===
+- For both cases, we apply majority voting as the ensemble consensus heuristic to determine the final answer.
+- In contrast, model diversity (Fig.2) holds the interpretation constant and aggregates answers from multiple distinct LLMs via majority voting.
+- Future work could explore enhancements through more sophisticated heuristics and ensemble algorithms, such as weighting interpretation validity to improve consensus or how diversity can be applied to reasoning models (Luo et al., 2024).
+- However, the consensus heuristic would potentially introduce a point of concern.
+
+=== ABLATION (3 sentences, first 12) ===
+- The “i” variants are fine-tuned "instruct" versions of the LLM tailored to provide an answer to the prompt instruction.
+- 4 Results Dataset-wise accuracy for answers to a) direct questions (baseline), b) interpreted questions, and c) voting variants is shown in Table 1.
+- 72.63 66.27 77.89 39.39 61.35 49.48 78.43 99.78 81.80 4.72 73.03 38.65 64.89 52.27 69.69 53.76 55.46 51.62 Vote-Model 77.31 51.16 92.81 41.80 68.03 54.15 Table 1: Average scores per dataset for models answering the baseline, individual interpretations, and voting variants.
+
+=== COST (10 sentences, first 12) ===
+- This incurs high cost due to scoring every model pair at inference.
+- Instead of relying on costly training or fine-tuning to enforce methodological diversity across LLMs, we propose leveraging inference-time diversity inherent to question answering—specifically, question interpretation.
+- The binary correctness score is then computed on the extracted summarized answer ci,k j = C(ai,k j ), C : A → {correct, incorrect}.
+- Answer validation Once the summary response ai,k j of prompt pj is obtained, the correctness score C is compared against the ground truth answer Tj computed as follows: ( correct if ai,k i,k j = Tj C(aj ) incorrect if ai,k j ̸= Tj Note that the range of ai,k j can contain more elements than the range of the ground truth Tj , as many binary question datasets provide only a ‘yes’ or a ‘no’.
+- Furthermore, the creation of an extra step to provide an explicit semantic interpretation of the question introduces a latency overhead, as the ensemble members would need to wait for the interpretation to be generated.
+- In IEEE/CVF International Conference on Computer Vision, ICCV 2023 - Workshops, Paris, France, October 2-6, 2023, pages 4408–4418.
+- In Augmented Cognition - 18th International Conference, AC 2024, Held as Part of the 26th HCI International Conference, HCII Proceedings, Part II, volume 14695 of Lecture Notes in Computer Science, pages 72–87.
+- Engineers may be interested in designing rain gauges that are more efficient or cost-effective.
+- Therefore, the question could be asking whether the size of a rain gauge affects its performance or cost-effectiveness.
+- The most relevant facts to answer this interpretation are that the size of a rain gauge can affect its cost, ease of installation, and maintenance.
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- We sampled 30 questions with a uniformly distributed probability across the open domain datasets, see Table 3 and Table 4 show these questions and the ground truth answers.
+- The datasets used in this study are: • boolq: All 3270 questions of the BoolQ validation dataset (Clark et al., 2019).
+- • strategyqa: All 2290 questions from the StrategyQA train dataset (Geva et al., 2021) and • pubmedqa: A total of 445 questions from a %50 split of the PQA-L yes/no questions in the PubMedQA dataset (Jin et al., 2019).

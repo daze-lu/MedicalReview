@@ -1,0 +1,256 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Yiqun Zhang1,2♣‡ Hao Li2,3♣‡ Chenxu Wang2,4‡ Linyao Chen2,5‡
+Qiaosheng Zhang2 Peng Ye2 Shi Feng1† Daling Wang1 Zhen Wang3
+Xinrun Wang6 Jia Xu2 Lei Bai2 Wanli Ouyang2 Shuyue Hu2†
+1
+Northeastern University 2 Shanghai Artificial Intelligence Laboratory
+3
+Northwestern Polytechnical University 4 Beijing Institute of Technology
+5
+The University of Tokyo 6 Singapore Management University
+yiqunzhang@stumail.neu.edu.cn li.hao@mail.nwpu.edu.cn
+fengshi@cse.neu.edu.cn hushuyue@pjlab.org.cn
+
+Abstract
+Proprietary giants are increasingly dominating the race for ever-larger language
+models. Can open-source, smaller models remain competitive across a broad range
+of tasks? In this paper, we present the Avengers—a simple recipe that leverages
+the collective intelligence of these smaller models. The Avengers builds upon
+four lightweight operations: (i) embedding: encode queries using a text embedding model; (ii) clustering: group queries based on their semantic similarity; (iii)
+scoring: scores each model’s performance within each cluster; and (iv) voting:
+improve outputs via repeated sampling and voting. At inference time, each query
+is embedded and assigned to its nearest cluster. The top-performing model(s)
+within that cluster are selected to generate the response with repeated sampling.
+Remarkably, with 10 open-source models (∼7B parameters each), the Avengers
+surpasses GPT-4o, 4.1, and 4.5 in average performance across 15 diverse
+datasets spanning mathematics, coding, logical reasoning, general knowledge,
+and affective tasks. In particular, it surpasses GPT-4.1 on mathematics tasks
+by 18.21% and on code tasks by 7.46%. Furthermore, the Avengers delivers
+superior out-of-distribution generalization, and remains robust across various embedding models, clustering algorithms, ensemble strategies, and values of its sole
+parameter—the number of clusters. We have open-sourced the code on GitHub:
+https://github.com/ZhangYiqun018/Avengers
+100
+
+GPT-4o
+GPT-4.5-Preview
+GPT-4.1
+
+92.2
+
+84.9
+
+85.4
+
+Avengers (ours)
+
+80
+
+Performance (%)
+
+arXiv:2505.19797v3 [cs.CL] 18 Jun 2025
+
+The Avengers: A Simple Recipe for Uniting Smaller
+Language Models to Challenge Proprietary Giants
+
+65.7
+
+61.7
+
+60
+
+50.0 52.1
+
+31.7
+
+68.2 69.2
+
+65.1 66.2
+57.7 57.4
+
+45.0
+
+40
+
+69.5
+
+56.0
+
+59.8 59.9
+
+56.3
+
+52.9
+
+48.5
+
+59.6
+
+70.5
+
+60.2
+
+47.8
+
+35.7
+
+20
+10.0
+
+0
+
+AIME (24 & 25)
+
+LiveMathBench
+
+HumanEval
+
+KORBench
+
+MMLUPro
+
+MELD
+
+Ave. (15 benchmarks)
+
+Figure 1: Comparison of proprietary models with our method (the Avengers) across six representative
+benchmarks. Full results on all 15 benchmarks are reported in Table 2.
+†
+
+Corresponding author.
+Equal contribution.
+‡
+Work done during the author’s internship at Shanghai Artificial Intelligence Laboratory.
+
+♣
+
+Preprint. Under review.
+
+The Avengers: embedding, clustering, scoring and voting is all we need.
+Cluster
+
+Validation Set
+Query1
+Query2
+
+Test Set
+
+✗ ✓✓ ✗
+
+Test Query
+
+single model?
+
+multi-model?
+
+M
+
+sampling M1
+
+A
+
+voting
+
+Mm
+
+[0.6,0.8,1, ..., 0.7]
+
+Queryn
+
+(i) embedding
+
+Performance
+
+C1 C2 C3
+
+(ii) clustering
+
+Test vector
+
+Ck
+
+(iii) scoring
+
+(i) assigning to closest cluster
+
+Stage I. Offline Calibration
+
+A
+
+(ii) sampling and voting
+
+Stage II. Online Inference
+
+Figure 2: The Avengers, a simple recipe for collective intelligence of smaller language models.
+
+1
+
+Introduction
+
+The current landscape of language models (LMs) is dominated by few proprietary giants. The race to
+build ever-larger models is far from over; however, it is becoming a closed competi
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Experiments | Experimental Setup | Method | Conclusion | Datasets | Dataset | Limitation
+
+=== BENCHMARK (8 sentences, first 12) ===
+- Notably, ∼50% of queries from the ARC Challenge are routed to fin-R1 (originally developed for financial tasks), and ∼40% of queries from MedQA are routed to LLaMA-3.1-8BUltraMedical (developed by a small group of university students).
+- 4 Experiments 4.1 Experimental Setup Datasets We primarily consider 15 datasets covering five categories: Mathematics (AIME, Math500 [38], and LiveMathBench [39]), Code (MBPP [40] and HumanEval [41]), Logic (KORBench [42], Knights and Knaves [43], and BBH [44]), Knowledge (ARC Challenge [45], 5 MMLUPro [46], GPQA [47], FinQA [48], and MedQA [49]), and Affective (EmoryNLP [50] and MELD [51]).
+- However, GPT-4.1 retains its advantage on specialized knowledge-intensive tasks (e.g., GPQA, MedQA) due to its larger parameter size and broader knowledge base.
+- Nevertheless, the Avengers exceeds the max expert by 6.89% on MMLUPro (61.94 to 66.21), nearly matching GPT-4.1, underscoring the complementary potential of smaller models.
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- ARCC ARC Challenge—1172 multiple-choice grade-school science questions that simple retrieval baselines miss; assesses open-domain reasoning with a 14 M-sentence supporting corpus MMLUPro MMLU-Pro extends MMLU with 1000 harder questions across 14 disciplines plus chainof-thought annotations, offering a more robust university-level multi-task understanding benchmark.
+- MedQA Medical QA benchmark built from USMLE and other board exams; 1273 English multiplechoice questions (plus Chinese variants) spanning basic science, diagnosis and treatment.
+- For instance, Fin-R1—originally developed for financial-domain tasks—is heavily utilized in the ARC Challenge (∼50% of queries), while LLaMA-3.1-8B-UltraMedical, developed by a small academic team, is notably selected for approximately 40% of queries in the MedQA dataset.
+
+=== BASELINE (37 sentences, first 12) ===
+- Cluster Validation Set Query1 Query2 Test Set ✗ ✓✓ ✗ Test Query single model?
+- Moreover, it also necessitates effective matching—routing each query 3 Mixture-based methods often demonstrate greater performance gains over single models, compared to router-based approaches.
+- Once the top-n model(s) is selected, the Avengers generates responses using repeated sampling, followed by majority voting to determine the final output.
+- That is, when n = 1, it adopts the Self-Consistency (SC) [37].
+- During inference, we adopt the Self-Consistency (SC) strategy by default, setting the number of sampling rounds to 10.
+- Baselines We select baseline methods from two distinct technical directions (mixture- and routerbased) to comprehensively evaluate the effectiveness of the Avengers.
+- Specifically, we consider the following baseline methods: • Random Router: Randomly selects one model from candidate set S for each query.
+- The methodological differences between these baseline methods and the Avengers are summarized in Table 1.
+- Enhancement to the Baselines Notably, to better align the baseline methods with our experimental scenarios and facilitate comprehensive comparisons, we introduce targeted enhancements for certain baselines.
+- All baseline methods utilize the same set of 10 models automatically selected by the Avengers framework.
+- Additionally, all SLMs and router-based results reported in Table 2 and 3 incorporate the same Self-Consistency (SC) strategy used by the Avengers, with 10 samples per query, ensuring fairness and robustness across comparisons.
+- Note that all the aforementioned enhancements are not part of the original designs of the baseline methods.
+
+=== ARCHITECTURE (37 sentences, first 12) ===
+- How should we orchestrate this subset of models to maximize their collective performance?
+- For a notable example, for each incoming query, should we rely on a router-based approach [7–10] that selects the most capable model, or should we adopt a mixture-based strategy (e.g., Mixture-of-Agents [11–14]) where multiple models respond in parallel and their outputs are aggregated into a final answer?
+- Additional experiments demonstrate that the Avengers is compatible with a variety of embedding models, clustering algorithms, and ensemble strategies for aggregating outputs from selected models.
+- It maintains robust performance across different clustering methods (K-Means [15, 16], Hierarchical Clustering [17], GMM [18], Spectral Clustering [19] and BIRCH [20]).
+- Due to space constraints, we focus our discussion on this line of research and defer coverage of the other two paradigms to the Appendix.
+- • Mixture of Agents (MoA) [11]: A hierarchical mixture approach where multiple layers of LLMs iteratively refine or aggregate candidate answers, culminating in a final aggregation step.
+- Candidate models are selected based on query-derived skill keywords, and their outputs are aggregated via a single-layer MoA.
+- bge-m3 text-3-small† gte-q2-1.5B text-3-large† gte-q2-7B 0.56/1 024 -/1 536 1.5/1 536 -/3 072 7/3 584 70.28 70.42 70.48 70.70 70.54 K-Means Hierarchial Clustering GMM Spectral Clustering BIRCH 70.54 70.71 70.58 70.61 70.04 Direct (CoT) Aggregation Model-Switch Self-Consistency 59.19 56.73 66.42 66.98 and gte-qwen2-7B-instruct (gte-q2-7B) [59].
+- To assess this influence, we conduct experiments using five classical clustering algorithms: K-Means [15, 16], Hierarchical Clustering [17], Gaussian Mixture Models (GMM) [18], Spectral Clustering [19] and BIRCH [20].
+- Ensemble Strategy To analyze ensemble strategies within the Avengers, we compare Direct (CoT), Aggregation, Model-Switch, and Self-Consistency.
+- Building community–centered ai collaborations.
+- URL https://ssir.org/ articles/entry/community-centered-ai-collaborations.
+
+=== ABLATION (6 sentences, first 12) ===
+- Furthermore, its performance can be further enhanced by employing stronger embedding models and ensemble strategies that explicitly leverage multiple models, such as the multi-model variant [21] of the repeated-samplingand-voting approach.
+- Specifically, for the Mixture-based method MoA, we additionally evaluate an oracle variant—MoA (Oracle)—in which we manually select the top-3 performing models per task instead of using all 10 models.
+- 4.3 The Key Elements that Make the Avengers Work To understand why the Avengers is both simple and effective, we conduct targeted ablations on four design choices—embedding model, clustering method, model selection, and ensemble strategy—while keeping all other components fixed.
+- Table 6: Ablation on the Avengers ensemble strategies (excluding code tasks).
+- MedQA Medical QA benchmark built from USMLE and other board exams; 1273 English multiplechoice questions (plus Chinese variants) spanning basic science, diagnosis and treatment.
+- Table 10: Ablation on the Avengers ensemble strategies.
+
+=== COST (20 sentences, first 12) ===
+- At inference time, each query is embedded and assigned to its nearest cluster.
+- At inference time, for each query in the test set, the Avengers computes its embedding and assigns it to the nearest cluster.
+- In parallel with the above performance-oriented research, a few recent studies have also explored routing strategies that account for the trade-off between performance and computational cost.
+- GraphRouter [31] constructs a heterogeneous graph comprising task, query, and LLM nodes, and predicts the performance-cost score via an edge prediction mechanism.
+- One such strategy routes each query to an LLM based on the average cost-penalized performance of the query’s k nearest neighbors.
+- Similarly, [36] introduces a cluster-based approach that groups queries using a large unlabeled dataset with K-means; each query is assigned to a cluster, and an LLM is selected based on cost-adjusted per-cluster error scores computed from another labeled dataset.
+- Second, while training-free routing (e.g., K-NN or K-means routing) has been explored in costperformance tradeoff settings, they typically operate on model pools with large size disparities (often including models far larger than those used in our work), yet still fail to demonstrate competitive performance.
+- These profiles inform routing decisions at the inference time.
+- Online Inference At the inference time, the Avengers no longer performs clustering or profiling.
+- For each query in the test set Dtest , the Avengers first computes its embedding using the same text embedding model used during offline calibration.
+- Given a predefined deployment budget of |M| models and a larger candidate pool M′ , the Avengers enables automatic model selection from M′ .
+- During the offline calibration stage, for each candidate model m′ ∈ M′ , the Avengers computes the P c cluster-wise capability profile and calculates an overall score across clusters: s(m′ ) = c∈C 1/rm ′, c ′ where rm′ denotes the rank of model m within cluster c, determined by its cluster-wise performance.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- Additionally, all SLMs and router-based results reported in Table 2 and 3 incorporate the same Self-Consistency (SC) strategy used by the Avengers, with 10 samples per query, ensuring fairness and robustness across comparisons.

@@ -1,0 +1,128 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint
+
+D ON ’ T T HROW AWAY YOUR P RETRAINED M ODEL
+Shangbin Feng1 Wenhao Yu2 Yike Wang1 Hongming Zhang2 Yulia Tsvetkov1 Dong Yu2
+University of Washington 2 Tencent AI Seattle Lab
+shangbin@cs.washington.edu
+1
+
+arXiv:2510.09913v1 [cs.CL] 10 Oct 2025
+
+A BSTRACT
+Alignment training has tradeoffs: it helps language models (LMs) gain in reasoning and instruction following but might lose out on skills such as creativity
+and calibration, where unaligned base models are better at. We aim to make the
+best of both worlds through model collaboration, where different models in the
+training pipeline collaborate and complement each other. Since LM responses
+feature interleaving skills that favor different models, we propose S WITCH G EN ERATION, where pretrained and aligned model versions take turns to “speak” in
+a response sequence. Specifically, we train a switcher LM by learning from outcomes of choosing different models to generate the next segment across diverse
+queries and contexts. At inference time, the switcher LM guides different model
+checkpoints to dynamically generate the next segment where their strengths are
+most needed. Extensive experiments with 8 model collaboration baselines and
+18 datasets show that 1) model collaboration consistently outperforms individual
+models on 16 out of 18 tasks, and 2) S WITCH G ENERATION further outperforms
+baselines by 12.9% on average. Further analysis reveals that S WITCH G ENERA TION discovers compositional skills to solve problems where individual models
+struggle and generalizes to unseen models and tasks, reusing and repurposing byproducts in expensive model training pipelines that are otherwise discarded.1
+
+1
+
+I NTRODUCTION
+
+Alignment/RL has become an integral part in
+language model (LM) training, improving models on skills such as reasoning and The
+instruction
+following (Ouyang et al., 2022; Guo et al.,
+2025). However, it is not a Pareto-optimal
+strategy (Lin et al., 2024): aligned models have
+tradeoffs on skills such as creativity (West &
+Potts, 2025), calibration (Tian et al., 2023), and
+generation diversity (Yue et al., 2025; Yang &
+Holtzman, 2025), where unaligned base models are better at. How to make the best of both
+worlds is essential for handling complex tasks
+that require compositional skills and developing AI systems that are flexible and adaptable
+to diverse user needs and contexts.
+
+Instruction: In which film was actor Glenn Strange
+unaware he was being called to play Frankenstein's
+monster until he reported to the make-up room?
+Response: The actor Glenn Strange was known
+for playing the Frankenstein’s monster in several
+films, but you are asking for a specific film when it
+is documented that he was unaware he was to
+play the role until arriving at the make-up room.
+Glenn Strange also played the role of the monster
+in several Universal Pictures’ Frankenstein
+sequels, including “Son of Frankenstein” and the
+original “Frankenstein.” Therefore, it is not known
+if Glenn Strange was unaware he was to play the
+Frankenstein’s monster until he reported to the
+make-up room. However, he may havebeen
+unaware that he was to play the role in the
+“House of Frankenstein” film, because he was
+credited as “The Monster” in these films and was
+not specifically credited as Glenn Strange. The
+answer is House of Frankenstein.
+
+Instruction
+Following
+
+Recalling
+Knowledge
+
+Reasoning
+Summarization
+
+To this end, we resort to model collaboration (Feng et al., 2025a), where diverse model Figure 1: Model respons
+
+=== SECTION HEADINGS ===
+Data and Evaluation | Ablation study We conduct ablation study on two key design choices | Results in Figure 3 demonstrate that distillation | approach. arXiv preprint arXiv:1907.11692, 2019. | experiment logs upon acceptance. | Dataset Details We employ 18+6 diverse | Dataset
+
+=== BENCHMARK (3 sentences, first 12) ===
+- • Datasets where the effect of base models is unclear: general QA (MMLU-pro (Wang et al., 2024), AGIEval (Zhong et al., 2024), and PopQA (Mallen et al., 2023)) and scientific literature (ScienceMeter (Wang et al., 2025a)).
+- (Ding et al., 2024), ARC-challenge (Clark et al., 2018), and MedQA (Jin et al., 2021)).
+- Mmlu-pro: A more robust and challenging multitask language understanding benchmark.
+
+=== BASELINE (17 sentences, first 12) ===
+- Extensive experiments with 8 model collaboration baselines and 18 datasets show that 1) model collaboration consistently outperforms individual models on 16 out of 18 tasks, and 2) S WITCH G ENERATION further outperforms baselines by 12.9% on average.
+- Extensive experiments with 8 model collaboration baselines (spanning API, text, logit, and weightlevel collaboration) and 18 datasets (e.g.
+- • S WITCH G ENERATION presents a strong paradigm for collaborative inference: S WITCH G EN ERATION outperforms all baselines on 13 datasets with an average improvement of 12.9%.
+- • Further analysis reveals that S WITCH G ENERATION generalizes to unseen tasks and model settings, helps solve problems impossible for any of the models when used individually, identifies high-quality switching patterns, and texts generated through S WITCH G ENERATION can be distilled back into a single model for efficiency.
+- These baselines cover a wide range of model collaboration protocols across diverse levels of information exchange.
+- S WITCH G ENERATION achieves the best performance on 13 tasks with a 12.9% relative improvement over baselines on average.
+- Model collaboration among pretrained, finetuned, and aligned language models, baselines or ours, outperforms using these models individually on 16 of 18 tasks with 31.0% relative improvement on average.
+- S WITCH G ENERATION outperforms all individual models and model collaboration baselines on 13 datasets, with an average relative improvement of 12.9%.
+- In descending order, routing-based, weight-based, text-based, and logit-based baselines achieve 31.15, 29.91, 26.32, and 18.97 points on average, indicating that routing-based methods are best suited for the collaboration of aligned and unaligned models, since different tasks require different skills that favor varying models.
+- Distillation back into a single model At inference time, S WITCH G ENERATION loads and generates texts with n+1 LMs simultaneously.
+- While this is fast with multiple GPUs and multiprocessing, we propose to reduce inference costs by distilling the switching patterns back into a single model.
+- Generalizing to unseen tasks We Table 4: The trained swicher model generalizes to unseen directly employ the trained switcher tasks, outperforming baselines on most tasks.
+
+=== ARCHITECTURE (61 sentences, first 12) ===
+- We aim to make the best of both worlds through model collaboration, where different models in the training pipeline collaborate and complement each other.
+- Extensive experiments with 8 model collaboration baselines and 18 datasets show that 1) model collaboration consistently outperforms individual models on 16 out of 18 tasks, and 2) S WITCH G ENERATION further outperforms baselines by 12.9% on average.
+- Since model responses thus we introduce model-guided collaborative inare not monolithic and feature a wide variety of ference to optimally use models with diverse skills skills favoring different models (Figure 1), we for different segments of response generation.
+- Extensive experiments with 8 model collaboration baselines (spanning API, text, logit, and weightlevel collaboration) and 18 datasets (e.g.
+- QA, reasoning, instruction following) demonstrate that: • Don’t throw away your pretrained model: model collaboration approaches outperform all individual models on 16 out of 18 datasets (close second on the other two).
+- • S WITCH G ENERATION presents a strong paradigm for collaborative inference: S WITCH G EN ERATION outperforms all baselines on 13 datasets with an average improvement of 12.9%.
+- 2 M ETHODOLOGY We propose S WITCH G ENERATION, a collaborative inference algorithm where diverse model checkpoints in the training pipeline are dynamically selected to generate successive segments of the response.
+- This brings novel ways of combining model strengths, finer-grained control over model collaboration, and improved adaptability to diverse user requests.
+- 3 Preprint Using the switcher At inference time, the trained switcher f guides switching patterns among diverse model checkpoints for collaborative generation.
+- To sum up, S WITCH G ENERATION employs diverse model checkpoints in the training pipeline to collaboratively generate, complement each other, and advance compositional intelligence.
+- These baselines cover a wide range of model collaboration protocols across diverse levels of information exchange.
+- 4 Preprint Table 1: Performance of individual models and model collaboration methods.
+
+=== ABLATION (1 sentences, first 12) ===
+- In addition to improving on cat-1 tasks, S WITCH G ENERATION also gains 6.58 points on average across cat-2 and cat-3 tasks, where it was originally uncertain whether Table 2: Ablation study of generation patch size and switching strategy.
+
+=== COST (23 sentences, first 12) ===
+- At inference time, the switcher LM guides different model checkpoints to dynamically generate the next segment where their strengths are most needed.
+- (Down) At inference time, multiple models are guided by the trained switcher LM to generate text segments as part of a response when their skills and strengths are most needed.
+- The answer is model We provide the switcher f with candidate-marked trace t using special token delimiters (〈model i begins/ends〉), aiming to decipher what is needed next and who might be helpful by learning from the model-attributed generation history.
+- 3 Preprint Using the switcher At inference time, the trained switcher f guides switching patterns among diverse model checkpoints for collaborative generation.
+- While existing works might change models at every token (Shen et al., 2024; Fei et al., 2024), we propose to call the switcher per patch (a fixed set of tokens) as it: 1) scales betters (Pagnoni et al., 2024), 2) preserves the continuity of thought for models instead of being interrupted at every token, and 3) incurs much fewer times and thus much less cost of calling the switching strategy f .
+-  At first, given the query q and no trace, we select model c(1) = top-p f (q, ∅, C) , generate a patch of tokens c(1) (q), and append to trace t(1) = c(1) (q).
+- We continue until the generation ends or the maximum amount of tokens is reached.
+- At inference time, all methods generate 512 new tokens at max by default; for S WITCH G ENERATION, we use the aligned model in the first and last patch, employ a patch size of 50 tokens, and top-p sampling p = 0.7 by default.
+- Distillation reefit from different switching granu- covers 58% of the collaboration gains with only one fourth larity: by employing more frequent of the inference cost.
+- Distillation back into a single model At inference time, S WITCH G ENERATION loads and generates texts with n+1 LMs simultaneously.
+- While this is fast with multiple GPUs and multiprocessing, we propose to reduce inference costs by distilling the switching patterns back into a single model.
+- Results in Figure 3 demonstrate that distillation successfully helps the aligned model pick up the submerged skills, recovering 57.5% of the gains of S WITCH G ENERATION with only one fourth of the inference cost (one model only vs.

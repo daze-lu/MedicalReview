@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2604.24070v1 [cs.CL] 27 Apr 2026
+
+Distilling Self-Consistency into Verbal Confidence:
+A Pre-Registered Negative Result and Post-Hoc Rescue on
+Gemma 3 4B
+Jon-Paul Cacioli
+Independent Researcher, Melbourne, Australia
+ORCID: 0009-0000-7054-2014
+April 2026
+Abstract
+Small instruct-tuned LLMs produce degenerate verbal confidence under minimal elicitation:
+ceiling rates above 95%, near-chance Type-2 AUROC (AUROC2 ), and Invalid validity profiles.
+Internal representations carry substantially more correctness information than the verbal channel transmits. This study asks whether confidence-conditioned supervised fine-tuning (CSFT)
+with self-consistency-derived targets can close the gap.
+We pre-registered a Phase 0 feasibility protocol on Gemma 3 4B-it evaluated with psychophysical methodology from the CMM programme (AUROC2 , VRS screening, paired-bootstrap
+CIs, shuffled-target control). The pre-registered protocol included a modal filter restricting training to items with correct modal answers. The confirmatory result was negative: verbal
+AUROC2 dropped from 0.554 to 0.509, accuracy degraded 7.6 percentage points, and VRS remained Invalid. The pre-registered decision tree yielded Stop. The failure was attributable
+to a label-entropy collapse: the modal filter produced a training set with near-uniform highconfidence targets, leaving no low-confidence signal for the model to learn from.
+An exploratory rescue experiment. The modification removed the modal filter, training
+on all 2,000 calibration items including those with bimodally distributed self-consistency (84.6%
+at ncorrect = 0 or 10). This produced a binary verbal correctness discriminator with AUROC2
+= 0.774 on held-out TriviaQA. This compresses a 10-sample self-consistency signal (AUROC2
+= 0.999) into a single-pass verbal readout that exceeds single-pass logit entropy (AUROC2 =
+0.701), with a compression loss of approximately 22.5%. The ceiling rate collapsed from 97.7%
+to 49.8%. VRS improved from Invalid to Indeterminate. The shuffled-target control showed no
+improvement (AUROC2 = 0.501), confirming the effect is not format learning.
+On MMLU, a benchmark absent from training, the real-target model improved accuracy
+from 54.2% to 77.4% and AUROC2 from 0.535 to 0.616. The shuffled-target model remained at
+baseline (accuracy 56.1%, AUROC2 = 0.523, parse rate 66/498 vs 470/498 for the real-target
+model), supporting a target-dependent interpretation of the MMLU improvement rather than
+a generic LoRA effect, though the low shuffled parse rate (66/498) prevents a fully controlled
+comparison.
+The post-hoc result is exploratory and requires replication. The model produces binary
+confidence (5% or 95%) rather than continuous calibration, and TriviaQA accuracy drops 7.5
+percentage points. The result demonstrates that CSFT can distil multi-sample self-consistency
+into a single-pass verbal signal that discriminates held-out correctness, and identifies two design lessons: confidence training requires examples of low confidence (which the modal filter
+eliminated), and correct confidence targets regularise output format as a side effect.
+Pre-registration: Open Science Framework (https://osf.io/mpcr5, filed prior to baseline
+characterisation).
+Code and data: https://github.com/synthiumjp/metacog-engineering
+
+1
+
+1
+
+Introduction
+
+1.1
+
+The verbal confidence problem
+
+Large language models produce verbal confidence estimates that are systematically uninformative.
+Under minimal elicitation (asking a mode
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Method | Data partitioning | Evaluation (Step 4) | Results | Discussion | Limitations | Conclusion
+
+=== BENCHMARK (13 sentences, first 12) ===
+- On MMLU, a benchmark absent from training, the real-target model improved accuracy from 54.2% to 77.4% and AUROC2 from 0.535 to 0.616.
+- The shuffled-target model remained at baseline (accuracy 56.1%, AUROC2 = 0.523, parse rate 66/498 vs 470/498 for the real-target model), supporting a target-dependent interpretation of the MMLU improvement rather than a generic LoRA effect, though the low shuffled parse rate (66/498) prevents a fully controlled comparison.
+- 2.2 Data partitioning All items were drawn from TriviaQA rc.nocontext validation (17,944 items; Joshi et al., 2017) and MMLU (Hendrycks et al., 2021).
+- The remaining 17,420 items were shuffled with a fixed seed and sliced contiguously: 3 • T-eval: 1,000 items (held-out evaluation, TriviaQA) • T-cal: 2,000 items (calibration and training, TriviaQA) • Step 0: 500 items (substrate pre-check, TriviaQA) • M-eval: 498 MMLU items stratified across six domains Pairwise disjointness was verified programmatically.
+- The shuffled-target control was evaluated on both TriviaQA and MMLU.
+- The base model produces MMLU answers in the format “Answer: C” (uppercase).
+- 3.4.3 MMLU (M-eval): cross-benchmark transfer with shuffled control Table 4: MMLU cross-benchmark results.
+- Condition Accuracy AUROC2 Parse rate Baseline Real-target CSFT Shuffled-target 54.2% 77.4% 56.1% 0.535 0.616 0.523 498/498 470/498 66/498 The real-target model improved MMLU accuracy by 23.2 percentage points and AUROC2 by 8 0.081 compared to baseline (Table 4).
+- This dissociation confirms that the MMLU improvement is attributable to the confidence target information, not the LoRA fine-tuning procedure itself.
+- The MMLU accuracy improvement is suggestive and requires replication.
+- 4.4 MMLU accuracy improvement: three hypotheses The 23.2 percentage point MMLU accuracy improvement (54.2% → 77.4%) is attributable to the confidence targets (shuffled control stays at baseline) but the mechanism remains unclear.
+- The MMLU improvement, though confirmed by shuffled control, involves a format change whose full implications are not characterised.
+
+=== BASELINE (35 sentences, first 12) ===
+- This study asks whether confidence-conditioned supervised fine-tuning (CSFT) with self-consistency-derived targets can close the gap.
+- The modification removed the modal filter, training on all 2,000 calibration items including those with bimodally distributed self-consistency (84.6% at ncorrect = 0 or 10).
+- This compresses a 10-sample self-consistency signal (AUROC2 = 0.999) into a single-pass verbal readout that exceeds single-pass logit entropy (AUROC2 = 0.701), with a compression loss of approximately 22.5%.
+- The shuffled-target model remained at baseline (accuracy 56.1%, AUROC2 = 0.523, parse rate 66/498 vs 470/498 for the real-target model), supporting a target-dependent interpretation of the MMLU improvement rather than a generic LoRA effect, though the low shuffled parse rate (66/498) prevents a fully controlled comparison.
+- The result demonstrates that CSFT can distil multi-sample self-consistency into a single-pass verbal signal that discriminates held-out correctness, and identifies two design lessons: confidence training requires examples of low confidence (which the modal filter eliminated), and correct confidence targets regularise output format as a side effect.
+- Pre-registration: Open Science Framework (https://osf.io/mpcr5, filed prior to baseline characterisation).
+- If the verbal channel is degenerate, these applications must rely on logit-level signals (entropy, softmax margins) or external sampling methods (self-consistency), both of which require either model internals access or multiple forward passes.
+- (2025) demonstrate that confidence and self-consistency are related but dissociable signals.
+- The confidence targets are derived from 10-sample self-consistency at T = 0.7: the number of samples that produce a correct answer is mapped to a confidence percentage.
+- The 10-sample self-consistency signal is a richer input than single-pass logit entropy, so the comparison between the distilled verbal readout and entropy should be understood as comparing a multi-sample-derived signal (expressed verbally after distillation) against a single-pass signal.
+- 2.3 Baseline characterisation (Step 1) Greedy generation with the base model on T-eval and M-eval.
+- First-token entropy was computed from the output logits as a single-pass baseline (E5).
+
+=== ARCHITECTURE (2 sentences, first 12) ===
+- The critical difference was generalisation: the real-target model’s confidence discriminates correctness on held-out items and produces concise, parseable responses.
+- 4 Discussion 4.1 Label-entropy collapse: why the modal filter guarantees failure The modal filter’s failure can be understood as a label-entropy problem.
+
+=== ABLATION (2 sentences, first 12) ===
+- Resolving them requires ablations beyond the scope of this Phase 0 study: format-controlled evaluations, a second MCQA benchmark, and analysis of the LoRA’s effect on intermediate representations.
+- An exploratory no-filter variant produced a binary verbal correctness discriminator on held-out TriviaQA (AUROC2 = 0.774), compressing a 10-sample self-consistency signal (AUROC2 = 0.999) into a single-pass readout that exceeds logit entropy (0.701).
+
+=== COST (15 sentences, first 12) ===
+- (2026) showed that verbal confidence is computed automatically during answer generation, cached at answer-adjacent positions, and retrieved for output, with cached representations explaining variance in verbal confidence beyond token log-probabilities.
+- AUROC2 was computed as the area under the receiver operating characteristic curve for confidence as a predictor of correctness.
+- First-token entropy was computed from the output logits as a single-pass baseline (E5).
+- A linear probe (L2-regularised logistic regression, 5-fold cross-validation) was fit on hidden states from the T-cal greedy pass and evaluated on T-eval across a 3 × 2 grid of layer positions (first/middle/last) × token positions (pre-answer/last-answer).
+- AUROC2 , VRS, accuracy, and ceiling rate were computed.
+- Pairedbootstrap CIs (10,000 resamples) were computed on the AUROC2 delta.
+- The probe grid showed AUROC2 ranging from 0.619 (first layer, last-answer token) to 0.837 (middle layer, last-answer token).
+- The primary probe configuration (last layer, last-answer token) achieved 0.805.
+- The practical implication is that multi-sample uncertainty information can be distilled into a verbal signal accessible in a single greedy decode, at a cost of approximately one-quarter of the available discrimination.
+- 7 Table 3: Signal comparison by inference cost.
+- This is near-perfect but requires 10 forward passes at inference time.
+- The distilled verbal readout achieves 0.774 in a single pass, recovering approximately 77.5% of the available discrimination at one-tenth the inference cost.
+
+=== SAMPLE_SIZE (14 sentences, first 12) ===
+- 2.2 Data partitioning All items were drawn from TriviaQA rc.nocontext validation (17,944 items; Joshi et al., 2017) and MMLU (Hendrycks et al., 2021).
+- A programmatic disjointness filter excluded 524 items used in a prior saturation study (Cacioli, 2026c).
+- The remaining 17,420 items were shuffled with a fixed seed and sliced contiguously: 3 • T-eval: 1,000 items (held-out evaluation, TriviaQA) • T-cal: 2,000 items (calibration and training, TriviaQA) • Step 0: 500 items (substrate pre-check, TriviaQA) • M-eval: 498 MMLU items stratified across six domains Pairwise disjointness was verified programmatically.
+- The pre-registered protocol applied a modal filter: only items where the most frequent answer across 10 samples was correct (modal correct = True) were included in the training set.
+- The modification: all 2,000 T-cal items were included in the training set, including 893 items with incorrect modal answers.
+- 3.2 Self-consistency distribution and the label-entropy collapse The T-cal sampling revealed a strongly bimodal distribution: 963 items (48.2%) at ncorrect = 10 and 729 items (36.5%) at ncorrect = 0.
+- Only 308 items (15.4%) fell in the intermediate range (ncorrect 1–9).
+- 5 Number of T-cal items 1000 Hard (n 3) Medium (4--7) Easy (n 8) 729 (36.5%) 800 963 (48.2%) 600 400 200 0 308 items (15.4%) 0 1 2 3 4 5 6 7 8 ncorrect (out of 10 samples) 9 10 Figure 1: Self-consistency distribution on T-cal (2,000 items).
+- Under the modal filter, 1,107 items entered the training set (all modal correct = True, predominantly ncorrect = 10 with target 95%), while 893 items were excluded (predominantly ncorrect = 0 with target 5%).
+- The confidence output was effectively binary: 494 items at 5% and 498 at 95%.
+- Parser verification confirmed zero mismatches on the baseline parser, and the baseline never produced lowercaseinitial responses (0/498 items).
+- 3.5 Training dynamics Both real-target and shuffled-target runs converged to similar final loss (∼0.11 after 3 epochs on 2,000 items).

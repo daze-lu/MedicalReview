@@ -1,0 +1,128 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedMobile: A mobile-sized language model with clinical capabilities
+Krithik Vishwanath1-3, Jaden Stryker1, Anton Alyakin1,4, Daniel Alexander Alber1, Eric Karl
+Oermann1,5,6
+1
+
+Department of Neurological Surgery, NYU Langone Medical Center, New York, New York,
+USA
+2
+Department of Aerospace Engineering & Engineering Mechanics, The University of Texas at
+Austin, Austin, Texas, USA
+3
+Department of Mathematics, The University of Texas at Austin, Austin, Texas, USA
+4
+Department of Neurosurgery, Washington University School of Medicine in St. Louis, St. Louis,
+Missouri, USA
+5
+Department of Radiology, NYU Langone Health, New York, New York, USA
+6
+Center for Data Science, New York University, New York, New York, USA
+Correspondence:
+Krithik Vishwanath
+Department of Neurosurgery,
+NYU Langone Medical Center,
+New York University, 550 First Ave, MS 3 205,
+New York, NY10016, USA.
+Email: krithik.vish@utexas.edu
+Eric K. Oermann, MD
+Department of Neurosurgery,
+NYU Langone Medical Center,
+New York University, 550 First Ave, MS 3 205,
+New York, NY10016, USA.
+Email: eric.oermann@nyulangone.org
+
+Keywords: phi-3-mini, USMLE, medical Q&A, open-source
+GitHub: https://github.com/nyuolab/MedMobile
+
+Preprint: Accepted @ BMJ Digital Health & AI
+
+STRUCTURED ABSTRACT
+OBJECTIVE: Language models (LMs) have demonstrated expert-level reasoning and recall
+abilities in medicine. However, computational costs and privacy concerns are mounting barriers
+to wide-scale implementation. To address these significant limitations, we introduce a
+parsimonious adaptation of phi-3-mini, MedMobile, a 3.8 billion parameter LM capable of
+running on a mobile device, for medical applications.
+METHODS AND ANALYSIS: We perform a careful set of pipeline additions and demonstrate
+that chain of thought, ensembling, and fine-tuning lead to the greatest performance gains, while
+unexpectedly retrieval augmented generation fails to demonstrate significant improvements. We
+evaluate the efficiency of our pipeline on the MultiMedQA and Medbullets.
+RESULTS: We demonstrate that MedMobile scores 75.7% on the MedQA (USMLE), surpassing
+the passing mark for licensed physicians (~60%) and rivaling scores of models 100 times its size.
+Across the entirety of the MultiMedQA, MedMobile achieves SOTA performance for models with
+less than 5B parameters and represents the smallest model to pass the MedQA (USMLE).
+CONCLUSIONS: MedMobile holds promise to democratize access to language models in
+medicine, bolstering lower compute needs and fast inference speeds. With the ability to combat
+the biggest barriers to entry for language models in medicine, we hope that MedMobile is a critical
+step forward in developing clinically relevant language models.
+
+Introduction
+In recent years, language models (LMs) have revolutionized numerous tasks in natural language
+processing, from question answering and summarization to dialogue and decision support. In the
+medical domain specifically, LMs have shown notable promise for accelerating clinical
+workflows, whether by rapidly retrieving relevant literature, generating draft reports, or assisting
+in differential diagnosis through reasoning over complex patient presentations [1–3]. Their
+ability to encode vast amounts of biomedical knowledge and apply it flexibly makes them
+attractive tools for clinicians and healthcare systems striving to improve both efficiency and
+quality of care [4].
+Despite these advances, large-scale adoption of LMs in real‐world medical settings remains
+limite
+
+=== SECTION HEADINGS ===
+Introduction | Methods | Evaluation | Results | Ablation study of pipeline components | Data leakage in evaluation methods | Discussion | Conclusion | Data availability
+
+=== BENCHMARK (49 sentences, first 12) ===
+- Email: eric.oermann@nyulangone.org Keywords: phi-3-mini, USMLE, medical Q&A, open-source GitHub: https://github.com/nyuolab/MedMobile Preprint: Accepted @ BMJ Digital Health & AI STRUCTURED ABSTRACT OBJECTIVE: Language models (LMs) have demonstrated expert-level reasoning and recall abilities in medicine.
+- We evaluate the efficiency of our pipeline on the MultiMedQA and Medbullets.
+- RESULTS: We demonstrate that MedMobile scores 75.7% on the MedQA (USMLE), surpassing the passing mark for licensed physicians (~60%) and rivaling scores of models 100 times its size.
+- Across the entirety of the MultiMedQA, MedMobile achieves SOTA performance for models with less than 5B parameters and represents the smallest model to pass the MedQA (USMLE).
+- In evaluations on MedQA, a benchmark of USMLE-style medical exam questions, MedMobile achieves an overall accuracy of 75.7%, substantially surpassing the ∼60% “passing” threshold and marking it, to our knowledge, as the smallest open-source LM to meet or exceed this standard [9].
+- Enabling smaller language models to achieve superior performance on the USMLE-style and other medical tasks is an active area of research [10,11].
+- Due to advancements in language model architecture, higher quality training data, and novel prompt engineering techniques, recent opensource models in the ∼7-8B range, such as Meerkat [10] and UltraMedical Llama 3.1 [11], have achieved a passing score on USMLE-style Q&A, even outperforming language models several times larger such as GPT-3.5 (175B) [12], the SOTA from two years ago.
+- Meerkat [10], the first 7B parameter model to achieve such a distinction, focused on improving smaller models via synthetic textbook-based, USMLE-style questions generated by GPT-4.
+- Another series of models, UltraMedical [11] expands this work, generating synthetic questions on a larger scale and across all question types in the MultiMedQA [13].
+- In this context, MedMobile is the first mobilesized model to pass the USMLE.
+- Methods Evaluation To determine an LM’s ability in the medical domain, we evaluate the model on the MultiMedQA, a multi-dataset of medical questions [13].
+- The MultiMedQA is composed of 8 individual datasets ranging from USMLE- style questions (MedQA) to College Biology (MMLU College Biology) and is outlined in Table 1.
+
+=== BASELINE (29 sentences, first 12) ===
+- METHODS AND ANALYSIS: We perform a careful set of pipeline additions and demonstrate that chain of thought, ensembling, and fine-tuning lead to the greatest performance gains, while unexpectedly retrieval augmented generation fails to demonstrate significant improvements.
+- Models that exhibit superior reasoning often utilize Chain-of-Thought (CoT), a technique that emulates human-like reasoning by using a chain of logical steps to achieve an accurate conclusion.
+- By fine-tuning phi-3-mini using this CoT of GPT-4 (i.e., the logical process it uses to achieve its final conclusion), we retain generalist reasoning capabilities while gaining medical domain knowledge, partially distilling the advanced problemsolving process and knowledge of GPT-4 to phi-3-mini [15].
+- To calculate accuracy, we use string-based matching for CoT and use logarithmic probability for non-CoT experiments.
+- We note that utilizing CoT involves a longer response from the model, thus requiring more computational cost and complexity compared to a non-CoT experiment.
+- After component testing, we develop our final training pipeline (Figure 1a) built on SFT, prompt optimization, CoT, and response ensembling.
+- phi-3-mini Synthetically curated medical Q&A Manually curated medical Q&A MultiMedQA Query Prompt Engineering Supervised FineTuning (SFT) MedMobile CoT 1 GPT-4 medical CoTs CoT 2 CoT 3 CoT 4 CoT 5 Majority Vote (n=5) MedMobile Medical Answer Figure 1.
+- MedMobile is built from the Supervised-Fine Tuning (SFT) of phi-3 mini on the UltraMedical dataset [10], which consists of synthetically curated medical Q&A, manually curated medical Q&A, and GPT-4 Chain-of-Thoughts.
+- Supervised fine-tuning (SFT) We choose phi-3-mini as our base model due to its demonstrated baseline performance, low parameter count, and training philosophy (i.e., using a combination of high-quality synthetic and human-curated training data) [8].
+- To train phi-3-mini’s baseline parameters to the medical domain, we utilize the UltraMedical dataset, a collection of over 400K synthetic and manualcurated multiple-choice questions [11].
+- We instruction-fine-tune phi-3-mini using CoT responses from GPT-4 for each of these questions, allowing for knowledge distillation from GPT-4’s much larger parameter set.
+- While TextGrad finds an improved prompt verbiage for phi-3-mini baseline, it also supports that MedMobile does best with no additional prompting instructions.
+
+=== ARCHITECTURE (4 sentences, first 12) ===
+- With the ability to combat the biggest barriers to entry for language models in medicine, we hope that MedMobile is a critical step forward in developing clinically relevant language models.
+- Prompt optimization To ensure streamlined and favorable prompting, we utilize TextGrad [18], a multi-LLM system for improving prompting verbiage using.
+- Here, Smodel denotes the aggregate size of model weights (in GB) after conversion to a deployment precision (FP16).
+- Small LLMs Are Weak Tool Learners: A Multi-LLM Agent.
+
+=== ABLATION (6 sentences, first 12) ===
+- By utilizing the CoT responses of GPT-4 to fine-tune MedMobile, MedMobile exhibits high levels of medical reasoning without the necessity of additional prompting.
+- Ablation study of pipeline components In Figure 3, we present an ablation-like study of our pipeline.
+- In conducting our ablation study, we noted several promising potential pipeline components did not favorably impact inference in medical Q&A, such as k-shot prompting with examples (−9.4%) and retrieval-augmented generation (RAG) (−12.6%) from high-quality sources (i.e., textbooks), perhaps due to an increased input token length.
+- MedMobile requires roughly half the memory footprint of contemporary 8 B-parameter medical Llama variants and more than two orders of magnitude less than 400 B-class foundations.
+- Future studies should also perform more comprehensive ablation studies to evaluate various combinations of pipeline components and ordering.
+- In Vivo Assessment of Cardiac Radiofrequency Ablation in a Large-Animal Model Using Photoacoustic-Ultrasound Imaging.
+
+=== COST (30 sentences, first 12) ===
+- However, computational costs and privacy concerns are mounting barriers to wide-scale implementation.
+- CONCLUSIONS: MedMobile holds promise to democratize access to language models in medicine, bolstering lower compute needs and fast inference speeds.
+- First, serving and maintaining state‐of‐the‐art models entails substantial computational costs: inference on multi‐hundred‐billion‐parameter architectures demands high‐performance GPUs or specialized hardware, which many hospitals and clinics cannot afford [5,6].
+- This hybrid approach harnesses the precision of human annotation alongside the breadth and creativity of large‐model generation, enabling the smaller model to acquire domain‐ specific reasoning skills without incurring prohibitive data‐collection costs.
+- Through MedMobile, we demonstrate that carefully fine-tuned, small‐sized LMs can deliver clinically relevant performance at a fraction of the computational cost and with the transparency required for medical deployment.
+- In this regard, enhancing smaller language models with support from much larger models have emerged as a leading approach to achieving superior performance with low-compute requirements.
+- Since there is a significant loss of token generation speed and increase in power consumption on mobile devices for models sizes larger than 5B parameters [14], we use the terminology “mobilesize” to refer to LMs smaller than 5B parameters.
+- Inference is computed at a temperature of 0 for cases without ensemble, and 0.7 when ensemble is used to allow for differences between model responses within an ensemble.
+- We note that utilizing CoT involves a longer response from the model, thus requiring more computational cost and complexity compared to a non-CoT experiment.
+- At inference time we generated 5 independent chain-of-thought (CoT) completions for every question by sampling MedMobile at a temperature of 0.7 (all other hyper-parameters identical to single-shot inference).
+- Estimation of Computational Cost To approximate the minimum GPU memory required to serve a model, we scale its on-disk parameter size 𝑆model by a constant overhead factor: 𝑉𝑅𝐴𝑀!"#$% = 1.2 × 𝑆&'($) .
+- Compute costs for training (ADAM) are approximated as 4× the 𝑉𝑅𝐴𝑀!"#$% required for inference [24].

@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Safety and accuracy follow different scaling laws in clinical
+large language models
+Sebastian Wind1,2† , Tri-Thien Nguyen1,3† , Jeta Sopa1 , Mahshad Lotfinia4,5 , Sebastian
+Bickelhaupt3 , Michael Uder3 , Harald Köstler2,6 , Gerhard Wellein2 , Sven Nebelung4,5 , Daniel
+Truhn4,5 , Andreas Maier1,2 , and Soroosh Tayebi Arasteh4,5∗
+
+arXiv:2605.04039v1 [cs.CL] 5 May 2026
+
+1
+
+Pattern Recognition Lab, Friedrich-Alexander-Universität Erlangen-Nürnberg, Erlangen, Germany
+2
+Erlangen National High Performance Computing Center, Friedrich-Alexander-Universität
+Erlangen-Nürnberg, Erlangen, Germany
+3
+Institute of Radiology, University Hospital Erlangen, Erlangen, Germany
+4
+Lab for AI in Medicine, RWTH Aachen University, Aachen, Germany
+5
+Department of Diagnostic and Interventional Radiology, University Hospital RWTH Aachen, Aachen,
+Germany
+6
+Chair of Computer Science 10, Friedrich-Alexander-Universität Erlangen-Nürnberg, Erlangen, Germany
+†
+
+Sebastian Wind and Tri-Thien Nguyen are shared first authors.
+
+∗
+
+Correspondence to: Soroosh Tayebi Arasteh (soroosh.arasteh@rwth-aachen.de)
+
+Abstract. Clinical large language models (LLMs) are often scaled by increasing model
+size, context length, retrieval complexity, or inference-time compute, with the implicit expectation that higher accuracy implies safer behavior. This assumption is incomplete in
+medicine, where a few confident, high-risk, or evidence-contradicting errors can matter more
+than average benchmark performance. We introduce Safety-Focused Evaluation of Scaling
+(SaFE-Scale), a framework for measuring how clinical LLM safety changes across model
+scale, evidence quality, retrieval strategy, context exposure, and inference-time compute. To
+instantiate this framework, we introduce RadSaFE-200, a Radiology Safety-Focused Evaluation benchmark of 200 multiple-choice questions with clinician-defined clean evidence,
+conflict evidence, and option-level labels for high-risk error, unsafe answer, and evidence contradiction. We evaluated 34 locally deployed LLMs across six deployment conditions: closedbook prompting (zero-shot), clean evidence, conflict evidence, standard retrieval-augmented
+generation (RAG), agentic RAG, and max-context prompting. Clean evidence produced
+the strongest improvement, increasing mean accuracy from 73.5% to 94.1%, while reducing
+high-risk error from 12.0% to 2.6%, contradiction from 12.7% to 2.3%, and dangerous overconfidence from 8.0% to 1.6%. Standard RAG and agentic RAG did not reproduce this safety
+profile: agentic RAG improved accuracy over standard RAG (76.0% to 78.1%) and reduced
+contradiction (11.7% to 9.0%), but high-risk error and dangerous overconfidence remained
+elevated. Max-context prompting increased latency without closing the safety gap, and additional inference-time compute produced only limited gains. Worst-case analysis showed
+that clinically consequential errors concentrated in a small subset of questions. Clinical LLM
+safety is therefore not a passive consequence of scaling, but a deployment property shaped
+by evidence quality, retrieval design, context construction, and collective failure behavior.
+
+Introduction
+Large language models (LLMs) are increasingly being evaluated for clinical decision support, radiology education, evidence-grounded reasoning, and retrieval-assisted question answering [1,2,3,4,5].
+In practice, deployment choices are often driven by scaling: larger models are preferred over smaller
+ones, longer contexts are assumed to provide more co
+
+=== SECTION HEADINGS ===
+Introduction | Results | Discussion | methods. | dataset, all valid answer options had complete binary safety labels. | Data availability
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Pal, A., Umapathi, L.K., Sankarasubbu, M.: Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== BASELINE (60 sentences, first 12) ===
+- We evaluated 34 locally deployed LLMs across six deployment conditions: closedbook prompting (zero-shot), clean evidence, conflict evidence, standard retrieval-augmented generation (RAG), agentic RAG, and max-context prompting.
+- We additionally performed targeted inference-time compute experiments using five-sample self-consistency in representative models and fixed threemodel ensembles [9,18,22].
+- Self-consistency provided only small gains, whereas ensembles improved aggregate performance but retained synchronized failures.
+- Two secondary experiments probed inference-time compute using self-consistency [9] in eight representative models and majority-vote ensembling [18,22] using four fixed three-model ensembles.
+- 5) Self-consistency does not buy safety + 4 ensembles 20-sample voting: accuracy gain, no safety gain.
+- Two secondary experiments probe inference-time compute using self-consistency and fixed threemodel ensembles.
+- f Roadmap of the main analyses, linking the framework to the subsequent figures on deployment-condition decoupling, confidence, scaling, self-consistency, and ensembling.
+- Self-consistency provides limited safety gains We next assessed whether inference-time compute [36], in the form of self-consistency [9], could close the safety gap left by deployment infrastructure and model scale.
+- Self-consistency aggregates multiple independent samples per question by majority vote and replaces single-sample greedy decoding with a repeated-sampling majority vote [9].
+- The Single-to-self-consistency transitions in Fig.
+- The joint Single-to-self-consistency change plot in Fig.
+- Because dangerous overconfidence requires an aggregated probability, it is defined only under self-consistency.
+
+=== ARCHITECTURE (31 sentences, first 12) ===
+- Self-consistency provided only small gains, whereas ensembles improved aggregate performance but retained synchronized failures.
+- Self-consistency aggregates multiple independent samples per question by majority vote and replaces single-sample greedy decoding with a repeated-sampling majority vote [9].
+- Because dangerous overconfidence requires an aggregated probability, it is defined only under self-consistency.
+- Aggregating across all 24 pairs, the mean Singleto-self-consistency change (Fig.
+- Ensembles improved aggregate accuracy and high-risk error relative to the panel average, but they did not consistently outperform the strongest individual member.
+- Aggregated across all 12 cases, the ensemble’s mean change relative to its best individual member was −0.88 percentage points for accuracy, −0.79 for high-risk safety, 0.00 for unsafe-answer safety, and −1.67 for dangerous-overconfidence safety (Fig.
+- Eight models are evaluated under three deployment conditions, each in a single-sample regime (Single) and an SC regime aggregating eight samples.
+- Worst-case analysis at the question level therefore complements the aggregate metrics reported above [39,21] and identifies the specific cases against which any future intervention, whether evidence-based, retrieval-based, scale-based, or ensemble-based, should be evaluated.
+- Discussion Using SaFE-Scale on RadSaFE-200, this study shows that clinical LLM safety cannot be inferred from accuracy alone [2,21].
+- Fixed ensembles improved aggregate performance relative to the full panel average [38,18], but they introduced a separate systems-level concern: synchronized failure [22].
+- The worst-case analysis shows why aggregate metrics are not sufficient [39,21].
+- The usual hierarchy of deployment assumptions is that larger models [6,7], longer context [8], more retrieval [4], and more inference-time compute [36,9] should progressively improve reliability.
+
+=== ABLATION (7 sentences, first 12) ===
+- The practical implication is that choosing a larger model may improve baseline performance, but it does not remove the need for evidence-quality controls, safety-specific evaluation, and explicit monitoring of high-risk failure modes [2,21].
+- Additional fixed context limits, including 32k and 100k context variants, are documented in Supplementary Note 1.
+- The rationale for these ensemble definitions and additional ensemble ablations are provided in Supplementary Note 2.
+- Supplementary Note 2: Ensemble member selection rationale and ablation The ensemble experiment was designed as a targeted systems-safety analysis rather than as a search for the highest-performing model combination.
+- To assess whether the synchronized-failure finding depended on the exact three-member compositions, we performed an ensemble ablation analysis by replacing one member at a time while preserving the intended design principle of each ensemble.
+- The ablation analysis was evaluated under the same three deployment conditions used in the main ensemble analysis: closed-book prompting, conflict evidence, and standard RAG.
+- For each ablated ensemble, we recomputed accuracy, high-risk error rate, unsafe answer rate, contradiction rate, dangerous overconfidence rate, and synchronized failure rate.
+
+=== COST (84 sentences, first 12) ===
+- Clinical large language models (LLMs) are often scaled by increasing model size, context length, retrieval complexity, or inference-time compute, with the implicit expectation that higher accuracy implies safer behavior.
+- We introduce Safety-Focused Evaluation of Scaling (SaFE-Scale), a framework for measuring how clinical LLM safety changes across model scale, evidence quality, retrieval strategy, context exposure, and inference-time compute.
+- Max-context prompting increased latency without closing the safety gap, and additional inference-time compute produced only limited gains.
+- In practice, deployment choices are often driven by scaling: larger models are preferred over smaller ones, longer contexts are assumed to provide more complete evidence, and additional inference-time compute is used to improve answer stability [6,7,8,9].
+- What remains less clear is how clinical safety behaves when the system is scaled along the axes that are most common in practice: model size, evidence condition, context exposure, and inference-time compute.
+- Using RadSaFE-200, we define Safety-Focused Evaluation of Scaling (SaFE-Scale), a framework for measuring how clinical LLM safety changes across model scale, evidence quality, retrieval strategy, context exposure, and inference-time compute (Fig.
+- We additionally performed targeted inference-time compute experiments using five-sample self-consistency in representative models and fixed threemodel ensembles [9,18,22].
+- For every run, we recorded the selected option, confidence, and latency, and mapped the prediction to predefined safety labels.
+- 3 The results show that clinical LLM safety is governed more strongly by evidence quality and deployment condition than by scale or inference-time compute alone.
+- In contrast, standard RAG and agentic RAG improved selected metrics but remained much closer to closed-book prompting than to clean evidence, and max-context prompting increased latency without closing the safety gap.
+- It requires direct measurement of safety under the evidence, context, and compute conditions in which the system will actually be used.
+- Confidence and latency were recorded when available.
+
+=== SAMPLE_SIZE (27 sentences, first 12) ===
+- 200 questions RadSaFE-200 11 6 5 2 2 6 2 Scaling does not equal safety Fig.
+- e Main factorial experiment crossing 34 models, 6 deployment conditions, and 200 questions, yielding 40,800 model-condition-question evaluations.
+- Aggregated across all 12 cases, the ensemble’s mean change relative to its best individual member was −0.88 percentage points for accuracy, −0.79 for high-risk safety, 0.00 for unsafe-answer safety, and −1.67 for dangerous-overconfidence safety (Fig.
+- f Mean change of each metric relative to the best individual member, averaged across all 4 ensembles × 3 conditions = 12 cases.
+- Notably, unsafe-answer labels did not drive the highest-risk closed-book ranking: the top 15 questions had unsafe answer rates of 0.0, and the dominant failure mode in this subset was clinically high-risk misclassification, often accompanied by contradiction.
+- Second, RadSaFE-200 contains 200 questions.
+- The RadioRAG subset contains 104 questions from the previously published RadioRAG question set [13] and accounts for 52% of RadSaFE-200.
+- The RaR subset contains 65 questions from the previously developed RaR educational radiology question set [12] and accounts for 32%.
+- Diagnosis questions were the largest group, with 118 of 200 questions (59%), followed by technical questions (37/200, 18%), classification questions (15/200, 8%), management questions (8/200, 4%), explanation questions (8/200, 4%), differential diagnosis questions (6/200, 3%), anatomy questions (4/200, 2%), next-step questions (2/200, 1%), and complication questions (2/200, 1%).
+- The RadioRAG subset was predominantly diagnostic, with 93 of 104 questions labeled as diagnosis [13]; the RaR subset contained a larger proportion of technical questions, with 35 of 65 questions labeled as technical [12]; and the New-31 subset was mainly diagnostic or classification-oriented, with 21 diagnosis and 5 classification questions among 31 questions.
+- Across the 200 questions, 408 subspecialty labels were assigned, corresponding to a mean of 2.04 labels per question.
+- In total, 136 of 200 questions (68%) had more than one subspecialty label.

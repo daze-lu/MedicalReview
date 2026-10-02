@@ -1,0 +1,102 @@
+=== FIRST PAGES (title, authors, abstract) ===
+!MSA at AraHealthQA 2025 Shared Task: Enhancing LLM
+Performance for Arabic Clinical Question Answering through
+Prompt Engineering and Ensemble Learning∗
+Mohamed Tarek, Seif Ahmed, Mohamed Basem
+Faculty of Computer Science, MSA University, Egypt
+{mohamed.tarek61, seifeldein.ahmed, mohamed.basem1}@msa.edu.eg
+
+arXiv:2509.11365v1 [cs.CL] 14 Sep 2025
+
+Abstract
+We present our systems for Track 2 (General Arabic Health QA, MedArabiQ) of
+the AraHealthQA-2025 shared task, where
+our methodology secured 2nd place in
+both Sub-Task 1 (multiple-choice question answering) and Sub-Task 2 (openended question answering) in Arabic clinical contexts. For Sub-Task 1, we leverage the Gemini 2.5 Flash model with
+few-shot prompting, dataset preprocessing, and an ensemble of three prompt
+configurations to improve classification accuracy on standard, biased, and fill-inthe-blank questions. For Sub-Task 2, we
+employ a unified prompt with the same
+model, incorporating role-playing as an
+Arabic medical expert, few-shot examples,
+and post-processing to generate concise
+responses across fill-in-the-blank, patientdoctor Q&A, GEC, and paraphrased variants.
+
+1
+
+Introduction
+
+The MedArabiQ benchmark (Abu Daoud
+et al., 2025), part of the AraHealthQA-2025
+shared task (Alhuzali et al., 2025), evaluates
+large language models (LLMs) on Arabic medical question answering, addressing the critical need for reliable AI-driven clinical tools in
+Arabic-speaking regions where digital healthcare resources are scarce. Track 2, General
+Arabic Health QA (MedArabiQ), tests models on general medical knowledge, from foundational topics like physiology to advanced
+areas like neurosurgery, across two subtasks.
+Sub-Task 1 (classification) involves selecting
+correct answers from predefined options for
+300 development samples, split into standard
+multiple-choice questions, bias-injected questions (e.g., confirmation, cultural, or recency
+∗
+
+a https://github.com/AraHealthQA_2025
+
+bias), and fill-in-the-blank with choices, evaluated by accuracy on a 100-question test set.
+Sub-Task 2 (generation) requires free-text responses for 400 development samples, covering fill-in-the-blank without choices, patientdoctor Q&A from the AraMed corpus (Alasmari et al., 2024), grammatically corrected
+Q&A, and LLM-paraphrased questions, assessed via BLEU, ROUGE, and BERTScore
+on a 100-question test set.
+Arabic medical question answering poses
+unique challenges for current LLMs due to limited training data in Modern Standard Arabic (MSA) and dialectal variations, which often lead to poor generalization on clinical
+tasks. Additionally, culturally sensitive or
+biased questions require nuanced reasoning,
+while diverse question formats (e.g., fill-inthe-blank, open-ended consultations) demand
+robust adaptation to varying linguistic and
+contextual demands. Existing models often
+struggle with these complexities, as they are
+predominantly trained on English-centric or
+general-domain data, lacking domain-specific
+Arabic medical knowledge.
+Our approach innovatively combines targeted
+prompt engineering and ensemble techniques
+with the Gemini 2.5 Flash model. We develop a unified methodology that addresses
+both classification and generation tasks in
+Arabic medical QA without requiring taskspecific fine-tuning, leveraging carefully designed prompts and ensemble strategies to
+handle the complexities of Arabic medical language and diverse question formats.
+
+2 Background
+Track 2 (General Arabic Health QA, MedArabiQ) of the AraHeal
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | methods are less effective for Arabic medical | data refinement process are shown in Table A.3. | 4 Experimental Setup | 4.1 Data and Splits | Evaluation Metrics | Results | 5.3 Ablation Studies | Approach | Conclusion | Data Refinement Examples
+
+=== BASELINE (17 sentences, first 12) ===
+- For Sub-Task 1, we leverage the Gemini 2.5 Flash model with few-shot prompting, dataset preprocessing, and an ensemble of three prompt configurations to improve classification accuracy on standard, biased, and fill-inthe-blank questions.
+- For Sub-Task 2, we employ a unified prompt with the same model, incorporating role-playing as an Arabic medical expert, few-shot examples, and post-processing to generate concise responses across fill-in-the-blank, patientdoctor Q&A, GEC, and paraphrased variants.
+- Prompt engineering techniques, such as Chain-of-Thought (CoT) prompting (Wei et al., 2022), improve reasoning in Englishcentric tasks but are underexplored in Arabic medical contexts.
+- Similarly, few-shot learning with transformer models (Devlin et al., 2019) has advanced general NLP, but its application to Arabic clinical scenarios remains limited.
+- • Arabic Few-Shot (AFS): Arabic instruction prompt + 6 examples from different medical areas; output limited to a single Arabic letter from {‫ ـ‬،‫ ﺩ‬،‫ ﺝ‬،‫ ﺏ‬،‫}ﺃ‬.
+- • Arabic Zero-Shot (AZS): Arabic instruction prompt without examples (baseline, not used in the final combination).
+- A single unified Arabic instruction + few-shot prompt handles: fill-in-the-blank (no choices), patient–doctor Q&A, grammar error correction (GEC), and LLM-rewritten Q&A.
+- The provided development sets (ST1: 300 items; ST2: 400 items) were used only to guide prompt design, select few-shot examples, and perform sanity checks.
+- 4.4 Prompting Configurations For Sub-Task 1, we use three complementary prompts: Arabic Few-Shot (AFS), English Translation + Answer (ETA), and Refinement + Answer (RFA).
+- Predictions are combined via simple majority vote with a fixed tie-breaker (RFA > AFS > ETA).
+- For Sub-Task 2, a single unified Arabic instruction with few-shot examples handles fill-inthe-blank, patient–doctor Q&A, GEC, and paraphrased inputs.
+- The Arabic Few-Shot (AFS) approach achieved 71% accuracy, showing strong baseline performance with domain-specific examples.
+
+=== ARCHITECTURE (4 sentences, first 12) ===
+- For Sub-Task 2, we employ a unified prompt with the same model, incorporating role-playing as an Arabic medical expert, few-shot examples, and post-processing to generate concise responses across fill-in-the-blank, patientdoctor Q&A, GEC, and paraphrased variants.
+- 1 Introduction The MedArabiQ benchmark (Abu Daoud et al., 2025), part of the AraHealthQA-2025 shared task (Alhuzali et al., 2025), evaluates large language models (LLMs) on Arabic medical question answering, addressing the critical need for reliable AI-driven clinical tools in Arabic-speaking regions where digital healthcare resources are scarce.
+- Approach Unified Arabic Prompting Description Single prompt with Arabic medical expert role-playing, few-shot examples, handles all question formats Final Ranking Oﬀicial AraHealthQA-2025 shared task BERTScore combines BLEU, ROUGE, and semantic similarity metrics.
+- confirming the value hierarchy and ensemble complementarity.
+
+=== ABLATION (2 sentences, first 12) ===
+- For Sub-Task 2, we employ a unified prompt with the same model, incorporating role-playing as an Arabic medical expert, few-shot examples, and post-processing to generate concise responses across fill-in-the-blank, patientdoctor Q&A, GEC, and paraphrased variants.
+- 5.3 Ablation Studies Ensemble composition.
+
+=== COST (3 sentences, first 12) ===
+- We also remove extra tokens to ensure single-letter output format.
+- 4.3 Post-processing We applied lightweight output-side normalization for evaluation stability: • MCQ: map any predicted symbol to the canonical set {‫ ـ‬،‫ ﺩ‬،‫ ﺝ‬،‫ ﺏ‬،‫ }ﺃ‬and strip extra tokens.
+- Removing markdown formatting from generated text is essential, as structured formatting can introduce noise that affects evaluation metrics like BERTScore by altering token representations (Tang et al., 2024).
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- We follow the oﬀicial AraHealthQA-2025 Track 2 (MedArabiQ) setup and evaluated directly via the organizers’ API on the oﬀicial test sets (ST1: 100 items, ST2: 100 items).
+- The provided development sets (ST1: 300 items; ST2: 400 items) were used only to guide prompt design, select few-shot examples, and perform sanity checks.

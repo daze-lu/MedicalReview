@@ -1,0 +1,101 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ARMOR-MAD: Adaptive Routing for Heterogeneous Multi-Agent Debate
+                                                     in Large Language Model Reasoning
+
+                                                                            Fuqiang Niu1 , Bowen Zhang2
+                                                                     1
+                                                                       School of Cyber Science and Technology,
+                                                          University of Science and Technology of China, Hefei, China
+                                              2
+                                                School of Artificial Intelligence, Shenzhen Technology University, Shenzhen, China
+
+
+
+                                                              Abstract                          can coordinate roles and workflows (Li et al., 2023;
+                                                                                                Wu et al., 2024; Chen et al., 2024b).
+                                             Multi-agent debate (MAD) can improve large
+                                                                                                   Despite these gains, many MAD systems still
+
+
+
+
+arXiv:2606.13197v1 [cs.AI] 11 Jun 2026
+                                             language model reasoning, but fixed debate
+                                             pipelines often waste computation and can am-      inherit two fragile assumptions. First, they assume
+                                             plify correlated errors among similar agents.      that multiple agents provide independent evidence
+                                             We propose ARMOR-MAD, a training-free              even when agents share the same backbone model
+                                             heterogeneous MAD framework that treats de-        or differ only through role prompts. In this setting,
+                                             bate as conditional computation. ARMOR-            agents can share knowledge gaps, reasoning biases,
+                                             MAD combines three components: Pre-debate          and error modes, so debate may reinforce com-
+                                             Agreement Routing (PAR) decides whether in-
+                                                                                                mon mistakes instead of correcting them (Zhang
+                                             dependently generated Round-0 answers re-
+                                             quire debate; Early Agreement Stopping Eval-       et al., 2024). Second, they assume that every in-
+                                             uator (EASE) stops debate after convergence;       put benefits from the same fixed debate procedure.
+                                             and Semantic Outlier Detection (SOD) down-         Fixed-round debate wastes computation on easy
+                                             weights abnormal final answers during aggrega-     examples where agents already agree, and it can
+                                             tion. Across MATH Level 5, GSM8K, MMLU,            amplify conformity on difficult examples where
+                                             and MMLU-Pro, ARMOR-MAD consistently               agents move toward an incorrect consensus.
+
+=== SECTION HEADINGS ===
+1   Introduction | 2   Related Work | discussion among diverse LLMs and uses con- | methods are evaluated on exactly the same exam- | 5.2   Ablation Studies | datasets, skipped examples have high accuracy, | 6     Conclusion | Limitations | framework routes and aggregates model outputs
+
+=== BENCHMARK (24 sentences, first 12) ===
+- Across MATH Level 5, GSM8K, MMLU, amplify conformity on difficult examples where and MMLU-Pro, ARMOR-MAD consistently agents move toward an incorrect consensus.
+- The adaptive MMLU-Pro (Wang et al., 2024b) is a more chal- components control only the additional debate cost.
+- MoA (Wang et al., 2025) fol- Algorithm 1 ARMOR-MAD Method MATH L5 GSM8K MMLU MMLU-Pro Single-CoT 43.0 92.0 82.0 61.5 Require: Question q, agents A = {a1 , .
+- On knowledge- intensive multiple-choice tasks, ARMOR-MAD 4.3 Evaluation Metrics reaches 90.0% on MMLU and 81.5% on MMLU- Following the standard accuracy-based evaluation Pro.
+- For multiple-choice MAD uses the same model pool, this comparison benchmarks, including MMLU and MMLU-Pro, isolates the contribution of adaptive routing, early a prediction is considered correct if the extracted stopping, and semantic aggregation beyond model option matches the gold option.
+- MMLU, and MMLU-Pro, suggesting that re- Variant / Dataset Variant ARMOR erogeneous debate on all four datasets, with the Fixed heterogeneous debate largest gains on GSM8K and MMLU.
+- The compar- MATH L5 63.5 65.5 ison with Hetero-Vote-only shows that ARMOR- GSM8K 89.0 96.5 MMLU 84.5 90.0 MAD is not merely a heterogeneous voting sys- MMLU-Pro 76.0 81.5 tem: selective debate and robust aggregation im- Heterogeneous vote only prove over Round-0 voting on all four benchmarks.
+- Replacing PAR with LLM-confidence MMLU 87.5 90.0 MMLU-Pro 71.5 81.5 routing causes a large drop on MATH Level 5, sug- Routing / aggregation variants gesting that subjective model confidence is weaker Conf.
+- 89.5 96.5 ing slightly reduces MMLU accuracy, indicating Table 2: Ablation results.
+- On GSM8K, D- ing, but it closely matches Homo-MAD on MMLU MAD achieves 95.5%, showing that prompt diver- and MMLU-Pro.
+- However, on knowledge blind spots in knowledge-intensive set- MMLU and MMLU-Pro, D-MAD closely matches tings.
+- MAD is therefore central because both methods Full ARMOR-MAD improves over fixed-round het- use the same model pool; the gains of ARMOR- Metric MATH L5 GSM8K MMLU MMLU-Pro largest efficiency benefit in a high-agreement set- Debate Trigger Rate 83.0 10.5 25.0 59.5 Skip Rate 17.0 89.5 75.0 40.5 ting.
+
+=== BASELINE (38 sentences, first 12) ===
+- Yet single-model reasoning remains brittle: LLM interactions, where agents may conform to models often fail to self-correct without external peer responses instead of critically examining them.
+- feedback (Huang et al., 2024), chain-of-thought These findings suggest that MAD should not be prompting can propagate early mistakes (Wei et al., treated as “more agents plus more rounds”, but 2022), and confidence is not always calibrated with as a controlled decision process whose behavior correctness (Kadavath et al., 2022).
+- Second, adaptivity decides et al., 2024), while broader multi-agent LLM frame- how to use those perspectives: the system should works show how conversation-based agent systems determine when debate is necessary, when it should genuine model heterogeneity and adaptive control jointly improve performance and efficiency over fixed-round debate baselines.
+- Self-consistency improves chain-of-thought The system must decide which agents should par- reasoning by sampling multiple reasoning paths ticipate, whether debate should be triggered, when from a single model and selecting the most consis- debate should stop, and how the final answer should tent answer (Wang et al., 2023).
+- disentangle multi-agent de- heterogeneous agents from different model families cision making into majority voting and inter-agent answer the input question independently in Round debate, showing that much of the empirical gain 0, producing diverse candidate answers.
+- If all answers are marked abnormal, ARMOR- (Hendrycks et al., 2021) contains high-difficulty MAD falls back to majority voting over the normal- competition-style mathematical problems requiring ized answers.
+- By contrast, fixed-round MAD uses K(1 + Tmax ) 4.2 Baselines calls for every input.
+- ARMOR-MAD therefore We compare ARMOR-MAD with representative matches fixed-round debate on low-agreement ex- single-model, voting-based, debate-based, and amples that require the full number of rounds, aggregation-based baselines.
+- Single-CoT (Wei but reduces computation whenever agents agree in et al., 2022) uses chain-of-thought prompting as a Round 0 or converge before Tmax .
+- This cost model single-agent reasoning baseline.
+- Self-Consistency clarifies why adaptivity is useful: high-agreement (Wang et al., 2023) samples multiple reasoning examples can often be solved through heteroge- paths and selects the final answer by majority vote.
+- D-MAD (Zhou and Chen, 2025) is a 4.1 Datasets prompt-diversified MAD baseline inspired by role- We evaluate ARMOR-MAD on four benchmarks diverse heterogeneous debate, where agents are as- covering mathematical reasoning and knowledge- signed different reasoning styles while sharing the intensive question answering.
+
+=== ARCHITECTURE (118 sentences, first 12) ===
+- Multi-agent debate (MAD) can improve large Despite these gains, many MAD systems still arXiv:2606.13197v1 [cs.AI] 11 Jun 2026 language model reasoning, but fixed debate pipelines often waste computation and can am- inherit two fragile assumptions.
+- ARMOR- agents can share knowledge gaps, reasoning biases, MAD combines three components: Pre-debate and error modes, so debate may reinforce com- Agreement Routing (PAR) decides whether in- mon mistakes instead of correcting them (Zhang dependently generated Round-0 answers re- quire debate; Early Agreement Stopping Eval- et al., 2024).
+- Second, they assume that every in- uator (EASE) stops debate after convergence; put benefits from the same fixed debate procedure.
+- and Semantic Outlier Detection (SOD) down- Fixed-round debate wastes computation on easy weights abnormal final answers during aggrega- examples where agents already agree, and it can tion.
+- Across MATH Level 5, GSM8K, MMLU, amplify conformity on difficult examples where and MMLU-Pro, ARMOR-MAD consistently agents move toward an incorrect consensus.
+- (2026) disentangle multi-agent decision mak- tively.
+- The results suggest that genuine model ing into voting and debate, showing that much of heterogeneity and agreement-based control are the empirical gain commonly attributed to MAD both important for making MAD more accurate can be explained by voting rather than deliberation and efficient.
+- Their theoretical analysis models debate as a martingale process over agents’ belief trajectories, 1 Introduction suggesting that debate alone does not necessarily Large language models (LLMs) have made substan- improve expected correctness under their assump- tial progress on mathematical reasoning, scientific tions.
+- (2025) iden- question answering, and complex decision-making tify sycophancy as a failure mode in multi-agent tasks.
+- Yet single-model reasoning remains brittle: LLM interactions, where agents may conform to models often fail to self-correct without external peer responses instead of critically examining them.
+- Multi-agent de- depends on agent diversity, input difficulty, and bate (MAD) addresses these weaknesses by letting disagreement structure.
+- Second, adaptivity decides et al., 2024), while broader multi-agent LLM frame- how to use those perspectives: the system should works show how conversation-based agent systems determine when debate is necessary, when it should genuine model heterogeneity and adaptive control jointly improve performance and efficiency over fixed-round debate baselines.
+
+=== ABLATION (10 sentences, first 12) ===
+- MMLU, and MMLU-Pro, suggesting that re- Variant / Dataset Variant ARMOR erogeneous debate on all four datasets, with the Fixed heterogeneous debate largest gains on GSM8K and MMLU.
+- MATH L5 50.5 65.5 The diagnostic variants isolate individual design GSM8K 93.0 96.5 choices.
+- Replacing PAR with LLM-confidence MMLU 87.5 90.0 MMLU-Pro 71.5 81.5 routing causes a large drop on MATH Level 5, sug- Routing / aggregation variants gesting that subjective model confidence is weaker Conf.
+- 89.5 96.5 ing slightly reduces MMLU accuracy, indicating Table 2: Ablation results.
+- unstructured-output variant further shows that reli- able final-answer formatting matters for PAR, be- cause inconsistent numeric formats can hide agree- peated interaction among agents from the same ment among agents.
+- 5.2 Ablation Studies We ablate key design choices in ARMOR-MAD.
+- Adaptivity Hetero-MAD removes the adaptive components The main results and ablations indicate that het- and runs fixed-round heterogeneous debate.
+- The remaining di- system: agents from different model families are agnostic variants isolate specific implementation more likely to disagree for meaningful reasons, ex- choices: LLM-confidence routing replaces PAR posing uncertainty that homogeneous agents may with model-reported confidence as the routing sig- hide.
+- Adaptivity changes how the system uses that nal, majority voting replaces SOD with simple vot- evidence: PAR treats high agreement as a signal ing, and the unstructured-output variant removes to avoid unnecessary debate, EASE prevents ad- structured final-answer formatting on GSM8K.
+- On GSM8K, ARMOR-MAD The ablations further suggest that prompt-level di- skips most examples and reduces average token versity is not a reliable substitute for genuine model usage to 2,629 tokens per example, showing the heterogeneity, and that agreement-based routing can avoid unnecessary debate while maintaining work on transparent routing criteria, calibrated un- strong accuracy.
+
+=== COST (17 sentences, first 12) ===
+- ling inference cost C(q), measured by generated tokens.
+- In contrast, we formulate be costly and unreliable when applied indiscrimi- multi-agent debate as an adaptive decision process.
+- To reduce correlated errors, ARMOR-MAD uses LLMs from After each round, EASE computes the agree- different model families as agents.
+- The system obtains the ini- group, each agent response is mapped to a TF-IDF tial answer set: representation ei computed over the fina

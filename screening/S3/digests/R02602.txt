@@ -1,0 +1,134 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ChronoMedKG: A Temporally-Grounded Biomedical
+Knowledge Graph and Benchmark for Clinical
+Reasoning
+
+arXiv:2605.22734v1 [cs.CL] 21 May 2026
+
+Md Shamim Ahmed∗
+University of Southern Denmark
+
+Farzaneh Firoozbakht
+University of Hamburg
+
+Jan Baumbach
+University of Hamburg
+
+Lukas Galke Poech
+University of Southern Denmark
+
+Richard Röttger
+University of Southern Denmark
+
+Abstract
+Biomedical knowledge graphs (KGs) treat disease associations as static facts, but
+temporal information is crucial for clinical reasoning, e.g., a symptom diagnostic of
+one disease at age 3 may imply a different disease at age 13. Existing KGs such as
+PrimeKG, Hetionet, and iKraph do not encode when a finding becomes clinically
+relevant over the course of a disease. This limits their usefulness for longitudinal
+clinical reasoning and retrieval augmentation. We introduce ChronoMedKG, a
+temporal biomedical knowledge graph that contains 460,497 evidence-linked triples
+(filtered from 13M raw extractions) covering 13,431 diseases. Each association is
+tied to temporal components like onset window or progression stage, which are
+backed by PMID-traceable evidence and a multi-signal credibility score. The graph
+is constructed through a disease-autonomous multi-agent pipeline in which multiple
+frontier LLMs independently extract knowledge from PubMed and PMC literature.
+Only those relations are kept that are supported by multi-model consensus, survive
+credibility filtering, as well as ontology alignment. ChronoMedKG scored 92.7%
+agreement against Orphadata and adds temporal grounding for 6,250 diseases
+absent from HPOA, Orphadata, and Phenopackets, including 1,657 Orphanetcoded rare diseases. We further introduce ChronoTQA, a benchmark of 3,341
+questions across eight task types (six temporal plus two static controls), with a
+12-question supplementary probe. Frontier LLMs lose roughly 30 points moving
+from static to temporal questions; ChronoMedKG retrieval rescues 47–65% of
+their long-tail failures, against 17–29% for HPOA-RAG. As such, ChronoMedKG
+provides a crucial temporal axis for retrieval-augmented clinical systems that was
+previously absent.
+Dataset: https://doi.org/10.5281/zenodo.19697542
+Code: https://gitlab.sdu.dk/screen4care/chronomedkg
+
+1
+
+Introduction
+
+Biomedical knowledge graphs (KGs) are widely used in applications such as drug repurposing and
+computational phenotyping, and are increasingly explored for supporting AI-driven clinical reasoning
+[4, 9, 23]. For example, PrimeKG [4] integrates 20 curated databases into 4.05M edges across
+17,080 diseases; iKraph [23], Hetionet [9], and KARMA [15] take alternative integration approaches.
+However, these KGs lack temporal dimension of clinical knowledge. For example, associations
+such as "DMD is associated with cardiomyopathy" do not convey when manifestations occur or
+how evidence evolves over time. Static edges do not capture such temporal progression and do not
+distinguish whether the association comes from a 1995 case series or a 2023 cohort study. Yet clinical
+decisions depend on this temporal context: when to start screening, which diagnosis to consider at a
+given age, and whether intervention is still early enough to matter.
+Existing resources provide limited support for temporal clinical information. The most temporallyaware structured resource, HPOA [13], provides coarse onset categories (e.g., “childhood”) for 1,429
+∗ Corresponding author: shamim@imada.sdu.dk
+Preprint.
+
+Figure 1: ChronoMedKG: from what is assoc
+
+=== SECTION HEADINGS ===
+Abstract | Dataset: https://doi.org/10.5281/zenodo.19697542 | Introduction | Related Work | data that is not present in any reference resource. | Discussion | Data, Code, and AI Usage | 2. Limitations | results? | 7. Experiment statistical significance | 8. Experiments compute resources | data) from the dataset? No. | datasets load_dataset() API will be added at camera-ready. | Dataset: CC BY 4.0. Code: MIT License. | Limitation (v) of the main paper. | data/benchmark/chat_eval_summary.json. | Data, Code, and Reproducibility | Dataset Availability
+
+=== BENCHMARK (4 sentences, first 12) ===
+- No biomedical QA benchmark (e.g., MedQA, PubMedQA, BioASQ, MMLU-Medical [11, 12, 21, 8]) evaluates temporal clinical reasoning either.
+- MedQA [11], PubMedQA [12], BioASQ [21], and MMLU-Medical [8] collectively contain over 480K questions assessing clinical knowledge, diagnostic reasoning, and literature comprehension.
+- None of the existing biomedical QA benchmarks discussed in §2 (MedQA, PubMedQA, BioASQ, MMLU-Medical, RareBench) evaluates age- or stage-conditioned reasoning; a side-by-side landscape comparison is in supplementary Appendix D.1.
+- PubMedQA: A dataset for biomedical research question answering.
+
+=== BASELINE (15 sentences, first 12) ===
+- A frontier-LLM baseline records a +30 pp gap between static- and temporal-question accuracy.
+- MedKGent [22] (Aug 2025) processes 10M PubMed abstracts as a 1975–2023 daily time series, producing a 2.97M-triple medical KG with self-consistency confidence scoring.
+- Three judges (DeepSeek V3, GPT-4o-mini, Claude Haiku 4.5, temperature 0.0) independently rated each pair under a chain-of-thought prompt that required verbatim-quote→numeric-range translation via a fixed clinical-era lookup and returned SUPPORTED / PARTIALLY _ SUPPORTED / NOT _ SUPPORTED / UNVERIFIABLE.
+- A three-rater clinician panel evaluated our system against vanilla GPT-4.1.
+- Frontier-LLM baseline: where the difficulty concentrates.
+- The 3.53% consensus retention rate (460,497 of 13.05M raw triples, main paper §3) reflects per-model duplicate-fact collapse under fuzzy match plus single-model triples filtered by the ≥2-model threshold, not signal loss.
+- The single-judge baseline is too lenient on errors and too strict on correct answers to be a primary validation tool; the three-LLM panel used for the novel-coverage audit (§H.5) reduces both directions of bias by requiring verifiable-majority agreement, and the 87.9% reported in main paper Section 4.1 is taken only after that filter.
+- Each clinician independently rated single system-generated outputs (either vanilla GPT-4.1 or HEG-TKG, blinded to system identity, shuffled with a deterministic seed) on five Likert dimensions: Verifiability (D1), Actionability (D2), Temporal Precision (D3), Non-Expert Safety (D4), and Clinical Completeness (D5).
+- C1 = senior neurologist (36-case reduced pack: 18 vanilla, 18 HEG-TKG); C2 = neurologist (72-case full pack: 36 per arm).
+- Direction of effect replicates across raters on D1–D4: both raters find HEG-TKG higher than vanilla GPT-4.1 on Verifiability (∆=+1.30 vs.
+- n=6 vanilla, n=5 HEG-TKG for Jana (one case unrated); n=6 per arm for C1.
+- Temporal features lift MRR over the matched structural baseline in both HPOA (+73.6%, p=0.003) and ChronoMedKG (+89.8%, p=0.015); the larger relative gain in ChronoMedKG sits on a 3× harder entity space.
+
+=== ARCHITECTURE (46 sentences, first 12) ===
+- The graph is constructed through a disease-autonomous multi-agent pipeline in which multiple frontier LLMs independently extract knowledge from PubMed and PMC literature.
+- Only those relations are kept that are supported by multi-model consensus, survive credibility filtering, as well as ontology alignment.
+- (B) 4-agent pipeline ingests ∼2.5M public documents and produces literature-grounded temporal triples with PMID provenance, multi-LLM consensus, and six-signal credibility scoring.
+- ChronoMedKG: a temporally-grounded biomedical KG of 460,497 validated consensus triples derived from 13,431 diseases, built by a disease-autonomous four-agent pipeline with multi-LLM consensus (Section 3).
+- KARMA [15] (NeurIPS 2025 Spotlight) introduces a multi-agent collaborative pipeline to extract 150K triples from 1,200 articles with multi-agent conflict resolution; it validates at 83.1% LLM-verified accuracy but does not incorporate temporal metadata or provide a downstream temporal evaluation.
+- From 13,045,687 raw extractions, 460,497 pass consensus (3.53%; retention-rate decomposition in Appendix C.3).
+- (4) Quality Controller aligns extracted entities to the PrimeKG schema, applies temporal plausibility constraints (e.g., age within ∈ [0, 120]), detects conflicts, and computes six-signal credibility scores (journal tier, citation velocity, study type, replication, retraction, and LLM consensus).
+- Consensus confidence records the fraction of extracting models that agreed (1.00 = all, 0.67 = 2/3).
+- Four rounds of multi-LLM independent evaluation (540 assessments across 180 questions, 3 evaluator LLMs per question) verified well-formedness and answer correctness.
+- The aggregate gap is +30.1 pp (static minus temporal, mean across models); the breakdown shows where it concentrates.
+- 7 Discussion ChronoMedKG complements three concurrent agentic biomedical KG systems along an axis the others do not touch.
+- KARMA [15] resolves conflicts between multi-agent extractors.
+
+=== ABLATION (3 sentences, first 12) ===
+- Additional sources of noise: (a) entity name variants for synonymous concepts (e.g., “proximal weakness” vs.
+- Fuzzy match threshold of 80% is based on preliminary calibration: stricter thresholds (90%) exclude legitimate synonym variants; looser 19 (70%) admit false positives.
+- I.2 Scope of the Link-Prediction Experiment: Controlled Ablation, Not SOTA Claim The link-prediction results in Appendix I.1 are a controlled ablation of temporal features, not a claim that ChronoMedKG outperforms state-of-the-art biomedical KG embeddings.
+
+=== COST (9 sentences, first 12) ===
+- (4) Quality Controller aligns extracted entities to the PrimeKG schema, applies temporal plausibility constraints (e.g., age within ∈ [0, 120]), detects conflicts, and computes six-signal credibility scores (journal tier, citation velocity, study type, replication, retraction, and LLM consensus).
+- Experiments compute resources Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+- Answer: [Yes] Justification: Pipeline cost: $2,400 total, $0.18/disease (LLM API calls).
+- Total direct costs: ∼$2,400 (LLM API calls, all-in across construction including retries and failed extractions; $0.18/disease average) plus researcher time.
+- LLM API costs: ∼$2,400 total (paid out of research budget).
+- Each document is sent in parallel to 2–3 LLMs: DeepSeek V3 (primary, low cost), GPT-4.1-nano or GPT-4o-mini (primary), Claude 3 Haiku (conditional tiebreaker, invoked when ≥1 primary model returns 0 triples).
+- Computed on both head and tail prediction, averaged.
+- A clinician querying PrimeKG for “DMD → corticosteroid 31 treatment” cannot distinguish a 1995 consensus from a 2024 guideline update.
+- The release includes the main-text error-rate table and the novel-coverage verification protocol so users can bound expected-error budgets in their own deployments.
+
+=== SAMPLE_SIZE (18 sentences, first 12) ===
+- We further introduce ChronoTQA, a benchmark of 3,341 questions across eight task types (six temporal plus two static controls), with a 12-question supplementary probe.
+- To the best of our knowledge, ChronoTQA is the first temporal biomedical QA benchmark, with 3,329 questions across eight reported task types plus a 12question supplementary diagnostic set; Tier 1 questions are grounded in Orphadata, HPOA, and GA4GH Phenopackets, and Tier 2 questions trace to PMID-verified ChronoMedKG triples.
+- ChronoTQA addresses this gap with 3,329 questions across eight reported task types (plus a 12-question supplementary diagnostic set), including temporal window identification, temporal differential diagnosis, cross-disease onset comparison, and phenotype ordering.
+- We sampled n=100 diseases (seed=42), stratified by literature tier (Standard / Light / Minimal, defined in Section 3) and onset bucket (clinical era: prenatal, neonatal, infantile, childhood, adolescent, adult), selecting one (claim, evidence) pair per disease.
+- Table 3: Three-LLM judge panel on n=100 novel-coverage diseases.
+- The benchmark contains 3,341 questions: 3,329 across eight reported task types plus a 12-question HPOA-grounded negative-temporal MCQ probe held back as a supplementary diagnostic set (because n=12 is too small for per-type leaderboard reporting).
+- The 12-question HPOA negative-temporal MCQ probe is included in the release as a supplementary diagnostic set; n=12 is too small to support per-type leaderboard claims, so we exclude it from the per-type reporting.
+- Four rounds of multi-LLM independent evaluation (540 assessments across 180 questions, 3 evaluator LLMs per question) verified well-formedness and answer correctness.
+- These 147 questions cover the 518 diseases that Phenopackets describes, where ground truth exists.
+- The improvement over PrimeKG-RAG (40–51%) holds at the point estimate; CIs overlap given the n=20–35 NR-fail subset per model.
+- Validation accuracy uses exact counts (n=2,563 for Orphadata, n=365 for HPOA, n=116 for GeneReviews).
+- Coverage per disease averages 1.44 questions.

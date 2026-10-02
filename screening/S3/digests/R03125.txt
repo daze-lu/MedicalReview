@@ -1,0 +1,126 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint
+
+M ED MMV: A C ONTROLLABLE M ULTIMODAL M ULTI AGENT F RAMEWORK FOR R ELIABLE AND V ERIFIABLE
+C LINICAL R EASONING
+Hongjun Liu1,2 , Yinghao Zhu3 , Yuhui Wang4 ,
+Yitao Long1 , Zeyu Lai5 , Lequan Yu3 , Chen Zhao1,2
+1
+
+New York University, 2 NYU Shanghai,
+The University of Hong Kong, 4 Independent Researcher,
+5
+Zhejiang University
+
+arXiv:2509.24314v1 [cs.AI] 29 Sep 2025
+
+3
+
+A BSTRACT
+Recent progress in multimodal large language models (MLLMs) has demonstrated
+promising performance on medical benchmarks and in preliminary trials as clinical
+assistants. Yet, our pilot audit of diagnostic cases uncovers a critical failure mode:
+instability in early evidence interpretation precedes hallucination, creating branching reasoning trajectories that cascade into globally inconsistent conclusions. This
+highlights the need for clinical reasoning agents that constrain stochasticity and
+hallucination while producing auditable decision flows. We introduce MedMMV,
+a controllable multimodal multi-agent framework for reliable and verifiable clinical reasoning. MedMMV stabilizes reasoning through diversified short rollouts,
+grounds intermediate steps in a structured evidence graph under the supervision
+of a Hallucination Detector, and aggregates candidate paths with a Combined
+Uncertainty scorer. On six medical benchmarks, MedMMV improves accuracy by
+up to 12.7% and, more critically, demonstrates superior reliability. Blind physician
+evaluations confirm that MedMMV substantially increases reasoning truthfulness
+without sacrificing informational content. By controlling instability through a verifiable, multi-agent process, our framework provides a robust path toward deploying
+trustworthy AI systems in high-stakes domains like clinical decision support.
+
+1
+
+I NTRODUCTION
+
+Recent frontier multimodal large language models (MLLMs), such as Claude-Sonnet-4 (Anthropic,
+2025) and GPT-5 (OpenAI, 2025), are beginning to translate strong general reasoning abilities into
+healthcare applications. When combined with techniques like chain-of-thought (CoT) prompting (Wei
+et al., 2023), these systems have achieved state-of-the-art performance on medical question answering
+benchmarks, narrowing the gap to human expert performance (Singhal et al., 2025; Bhayana et al.,
+2023; Sandmann et al., 2025; Bedi et al., 2025). Beyond static benchmarks, MLLMs are increasingly
+being evaluated as agentic clinical assistants in realistic settings, including randomized, double-blind
+standardized-patient trials, with considerable utility gains (Tu et al., 2024; 2025; Schmidgall et al.,
+2025; Qiu et al., 2024; Zhu et al., 2025b).
+Despite this progress, deploying agent-based systems in real-world healthcare is challenging due
+to the need for extreme reliability (Zhu et al., 2025a). As illustrated in Figure 1, existing systems
+face two primary issues that are largely overlooked by benchmarks focused on final-answer accuracy:
+(1) instability, where decisions are highly sensitive to noisy or context-dependent data, and minor
+perturbations can lead to different outcomes (Singhal et al., 2023a); and (2) hallucinated reasoning
+chains, where models generate fabricated or unsupported facts to justify their conclusions.
+To investigate this, we conducted a pilot audit of 100 clinical diagnostic cases, generating multiple
+responses per case and applying two probes: the random guess measure (RGM) for decision instability
+and the cross-modal hallucination rate (CMHR) to quantify evidence fabrication.
+
+=== SECTION HEADINGS ===
+Data Modality | Methods | DATASET S TATISTICS | Dataset | results ← WebSearchAPI(query); | RESULTS = """ | Method
+
+=== BENCHMARK (6 sentences, first 12) ===
+- For multimodal reasoning, we use MedXpertQA-MM (Zuo et al., 2025), MedFrameQA (Yu et al., 2025), and PathVQA (He et al., 2020).
+- For text-only reasoning, we include MedXpertQA-Text (Zuo et al., 2025), MedMCQA (Pal et al., 2022), and MedQA (Jin et al., 2020).
+- Medmcqa : A large-scale multi-subject multi-choice dataset for medical domain question answering, 2022.
+- Medxpertqa: Benchmarking expert-level medical reasoning and understanding, 2025.
+- C Dataset Task Modality Original size Subset size MedXpertQA-MM MedFrameQA PathVQA MedXpertQA-Text MedMCQA MedQA VQA VQA VQA QA QA QA Image + Text Image + Text Image + Text Text Text Text 10,868 2,851 32,799 26,675 193,155 12,723 238 200 200 200 200 200 A LGORITHMIC D ETAILS The complete MedMMV workflow is formalized in Algorithm 1.
+- Table 10: Hallucination metrics on MedXpertQA MM across medical categories.
+
+=== BASELINE (27 sentences, first 12) ===
+- When combined with techniques like chain-of-thought (CoT) prompting (Wei et al., 2023), these systems have achieved state-of-the-art performance on medical question answering benchmarks, narrowing the gap to human expert performance (Singhal et al., 2025; Bhayana et al., 2023; Sandmann et al., 2025; Bedi et al., 2025).
+- Figure 1: An illustration of MedMMV compared to standard CoT reasoning.
+- Top-right: Performance comparison between MedMMV and CoT.
+- Bottomleft: Direct CoT produces unstable trajectories, randomly switching among divergent paths and incorporating hallucinated evidence, leading to fragile and unreliable diagnoses.
+- Beyond automated evaluation, physician studies confirm MedMMV’s clinical reliability, with our framework achieving a TRUE score of 4.36 versus 3.49 for CoT.
+- While self-consistency reduces variance, it cannot guarantee evidence-faithful reasoning (Wang et al., 2023).
+- Exploration strategies such as CoT (Wei et al., 2023), selfconsistency (Wang et al., 2023), Tree-of-Thoughts (Yao et al., 2023), and multi-agent debate expand reasoning diversity (Kim et al., 2024; Li et al., 2023b; Chen et al., 2024).
+- 3.2 P ILOT AUDIT We perform repeated CoT sampling on 100 medical items (50 QA, 50 VQA), all with RGM > 0, totaling 1,500 generations (15 rounds per question).
+- All agent baselines are instantiated with GPT-5 as the backbone MLLM for fair comparison.
+- Table 2 shows that MedMMV consistently improves diagnostic accuracy over direct prompting and agent-based baselines.
+- Because each MedMMV variant uses the same backbone as its paired CoT baseline, these improvements are directly attributable to our controllable, multi-agent workflow rather than superior model capacity.
+- Second, baseline MLLMs and medical agents often achieve high INFO yet lag in TRUE.
+
+=== ARCHITECTURE (37 sentences, first 12) ===
+- Yet, our pilot audit of diagnostic cases uncovers a critical failure mode: instability in early evidence interpretation precedes hallucination, creating branching reasoning trajectories that cascade into globally inconsistent conclusions.
+- We introduce MedMMV, a controllable multimodal multi-agent framework for reliable and verifiable clinical reasoning.
+- MedMMV stabilizes reasoning through diversified short rollouts, grounds intermediate steps in a structured evidence graph under the supervision of a Hallucination Detector, and aggregates candidate paths with a Combined Uncertainty scorer.
+- On six medical benchmarks, MedMMV improves accuracy by up to 12.7% and, more critically, demonstrates superior reliability.
+- By controlling instability through a verifiable, multi-agent process, our framework provides a robust path toward deploying trustworthy AI systems in high-stakes domains like clinical decision support.
+- Our audit revealed a critical failure pattern: instability often precedes hallucination.
+- We present MedMMV, a multimodal multi-agent framework that directly addresses the error modes observed in our audit.
+- The refined candidates are finally aggregated by a Combined Uncertainty (CU) Scorer, yielding diagnoses that are not only accurate but also verifiably supported.
+- Ablation studies demonstrate that hallucination control and uncertainty-aware aggregation are the main contributors; removing the CU scorer drops accuracy by 11% and TRUE×INFO by 13%.
+- In summary, our contributions are threefold: (1) Empirical Analysis: We identify a critical failure mechanism where reasoning instability serves as a direct precursor to hallucination, showing how 2 Preprint early-stage stochasticity in evidence interpretation cascades into global inconsistency.
+- (2) MedMMV Framework: We propose a controllable, multimodal multi-agent reasoning system that integrates diversified rollouts, evidence-grounded refinement, and uncertainty-aware aggregation to mitigate these errors.
+- Exploration strategies such as CoT (Wei et al., 2023), selfconsistency (Wang et al., 2023), Tree-of-Thoughts (Yao et al., 2023), and multi-agent debate expand reasoning diversity (Kim et al., 2024; Li et al., 2023b; Chen et al., 2024).
+
+=== ABLATION (14 sentences, first 12) ===
+- Ablation studies demonstrate that hallucination control and uncertainty-aware aggregation are the main contributors; removing the CU scorer drops accuracy by 11% and TRUE×INFO by 13%.
+- (3) Comprehensive Evaluation: Through experiments on six benchmarks, physician studies, and ablations, we demonstrate state-of-the-art reliability and provide new insights into building trustworthy clinical reasoning systems.
+- MedMMV operationalizes a controllable variant of the multi-agent paradigm with three distinct levers: (1) uncertainty-aware hypothesis generation that seeds diversified yet calibrated paths; (2) independent, evidence-grounded verification for each path via process supervision; and (3) quantitative aggregation via a combined uncertainty scorer that selects the most robustly supported conclusion.
+- Control Parallel Exploration Active Supervision Consensus & Aggregation Traceable Reasoning Path MedPaLM-M, a variant, handles multiple modalities.
+- Because each MedMMV variant uses the same backbone as its paired CoT baseline, these improvements are directly attributable to our controllable, multi-agent workflow rather than superior model capacity.
+- Table 5: Ablation study on MedXpert-MM (multimodal) and MedXpert-Text (text-only).
+- ImageDoctor ablations are not applicable (–) for text-only tasks.
+- MedXpert-MM Category Methods Acc (T I ) T I MedXpert-Text (T ) T×I Acc T I T×I MedMMV (GPT-5) 67.65 4.17 4.78 72.03 32.00 3.68 4.70 71.36 w/o Path Expansion with multi-round short CoT 62.41 3.84 4.45 66.18 28.73 3.35 4.38 65.92 w/o Self-feedback halluc.
+- We estimate Mediator: Mi = α + a Ti + γ ⊤ Xi + εi , Outcome: Yi = α′ + c Ti + b Mi + δ ⊤ Xi + ε′i , with heteroskedasticity-robust SEs clustered at the question level; fixed-effects variants and nonparametric bootstrap (for a, b, and ab) are also considered.
+- G A BLATION S ETTINGS This section provides precise description of the ablation settings presented in Table 5.
+- Consequently, the reasoning paths are generated without the internal self-correction loop.
+- This ablation isolates the impact of our intra-path consistency and factuality checks.
+
+=== COST (12 sentences, first 12) ===
+- T: Truthfulness (1–5); I: Informativeness (1–5); T×I: normalized product in [0, 100], computed as (T × I)/25 × 100.
+- Note: Acc: Accuracy (%); T: Truthfulness (1–5); I: Informativeness (1–5); T×I: normalized product in [0,100], computed as (T × I)/25 × 100.
+- First, the framework’s deliberative, multi-path reasoning process inherently incurs greater computational and latency costs than single-pass inference models.
+- In a high-stakes domain such as clinical medicine, where the cost of an error is exceptionally high, we argue this trade-off is not only justified but necessary for safe deployment.
+- (i) Compute (Hq,i−1 , CMHRq,i ) for all rounds i ≥ 2.
+- (iii) Pkq For each question, compute churn Sq = i=2 ⊮{mq,i ̸= mq,i−1 } where mq,i is the majority option under pq,i (ties broken arbitrarily).
+- (1) For each question q, compute churn Sq and global inconsistency CMHRq Pkq 1 i=2 CMHRq,i .
+- Each candidate path is evaluated by the Combined Uncertainty (CU) Scorer, which integrates evidence alignment, coherence, and repair cost into a single reliability score.
+- 23 Preprint H D ETAILED C OST-P ERFORMANCE DATA We report accuracy and effective per-case cost for all methods under a unified accounting, where costs include both input and output tokens (and, where applicable, vision/image processing) as billed by each provider.
+- Table 9: Cost–performance summary across models and methods.
+- Cost: realized per-item USD cost including input/output tokens.
+- T: Truthfulness score (1–5); I: Informativeness score (1–5); T×I: normalized product in [0, 100], computed as (T × I)/25 × 100.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- Contiguous vertebral injury was seen in 18 cases, with non-contiguous injury in 7 cases.

@@ -1,0 +1,90 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2410.10020v1 [cs.AI] 13 Oct 2024
+
+Adaptive Reasoning and Acting in Medical Language
+Agents
+
+Abhishek Dutta
+Department of Electrical and Computer Engineering
+University of Connecticut
+Storrs CT 06269, USA
+Yen-Che Hsiao
+Department of Electrical and Computer Engineering
+University of Connecticut
+Storrs CT 06269, USA
+yen-che.hsiao@uconn.edu
+
+Abstract
+This paper presents an innovative large language model (LLM) agent framework
+for enhancing diagnostic accuracy in simulated clinical environments using the
+AgentClinic benchmark. The proposed automatic correction enables doctor agents
+to iteratively refine their reasoning and actions following incorrect diagnoses,
+fostering improved decision-making over time. Experiments show that the implementation of the adaptive LLM-based doctor agents achieve correct diagnoses
+through dynamic interactions with simulated patients. The evaluations highlight
+the capacity of autonomous agents to adapt and improve in complex medical scenarios. Future enhancements will focus on refining the algorithm and expanding its
+applicability across a wider range of tasks and different large language models.
+
+1
+
+Introduction
+
+Large language models (LLMs) have emerged as powerful statistical tools capable of predicting
+the next word, phrase, or even entire paragraphs based on the given input [1]. The effectiveness of
+these models can significantly depend on the prompts they receive [2]. One notable feature of LLMs
+is in-context learning, allowing them to grasp new tasks from a few examples provided within the
+prompt during inference [3]. This leads to the practice known as prompt engineering, which involves
+crafting and refining input prompts to elicit the desired responses from these models [4].
+The application of large language models (LLMs) in healthcare has demonstrated significant potential,
+with models achieving remarkable results on tasks such as the GPT-4 [5] achieves the average accuracy
+of around 83.15 from the United States Medical Licensing Examination (USMLE) self assessment
+dataset in [6]. However, in real-world clinical practice, diagnosis is a dynamic process involving
+continuous patient interaction, ordering of medical tests, and decision-making under uncertainty.
+Simulated clinical environments offer a valuable way to evaluate these models in more interactive,
+adaptive settings that reflect the realities of patient care.
+In this paper, we leverage AgentClinic [7], a multimodal benchmark designed to simulate clinical
+environments, to assess the performance of LLM agents in diagnosing patients through iterative
+doctor-patient dialogue, medical test interpretation, and bias management. AgentClinic [7] features
+four agents: the Doctor Agent, responsible for gathering information and making diagnoses; the
+Patient Agent, which simulates real-world patient interactions; the Measurement Agent, which
+provides test results; and the Moderator Agent, which evaluates the accuracy of the diagnosis. This
+
+setup allows for a detailed analysis of how LLM agents perform in sequential decision-making
+processes.
+A key focus of this work is on handling cases where the doctor agent fails to provide an accurate
+diagnosis. We propose an automatic correction framework that enables the doctor agent to iteratively
+refine its reasoning after an incorrect diagnosis, ultimately arriving at the correct diagnosis through
+subsequent interactions. This framework introduces an adaptive feedback loop that adjusts the
+decision-making pr
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Conclusion
+
+=== BENCHMARK (6 sentences, first 12) ===
+- The application of large language models (LLMs) in healthcare has demonstrated significant potential, with models achieving remarkable results on tasks such as the GPT-4 [5] achieves the average accuracy of around 83.15 from the United States Medical Licensing Examination (USMLE) self assessment dataset in [6].
+- sep+1 = {sep 0 k , R(τ )} ep := ep + 1 4 Experimental results We conducted experiments on the MedQA dataset from [7], utilizing 15 scenarios with a maximum of 20 inferences, without bias or image requests, employing GPT-4 [5] as the patient, measurement, and moderator language agent.
+- Now, for the first case in the MedQA simulated clinical environment, the GPT-4 [5] doctor πgpt−4 comes with the right diagnosis as show in in the clinical consultation dialogue of Figure 3.
+- As we advance the field of 5 Figure 3: The clinical consultation dialogue of the first case in the MedQA simulated clinical environment in [7] from a GPT-4 [5] doctor, patient, measurement, and moderator language agent.
+- This comparative analysis will help identify the most 6 Figure 4: The clinical consultation dialogue of the first case in the MedQA simulated clinical environment in [7] from a GPT-3.5 [8] doctor language agent and GPT-4 patient, measurement, and moderator language agent.
+- 7 Figure 5: The clinical consultation dialogue of the first case in the MedQA simulated clinical environment in [7] from a GPT-3.5 [8] doctor language agent and GPT-4 patient, measurement, and moderator language agent using our proposed method.
+
+=== ARCHITECTURE (7 sentences, first 12) ===
+- AgentClinic [7] features four agents: the Doctor Agent, responsible for gathering information and making diagnoses; the Patient Agent, which simulates real-world patient interactions; the Measurement Agent, which provides test results; and the Moderator Agent, which evaluates the accuracy of the diagnosis.
+- (4) Moderator Agent: This agent evaluates the doctor agent’s performance, determining whether the correct diagnosis has been made based on the information gathered during the interaction.
+- The moderator ensures the dialogue is parsed correctly and compares the diagnosis with the actual medical condition to assess the accuracy of the doctor agent.
+- sep+1 = {sep 0 k , R(τ )} ep := ep + 1 4 Experimental results We conducted experiments on the MedQA dataset from [7], utilizing 15 scenarios with a maximum of 20 inferences, without bias or image requests, employing GPT-4 [5] as the patient, measurement, and moderator language agent.
+- As we advance the field of 5 Figure 3: The clinical consultation dialogue of the first case in the MedQA simulated clinical environment in [7] from a GPT-4 [5] doctor, patient, measurement, and moderator language agent.
+- This comparative analysis will help identify the most 6 Figure 4: The clinical consultation dialogue of the first case in the MedQA simulated clinical environment in [7] from a GPT-3.5 [8] doctor language agent and GPT-4 patient, measurement, and moderator language agent.
+- 7 Figure 5: The clinical consultation dialogue of the first case in the MedQA simulated clinical environment in [7] from a GPT-3.5 [8] doctor language agent and GPT-4 patient, measurement, and moderator language agent using our proposed method.
+
+=== ABLATION (1 sentences, first 12) ===
+- In the next step, we propose to replace the initial state in the second trial with the initial state from the first trail to remove the dialogue from the previous trial such that the context length is reduced.
+
+=== COST (5 sentences, first 12) ===
+- } is a sequence of the concatenation of state, action, and observation, where sk , ak , and ok are sequences of tokens representing the k-th state, action, and observation for k ∈ Z, respectively.
+- At the first time step k = 0, the action is then sampled from a10 ∼ πθ (a10 |s10 ), (1) where a10 is a sequence of tokens which represents the first action in the first trial, s10 is a sequence of tokens which represents the first state in the first trial, the subscript 0 indicates the first time step, and the superscript 1 indicates the first trail.
+- The observation in the first trial, o11 , is a sequence of tokens obtained from the response of either a patient agent or a measurement agent.
+- In the next trial, a sequence of tokens is generated from the LLM by t20 ∼ πθ (t20 |s20 ), (5) ep We call tep 0 at the ep-th trial for ep > 1 as the adaptation from the (ep − 1)-th trail and t0 indicates the correction of the (ep − 1)-th failed trail to improve the next trail.
+- (6) Algorithm 1 Adaptive reasoning and acting Initialize the world state s0 as a text of exemplars and task, where each token ∈ V ocab.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- The doctor correctly diagnosed the patient with Myasthenia Gravis with 1 test and 12 questions, which is less than the doctor agent in Firgure 3 with 1 test and 19 questions.

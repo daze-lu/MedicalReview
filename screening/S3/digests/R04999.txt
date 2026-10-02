@@ -1,0 +1,100 @@
+=== FIRST PAGES (title, authors, abstract) ===
+M ED B ENCH V 4: A ROBUST AND S CALABLE B ENCHMARK FOR
+E VALUATING C HINESE M EDICAL L ANGUAGE M ODELS ,
+M ULTIMODAL M ODELS , AND I NTELLIGENT AGENTS
+
+arXiv:2511.14439v2 [cs.CL] 19 Nov 2025
+
+Jinru Ding1,† , Lu Lu1,† , Chao Ding1,† , Mouxiao Bian1,† , Jiayuan Chen1 , Wenrao Pang1 , Ruiyao Chen1 ,
+Xinwei Peng1 , Renjie Lu1 , Sijie Ren1 , Guanxu Zhu1 , Xiaoqin Wu1 , Zhiqiang Liu1 , Rongzhao Zhang1 ,
+Luyi Jiang2,3 , Bing Han1 , Yunqiu Wang4 , Jie Xu1 *
+1
+
+Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Shanghai Institute of Infectious Disease and Biosecurity, Fudan University, Shanghai, 200032, China
+3
+Shanghai Health Development Research Center (Shanghai Medical Information Center), Shanghai, 200032, China
+4
+Imperial College London, London, UK
+2
+
+*
+
+Correspondence to: xujie@pjlab.org.cn
+†These authors contributed equally.
+
+A BSTRACT
+Recent advances in medical large language models (LLMs), multimodal models, and agents demand evaluation frameworks that reflect real clinical workflows and safety constraints. We present
+MedBench v4, a nationwide, cloud-based benchmarking infrastructure comprising over 700,000
+expert-curated tasks spanning 24 primary and 91 secondary specialties, with dedicated tracks for
+LLMs, multimodal models, and agents. Items undergo multi-stage refinement and multi-round
+review by clinicians from more than 500 institutions, and open-ended responses are scored by an
+LLM-as-a-judge calibrated to human ratings. We evaluate 15 frontier models. Base LLMs reach a
+mean overall score of 54.1/100 (best: Claude Sonnet 4.5, 62.5/100), but safety and ethics remain low
+(18.4/100). Multimodal models perform worse overall (mean 47.5/100; best: GPT-5, 54.9/100), with
+solid perception yet weaker cross-modal reasoning. Agents built on the same backbones substantially
+improve end-to-end performance (mean 79.8/100), with Claude Sonnet 4.5–based agents achieving
+up to 85.3/100 overall and 88.9/100 on safety tasks. MedBench v4 thus reveals persisting gaps in
+multimodal reasoning and safety for base models, while showing that governance-aware agentic
+orchestration can markedly enhance benchmarked clinical readiness without sacrificing capability.
+By aligning tasks with Chinese clinical guidelines and regulatory priorities, the platform offers a
+practical reference for hospitals, developers, and policymakers auditing medical AI.
+Keywords medical artificial intelligence, benchmarking, large language models, multimodal models, Agents, clinical
+safety and ethics
+
+1
+
+Introduction
+
+Large language models (LLMs) and multimodal models have recently achieved impressive performance on physician
+licensing exams and clinical question-answering tasks [1–4]. Beyond traditional chatbots, AI agents now execute
+proactive tasks, offering the potential to reduce clinicians’ documentation and administrative burden—activities that
+consume roughly 73% of physicians’ working time [4–6]. By automating routine workflows, AI agents could help
+mitigate burnout and allow clinicians to focus more on direct patient care. AI has also been applied in clinical triage [7],
+medication recommendations, electronic health record (EHR) configuration [8], and preoperative risk assessment. These
+advances suggest strong potential for AI-assisted care. [9] However, despite their successes in benchmark settings, most
+
+Figure 1: Geographic distribution of clinical partners contributing to MedBench. The map and donut chart show the
+regional distribution of more than
+
+=== SECTION HEADINGS ===
+Introduction | Results | Methods | Dataset and Task | Dataset Construction | Evaluation Methodology | Experiments | Evaluation metrics | Discussion | Dataset 1: LLM Benchmark | Dataset 2: Multimodal Model Benchmark | evaluation dimensions include:
+
+=== BENCHMARK (38 sentences, first 12) ===
+- We present MedBench v4, a nationwide, cloud-based benchmarking infrastructure comprising over 700,000 expert-curated tasks spanning 24 primary and 91 secondary specialties, with dedicated tracks for LLMs, multimodal models, and agents.
+- MedBench v4 thus reveals persisting gaps in multimodal reasoning and safety for base models, while showing that governance-aware agentic orchestration can markedly enhance benchmarked clinical readiness without sacrificing capability.
+- [9] However, despite their successes in benchmark settings, most Figure 1: Geographic distribution of clinical partners contributing to MedBench.
+- Existing resources such as CMExam [13], CBLUE [14], and HealthBench [15] emphasize static, exam-style questions and often cover only a narrow range of specialties.
+- To fill this gap, we introduce MedBench v4, a nationwide medical AI benchmarking infrastructure developed in China.
+- Unlike prior static datasets, MedBench v4 offers a scenario-aligned, platform-based evaluation framework.
+- A hallmark of MedBench v4 is its comprehensive expert validation pipeline.
+- MedBench v4 further distinguishes itself through support for multimodal and agentic evaluation.
+- By combining broad clinical coverage, multimodal realism, and governance-aligned methodology, MedBench v4 provides a robust foundation for evaluating the clinical readiness of medical AI systems.
+- 2 2 Results Across the three MedBench tracks, we observe systematic differences in absolute performance and in the relative strengths of different model families.
+- Under the MedBench evaluation protocol, these findings suggest that medical safety and ethical compliance remain the main bottlenecks for current general-purpose LLMs, even when their factual and reasoning capabilities are reasonably strong.
+- Notably, agentic systems reach much higher scores on MedBench safety and ethics tasks: the best Claude-based agent attains 88.9/100 on this composite dimension, and the average across agents is 73.4/100, compared with 18.4/100 for base LLMs on the same tasks.
+
+=== BASELINE (3 sentences, first 12) ===
+- On this benchmark, the gap between agent systems and their corresponding base models indicates that, beyond backbone quality, orchestration with tools, memory and safety componentagentss is associated with substantially higher end-to-end clinical task scores compared with deploying the same backbones in a vanilla chat setting.
+- For this track, we construct agentic systems on top of the same backbones evaluated in the LLM track (e.g., o4-mini, Grok, Claude-Sonnet, GPT-5, Gemini), enabling paired comparisons between vanilla chat and agentic orchestration.
+- (i) Goal decomposition and path planning tasks (MedDecomp, MedPathPlan, MedCOT, MedReflect) assess whether agents can deconstruct high-level clinical objectives into actionable steps, formulate coherent diagnostic or treatment plans, and iteratively refine their reasoning through chain-of-thought and self-reflection.
+
+=== ARCHITECTURE (21 sentences, first 12) ===
+- MedBench v4 thus reveals persisting gaps in multimodal reasoning and safety for base models, while showing that governance-aware agentic orchestration can markedly enhance benchmarked clinical readiness without sacrificing capability.
+- Ten datasets assess how models handle images and structured inputs alongside text, while fourteen agent-based test sets probe capabilities like task decomposition, tool use, multi-turn planning, and safety-critical reasoning.
+- On this benchmark, the gap between agent systems and their corresponding base models indicates that, beyond backbone quality, orchestration with tools, memory and safety componentagentss is associated with substantially higher end-to-end clinical task scores compared with deploying the same backbones in a vanilla chat setting.
+- When aggregating tasks by capability family, Claude-Sonnet attains the highest mean performance on medical question answering, medical text generation, and complex clinical reasoning, whereas Grok shows relatively stronger results on language understanding and quality-control–oriented tasks (e.g., structure extraction, insurance, and pathway checks).
+- For this track, we construct agentic systems on top of the same backbones evaluated in the LLM track (e.g., o4-mini, Grok, Claude-Sonnet, GPT-5, Gemini), enabling paired comparisons between vanilla chat and agentic orchestration.
+- Rather than a static dataset release, the platform orchestrates data curation, rotating test construction, model submission, and scoring within a unified workflow that can be adopted by hospitals, regulators, and developers as a common reference for clinical readiness assessment.
+- The underlying “AI-ready” data pipeline aggregates de-identified questions, clinical vignettes, imaging studies, and documentation templates from tertiary hospitals, specialty societies, and academic partners across China.
+- Agent tasks target tool-augmented and multi-agent systems, evaluating intention recognition, task planning, tool use, long-horizon interaction, and safety-aware behavior in realistic clinical workflows.
+- (v) Multi-agent collaboration (MedCollab) simulates multidisciplinary consultation scenarios, requiring agents to integrate insights from peers with differing specialty roles.
+- In both modes, all scoring runs server-side, and the platform returns per-task metrics and aggregate leaderboards, avoiding leakage of ground-truth labels.
+- For each sampled item, multiple experts independently rate the model outputs, and their scores are aggregated (e.g., by majority or mean rating) to form a human reference label.
+- We then compare these aggregated human ratings against the scores produced by the single LLM judge.
+
+=== COST (4 sentences, first 12) ===
+- For all analyses, we rescale task-specific metrics to a 0–100 range and compute macro-averaged scores, with each task contributing equally regardless of sample size; capability-dimension scores are obtained by averaging over tasks within a dimension, and overall scores are the mean across dimensions for each model.
+- To ensure strictly comparable results, we fixed inference settings across models: temperature = 0.7, maximum generation length = 512 tokens, and effective context window = 2,048 tokens (prompt + dialogue history).
+- For multi-label classification and structured extraction tasks, we compute micro-averaged F1 (Micro-F1) to balance performance across frequent and infrequent labels.
+- In addition to LLM judging, we therefore compute a key-point–based Macro Recall.

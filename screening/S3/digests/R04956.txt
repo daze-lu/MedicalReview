@@ -1,0 +1,108 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at COLM 2025
+
+Evaluating Large Language Models as Expert Annotators
+Yu-Min Tsengαβ† Wei-Lin Chenγ Chung-Chi Chenδ Hsin-Hsi Chenαπ
+α National Taiwan University
+β Virginia Tech
+γ University of Virginia
+δ AIST, Japan
+π AINTU, Taiwan
+ymtseng@vt.edu, wlchen@virginia.edu, c.c.chen@acm.org, hhchen@ntu.edu.tw
+
+arXiv:2508.07827v1 [cs.CL] 11 Aug 2025
+
+Abstract
+Textual data annotation, the process of labeling or tagging text with relevant
+information, is typically costly, time-consuming, and labor-intensive. While
+large language models (LLMs) have demonstrated their potential as direct
+alternatives to human annotators for general domains natural language
+processing (NLP) tasks, their effectiveness on annotation tasks in domains
+requiring expert knowledge remains underexplored. In this paper, we
+investigate: whether top-performing LLMs, which might be perceived as
+having expert-level proficiency in academic and professional benchmarks,
+can serve as direct alternatives to human expert annotators? To this end,
+we evaluate both individual LLMs and multi-agent approaches across three
+highly specialized domains: finance, biomedicine, and law. Specifically,
+we propose a multi-agent discussion framework to simulate a group of
+human annotators, where LLMs are tasked to engage in discussions by
+considering others’ annotations and justifications before finalizing their
+labels. Additionally, we incorporate reasoning models (e.g., o3-mini) to
+enable a more comprehensive comparison. Our empirical results reveal
+that: (1) Individual LLMs equipped with inference-time techniques (e.g.,
+chain-of-thought (CoT), self-consistency) show only marginal or even negative performance gains, contrary to prior literature suggesting their broad
+effectiveness. (2) Overall, reasoning models do not demonstrate statistically significant improvements over non-reasoning models in most settings.
+This suggests that extended long CoT provides relatively limited benefits
+for data annotation in specialized domains. (3) Certain model behaviors
+emerge in the multi-agent discussion environment. For instance, Claude
+3.7 Sonnet with thinking rarely changes its initial annotations, even when
+other agents provide correct annotations or valid reasoning.1
+
+1
+
+Introduction
+
+Textual Data annotation refers to the task of labeling or tagging text with relevant information (Tan et al., 2024). For example, adding topical keywords to social media contents. Typically, this process is carried out by crowd-sourced workers (e.g., MTurkers) or specialized
+annotators (e.g., researchers), depending on the tasks, to ensure high-quality annotations.
+However, the annotating procedures are often costly, time-consuming, and labor-intensive,
+particularly for tasks that require domain expertise.
+With the rise of large language models (LLMs), a series of works have explored their potential
+as an attractive alternative to human annotators (Ding et al., 2023; Zhang et al., 2023; Choi
+et al., 2024; He et al., 2023). Empirical results suggest that, in certain scenarios, LLMs such
+as ChatGPT and GPT-3.5 even outperform master-level MTurk workers, with substantially
+lower per-annotation cost (Gilardi et al., 2023; Alizadeh et al., 2023; Bansal & Sharma, 2023;
+Zhu et al., 2023). However, existing studies mainly focus on general-domain NLP tasks (e.g.,
+†Work was done at National Taiwan University.
+1 https://github.com/ymntseng/llm-expert-annotators
+
+1
+
+Published as a conference paper at COLM 2
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experimental Setup | Datasets | Evaluation | Methods | approach results in more accurate and reliable annotations. | framework and its upper bound. | Related Work | Conclusion | Limitation and Future Works | Dataset | Limitation on Liability clauses. | Discussion History:
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Pubmedqa: A dataset for biomedical research question answering.
+
+=== BASELINE (29 sentences, first 12) ===
+- Our empirical results reveal that: (1) Individual LLMs equipped with inference-time techniques (e.g., chain-of-thought (CoT), self-consistency) show only marginal or even negative performance gains, contrary to prior literature suggesting their broad effectiveness.
+- This suggests that extended long CoT provides relatively limited benefits for data annotation in specialized domains.
+- 3 Individual LLMs as Expert Annotators In this section, we adopt vanilla prompting along with three inference-time techniques: CoT, self-refine, and self-consistency.
+- 3.1 Methods Vanilla The vanilla method refers to standard direct-answer prompting, where instructional input consists of the annotation task, guideline, and the instance are given to the LLMs.
+- The vanilla prompt also serves as the base of other sophisticated approaches (described below).
+- CoT CoT improves LLMs’ complex reasoning ability significantly (Wei et al., 2022).
+- Specifically, we employ zero-shot CoT (Kojima et al., 2022), where a trigger phrase “Let’s think step by step” augments the prompt to elicit reasoning chain from LLMs and leads to a more accurate answer.
+- Self-Consistency Self-consistency (Wang et al., 2022) improves upon CoT via a sampleand-marginalize decoding procedure, which selects the most consistent answer rather than the greedily decoded one.
+- Concretely, we sample 5 diverse reasoning paths with temperature 0.7, and take the majority vote to determine the final answer.
+- Across all models, the application of CoT generally leads to lower accuracy.
+- An asterisk (∗ ) indicates the reasoning model is statistically significant with p-value < 0.05 than the best non-reasoning models with CoT method.
+- Similarly, self-refine and self-consistency show unstable effects.
+
+=== ARCHITECTURE (60 sentences, first 12) ===
+- To this end, we evaluate both individual LLMs and multi-agent approaches across three highly specialized domains: finance, biomedicine, and law.
+- Specifically, we propose a multi-agent discussion framework to simulate a group of human annotators, where LLMs are tasked to engage in discussions by considering others’ annotations and justifications before finalizing their labels.
+- (3) Certain model behaviors emerge in the multi-agent discussion environment.
+- Toward a more comprehensive evaluation, we employ a variety of inference-time techniques that leverage additional compute to elicit the capabilities of LLMs, using both individual LLM and multi-agent (i.e., multiple LLMs) approaches.
+- Furthermore, inspired by how human annotators reach consensus, we propose a multi-agent annotation framework that allows LLMs to collaboratively generate annotations through discussion.
+- • We propose a multi-agent discussion framework that enables multiple LLMs to reach stronger consensus, leading to improved performance over individual LLMs.
+- In addition, we conduct a fine-grained analysis of the results and identify specific model behaviors that emerge during the multi-agent discussion process.
+- To ensure data quality and a fair comparison, we have checked these datasets (1) provide fully documented annotation guidelines and (2) explicitly state that annotation were labeled by human experts and reach consensus.
+- Therefore, instruction-tuned models appear to struggle with applying these strategies effectively, highlighting a critical limitation in their ability to perform data annotation tasks in specialized domains.
+- 4 Multi-Agent Discussion Framework The multi-agent framework, where multiple LLMs communicate with each other to solve tasks in a collaborative manner, has become a prevalent research direction (Liang et al., 2023; Du et al., 2023; Chen et al., 2023; Tseng et al., 2024b).
+- In human annotation workflows, such discrepancies are often resolved through peer discussions, where annotators deliberate over ambiguous cases to reach a consensus.
+- Inspired by this collaborative resolution process, we design a multi-agent annotation framework that incorporates a discussion mechanism.
+
+=== COST (8 sentences, first 12) ===
+- However, the annotating procedures are often costly, time-consuming, and labor-intensive, particularly for tasks that require domain expertise.
+- Empirical results suggest that, in certain scenarios, LLMs such as ChatGPT and GPT-3.5 even outperform master-level MTurk workers, with substantially lower per-annotation cost (Gilardi et al., 2023; Alizadeh et al., 2023; Bansal & Sharma, 2023; Zhu et al., 2023).
+- Toward a more comprehensive evaluation, we employ a variety of inference-time techniques that leverage additional compute to elicit the capabilities of LLMs, using both individual LLM and multi-agent (i.e., multiple LLMs) approaches.
+- By leveraging additional inference-time compute, we explore whether individual LLMs can serve as a direct alternative to expert data annotators.
+- Specifically, models might not accurately interpret specialized annotation guidelines and input instances, thereby failing to capitalize on the additional inference-time compute, or even degrading performance due to misinterpretation.
+- The work of Chung-Chi Chen was supported in part by AIST policy-based budget project “R&D on Generative AI Foundation Models for the Physical Domain.” References Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.
+- Large language models as annotators: Enhancing generalization of nlp models at minimal cost.
+- Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Due to limited resources, we sample 200 instances per dataset, totaling 1000 instances.
+- In fact, fewer than 10 instances fail to reach agreement by the end of the second round.

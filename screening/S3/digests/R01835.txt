@@ -1,0 +1,153 @@
+=== FIRST PAGES (title, authors, abstract) ===
+From Medprompt to o1: Exploration of Run-Time Strategies
+for Medical Challenge Problems and Beyond
+
+arXiv:2411.03590v1 [cs.CL] 6 Nov 2024
+
+Harsha Nori*‡ , Naoto Usuyama*
+Nicholas King, Scott Mayer McKinney§ , Xavier Fernandes, Sheng Zhang,
+Eric Horvitz‡
+Microsoft
+§
+OpenAI
+
+Abstract
+Run-time steering strategies like Medprompt are valuable for guiding large language models
+(LLMs) to top performance on challenging tasks. Medprompt demonstrates that a general LLM
+can be focused to deliver state-of-the-art performance on specialized domains like medicine by
+using a prompt to elicit a run-time strategy involving chain of thought reasoning and ensembling.
+OpenAI’s o1-preview model represents a new paradigm, where a model is designed to do run-time
+reasoning before generating final responses. We seek to understand the behavior of o1-preview
+on a diverse set of medical challenge problem benchmarks. Following on the Medprompt study
+with GPT-4, we systematically evaluate the o1-preview model across various medical benchmarks.
+Notably, even without prompting techniques, o1-preview largely outperforms the GPT-4 series with
+Medprompt. We further systematically study the efficacy of classic prompt engineering strategies,
+as represented by Medprompt, within the new paradigm of reasoning models. We found that fewshot prompting hinders o1’s performance, suggesting that in-context learning may no longer be
+an effective steering approach for reasoning-native models. While ensembling remains viable, it
+is resource-intensive and requires careful cost-performance optimization. Our cost and accuracy
+analysis across run-time strategies reveals a Pareto frontier, with GPT-4o representing a more
+affordable option and o1-preview achieving state-of-the-art performance at higher cost. Although
+o1-preview offers top performance, GPT-4o with steering strategies like Medprompt retains value
+in specific contexts. Moreover, we note that the o1-preview model has reached near-saturation on
+many existing medical benchmarks, underscoring the need for new, challenging benchmarks. We
+close with reflections on general directions for inference-time computation with LLMs.
+
+*
+‡
+
+These authors contributed equally.
+Correspondence: hanori@microsoft.com, horvitz@microsoft.com
+
+1
+
+1
+
+Introduction
+
+Prompt engineering as a research area and craft has evolved in step with the fast-paced rise of applications of large language models (LLMs). Prompts shape and focus the capabilities of LLMs trained
+to follow instructions. In our previous work, we introduced Medprompt, highlighting the effectiveness
+of inference-time capabilities through use of a structured, multi-step prompt pipeline. Medprompt, developed through exploratory work on prompting strategies to enhance model performance on medical
+challenge benchmarks, significantly boosts performance by leveraging dynamic chain-of-thought reasoning, curated few-shot examples, and choice-shuffle ensembling [NLZ+ 23b]. We found that these methods
+focus and amplify the reasoning abilities of LLMs, with particularly valuable application in high-stakes
+domains like medical diagnostics and decision-making.
+
+Enhanced Pareto Frontier: Accuracy vs. Cost
+Model
+
+96
+
+o1-preview
+GPT-4o
+GPT-4-Turbo
+Pareto Frontier
+Old Frontier
+
+MedQA Test Accuracy (%)
+
+94
+92
+90
+88
+86
+84
+82
+1
+
+10
+
+100
+
+Total Cost ($)
+
+1000
+
+Figure 1: Pareto frontier showing accuracy versus total API cost (log scale) on the MedQA
+benchmark (1273 questions total). We compare o1-preview (Sep 202
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experimental Setup | Results | Dataset | Results reported originally n [NKM+ 23] on the initial GPT-4 | Limitations | Conclusions
+
+=== BENCHMARK (24 sentences, first 12) ===
+- Cost Model 96 o1-preview GPT-4o GPT-4-Turbo Pareto Frontier Old Frontier MedQA Test Accuracy (%) 94 92 90 88 86 84 82 1 10 100 Total Cost ($) 1000 Figure 1: Pareto frontier showing accuracy versus total API cost (log scale) on the MedQA benchmark (1273 questions total).
+- In particular, Medprompt demonstrates how error rates on complex medical benchmarks such as MedQA can be reduced by nearly 50%, without adapting model weights to the medical domain.
+- Notably, ChatGPT-3.5 was able to pass the United States Medical Licensing Exam (USMLE) without specialized training [KCM+ 23].
+- Similarly, GPT-4, using simple five-shot prompting, surpassed the USMLE passing score by over 20 points [NKM+ 23].
+- Using Medprompt, GPT-4 achieves a MedQA score of 90.2% and shows strong performance across various other medical benchmarks [NLZ+ 23b].
+- Similarly, Med-Gemini, fine-tuned on multiple medical datasets and enhanced with web search during training and inference, achieved a 91.1% score on MedQA [STW+ 24].
+- 4 Ensemble w/ choice shuffle kNN, few-shot, chain-of-thought Random few-shot, chain-of-thought Random few-shot Zero-shot MedQA Accuracy 81.7 83.9 87.3 88.4 90.2 Figure 3: Visual illustration of Medprompt components and additive contributions to performance on MedQA.
+- We conduct experiments on medical benchmarks: MedQA [JPO+ 21], MedMCQA (Dev set) [PUS22], MMLU (Medical subset) [HBB+ 20], NCLEX (Nurse 6 licensing exam) [NLZ+ 23b], and the newly introduced JMLE-2024 benchmark (Section 4.2).
+- We also evaluate against two sets of official preparatory materials offered by the National Board of Medical Examiners (NBME) to help candidates prepare for the US Medical Licensing Exam (USMLE).
+- For example, MMLU Clinical Knowledge yield better results with Medprompt-enhanced GPT-4.
+- ** 7 Table 2: Comparative analysis of performance of different models on USMLE Sample Exam and USMLE Self Assessment.
+- GPT-4* GPT-4o (0 shot) (0 shot) Dataset USMLE Sample Exam Step 1 Step 2 Step 3 80.7% 81.7% 89.8% 89.8% 89.1% 93.1% 91.6% 92.5% 96.4% USMLE Self Assessment Step 1 Step 2 Step 3 83.5% 84.8% 81.3% 87.5% 91.8% 80.6% 92.4% 93.4% 80.7% * 4.2 o1-preview (0 shot) Results reported originally n [NKM+ 23] on the initial GPT-4 model release.
+
+=== BASELINE (47 sentences, first 12) ===
+- Medprompt demonstrates that a general LLM can be focused to deliver state-of-the-art performance on specialized domains like medicine by using a prompt to elicit a run-time strategy involving chain of thought reasoning and ensembling.
+- Medprompt, developed through exploratory work on prompting strategies to enhance model performance on medical challenge benchmarks, significantly boosts performance by leveraging dynamic chain-of-thought reasoning, curated few-shot examples, and choice-shuffle ensembling [NLZ+ 23b].
+- In distinction to previous models, o1-preview incorporates chain-of-thought (CoT) reasoning as part of its training process, yielding “reasoning-native” models that inherently perform sophisticated step-by-step problem-solving 2 during inference.
+- We re-examine the role and value of sophisticated prompt-engineering strategies, as represented by Medprompt, given the advent of a new paradigm of models that perform run-time CoT reasoning, as represented by the o1 series.
+- Medprompt integrates multiple advanced prompting techniques, including nearest-neighbor dynamic few-shot prompting and choice-shuffle ensembling.
+- Notably, GPT-4’s performance improved when it generated its own chain-of-thought reasoning for few-shot examples.
+- While best practices for using the o1 model are still evolving, initial findings indicate that conventional approaches, such as explicit CoT prompting, may sometimes reduce its performance [Ope24a].
+- The framework consists of three main components: (1) dynamic, instance-specific in-context learning, (2) chain-of-thought reasoning, and (3) ensembling.
+- 4 Ensemble w/ choice shuffle kNN, few-shot, chain-of-thought Random few-shot, chain-of-thought Random few-shot Zero-shot MedQA Accuracy 81.7 83.9 87.3 88.4 90.2 Figure 3: Visual illustration of Medprompt components and additive contributions to performance on MedQA.
+- The prompting strategy combines kNN-based few-shot example selection, GPT-4–generated chain-of-thought prompting, and answer-choice shuffled ensembling.
+- Figure from [NLZ+ 23b] 2.2.1 Dynamic Few-Shot Prompting: Making the most of context Language models exhibit flexible behavior depending on the content provided within their input context window, making prompting techniques essential for steering LLMs effectively.
+- At the limit, dramatically increasing input tokens with thousands of few-shot examples can yield better performance at the cost of additional computational resources [ASZ+ 24].
+
+=== ARCHITECTURE (14 sentences, first 12) ===
+- 2.2.3 Ensembling: Beyond a single LLM run Another key direction is orchestrating multiple models, or multiple calls of the same model, to improve accuracy and reliability.
+- This ensembling process aligns with the idea of different agents exploring diverse reasoning paths in parallel, followed by a consensus step to reach a conclusion.
+- As a result, the aggregated output from these multiple runs is more robust, leading to improved accuracy and consistency.
+- Orchestrating multiple LLMs remains an important growth area for LLMs including o1.
+- Emerging techniques such as multi-agent collaboration, discussions, consensus-building, and orchestration hold great potential to further enhance the capabilities of LLMs.
+- While simple majority voting is a popular approach for aggregating outputs, more sophisticated methods are emerging.
+- This technique employs multi-stage aggregation by generating multiple reasoning paths through stochastic sampling.
+- 5.5.2 Model Federation and Multi-Agent Architectures Recent research has investigated the use of agent frameworks and multi-agent orchestration, wherein models are equipped with access to various tools and collaborate to achieve state-of-the-art performance on complex, real-world tasks.
+- [WBZ+ 23] presents an example of this orchestration, wherein models collaborate to leverage their respective strengths to accomplish intricate tasks.
+- These multi-agent frameworks have yielded breakthrough performance on real-world tasks, beyond what could be elicited from a single model call alone [JYW+ 23].
+- While the initial results are impressive, several challenges and opportunities for growth remain that warrant further discussions.
+- Acknowledgments We thank Rich Caruana, Hoifung Poon, and Paul Vozila for insightful discussions and feedback.
+
+=== ABLATION (3 sentences, first 12) ===
+- However, recent advancements have shown that newer, larger general-domain foundation models can achieve superior performance in medical challenges, even without the need for domain-specific pretraining.
+- Additionally, models can also remain upto-date without the need for frequent retraining, as they can incorporate the latest information from external sources, which is particularly beneficial in rapidly evolving fields like medicine or technology.
+- Research by [SLXK24, WSL+ 24, WLY+ 24] highlights that leveraging iterative reasoning strategies at inference time can significantly enhance performance without the need for larger models.
+
+=== COST (52 sentences, first 12) ===
+- While ensembling remains viable, it is resource-intensive and requires careful cost-performance optimization.
+- Our cost and accuracy analysis across run-time strategies reveals a Pareto frontier, with GPT-4o representing a more affordable option and o1-preview achieving state-of-the-art performance at higher cost.
+- Cost Model 96 o1-preview GPT-4o GPT-4-Turbo Pareto Frontier Old Frontier MedQA Test Accuracy (%) 94 92 90 88 86 84 82 1 10 100 Total Cost ($) 1000 Figure 1: Pareto frontier showing accuracy versus total API cost (log scale) on the MedQA benchmark (1273 questions total).
+- This approach allows the model to adjust its token generation effectively based on examples—essentially adjusting model behavior at run-time by better specifying the context in which the model will operate.
+- At the limit, dramatically increasing input tokens with thousands of few-shot examples can yield better performance at the cost of additional computational resources [ASZ+ 24].
+- 5 2.2.2 Chain of Thought: Using more tokens for reasoning Chain-of-thought reasoning, which encourages the model to think step-by-step rather than generating direct answers, is also a central component of Medprompt [WWS+ 22b].
+- This technique can be seen as a run-time scaling strategy, as it requires more tokens, i.e., marshaling more compute to produce each answer.
+- 4.4 Role and Performance of Reasoning Tokens The token usage of the o1-preview model is decomposed into three components: input tokens, representing the tokens used in the initial prompt; reasoning tokens, which are generated during intermediate reasoning steps; and output tokens, corresponding to the final response.
+- This setup takes advantage of o1-preview’s reasoning tokens.
+- Even when instructed to output only the final answer, the o1-preview model can freely reason using its internal reasoning tokens.
+- OpenAI has suggested that leveraging higher numbers of reasoning tokens typically leads to higher performance [Ope24b].
+- We corroborate this guidance with our experiments; we find that we can elicit significantly more reasoning tokens from the model purely via prompting, and that performance improves meaningfully when the model is explicitly told to spend longer amounts of time reasoning.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Cost Model 96 o1-preview GPT-4o GPT-4-Turbo Pareto Frontier Old Frontier MedQA Test Accuracy (%) 94 92 90 88 86 84 82 1 10 100 Total Cost ($) 1000 Figure 1: Pareto frontier showing accuracy versus total API cost (log scale) on the MedQA benchmark (1273 questions total).
+- After applying these criteria, the final dataset consisted of 275 questions.

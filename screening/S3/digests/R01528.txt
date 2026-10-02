@@ -1,0 +1,117 @@
+=== FIRST PAGES (title, authors, abstract) ===
+CureAgent: A Training-Free Executor-Analyst
+Framework for Clinical Reasoning
+
+arXiv:2512.05576v1 [cs.AI] 5 Dec 2025
+
+Tingting Xie∗and Yixin Zhang†
+Team: CureAgent, prize-winning solution of CURE-Bench@NeurIPS 2025
+
+Abstract
+Current clinical agent built on small LLMs, such as TxAgent suffer from a Context
+Utilization Failure, where models successfully retrieve biomedical evidence due to
+supervised finetuning but fail to ground their diagnosis in that information. In this
+work, we propose the Executor-Analyst Framework, a modular architecture that
+decouples the syntactic precision of tool execution from the semantic robustness
+of clinical reasoning. By orchestrating specialized TxAgents (Executors) with
+long-context foundation models (Analysts), we mitigate the reasoning deficits
+observed in monolithic models. Beyond simple modularity, we demonstrate that a
+Stratified Ensemble strategy significantly outperforms global pooling by preserving
+evidentiary diversity, effectively addressing the information bottleneck. Furthermore, our stress tests reveal critical scaling insights: (1) a Context-Performance
+Paradox, where extending reasoning contexts beyond 12k tokens introduces noise
+that degrades accuracy; and (2) the Curse of Dimensionality in action spaces,
+where expanding toolsets necessitates hierarchical retrieval strategies. Crucially,
+our approach underscores the potential of training-free architectural engineering,
+achieving state-of-the-art performance on CURE-Bench without the need for expensive end-to-end finetuning. This provides a scalable, agile foundation for the
+next generation of trustworthy AI-driven therapeutics. Code will be released on
+https://github.com/June01/CureAgent.
+
+1
+
+Introduction
+
+The advent of large language models (LLMs) such as Med-PaLM [1] and GPT-4 [2] has heightened
+anticipation for transformative advances in clinical decision support, given their capacity for broad
+knowledge and fluent reasoning. However, real-world medical reasoning requires more than just internal knowledge; it demands the ability to actively retrieve and synthesize information from constantly
+updating biomedical sources (e.g., FDA labels [3], OpenTarget database [4] and Human Phenotype
+Ontology [5]). The CURE-Bench competition [6] addresses this critical gap by benchmarking agents
+not merely on static knowledge, but on their ability to utilize a vast ToolUniverse [7] to perform
+structured, multi-step reasoning for clinically grounded tasks.
+Specialized tool-augmented models like TxAgent [8] (the competition baseline) serve as a strong
+starting point. Fine-tuned specifically for this domain and curated for precise therapeutics, TxAgent
+demonstrates significant utility in executing complex API calls and multi-turn conversation to access
+biomedical knowledge and reasoning. However, a notable gap remains in achieving truly precise
+decision-making. Our analysis of failure cases with ground truth in the validation set (Figure 1(d))
+reveals four primary error categories, with Reasoning & Retrieval Failure constituting the dominant
+∗
+Project Lead and Corresponding Author: helloxietingting@gmail.com. Orchestrated project resources;
+conceived the methodology; designed the Multi-Agent architecture; led the implementation and writing.
+†
+zyxcambridge@gmail.com. Contributed computational resources (GPUs); assisted with the initial deployment of the txagent environment; participated in experimental analysis on Gemini models.
+
+Preprint.
+
+(a) Output Par
+
+=== SECTION HEADINGS ===
+Framework for Clinical Reasoning | Abstract | Introduction | Methods | Experiments and Ablation studies | Conclusion
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Recent research has examined the extent and timing of knowledge forgetting that occurs when large language models are fine-tuned on downstream tasks, revealing that domain-knowledge benchmarks such as MMLU can experience considerable performance drops after continual training on task-specific data [10; 11; 12].
+
+=== BASELINE (14 sentences, first 12) ===
+- Specialized tool-augmented models like TxAgent [8] (the competition baseline) serve as a strong starting point.
+- Despite the general capabilities of leading open-source foundation models like Llama-3.1-8B [9] and Qwen3-8B [14], their zero-shot performance on CURE-Bench is significantly lower than that of TxAgent, with scores often falling below 30%.
+- With generic search enabled, both Gemini 2.5 Pro (74.8%) and Gemini 2.5 Flash (69.6%) exhibit clear performance gains, significantly surpassing their own baselines without search and matching or exceeding the performance of the task-specific TxAgent (69.3%).
+- We address the context utilization failure by decoupling clinical reasoning into three specialized phases: (1) The Executor: This agent focuses solely on precise information retrieval, utilizing a self-consistency mechanism to aggregate top-k evidence and reasoning trace from the ToolUniverse.
+- 4 Leveraging its vast context window and superior “System 2” capabilities, the Analyst synthesizes this verified information into a coherent chain-of-thought rationale.
+- In this baseline configuration (Figure 3(a)), we maximize the retrieval sample size by pooling all Executor instances (Ntotal ) into a single aggregation step.
+- Then the generated context will be processed by n2 independent Analyst agents and perform another self consistency.
+- model temperature phase1 txagent 0.6 58.950 txagent 0.7 59.248 txagent 0.8 65.214 txagent 0.9 56.747 3.2 Self-consistency Mechanism We evaluate the Self-Consistency (SC) mechanism [23] for enhancing the Executor’s retrieval performance on phase2.
+- As shown in Figure 4, increasing the number of sampled reasoning paths (n) and aggregating their outputs via majority voting leads to notable accuracy improvements over standard greedy decoding (orange line), which remains fixed at 69.3%.
+- This assessment examines the progression from traditional single-agent baselines to our advanced 6 76 Self-consistency greedy-decode 75 Accuracy (%) 74 73 72 71 70 69 680 10 20 30 40 50 #Sampled Reasoning Paths 60 70 Figure 4: Performance of TxAgent with Self-consistency Mechanisms on phase2.
+- As demonstrated in Table 4, the results robustly support the validity of our design principles: 1) Decoupling Gains: The most significant jump occurs when combining a single Executor with a single Analyst (74.701%), suppressing the isolated TxAgent baseline (69.325%) and the standalone Gemini baseline (63.104%).
+- Our preliminary zero-shot benchmarks (Table 2) indicate that Gemini 3 Pro already achieves superior performance.
+
+=== ARCHITECTURE (32 sentences, first 12) ===
+- By orchestrating specialized TxAgents (Executors) with long-context foundation models (Analysts), we mitigate the reasoning deficits observed in monolithic models.
+- Furthermore, our stress tests reveal critical scaling insights: (1) a Context-Performance Paradox, where extending reasoning contexts beyond 12k tokens introduces noise that degrades accuracy; and (2) the Curse of Dimensionality in action spaces, where expanding toolsets necessitates hierarchical retrieval strategies.
+- The CURE-Bench competition [6] addresses this critical gap by benchmarking agents not merely on static knowledge, but on their ability to utilize a vast ToolUniverse [7] to perform structured, multi-step reasoning for clinically grounded tasks.
+- Orchestrated project resources; conceived the methodology; designed the Multi-Agent architecture; led the implementation and writing.
+- While this category includes instances of intrinsic model incapability or failures to invoke the correct tools, the vast majority represent a critical Context Utilization Failure: the agent successfully gathers sufficient evidence but fails to ground its final diagnosis in this information, leading to hallucination.
+- For details, see: https://www.kaggle.com/competitions/cure-bench/data 2 critical insight: general-purpose reasoning or even broad medical knowledge is insufficient for tasks that require dynamic, real-time information access.
+- Consequently, we propose a collaborative multi-agent framework that decouples these competencies.
+- 2 Methods In this section, we propose the Executor-Analyst Collaborative Framework, a modular architecture that decouples the distinct competencies of precise tool execution (“the hand”) and high-level clinical reasoning (“the brain”) (Figure 2).
+- The framework decomposes the therapeutic reasoning process into multi-agent workflow, while a specialized agent responsible for navigating the ToolUNiverse to retrieve raw, unstructured evidence and a long-context foundation model that synthesizes noisy evidence into coherent clinical rationales.
+- 3 Figure 2: Overview of the Executor-Analyst Collaborative Framework.
+- We address the context utilization failure by decoupling clinical reasoning into three specialized phases: (1) The Executor: This agent focuses solely on precise information retrieval, utilizing a self-consistency mechanism to aggregate top-k evidence and reasoning trace from the ToolUniverse.
+- Instead, its objective is context Aggregation.
+
+=== ABLATION (8 sentences, first 12) ===
+- Crucially, our approach underscores the potential of training-free architectural engineering, achieving state-of-the-art performance on CURE-Bench without the need for expensive end-to-end finetuning.
+- However, as this model was unavailable during the development phase, our architectural design and primary ablation studies focus on Gemini 2.5 era.
+- 2.2 The Analyst: Long-Context Clinical Reasoner To address the reasoning deficit inherent in smaller, tool optimized models, the Analyst employs Gemini 2.5 variant as a dedicated reasoning backbone.
+- 3 Experiments and Ablation studies Dataset.
+- Due to the late release of the phase2 set (phase2 testset), we prioritize phase2 for multiagent structure selection and final model comparisons, while retaining phase1 for ablation studies where resource constraints prevented re-evaluation.
+- While our current framework relies on Gemini 2.5 variants, the emergence of next-generation models (e.g., Gemini 3 Pro) offers new possibilities for the Analyst role.
+- This modularity allows our framework to seamlessly integrate stronger backbones without the need for expensive end-to-end retraining, ensuring adaptability in a fast-paced ecosystem.
+- Ablation studies on CURE-Bench reveal that reliable decision-making requires not just tool access but a topological structure preserving information diversity—our Stratified Ensemble (Late Fusion) mitigates early information bottlenecks and handles diverse retrieval paths.
+
+=== COST (11 sentences, first 12) ===
+- Furthermore, our stress tests reveal critical scaling insights: (1) a Context-Performance Paradox, where extending reasoning contexts beyond 12k tokens introduces noise that degrades accuracy; and (2) the Curse of Dimensionality in action spaces, where expanding toolsets necessitates hierarchical retrieval strategies.
+- Fine-tuned specifically for this domain and curated for precise therapeutics, TxAgent demonstrates significant utility in executing complex API calls and multi-turn conversation to access biomedical knowledge and reasoning.
+- Through the integration of search for fact-checking and supplementing tool-missing information, we enable robust, high-fidelity clinical decision-making without requiring costly domainspecific pre-training as illustrated in Figure 2.
+- We investigate two distinct topological configurations to optimize the collaboration between Executors and Analysts using a fixed computational budget (Figure 3).
+- Instead of a monolithic pool, we partition the Executor budget into n2 parallel subgroups, each subgroup is with n1 = Ntotal /n2 Executor instances.
+- 2) Trainingfree Adaptation: Exploring methods to teach models to navigate massive toolsets (> 1000) via In-Context Learning (ICL) or RAG-based documentation retrieval, eliminating the cost of fine-tuning for every new API update.
+- 4.2 The Context-Performance Paradox and Token Efficiency 1.0 94.5% 95.8% (n=127) (n=119) 90.4% (n=52) 96.0% (n=25) 94.1% (n=17) 8K -10 Correct Incorrect 0.00020 6K -8K Besides, our analysis reveals a counter-intuitive Context-Performance Paradox: extending the TxAgent’s context window does not linearly correlate with better reasoning.
+- As visualized in Figure 5, we observe a sharp performance decline (from 94% to 87.93%) when reasoning contexts exceed 12,000 tokens.
+- 93.3% (n=15) 87.9% (n=58) 0.8 Accuracy Density 0.00015 0.00010 0.6 0.4 0.2 0.00005 Reasoning Token Count 50000 60000 (a) Reasoning token distribution for samples.
+- K+ K K Token Range 12 40000 K-1 2 30000 10 20000 4K -6K 10000 2K -4K 0 0-2 K 0.0 0.00000 (b) Accuracy across different reasoning token ranges.
+- By estimating the semantic redundancy of tool outputs and rejecting irrelevant evidence before it consumes the context window, we can improve the signal-tonoise ratio and significantly reduce inference costs.
+
+=== SAMPLE_SIZE (4 sentences, first 12) ===
+- (d) Distribution and types of failure modes (n = 73 out of 413 multi-choice questions) observed in TxAgent, providing insights into common pitfalls and areas for improvement.
+- Beyond n > 20, the improvement gradually plateaus, reaching approximately 74.2% at n = 60.
+- 4.2 The Context-Performance Paradox and Token Efficiency 1.0 94.5% 95.8% (n=127) (n=119) 90.4% (n=52) 96.0% (n=25) 94.1% (n=17) 8K -10 Correct Incorrect 0.00020 6K -8K Besides, our analysis reveals a counter-intuitive Context-Performance Paradox: extending the TxAgent’s context window does not linearly correlate with better reasoning.
+- 93.3% (n=15) 87.9% (n=58) 0.8 Accuracy Density 0.00015 0.00010 0.6 0.4 0.2 0.00005 Reasoning Token Count 50000 60000 (a) Reasoning token distribution for samples.

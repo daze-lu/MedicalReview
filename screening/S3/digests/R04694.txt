@@ -1,0 +1,150 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedCalc-Pro: Solving Complex Medical Calculations with LLM Agents
+Siran Zhao♢ * , Ruihui Hou♢ * , Ziyue Huai♢ , Chennuo Zhang♢ ,
+Tong Ruan♢†
+♢
+East China University of Science and Technology, Shanghai, China,
+
+Abstract
+
+arXiv:2607.02879v1 [cs.AI] 3 Jul 2026
+
+Current benchmarks for evaluating large language models (LLMs) in medical calculation are largely based on simplified settings,
+where each patient case corresponds to a single calculator and the required tool is explicitly specified in the query. However,
+real clinical scenarios often require multiple calculators for joint evaluation, nestedscale calculation, and fuzzy queries that do
+not directly specify the target calculator. To
+this end, we propose a new medical calculation benchmark, MedCalc-Pro, which covers
+three progressively challenging task settings:
+single-calculator, multi-calculator, and nestedcalculator calculation settings. MedCalc-Pro
+contains 2,268 real-world clinical cases, covering 77 medical calculators across 14 clinical departments. Meanwhile, to address the
+limited performance of existing frameworks
+and methods in complex clinical scenarios,
+we further propose a more generalizable agent
+framework that supports multi-tool selection
+and nested-tool calling, while suppressing parameter error propagation through structured
+validation and evidence review. We conduct
+systematic comparisons across open-source,
+closed-source, and medical-specialized LLMs,
+and the results show that our framework
+achieves the best performance across all three
+task settings. This work provides a new benchmark and method for evaluating and applying
+LLMs in challenging medical calculation scenarios.
+
+1
+
+Patient Case
+A 26-year-old woman prese
+nted five days after delivery
+with fever, tachycardia, and
+tachypnea due to severe inf
+ection. On examination her
+temperature was 39.2 °C, h
+eart rate 128/min, respirator
+y rate 30/min, and blood pr
+essure 88/52 mmHg…
+
+Query
+
+Query
+
+Query
+Which tools should be used t
+o evaluate the patient's overa
+ll disease severity and progn
+ostic risk in the ICU?
+
+Single-Calculator
+
+Multi-Calculator
+
+Nested-Calculator
+
+MDRD GFR Equation
+
+CHA₂DS₂-VASc Score、
+HAS-BLED Score
+
+APACHE II Score
+(dependency: Glasgow
+Coma Scale)
+
+Final Answer
+
+Final Answer
+
+Final Answer
+
+eGFR = 15.60 mL/min/1.73
+m² CKD Stage G5
+
+CHA₂DS₂-VASc = 6
+HAS-BLED = 3
+
+GCS = 15
+APACHE II = 19
+
+Figure 1: Illustrative examples of three medical calculation scenarios: single-calculator, multi-calculator,
+and nested-calculator scenarios.
+
+computation and rule-based clinical score calculation (Huang et al., 2024; Chen, 2020). This issue is particularly salient in the medical domain.
+In clinical practice, medical calculators are widely
+used for risk assessment and prognosis prediction (Moons et al., 2015). Consequently, there has
+been growing interest in integrating LLMs with
+medical calculators.
+However, existing medical calculation benchmarks, including MedCalc-Bench (Khandekar
+et al., 2024), CMedCalc-Bench (Zhang et al.,
+2025), OpenMedCalc (Goodell et al., 2023), CalcQA (Zhu et al., 2025), and AgentMD (Jin et al.,
+2025), remain largely restricted to simplified settings. These benchmarks typically pair an explicit target-calculator query with a clinical case
+description, with each case corresponding to only
+one calculator. Such settings are insufficient for
+capturing more realistic medical calculation scenarios. In practice, multiple calculators often need
+
+Large language models (LLMs) have recently
+achiev
+
+=== SECTION HEADINGS ===
+Abstract | framework that supports multi-tool selection | Introduction | framework follows realistic medical calculation | Related Works | Methodology | Results | framework composed of four core modules: query | Experiment | Evaluation Setup | Ablation Study | Method | results. 3) Query rewriting improves downstream | Methods | Conclusion | Limitations and Future Work | evaluation rather than patient-level decision support. | data protection standards and institutional review | dataset for biomedical research question answering. | Methods in Natural Language Processing and the | dataset. For each case, we record the end-to-end | data construction. These prompts are provided to
+
+=== BENCHMARK (3 sentences, first 12) ===
+- In the medical domain, many early datasets, such as MedQA (Jin et al., 2021), PubMedQA (Jin et al., 2019), MedMCQA (Pal et al., 2022), and MMLU medical subjects (Hendrycks et al., 2021), primarily adopt multiple-choice and open-ended formats, which assess whether LLMs can recall and reason over medical knowledge.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- PubMedQA: A dataset for biomedical research question answering.
+
+=== BASELINE (4 sentences, first 12) ===
+- After determining the execution order, the extracted parameters are validated through a Baselines.
+- Our method improves Sub Overall by 32.27% and Parent Overall by 14.51% over the strongest baseline, MeNTi.
+- This indicates that even with the target calculator explicitly specified, reliable candidate filtering remains essential for sta- 4.3 Main Results To evaluate the effectiveness of the proposed model, we conduct systematic comparisons with all baseline methods.
+- Our method improves Tool Selection R-F1 by 13.05% and Score Accuracy by 4.77% over the strongest baseline, MedRaC.
+
+=== ARCHITECTURE (4 sentences, first 12) ===
+- The model’s numerical reasoning and calculation performance is often subpar (Morris et al., 2023b), reducing transparency and making intermediate steps difficult to verify, which is particularly critical in medical scenarios.
+- The results show that: 1) Retrieval is critical for tool selection.Removing retrieval causes the largest drop in the single-calculator task: R-F1, Extract, and Score decrease by 19.96%, 17.61%, and 12.40%, respectively.
+- As a result, the present benchmark does not assess the model’s ability to proactively interact under incomplete information, nor does it capture performance in collaborative multi-turn clinical calculation.
+- In particular, Parameter Value Error and Enum Mapping Error account for a large proportion of the residual cases, indicating that parameter normalization remains a critical step in the pipeline.
+
+=== ABLATION (6 sentences, first 12) ===
+- 2) Variant1 is crucial for multi-step execution.
+- Removing Variant-1 most severely affects nested-calculator tasks, where Extract decreases by 19.70%, Parent Overall by 11.3%, and Sub Overall by 6.5%.
+- This suggests that Variant-1 and auditing are essential to prevent parameter errors from propagating through dependency chains and affecting final results.
+- Methods Single-Calculator Multi-Calculator R-F1 Extract Score R-F1 Extract Score Ours 99.62 w/o rewrite 89.70 w/o retrieval 79.66 w/o variant-1 93.90 53.56 41.69 35.95 41.86 80.15 59.97 77.67 57.02 67.75 55.59 75.29 58.98 53.72 46.52 41.86 51.64 59.53 49.81 46.08 53.36 R-F1 Dep.
+- Table 5: Ablation results on the nested-calculator task.
+- Table 4: Ablation results on the single-calculator and multi-calculator tasks.
+
+=== COST (12 sentences, first 12) ===
+- After filtering for cases with sufficient clinical information to compute all required calculators, we obtain 92 additional multi-calculator cases covering 33 rulebased calculators.
+- This design better simulates realistic medical calculation requests, where Given a patient’s electronic medical record (EMR) and a query Q, the task aims to select appropriate medical calculators from a set of candidates and compute the corresponding answer based on the patient’s clinical information.
+- Although F1 increases monotonically with larger candidate budgets, the marginal gain quickly diminishes: when Kcand increases from 32 to 64, the average F1 only improves from 64.57% to 66.73% (+1.16%).
+- Meanwhile, the prompt length in the tool selection stage grows almost proportionally with the number of candidate tool descriptions, making the token consumption with Kcand = 64 nearly twice that of Kcand = 32.
+- Considering the minimal performance gain and substantially higher inference cost, we adopt Kcand = 32.
+- Avg Input Tokens Avg Output Tokens MeNTi MedRaC ReAct Ours 38.76 13.53 53.29 37.14 30.86 24.77 31.31 63.06 8,940 3,149 59,136 22,946 4,439 1,711 3,382 4,857 the proposed framework.
+- Table 10: Comparison of performance and inference cost across methods.
+- is reported in percentage, and Avg Input/Output Tokens denote the average number of input/output tokens.
+- A.3 Cost-Efficiency Analysis To further analyze the computational cost of different methods, we conduct a component-level efficiency analysis.
+- For each case, we record the end-to-end running time as well as the total number of input and output tokens consumed during inference.
+- Determine whether any input parameter represents a composite score that must be COMPUTED by another medical calculator (rather than directly extracted from the patient record).
+- A parameter is a dependency if its value must be COMPUTED via another scoring system, not directly read from the patient record.
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- Specifically, we use regular expression matching to identify clinical records that explicitly mention multiple calculator names and scores from 180,142 cases, obtaining 3,517 candidate descriptions.
+- Conclusion In this work, we introduce MedCalc-Pro, a benchmark consisting of 2,268 cases and 77 calculators, incorporating three task types: singlecalculator, multi-calculator, and nested-calculator calculation, which better reflect real-world clinical scenarios.
+- Specifically, we randomly sample 100 cases from the single-calculator dataset and 100 cases from the multi-calculator dataset, and include all 62 cases from the nested-calculator dataset.

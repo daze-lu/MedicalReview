@@ -1,0 +1,124 @@
+=== FIRST PAGES (title, authors, abstract) ===
+NurseLLM:
+The First Specialized Language Model for Nursing
+Md Tawkat Islam Khondaker♠♡ Julia Harrington♠♢ Shady Shehata♠△
+♠ Yourika Labs, ♡ The University of British Columbia,♢ Western University,△ University of Waterloo
+
+{mtawkat,jharrington,sshehata}@yourika.ai
+
+arXiv:2510.07173v1 [cs.CL] 8 Oct 2025
+
+Abstract
+Recent advancements in large language models
+(LLMs) have significantly transformed medical systems. However, their potential within
+specialized domains such as nursing remains
+largely underexplored. In this work, we introduce NurseLLM, the first nursing-specialized
+LLM tailored for multiple choice questionanswering (MCQ) tasks. We develop a multistage data generation pipeline to build the first
+large scale nursing MCQ dataset to train LLMs
+on a broad spectrum of nursing topics. We
+further introduce multiple nursing benchmarks
+to enable rigorous evaluation. Our extensive
+experiments demonstrate that NurseLLM outperforms SoTA general-purpose and medicalspecialized LLMs of comparable size on different benchmarks, underscoring the importance
+of a specialized LLM for the nursing domain.
+Finally, we explore the role of reasoning and
+multi-agent collaboration systems in nursing,
+highlighting their promise for future research
+and applications.
+
+1
+
+Introduction
+
+The rapid progress of large language models
+(LLMs) (Taori et al., 2023; Chiang et al., 2023;
+Jiang et al., 2023; Qwen, 2024; Gemma et al., 2024;
+Abdin et al., 2024; Dubey et al., 2024) has revolutionized general medical AI systems in clinical
+applications (Christophe et al., 2024; Qin et al.,
+2024; Ankit Pal, 2024). However, the potential of
+LLMs in a specialized domain like nursing is yet
+to be explored.
+Nursing and medicine, while essential for healthcare, operate within different domains of knowledge. Medicine usually adheres to the biomedical model, emphasizing diagnosis and treatment (CRNA, 2022), while nursing focuses on
+holistic, person-centered care that includes advocacy, education, and emotional support (CRNA,
+2022; Mazzotta, 2016). The same patient may be
+
+viewed differently by nurses and physicians due to
+their unique approach to care (Vreugdenhil et al.,
+2023). With more than 28 million nurses worldwide, representing the largest segment of the global
+health workforce (WHO, 2025), the profession demands artificial intelligence (AI) tools designed
+specifically around its values and decision-making
+processes. A nursing-specific LLM must reflect
+this distinct perspective, moving beyond generic
+medical applications to truly support the holistic
+nature of nursing practice.
+Another challenge of employing LLMs in nursing applications is the rigorous evaluation of the
+models on nursing questions. While the existing
+benchmarks (Singhal et al., 2023; Jin et al., 2021;
+Pal et al., 2022) evaluate LLMs on the generic
+medical knowledge, how these LLMs would situate themselves in nursing specialized questionanswering exams like the NCLEX (National Council Licensure Examination) is still unexplored. The
+NCLEX1 is a standardized entry-to-practice examination required for nurses in the United States and
+Canada to become licensed to practice as Registered Nurses (RN) or Licensed Practical Nurses
+(LPN). The NCLEX uses computer-adaptive testing (CAT) technology to administer the exam and
+measures clinical judgment and decision-making
+abilities through a variety of questions2 .
+To address these gaps, we introduce NurseLLM the
+first nursing specialized LLM to the best of our
+knowledge. In th
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | data generation pipeline. We further develop three | Data Generation | dataset. | Related Works | data-shift can further exacerbate inequities in care, | result, we created a comprehensive and diverse list | Methodology | data generation and NurseLLM training in Figure 1. | Experimental Setup | Evaluation Benchmarks | experiments. Please note that we do not include | Results | Ablation Study on Training Data | Data Quantity (K) | Ablation Study on Base Models | result reflects that a generic medical specialized | Conclusion | Limitations and Ethics Statement | Limitations | Data Generation Timeline. In this work, we use | Data Quality. We develop an automated data | Data Collection. As mentioned in Section 3, we | Evaluation of pain management involves assessing | evaluation | Methods for quality assessment and improvement | Evaluation of Education Outcomes | data analytics
+
+=== BENCHMARK (17 sentences, first 12) ===
+- LLMs are commonly benchmarked on the existing MCQ datasets on medical knowledge like MedQA (Jin et al., 2021), MedMCQA (Pal et al., 2022), and MMLU-Medical (Hendrycks et al., 2021).
+- (2025) introduce more challenging benchmark MedXpertQA to evaluate expert-level and advanced reasoning capabilities of LLMs spanning across 11 body systems.
+- We further employ GPT-4o to extract nursing exclusive questions from MultiMedQA (Singhal et al., 2023).
+- MultiMedQA is a collection consisting of multiple generic medical QA datasets.
+- In this way, we mine a subset of MultiMedQA, namely MultiNurseQA to evaluate LLMs on the nursingrelated questions.
+- Therefore, as summarized in Section 4.3, we develop three distinct benchmark datasets: NCLEXTest, GPT4o-Test, MultiNurseQA, and in conjunction with MultiMedQA, we provide a comprehensive and rigorous framework for evaluating LLMs across both nursing-specific and general medical domains.
+- MultiMedQA: A comprehensive suit (Singhal et al., 2023) consisting multiple medical question-answering datasets.
+- MultiNurseQA: A subset of MultiMedQA topic modeled exclusively for nursing questions.
+- 97.16 95 94.97 91.86 Performance 90 85 80 84.92 83.33 84.56 83.56 85.36 84.87 Performance on MultiMedQA We compare the models’ performance on the generic medical benchmark MultiMedQA in Table 1.
+- How- Performance on MultiNurseQA We further compare the models’ performance on the ‘nursing’ subset of MultiMedQA, namely MultiNurseQA in Table 2.
+- As observed, Med42 continues to outperform NurseLLM, consistent with MultiMedQA.
+- When compared with the results from MultiMedQA (Table 1), a general decline in model performance is evident on MultiNurseQA.
+
+=== BASELINE (9 sentences, first 12) ===
+- We use this rationale later to train NurseLLM with chain-of-thought (CoT) (Wei et al., 2022) reasoning.
+- Please note that we do not include any closed-source LLMs like ChatGPT in our experiments because (i) The size of the closed-source models is not comparable to our baseline, and (ii) We do not intend to pass our NCLEX-Test benchmark to closed-source LLMs due to proprietary reasons.
+- However, NurseLLM is still able to maintain comparable performance with other baselines.
+- 5.2 ever, other baseline LLMs struggle to compete with NurseLLM, which again signifies the necessity for a nursing specialized LLM.
+- We show that NurseLLM exhibits impressive performance on NCLEX questions compared to the other similar baselines.
+- As discussed in Section 4, we omit evaluating closed-source LLMs since (i) the size of the closed-source models is not comparable to our baselines, and (ii) we do not intend to expose the NCLEX-Test benchmark to closed-source LLMs due to the proprietary reasons.
+- NurseLLM can also be regarded as a promising baseline to develop more robust and effective LLMs suited for nursing applications.
+- Chain of thought prompting elicits reasoning in large language models.
+- In contrast, for hard questions, MAS requires about 5× more time than a single-LLM baseline, as the architecture initiates a multi-round debate among Figure D.1: Example of a NurseLLM response along with the reasoning.
+
+=== ARCHITECTURE (26 sentences, first 12) ===
+- Finally, we explore the role of reasoning and multi-agent collaboration systems in nursing, highlighting their promise for future research and applications.
+- We further investigate the potential of reasoning and multi-agent collaboration systems within the nursing domain, revealing their promising implications for future advancements in the field.
+- However, recent studies (Chen et al., 2024a; Liu et al., 2024; Jeong et al., 2024) expose a critical gap of medical LLMs on the clinical domain.
+- 6.2 NurseLLM as Multi-Agent System The exploration of multi-agent systems (MAS) has gained increasing attraction among researchers (Hu Pain Management Toxicology Final Prediction ICU Orchestrator Ophthalmic Moderator Emergency Room Figure 7: Workflow of our multi-agent collaborative system.
+- (2024), we deploy NurseLLM as a multi-agent collaborative system (Figure 7) to study its capability in the nursing domain.
+- The workflow of our MAS is designed as follows: (1) upon receiving a nursing question an Orchestrator LLM first determines the difficulty of the question.
+- Otherwise, the question is routed to a group of LLMs dynamically assigned by the Orchestrator, where each LLM is an Expert in different nursing specializations.
+- The Experts then involve in a multi-round collaborative debate.
+- Finally, a Moderator analyzes discussions among the Experts and provides the final answer as the verdict.
+- This finding demonstrates that we can further improve the capability of nursing LLMs by deploying in a multi-agent collaborative system.
+- Finally, we explore the potential of reasoning-driven and multi-agent collaborative approaches within the nursing domain, showcasing their potential for advancing intelligent systems in nursing applications.
+- MDAgents: An adaptive collaboration of LLMs for medical decision-making.
+
+=== ABLATION (4 sentences, first 12) ===
+- Each question (without the MCQ options) must be inside "question" key.
+- 7 9 Ablation Study on Training Data Quantity 76 Accuracy 74 72 70 68 60 80 100 Data Quantity (K) 120 140 Figure 8: Ablation study on the performance of the model trained on different sample size.
+- We conduct an ablation study to investigate the relation between the quantity of post-training data and the performance of NurseLLM.
+- 8 Ablation Study on Base Models Base Models LLaMA OpenBioLLM Med42 Accuracy 72 73 76 Table 3: Ablation study on the base models used for finetuning.
+
+=== COST (5 sentences, first 12) ===
+- The NCLEX uses computer-adaptive testing (CAT) technology to administer the exam and measures clinical judgment and decision-making abilities through a variety of questions2 .
+- Inspired by this, we attempt to study how incorporating reasoning during the inference time (Snell et al., 2025).
+- Hence, considering the cost of high-quality synthetic data acquisition, we opted to limit the synthetic dataset to a sample size of 140K.
+- Scaling LLM test-time compute optimally can be more effective than scaling parameters for reasoning.
+- For easy questions, our MAS framework incurs comparable latency to a single-LLM setup, since such questions are routed directly to a single LLM by the orchestrator.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- For this purpose, we generate one NCLEX QA per concept with GPT-4o and use these 1, 830 samples as GPT4o-Test benchmark.
+- For this purpose, we use a small human-labeled dataset of 100 samples as our validation set.

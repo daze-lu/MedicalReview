@@ -1,0 +1,209 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at ICLR 2026
+
+I N - THE -F LOW AGENTIC S YSTEM O PTIMIZATION FOR
+E FFECTIVE P LANNING AND T OOL U SE
+Zhuofeng Li∗1,2 , Haoxiang Zhang∗1,3 , Seungju Han1 , Sheng Liu1 , Jianwen Xie4 ,
+Yu Zhang2 , Yejin Choi1 , James Zou†1 , Pan Lu∗†1
+1
+Stanford University, 2 Texas A&M University, 3 UC San Diego, 4 Lambda
+Website: https://agentflow.stanford.edu
+Code
+Model
+Demo
+Visualize
+
+Outcome-driven reinforcement learning has advanced reasoning in large language
+models (LLMs), but prevailing tool-augmented approaches train a single, monolithic policy that interleaves thoughts and tool calls under full context; this scales
+poorly with long horizons and diverse tools and generalizes weakly to new scenarios. Agentic systems offer a promising alternative by decomposing work across
+specialized modules, yet most remain training-free or rely on offline training decoupled from the live dynamics of multi-turn interaction. We introduce AGENTF LOW, a trainable, in-the-flow agentic framework that coordinates four modules
+(planner, executor, verifier, generator) through an evolving memory and directly
+optimizes its planner inside the multi-turn loop. To train on-policy in live environments, we propose Flow-based Group Refined Policy Optimization (Flow-GRPO),
+which tackles long-horizon, sparse-reward credit assignment by converting multiturn optimization into a sequence of tractable single-turn policy updates. It broadcasts a single, verifiable trajectory-level outcome to every turn to align local planner decisions with global success and stabilizes learning with group-normalized
+advantages. Across ten benchmarks, AGENT F LOW with a 7B-scale backbone
+outperforms top-performing baselines with average accuracy gains of 14.9% on
+search, 14.0% on agentic, 14.5% on mathematical, and 4.1% on scientific tasks,
+even surpassing larger proprietary models like GPT-4o. Further analyses confirm
+the benefits of in-the-flow optimization, showing improved planning, enhanced
+tool-calling reliability, and positive scaling with model size and reasoning turns.
+AgentFlow
+
+Bamboogle
+
++7.0%
+
+MedQA
+80.0
+
+Science
+
+GPQA
+
+76.0
+
+47.0
+
+53.0
+
+31.0
+
+Math
+
+2Wiki
+
+71.2
+58.4
+
++10.1%
+Search
+
+60.0
+51.3
+
+37.0
+
+GameOf24
+
++19.8%
+
+69.6
+
+16.7
+
+19.2
+17.2
+
+57.0
+
+25.3
+
+47.4
+
+40.0
+
+AMC23
+AIME24
+
+GAIA
+
+HotpotQA (Search)
+
+GAIA (Agentic)
+
+HotpotQA
+Qwen-2.5-7B
+TIR (7B)
+
+AIME24 (Math)
+
+GPT-4o (~200B)
+ToRL (7B)
+
+Search-R1 (7B)
+AutoGen (7B)
+
+GameOf24 (Math)
+
+ReSearch (7B)
+AgentFlow (7B)
+
+GPQA (Science)
+
+Musique
+
+33.1
+61.5
+
+2Wiki (Search)
+Accuracy (%)
+
+AgentFlow (w/o Flow-GRPO)
+
++15.9%
+
+Accuracy (%)
+
+arXiv:2510.05592v2 [cs.AI] 22 Jul 2026
+
+A BSTRACT
+
+Agentic
+
+Figure 1: Left: Performance of AGENT F LOW with a 7B-scale backbone before and after FlowGRPO tuning across ten diverse reasoning benchmarks. Flow-GRPO substantially improves performance by enhancing planning quality and tool-calling reliability. Right: AGENT F LOW achieves
+consistent gains over top baselines, including base LLMs, tool-integrated RL models, and trainingfree agentic systems. All 7B results use Qwen2.5-7B-Base/Instruct as the backbone and tools.
+*Equal contribution. † Co-senior authors. Work was partially done while ZL and HZ were visiting Stanford.
+
+1
+
+Published as a conference paper at ICLR 2026
+
+1
+
+I NTRODUCTION
+
+Recent advances in large language models (LLMs) have unlocked remarkable reasoning capabilities,
+largely driven by reinforcement learning (RL) from outcome-based feedback. By fine-tuning models
+to maximi
+
+=== SECTION HEADINGS ===
+result = calculate_check_digit("100370510") | Conclusion: The memory is not complete and accurate enough to answer | Conclusion: The memory is complete and accurate enough to answer the | Limitation | result using a search engine. | result = (numbers[0] + numbers[1]) * (numbers[3] - numbers[2]) | result = (numbers[2] - numbers[0]) * (numbers[3] / numbers[1]) / | result = (6 * 9) - ((1 + 1) * 15)
+
+=== BENCHMARK (6 sentences, first 12) ===
+- Figure 8 shows results on two knowledge-intensive tasks, 36.0 2Wiki and MedQA, which exhibit 28.8 28.7 28.5 +19.5 distinct optimization patterns along-22.4 -55.3 19.5 13.6 -22.4 10.9 side improved task accuracy.
+- For -24.8 6.3 4.0 2Wiki, which requires broad factual (b) MedQA knowledge, Flow-GRPO optimizes (a) 2Wiki the planner to increase Google Search usage by 42.0%.
+- specialized MedQA benchmark, which requires deep, domain-specific information retrieval, finetuning shifts the planner away from general tools, reducing Google Search calls (66.2→10.9%) in favor of in-document Web Search (0→19.5%) and specialized Wikipedia Search (0→59.8%).
+- Llm-medqa: Enhancing medical question answering through case studies in large language models.
+- • MedQA (Jin et al., 2021) features text-based multiple choice problems assembled from professional medical licensing examinations.
+- We further investigate how the backbone LLM scale affects AGENT F LOW’s performance and the efficacy of Flow-GRPO on GameOf24, AMC23, and MedQA.
+
+=== BASELINE (18 sentences, first 12) ===
+- Across ten benchmarks, AGENT F LOW with a 7B-scale backbone outperforms top-performing baselines with average accuracy gains of 14.9% on search, 14.0% on agentic, 14.5% on mathematical, and 4.1% on scientific tasks, even surpassing larger proprietary models like GPT-4o.
+- Right: AGENT F LOW achieves consistent gains over top baselines, including base LLMs, tool-integrated RL models, and trainingfree agentic systems.
+- (3) Through comprehensive experiments on ten benchmarks, we show that AGENT F LOW with a 7B backbone outperforms specialized baselines and even larger proprietary models.
+- As shown in Figure 3(a), the LLM interleaves reasoning and tool calls, producing a chain of thought within <think></think> tokens followed by tool invocations (e.g., <tool call></tool call>).
+- By decomposing tasks and assigning subproblems to modules with dedicated tools and capabilities (e.g., planner, coder, critic), they can address complex problems such as web browsing, document processing, and multi-stage programming that exceed the scope of a single model.
+- We visualize the gains of AGENT F LOW to the each baseline in the ∆ columns .
+- More details on baseline implementations are in §C.3.
+- AGENT F LOW consistently outperforms all baseline models by large margins.
+- Replacing the frozen Qwen2.5-7B-Instruct baseline with a stronger proprietary model, GPT-4o, yields only a modest 5.8% average gain.
+- This results in a catastrophic performance collapse, with an average accuracy drop of 19.0% compared to the frozen baseline.
+- In contrast, training the planner with our on-policy Flow-GRPO method proves highly effective: by optimizing for the final outcome, the planner learns to handle longhorizon workflows, achieving a 17.2% average gain over the frozen baseline.
+- We 0.4 220 compare AGENT F LOW (trained 0.7 0.3 210 with Flow-GRPO) against a mono0.6 200 lithic tool-integrated reasoning 0.2 190 baseline (ToRL) on AIME24.
+
+=== ARCHITECTURE (24 sentences, first 12) ===
+- They consist of multiple modules—often distinct LLMs with prescribed roles (e.g., planner, critic) or specialized components with dedicated tools and capabilities (e.g., executor, coder)—that coordinate via shared memory and inter-module communication.
+- However, achieving robust coordination in such systems ultimately requires training, since handcrafted logic or static prompting cannot reliably capture when and how modules should collaborate, adapt to evolving tool outputs, or recover from early mistakes.
+- Thus, agentic systems struggle with sparse rewards, brittle adaptation, and inefficient orchestration in dynamic environments.
+- By coordinating specialized modules through an evolving memory, it enables adaptive long-horizon planning and robust tool orchestration.
+- (b) Agentic systems decompose tasks across multiple specialized modules (e.g., planner, coder) that collaborate.
+- These systems are typically training-free, orchestrated by handcrafted logic or prompting.
+- As shown in Figure 3(b), these frameworks deploy multiple specialized modules—often distinct LLMs with carefully designed prompts and roles—within a collaborative workflow.
+- By decomposing tasks and assigning subproblems to modules with dedicated tools and capabilities (e.g., planner, coder, critic), they can address complex problems such as web browsing, document processing, and multi-stage programming that exceed the scope of a single model.
+- A central limitation, however, is that these systems are typically training-free: modules remain frozen pre-trained models orchestrated by handcrafted logic or prompting heuristics.
+- It is trained via Flow-based Group Refined Policy Optimization (Flow-GRPO), which enables multi-turn reinforcement learning and stable optimization under collaborative dynamics.
+- Many such systems are training-free, orchestrating pre-trained LLMs with handcrafted logic and prompting, as seen in frameworks like AutoGen (Wu et al., 2024), MetaGPT (Hong et al., 2024), and OctoTools (Lu et al., 2025).
+- This static approach, however, limits their ability to learn and adapt collaborative strategies from experience.
+
+=== ABLATION (8 sentences, first 12) ===
+- 4.3 T RAINING S TRATEGIES ON THE P LANNER We conduct an ablation study to analyze the impact of different training strategies for the Action Planner module in AGENT F LOW, with results reported in Table 3.
+- Each model configuration within the Llama family provides dual versions: foundational and instruction-following variants.
+- • GPT-4o Series (Hurst et al., 2024), produced by OpenAI, includes several model variants such as GPT-4o and GPT-4o-mini, with training leveraging extensive multimodal datasets encompassing text, vision, and audio modalities.
+- Failure Case: AGENT F LOW w/o Flow-GRPO Action Step 1: • Tool: Python Coder • Sub-goal: Generate and test all possible combinations of the numbers [1, 1, 1, 13] using basic arithmetic operations and parentheses to find an expression that equals 24.
+- Failure Case: AGENT F LOW w/o Flow-GRPO Action Turn 1: • Tool: Web Search • Sub-goal: Retrieve information from the YouTube video “The Thinking Machine” (Artificial Intelligence in the 1960s) to identify the name of the scientist who made the prediction about thinking machines or robots.
+- Failure Case: AGENT F LOW w/o Flow-GRPO Action Step 1: • Tool: Wikipedia Search • Sub-goal: Retrieve the Tropicos ID of the Order Helotiales from Wikipedia.
+- Success Case but stuck in dense information: AGENT F LOW w/o Flow-GRPO Action Step 1: Initial Wikipedia Search • Tool: Wikipedia Search • Sub-goal: Retrieve information about the part of Handel’s Messiah that refers to the birth of Jesus in Bethlehem.
+- Failure Case: AGENT F LOW w/o Flow-GRPO Action Step 1: • Tool: Google Search • Sub-goal: Search for information about the film “Pugachev” (1978) and identify the director and any awards they received.
+
+=== COST (25 sentences, first 12) ===
+- Finally, we demonstrate that these benefits generalize, with consistent gains from scaling backbone size and turn budget (§4.4).
+- Further analyses reveal improved planning, enhanced tool-calling reliability, and positive scaling with model size and turn budgets.
+- As shown in Figure 3(a), the LLM interleaves reasoning and tool calls, producing a chain of thought within <think></think> tokens followed by tool invocations (e.g., <tool call></tool call>).
+- token <answer> </answer > <answer> </answer > Module N Answer o Answer o (a) Tool-Integrated Reasoning Models (LLM Agents) Answer Query Module 1 o Module 2 Answer o (b) Training-Free Agentic Systems Figure 3: Comparison of two paradigms of LLMs with tool use.
+- The process repeats until v t = 1 (termination) or a predefined maximum turn budget is reached.
+- Let sti = (q, K, Mit ) be the state at turn t of rollout i, ati the planner’s action (a token sequence of length |ati |), and oi the final response.
+- 7 Published as a conference paper at ICLR 2026 1 Question: Compute the check digit the Tropicos ID for the Order Helotiales would have if it were an ISBN-10 number.
+- • Tool call: query="Compute the check digit for 100370510 as an ISBN-10 number” • Result: 3 (printed output).
+- This failure arises from the token-level imitation objective of SFT, which misaligns with trajectorylevel task success and prevents the planner from adapting to dynamic tool feedback or recovering from compounding errors.
+- On knowledge-intensive benchmarks such as 2Wiki and GAIA, a larger turn budget enables AGENT F LOW for deeper information retrieval.
+- 9 Published as a conference paper at ICLR 2026 Training Reward (Acc.) Response Length (tokens) Validation Reward (Acc.) Flow-GRPO efficiency over toolTraining Reward Trend Flow-GRPO (ours) 0.8 Response Length Trend 230 ToRL integrated reasoning RL.
+- In-depth analyses confirm improved planning and tool-calling reliability, along with positive scaling trends in model size and allowed turn budgets.

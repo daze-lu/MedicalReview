@@ -1,0 +1,152 @@
+=== FIRST PAGES (title, authors, abstract) ===
+When KV Cache Reuse Fails in Multi-Agent Systems:
+Cross-Candidate Interaction is Crucial for LLM Judges
+Sichu Liang 1 * , Zhenglin Wang 1 * , Jiajia Chu2 , Pengfei Xia2 , Hui Zang2† , Deyu Zhou 1†
+1
+Southeast University 2 Huawei Technologies Ltd
+
+arXiv:2601.08343v1 [cs.MA] 13 Jan 2026
+
+Abstract
+
+(1) Dense Prefill
+Agent1
+
+Multi-agent LLM systems routinely generate
+multiple candidate responses that are aggregated by an LLM judge. To reduce the dominant prefill cost in such pipelines, recent
+work advocates KV cache reuse across partially shared contexts and reports substantial
+speedups for generation agents. In this work,
+we show that these efficiency gains do not
+transfer uniformly to judge-centric inference.
+Across GSM8K, MMLU, and HumanEval, we
+find that reuse strategies that are effective for
+execution agents can severely perturb judge
+behavior: end-task accuracy may appear stable, yet the judge’s selection becomes highly
+inconsistent with dense prefill. We quantify
+this risk using Judge Consistency Rate (JCR)
+and provide diagnostics showing that reuse systematically weakens cross-candidate attention,
+especially for later candidate blocks. Our ablation further demonstrates that explicit crosscandidate interaction is crucial for preserving
+dense-prefill decisions. Overall, our results
+identify a previously overlooked failure mode
+of KV cache reuse and highlight judge-centric
+inference as a distinct regime that demands dedicated, risk-aware system design. 1
+
+1
+
+Agent2 Agent3 Agent4
+
+Prefill
+Final Answer: √
+Best Agent: 1
+(2) KV Cache Reuse
+Agent1
+
+Agent2 Agent3 Agent4
+
+The answer is correct, but
+the judgment of the best
+agent is inconsistent.
+
+Modify
+Final Answer: √
+Best Agent: 2
+Text
+
+KV Cache
+
+Figure 1: Illustration of decision non-invariance under
+judge-side KV cache reuse. Top: dense prefill recomputes the judge KV cache and selects Agent 1. Bottom:
+KV reuse stitches/modifies cached KV blocks, keeping
+the final answer correct but changing the selected best
+agent, despite identical candidate texts.
+
+preference modeling (Rafailov et al., 2023; Ouyang
+et al., 2022; Sun et al., 2025; Ye et al., 2025b),
+and search-based inference (Yao et al., 2023; Besta
+et al., 2024), where multiple candidate solutions
+are generated and subsequently evaluated.
+
+Introduction
+
+Modern intelligent systems often reason by considering multiple alternatives rather than committing to a single trajectory—a pattern observed in
+human decision-making and in AI systems that
+rely on search, sampling, and planning (Churchland et al., 2008; Browne et al., 2012; Silver et al.,
+2016). Large language models (LLMs) have begun to exhibit similar behavior through techniques
+such as multi-sample decoding (Leviathan et al.,
+2023; Gui et al., 2024; Sun et al., 2024), selfconsistency (Wang et al., 2023; Li et al., 2025c),
+
+LLM-based multi-agent systems (MAS) (Hong
+et al., 2024; Wu et al., 2024) represent a concrete
+instantiation of this paradigm, where multiple execution agents generate diverse candidate outputs
+that are aggregated by a central meta-agent (Zhang
+et al., 2025c) responsible for planning, coordination or judging (Chen et al., 2024; Fourney et al.,
+2024; Zhang et al., 2025b). To enable such collaboration, execution agents and the meta-agent must
+repeatedly exchange intermediate reasoning, candidate outputs, and contextual information, leading
+to substantial overlap in their effective input contexts(Wang et al., 2025; Zhang et al., 2025a). While
+
+* Equal Contribution
+†
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Experiments | Experimental Setup | Evaluation Metrics | Results and Analysis | Method | methods. This indicates that judge-side reuse is | methods are provided in Appendix A.5. This is | Ablation Studies | Discussion and Future Directions | Conclusion | Limitations | evaluation and safeguards. Finally, while KV reuse | Results | Datasets Details | evaluation protocol as closely as possible; for full | Evaluation Instructions:
+
+=== BENCHMARK (12 sentences, first 12) ===
+- Across GSM8K, MMLU, and HumanEval, we find that reuse strategies that are effective for execution agents can severely perturb judge behavior: end-task accuracy may appear stable, yet the judge’s selection becomes highly inconsistent with dense prefill.
+- The primary metric for the judge’s final answer: exact-match accuracy for GSM8K and MMLU, and Pass@1 for HumanEval (also denoted as Acc.
+- Settings MMLU GSM8K HumanEval Shuffle Method Acc.
+- Ablation Studies Unless otherwise specified, all ablations focus on the shuffle regime, which is particularly challenging for judge-side reuse due to order-induced layout changes; we use MMLU under Progressive Refinement with shuffled candidate order as a representative testbed.
+- Specifically, for MMLU we design a dedicated role prompt (MMLU Solver) tailored to multiple-choice reasoning in Figure 11; for GSM8K we reuse KVCOMM’s Math Solver role prompt in Figure 9; and for HumanEval we reuse the Programming Expert role prompt in Figure 10.
+- We evaluate on: (i) a fixed MMLU3 validation subset of 153 questions sampled with seed=888; (ii) the full GSM8K4 test set (1,319 problems); and (iii) the full HumanEval5 Python set (161 tasks).
+- https://huggingface.co/datasets/cais/mmlu https://huggingface.co/datasets/openai/gsm8k 5 https://huggingface.co/datasets/openai/ openai_humaneval 3 4 16 Figure 9: Math Solver Prompting Template.
+- MMLU Solver Solve the MMLU multiple-choice question (A/B/C/D; only one is correct).
+- The Question is: {user_question} At the same time, the output of other agents is as follows: Agent 1 as a MMLU Solver: {agent_1_current} Agent 2 as a MMLU Solver: {agent_2_current} Agent 3 as a MMLU Solver: {agent_3_current} 18 Figure 12: FinalSelectBest for Math Prompting Template.
+- 3) Last line: The answer is <number> The task is: {user_question} Candidate Agent Answers: Agent 1, role is Math Solver, output is: {agent_1_current} Agent 2, role is Math Solver, output is: {agent_2_current} Agent 3, role is Math Solver, output is: {agent_3_current} Agent 4, role is Math Solver, output is: {agent_4_current} 19 Figure 13: FinalSelectBest for MMLU Prompting Template.
+- FinalSelectBest for MMLU You are a judge that selects which agent produced the best multiple-choice answer.
+- The task is: {user_question} Candidate Agent Answers: Agent 1, role is MMLU Solver, output is: {agent_1_current} Agent 2, role is MMLU Solver, output is: {agent_2_current} Agent 3, role is MMLU Solver, output is: {agent_3_current} Agent 4, role is MMLU Solver, output is: {agent_4_current} 20 Figure 14: FinalSelectBest for Code Prompting Template.
+
+=== BASELINE (6 sentences, first 12) ===
+- remains close to the dense-prefill baseline, indicating that the judge’s cross-candidate comparison is highly sensitive to judge-side reuse.
+- Our findings are obtained under a specific judging protocol (joint multi-candidate selection with structured outputs) and candidate-generation settings (few-shot prompting and chain-of-thought style rationales).
+- Revisiting self-consistency from dynamic distributional alignment perspective on answer aggregation.
+- Self-consistency improves chain of thought reasoning in language models.
+- A.4 Slot-Aligned Stabilization Baseline We evaluate a slot-aligned variant that indexes reuse decisions by fixed candidate slots to test whether slot identity alone can stabilize reuse under shuffle.
+- Your job is to select which single agent produced the best answer.
+
+=== ARCHITECTURE (37 sentences, first 12) ===
+- To enable such collaboration, execution agents and the meta-agent must repeatedly exchange intermediate reasoning, candidate outputs, and contextual information, leading to substantial overlap in their effective input contexts(Wang et al., 2025; Zhang et al., 2025a).
+- However, in multi-agent settings, simple prefix-based reuse is often ineffective: although agents typically share substantial contextual overlap (e.g., task instructions or exchanged messages), their prompts frequently diverge due to role specifications, intermediate reasoning, or agent-specific context.
+- This has motivated cross-prefix (approximate) reuse methods that enable reuse under partially shared prefixes and have reported substantial speedups for generation agents in multi-agent pipelines (Yang et al., 2025; Yao et al., 2025; Ye et al., 2025a; Lu et al., 2025).
+- Most existing studies evaluate KV reuse primarily from the perspective of execution agents, implicitly assuming that efficiency gains transfer uniformly across all components of a multi-agent pipeline.
+- These results highlight judge-centric inference as a distinct regime in which preserving cross-candidate interactions is critical.
+- KVCOMM (Ye et al., 2025a) further brings crossprefix reuse to multi-agent systems by using anchor examples to correct cache deviations across agentspecific prompts.
+- (ŷ, î) = J(pJ , x, y1:N ) , LLM-Based Multi-Agent Systems.
+- LLMbased multi-agent systems coordinate multiple specialized agents through structured communication graphs (Chen et al., 2024; Zhuge et al., 2024), where execution agents produce candidate outputs under different roles or prompts (Wang et al., 2025; Zhang et al., 2025a).
+- A common pattern is a central LLM meta-agent that aggregates and verifies multiple agent responses within a single context window to produce the final decision (Li et al., 2023; Hong et al., 2024; Zhang et al., 2025c), making it a key component for both quality and efficiency.
+- We consider two common ways to construct multi-candidate inputs in multi-agent pipelines.
+- LLM-based judges are increasingly deployed as decision modules in highstakes workflows including healthcare, finance, and legal analysis (Xie et al., 2024, 2023; Raju et al., 2024), where selection robustness is critical.
+- This setting is especially common in multi-agent systems, where a judge must aggregate and attribute outputs from several execution agents.
+
+=== ABLATION (18 sentences, first 12) ===
+- Our ablation further demonstrates that explicit crosscandidate interaction is crucial for preserving dense-prefill decisions.
+- We show that judge-side reuse can be decision-non-invariant: it may preserve end-task accuracy while substantially changing which candidate the judge selects, especially under order perturbations.
+- Through attention analyses and controlled ablations, we attribute the failure to disrupted cross-candidate interaction; we further develop PAL-KV as a probe to rule out agent identity as the dominant bottleneck and discuss practical directions such as interactionaware reuse and risk-aware gating.
+- One line studies cross-model KV sharing, enabling cache reuse across model variants derived from the same backbone (Liu et al., 2026; Li et al., 2025a).
+- We study KV reuse in judge-centric multicandidate inference and show that reuse strategies effective for agent-side generation can be decisionnon-invariant for judges, revealing a failure mode overlooked by prior work.
+- 6 Results and Analysis 6.1 Main Results Overview: judge decisions are not invariant under KV reuse.
+- Our primary experiments use Llama-3.2-3B-Instruct (Meta, 2024) for both execution agents and the judge, while ablations consider models from the Llama3.1/3.2 (Grattafiori et al., 2024) and Qwen2.5 (Yang et al., 2024) families across a range of sizes (3B–14B).
+- We use PAL-KV as a controlled variant to test whether judge inconsistency is mainly caused by agent-specific offset distributions assumed by KVCOMM.
+- Masking ablation: cross-candidate interaction is necessary beyond judge-style formatting.
+- To isolate the role of interaction from format, we conduct a masking ablation where candidates are placed in the judge prompt but cross-candidate attention is explicitly blocked (candidate i cannot attend to candidates 1:i−1).
+- 6.3 Naïve Reuse 1.00 0.82 KVCOMM PAL-KV slot1 1.00 JCR (%) Dense Prefill Naïve Reuse Dense Prefill 1.00 JCR (%) 1.00 0.981.02 0.89 JCR (%) 1.091.061.09 1.00 ACC (%) Relative Attention 1.2 1.0 0.8 0.6 0.4 0.2 0.0 Figure 4: Ablations under shuffle: judge-side decision non-invariance persists.
+- This highlights a key tension in judge-centric systems: adding candidates improves solution quality but expands the space of crosscandidate interactions that reuse must preserve, making invariant selection increasingly fragile.
+
+=== COST (35 sentences, first 12) ===
+- To reduce the dominant prefill cost in such pipelines, recent work advocates KV cache reuse across partially shared contexts and reports substantial speedups for generation agents.
+- Top: dense prefill recomputes the judge KV cache and selects Agent 1.
+- science/r/kv_reuse_fails-5B0C 1 1 this interaction improves robustness and reasoning quality, it also introduces severe computational redundancy: each agent repeatedly performs a full prefill pass over largely overlapping context, causing inference cost to scale rapidly with the number of agents (Ye et al., 2025a).
+- KV cache reuse is a widely studied approach for reducing the high prefill cost of large language model (LLM) inference.
+- Methods such as TurboRAG (Lu et al., 2025), KVLink (Yang et al., 2025), and CacheBlend (Yao et al., 2025) achieve 2 3 this via position adjustment, linking tokens, or selective recomputation, and are typically evaluated in settings with limited cross-segment interactions.
+- Dense prefill recomputes the full judge cache, while Naïve Reuse aligns and stitches execution-side candidate KV chunks.
+- use K(·) to denote the KV cache obtained by encoding a token sequence, and K(s)[u] to denote the KV entries in K(s) corresponding to a subsequence u ⊆ s.
+- For each candidate response yi , the execution agent has already computed and cached its KV entries under its execution-time context Siexec : Ci = K(Siexec ) [yi ].
+- Let oi be the starting token position (index) of candidate yi in the judge input, and let Ci→oi denote the positio

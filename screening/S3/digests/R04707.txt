@@ -1,0 +1,181 @@
+=== FIRST PAGES (title, authors, abstract) ===
+HyLaT: Efficient Multi-Agent Communication via
+Hybrid Latent-Text Protocol
+Xinyi Mou1 * , Siyuan Wang2 * , Zejun Li1 , Yulan He3,4† , Zhongyu Wei1,5†
+1 Fudan University, 2 The Chinese University of Hong Kong,
+3 King’s College London, 4 The Alan Turing Institute, 5 Shanghai Innovation Institute
+
+{xymou20, zejunli20, zywei}@fudan.edu.cn,
+siyuanwang@cuhk.edu.hk, yulan.he@kcl.ac.uk
+
+arXiv:2605.25421v1 [cs.CL] 25 May 2026
+
+Abstract
+Communication protocol design is a central challenge in large language model-based
+multi-agent systems. Existing single-channel
+approaches face an inherent communication
+trilemma: text-based methods are interpretable
+but verbose, while latent-space methods are
+efficient but opaque and limited to unidirectional workflows. Inspired by multi-channel
+communication theory, we propose HyLaT, a
+hybrid latent-text communication protocol that
+transmits elaborate cognitive signals through
+a latent channel for efficiency, while expressing concise critical signals in natural language
+to preserve interpretability and precision. We
+introduce a two-stage training framework combining single-agent hybrid generation learning and multi-agent interactive co-training, enabling agents to generate and interpret hybrid messages across multiple rounds of interaction. Experiments demonstrate that HyLaT reduces communication overhead significantly while maintaining competitive task performance, with strong generalization and robustness across diverse settings 1 .
+
+1
+
+Introduction
+
+Large Language Models (LLM)-based multi-agent
+systems have shown strong performance in collaborative problem solving and social simulations (Guo
+et al., 2024; Mou et al., 2024a; Qian et al., 2024a).
+In these systems, communication serves as the
+backbone of coordination, enabling agents to exchange information, align on shared goals, and
+collectively reason across extended interactions.
+As systems scale to more agents and longer horizons, the design of inter-agent communication protocols becomes a central challenge that directly
+* Equal contribution.
+†
+
+Corresponding author.
+Code is available at https://github.com/xymou/
+hylat.
+1
+
+(A) Text-based Communication
+
+(B) Latent Communication
+
+Let’s analyze it carefully.
+First, we … Plan A is better.
+
+<|Latent|> <|Latent|>
+<|Latent|> <|Latent|>
+<|Latent|> <|Latent|>
+
+Agent 1
+
+I agree that. However, we
+still need… I support plan A.
+
+Low efficiency
+Agent Response
+
+Agent 2
+
+Concise Content:
+Answer, conclusion
+
+<|Latent|> <|Latent|>
+
+Efficient
+
+Agent 2
+
+Invisible to users
+
+(C) Hybrid Dual-Channel Communication (Ours)
+
+Verbose Content:
+Explanation,
+Thoughts, Examples,
+Deduction, Listing,
+Demonstration…
+
+Agent 1
+
+Visible to all
+
+<|Latent|> <|Latent|> <|Latent|>
+<|Latent|> … So, Plan A is better.
+
+Latent Embedding
+(Dense information)
+
+Natural Text
+
+(Visible information)
+
+Information Channel Specialization
+
+Agent 1
+
+<|Latent|> <|Latent|> <|Latent|>
+<|Latent|> … I support Plan A.
+
+Efficient
+
+Agent 2
+
+Key Information Visible
+
+Figure 1: Comparison among different multi-agent
+communication paradigms. (A) Text-based communication: fully readable but with a heavy efficiency bottleneck. (B) Latent communication: highly efficient but
+opaque to users. (C) Hybrid latent-text communication
+(ours): balances efficiency and explainability through a
+dual-channel design.
+
+shapes system capability and scalability (Marro
+et al., 2024; Zhang et al., 2024; Chen et al., 2025).
+Existing communication paradigms can be
+broadly characterized as single-cha
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methodology | Discussion Topic | Experimental Setup | approach allows channel specialization to emerge | experiments on other backbones are provided in | Evaluation | Method | evaluation. We report results on both in-domain | datasets, specifically MedQA (Jin et al., 2021), | methods, with several key findings highlighted: | datasets. Notably, on SocialIQA, HyLaT clearly | Ablation Study | evaluation configuration: as the model is optimized | Related Work | Conclusion | Limitations | methods in natural language processing and the 9th | data from scratch, we sample from training sets | Datasets of Stage 2 To support multi-round | Evaluation Details | experiments using the framework provided by Tang | Dataset | datasets: MedQA (Jin et al., 2021), ARC-Easy and | evaluation. | methods under homogeneous and heterogeneous agent
+
+=== BENCHMARK (4 sentences, first 12) ===
+- 3 Experimental Setup 3.1 Training Data Construction Stage 1 To construct data required in Section 2.3, we collect datasets with detailed explanations or reasoning chains as supervision for the latent component: CommonsenseQA (Talmor et al., 2019), SocialIQA (Sap et al., 2019), WorldTree (Jansen et al., 2018), PubMedQA (Jin et al., 2019), and StrategyQA (Geva et al., 2021).
+- We report results on both in-domain datasets encountered during training, i.e., CommonsenseQA, StrategyQA, SocialIQA, WorldTree, and PubMedQA, as well as several out-of-domain datasets, specifically MedQA (Jin et al., 2021), ARC-Easy and ARC-Challenge (Clark et al., 2018).
+- Pubmedqa: A dataset for biomedical research question answering.
+- Evaluation tasks are constructed from the test splits of Stage 1 datasets as in-domain tasks, together with three additional out-of-domain datasets: MedQA (Jin et al., 2021), ARC-Easy and ARC-Challenge (Clark et al., 2018).
+
+=== BASELINE (21 sentences, first 12) ===
+- We introduce a two-stage training framework combining single-agent hybrid generation learning and multi-agent interactive co-training, enabling agents to generate and interpret hybrid messages across multiple rounds of interaction.
+- The first stage, single-agent hybrid generation learning, equips the model to generate hybrid responses from text-only inputs, using a cross-channel alignment loss to transfer the semantic content of textual elaborations into the latent space.
+- • We propose a two-stage training approach combining single-agent hybrid learning and multiagent interactive co-learning, enabling agents to generate and interpret both latent and textual messages in multi-round interactions.
+- Stage 1: Single-Agent Hybrid Generation Learning (Section 2.3) trains each agent to generate hybrid outputs consisting of both text and latent representations; and Stage 2: Multi-agent Interactive Co-Training (Section 2.4) enables the shared backbone of multiple agents to jointly learn to interpret and respond to dual-channel information generated by others during multi-turn interactions.
+- 2.3 Stage 1: Single-Agent Hybrid Generation Learning The goal of Stage 1 is to train the model to produce well-formed hybrid outputs from text-only input, preparing it for multi-agent interaction in Stage 2.
+- To achieve this, we construct single- and multi-turn user-assistant dialogues in single-agent scenarios as supervision.
+- Training-Free Single-Agent Baseline Single-Agent 43.67 43.67 52.00 52.00 Out-of-Domain Inference Efficiency SocialIQA Avg.
+- The “Single-Agent” baseline serves as a lower bound with no inter-agent communication.
+- Since the aforementioned methods do not involve additional training, we introduce additional baselines, TextFullT and LatentFullT, to ensure a fair comparison.
+- approaches: (1) The single-agent baseline achieves the highest efficiency but suffers from poor performance.
+- (2) Text-based multi-agent methods yield strong results, yet offer limited room for efficiency optimization–even the most efficient one, EcoLang, requires 9× the duration of the single-agent baseline.
+- These observations suggest that in a zero-shot setting, the fixed backbone model significantly constrains agent behavior, highlighting the necessity of additional training to co-optimize efficiency and performance.
+
+=== ARCHITECTURE (59 sentences, first 12) ===
+- Inspired by multi-channel communication theory, we propose HyLaT, a hybrid latent-text communication protocol that transmits elaborate cognitive signals through a latent channel for efficiency, while expressing concise critical signals in natural language to preserve interpretability and precision.
+- We introduce a two-stage training framework combining single-agent hybrid generation learning and multi-agent interactive co-training, enabling agents to generate and interpret hybrid messages across multiple rounds of interaction.
+- 1 Introduction Large Language Models (LLM)-based multi-agent systems have shown strong performance in collaborative problem solving and social simulations (Guo et al., 2024; Mou et al., 2024a; Qian et al., 2024a).
+- Efficient Agent 2 Key Information Visible Figure 1: Comparison among different multi-agent communication paradigms.
+- Dense intermediate information flows through a latent channel for efficient machineto-machine transfer, while concise critical signals are expressed in natural language to preserve interpretability.
+- This dual-channel design addresses all axes of the trilemma: the latent channel provides efficiency, the text channel enables interoperation with agents using other protocols, and the combination provides versatility by supporting multi-round, multi-agent interaction, a setting that prior latentspace methods largely cannot handle.
+- The second stage, multi-agent interactive co-learning, enables agents to jointly learn to interpret and respond across both channels.
+- • We propose a two-stage training approach combining single-agent hybrid learning and multiagent interactive co-learning, enabling agents to generate and interpret both latent and textual messages in multi-round interactions.
+- • Experiments demonstrate that HyLaT effectively balances communication efficiency and information transparency, enabling scalable and interpretable multi-agent collaboration.
+- Stage 1: Single-Agent Hybrid Generation Learning (Section 2.3) trains each agent to generate hybrid outputs consisting of both text and latent representations; and Stage 2: Multi-agent Interactive Co-Training (Section 2.4) enables the shared backbone of multiple agents to jointly learn to interpret and respond to dual-channel information generated by others during multi-turn interactions.
+- 2.2 Hybrid Communication Protocol Interactive Setup As illustrated in the top part of Figure 2, we consider a multi-agent system of N agents powered by a shared backbone model M , communicating over T interaction rounds.
+- 2.3 Stage 1: Single-Agent Hybrid Generation Learning The goal of Stage 1 is to train the model to produce well-formed hybrid outputs from text-only input, preparing it for multi-agent interaction in Stage 2.
+
+=== ABLATION (9 sentences, first 12) ===
+- 4.2 Ablation Study Furthermore, we compare several variants of HyLaT in Table 2 to validate the effectiveness of the proposed dual-channel communication framework.
+- Effect of the Hybrid Channel Design We first ablate the channel composition by comparing two degenerate variants: (1) w/ pure text uses our trained model, rather than TextFullT, to generate natural language throughout all rounds, resulting in significantly higher token usage and inference time, while yielding only marginal accuracy gains.
+- Despite achieving the lowest token count, this variant suffers a notable drop in accuracy and a higher format error rate, suggesting that textual signals are crucial for agents to maintain coherent comprehension across multiple turns.
+- Effect of Two-stage Training The variant w/o Stage 1 skips the single-agent warm-up and directly trains multi-agent interaction from scratch.
+- The variant w/o Stage 2 applies the Stage 1 checkpoint directly to multi-agent communication without co-learning.
+- To validate this, we construct a heterogeneous variant of HyLaT pairing Llama3.2-1B-Instruct and Qwen2-1.5B-Instruct as communicating agents.
+- We evaluate this variant on the MAD task under a 2-agent, 2-round setting.
+- B Supplementary Experimental Results and Analysis B.1 Heterogeneous Agent Communication We implemented a heterogeneous variant of HyLaT pairing Llama-3.2-1B and Qwen2-1.5B as communicating agents, with a lightweight MLP adapter bridging their respective latent spaces.
+- We evaluated this variant on the MAD task under a 2-agent and 2-round setting.
+
+=== COST (31 sentences, first 12) ===
+- As illustrated in Figure 1A, text-based methods (Du et al., 2023; Park et al., 2023; Zhang et al., 2025) rely entirely on natural language, which, while interpretable, leads to verbose messages with high token overhead.
+- Recent latent-space communication methods (Zou et al., 2025; Du et al., 2025; Fu et al., 2025; Wu et al., 2025) instead exchange internal representations (Figure 1B), achieving dense and efficient transfer but at the cost of interpretability.
+- , ym ], | {z } | {z } latent component text component (2) where the latent component consists of k continuous vectors produced by autoregressively propagating the model’s last hidden state, delimited by two learnable special tokens ⟨bot⟩ and ⟨eot⟩.
+- The language modeling loss is computed over y: Lhybrid = − 1 X log P (yi | y1:i−1 , x, Z), (3) |y| i Lhybrid guides the model to derive y based on its self-generated intermediate latent information Z.
+- This position is defined as the token immediately preceding the final answer (e.g., the token “is” in “My answer is A”), where all preceding context about the elaboration must be compressed before predicting the answer.
+- We report average accuracy (Avg.) and majority-vote accuracy (Maj.) across agents, along with communication efficiency measured by average token count (# token) and wallclock time (time, in seconds).
+- For efficiency, we report the average number of tokens generated per question across all communication rounds (# token), and the average running time per question.
+- (3) Latent-space methods are generally more efficient, particularly LatentMAS-V, but at the cost of a severe performance drop.
+- HyLaT operates at execution times close to the single-agent baseline 

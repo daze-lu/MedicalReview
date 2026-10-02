@@ -1,0 +1,152 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Belief-Calibrated Multi-Agent Consensus Seeking for
+Complex NLP Tasks
+
+arXiv:2510.06307v1 [cs.AI] 7 Oct 2025
+
+Wentao Deng
+Shandong University
+wentao.deng@mail.sdu.edu.cn
+Zhaochun Ren
+Leiden University
+z.ren@liacs.leidenuniv.nl
+
+Jiahuan Pei
+VU Amsterdam
+j.pei2@vu.nl
+
+Zhiwei Xu
+Shandong University
+zhiwei_xu@sdu.edu.cn
+
+Zhumin Chen∗
+Shandong University
+chenzhumin@sdu.edu.cn
+
+Pengjie Ren∗
+Shandong University
+renpengjie@sdu.edu.cn
+
+Abstract
+A multi-agent system (MAS) enhances its capacity to solve complex natural
+language processing (NLP) tasks through collaboration among multiple agents,
+where consensus-seeking serves as a fundamental mechanism. However, existing consensus-seeking approaches typically rely on voting mechanisms to judge
+consensus, overlooking contradictions in system-internal beliefs that destabilize
+the consensus. Moreover, these methods often involve agents updating their results through indiscriminate collaboration with every other agent. Such uniform
+interaction fails to identify the optimal collaborators for each agent, hindering
+the emergence of a stable consensus. To address these challenges, we provide a
+theoretical framework for selecting optimal collaborators that maximize consensus
+stability. Based on the theorems, we propose the Belief-Calibrated Consensus
+Seeking (BCCS) framework to facilitate stable consensus via selecting optimal
+collaborators and calibrating the consensus judgment by system-internal beliefs.
+Experimental results on the MATH and MMLU benchmark datasets demonstrate
+that the proposed BCCS framework outperforms the best existing results by 2.23%
+and 3.95% of accuracy on challenging tasks, respectively. Our code and data are
+available at https://github.com/dengwentao99/BCCS.
+
+1
+
+Introduction
+
+With the rapid advancement of large language models (LLMs), reasoning capabilities have become
+critical for tackling complex natural language processing (NLP) tasks. In multi-agent system (MAS),
+consensus-seeking has emerged as an essential protocol for enhancing collective reasoning through
+consensus evaluation and cooperative decision-making among agents [1]. Each agent may express
+its opinion by forming distinct or overlapping stances and judgments on a given task. Existing
+consensus-seeking approaches typically assess consensus by measuring the degree of agreement
+among agents [2, 3], and agents update their views by aggregating the opinions received from others,
+as illustrated in Figure 1(a). However, achieving robust collaboration in MAS consensus remains
+challenging: (1) current methods often overlook the underlying beliefs of individual agents when
+determining consensus, which may result in latent internal inconsistencies and compromise the overall
+stability of the consensus [4]; (2) agents generally lack mechanisms to selectively identify optimal
+collaborators, instead indiscriminately incorporating all received opinions. For instance, excessive
+reliance on supportive agents may expedite convergence but risk producing suboptimal outcomes [5],
+while being overwhelmed by conflicting perspectives can impede consensus formation [6].
+∗
+
+Corresponding authors
+
+39th Conference on Neural Information Processing Systems (NeurIPS 2025).
+
+In response to the above two challenges and
+to facilitate stable consensus in MAS, we proConsensus
+All Agents as
+Opinion
+Judgment
+Collaborators
+Delivery
+pose the Belief-Calibrated Consensus Seeking
+(BCCS) framework to optimize the consensus(a) Existing Consensus Seeking
+seekin
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methodology | Experiments | methods in NLP tasks? | Method | Results and Discussions | Ablation Study | Related Works | Conclusion and Future Work | Limitations | 2. Limitations | results? | 7. Experiment statistical significance | 8. Experiments compute resources | dataset. | limitations, etc. | data.tar. | Dataset | datasets with model sizes of 7B, 14B and 32B. | Results
+
+=== BENCHMARK (25 sentences, first 12) ===
+- Experimental results on the MATH and MMLU benchmark datasets demonstrate that the proposed BCCS framework outperforms the best existing results by 2.23% and 3.95% of accuracy on challenging tasks, respectively.
+- In the experimental implementation, we evaluate the effectiveness of belief-calibrated consensus seeking (BCCS) on two widely-used benchmarks: MATH [8] and MMLU [9].
+- Results demonstrate that BCCS improves accuracy by 2.23% on MATH and 3.95% on MMLU compared to existing best results on challenge tasks.
+- All experiments are conducted on two NLP benchmark datasets, including MATH [8] with 7 types of mathematical reasoning problems, and MMLU [9] with 4 primary types of natural language understanding tasks.
+- Specifically, BCCS outperforms the strongest multi-agent methods by 1.67%/2.00% in terms of average accuracy on MATH/MMLU.
+- The improvements are more significant on more challenging tasks, with a maximum increase of 2.23% and 3.95% on MATH and MMLU respectively.
+- After removing the modules of BCCJ, CA, and LS, the values of average accuracy decrease 2.60%/1.34%, 2.00%/1.80% and 2.47%/1.74% on the MATH and MMLU benchmarks, respectively.
+- Analysis of Model Sizes To compare BCCS with different sized models on full datasets, we use Qwen2.5-32B-Instruct as backbone model on MATH, and DeepSeek-R1-Distill-Qwen-32B on MMLU.
+- • MMLU [9] is an integrated reasoning benchmark that contains 57 subjects covered by the 4 main types of problems, including STEM, social sciences, humanities and other.
+- MMLU dataset is released under MIT License, which can be found in https://people.eecs.berkeley.edu/~hendrycks/ data.tar.
+- The results of full data in Figure 4(e) are sourced from [53] and https://crfm.stanford.edu/helm/mmlu/ latest/, respectively.
+- The average execution time is about 1 minute per MMLU case and 3 minutes per MATH case.
+
+=== BASELINE (24 sentences, first 12) ===
+- 5 Experiments In the experiments, we seek to answer the following research questions: • RQ1: How does the performance of BCCS compare to existing single-agent and multi-agent methods in NLP tasks?
+- 5.1 Baselines and Benchmarks To validate the effectiveness of BCCS, we evaluate the single-agent and multi-agent methods for comparsion.
+- The single-agent methods include CoT [20], Reflection [21], CoT-SC [22].
+- Further details on the baselines and datasets can be found in Appendix C.1 and C.2.
+- BCCS outperforms the baselines consistently in both datasets.
+- Besides, the multi-agent methods are more effective than single-agent methods.
+- Besides, we report the comparison results between BCCS and state-of-the-art baselines with different model sizes in Appendix D.3.
+- AAD [2] outputs the consensus results 9 via the majority voting [46, 47].
+- Zhou, “Self-consistency improves chain of thought reasoning in language models,” arXiv preprint arXiv:2203.11171, 2022.
+- Chehab, “To ensemble or not: Assessing majority voting strategies for phishing detection with large language models,” in International Conference on Intelligent Systems and Pattern Recognition, pp.
+- Yu, “New bounds on the accuracy of majority voting for multiclass classification,” IEEE Transactions on Neural Networks and Learning Systems, 2024.
+- • The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines.
+
+=== ARCHITECTURE (194 sentences, first 12) ===
+- However, existing consensus-seeking approaches typically rely on voting mechanisms to judge consensus, overlooking contradictions in system-internal beliefs that destabilize the consensus.
+- Moreover, these methods often involve agents updating their results through indiscriminate collaboration with every other agent.
+- Such uniform interaction fails to identify the optimal collaborators for each agent, hindering the emergence of a stable consensus.
+- To address these challenges, we provide a theoretical framework for selecting optimal collaborators that maximize consensus stability.
+- Based on the theorems, we propose the Belief-Calibrated Consensus Seeking (BCCS) framework to facilitate stable consensus via selecting optimal collaborators and calibrating the consensus judgment by system-internal beliefs.
+- 1 Introduction With the rapid advancement of large language models (LLMs), reasoning capabilities have become critical for tackling complex natural language processing (NLP) tasks.
+- In multi-agent system (MAS), consensus-seeking has emerged as an essential protocol for enhancing collective reasoning through consensus evaluation and cooperative decision-making among agents [1].
+- Existing consensus-seeking approaches typically assess consensus by measuring the degree of agreement among agents [2, 3], and agents update their views by aggregating the opinions received from others, as illustrated in Figure 1(a).
+- For instance, excessive reliance on supportive agents may expedite convergence but risk producing suboptimal outcomes [5], while being overwhelmed by conflicting perspectives can impede consensus formation [6].
+- In response to the above two challenges and to facilitate stable consensus in MAS, we proConsensus All Agents as Opinion Judgment Collaborators Delivery pose the Belief-Calibrated Consensus Seeking (BCCS) framework to optimize the consensus(a) Existing Consensus Seeking seeking process, as illustrated in Figure 1(b).
+- To improve the accuracy of consensus determinaBelief Collaborator Supportive Conflicting Calibration Assignment tion, we introduce an enhanced consensus judgement module that evaluates whether consensus Leader Consensus Leader has been achieved across the entire MAS.
+- A key Judgment Selection Follower element often overlooked in existing methods is (b) Belief-Calibrated Consensus Seeking belief [7], the degree of confidence each agent Partial Consensus No Consensus has in its own opinion.
+
+=== ABLATION (3 sentences, first 12) ===
+- Additionally, ablation studies are performed to quantify the impact of each core component.
+- A detailed ablation study of these hyperparameters is available in Appendix D.2.
+- 7 Table 3: Ablation study on the MATH dataset.
+
+=== COST (12 sentences, first 12) ===
+- Gramoli, “TRAP: The bait of rational players to solve byzantine consensus,” in Proceedings of the 2022 ACM on Asia Conference on Computer and Communications Security, pp.
+- Experiments compute resources Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+- Answer: [Yes] Justification: We provide the information on the computer resources needed to reproduce the experiments in Appendix C.4.
+- • The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+- • The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute.
+- • The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn’t make it into the paper).
+- Secondly, given the condition that the belief bki is globally continuous on all tokens of generated opinions xki [52], we can conclude that if bki does not converge, then xki can not converge either.
+- The answer probability is calculated by multiplying the token probabilities of the final answer sentence.
+- Computer Resources All experiments are conducted with Nvidia A800 GPUs with 80GB memory.
+- D.4 Analysis of Computational Scalability To better understand the computational scalability, we randomly select 500 cases from MATH and MMLU for analysis and separately count the average number of tokens per case (denoted by “#Token”) as an estimate of computational cost for both our proposed BCCS and the SOTA baseline on each dataset of MATH and MMLU, as shown in Table 6.
+- The results demonstrate that BCCS achieves better performance with lower computational cost.
+- D.5 MATH BCCS CMD #Token 6554 9224 MMLU BCCS PARSE #Token 2981 6349 Analysis of Performance in Adversarial Scenarios Table 7: The performance in the adversarial scenarios on the MATH and MMLU datasets.
+
+=== SAMPLE_SIZE (6 sentences, first 12) ===
+- C.2 Benchmark Datasets Details • MATH [8] is a mathematical reasoning benchmark that contains 5,000 cases covered 7 types of problems, including algebra, counting and probability, geometry, intermediate algebra, number theory, prealgebra and precalcus.
+- We compare our proposed BCCS with three best performed baselines in Table 1 and Table 2 and we randomly select 62 cases from FOLIO and 92 cases from CommonsenseQA for comparison, the results are listed in Table 5, which demonstrate that our proposed BCCS performs better than the baselines on the two scenarios.
+- Specifically, we analyze the impact of three hyperparameters, including agent number n, maximum rounds, leader number nl , and randomly select 500 cases from MATH and MMLU for analysis.
+- Besides, we also analyze the impact of three hyperparameters which optimal values are derived mathematically in Section 4, including the thresholds for full consensus, partial consensus and conflicting score, and randomly select 140 cases from MATH and 114 cases from MMLU for analysis.
+- D.4 Analysis of Computational Scalability To better understand the computational scalability, we randomly select 500 cases from MATH and MMLU for analysis and separately count the average number of tokens per case (denoted by “#Token”) as an estimate of computational cost for both our proposed BCCS and the SOTA baseline on each dataset of MATH and MMLU, as shown in Table 6.
+- In experiments, we randomly select 140 cases from MATH and 114 cases from MMLU for analysis.

@@ -1,0 +1,134 @@
+=== FIRST PAGES (title, authors, abstract) ===
+M O C O: A One-Stop Shop for Model Collaboration Research
+
+MOCO
+Shangbin Feng * 1 Yuyang Bai * 2 Ziyuan Yang * 1
+Yike Wang Zhaoxuan Tan 3 Jiajie Yan Zhenyu Lei 4 Wenxuan Ding 5 Weijia Shi 1 Haojin Wang 6
+Zhenting Qi 7 Yuru Jiang 1 Heng Wang 6 Chengsong Huang 8 Yu Fei 9 Jihan Yao 1
+Yilun Du 7 Luke Zettlemoyer 1 Yejin Choi 10 Yulia Tsvetkov 1
+
+arXiv:2601.21257v2 [cs.CL] 19 Apr 2026
+
+1
+
+Abstract
+
+git clone moco
+MOCO
+
+Advancing beyond single monolithic language
+models (LMs), recent research increasingly recognizes the importance of model collaboration,
+where multiple LMs collaborate, compose, and
+complement each other. Existing research on
+this topic has mostly been disparate and disconnected, from different research communities, and
+lacks rigorous comparison. To consolidate existing research and establish model collaboration as
+a school of thought, we present M O C O: a onestop Python library of executing, benchmarking,
+and comparing model collaboration algorithms
+at scale. M O C O features 26 model collaboration methods, spanning diverse levels of crossmodel information exchange such as routing, text,
+logit, and model parameters. M O C O integrates
+25 evaluation datasets spanning reasoning, QA,
+code, safety, and more, while users could flexibly
+bring their own data. Extensive experiments with
+M O C O demonstrate that most collaboration strategies outperform models without collaboration in
+61.0% of (model, data) settings on average, with
+the most effective methods outperforming by up
+to 25.8%. We further analyze the scaling of model
+collaboration strategies, the training/inference efficiency of diverse methods, highlight that the collaborative system solves problems where single
+LMs struggle, and discuss future work in model
+collaboration, all made possible by M O C O. We
+envision M O C O as a valuable toolkit to facilitate
+
+models
+
+config.json
+
+data
+
+GPUs
+
+moco -c config.json
+
+hyperparameters
+
+log
+
+Figure 1. M O C O is a comprehensive library for model collaboration research. Download M O C O, write a config file specifying
+model collaboration setups (models, data, hardware, etc.), execute
+and compare diverse model collaboration algorithms with M O C O.
+
+and turbocharge the quest for an open, modular,
+decentralized, and collaborative AI future.2
+
+1. Introduction
+Language models (LMs) are increasingly not used in isolation but in collaboration: multiple LMs discuss (Feng et al.,
+2024b), debate (Du et al., 2023), divide and conquer (Yu
+et al., 2025) to solve complex problems; multiple LMs form
+routing systems to select the best model for each user query
+(Ong et al., 2025; Feng et al., 2025e); multiple LMs interact
+and exchange information in the logits (Liu et al., 2024a)
+and model parameter (Yadav et al., 2024) space for collaborative decoding, generation, and deriving new models.
+These efforts, despite being previously disconnected, unrelated, and underappreciated only as ad-hoc solutions to a
+narrow problem, together demonstrate the promise of model
+collaboration (Feng et al., 2025a): multiple language models, trained by different people, on different data, and thus
+possessing diverse skills and strengths, collaborate, compose, and complement each other. Model collaboration has
+
+1
+University of Washington 2 Texas A&M University 3 University
+of Notre Dame 4 University of Virginia 5 New York University
+6
+University of Illinois Urbana-Champaign 7 Harvard University
+8
+Washington University in St. Louis 9 University of California
+Irvine 10 St
+
+=== SECTION HEADINGS ===
+Abstract | 25 evaluation datasets spanning reasoning, QA, | data | 1. Introduction | methods, quantitative evidence where collaboration solves | Method #1: Prompt Routing Given an instruction, we | Method #2: Nudging A base LLM generates responses | Method #3: Switch Generation Given a pool of LLMs, we | Method #4: Trained Router Given a pool of LLMs, we train | Method #5: Graph Router Similar to Method #4, but we | Method #6: Cascade Given an ordered list of language | Method #7: Co-LLM We train a small deferral model for | Method #16: Structured Interaction Multiple LLMs interact | Method #8: Mentor Collab Given a generator model and | Method #17: BBMAS Multiple LLMs collaborate through a | Method #9: Multiagent Debate Given a pool of LLMs, | Method #19: AggLM Each model first generates an response, | Method #11: LLM Blender Each model first generates an | Method #12: Knowledge Card Given a question, each LLM | Method #13: Majority Vote Each model generates an answer, | Method #21: Logit Contrastive We first evaluate the pool of | Method #14: Heterogeneous Swarms Multiple LLMs form a | Method #22: Greedy Soup We first evaluate the pool of | Method #23: Dare Ties Models in the pool are merged with | Method #24: Model Swarms Multiple LLMs collaboratively | Method #25: LoraHub We use gradient-free optimization to | Method #26: ExPO We employ model extrapolation in the | method in M O C O. | datasets. New methods from new/existing research could | 3. Experiment Settings
+
+=== BENCHMARK (5 sentences, first 12) ===
+- • Safety: TruthfulQA (Lin et al., 2022), CocoNot (Brahman et al., 2024) • Coding: mbpp (Austin et al., 2021), HumanEval (Chen et al., 2021) • Medical: MedQA (Jin et al., 2021; Li et al., 2024), MedMCQA (Pal et al., 2022), PubMedQA (Jin et al., 2019) Method #24: Model Swarms Multiple LLMs collaboratively search in the model weight space to find better parameter values based on dev set performance.
+- Analysis Data and Evaluation We evaluate collaboration strategies across six domains of 11 datasets: QA (AGIeval, MMLUredux), math (MATH, GSM8k), reasoning (BigBench-hard, TheoremQA), safety (CocoNot, TruthfulQA), coding (HumanEval), and instruction following (Alpaca, Human Interest).
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- mmlu-redux gsm8k w/o model 1 w/o model 2 w/o model 3 w/o model 4 w/o model 5 avg std 0.572 0.581 0.589 0.593 0.598 0.587 0.010 0.729 0.759 0.822 0.828 0.872 0.802 0.057 bbh 0.539 0.561 0.565 0.588 0.598 0.570 0.023 Table 2.
+
+=== BASELINE (9 sentences, first 12) ===
+- (Shen et al., 2024) debate and the final answer is decided by majority vote.
+- Specifically, we employ GRPO (Shao et al., 2024) with verifiable rewards and balances training on “hard” examples (where majority voting fails) and “easy” examples (where majority voting succeeds) to learn both minority-answer recovery and reliable aggregation.
+- Method #13: Majority Vote Each model generates an answer, then a majority/plurality vote is employed to select the final answer.
+- Method #15: Multiagent Finetuning Each LLM first generates an initial response, then perform majority vote to get a consensus, and build generation and critic agent finetuning datasets for adaptation.
+- Improvements over the best single model without collaboration are highlighted in orange .
+- We experiment with the first 8 models in Figure 2 and select 3, comparing with baselines of the best single model and average performance over 5 random selections.
+- We observe a consistent upward trend that further improves over the best single model, with text-level and weight-level methods being more scalable and benefiting from a larger pool of diverse models.
+- Both strategies outperform the random baseline and no collaboration, indicating the importance of model selection strategies and highlighting the need for future research.
+- Position: Compositional generative modeling: A single model is not all you need.
+
+=== ARCHITECTURE (145 sentences, first 12) ===
+- To consolidate existing research and establish model collaboration as a school of thought, we present M O C O: a onestop Python library of executing, benchmarking, and comparing model collaboration algorithms at scale.
+- M O C O features 26 model collaboration methods, spanning diverse levels of crossmodel information exchange such as routing, text, logit, and model parameters.
+- Extensive experiments with M O C O demonstrate that most collaboration strategies outperform models without collaboration in 61.0% of (model, data) settings on average, with the most effective methods outperforming by up to 25.8%.
+- We further analyze the scaling of model collaboration strategies, the training/inference efficiency of diverse methods, highlight that the collaborative system solves problems where single LMs struggle, and discuss future work in model collaboration, all made possible by M O C O.
+- M O C O is a comprehensive library for model collaboration research.
+- Download M O C O, write a config file specifying model collaboration setups (models, data, hardware, etc.), execute and compare diverse model collaboration algorithms with M O C O.
+- and turbocharge the quest for an open, modular, decentralized, and collaborative AI future.2 1.
+- These efforts, despite being previously disconnected, unrelated, and underappreciated only as ad-hoc solutions to a narrow problem, together demonstrate the promise of model collaboration (Feng et al., 2025a): multiple language models, trained by different people, on different data, and thus possessing diverse skills and strengths, collaborate, compose, and complement each other.
+- Model collaboration has 1 University of Washington 2 Texas A&M University 3 University of Notre Dame 4 University of Virginia 5 New York University 6 University of Illinois Urbana-Champaign 7 Harvard University 8 Washington University in St.
+- 1 https://github.com/BunsenFeng/model collaboration MoCo: A One-Stop Shop for Model Collaboration Research the unique potential to unlock a collaborative and decentralized AI future, featuring modular and compositional AI systems built from the bottom up with everyone everywhere’s models and contribution.
+- methods, quantitative evidence where collaboration solves problems where individual models struggle, and motivate future work.
+- To consolidate existing research progress, evaluate diverse methods, motivate future work, and facilitate model collaboration’s potential as compositional AI systems built by the many, we propose M O C O: a one-stop Python library and framework to build, execute, and compare diverse model collaboration systems: 2.
+
+=== ABLATION (1 sentences, first 12) ===
+- mmlu-redux gsm8k w/o model 1 w/o model 2 w/o model 3 w/o model 4 w/o model 5 avg std 0.572 0.581 0.589 0.593 0.598 0.587 0.010 0.729 0.759 0.822 0.828 0.872 0.802 0.057 bbh 0.539 0.561 0.565 0.588 0.598 0.570 0.023 Table 2.
+
+=== COST (23 sentences, first 12) ===
+- • M O C O provides flexible implementations of model collaboration strategies, supporting their execution and evaluation with any amount of any LMs with any hardware setting (e.g., any amount of GPUs), democratizing model collaboration research for small models and less compute.
+- Method #2: Nudging A base LLM generates responses guided by one or more nudging LLMs: if the base LLM is uncertain about the next token (token probability lower than a threshold), then the nudging models generate these tokens (often stylistic/discourse markers) to guide the base model’s generation.
+- Method #3: Switch Generation Given a pool of LLMs, we train a selector LM to govern how multiple LMs take turns to generate token patches as part of the full response.
+- (Feng et al., 2025e) Method #6: Cascade Given an ordered list of language models, we let each model generate first and defer to the next model in line if the current model is uncertain, in terms of token probabilities.
+- (Yu et al., 2025) Method #8: Mentor Collab Given a generator model and a mentor model, we stop the generator model at random token positions, inspect whether the next predicted token differs between the two models.
+- (Jiang et al., 2023) Logit-level collaboration approaches feature employing and transforming the token probability distributions among multiple LLMs for collaboration.
+- (Feng et al., 2024a) Method #20: Logit Fusion We average the next-token probabilities across multiple LLMs and decode from the joint distribution for text generation.
+- These LLMs need to share the same tokenization/vocabulary.
+- We then retain the top-k and bottom-k models, and decode with joint distribution p1 + α(p1 + · · · + pk − pn−k+1 − · · · − pn ), where pi denotes the token probabilities of the i-th ranked model and α is a hyperparameter.
+- The commitment to democratize model collaboration research is core to our mission in M O C O, where small models and less compute are adequately supported.
+- We by default employ 512 max new tokens, 1024 for code generation, temperature τ = 0.7, and top-p p = 0.9 sampling for text generation.
+- Scaling the diversity of models We posit that the benefit of model collaboration not only comes from more compute, but also from the diversity and complementary strength of multiple LLMs.

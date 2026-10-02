@@ -1,0 +1,141 @@
+=== FIRST PAGES (title, authors, abstract) ===
+2026 IEEE 16th Annual Computing and Communication Workshop and Conference (CCWC) | 979-8-3315-9397-1/26/$31.00 ©2026 IEEE | DOI: 10.1109/CCWC67433.2026.11393824
+
+Enhancing Medical Question Answering via a
+Multi-Agent Debate Framework
+Daze Lu
+Department of Electrical and
+Computer Engineering
+University of Nevada Las Vegas
+Las Vegas, Nevada, USA
+lud3@unlv.nevada.edu
+
+Vanessa Jiang
+The Meadows School
+Las Vegas, Nevada, USA
+vanessam.jiang@gmail.com
+
+Shue Wang
+Chemistry and Chemical &
+Biomedical Engineering
+Department
+University of New Haven
+West Haven, Connecticut, USA
+SWang@newhaven.edu
+
+Ming Zhu
+Department of Electrical and
+Computer Engineering
+University of Nevada Las Vegas
+Las Vegas, Nevada, USA
+ming.zhu@unlv.edu
+
+Shengjie Zhai* IEEE Member
+Department of Electrical and Computer Engineering
+University of Nevada Las Vegas
+Las Vegas, Nevada, USA
+shengjie.zhai@unlv.edu
+Abstract— Despite large language models (LLMs) showing
+strong capabilities in general medical question answering, they
+still struggle with multi-domain knowledge coverage, consistent
+reasoning, and preventing hallucination in complex clinical
+conditions. This paper introduces a two-stage Classification–
+Debate Multi-Agent Framework that improves reasoning
+consistency, accuracy, and interpretability. In the first stage, the
+system performs MeSH-guided domain classification, routing
+medical multiple-choice questions into multiple LLM-based
+“medical specialist” agents, each of which has expertise in a
+specific medical subfield, such as anatomy, organism, diseases, etc.
+In the second stage, domain-specific agents independently
+generate answers and engage in structured debate rounds upon
+shared history, with the final decision determined by consensus or
+majority voting. Experiments on MedQA and MedMCQA
+demonstrate consistent accuracy gains across all model
+configurations. Results further show that fine-grained domain
+classification improves reasoning alignment, and that output
+format also significantly affects performance. Without requiring
+additional fine-tuning, retrieval augmentation, or complex
+pipelines, the proposed lightweight framework outperforms
+single-model baselines and several existing multi-agent systems,
+highlighting the effectiveness of integrating domain-aware
+classification with structured debate.
+Keywords— multi-agent systems, medical question answering,
+large language models, domain classification, debate reasoning
+
+I. INTRODUCTION
+Large language models (LLMs) have advanced rapidly in
+recent years and have achieved strong performance in medical
+question answering (QA), clinical information extraction, and
+computer-aided diagnosis. Models such as Llama 3, GPT-4 [1]
+[3] and Qwen3 [2] demonstrate capabilities on medical
+benchmarks including MedQA [4] and MedMCQA [5] that
+approach or surpass average human performance. As their
+reasoning ability improves, LLMs are increasingly applied to
+clinical question answering, medical summarization, and image
+interpretation [6]. However, in complex and cross-domain
+medical reasoning scenarios where information is often
+incomplete, current models still exhibit unstable reasoning
+
+chains, hallucinations, and premature answering [7], posing
+significant risks in safety-critical medical applications.
+To improve reasoning quality as well as the final answer
+accuracy, various methods have been explored. Chain-ofThought [8] [9] and Self-Consistency [10]
+enhance
+interpretability and stability, but they fundamentally rely on a
+single mo
+
+=== SECTION HEADINGS ===
+Abstract— Despite large language models (LLMs) showing | approach or surpass average human performance. As their | limitations. First, most systems lack an interpretable and | conclusions. The final answer is generated through consensus or | framework improves performance on both MedQA and | discussion, information sharing, and voting under zero-shot | framework that performs triple generation and graph-based | datasets and demonstrating strong zero-shot transfer. | frameworks introduce additional modules, such as summarizers, | evaluation. | framework that integrates medically grounded domain routing | approach maximizes reasoning quality but increases | Dataset | Method | results against state-of-the-art multi-agent medical QA systems | framework for medical question answering, consisting of a
+
+=== BENCHMARK (27 sentences, first 12) ===
+- Experiments on MedQA and MedMCQA demonstrate consistent accuracy gains across all model configurations.
+- Models such as Llama 3, GPT-4 [1] [3] and Qwen3 [2] demonstrate capabilities on medical benchmarks including MedQA [4] and MedMCQA [5] that approach or surpass average human performance.
+- (2) Lightweight debate mechanism for improved reasoning accuracy: Without relying on time and computational costly fine-tuning, retrieval augmentation, or additional orchestration modules, the proposed two-stage framework improves performance on both MedQA and MedMCQA compared with single-model baselines and multiple existing multi-agent systems.
+- For comparison with other multi-agent frameworks, we additionally test OpenAI models on MedQA, including gpt-3.5-turbo-0125, gpt-4o-202408-06, and gpt-4o-mini-2024-07-18.
+- For datasets, MedQA experiments use all 1,273 test samples.
+- MedMCQA evaluation uses 889 samples selected from 21 medical subfields, with no more than 50 samples per category.
+- All experiments are conducted on two standard medical QA datasets: MedQA and MedMCQA.
+- Question Classification Results Table I reports classification performance of GPT-OSS:20B and Qwen3:32B on MedMCQA under different top-𝑘 settings.
+- CLASSIFICATION ACCURACY ON MEDMCQA USING TOP- 𝑘 PREDICTIONS.
+- PERFORMANCE OF MULTI-AGENT DEBATE WITHOUT DOMAIN CLASSIFICATION Dataset Model Round Accuracy 0 0.860 Qwen3:32B 1 0.870 MedQA GPT0 0.868 OSS:20B 1 0.871 0 0.769 Qwen3:32B 1 0.770 MedMCQA GPT0 0.724 OSS:20B 1 0.730 Authorized licensed use limited to: University of Nevada Las Vegas.
+- MEDQA ACCURACY UNDER DIFFERENT CLASSIFICATION– DEBATE MODEL CONFIGURATIONS AND DOMAIN GRANULARITY.
+- MEDMCQA ACCURACY ACROSS CLASSIFICATION–DEBATE MODEL COMBINATIONS Classification Debate Baseline Role Round Accuracy model model 0 0.767 8 1 0.775 Qwen3:32B 0 0.781 21 1 0.785 Qwen3:32B 0.740 0 0.719 8 GPT1 0.733 OSS:20B 0 0.731 21 1 0.740 0 0.769 8 1 0.770 Qwen3:32B 0 0.768 21 1 0.783 GPT0.720 OSS:20B 0 0.721 8 GPT1 0.727 OSS:20B 0 0.727 21 1 0.737 C.
+
+=== BASELINE (23 sentences, first 12) ===
+- In the second stage, domain-specific agents independently generate answers and engage in structured debate rounds upon shared history, with the final decision determined by consensus or majority voting.
+- Without requiring additional fine-tuning, retrieval augmentation, or complex pipelines, the proposed lightweight framework outperforms single-model baselines and several existing multi-agent systems, highlighting the effectiveness of integrating domain-aware classification with structured debate.
+- Chain-ofThought [8] [9] and Self-Consistency [10] enhance interpretability and stability, but they fundamentally rely on a single model’s inherently trained parameters and therefore lack external verification.
+- The final answer is generated through consensus or majority voting.
+- (2) Lightweight debate mechanism for improved reasoning accuracy: Without relying on time and computational costly fine-tuning, retrieval augmentation, or additional orchestration modules, the proposed two-stage framework improves performance on both MedQA and MedMCQA compared with single-model baselines and multiple existing multi-agent systems.
+- MedAgents [15] assigns general-purpose LLMs to multidisciplinary “expert” roles and forms a preliminary consensus via multi-round discussion, information sharing, and voting under zero-shot settings.
+- MDAgents [16] introduces a complexity-aware adaptive strategy: simple queries are handled by a single agent, while complex questions trigger coordinated teamwork with moderator-based quality control.
+- For diagnostic reasoning, MedConMA [20] follows a threestage pipeline—agent construction, independent answering, and majority voting—where specialists are created from question semantics and refined via confidence-guided reflection and knowledge supplementation.
+- KGAREVION [24] is a knowledge-graph (KG)-enhanced QA framework that performs triple generation and graph-based verification, yielding consistent gains across biomedical QA datasets and demonstrating strong zero-shot transfer.
+- Otherwise, a majority voting mechanism is applied to select the answer with the highest frequency.
+- This combination of collaborative debate and majority voting improves reasoning robustness and reduces single-model error propagation.
+- If agents do not reach consensus, majority voting is applied to determine the final answer.
+
+=== ARCHITECTURE (95 sentences, first 12) ===
+- This paper introduces a two-stage Classification– Debate Multi-Agent Framework that improves reasoning consistency, accuracy, and interpretability.
+- In the second stage, domain-specific agents independently generate answers and engage in structured debate rounds upon shared history, with the final decision determined by consensus or majority voting.
+- Without requiring additional fine-tuning, retrieval augmentation, or complex pipelines, the proposed lightweight framework outperforms single-model baselines and several existing multi-agent systems, highlighting the effectiveness of integrating domain-aware classification with structured debate.
+- Keywords— multi-agent systems, medical question answering, large language models, domain classification, debate reasoning I.
+- However, in complex and cross-domain medical reasoning scenarios where information is often incomplete, current models still exhibit unstable reasoning chains, hallucinations, and premature answering [7], posing significant risks in safety-critical medical applications.
+- Multi-agent systems (MAS) [11] [12] enable multiple agents with different perspectives or expertise to collaborate, and mimic multidisciplinary team (MDT) decision-making processes in clinical settings [13] [14].
+- To address these limitations, this paper introduces a twostage multi-agent framework for medical question answering based on 1) domain classification and 2) structured QA and debate.
+- In the QA & debate stage, agents perform independent reasoning using shared conversational history and engage in multi-round critical debate to cross-validate their conclusions.
+- The final answer is generated through consensus or majority voting.
+- To examine how output constraints affect debate quality, the framework supports three output formats Authorized licensed use limited to: University of Nevada Las Vegas.
+- (2) Lightweight debate mechanism for improved reasoning accuracy: Without relying on time and computational costly fine-tuning, retrieval augmentation, or additional orchestration modules, the proposed two-stage framework improves performance on both MedQA and MedMCQA compared with single-model baselines and multiple existing multi-agent systems.
+- The debate mechanism explicitly encourages agents to critique potential flaws in others’ reasoning, reducing conformity bias and enhancing error correction.
+
+=== COST (6 sentences, first 12) ===
+- INTRODUCTION Large language models (LLMs) have advanced rapidly in recent years and have achieved strong performance in medical question answering (QA), clinical information extraction, and computer-aided diagnosis.
+- (2) Lightweight debate mechanism for improved reasoning accuracy: Without relying on time and computational costly fine-tuning, retrieval augmentation, or additional orchestration modules, the proposed two-stage framework improves performance on both MedQA and MedMCQA compared with single-model baselines and multiple existing multi-agent systems.
+- These components increase architectural complexity and computational cost, complicating reproducibility and large-scale evaluation.
+- This approach maximizes reasoning quality but increases token consumption.
+- However, this comes at the cost of higher token usage.
+- Output format substantially affects reasoning quality: strict schema constraints can limit expressive reasoning, while NL-to-Format achieves the best performance at the cost of higher token usage; 3.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- MedMCQA evaluation uses 889 samples selected from 21 medical subfields, with no more than 50 samples per category.

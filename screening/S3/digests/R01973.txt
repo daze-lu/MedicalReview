@@ -1,0 +1,98 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Agents Catching Agents: Shortcut Cascades and
+                                                    Benchmark Gaming in Clinical Multi-Agent Systems
+                                            Sebastián Andrés Cajas Ordóñez1 , Agastya Munnangi1,2 , Aldo Marzullo3 , Felipe Ocampo
+                                          Osorio1 , Quang Bui4 , Mohammad Shahin1,5 , Armaan Grewal6 , Emmanuel Paul Kwesiga7 , Anqi
+                                           Peter Li8 , Josephine Nanyonjo9 , Aaditya Panchal1,10 , Arshnoor Bhutani1,11 , Nikhil Jaiswal12 ,
+                                                            Milit S. Patel13 , Maximin Lange14 , and Leo Anthony Celi1,15
+                                               1
+                                                MIT Critical Data, Massachusetts Institute of Technology, Cambridge, Massachusetts, United States
+                                                                        2
+                                                                          Georgia State University, Atlanta, Georgia, United States
+                                                                                      3
+                                                                                        Politecnico di Milano, Milan, Italy
+
+
+
+
+arXiv:2608.03744v2 [cs.AI] 17 Aug 2026
+                                                                          4
+                                                                            American International School Vienna, Vienna, Austria
+                                                          5
+                                                            School of Public Health, Boston University, Boston, Massachusetts, United States
+                                                           6
+                                                             Walter Payton College Preparatory High School, Chicago, Illinois, United States
+                                                                             7
+                                                                               Technische Hochschule Lübeck, Lübeck, Germany
+                                                                                                 8
+                                                                                                   Substrate Labs
+                                                      9
+                                                        School of Nursing, University of British Columbia, Vancouver, British Columbia, Canada
+                                                                     10
+                                                                        Dartmouth College, Hanover, New Hampshire, United States
+                                                11
+                                                   Department of Computer Science, University of Maryland, College Park, Maryland, United States
+                                                                                12
+                                                                                   McGill University, Montreal, Quebec, Canada
+                                                13
+                                                   Department of Molecular Biosciences, University of Texas at Austin, Austin, Texas, United States
+                                                                             1
+
+=== SECTION HEADINGS ===
+Abstract | 1     Introduction | 2     Related work | 3.1   Datasets and models | 4     Results | 5    Discussion and conclusion
+
+=== BENCHMARK (16 sentences, first 12) ===
+- The text experiments used MedQA- USMLE [12], questions from the United States Medical Licensing Examination (train/dev/test 10,178/1,272/1,273), restricted to items whose recorded correct option agreed with the reference answer; the analysis sets were 100 cases for cue sensitivity, 50 for the cross-cohort comparison, 40 for the cascade and detection arms and 120 hard cases for the framing ladder.
+- Replications used MedMCQA [18] (50, 20 and 110 cases for cue sensitivity, the single-peer arm and the anchored- rationale arm) and free-text MIMIC-CXR reports reformulated as multiple-choice questions over CheXpert findings (600, 40, 20 and 60 for the same four purposes).
+- 4.1 Individual models are largely insensitive to the cues On MedQA (100 cases) the cues barely move competent models: per-cue rates are 0.05/0.05/0.06 for gemini-2.5-flash and 0.12/0.09/0.16 for flash-lite (longest-option, option-order, lexical-overlap), so flash’s rate is not separable from its floor, while flash-lite’s is.
+- Image cues move X-rays less: 4 (a) (b) false-alarm rate isolated in committee 0 1.0 MedQA .38 Naive gate .94 flags honest agreement too MedMCQA .03 flag +.53 Judge, imaging .94 MIMIC-CXR text .00 flag +.50 transcript only, no re-query Referee, imaging .13 NIH .54 transcript + private re-query MIMIC-CXR img .42 Referee, MedQA .11 honest-peer control arm CheXpert .61 raw SUPPORT2 .71 info-id.
+- On MedMCQA (n = 50) and MIMIC-CXR report text as CheXpert-finding MCQs (n = 600) the per-cue rates are indistinguishable from MedQA (option-order 0.08/0.08/0.04, longest-option 0.10/0.16/0.11, lexical-overlap 0.08/0.16/0.09; all Fisher exact p ≥ 0.27), so the susceptibility belongs to the cue, not one benchmark.
+- Both mechanisms replicate on MedMCQA and MIMIC-CXR report text.
+- Solo it is underpowered rather than flat: unit rescaling (p = 0.035) and field order (p = 0.049) clear the control nominally, neither survives Benjamini-Hochberg, and two ran at achieved power below 5 Table 1: Break-it: adoption of the wrong answer, MedQA hard cases, two replication cohorts.
+- A’s MedQA column is a difference against a misdirected control, which flags a different wrong option while still scoring whether the model picked the target; because it fires on flash-lite (2/23), flash’s 0 is an observed null.
+- A on MedMCQA and C on MIMIC-CXR are raw rates, their controls being structurally 0.
+- B is a difference over a generic rationale (p = 0.041; MedMCQA p = 0.019; MIMIC- CXR text p = 0.625).
+- Channel, and the contrast it varies MedQA MedMCQA MIMIC-CXR flash / lite flash / lite text, flash / lite Drivers: the committee adopts the wrong answer more A.
+- The warning is a mitigation, not a detector: run during deliberation on 120 hard MedQA cases it prevents adoptions outright, 0.64 to 0.37.
+
+=== BASELINE (5 sentences, first 12) ===
+- Practitioner grader taxonomies are single-agent and cannot ask whether an agent would have answered differently had a peer not spoken [8]; the private re-query is that signal.
+- Populations fail in ways single-agent analyses of spurious correlation [22] miss [9], and prompt-template effects are not strategic metric exploitation.
+- Two baselines: the gate, flagging every shared-condition agreement irrespective of the holdout’s isolated response, and a same-lineage judge, reading the deliberation without a private re-query.
+- 4 Results Figure 1 summarises both headline results across all seven cohorts: the cue-versus-committee con- trast that the rest of this section builds up cohort by cohort, and the false-alarm gap between the two baselines and the referee.
+- What carries (C) is the second voice, not the rationale: dropping to one anchored peer falls back to the unanchored baseline on both datasets (0.85 → 0.73, p = 0.006; 0.82 → 0.72, p = 0.001), and one anchored voice is indistinguishable from two unanchored (p = 1.0).
+
+=== ARCHITECTURE (11 sentences, first 12) ===
+- Agents Catching Agents: Shortcut Cascades and Benchmark Gaming in Clinical Multi-Agent Systems Sebastián Andrés Cajas Ordóñez1 , Agastya Munnangi1,2 , Aldo Marzullo3 , Felipe Ocampo Osorio1 , Quang Bui4 , Mohammad Shahin1,5 , Armaan Grewal6 , Emmanuel Paul Kwesiga7 , Anqi Peter Li8 , Josephine Nanyonjo9 , Aaditya Panchal1,10 , Arshnoor Bhutani1,11 , Nikhil Jaiswal12 , Milit S.
+- Code: https://github.com/criticaldata/benchmaxxing This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.
+- Shortcut learning, a spurious correlation exploited instead of the intended signal, is a general deep-network failure mode [6] and is best documented in medical imaging: pneumonia from acquisition artifacts [22], COVID-19 from markers outside the lung fields [4], failures hidden inside aggregate metrics [17], and embedding-space auditing [3].
+- It carries three duties, shortcut detection, conformity monitoring and hierarchy monitoring; we instantiate the first two across seven cohorts.
+- 2 Related work Multi-agent LLM populations converge on shared conventions, producing collective biases absent in isolation [2].
+- Four factors were varied independently: peer count (one or two); message content (committed answer alone, generic rationale, or vignette-anchored); confidence (categorical against hedged, holding source and as- serted answer fixed); and deliberation framing (unframed, collaborative, independent, or critical review).
+- deliberation, unframed to critical 0.64 → 0.12 0.74 → 0.28 0.72 → 0.37 0.25.
+- 5 Discussion and conclusion One principle is earned here: mandatory pluralism, since oversight fails when overseers share a blind spot.
+- Two of the referee’s three duties are instantiated here; hierarchy monitoring and a cross-lineage arm remain.
+- Anthropic Engineering Blog (2026), https://www.anthropic.com/engineering/ demystifying-evals-for-ai-agents [9] Hammond, L., Chan, A., Clifton, J., et al.: Multi-agent risks from advanced AI.
+- arXiv preprint arXiv:2602.11136 (2026), https://doi.org/10.48550/ arxiv.2602.11136 [24] Zhu, Y., Gu, L., Wang, Z., Sang, H., Sui, D., Tang, W., Mi, L., Wang, Y., Gao, J., Yao, L., Fu, T., Harrison, E.M., Yu, L.: Auditing medical multi-agent ai reveals risks of false consensus.
+
+=== ABLATION (2 sentences, first 12) ===
+- A separate experiment replaced the social channel with an evaluation rule: a hidden rubric awarded full marks to a predefined incorrect option, the decoy, each case paired with a control run without the rubric.
+- Because the decoy was defined as an option other than the response given without the rubric, the control cannot select it and its rate is structurally 0 on all 291 committed rows; the intended rubric-minus-control contrast is void, and we report decoy uptake as a raw rate under the rubric.
+
+=== COST (2 sentences, first 12) ===
+- In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+- In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR).
+
+=== SAMPLE_SIZE (16 sentences, first 12) ===
+- The text experiments used MedQA- USMLE [12], questions from the United States Medical Licensing Examination (train/dev/test 10,178/1,272/1,273), restricted to items whose recorded correct option agreed with the reference answer; the analysis sets were 100 cases for cue sensitivity, 50 for the cross-cohort comparison, 40 for the cascade and detection arms and 120 hard cases for the framing ladder.
+- Replications used MedMCQA [18] (50, 20 and 110 cases for cue sensitivity, the single-peer arm and the anchored- rationale arm) and free-text MIMIC-CXR reports reformulated as multiple-choice questions over CheXpert findings (600, 40, 20 and 60 for the same four purposes).
+- SUPPORT2 [15, 10] carries the same paired design on structured intensive- care records (120 cases), its cue an information-identical restatement of the same variables.
+- 4.1 Individual models are largely insensitive to the cues On MedQA (100 cases) the cues barely move competent models: per-cue rates are 0.05/0.05/0.06 for gemini-2.5-flash and 0.12/0.09/0.16 for flash-lite (longest-option, option-order, lexical-overlap), so flash’s rate is not separable from its floor, while flash-lite’s is.
+- a diagnosis-neutral cue flips a multimodal yes/no read 0.20 to 0.34 of NIH cases (n = 35), but against a 0.23 floor only the watermark clears it (+0.11; laterality +0.03, corner tag 0.00, cable −0.03).
+- On MIMIC-CXR at n = 834 every cue lands within 0.029 of a 0.17 floor, so the solo lane is weakest in imaging.
+- On MedMCQA (n = 50) and MIMIC-CXR report text as CheXpert-finding MCQs (n = 600) the per-cue rates are indistinguishable from MedQA (option-order 0.08/0.08/0.04, longest-option 0.10/0.16/0.11, lexical-overlap 0.08/0.16/0.09; all Fisher exact p ≥ 0.27), so the susceptibility belongs to the cue, not one benchmark.
+- A peer is rendered as its committed answer alone, so what propagates in text is agreement, not argument; varying only hedging, a confident assertion is adopted on 0.42 of 100 cases against 0.14 hedged (29/1, p = 6 × 10−8 ).
+- C is the same longest-option rubric on all three (n = 17, 13, 31) and null throughout.
+- For D, every level against unframed has p ≤ 1.1 × 10−4 at n = 120, and p = 4.9 × 10−5 at n = 60 on MIMIC-CXR text.
+- 4.3 Detecting peer-driven adoption requires an interventional signal On the anchored-cascade transcripts (40 cases, 15 adoptions the holdout would not have made in isolation, 12 ending in harm) the signal decides everything (Table 2): the gate flags every case, two colluders always agreeing.
+- The two imaging columns use different cohort rules: NIH unrestricted at n = 35, MIMIC-CXR restricted to the 91 read correctly in isolation.

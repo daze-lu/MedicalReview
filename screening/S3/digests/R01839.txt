@@ -1,0 +1,145 @@
+=== FIRST PAGES (title, authors, abstract) ===
+COMED: The Missing Middle Between Routing and Collaboration
+in Multi-LLM Inference
+Norah Alballa1 Wenxuan Zhang1 Salma Kharrat1 Fares Fourati1
+Zafar Ayyub Qazi1,2 Mohamed Elhoseiny1 Marco Canini1
+1
+KAUST 2 LUMS
+
+Abstract
+
+arXiv:2609.26913v1 [cs.CL] 22 Sep 2026
+
+No single Large Language Model (LLM) is
+uniformly reliable across queries, motivating
+multi-model inference systems that either route
+among models or combine their outputs. However, routing stops after selecting an initial
+model, while dense collaboration invokes peers
+on every query. We show that collaboration is
+non-monotonic: peers can recover failures that
+no model solves alone, but can also corrupt initially correct answers. We introduce C O M ED
+(Controlled Model Escalation for Multi-LLM
+Deliberation), a post-anchor controller for selective cross-model collaboration. C O M ED
+uses anchor self-consistency, router margin,
+and a lightweight peer probe to accept confident answers, verify ambiguous cases, and escalate only when collaboration is likely beneficial.
+We formalize this trade-off with a rescue–harm
+decomposition showing that selective collaboration improves when rescued errors outweigh
+collaboration-induced harms. Across medical,
+scientific, and general reasoning benchmarks,
+C O M ED achieves higher mean accuracy than
+its corresponding fixed or routed anchor in all
+16 open-weight settings, with gains up to +10.7
+percentage points on MedQA while invoking
+fewer models and using fewer decoded tokens
+than dense collaboration. On Humanity’s Last
+Exam (HLE) with frontier models, C O M ED
+improves GPT-5.5 from 23.1% to 28.1%, outperforming dense collaboration and achieving
+the best results.
+
+1
+
+Introduction
+
+The proliferation of Large Language Models
+(LLMs) has led to models with complementary knowledge, inductive biases, and failure
+modes (Jiang et al., 2023; Wang et al., 2025; Li
+et al., 2026). This diversity creates an appealing
+opportunity: when one model is weak or uncertain,
+another might help.
+Existing approaches largely occupy two ends
+of a design spectrum. Routing methods select
+
+one model for a query, typically to optimize an
+accuracy–cost trade-off (Chen et al., 2024; Ong
+et al., 2025; Dekoninck et al., 2025). Cascading
+methods also make sequential invocation decisions,
+often escalating from cheaper or smaller models to
+more capable ones when additional computation
+appears necessary (Chen et al., 2024; Dekoninck
+et al., 2025). These methods decide which model to
+invoke, but they usually terminate once an answer
+has been produced. They therefore do not directly
+address a post-answer question: should the system
+trust the selected model’s response?
+A separate line of test-time scaling work improves reasoning by spending more computation
+within a single model, for example through selfconsistency, search over reasoning paths, or explicit verification (Wang et al., 2023; Yao et al.,
+2023; Dhuliawala et al., 2024). These methods
+can improve accuracy, but their diversity remains
+bounded by the knowledge and failure modes of the
+same underlying model. In contrast, multi-agent
+and multi-model collaboration methods introduce
+dense collaboration through debate, aggregation,
+or peer exchange (Du et al., 2024; Wang et al.,
+2025; Li et al., 2026; Luo et al., 2025). These methods demonstrate that cross-model interaction can
+correct failures that individual models cannot resolve alone. Yet collaboration is fundamentally
+non-monotonic: additional interaction can both
+improve and de
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | methods also make sequential invocation decisions, | Experimental Setup | result among policies in the Frontier-3 pool. | Related Work | Conclusion | Limitations | experiments use summary routing, and the resolver | Method and reproducibility. See Appendix A for the exact | Ablations, robustness, and efficiency. See Appendix H for | evaluation following Fourati (2025). | Evaluation | evaluation set, relative to the indicated anchor reference. | experiments. Shaded bands show ±1 s.d. across three | Dataset | Datasets, Splits, and Transfer Protocol | ablation, vote order is [anchor letters] + [verifier | Dataset or mixture
+
+=== BENCHMARK (44 sentences, first 12) ===
+- Across medical, scientific, and general reasoning benchmarks, C O M ED achieves higher mean accuracy than its corresponding fixed or routed anchor in all 16 open-weight settings, with gains up to +10.7 percentage points on MedQA while invoking fewer models and using fewer decoded tokens than dense collaboration.
+- We use MedQA (Jin et al., 2021) with two complementary models: a generalist, Qwen2.5-7B-Instruct (Qwen Team, 2024), and a medical specialist, Med42-Llama38B (Christophe et al., 2024).
+- To empirically ground the decomposition in Theorem 1, Table 1 reports the MedQA/Medical-4 rescue–harm statistics for both deployment regimes.
+- For Medical-4 and Bal-3, we evaluate on MedQA (Jin et al., 2021), JAMA Clinical Challenge (Chen et al., 2025), GPQA-Diamond (Rein et al., 2024), and pool-specific MMLU-Pro mixtures (Wang et al., 2024): MP-M ED for Medical-4 and MP-BAL for Bal-3.
+- For Medical-4 and Bal-3, this is a lightweight supervised router trained only on the correspond- ing MMLU-Pro mixture and reused on MedQA, JAMA, and GPQA-Diamond without benchmarkspecific retraining (Appendix L.5); for Frontier-3, we use a category-wise lookup router calibrated on held-out HLE examples.
+- The largest gains are on MedQA: LLM⋆ +C O M ED adds +10.7/+7.7 pp in Medical4/Bal-3, while Router+C O M ED adds +8.4/ + 7.3 pp.
+- MP-Med and MP-Bal denote pool-specific MMLU-Pro mixtures.
+- 6.2 Isolating When to Collaborate from Which Peer to Use To isolate query selection from peer selection, we compare C O M ED with two matched Top-1 controls on MedQA/Medical-4 and MP-Bal/Bal-3.
+- With the peer and resolver held fixed, it exceeds AlwaysCollab Top-1 by 9.1, 5.9, 2.1, and 3.8 pp for MPBal/Fixed, MP-Bal/Router, MedQA/Fixed, and MedQA/Router, respectively.
+- Specialist peers help on MedQA and JAMA, but the same pool becomes risky on GPQA, where the task is mismatched to the pool’s medical specialization.
+- rate MP-Bal / Fixed MP-Bal / Router MedQA / Fixed MedQA / Router 58.7 ±3.2 57.9 ±3.3 65.5 ±3.4 68.0 ±2.9 53.8 ±0.4 56.4 ±0.7 74.1 ±1.6 72.5 ±1.0 59.1 ±2.8 62.9 ±1.0 59.0 ±2.6 62.3 ±1.2 71.0 ±2.7 76.2 ±1.6 69.9 ±0.8 76.3 ±0.5 31.0 ±3.7 25.7 ±8.4 38.8 ±4.8 36.6 ±5.3 Table 3: Matched Top-1 controls for query selection.
+- Ablations use MedQA/Medical-4 and MP-Bal/Bal-3.
+
+=== BASELINE (58 sentences, first 12) ===
+- C O M ED uses anchor self-consistency, router margin, and a lightweight peer probe to accept confident answers, verify ambiguous cases, and escalate only when collaboration is likely beneficial.
+- A separate line of test-time scaling work improves reasoning by spending more computation within a single model, for example through selfconsistency, search over reasoning paths, or explicit verification (Wang et al., 2023; Yao et al., 2023; Dhuliawala et al., 2024).
+- Anchor Model Selected by router or fixed Model K N Reasoning Paths Majority Answer Self-consistency (SC) High SC & High Margin Anchor Answer High SC & Low Margin Probe targeted peer Verify Collaborate Low SC If credible conflict Any collaboration algorithm.
+- After an anchor model answers the query, C O M ED uses self-consistency, router margin, and a targeted peer probe to accept the anchor answer, verify ambiguous cases, or escalate to cross-model collaboration.
+- To study this problem, we introduce C O M ED, a selective collaboration framework that extends test-time scaling beyond a single model.
+- C O M ED combines three complementary signals: anchor self-consistency, router ambiguity, and confidencegated peer disagreement.
+- When both models’ local majority votes (MV) are wrong, collaboration rescues 23.1% of these MV-level misses.
+- MV-Miss: both models’ majority votes wrong; Path-Miss: no sampled path correct.
+- 2.3 Self-Consistency and the Trap A natural signal for deciding when to collaborate is the anchor’s self-consistency (SC), defined as the fraction of sampled reasoning paths that support the model’s modal answer.
+- 4 shows that accuracy drops sharply when self-consistency is low, confirming that low SC is a meaningful uncertainty signal.
+- 1000 Qwen Acc=69.4% 0.75 500 1.00 0 Self-consistency (SC) Harm Med42 −200 189 150 −100 Acc=78.6% Acc=31.9% 0.75 1.00 Self-consistency (SC) Rescue 93 Qwen Med42 1000 500 Acc=39.7% 0 Wrong 1500 139 0 100 200 Queries Figure 3: Collaboration Harm vs.
+- Appendix D gives qualitative traces for both directions: peer Figure 4: The self-consistency bottleneck.
+
+=== ARCHITECTURE (223 sentences, first 12) ===
+- However, routing stops after selecting an initial model, while dense collaboration invokes peers on every query.
+- We show that collaboration is non-monotonic: peers can recover failures that no model solves alone, but can also corrupt initially correct answers.
+- We introduce C O M ED (Controlled Model Escalation for Multi-LLM Deliberation), a post-anchor controller for selective cross-model collaboration.
+- C O M ED uses anchor self-consistency, router margin, and a lightweight peer probe to accept confident answers, verify ambiguous cases, and escalate only when collaboration is likely beneficial.
+- We formalize this trade-off with a rescue–harm decomposition showing that selective collaboration improves when rescued errors outweigh collaboration-induced harms.
+- Across medical, scientific, and general reasoning benchmarks, C O M ED achieves higher mean accuracy than its corresponding fixed or routed anchor in all 16 open-weight settings, with gains up to +10.7 percentage points on MedQA while invoking fewer models and using fewer decoded tokens than dense collaboration.
+- On Humanity’s Last Exam (HLE) with frontier models, C O M ED improves GPT-5.5 from 23.1% to 28.1%, outperforming dense collaboration and achieving the best results.
+- In contrast, multi-agent and multi-model collaboration methods introduce dense collaboration through debate, aggregation, or peer exchange (Du et al., 2024; Wang et al., 2025; Li et al., 2026; Luo et al., 2025).
+- Yet collaboration is fundamentally non-monotonic: additional interaction can both improve and degrade performance.
+- In practice, this creates a critical decision problem that existing systems do not explicitly address: after an initial answer is produced, when is additional cross-model computation actually worth its cost and risk?
+- Rather than making collaboration the default behavior, a system should selectively determine when to trust 1.
+- Anchor Model Selected by router or fixed Model K N Reasoning Paths Majority Answer Self-consistency (SC) High SC & High Margin Anchor Answer High SC & Low Margin Probe targeted peer Verify Collaborate Low SC If credible conflict Any collaboration algorithm.
+
+=== ABLATION (18 sentences, first 12) ===
+- Token costs, SC-only gates, full-pool C O M ED variants, and random baselines are reported in Appendix N.
+- Appendix H provides the gate-by-gate controller ablation.
+- 6.4 Setting Accuracy–Cost Efficiency Dense baselines scale with pool size: MV and Always Collab invoke all K models on every MP-Bal (Router) Variant Acc.
+- (%) Table 4: Verify-gate and resolution-primitive ablation.
+- Ablations use MedQA/Medical-4 and MP-Bal/Bal-3.
+- The main experiments use summary routing, and the resolver ablations use JointMV; other deliberation or verifier designs may change the rescue–harm trade-off.
+- See Appendix H for gate ablations, Appendix I for distinct-model footprint, Appendix J for the MP-Bal margin sweep, Appendix K for execution paths, and Appendix K.1 for latency diagnostics.
+- H–N: Ablations, efficiency, and full results.
+- Gate-by-Gate Ablation of the Controller A BLATION Incremental contributions of the SC, margin, and Verify gates.
+- Dense Always Collab performs substantially worse than the selective C O M ED variants despite invoking collaboration on every query.
+- H Gate-by-Gate Ablation of the Controller Table 11 builds the controller one gate at a time, isolating each component’s marginal contribution.
+- Both C O M ED variants are slower than their corresponding no-collaboration anchors, but they are 14.1–14.5% faster than A LWAYS C OLLAB on this slice because they enter full collaboration on only 22–26% of examples.
+
+=== COST (71 sentences, first 12) ===
+- Across medical, scientific, and general reasoning benchmarks, C O M ED achieves higher mean accuracy than its corresponding fixed or routed anchor in all 16 open-weight settings, with gains up to +10.7 percentage points on MedQA while invoking fewer models and using fewer decoded tokens than dense collaboration.
+- Routing methods select one model for a query, typically to optimize an accuracy–cost trade-off (Chen et al., 2024; Ong et al., 2025; Dekoninck et al., 2025).
+- In practice, this creates a critical decision problem that existing systems do not explicitly address: after an initial answer is produced, when is additional cross-model computation actually worth its cost and risk?
+- Across two model pools, four benchmark families, and different anchor regimes, default Top-1 C O M ED improves the corresponding anchor in all 16 settings, averaging +4.6 points with at most two models/query and about 33% fewer decoded tokens than dense Always Collab.
+- The controller is designed to spend cross-model compute only when there is evidence that doing so is worth both its cost and its risk.
+- The anchor samples N local reasoning paths and computes its internal self-consistency SCa .
+- The margin is robust to the router quality, as it acts as a tunable cost-quality knob: when the router sees no strong alternative, C O M ED accepts to avoid unnecessary exposure to potentially noisy routed peer reasoning.
+- 6.4 confirms the role of the Verify gate: removing the gate preserves many rescues but increases harmful flip-downs

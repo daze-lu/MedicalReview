@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Self-reflecting Large Language Models: A Hegelian Dialectical Approach
+Sara Abdali1 , Michael Solodko1 , Can Goksen1 , Saeed Amizadeh1 ,
+Julie E. Maybee2 , Kazuhito Koishida1 , Pashmina Cameron1
+1
+Applied Sciences Group (ASG), Microsoft, Redmond, WA, USA
+2
+Department of Philosophy, Lehman College, City University of New York, Bronx, NY, USA
+saraabdali@microsoft.com
+
+arXiv:2501.14917v7 [cs.CL] 31 Jul 2026
+
+Abstract
+
+2023; Millière and Buckner, 2024; Abdali et al.,
+2024b), which is especially costly in domains like
+mathematics and science where one logical error
+can invalidate an entire chain.
+Many strategies aim to mitigate this. Trainingbased approaches include fine-tuning on curated
+data (Lewkowycz et al., 2022; Rajani et al., 2019;
+Zelikman et al., 2022), RLHF (Ziegler et al.,
+2019; Christiano et al., 2017a), and truthfulnessoriented data pruning (Christiano et al., 2017b).
+Inference-time methods include Chain-of-Thought
+(CoT) (Wei et al., 2022), Reversing CoT (Xue
+et al., 2023), self-consistency (Wang et al., 2023),
+scratchpads (Cobbe et al., 2021; Nye et al., 2022),
+and retrieval (Guu et al., 2020). More recently,
+multi-agent debate (MAD) frameworks, Society of
+Minds (Du et al., 2024), Multi-Persona (Liang et al.,
+2023), and ChatEval (Chan et al., 2024), show that
+structured argumentation between agents improves
+factual accuracy in QA (Smit et al., 2024).
+A complementary direction is iterative selfreflection (Shinn et al., 2023; Madaan et al., 2023),
+where a model critiques and improves its own outputs. However, naive self-reflection suffers from
+degeneracy-of-thought: once converged on a highconfidence answer, later iterations add no meaningful revision (Liang et al., 2023; Wang et al., 2024b),
+motivating a more structured form of self-critique.
+We view self-reflection as a form of selfdialectic, a discourse that advances by considering
+and resolving opposing views (Cambridge University Press, n.), with meaning varying across traditions (Bobzien and Duncombe, 2023; Maybee,
+2020). In particular, the Hegelian Dialectic (Hegel,
+1807, 1951; Maybee, 2020) has an initial proposition generate its own opposition by exposing its
+defects, then reconcile the two into a higher-order
+unified idea preserving the strengths of both. This
+structure (understanding, sublation, speculation)
+overcomes degeneracy-of-thought, as it requires a
+substantive opposition before any synthesis.
+
+In this paper, we introduce a self-reflection
+framework for Large Language Models (LLMs)
+grounded in the Hegelian Dialectic, a philosophical method in which an initial proposition is challenged by a generated opposition,
+and both are reconciled into a unified, more
+comprehensive idea. We formalize this process as an iterative operator over the space of
+consistent theories and apply it to two complementary tasks: (i) generating novel scientific ideas across domains such as mathematics, physics, economics, and philosophy, and
+(ii) improving reasoning by enabling LLMs to
+identify and correct their own errors through
+structured self-critique. We study generation
+temperature through two configurations (a dynamic annealing schedule that shifts from creative exploration to refinement, and a constant
+temperature), to examine the effect of fixed
+versus dynamic temperature rather than advocate either. To evaluate ideas without domain
+experts, we introduce Multi-Agent Majority
+Voting (MAMV), in which multiple LLMs independently assess the validity and novelty of
+each synthesis. Our
+
+=== SECTION HEADINGS ===
+Abstract | data (Lewkowycz et al., 2022; Rajani et al., 2019; | framework for Large Language Models (LLMs) | Introduction | Evaluation via Multi Agent Majority Voting | Evaluation | Related Work | limitation by replacing unconstrained self-critique | Experiments | method consistently reduces output variance. By | Limitations and Future Directions | limitations. It does not explicitly define whether | Dataset | Conclusion: | limitations at mesoscopic scales.
+
+=== BENCHMARK (5 sentences, first 12) ===
+- Our experiments show significant gains over baselines on mathematical (GSM-8k, GSM-hard), symbolic (GSMSymbolic), and knowledge-intensive (MMLU Pro) reasoning, with promising qualitative results in open-ended scientific ideation.
+- GSMhard and MMLU Pro are more competitive, yet the reasoning-tuned Qwen3-8B posts the largest single gain of any model on GSM-hard (0.585 → 0.658, +12.5%).
+- Overall we top GSM-hard everywhere except GPT-4o, and on MMLU Pro we lead on Unification Instruction.
+- Neither dominates: annealing wins GSM-8k for the GPT and Phi-4 models (three of five), while both openweight Qwen models (2.5-7B and Qwen3-8B) prefer a constant temperature on GSM-8k and GSMhard; elsewhere the schedules trade off and stay within error bars on most MMLU Pro cells.
+- Our method yields significant gains on mathematical, symbolic, and knowledge-intensive reasoning (GSM-8k, GSM-hard, GSM-Symbolic, and MMLU Pro) and promising idea generation: high constant temperatures occasionally produced off-topic or highly novel ideas, while annealing surfaced the most innovative ideas early, growing more nuanced and stable over time.
+
+=== BASELINE (15 sentences, first 12) ===
+- Inference-time methods include Chain-of-Thought (CoT) (Wei et al., 2022), Reversing CoT (Xue et al., 2023), self-consistency (Wang et al., 2023), scratchpads (Cobbe et al., 2021; Nye et al., 2022), and retrieval (Guu et al., 2020).
+- To evaluate ideas without domain experts, we introduce Multi-Agent Majority Voting (MAMV), in which multiple LLMs independently assess the validity and novelty of each synthesis.
+- Our experiments show significant gains over baselines on mathematical (GSM-8k, GSM-hard), symbolic (GSMSymbolic), and knowledge-intensive (MMLU Pro) reasoning, with promising qualitative results in open-ended scientific ideation.
+- 1 Introduction LLMs have driven rapid progress in reasoning, scientific discovery, and creative problem solving (Zhang et al., 2024c; Wu et al., 2023; Zhang et al., 2024a; Zheng et al., 2023), with In-Context Learning (ICL) (Dong et al., 2024) enabling zeroand few-shot reasoning from instructions or demonstrations without additional training.
+- To evaluate generated ideas without domain experts, we introduce Multi-Agent Majority Voting (MAMV) (Minsky, 1988; Zhuge et al., 2023; Amirizaniani et al., 2024), in which multiple LLMs independently vote on validity and novelty.
+- The Markov property Tt+1 = St induces the chain: T0 → (A0 , S0 ) → T1 → (A1 , S1 ) → · · · → TN 4.1 Measuring Validity and Novelty Inspired by Minsky’s “Society of Mind” (Minsky, 1988; Zhuge et al., 2023), we employ K LLMs to independently assess validity and novelty via majority voting.
+- Our method outperforms all prompting baselines, including Selfrefine, on GSM-Symbolic for all five models, and is best or tied on GSM-8k.
+- The relative gains over the best baseline on GSM-Symbolic are substantial: GPT-4o 0.852 → 0.884 (+3.8%), GPT-4omini 0.709 → 0.770 (+8.6%), and Qwen 2.5-7B 0.587 → 0.623 (+6.1%).
+- On the near-saturated GSM-8k (baselines already exceed 0.94 for the GPT models) we top every model, tying the strong Self-refine baseline (0.933) on Qwen3-8B.
+- Part 2: Multi-Agent Majority Voting (MAMV) 1: Input: Triple (T, A, S), prompts pV , pN , 2: LLM panel {M1 , .
+- Difficulties in distinguishing creativity from LLM remembering in baseline evaluation Evaluating new ideas against pre-proposed unified idea is extremely challenging, as distinguishing whether a model is merely recalling training information or generating creative ideas is challenging.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ARCHITECTURE (22 sentences, first 12) ===
+- More recently, multi-agent debate (MAD) frameworks, Society of Minds (Du et al., 2024), Multi-Persona (Liang et al., 2023), and ChatEval (Chan et al., 2024), show that structured argumentation between agents improves factual accuracy in QA (Smit et al., 2024).
+- To evaluate ideas without domain experts, we introduce Multi-Agent Majority Voting (MAMV), in which multiple LLMs independently assess the validity and novelty of each synthesis.
+- To evaluate generated ideas without domain experts, we introduce Multi-Agent Majority Voting (MAMV) (Minsky, 1988; Zhuge et al., 2023; Amirizaniani et al., 2024), in which multiple LLMs independently vote on validity and novelty.
+- Philosophy-Inspired NLP Researchers have recently examined NLP through a philosophical lens, connecting computational methods with classical debates about cognition, semantics, and intelligence (Millière and Buckner, 2024; Milliere and Buckner, 2024).
+- Philosophical prompting techniques have emerged as a means to enhance LLM reasoning: the Socratic method (Chang, 2023) uses structured questioning to stimulate critical think2 ing, while the Kantian-inspired UPAR framework (Understand, Plan, Act, Reflect) (Geng et al., 2023) structures prompting to emulate human cognitive processes.
+- This unresolvedopposition stance drew criticism from Popper (Popper, 1940) and Russell (Russell, 1959) for violating non-contradiction (Gottlieb, 2023), but paraconsistent logics (Inoue, 2014; Maybee, 2020) admit both φ and ¬φ without explosion (φ, ¬φ ̸⊢ ψ), providing a natural foundation for Hegel’s unifying step and framing our consistency constraint (Prop.
+- SPP harnesses the model’s theory of mind reasoning abilities by instructing it to “split” into various personas and collaborate on a given prompt through a brainstorming session among these personas (Wang et al., 2024b).
+- Part 2: Multi-Agent Majority Voting (MAMV) 1: Input: Triple (T, A, S), prompts pV , pN , 2: LLM panel {M1 , .
+- fundamental premises) act as promptbased hyper-parameters shaping the self-debate.
+- 5) Both temperatures shape novelty: for sublation, low τA yields arguments that directly address the proposition, while high τA yields near-orthogonal, contradictory perspectives whose resolution qualifies both sides into self-consistent but too-agreeable discussions (τA = 0.5 is a compromise).
+- By adjusting the likelihood of agreement in debate protocols, the Multi-Persona MAD framework surpasses other MAD frameworks in the Q&A setting by tuning the agreeability of debating agents.
+- We studied how speculation temperature affects novelty under constant and dynamic annealing schedules, assessing novelty with MAMV, a multi-agent collaborate-and-vote system.
+
+=== ABLATION (1 sentences, first 12) ===
+- The constant τA ensures iteration-invariant opposition.
+
+=== COST (5 sentences, first 12) ===
+-  T ∈ Th(L) T ⊇ Ti ∩ Ai , T ̸⊢ ⊥ In our LLM instantiation, we sample from Fi via the generation temperature τ , which governs the entropy of the token-level distribution: • Low τ (exploitation): concentrates probability mass on the most likely unification.
+- The effect saturates once the window fits the trajectory: our three-iteration runs need only a few thousand tokens, so beyond that the base model’s reasoning matters more than window size.
+- Higher τ increases novelty but risks topic drift; lower τ maintains coherence at the cost of reduced creativity.
+- Repetition and randomness in API calls We have occasionally observed identical opposition and unification paragraphs, as well as main points, raising concerns about the extent of randomness and the possible presence of hidden caching mechanisms during these experiments.
+- Speculation (S) The first solution correctly computes the total value of all 13 lego sets, but incorrectly assumes that all of them were sold.

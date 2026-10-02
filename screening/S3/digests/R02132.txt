@@ -1,0 +1,110 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedBrowseComp: Benchmarking Medical Deep
+Research and Computer Use
+
+arXiv:2505.14963v1 [cs.CL] 20 May 2025
+
+Shan Chen1,2,3∗, Pedro Moreira4,5∗, Yuxin Xiao4
+Sam Schmidgall6 , Jeremy Warner7,8 , Hugo Aerts1,2,9
+Thomas Hartvigsen10 , Jack Gallifant1,2 , Danielle S. Bitterman1,2,3,8†
+1
+
+5
+
+Harvard, 2 Mass General Brigham, 3 Boston Children’s Hospital, 4 MIT,
+Universitat Pompeu Fabra, 6 Johns Hopkins University, 7 Brown University,
+8
+HemOnc.org, 9 Maastricht University, 10 University of Virginia
+https://huggingface.co/datasets/AIM-Harvard/MedBrowseComp
+https://github.com/shan23chen/MedBrowseComp
+
+Abstract
+Large language models (LLMs) are increasingly envisioned as decision-support
+tools in clinical practice, yet safe clinical reasoning demands the integration of
+heterogeneous knowledge bases—trials, primary studies, regulatory documents,
+and cost data— under strict accuracy constraints. Existing evaluations typically
+rely on synthetic prompts, reduce the task to single-hop factoid queries, or conflate
+reasoning with open-ended text generation, leaving their real-world utility unclear.
+To close this gap, we present MedBrowseComp, the first benchmark that systematically tests an agent’s ability to reliably retrieve and synthesize multi-hop medical
+facts from live, domain-specific knowledge bases. MedBrowseComp holds 1,000+
+human-curated questions that mirror clinical scenarios in which practitioners must
+reconcile fragmented or conflicting information to reach an up-to-date conclusion.
+Applying MedBrowseComp to frontier agentic systems reveals marked performance shortfalls as low as 10%. These findings expose a critical gap between
+current LLM capabilities and the rigor demanded in clinical settings. MedBrowseComp exposes the strengths and weaknesses of current agentic systems, offering a
+testbed for reliable medical information seeking and clear goals for future model
+and toolchain upgrades.
+
+1
+
+Introduction
+
+LLMs have now effectively saturated most static, knowledge-based benchmarks, diminishing the
+value of these tasks to provide new insights and push the field forward[1–6]. However, this evolution
+exposes an evaluation gap: legacy leaderboards track static knowledge recall, whereas agentic
+systems should plan, browse, and synthesize fresh evidence in real time. To move beyond this
+plateau, the community is pivoting toward agentic systems that actively browse the web, retrieve
+real-time evidence, and reason over information outside their frozen parameter memories [7–9]. The
+progression from chatbots to reasoners and ultimately to autonomous agents promises to enable
+access to real-time data, to allow models to tackle questions outside their pretraining knowledge, and
+perform complex information gathering tasks previously exclusive to humans [10–12].
+The potential impact of web-enabled agents is enormous. In principle, a sufficiently-capable AI
+agent should be able to retrieve any well-specified fact from the open web, even if doing so requires
+∗
+†
+
+Co-first authors: Shan Chen and Pedro Moreira
+Corresponding author: dbitterman@bwh.harvard.edu
+
+Preprint. Under review.
+
+navigating thousands of pages [13–15]. This promise is especially compelling in medicine, where
+research, clinical decision support, and patient education all depend on the integration of the most
+current, specific, and accurate information from heterogeneous sources such as journal articles,
+clinical trial registries, treatment guidelines, and drug databases [16–22]. Yet desp
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methods | Results | data were unavailable. | Conclusion and Future Work | Conclusion | Evaluation from Optimal Start Page | 2. Limitations | results? | 7. Experiment Statistical Significance | 8. Experiments Compute Resources | limitations, etc.
+
+=== BENCHMARK (3 sentences, first 12) ===
+- Popular medical benchmarks such as MMLU, MedQA, and WorldMedQA test information that can be memorized during pre-training or retrieved from a single authoritative page.
+- Benchmarking large language models on CMExam - a comprehensive chinese medical exam dataset.
+- Worldmedqa-v: a multilingual, multimodal medical examination dataset for multimodal language models evaluation, 2024.
+
+=== BASELINE (5 sentences, first 12) ===
+- Baseline Performance Analysis: An empirical evaluation of various state-of-the-art LLMs and agentic systems on MedBrowseComp, providing initial benchmarks and highlighting the specific difficulties encountered in medical information retrieval.
+- Lastly, we verified its difficulty by running Gemini-2.0-Flash-001 zero-shot across five runs, where it achieved under 7 % accuracy consistently on all sub-partitions of our benchmark questions.
+- These gains are most pronounced on the hardest 4- and 5-hop splits, where deep research agents more than double the baseline accuracy.
+- Compute and subscription cost: Building the benchmark and running baselines is non-trivial and our experiments cost a total of $3, 690: $320 on Perplexity (of which $200 was Deep-Research API calls), $450 on Gemini 2.5 pro, and about $2,500 on Claude Sonnet 3.7 CUA, $200 for a 1 month ChatGPT Pro subscription, $20 for advanced reasoning, and $200 for GPT-4.1 mini judging.
+- • The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines.
+
+=== ARCHITECTURE (9 sentences, first 12) ===
+- These findings expose a critical gap between current LLM capabilities and the rigor demanded in clinical settings.
+- As LLMs become the backbone of autonomous agentic systems, rigorous, domain-specific evaluation is critical.
+- We designed this challenging benchmark collaboratively with physicians using HemOnc.org, one of the largest structured wiki information resources maintained weekly by oncologists for the past 6 years.
+- WebWalker introduced a dualagent framework that separately handles horizontal browsing across different webpages and deep vertical navigation through website hierarchies [30, 27].
+- Best of 1 Among All aggregate all measured models and their outputs.
+- (2) Container orchestrator - a Docker / Compose layer that launches N identical Ubuntu22.04 containers, mounts a shared volume, and shards the prompt file so that each container runs an independent batch without crosstalk.
+- Error type & question (paraphrased) Explanation Type: Inefficient tool allocation Agent exhausted its tool-call quota on preliminary tasks (trial verification, news validation) instead Question: “For clinical trial NCT00974311, of reserving sufficient calls for retrieving critical review the more effective regimen ingredients financial data (stock price lookup).
+- Collaborate with companies to benchmark Operator, Mariner, and UITars under identical prompts, closing the current comparability gap.
+- Legalbench: A collaboratively built benchmark for measuring legal reasoning in large language models, 2023.
+
+=== ABLATION (2 sentences, first 12) ===
+- Nevertheless, deep research variants–agents that allow iterative browsing steps rather than a single query—had improved performance.
+- On MedBrowseComp-605, we observe the same core patterns when comparing “bare” parameteronly models—i.e., those relying exclusively on their internal (parametric) memory—with retrievalaugmented variants.
+
+=== COST (34 sentences, first 12) ===
+- MedBrowseComp: Benchmarking Medical Deep Research and Computer Use arXiv:2505.14963v1 [cs.CL] 20 May 2025 Shan Chen1,2,3∗, Pedro Moreira4,5∗, Yuxin Xiao4 Sam Schmidgall6 , Jeremy Warner7,8 , Hugo Aerts1,2,9 Thomas Hartvigsen10 , Jack Gallifant1,2 , Danielle S.
+- Evaluating an agent’s deep research and computer use competence is fundamentally different from testing its ability to recall static facts.
+- To understand and compare agents’ abilities to augment such tasks, new deep research and computer use benchmarks reflective of real-world, up-to-date tasks are urgently needed.
+- State-of-the-art Deep Research systems and Computer Use Agents(CUA) in May 2025 achieve less than 50% accuracy overall on MedBrowseComp, with less than 10% in the two hardest sets of questions.
+- The platform catalogs approved systemic antineoplastic therapy agents, supportive medications, standard-of-care regimens, and references to primary literature, organized within a standardized ontology framework available 3 121*5 -> 605 deep research questions across five hops, 121*4 -> 484 computer use questions over four hops 4 through the HemOnc Dataverse [35].
+- 3.1 Model Selection and other Details System Selection Rationale for Deep Research Agent We evaluate a range of systems, from models with easy API access and systems without API access, and one Computer Use Agent system.
+- For models with an easy API with accessible cost, we evaluated the full set, which we refer to as MedBrowseComp-605.
+- For models without easy API acccess and/or inaccessible costs, we evaluate against a smaller set which we refer to as MedBrowseComp-50 5 .
+- Evaluation Architecture CUA is still experimental: every UI action spawns a tool call and screenshot, adding range from 2–10k tokens and extra latency.
+- Costs are rough estimations sorted along the x-axis.
+- (3) Sampling loop - A sampling loop that calls each turn is capped at 4096 output tokens while the screenshots that are sent as input are only the three most recent, ensuring that the running context never exceeds 120k tokens - well under Sonnet’s 200k window.
+- 7 Unlike prior work showing that repeatedly sampling from a single system can boost performance, our cross-model, test-time compute extension demonstrates even greater gains in overall accuracy [28].
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- For example, O3 deepresearch answers 25.5/50 questions correctly, a 34% relative gain over O3 search (19/50); Gemini-2.5-pro deepsearch shows 75% improvement over its single-shot analogue (24.5 vs.

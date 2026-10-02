@@ -1,0 +1,135 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Candidate supply and answer selection shape the value of LLM
+judging in multi-agent systems
+Jia-Hao Ji1# , Sijie Li2,4# , Jiabei Cheng2,3# , Zixi She2 , Jin-Tai Yu1* , Zhiyuan Yuan2,4*
+
+arXiv:2608.25937v2 [cs.AI] 30 Aug 2026
+
+1
+
+Department of Neurology and National Center for Neurological Diseases, Huashan Hospital, State Key
+Laboratory of Medical Neurobiology and Ministry of Education Frontiers Center for Brain Science,
+Shanghai Medical College, Fudan University, Shanghai 200040, China.
+2
+Institute of Science and Technology for Brain-Inspired Intelligence, MOE Key Laboratory of
+Computational Neuroscience and Brain-Inspired Intelligence, MOE Frontiers Center for Brain Science,
+Fudan University, Shanghai 200433, China.
+3
+School of Automation and Intelligent Sensing, Shanghai Jiao Tong University, Shanghai 200433, China.
+4
+Shanghai Academy of Artificial Intelligence for Science, Shanghai 200003, China.
+#
+
+*
+
+These authors contributed equally.
+Corresponding authors: jintai_yu@fudan.edu.cn (J.-T.Y.); zhiyuan@fudan.edu.cn (Z.Y.)
+Abstract
+
+Multi-agent systems (MAS) sometimes already have the potential to answer correctly, but
+still report a wrong answer. Explaining this outcome is difficult because generation, communication and final answer-selection rules usually change simultaneously. We conceptualize multiagent reasoning as an evolutionary pipeline of candidate generation, peer communication and
+terminal selection, wherein consensus without quality control can exhibit patterns of memetic
+drift. We study two questions: (1) when an LLM judge provides effective selection pressure by
+supplying a signal of answer correctness for candidates generated in a multi-agent system, and
+(2) when using that signal improves the reported answer. To map judge reliability, we analysed
+15,336 questions from MMLU-Pro, GPQA, MedXpertQA and MuSR, with Humanity’s Last
+Exam analysed separately. To test these rules, we replayed 81,390 fixed candidate pools drawn
+from 16,278 questions across five benchmarks. We report three findings. (1) A correct answer is
+often already present among the generated candidates, but the system can still converge on and
+report a wrong answer. (2) Judge reliability is not a fixed trait of the model, but varies with
+the task, the generator and how rare the correct answer is. (3) Combining answer frequency
+with the judge’s evaluation changed only the final answer-selection rule and raised accuracy
+from 63.82% to 70.82–70.95%, primarily by rescuing correct answers that were outnumbered by
+popular errors. In the systems studied here, the value of generating more candidates depends
+on whether those extra samples make correct answers present, frequent or recognisable. By
+isolating generation, recognition and selection, these findings establish a diagnostic basis for
+designing multi-agent architectures that protect generated correct answers from being lost.
+
+1
+
+Introduction
+
+Multi-agent systems (MAS) are increasingly used to reason, plan, write software and coordinate
+complex tasks[1, 2, 3, 4, 5, 6]. Du et al. let model instances exchange arguments[7]. Chen et al.
+brought diverse models into a confidence-weighted round table[8]. Hong et al. assigned specialised
+software-development roles[9], while other systems routed information through dynamic or searched
+1
+
+workflows[10, 11, 12, 13]. Most comparisons change candidate generation, communication, topology
+and answer selection at the same time, so a higher score does not show which operation h
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Results | Methods, LLM judge ranking and reliability fitting). | Data Fig. 4a). | Discussion | Methods | Data availability | discussion round | data are provided with this paper. | Dataset
+
+=== BENCHMARK (10 sentences, first 12) ===
+- To map judge reliability, we analysed 15,336 questions from MMLU-Pro, GPQA, MedXpertQA and MuSR, with Humanity’s Last Exam analysed separately.
+- Second, we map judge reliability across 15,336 questions from MMLU-Pro[47], GPQA[48], MedXpertQA[49] and MuSR[50], with Humanity’s Last Exam analysed separately[51].
+- First-ranked selection outperformed majority voting across all five benchmarks, yielding gains of 4.3 percentage points on MMLU-Pro, 5.9 on GPQA, 7.9 on MedXpertQA, 4.7 on HLE MC and 10.6 on MuSR (Fig.
+- 4 Methods 5 Initial MAS architecture and discussion experiments To quantify whether multi-agent interaction retains or loses generated correct answers, we evaluated four protocols on the same 2,450 medical reasoning questions from MedXpertQA.
+- Candidate traces were generated independently by prompting endpoint models (DeepSeek-V4-Flash (Preview) and Mimo v2.5) across multiple-choice reasoning benchmarks (MMLU-Pro, GPQA, MedXpertQA, MuSR and HLE MC) and open-answer QA (HLE QA).
+- Across MMLU-Pro, GPQA, MedXpertQA and MuSR, 15,784 questions had candidate banks.
+- 8 Offline replay over fixed candidate pools Global replay evaluated answer-selection rules over 81,390 pre-computed k = 8 candidate pools sampled without fixed composition from 16,278 benchmark questions (12,032 MMLU-Pro, 546 GPQA, 2,450 MedXpertQA, 756 MuSR and 494 HLE MC; 5 pools per question).
+- 1.0 15 Benchmarks and correctness labels The primary modelling set comprised MMLU-Pro, GPQA, MedXpertQA and MuSR, using the stored benchmark splits and official answer keys.
+- MMLU-Pro: a more robust and challenging multi-task language understanding benchmark.
+- MedXpertQA: benchmarking expert-level medical reasoning and understanding.
+
+=== BASELINE (61 sentences, first 12) ===
+- found that majority voting accounted for most of the gains typically attributed to multi-agent debate[18], consistent with findings from Wang et al.
+- Prediction 3: using an informative judge signal for terminal selection should help most when correct candidates are available but outnumbered, and less when majority voting is already reliable.
+- In the medical experiments, review protocols improved accuracy only slightly despite using more tokens than majority voting.
+- On the same fixed pools, combining answer frequency with complete candidate rankings reached 70.82– 70.95% accuracy, compared with 63.82% for majority vote.
+- The communication protocols used more tokens than majority voting but yielded little accuracy gain.
+- A single response achieved 39.88% accuracy at 1.00× relative token usage, whereas majority voting reached 41.06% accuracy at 4.96× token cost.
+- The open committee reached 42.20% accuracy at 10.73× token cost, 1.14 percentage points higher than majority voting.
+- The evidence board reached 41.89% accuracy at 6.07× token cost, 0.83 percentage points higher than majority voting (95% CI, −0.05– 1.74; Fig.
+- The open committee therefore used more than twice as many tokens as majority voting for a small accuracy gain.
+- The evidence board also used extra computation, but its confidence interval included zero, so the data were compatible with no difference from majority voting.
+- The open committee and anonymous evidence board yield marginal accuracy gains (+1.14 pp and +0.83 pp over majority voting) despite using up to 10.73× more tokens.
+- At higher availability, majority voting becomes more competitive and the judge’s added value declines.
+
+=== ARCHITECTURE (58 sentences, first 12) ===
+- Corresponding authors: jintai_yu@fudan.edu.cn (J.-T.Y.); zhiyuan@fudan.edu.cn (Z.Y.) Abstract Multi-agent systems (MAS) sometimes already have the potential to answer correctly, but still report a wrong answer.
+- We conceptualize multiagent reasoning as an evolutionary pipeline of candidate generation, peer communication and terminal selection, wherein consensus without quality control can exhibit patterns of memetic drift.
+- We study two questions: (1) when an LLM judge provides effective selection pressure by supplying a signal of answer correctness for candidates generated in a multi-agent system, and (2) when using that signal improves the reported answer.
+- By isolating generation, recognition and selection, these findings establish a diagnostic basis for designing multi-agent architectures that protect generated correct answers from being lost.
+- 1 Introduction Multi-agent systems (MAS) are increasingly used to reason, plan, write software and coordinate complex tasks[1, 2, 3, 4, 5, 6].
+- This inability to attribute system-level gains has become a central transparency problem for multi-agent AI[17].
+- found that majority voting accounted for most of the gains typically attributed to multi-agent debate[18], consistent with findings from Wang et al.
+- We formalize multi-agent reasoning as a modular information pipeline with three functional phases.
+- (3) During terminal selection, the system aggregates or filters candidates to produce a final output[7, 8, 25, 26, 27] (see Methods).
+- However, comparisons among multi-agent systems often vary several mechanisms together[14, 15, 16], making it difficult to tell whether a system succeeds by distinguishing correct answers or merely by amplifying popularity.
+- Prediction 1: multi-agent review can report 2 a wrong answer even when a correct candidate has already been generated, indicating a retention bottleneck after generation.
+- First, we analyse multi-agent medical reasoning protocols.
+
+=== ABLATION (3 sentences, first 12) ===
+- In biological evolution, selection counteracts stochastic drift by preserving variants with higher fitness.
+- In the primary evaluation across four reasoning benchmarks (15,336 questions, 67,163 pools and 823,988 candidate pairs; Extended Data Table 1), ranking fidelity was not an invariant property of the evaluator.
+- To evaluate how selection pressure alters final answer reporting without the confounding effects of dynamic communication, we conducted offline replays across 81,390 frozen candidate pools (k = 8) drawn from 16,278 questions across five benchmarks (Fig.
+
+=== COST (48 sentences, first 12) ===
+- showed that its value varies with the task, model capability and system architecture under controlled token budgets[14].
+- Finally, we reconstruct token-based cost scaling.
+- In the medical experiments, review protocols improved accuracy only slightly despite using more tokens than majority voting.
+- The communication protocols used more tokens than majority voting but yielded little accuracy gain.
+- A single response achieved 39.88% accuracy at 1.00× relative token usage, whereas majority voting reached 41.06% accuracy at 4.96× token cost.
+- The open committee reached 42.20% accuracy at 10.73× token cost, 1.14 percentage points higher than majority voting.
+- The evidence board reached 41.89% accuracy at 6.07× token cost, 0.83 percentage points higher than majority voting (95% CI, −0.05– 1.74; Fig.
+- The open committee therefore used more than twice as many tokens as majority voting for a small accuracy gain.
+- Forcing every system to complete six full rounds increased token use to 33×–49× without consistent accuracy gains across topologies (Extended Data Fig.
+- Inset: Paired accuracy and token cost across four medical reasoning protocols (n = 7,350 cases per protocol).
+- The open committee and anonymous evidence board yield marginal accuracy gains (+1.14 pp and +0.83 pp over majority voting) despite using up to 10.73× more tokens.
+- We evaluate this scaling and cost-efficiency trade-off in the next section.
+
+=== SAMPLE_SIZE (39 sentences, first 12) ===
+- To map judge reliability, we analysed 15,336 questions from MMLU-Pro, GPQA, MedXpertQA and MuSR, with Humanity’s Last Exam analysed separately.
+- To test these rules, we replayed 81,390 fixed candidate pools drawn from 16,278 questions across five benchmarks.
+- Second, we map judge reliability across 15,336 questions from MMLU-Pro[47], GPQA[48], MedXpertQA[49] and MuSR[50], with Humanity’s Last Exam analysed separately[51].
+- Inset: Paired accuracy and token cost across four medical reasoning protocols (n = 7,350 cases per protocol).
+- In the primary evaluation across four reasoning benchmarks (15,336 questions, 67,163 pools and 823,988 candidate pairs; Extended Data Table 1), ranking fidelity was not an invariant property of the evaluator.
+- To rule out the visible correct-to-wrong ratio in the prompt as a confounding artifact (i.e., whether the judge merely benefits from seeing more correct options), we evaluated fixed-composition pools containing exactly 2 correct and 6 wrong candidates (2C/6W) across 12,184 questions (146,208 pairs; Fig.
+- On HLE multiple-choice questions scored with official keys, the fitted half-rise midpoint shifted upward to 28.6% (R 2 = 0.810; 475 questions; Fig.
+- On HLE open-answer questions evaluated via an audited reference-equivalence judge (see Methods, Separate 6 HLE comparison and open-answer QA audit), the midpoint shifted further to 36.9% (R 2 = 0.824; 811 questions; Fig.
+- In the primary DeepSeek→DeepSeek setting across four benchmarks (15,336 questions), observed rank AUC falls below chance in the lowestavailability group and then rises with p gen ; the fitted half-rise midpoint is m = 14.7% (R2 = 0.900).
+- Holding the displayed pool at 2 correct and 6 wrong candidates across 12,184 questions preserves the sigmoidal rise (m = 12.2%, R2 = 0.887), showing that p gen captures questionlevel candidate separability beyond displayed pool composition.
+- To evaluate how selection pressure alters final answer reporting without the confounding effects of dynamic communication, we conducted offline replays across 81,390 frozen candidate pools (k = 8) drawn from 16,278 questions across five benchmarks (Fig.
+- Judge selection improved accuracy by 6.02 percentage points over majority voting when correct candidates were rare (0 < p gen < 0.125; 95% CI, 5.31–6.79; n = 2,407) and by 7.87 percentage points at intermediate availability (0.125 ≤ p gen ≤ 0.625; 95% CI, 7.30–8.42; n = 10,269; Fig.

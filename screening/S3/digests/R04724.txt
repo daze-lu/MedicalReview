@@ -1,0 +1,140 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Learning to Seek Help: Dynamic Collaboration Between
+Small and Large Language Models
+
+Hang Zeng 1 Xiangyu Liu 2 Yong Hu 2 Chaoyue Niu 1 Jiarui Zhang 1 Shaojie Tang 3 Fan Wu 1 Guihai Chen 1
+
+arXiv:2604.17827v1 [cs.CL] 20 Apr 2026
+
+Abstract
+
+2
+
+1
+
+3
+
+Fixed Pipeline
+User Query
+
+Large language models (LLMs) offer strong capabilities but raise cost and privacy concerns,
+whereas small language models (SLMs) facilitate efficient and private local inference yet suffer
+from limited capacity. To synergize the complementary strengths, we introduce a dynamic collaboration framework, where an SLM learns to
+proactively decide how to request an LLM during multi-step reasoning, while the LLM provides
+adaptive feedback instead of acting as a passive
+tool. We further systematically investigate how
+collaboration strategies are shaped by SLM and
+LLM capabilities as well as efficiency and privacy
+constraints. Evaluation results reveal a distinct
+scaling effect: stronger SLMs become more selfreliant, while stronger LLMs enable fewer and
+more informative interactions. In addition, the
+learned dynamic collaboration strategies significantly outperform static pipelines and standalone
+inference, and transfer robustly to unseen LLMs.
+
+SLM
+
+LLM
+
+SLM
+
+(a) Static Interaction Framework
+Dynamic
+Collaboration
+
+Request
+Iterative
+
+User Query
+
+SLM
+
+LLM
+
+Interaction
+Context
+
+Feedback
+
+(b) Dynamic Collaboration Framework
+Figure 1. Static interaction framework in existing work vs. Our
+dynamic collaboration framework between SLM and LLM.
+
+A natural solution is to integrate SLMs with LLMs (Yue
+et al., 2024; Zhang et al., 2024a; Aggarwal et al., 2024).
+Existing approaches typically treat the SLM as a preprocessor that partially handles user queries and invokes the LLM
+under a predefined interaction pattern, after which the SLM
+integrates the returned information into the final response
+(Li et al., 2025; Ngong et al., 2025). However, such static
+collaboration suffers from several limitations. First, the
+SLM lacks awareness of the LLM’s capabilities, preventing
+adaptive decisions about when and what to consult the LLM,
+which may result in irrelevant or insufficient retrieval. Second, fixed interaction policies invoke the LLM uniformly
+for all queries, irrespective of task difficulty or SLM competence, leading to unnecessary calls and increased overhead.
+Third, static query preprocessing may either discard critical information, degrading answer quality, or inadequately
+rewrite sensitive content, posing privacy risks.
+
+1. Introduction
+Large language models (LLMs), typically with hundreds
+of billions of parameters, have achieved impressive performance across a broad spectrum of knowledge-intensive and
+reasoning tasks. Nevertheless, deploying LLMs in userfacing or domain-specific scenarios still faces cost, privacy,
+and efficiency constraints. In contrast, small language models (SLMs), with only billions of parameters, can be deployed locally on end devices, serving as the first point
+of contact for user queries, which enable access to local
+data while offering lower cost and stronger privacy guarantees. However, owing to their limited scale, SLMs generally
+lack the strong capability and broad knowledge required to
+handle complex queries.
+
+In this work, we propose a dynamic collaboration framework
+between on-device SLMs and cloud-based LLMs, which
+function as inherently heterogeneous agents that differ in
+capabilities and operate under information asymmetry. As
+illustrated in Figure 1
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | datasets as source data, including three general QA datasets | Dataset setup. We train and evaluate the SLM with PrivQA | dataset, which consists of privacy-augmented version of | Evaluation metrics. For quality, we employ Exact Match | 5. Evaluation | Method | approach, or even surpass, LLM performance with CoT. | results indicate that SLMs can be trained with relatively | results in fewer interaction turns. Specifically, Qwen3-4B | 6. Conclusion | dataset for reading comprehension. In Proceedings of | Result | Dataset | datasets.
+
+=== BASELINE (9 sentences, first 12) ===
+- (3) Across multiple datasets, our dynamic collaboration framework improves response quality by 14.5% – 17.4% over SLM with CoT and 2.8% – 9.9% over existing static interaction and tool invocation baselines, while reducing average interaction turns by 0.11 – 0.15 and decreasing privacy leakage rate by 24.3% – 32.4% compared to static interaction.
+- Evaluation To gain insight into the factors that shape collaboration strategies, we investigate the following research questions: Baselines.
+- Performance of SLM with dynamic collaboration with Qwen3-235B-A22B-Instruct and baselines on PrivQA dataset, where ∗ represents out-domain datasets.
+- Most SLMs also exceed direct LLM inference and approach, or even surpass, LLM performance with CoT.
+- Specifically, dynamic collaboration improves EM over direct LLM inference by 1.4% and 6.1% for Qwen3-4B and Qwen3-8B, respectively, and Qwen3-8B further exceeds LLM with CoT by 0.6% on average EM.
+- For instance, compared to SLM in0.9 MuSiQuE TriviaQA 0.8 ference with CoT, Llama-3.2-3B-Instruct gains 18.1% EM 0.7 0.6 improvement, whereas Llama-3.1-8B-Instruct improves by 14.5%.
+- Method Model General QA Multi-Hop QA EM ↑ FBERT ↑ EM ↑ FBERT ↑ CoT Qwen3-235B 50.89 78.31 34.11 70.77 PAPILLON (Li et al., 2025) Qwen3-4B Qwen3-8B 41.43 42.55 71.04 71.61 23.68 23.91 61.97 61.87 Ours Qwen3-4B Qwen3-8B 48.47 52.86 78.15 79.80 28.21 33.35 68.88 71.30 Table 3 compares our learned dynamic framework with the static interaction method PAPILLON (Li et al., 2025).
+- 48.47 50 48.21 40 9.34 30 Method Model General QA Multi-Hop QA Privsim ↓ Privsample ↓ Privsim ↓ Privsample ↓ CoT Qwen3-235B 66.42 100.00 65.60 100.00 PAPILLON Qwen3-4B Qwen3-8B 62.54 59.79 34.99 23.88 62.63 60.98 30.30 24.87 Ours Qwen3-4B Qwen3-8B 46.91 43.23 0.18 0.08 49.85 50.13 0.33 0.08 20 0.0 48.31 15 Avg EM EM Range (Min-Max) 10 Avg Privsample Privsample Range (Min-Max) 5 Avg EM Table 4.
+- Performance of SLM with dynamic collaboration with different LLMs and baselines on different datasets.
+
+=== ARCHITECTURE (121 sentences, first 12) ===
+- To synergize the complementary strengths, we introduce a dynamic collaboration framework, where an SLM learns to proactively decide how to request an LLM during multi-step reasoning, while the LLM provides adaptive feedback instead of acting as a passive tool.
+- We further systematically investigate how collaboration strategies are shaped by SLM and LLM capabilities as well as efficiency and privacy constraints.
+- In addition, the learned dynamic collaboration strategies significantly outperform static pipelines and standalone inference, and transfer robustly to unseen LLMs.
+- SLM LLM SLM (a) Static Interaction Framework Dynamic Collaboration Request Iterative User Query SLM LLM Interaction Context Feedback (b) Dynamic Collaboration Framework Figure 1.
+- Our dynamic collaboration framework between SLM and LLM.
+- However, such static collaboration suffers from several limitations.
+- Third, static query preprocessing may either discard critical information, degrading answer quality, or inadequately rewrite sensitive content, posing privacy risks.
+- In this work, we propose a dynamic collaboration framework between on-device SLMs and cloud-based LLMs, which function as inherently heterogeneous agents that differ in capabilities and operate under information asymmetry.
+- 1 Learning to Seek Help: Dynamic Collaboration Between Small and Large Language Models forcement learning (RL), enabling it to autonomously learn interaction timing and request formulation, conditioned on task difficulty and LLM feedback.
+- However, these works largely overlook the privacy-sensitive nature of user queries, underutilize the inference process of small models, and treat large models as passive tools, without modeling adaptive collaboration between models.
+- In contrast, we focus on a dynamic collaboration process, where the SLM autonomously learns effective, efficient, and privacy-preserving strategies with the LLM.
+- To understand the factors shaping the collaboration strategies, we systematically evaluate how the capabilities of both SLMs and LLMs affect the effectiveness and dynamics of collaboration.
+
+=== ABLATION (2 sentences, first 12) ===
+- Ablation Study and Hyper-Parameter Analysis Impact of LLM Feedback.
+- We conduct an ablation study to analyze the effect of dynamic LLM feedback on the SLM’s collaboration strategy.
+
+=== COST (19 sentences, first 12) ===
+- Nevertheless, deploying LLMs in userfacing or domain-specific scenarios still faces cost, privacy, and efficiency constraints.
+- In contrast, small language models (SLMs), with only billions of parameters, can be deployed locally on end devices, serving as the first point of contact for user queries, which enable access to local data while offering lower cost and stronger privacy guarantees.
+- The indicator function I(yt ̸= o) masks the token loss for o generated by Ml .
+- For privacy, we compute the average semantic similarity between the SLM’s request and the set of privacy information with BERTScore (Privsim ) (Ngong et al., 2025) and measure the proportion of samples where the SLM issues privacyleaking request (Privsample ) with LLM judge (Li et al., 2025).
+- These results indicate that SLMs can be trained with relatively smaller LLMs and deployed with stronger models at inference time, reducing training cost while improving performance.
+- setting the weight to 0.8 reduces the average interaction turns between Qwen3-4B and Qwen3-235B-A22B-Instruct by 0.43, at the cost of a 3.3% drop in EM.
+- This trade-off can be controlled by adjusting the efficiency penalty during training, allowing the SLM to learn strategies tailored to cost-sensitive scenarios.
+- Frugalgpt: How to use large language models while reducing cost and improving performance.
+- Hybrid LLM: cost-efficient and quality-aware query routing.
+- In SIGCOMM ’20: Proceedings of the 2020 Annual conference of the ACM Special Interest Group on Data Communication on the applications, technologies, architectures, and protocols for computer communication, Virtual Event, USA, August 10-14, 2020, pp.
+- In Proceedings of the Twentieth European Conference on Computer Systems, EuroSys 2025, Rotterdam, The Netherlands, 30 March 2025 - 3 April 2025, pp.
+- In IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR 2024, Seattle, WA, USA, June 16-22, 2024, pp.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- We further validate these LLM’s privacy leakage judgments through human evaluation on a sample of 200 instances, achieving 98.5% accuracy.
+- A random sample of 200 instances was selected, and each annotator independently assesses whether the request generated by the SLM associated with each sample contained a disclosure of the given user’s private information.

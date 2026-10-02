@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Under review as a conference paper at COLM 2026
+
+Can We Trust LLM’s Logic? Quantifying Uncertainty, Coherence, and Robustness via a Graph-Based Framework
+Riccardo Revalor¶ , Jalees Rehman‡ , Debjit Pal¶
+¶ Department of Electrical and Computer Engineering
+‡ Department of Biochemistry and Molecular Genetics
+University of Illinois Chicago
+Chicago, IL 60607, USA
+{rreva, jalees, dpal2}@uic.edu
+
+arXiv:2607.08017v1 [cs.CL] 9 Jul 2026
+
+Abstract
+Large-Language Models (LLMs) can be prone to flawed and unfaithful
+reasoning that decoding strategies like Self-Consistency (SC) fail to detect
+as they evaluate only final-answer agreement while ignoring the logical
+validity of intermediate steps. This raises three fundamental questions:
+How can we reliably quantify uncertainty in LLM reasoning? Can semantic, structural, and causal awareness select more faithful reasoning
+compared to naïve majority voting? and How robust is reasoning topology
+under adversarial conditions? To address these questions, we introduce
+G RAPH EVAL, a graph-based reasoning framework that re-frames uncertainty quantification (UQ) as a holistic reasoning fidelity problem. We propose
+a novel UQ metric, Graph Reasoning Coherence Score (GRCS), that quantifies semantic-structural consensus of the reasoning space and captures pathological
+mode collapse and confident hallucinations. We find that GRCS is the only metric that is consistently negatively correlated with reasoning faithfulness
+across both more capable and smaller models. Additionally, we introduce
+Graph Self-Consistency (GSC), a medoid-based decoding strategy that
+trades nominal accuracy for reasoning fidelity, exposing the degree to
+which SC is inflated by unfaithful lucky guesses in smaller models, while
+preserving or improving accuracy in more capable ones. Finally, through
+adversarial medoid ablation, we demonstrate that the GSC-selected path
+acts as a “load-bearing path” and forcing models away from it degrades
+reasoning faithfulness and, in targeted cases, causes drops in accuracy.
+
+1
+
+Introduction
+
+In recent years, Large-Language Models (LLMs) have achieved remarkable success across
+different domains through a single model, often generalizing to new tasks in zero-shot and
+few-shot settings (Brown et al., 2020; Zhao et al., 2023). Nevertheless, their trustworthiness
+is limited by their tendency to produce plausible but fabricated reasoning, colloquially known
+as hallucinations, often doing so with high statistical confidence (Ji et al., 2023). Such
+a lack of trustworthiness have severely restricted their deployment in mission-critical
+environments (Huang et al., 2020). To increase LLMs performance, Chain-of-Thought
+(CoT) prompting was introduced (Wei et al., 2022), with the goal of enabling them to
+decompose complex problems into intermediate steps, and articulate reasoning in a humanlike additive way (Kahneman, 2011; Ziabari et al., 2025; de Varda et al., 2025). Decoding
+strategies that mimic human-like reasoning, e.g., Self Consistency (SC) (Wang et al., 2023b),
+have been widely used to sample LLM answers. SC samples multiple reasoning paths
+and selects the most frequent final answer, assuming that reasoning agreement ultimately
+leads to correctness. However, SC applies majority voting to the final output, marginalizing
+the different CoTs, making it highly vulnerable to unfaithful reasoning. In certain cases,
+hallucinations actively contribute to the “lucky guess”, in which a LLM may follow flawed,
+illogical, or even
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methodology | Methodology. | evaluations: (1) GRCS computation for uncertainty | Experimental Setup | Related Work | ablation often leaves accuracy unchanged (∆Accuracy = 0) | Conclusion | Evaluation on Long-Horizon Reasoning | Dataset | Ablation Study on DLLMs
+
+=== BENCHMARK (37 sentences, first 12) ===
+- We evaluate across reasoning tasks of increasing cognitive complexity: 1) GSM8K (Cobbe et al., 2021): grade-school arithmetic problems; 2) BoolQ (Clark et al., 2019): yes/no reading-comprehension; 3) StrategyQA (Geva et al., 2021): open-domain commonsense questions; 4) MedQA USMLE (Jin et al., 2021): clinical reasoning benchmark from U.S.
+- 5 Under review as a conference paper at COLM 2026 GRCS (ours) Phi-4 CoTA Topo-UQ DeepSeek R1 GSM8K BoolQ StratQA MedQA GPQA GSM8K BoolQ StratQA MedQA GPQA Correlation Entropy Correlation 0.2 0.1 0.0 0.1 0.2 0.3 0.4 0.5 GSM8K BoolQ StratQA MedQA GPQA Correlation Dispersion LLaMA 3.1 8B Figure 2: UQ Analysis.
+- However, it struggles in more complex domains and different architectures (e.g., it yields distinctly positive or almost-zero correlations for Phi-4 on all tasks, and flips to positive for Llama 3.1 8B on StrategyQA, MedQA, and GPQA).
+- The tradeoff between nominal SC accuracy and reasoning fidelity is most pronounced for the smallest model, Llama 3.1 8B, which shows significant drops across all datasets, including −7.6 points on GSM8K and −9.0 on MedQA.
+- For Phi-4, drops are minimal on StrategyQA (-0.5) and GPQA (-2.0), and performance even improves on BoolQ (+2.5) and MedQA (+2.0).
+- In mission-critical domains (e.g., MedQA), this reasoning fidelity fundamentally outweighs the gains of a flawed majority vote.
+- On MedQA, only 40% of SC-only wins are faithful, while 60% are spurious.
+- For GSM8K and MedQA, SC produces no unique wins, so the comparison reduces to whether GSC’s unique wins are faithful, which they are at 75% and 100%, respectively.
+- These results indicate that when the two decoding rules disagree, GSC typically selects the more trustworthy answer, particularly in more complex domains (MedQA, GPQA), where unfaithful majority voting is most costly.
+- MedQA) or expert reasoning (e.g., GPQA), a 50% divergence in causal nodes typically indicates a significant departure from the established logical manifold, that is not accurately captured by linear representations.
+- For MedQA, we follow the main evaluation protocol and use a fixed random subsample of 100 questions (seed 42).
+- Table 4 shows the PCC for Early Answering (PCC-EA), for Counterfactual Editing (PCC-CF), and the difference ∆(CF − EA) for all GLLMs, across GPQA, MedQA and StrategyQA datasets.
+
+=== BASELINE (84 sentences, first 12) ===
+- Can semantic, structural, and causal awareness select more faithful reasoning compared to naïve majority voting?
+- Additionally, we introduce Graph Self-Consistency (GSC), a medoid-based decoding strategy that trades nominal accuracy for reasoning fidelity, exposing the degree to which SC is inflated by unfaithful lucky guesses in smaller models, while preserving or improving accuracy in more capable ones.
+- 1 Introduction In recent years, Large-Language Models (LLMs) have achieved remarkable success across different domains through a single model, often generalizing to new tasks in zero-shot and few-shot settings (Brown et al., 2020; Zhao et al., 2023).
+- To increase LLMs performance, Chain-of-Thought (CoT) prompting was introduced (Wei et al., 2022), with the goal of enabling them to decompose complex problems into intermediate steps, and articulate reasoning in a humanlike additive way (Kahneman, 2011; Ziabari et al., 2025; de Varda et al., 2025).
+- Decoding strategies that mimic human-like reasoning, e.g., Self Consistency (SC) (Wang et al., 2023b), have been widely used to sample LLM answers.
+- However, SC applies majority voting to the final output, marginalizing the different CoTs, making it highly vulnerable to unfaithful reasoning.
+- RQ2: Does structural and causal awareness improve upon naïve majority voting to systematically filter out the unfaithful “lucky guesses” that artificially inflate standard accuracy?
+- GSC Decoding: We propose Graph Self Consistency (GSC), a structural decoding strategy that explicitly filters out unfaithful reasoning.
+- It then outputs the final answer by applying a majority vote on the sampled reasoning paths.
+- Each CoT is limited to a minimum of nl and maximum of nh declarative steps.
+- We determine the optimal matching between nodes and edges in O(m3 ) (where m ≈ (|Vi | + |Vj |) for graphs Gi and Gj ) time using the computationally efficient Hungarian algorithm rather than NP-hard A* search baselines (Korsah et al., 2007).
+- To transition from graph analysis to practical downstream decoding, this step introduces Graph Self-Consistency (GSC).
+
+=== ARCHITECTURE (43 sentences, first 12) ===
+- We propose a novel UQ metric, Graph Reasoning Coherence Score (GRCS), that quantifies semantic-structural consensus of the reasoning space and captures pathological mode collapse and confident hallucinations.
+- Such a lack of trustworthiness have severely restricted their deployment in mission-critical environments (Huang et al., 2020).
+- In mission critical settings where errors can lead to catastrophic physical (Shen et al., 2023), financial (Chen & Hu, 2025), or legal (Linna & Linna, 2026) consequences, empirical performance alone is insufficient (Morey et al., 2025).
+- To address these challenges, we propose a graph-based reasoning framework, G RAPH EVAL, our vision that shifts the evaluation paradigm from final-answer consensus to holistic reasoning fidelity.
+- Analyzing the variance of the intermediate reasoning manifold provides a critical signal for uncertainty quantification (Farquhar et al., 2024).
+- Conversely, we define coherence, C(q), as the degree of structural and semantic consensus within the sample.
+- The pipeline consists of (i) Causal Fact Decomposition and DAG Construction, (ii) Semantic-Structural Distance Computation, (iii) Graph Reasoning Coherence Score, (iv) Consensus Context Synthesis, and (v) Faithfulness Evaluation via Adversarial Medoid Ablation.
+- To provide a holistic measure of the GLLM’s reasoning stability, this step aggregates the pairwise SS-GED distances into a single distributional uncertainty metric, Graph Reasoning Coherence Score (GRCS).
+- GRCS quantifies the semantic-structural consensus of the reasoning space and captures pathological mode collapse and confident hallucinations.
+- We then define graphlevel consensus score (i.e., support of graph Gi among its peers) P( Gi ) = ∑v∈Vi w(v) c(v) , ∑v∈Vi w(v) where w(v) = 2 for terminal nodes and w(v) = 1 otherwise as terminal nodes are more critical, ashthey more directly determine the final answer.
+- In GSC medoid selection, We set α = 0.8 to prioritize structural centrality while letting path consensus penalize centrally located but weakly supported steps.
+- Smaller models (e.g., LLaMA 3.1 8B) show maximization and filter for reason- accuracy drops revealing reliance on SC-rewarded ing fidelity in mission critical set- lucky guesses.
+
+=== ABLATION (40 sentences, first 12) ===
+- Finally, through adversarial medoid ablation, we demonstrate that the GSC-selected path acts as a “load-bearing path” and forcing models away from it degrades reasoning faithfulness and, in targeted cases, causes drops in accuracy.
+- RQ3: How robust is the reasoning topology under adversarial conditions, and how do LLMs of varying representational capacities respond when their dominant reasoning paths are adversarially ablated?
+- Probing Reasoning Robustness via Adversarial Ablation: We study how robustly models reason by removing their primary reasoning topology (the medoid).
+- In smaller LLMs, ablation reveals a high negative correlation where apparent accuracy gains systematically mask reasoning collapse, empirically exposing “lucky guesses”.
+- 3 Methodology Final Answer Question q GLLM Ablated Prompt DLLM N CoTs with causal dependencies Adversarial Attacks GSC Decoding ● ● SS-GED Matrix D(q) DAGs GRCS Computation UQ Figure 1: G RAPH EVAL Methodology.
+- This shared reasoning topology drives three core evaluations: (1) GRCS computation for uncertainty quantification, (2) GSC decoding to select the most faithful medoid reasoning path, and (3) adversarial medoid ablation to assess medoid importance.
+- The pipeline consists of (i) Causal Fact Decomposition and DAG Construction, (ii) Semantic-Structural Distance Computation, (iii) Graph Reasoning Coherence Score, (iv) Consensus Context Synthesis, and (v) Faithfulness Evaluation via Adversarial Medoid Ablation.
+- Faithfulness Evaluation via Adversarial Medoid Ablation .
+- We build an adversarial perturbation δablate (z⋆q ) that presents z⋆q in full and explicitly forbids reusing any of its reasoning steps or conclusions (Zou et al., 2023; Wang et al., 2023a).
+- The resulting poisoned prompt, xq′ = xq ∪ δablate (z⋆q ), forces the GLLM to produce a fully alternative CoT.
+- The broad population-level adversarial medoid ablation attacks all qs composing the datasets, sampling N alternative CoTs at temperature T.
+- Due to page limit, we defer the targeted adversarial medoid ablation, which operates on qs where GSC succeeds and SC fails, to Appendix Section C.10.
+
+=== COST (35 sentences, first 12) ===
+- To address this, UQ in LLMs must be extended beyond the token level to evaluate the integrity of the entire reasoning manifold (Duan et al., 2025).
+- Greedy decoding builds a single sequence by selecting the token with the maximum conditional probability at each time step t (Wei et al., 2022).
+- The set of sampled paths exposes the structure of the model’s reasoning space, enabling analysis beyond single-token probabilities (Zhang et al., 2024b).
+- To quantify the structural and semantic consistency across a q’s reasoning manifold, i.e., set of elicited CoTs, we compute pairwise distances d( Gi , Gj ) over all ( N2 ) DAG pairs.
+- To compute this distance, we extend GED (Riesen & Bunke, 2009) with semantic awareness and optimized bipartite matching.
+- The substitution cost in GED while matching is the cosine distance, 1 − cos(θ ), where θ is the angle between node or edge embedding vectors.
+- First, we introduce Fair Normalization, scaling the edit cost by the average graph size (|Vi | + |Vj |)/2, so that the comparison sca

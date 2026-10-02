@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2606.02646v1 [physics.soc-ph] 31 May 2026
+
+The Ringelmann Effect in Multi-Agent LLM Systems:
+A Scaling Law for Effective Team Size
+
+Blaž Bertalanič, Carolina Fortuna
+Jozef Stefan Institute
+
+Abstract
+Inference-time multi-agent LLM scaling lacks a shared unit: counting nominal
+agents conflates cost with independent evidence. We derive a two-parameter scaling
+law R(N ) = Neff /N = 1/(1 + c(N − 1)N −β ) where the regime exponent β
+classifies any configuration into one of three asymptotic regimes — hard-ceiling at
+1/c (β = 0), sublinear at N β /c (0 < β < 1), or linear (β ≥ 1), and a mean-field
+theorem predicts that peer count k and rounds τ during agent debate enter the
+dynamics only through their product kτ . The law applies at two levels: answer
+diversity and correctness redundancy.
+Across 44 (model × task × condition) cells spanning peer debate, self-correction,
+random-noise placebo, self-consistency, three open-weight families (Qwen, Llama,
+Ministral) at scales from 7B to 32B with a frontier API check (Gemini), thinking
+models, heterogeneous teams, and sparse communication, the functional form
+fits every condition at R2 > 0.99; only (c, β) shifts. On free-form math, dense
+peer influence collapses the answer-level regime from sublinear into hard-ceiling;
+correctness-level fits remain hard-ceiling throughout. Three findings have practical
+implications. (i) Thirty dense debating agents produce no more answer diversity
+than one on MMLU-Hard. (ii) A noise placebo tracks self-correction on free-form
+math and at 4× scale, so within homogeneous teams the gain commonly attributed
+to “debate” comes from re-evaluation, not peer content. (iii) A single N ≤ 5 pilot
+predicts the N = 30 structural ceiling, and within the configurations tested only
+architectural diversity (heterogeneous teams) lowers c and escapes the hard-ceiling
+regime, communication-mode interventions do not.
+
+1
+
+Introduction
+
+Multi-agent LLM systems are emerging as a promising candidate for AI automation. While pretraining scaling laws gave the field a shared unit (parameters, tokens, compute) for reasoning about when
+and how to scale models[Kaplan et al., 2020, Hoffmann et al., 2022], inference-time multi-agent scaling has no such unit. Papers report “N =10 agents helped” [Du et al., 2024] and “N =10 agents didn’t
+help” [Wang et al., 2024b, Smit et al., 2024, Choi et al., 2025a] without a shared axis for comparison.
+The main contribution of this paper is a measurement framework inspired by psychosocial theory. It
+consists of a two-parameter scaling law (c, β) that, estimating from a small pilot, informs how many
+of N nominal agents actually contribute independent evidence. The law applies at two levels: answer
+diversity (how distinct the team’s answers are) and correctness redundancy (how correlated the binary
+correct/wrong indicators are). It also has two practical consequences. First, deployment planning
+collapses from a three-dimensional grid search over team size, peer count, and revision rounds into a
+single small pilot. Second, the estimated β tells deployers when adding agents pays off (β ≈ 0 means
+a hard ceiling, β > 0 means scaling still adds independent evidence), and candidate interventions
+(architectural diversity, sparse topology, MoA pipelines, verifier filtering) can be evaluated on the
+same (c, β) axis.
+Contributions.
+Preprint.
+
+C1. (regime classifier) A new two-parameter scaling law R(N )=1/(1+c(N −1)N −β ) that
+classifies an agentic configuration into har
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related work | Framework: a Ringelmann scaling law for multi-agent systems | Experimental setup | Results | Discussion | Conclusion | introduction for the relationship). | Experiment | framework rather than gaps in its empirical claims:
+
+=== BENCHMARK (56 sentences, first 12) ===
+- (i) Thirty dense debating agents produce no more answer diversity than one on MMLU-Hard.
+- MMLU-Hard [Hendrycks et al., 2021]: 724 four-choice items curated from MMLU’s complex-reasoning subjects (college physics, college mathematics, formal logic, econometrics, professional accounting; bounded MCQA).
+- Under dense debate, all three tasks sit in the hard-ceiling regime (β ≈ 0, c ∈ {0.85, 0.57, 0.81} on MMLU-Hard, GSM5 Hard, GPQA respectively, asymptotic ceilings 1/c ≈ 1.2, 1.8, 1.2).
+- The conformity dynamics are visible to different degrees across tasks: on MMLU-Hard, round-1 agreement is already near-saturated (ρ(0) ≈ 0.97), so communication maintains rather than further raises correlation; on GSM-Hard, round-1 agreement starts low (0.51) and rises post-revision to 0.78, making the conformity-amplification visible.
+- Task Condition c [95% CI] β [95% CI] Regime R2 MMLU-Hard Self-consist.
+- The looseness at low kτ is dominated by single-round configurations (k, 1): on MMLU at N =10, (4, 1) reaches ρ ≈ 0.97 while multi-round low-k configurations sit at ρ ≈ 0.86–0.89.
+- On the pairwise-agreement scale (the theorem’s native variable) the regimeclassifying exponent βagr decreases monotonically with k toward the predicted βagr ≈ 0, and is small on both tasks (βagr ∈ [0.02, 0.06] on MMLU-Hard, ∈ [0.09, 0.17] on GSM-Hard; Table 14).
+- Llama-3.1-8B and Ministral-8B both produce β = 0 on MMLU-Hard with c ∈ [0.62, 0.71] (Qwen c = 0.85): the regime classification is shared, only the ceiling level differs.
+- Qwen2.5-32B has c = 0.96 on MMLU-Hard, c = 0.77 on GSM-Hard, and c = 0.97 on GPQA (all β ≈ 0), versus c = 0.85, c = 0.57, and c = 0.81 respectively at 7B.
+- solo accuracy on MMLU-Hard, yet debate drives ρ = 0.983 at N =5 (N Gemini 3.1 Flash-Lite (minimal thinking) lands in the same regime on both GSM-Hard (c = 0.95) and GPQA (c = 0.86).
+- Cross-family teams (Qwen+Llama+Ministral) lower c from 0.85 to 0.54 on MMLU-Hard, 0.57 to 0.35 on GSM-Hard, and 0.81 to 0.56 on GPQA, with β ≈ 0 preserved on all three tasks.
+- Qwen3-8B in thinking mode realizes this at 87.2% solo accuracy on MMLU-Hard (c = 1.00), and Gemini 3.1 Pro’s solo numbers sit in the same saturated regime (App.
+
+=== BASELINE (26 sentences, first 12) ===
+- Across 44 (model × task × condition) cells spanning peer debate, self-correction, random-noise placebo, self-consistency, three open-weight families (Qwen, Llama, Ministral) at scales from 7B to 32B with a frontier API check (Gemini), thinking models, heterogeneous teams, and sparse communication, the functional form fits every condition at R2 > 0.99; only (c, β) shifts.
+- (unification) The same form describes 44 configurations across debate, self-correction, noise placebo, self-consistency, three model families at two scales, a thinking model, heterogeneous teams, sparse communication, and even classical human group studies (App.
+- The translation to accuracy goes through Condorcet majority voting, tight on MCQA and approximate on heterogeneous teams (up to ∼7 pp; §5.4, App.
+- Self-consistency [Wang et al., 2023] is the no-interaction baseline.
+- A.6 (extension to placebo conditions with α1 → 0, self-consistency at τ =0, and the answer-level vs.
+- The independent round-1 baseline (τ =0, no communication) corresponds to self-consistency under majority voting.
+- All evaluations are zero-shot, with no in-context exemplars or chain-of-thought demonstrations.
+- 5 Results 5.1 C1: Regime classification and small-N pilots predict large-N On Qwen2.5-7B across three tasks (Table 1), three communication conditions (debate, self-correction, noise), and the self-consistency baseline, the same Ringelmann form R(N ) = 1/(1+c(N −1)N −β ) applies, with parameter shifts that classify each configuration into a regime.
+- On GSM-Hard, removing peer influence (self-correction, noise, self-consistency) shifts the regime to sublinear (c ≈ 0.33–0.43, β ≈ 0.25).
+- Self-consistency (round-1 only, no revision) also produces a sublinear fit (c = 0.43, β = 0.25).
+- Self-consistency uses round-1 answers (pre-communication) and is reported as a point estimate without bootstrap brackets.
+- As per Table 11, on Qwen2.5-7B across three tasks, three communication conditions (debate, self-correction, noise), and the self-consistency baseline, the same form applies with parameter shifts that classify each configuration into a regime.
+
+=== ARCHITECTURE (176 sentences, first 12) ===
+- arXiv:2606.02646v1 [physics.soc-ph] 31 May 2026 The Ringelmann Effect in Multi-Agent LLM Systems: A Scaling Law for Effective Team Size Blaž Bertalanič, Carolina Fortuna Jozef Stefan Institute Abstract Inference-time multi-agent LLM scaling lacks a shared unit: counting nominal agents conflates cost with independent evidence.
+- We derive a two-parameter scaling law R(N ) = Neff /N = 1/(1 + c(N − 1)N −β ) where the regime exponent β classifies any configuration into one of three asymptotic regimes — hard-ceiling at 1/c (β = 0), sublinear at N β /c (0 < β < 1), or linear (β ≥ 1), and a mean-field theorem predicts that peer count k and rounds τ during agent debate enter the dynamics only through their product kτ .
+- Across 44 (model × task × condition) cells spanning peer debate, self-correction, random-noise placebo, self-consistency, three open-weight families (Qwen, Llama, Ministral) at scales from 7B to 32B with a frontier API check (Gemini), thinking models, heterogeneous teams, and sparse communication, the functional form fits every condition at R2 > 0.99; only (c, β) shifts.
+- (ii) A noise placebo tracks self-correction on free-form math and at 4× scale, so within homogeneous teams the gain commonly attributed to “debate” comes from re-evaluation, not peer content.
+- 1 Introduction Multi-agent LLM systems are emerging as a promising candidate for AI automation.
+- While pretraining scaling laws gave the field a shared unit (parameters, tokens, compute) for reasoning about when and how to scale models[Kaplan et al., 2020, Hoffmann et al., 2022], inference-time multi-agent scaling has no such unit.
+- (unification) The same form describes 44 configurations across debate, self-correction, noise placebo, self-consistency, three model families at two scales, a thinking model, heterogeneous teams, sparse communication, and even classical human group studies (App.
+- On free-form math, peer interaction triggers a regime crossing debate flattens to β → 0 (hard ceiling) while self-correction stays sublinear at β ≈ 0.25 (§5).
+- Communication mode, peer count, rounds, and aggregator are interchangeable in this regime.
+- Multi-agent debate was proposed for scalable oversight [Irving et al., 2018] and inference-time scaling [Du et al., 2024, Liang et al., 2024, Khan et al., 2024, Chan et al., 2024], with Li et al.
+- [2026] show consensus is not verification.
+- Inference-time scaling describes throughput (more samples improve accuracy under a given aggregator).
+
+=== ABLATION (12 sentences, first 12) ===
+- Three consequences: (i) k and τ enter only through kτ (peer-round equivalence), (ii) fixed budget B=kτ is split-invariant to first order, (iii) on the pairwise agreement scale, ρ(τ ) is approximately N -independent for fixed k ≥ 1 in the high-agreement regime, giving βagr ≈ 0.
+- Across homogeneous conditions, communication mode shifts (c, β) across the plane (Table 1) yet team accuracy is invariant.
+- In the regime where multi-agent debate actually deploys, communication mode is accuracy-invariant and peer content is inert; below-threshold gains (10% → 26–28% on GSM-Hard) are re-evaluation effects, as the noise-placebo result confirms.
+- A Derivation of the effective-team model Notation guide for ρ variants used throughout the paper.
+- It applies directly to debate (including sparse-k and heterogeneous variants, Proposition 4).
+- Beyond correctness-level correlation, § 5.4 reports that team accuracy is invariant to communication mode (debate vs.
+- Figure 7 plots all 44 estimates from Table 11 on the (c, β) plane, color-coded by communication condition and shape-coded by model variant.
+- Open shapes: cross-model variants (inverted triangles = Llama-3.1-8B / Ministral-8B, plus = 4× scale, upward triangles = heterogeneous, stars = thinking).
+- I Communication density ablation This appendix supports C2 (the kτ product theorem) by ablating communication density.
+- We run a dedicated kτ ablation on GSM-Hard (200 items, Qwen2.5-7B) with k ∈ {1, 2, 4, 9, 29} peers, τ ∈ {0, .
+- The re-estimated β remains ≤ 10−9 (numerical noise of zero) across debate, self-correction, and noise conditions on Qwen2.5-7B MMLU-Hard, so the regime classification is aggregator-invariant on the evaluated grid even when the accuracy shifts.
+- The code-canonicalization metric treats variable-name choices (sequence vs tribonacci) as semantic; an alpha-renaming variant that further normalizes variable identifiers is a natural alternative we have not pursued.
+
+=== COST (42 sentences, first 12) ===
+- arXiv:2606.02646v1 [physics.soc-ph] 31 May 2026 The Ringelmann Effect in Multi-Agent LLM Systems: A Scaling Law for Effective Team Size Blaž Bertalanič, Carolina Fortuna Jozef Stefan Institute Abstract Inference-time multi-agent LLM scaling lacks a shared unit: counting nominal agents conflates cost with independent evidence.
+- While pretraining scaling laws gave the field a shared unit (parameters, tokens, compute) for reasoning about when and how to scale models[Kaplan et al., 2020, Hoffmann et al., 2022], inference-time multi-agent scaling has no such unit.
+- [2025] for test-time compute more broadly: more compute yields more accuracy at a measurable rate.
+- We use a hat to mark the empirical estimator computed from data: for a team of N ·Apair −1 , where Apair is the probability that two randomly drawn agents give the N agents, ρ̂N := N −1 same answer post-communication.
+- Three consequences: (i) k and τ enter only through kτ (peer-round equivalence), (ii) fixed budget B=kτ is split-invariant to first order, (iii) on the pairwise agreement scale, ρ(τ ) is approximately N -independent for fixed k ≥ 1 in the high-agreement regim

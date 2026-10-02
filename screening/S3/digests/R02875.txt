@@ -1,0 +1,98 @@
+=== FIRST PAGES (title, authors, abstract) ===
+A Multi-Agent Framework for Medical AI: Leveraging Fine-Tuned GPT,
+LLaMA, and DeepSeek R1 for Evidence-Based and Bias-Aware Clinical
+Query Processing
+Naeimeh Nourmohammadi1 , Md Meem Hossain1,2 , The Anh Han1,2 , Safina Showkat Ara3 , and Zia Ush
+Shamszaman1,2 ⋆
+
+arXiv:2602.14158v1 [cs.CL] 15 Feb 2026
+
+1
+
+Department of Computing and Games, Teesside University, Middlesbrough, United Kingdom Naominourr@gmail.com,
+mdmeemhossain@gmail.com,t.han@tees.ac.uk, z.shamszaman@tees.ac.uk
+2
+Centre for Digital Innovation, Teesside University, Middlesbrough, United Kingdom
+3
+Faculty of Business & Technology, University of Sunderland, Sunderland, United Kingdom
+safina.ara@sunderland.ac.uk
+
+Abstract. Large language models (LLMs) show promise for healthcare question answering, but clinical use is
+limited by weak verification, insufficient evidence grounding, and unreliable confidence signalling. We propose
+a multi-agent medical QA framework that combines complementary LLMs with evidence retrieval, uncertainty
+estimation, and bias checks to improve answer reliability. Our approach has two phases. First, we fine-tune three
+representative LLM families (GPT, LLaMA, and DeepSeek R1) on MedQuAD-derived medical QA data (20k+
+question–answer pairs across multiple NIH domains) and benchmark generation quality. DeepSeek R1 achieves
+the strongest scores (ROUGE-1 0.536 ± 0.04; ROUGE-2 0.226 ± 0.03; BLEU 0.098 ± 0.018) and substantially
+outperforms the specialised biomedical baseline BioGPT in zero-shot evaluation. Second, we implement a modular multi-agent pipeline in which a Clinical Reasoning agent (fine-tuned LLaMA) produces structured explanations, an Evidence Retrieval agent queries PubMed to ground responses in recent literature, and a Refinement
+agent (DeepSeek R1) improves clarity and factual consistency; an optional human validation path is triggered
+for high-risk or high-uncertainty cases. Safety mechanisms include Monte Carlo dropout and perplexity-based
+uncertainty scoring, plus lexical and sentiment-based bias detection supported by LIME/SHAP-based analyses.
+In evaluation, the full system achieves 87% accuracy with relevance around 0.80, and evidence augmentation
+reduces uncertainty (perplexity 4.13) compared to base responses, with mean end-to-end latency of 36.5 seconds under the reported configuration. Overall, the results indicate that agent specialisation and verification
+layers can mitigate key single-model limitations and provide a practical, extensible design for evidence-based
+and bias-aware medical AI.
+
+1
+
+Introduction
+
+While large language models (LLMs) have shown promise in healthcare applications, significant challenges remain to
+ensure their reliability, evidence-based validation, and appropriate contextual response for clinical use [24]. Singlemodel approaches often lack robust verification mechanisms and may generate responses that, while technically
+accurate, lack proper clinical context or evidence backing [39]. These limitations present substantial barriers to
+the adoption of LLM in critical healthcare settings where reliability and evidence-based practice are essential [26].
+This research addresses these challenges through a novel multi-agent architecture that leverages the complementary
+strengths of different LLM architectures. In particular, we examine three architectural approaches: GPT’s traditional
+transformer architecture, LLaMA’s efficiency-focused design, and DeepSeek R1’s innovative optimisation framework,
+implementing a hyb
+
+=== SECTION HEADINGS ===
+Introduction | Methodology | data parallel (DDP) processes. | Results and Analysis | Discussion and Implications | Limitations and Considerations | Conclusion and Future Directions
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Validation on additional clinical benchmarks such as MedQA (USMLE-style questions), PubMedQA (biomedical research questions), and case-based reasoning datasets would further strengthen generalisability claims and provide insights into performance across different question formats and medical contexts.
+
+=== BASELINE (26 sentences, first 12) ===
+- DeepSeek R1 achieves the strongest scores (ROUGE-1 0.536 ± 0.04; ROUGE-2 0.226 ± 0.03; BLEU 0.098 ± 0.018) and substantially outperforms the specialised biomedical baseline BioGPT in zero-shot evaluation.
+- Overall, the results indicate that agent specialisation and verification layers can mitigate key single-model limitations and provide a practical, extensible design for evidence-based and bias-aware medical AI.
+- In particular, we examine three architectural approaches: GPT’s traditional transformer architecture, LLaMA’s efficiency-focused design, and DeepSeek R1’s innovative optimisation framework, implementing a hybrid system that overcomes the limitations of single-model implementations [39].
+- The multi-agent approach represents a significant advancement over single-model implementations by addressing core limitations in medical AI [28]: the need for reasoning transparency, evidence integration, uncertainty communication, and bias mitigation.
+- We demonstrate that systematic integration of specialised agents combining clinical reasoning validation, evidence retrieval, and response refinement produces more reliable medical AI outputs than single-model approaches.
+- This necessitates robust verification mechanisms that single-model approaches often lack.
+- The emergence of chain-of-thought prompting techniques has enabled more transparent clinical reasoning processes, while advances in retrieval-augmented generation have facilitated the real-time integration of medical evidence into model responses.
+- While GPT provided valuable baseline performance with stable training dynamics, LLaMA and DeepSeek R1 demonstrated superior performance in medical domain tasks.
+- The system employs an Evidence Retrieval Agent that interfaces with PubMed to gather real-time medical evidence and a Clinical Reasoning Agent that implements chain-of-thought prompting to ensure logical consistency in medical explanations.
+- The Clinical Reasoning Validator then applies chain-of-thought prompting through the fine-tuned LLaMA model to generate structured medical reasoning.
+- Clinical Reasoning Validator (Agent 1) The Clinical Reasoning Validator represents a cornerstone of our multi-agent architecture, implementing an innovative approach to medical query processing through chain-of-thought reasoning.
+- We incorporate few-shot prompting with selected medical examples, achieving significantly higher accuracy than zero-shot approaches.
+
+=== ARCHITECTURE (88 sentences, first 12) ===
+- We propose a multi-agent medical QA framework that combines complementary LLMs with evidence retrieval, uncertainty estimation, and bias checks to improve answer reliability.
+- Second, we implement a modular multi-agent pipeline in which a Clinical Reasoning agent (fine-tuned LLaMA) produces structured explanations, an Evidence Retrieval agent queries PubMed to ground responses in recent literature, and a Refinement agent (DeepSeek R1) improves clarity and factual consistency; an optional human validation path is triggered for high-risk or high-uncertainty cases.
+- These limitations present substantial barriers to the adoption of LLM in critical healthcare settings where reliability and evidence-based practice are essential [26].
+- This research addresses these challenges through a novel multi-agent architecture that leverages the complementary strengths of different LLM architectures.
+- Our multi-agent framework is designed to be model-agnostic and can be readily adapted to incorporate other models, such as Mistral, Gemini, and other emerging LLMs.
+- The multi-agent approach represents a significant advancement over single-model implementations by addressing core limitations in medical AI [28]: the need for reasoning transparency, evidence integration, uncertainty communication, and bias mitigation.
+- Moreover, to promote transparency and reproducibility, we release our fine-tuning and multi-agent system implementation as open-source.
+- Before delving into our specific approach, it’s important to understand the unique challenges that make healthcare applications of LLMs particularly demanding and why a multi-agent framework offers advantages in addressing these challenges.
+- 1.1 Research Objectives This research pursues four primary objectives to address the critical limitations in current medical language model implementations.
+- Thirdly, we endeavour to design and implement a novel multi-agent framework that strategically combines the complementary strengths of different language model architectures, integrating evidence retrieval capabilities, uncertainty quantification mechanisms, and bias detection systems to enhance medical query processing reliability.
+- Finally, we aim to evaluate the clinical performance and practical deployment considerations of our multi-agent approach compared to traditional singlemodel implementations, assessing accuracy, relevance, response reliability, and integration potential for healthcare organisations seeking to implement language models in clinical settings.
+- Additionally, patient privacy is a critical concern, which forces us to demonstrate extra caution as health data is protected by privacy laws [31].
+
+=== COST (41 sentences, first 12) ===
+- In evaluation, the full system achieves 87% accuracy with relevance around 0.80, and evidence augmentation reduces uncertainty (perplexity 4.13) compared to base responses, with mean end-to-end latency of 36.5 seconds under the reported configuration.
+- The architecture (Figure 2) employs a novel Router Network that selectively activates specific experts while keeping others dormant, enabling efficient processing by utilising only 21B of 236B parameters per token.
+- This selective activation mechanism, combined with an advanced multi-head latent attention system, allows the model to handle extensive context windows of up to 128,000 tokens.
+- BioBERT adapts to biomedical applications with pre-training on PubMed abstracts and full-text articles, implementing expanded vocabulary for biomedical terms and modified tokenisation [19].
+- Transformer Architecture Comparison: (Left) GPT decoder-based architecture processes input through learned positional embeddings combined with token embeddings, applies masked multi-head self-attention (preventing attention to future tokens), followed by feedforward layers with GeLU activation.
+- DeepSeek Architecture Overview: This figure illustrates the DeepSeek model’s Mixture-of-Experts (MoE) framework, where a Router Network selectively activates a subset of expert models per token, optimising computational efficiency[11].
+- Tokenisation Approaches Our implementation employs distinct tokenisation strategies for each architecture to optimise medical text processing.
+- GPT utilises the tiktoken library with a vocabulary size of 50,257 tokens and implements Byte-Pair Encoding (BPE) for tokenisation.
+- For example, "cardiomyopathy" might be tokenised into components like "cardio," "myo," and "pathy," enabling the model to understand Fig.
+- Data Processing Workflow: Medical question-answer datasets undergo memory-efficient loading in chunks (shards), followed by tokenisation using different methods for each model (GPT uses Byte-Pair Encoding; LLaMA and DeepSeek use SentencePiece).
+- The GPT tokenisation particularly excels at handling Latin and Greek-derived medical terminology due to its subword approach, though it occasionally struggles with extremely rare medical acronyms and highly specialised terminology that doesn’t follow standard morphological patterns.
+- This approach provides effective handling of medical terminology through subword tokenisation and uses specialised tokens such as <|endoftext|> for sequence boundaries.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- For GPT and LLaMA, the system processes micro-batches of 16 samples and accumulates gradients through 8 steps, achieving an effective batch size of 16,384 tokens without exceeding memory limitations.

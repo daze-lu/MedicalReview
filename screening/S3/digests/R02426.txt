@@ -1,0 +1,129 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Self-Ensemble: Mitigating Confidence Mis-calibration for
+Large Language Models
+Zicheng Xu1,3 * , Guanchu Wang2 * † , Guangyao Zheng3 , Yu-Neng Chuang1 ,
+Alexander Szalay3 , Xia Hu1 , Vladimir Braverman3†
+1
+
+Rice University, 2 University of North Carolina at Charlotte, 3 Johns Hopkins University
+
+arXiv:2506.01951v2 [cs.CL] 13 Oct 2025
+
+Abstract
+Although Large Language Models (LLMs) perform well in general fields, they exhibit a
+confidence mis-calibration problem on multichoice question-answering (MCQA), particularly as the number of answer choices increases. Specifically, on MCQA with many
+choices, LLMs suffer from under-confidence
+in correct predictions and over-confidence in
+incorrect ones, leading to a substantially degraded performance. To solve this problem,
+we propose Self-Ensemble in this work. Our
+method splits the choices into several groups
+and ensembles LLM predictions across these
+groups to reach a final decision. The advantage of Self-Ensemble is its plug-and-play
+nature, where it can be integrated into existing LLM architecture based on a designed attention mask and positional encoding, without requiring labeled datasets for parameter
+tuning. Experimental results on three LLMs
+and datasets demonstrate that Self-Ensemble
+comprehensively addresses the confidence miscalibration problem of LLMs, outperforming
+standard inference as well as baseline methods. The source code is available at https:
+//github.com/ZichengXu/Self-Ensemble.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have exhibited
+remarkable performance in processing natural language information, such as the LLaMA (Touvron
+et al., 2023), Mistral (Jiang et al., 2024), and
+Deepseek (Guo et al., 2025). Among various NLP
+tasks, multi-choice question-answering (MCQA)
+stands out as a standard and challenging benchmark
+to evaluate the reliability and reasoning ability of
+LLMs (Wang et al., 2024c). It can significantly reduce the hallucinations by limiting the answer to a
+predefined set of choice aligned with human knowledge (Anjum et al., 2024; Neeley et al., 2025).
+* Equal contribution, ordered by rolling dices.
+†
+
+Correspondence to: Vladimir Braverman vova@cs.jhu
+.edu and Guanchu Wang gwang16@charlotte.edu
+
+Figure 1: Self-Ensemble’s comprehensive performance on the QASC, TruthfulQA, and MMLU-Pro Biology datasets compared with baseline methods.
+
+While advanced LLMs perform well on standard
+MCQA benchmarks, such as MMLU (Hendrycks
+et al., 2021), MathQA (Amini et al., 2019), and
+GSM-8K (Cobbe et al., 2021), they still face challenges when it comes to numerous choices that
+are closely related (Wang et al., 2024a). In particular, we identify a critical problem: LLMs suffer from confidence mis-calibration on MCQA
+tasks based on a comprehensive benchmark analysis. Specifically, LLM’s confidence in the correct
+choice tends to degrade, while its confidence in incorrect choices increases as the number of choices
+grows. This problem grows even more pronounced
+in the presence of additional noisy or partially relevant choices, thereby increasing the unreliable
+generations and erroneous predictions.
+To calibrate LLM predictions on MCQA, existing work focuses on post-processing LLM predictions to better align confidence with correctness.
+One common method is the vector scaling (Guo
+et al., 2017). It adjusts the model outputs by applying a learned scaling vector and bias vector to the
+
+(a) LLaMA-3-8B (Correct)
+
+(b) Mistral-7B-v0.1 (Correct)
+
+(c) Qwen2-7B (Correct)
+
+(d) LLaMA-3-8B (Inco
+
+=== SECTION HEADINGS ===
+Abstract | method splits the choices into several groups | Introduction | limitation of these methods is their reliance on a | evaluation result and often reflects a model’s best | datasets (Khot et al., 2020). Specifically, Figure 2 | Experiment | Experimental Setup | Dataset. The evaluation of Self-Ensemble is | experiments, which has 450 10-choice questions. | Method | Ablation Study | dataset are given in Table 5. It is observed that | Related Work | Conclusion | Limitations and Potential Risks | data with language models. In NeurIPS Workshop | Evaluation | Data type | datasets packages (Wolf et al., 2019) for model
+
+=== BENCHMARK (9 sentences, first 12) ===
+- † Correspondence to: Vladimir Braverman vova@cs.jhu .edu and Guanchu Wang gwang16@charlotte.edu Figure 1: Self-Ensemble’s comprehensive performance on the QASC, TruthfulQA, and MMLU-Pro Biology datasets compared with baseline methods.
+- While advanced LLMs perform well on standard MCQA benchmarks, such as MMLU (Hendrycks et al., 2021), MathQA (Amini et al., 2019), and GSM-8K (Cobbe et al., 2021), they still face challenges when it comes to numerous choices that are closely related (Wang et al., 2024a).
+- Moreover, for the MMLUPro Biology dataset, it splits the 10-choice QAs into 5-choice QAs for 40 trials.
+- The evaluation of Self-Ensemble is based on the QASC (Khot et al., 2020), TruthfulQA (Lin et al., 2021), and MMLU-Pro (Wang et al., 2024d) datasets.
+- MMLU-Pro: Enhancement of the MMLU dataset by selecting questions where state-of-the-art LLMs consistently fail.
+- For datasets of different difficulty levels, standard inference shows less accuracy on TruthfulQA and MMLU-Pro than QASC.
+- Figure 6: Probability of model confidence exceeding a threshold on the QASC, TruthfulQA, and MMLU-ProBiology dataset, for each model under both correct- and incorrect-answer conditions.
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- We report results averaged across LLaMA-3-8B, Mistral-7B-v0.1, and Qwen2-7B on QASC, TruthfulQA, and MMLU-Pro.
+
+=== BASELINE (13 sentences, first 12) ===
+- Experimental results on three LLMs and datasets demonstrate that Self-Ensemble comprehensively addresses the confidence miscalibration problem of LLMs, outperforming standard inference as well as baseline methods.
+- † Correspondence to: Vladimir Braverman vova@cs.jhu .edu and Guanchu Wang gwang16@charlotte.edu Figure 1: Self-Ensemble’s comprehensive performance on the QASC, TruthfulQA, and MMLU-Pro Biology datasets compared with baseline methods.
+- Figure 1 shows the comprehensive performance of Self-Ensemble on three datasets and LLMs, where our method shows significant improvement over standard inference and baseline methods by addressing the confidence miscalibration.
+- These results are compared with baseline methods and standard inference of LLMs.
+- As shown in Table 2, Self-Ensemble consistently outperforms LLM standard inference and baseline methods, demonstrating its potential in enhancing LLM’s performance on MCQA.
+- Moreover, compared with baseline methods, Self-Ensemble does not require a validation set for maximizing performance.
+- 5.5 General-purpose LLMs with Self-Ensemble Outperforms Reasoning LLMs and Chain of Thought Prompting We evaluate whether Self-Ensemble can match or surpass specialized reasoning methods.
+- Furthermore, Self-Ensemble also surpasses chain-of-thought (CoT) prompting (Wei et al., 2022), which yields higher accuracy than CoT while avoiding the extra latency and tokengeneration overhead of producing reasoning traces.
+- Both results are summarized in Table 3, highlighting that Self-Ensemble offers an efficient, singlepass, and fine-tuning-free alternative to reasoning LLMs and CoT prompting on MCQA.
+- Additionally, ensemble approaches support calibration via confidence averaging and self-consistency mechanisms (Wang et al., 2022).
+- Large language models are few-shot learners: Generating calibration data with language models.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ARCHITECTURE (5 sentences, first 12) ===
+- In particular, we identify a critical problem: LLMs suffer from confidence mis-calibration on MCQA tasks based on a comprehensive benchmark analysis.
+- In LLMs, methods such as voting schemes (Zhou et al., 2022a), stochastic decoding (Ho and Weller, 2022), and diverse prompting (Wang et al., 2022) aggregate outputs from multiple model instances or inference runs.
+- To solve this problem, we propose Self-Ensemble by decomposing a many-choice problem into several fewchoice problems, and aggregating the intermediate results into the final solution.
+- Main-rag: Multiagent filtering retrieval-augmented generation.
+- Finally, it is compatible with methods for multi-agent frameworks for solving complex tasks, such as (Chang et al., 2024; Yu et al., 2025).
+
+=== ABLATION (4 sentences, first 12) ===
+- Model LLaMA-3-8B Mistral-7B-v0.1 Qwen2-7B w/o Attn Mask w/o Pos Re-enc Self-Ensemble 19.22 18.57 15.44 67.39 53.24 71.27 80.67 66.31 77.86 Table 5: Comparison of Self-Ensemble with that w/o attention masks or positional re-encoding.
+- 5.7 Ablation Study We demonstrate the individual contribution of attention masks and positional re-encoding to Self-Ensemble.
+- Specifically, we conduct experiments comparing Self-Ensemble with its ablated versions: without attention masks or positional reencoding.
+- It has shown promising results in diagnosing rare diseases caused by genetic variants, a task that remains highly challenging.
+
+=== COST (19 sentences, first 12) ===
+- In practical scenarios, collecting highquality validation data can be both labor-intensive and costly, which limits these techniques.
+- 2.2 LLMs for MCQA The two most effective ways for LLMs doing MCQA are verbal generation and token probability.
+- In contrast, the token probability approach directly computes the probability of each choice token at the model’s final layer, selecting the answer with the highest probability.
+- In this work, we consider the token probability approach for MCQA.
+- Here, each group Gj ∼ Gs (C), s ∼ N is sampled from the choice set following Section 3.2 Step 1; and [Q, G1 , G2 , G3 , · · · ] denotes combining the question and different groups of choice into a sequence of tokens as prompts for LLMs.
+- 4.1 Attention Masking The standard auto-regressive attention mask follows I(j ≤ i), ensuring that each token attends to all preceding tokens in the sequence.
+- As shown in the left-hand side of Figure 5, a token within group G1 (highlighted in red) attends only to the question and other tokens within G1 .
+- In general, let Tki denote a certain token at position i.
+- Its attention mask to a previous token Tkj , j ≤ i is given by   if Tkj ∈ Tk(Q), 1, Mi,j = N (3) Q  I(Tki , Tkj ∈ Tk(Gn )) otherwise,  n=1 where Tk(Q) denotes the tokens of question Q; I(Tki ,Tkj ∈ Tk(Gn )) = 1 if Tki and Tkj belong to the same group, and 0 otherwise; and Mi,j = 0 for j > i as standard attention masks.
+- 4.2 Positional Re-encoding The standard auto-regressive positional encoding follows Posi = i, where Posi denotes the positional index of a token at position i.
+- Specifically, the positional indexes of question tokens and choice tokens are given as follows: Question tokens.
+- A question token Tki ∈ Tk(Q) should have absolute position Posi = i.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- We evaluate LLM performance on its validation set with 927 questions under a closed-book setting.
+- As a result, 277 questions have at least one correct choice and five incorrect choices.

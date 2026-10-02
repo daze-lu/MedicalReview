@@ -1,0 +1,127 @@
+=== FIRST PAGES (title, authors, abstract) ===
+EviDx: Evidence-Aware Active Diagnosis with Scaffolded LLM Agents
+
+Lihang Zeng1 , Shaoting Zhang1∗ , Xiaofan Zhang1,2 *
+1
+Shanghai Jiao Tong University, 2 Shanghai Innovation Institute
+
+Abstract
+
+arXiv:2608.24570v1 [cs.AI] 25 Aug 2026
+
+Clinical diagnosis is an active evidence-seeking
+process in which clinicians acquire evidence,
+update competing hypotheses, and decide when
+the available evidence is sufficient for diagnosis. Yet many medical diagnosis systems built
+around large language models (LLMs) still formulate diagnosis as static case-to-answer prediction, with limited support for evidence acquisition. Agentic LLMs offer a dynamic alternative through tool use and intermediate diagnostic trajectories, but existing systems often
+under-specify how patient evidence should be
+exposed, scaffolded, and controlled at runtime.
+We introduce EviDx, an evidence-aware active
+diagnosis framework that pairs patient-specific
+diagnostic environments with a clinical diagnostic scaffold and an observer-guided runtime
+harness. In EviDx, E-Synthesis constructs interactive environments from raw clinical cases;
+the scaffold organizes role-specialized agents,
+evidence tools, and evolving evidence states;
+and the harness regulates diagnostic termination by tracking uncertainty and evidence coverage. A 3-level evaluation pyramid assesses execution robustness, reasoning dynamics, and diagnostic outcomes. Experiments show that EviDx improves diagnostic performance and process stability while revealing model-dependent
+capability boundaries.
+
+1
+
+Introduction
+
+Clinical diagnosis (Dx) is not a single-step prediction problem. It is an active evidence-seeking
+process in which clinicians iteratively acquire evidence, integrate new findings into a differential
+diagnosis, refine competing hypotheses, and decide whether the current evidence is sufficient for
+diagnosis or whether further information should
+be gathered (Sackett, 1997; Pauker and Kassirer,
+1980). A diagnostic conclusion is therefore meaningful only when it is supported by an adequate
+* Corresponding authors
+
+evidence trajectory, not merely by a plausible final
+answer.
+Many existing medical diagnosis systems built
+around LLMs still formulate diagnosis as static
+case-to-answer prediction. A model receives a complete clinical vignette or answer set upfront, and
+then directly produces a diagnosis or selects from
+multiple choices. Such methods can elicit medical
+knowledge and final diagnoses, but they collapse
+evidence acquisition, evidence integration, and termination into a single prompt. As a result, they
+under-specify process failures that arise in active
+diagnosis, such as premature commitment before
+sufficient evidence has been acquired.
+Tool-augmented and agentic medical systems offer a path toward dynamic diagnosis because they
+can query patient records and retrieve external medical knowledge (Schmidgall et al., 2024; Jiang et al.,
+2025; Wang et al., 2025b). However, dynamic diagnosis is not obtained by tool access alone. The
+capability of an LLM agent is shaped by the environment that exposes patient evidence, the scaffold
+that organizes evidence actions, clinical roles, and
+evidence states, and the harness that monitors execution at runtime. Existing medical-agent systems
+often organize interaction through fixed workflows,
+turn budgets or consensus checks (Oh et al., 2025;
+Chen et al., 2025c), leaving evidence sufficiency
+and termination control only weakly modeled. This
+raises a general question: Ca
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Evaluation | Related Work | data exchange. The EHR Executor and Clinical | Experimental Setup | Datasets & Models | Results & Analysis | Method | Conclusion | Limitations | dataset grounding. arXiv preprint arXiv:2512.10195. | method-level differences while controlling for case | data is listed as "None", do not try to | results. Returns a specific test or a list of | Dataset Med-Evidence-2.6k Curation | Dataset Statistics and Composition | dataset.
+
+=== BENCHMARK (6 sentences, first 12) ===
+- The datasets utilized in our experiments (JAMA, MedXpertQA, and DiagnosisArena) are derived from publicly available clinical benchmarks.
+- Medxpertqa: Benchmarking expert-level medical reasoning and understanding.
+- @EHR_Executor Misleading Finding p FALSE get_imaging_reports H = 1.12 Ground Truth: B Failure Analysis: Execution Failure The trajectory of the Llama3.1-8B on case #697 of MedXpertQA-Diag illustrates critical failure modes across our 3-level evaluation pyramid.
+- The structural and stylistic diversity of these three foundational benchmarks ensures that MedEvidence-2.6k evaluates a broad spectrum of diagnostic capabilities: JAMA (1,511 instances): Sourced directly from the JAMA Clinical Challenge, this subset anchors our dataset in real-world clinical practice.
+- MedXpertQA-Diag (234 instances): Derived from the broader MedXpertQA-Text corpus, which originally spans 17 distinct medical specialties and 11 bodily systems.
+- The 2,660-instance Med-Evidence-2.6k dataset Source Benchmark Original Volume Curated Instances Primary Clinical Focus & Characteristics JAMA (Chen et al., 2025a) MedXpertQA-Diag (Zuo et al., 2025) DiagnosisArena (Zhu et al., 2025) 1,524 1,511 Real-world, naturalistic narratives with expert rationales.
+
+=== BASELINE (17 sentences, first 12) ===
+- The results show positive average gains across the four main comparisons, with the largest mean gain for MC accuracy over the Single Agent baseline.
+- score on JAMA drops from 63.8% (Single Agent) to 15.1% (EviDx).
+- Unconstrained single agents often copy spans from the raw input into their traces, which can raise text-matching recall.
+- For each model, dataset, metric, and comparison, predictions from EviDx and the corresponding baseline are paired at the case level and resampled within dataset strata.
+- The average gains are positive across all four comparison groups, with the largest and most consistent improvements ap- pearing in MC accuracy against the Single Agent baseline.
+- Each cell reports the EviDx gain over the comparison baseline, with 95% confidence intervals.
+- These tables show that the overall trend is not driven by a single dataset: MC gains over the Single Agent baseline recur across datasets, while observer-specific and open-ended gains are more heterogeneous.
+- Panels compare (a) MC: EviDx vs Single Agent, (b) MC: EviDx vs EviDx (wo Obs.), (c) Open: EviDx vs Single Agent, and (d) Open: EviDx vs EviDx (wo Obs.).
+- MC denotes multiple-choice accuracy, Open denotes open-ended diagnostic accuracy, Single denotes the Single Agent baseline, and wo Obs.
+- Each cell reports the paired EviDx gain in percentage points over the indicated baseline, with 95% confidence intervals.
+- On JAMA, MC gains over the Single Agent baseline are observed across models, including the 8B-parameter models; observer-specific gains are more selective, with confidence intervals excluding zero for Qwen3-8B in MC and GLM-5 in open-ended diagnosis.
+- MC gains are positive for all models but often have intervals that overlap zero, while open-ended gains over the Single Agent baseline are larger for GLM-5, DeepSeek-V3.2, and Ministral3-8B than for the other evaluated models.
+
+=== ARCHITECTURE (16 sentences, first 12) ===
+- Existing medical-agent systems often organize interaction through fixed workflows, turn budgets or consensus checks (Oh et al., 2025; Chen et al., 2025c), leaving evidence sufficiency and termination control only weakly modeled.
+- 5.2 Reference Evidence Curation To enable Reference Evidence Recall in Section 4.4, we construct an extractive curation pipeline that maps each case to its diagnosis-critical evidence.
+- Enhancing diagnostic capability with multi-agents conversational large language models.
+- Mdagents: An adaptive collaboration of llms for medical decision-making.
+- A knowledge-driven adaptive collaboration of LLMs for enhancing medical decision-making.
+- @EHR_Executor Misleading Finding p FALSE get_imaging_reports H = 1.12 Ground Truth: B Failure Analysis: Execution Failure The trajectory of the Llama3.1-8B on case #697 of MedXpertQA-Diag illustrates critical failure modes across our 3-level evaluation pyramid.
+- This analysis complements the aggregate results in Table 2 by quantifying finite-sample uncertainty under the same evaluated cases and models.
+- **--- CRITICAL OUTPUT RULES ---** To pass the audit, you **MUST** inject your internal reasoning into the **`_observer_metadata`** parameter of **EVERY** tool call.
+- Diagnostician MCP Tools INIT_TOOL_DEF = { "type": "function", "function": { "name": "initialize_environment", "description": "CRITICAL: This MUST be the VERY FIRST action you take when a new case starts.
+- g., 'neonate with tachypnea risk assessment')." } }, "required": ["query"], }, }, }, ] EHR Executor MCP Tools EXAMINER_TOOL_DEFINITIONS = [ { "type": "function", "function": { "name": "get_available_data_menu", "description": "CRITICAL FIRST STEP: Returns a summary list (index) of what data exists in this patient's record.
+- Matches loosely.", } }, "required": [], }, }, }, Dataset Med-Evidence-2.6k Curation Details To support Reference Evidence Recall in Level 3 evaluation, we require a dataset where each clinical case is explicitly mapped to its critical evidence pathway.
+- D.1 Dataset Statistics and Composition Med-Evidence-2.6k is constructed by systematically aggregating and processing high-quality clin- ical cases from three distinct, expert-level medical diagnosis benchmarks.
+
+=== ABLATION (3 sentences, first 12) ===
+- Without the harness, the Diagnostician attempts to terminate under high un- Conclusion We presented EviDx, an evidence-aware active diagnosis framework that studies clinical LLM agents as systems shaped by patient-specific environments, diagnostic scaffolds, and runtime harnesses.
+- The visualization compares the reasoning process of the Ministral3-8B agent under two conditions: with and without the Observer-Guided Harness.
+- denotes EviDx without the Observer-Guided Harness.
+
+=== COST (8 sentences, first 12) ===
+- Existing medical-agent systems often organize interaction through fixed workflows, turn budgets or consensus checks (Oh et al., 2025; Chen et al., 2025c), leaving evidence sufficiency and termination control only weakly modeled.
+- (3) |SAvailable | Unlike post-hoc evidence metrics used for evaluation, V is computed prospectively from runtimeaccessible metadata and tool-call traces.
+- A hard budget Tmax provides a final safeguard against loops.
+- We compute the normalized average of step-wise entropy: T Unc.
+- Entropy is computed from model-reported belief distributions, and runtime evidence coverage measures access to available EHR sections through tool-call traces.
+- We then compute the paired accuracy difference in percentage points, together with 95% confidence intervals (CI).
+- Because each EviDx run requires multi-step tool interaction, trajectory logging, and repeated calls to API-based frontier models, exhaustive evaluation across all models and all cases would substantially increase inference cost.
+- The main experiments therefore use a fixed random subset of 100 instances from each source benchmark, enabling controlled cross-model comparison under the same cases and interaction budget.
+
+=== SAMPLE_SIZE (9 sentences, first 12) ===
+- Because EviDx requires multi-step tool interaction and trajectory-level evaluation for each case, we conduct a controlled evaluation on a fixed random subset of 100 instances from each dataset, using the same sampled cases across all methods and models.
+- JAMA reports 1,524 cases but provides 1,511 cases in the public test set used here, and DiagnosisArena reports 1,113 cases while 915 cases were accessible in the public release.
+- The structural and stylistic diversity of these three foundational benchmarks ensures that MedEvidence-2.6k evaluates a broad spectrum of diagnostic capabilities: JAMA (1,511 instances): Sourced directly from the JAMA Clinical Challenge, this subset anchors our dataset in real-world clinical practice.
+- We use the 1,511 instances available from the Hugging Face dataset.
+- MedXpertQA-Diag (234 instances): Derived from the broader MedXpertQA-Text corpus, which originally spans 17 distinct medical specialties and 11 bodily systems.
+- This isolated 234 questions explicitly centered on complex diagnostic reasoning, ensuring our evaluation remains strictly focused on the diagnostic information bottleneck rather than rote medical trivia retrieval.
+- DiagnosisArena (915 instances): Extracted from top-tier medical journals and spanning 28 clinical specialties, this subset introduces structured, highly challenging clinical scenarios.
+- While the original literature reports a total of 1,113 structured cases, our curation protocol is strictly bound to the 915 instances currently accessible in Hugging Face.
+- The main experiments therefore use a fixed random subset of 100 instances from each source benchmark, enabling controlled cross-model comparison under the same cases and interaction budget.

@@ -1,0 +1,107 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Improving Clinical Diagnosis with Counterfactual
+                                                         Multi-Agent Reasoning
+
+
+                                                             Zhiwen You1∗ Xi Chen2           Aniket Vashishtha1       Simo Du3
+
+                                                          Gabriel Erion-Barner4        Hongyuan Mei5        Hao Peng1      Yue Guo1†
+
+
+
+
+arXiv:2603.27820v2 [cs.CL] 23 Apr 2026
+                                                                1
+                                                             University of Illinois Urbana-Champaign, Urbana, IL, USA
+                                                                               2
+                                                                                 Independent Researcher
+                                                      3
+                                                        Jacobi Medical Center, Albert Einstein College of Medicine, NY, USA
+                                          4
+                                            Department of Emergency Medicine, Beth Israel Deaconess Medical Center, Boston, MA, USA
+                                                                      5
+                                                                        Leaning machines, Palo Alto, CA, USA
+
+
+
+                                                                                         Abstract
+
+                                                     Clinical diagnosis is a complex, iterative reasoning process in which clinicians
+                                                     gather evidence, form hypotheses, and continuously test them against alternative
+                                                     explanations. In medical training, this reasoning is explicitly developed through
+                                                     counterfactual questioning—e.g., asking how a diagnosis would change if a key
+                                                     symptom were absent or altered—to strengthen differential diagnosis skills. As
+                                                     large language model (LLM)–based systems are increasingly used for diagnostic
+                                                     support and second opinions, ensuring the interpretability of their recommendations
+                                                     becomes critical. However, most existing LLM-based diagnostic agents reason
+                                                     over fixed clinical evidence without explicitly testing how individual findings
+                                                     support or weaken competing diagnoses, limiting the transparency, reliability, and
+                                                     clinical trust of their outputs. In this work, we propose a counterfactual multi-agent
+                                                     diagnostic framework inspired by clinician training that makes hypothesis testing
+                                                     explicit and evidence-grounded. Our framework introduces counterfactual case
+                                                     editing to systematically modify clinical findings and evaluate how these changes
+                                                     affect competing diagnoses. We further define the Counterfactual Probability Gap,
+
+=== SECTION HEADINGS ===
+Abstract | 1   Introduction | 2     Results | Methods (Section 4). | 2.5   Ablation Study | methods. Bar graphs indicate the mean ± 95% CIs. | 3   Discussion | method. | 4     Methods | 5     Data Availability | Dataset   Testing        Original   Summarized          Source | data from UCSF | results are summarized in Table 6.
+
+=== BASELINE (59 sentences, first 12) ===
+- Across three diagnostic benchmarks and seven LLMs, our method consistently improves diagnostic accuracy over prompting and prior multi-agent baselines, with the largest gains observed in complex and ambiguous cases.
+- Existing LLM-based approaches to clinical diagnosis largely rely on standard prompting strategies (e.g., zero-shot, few-shot, and chain-of-thought (CoT) prompting [14]) or on multi-agent frameworks that simulate multidisciplinary discussion [7, 15, 16, 17].
+- Our results show that the proposed framework consistently improves diagnostic accuracy across all three datasets, outperforming standard prompting strategies (e.g., zero-shot and few-shot) and strong multi-agent baselines, including MAC [7], MedAgents 2 [15], and MDAgents [16].
+- and G.E.B.) shows that our framework produces reasoning traces with fewer factual errors, stronger logical coherence, and higher clinical trust than standard zero-shot CoT.
+- We compare several commonly used prompting baselines, including single-agent prompting strategies (zero-shot, zero-shot CoT, few-shot , few-shot CoT, and self-consistency [20]) following prior work [8, 16], as well as three advanced multi-agent methods: MAC [7], MDAgents [16], and MedAgents [15].
+- For single-agent baselines, few-shot uses five-shot examples, and self-consistency uses three reasoning paths following Zhao et al.
+- The selection of multi-agent baselines is informed by the prior benchmarking study MedAgentBoard [21], which identifies these methods as strong and representative approaches for medical diagnosis.
+- In particular, Llama and MedReason reach average accuracies of 39.0% and 31.5%, respectively, consistently outperforming all baselines.
+- The performance gains are most pronounced for Llama, with a 13.2% improvement over zero-shot CoT, while gains for m1 are more modest (+2.2%).
+- In contrast, models with weaker baseline performance, such as Llama and MedReason, show substantial improvements, indicating that our framework is particularly effective when baseline reasoning is limited.
+- For medgemma, our method achieves the largest improvement on the MIMIC dataset, reaching an average accuracy of 79.2% compared with all baselines.
+- Overall, these results indicate that our framework provides consistent performance improvements across diverse diagnostic approaches and model types, while remaining effective even when strong single- agent prompting baselines are already competitive.
+
+=== ARCHITECTURE (121 sentences, first 12) ===
+- As large language model (LLM)–based systems are increasingly used for diagnostic support and second opinions, ensuring the interpretability of their recommendations becomes critical.
+- In this work, we propose a counterfactual multi-agent diagnostic framework inspired by clinician training that makes hypothesis testing explicit and evidence-grounded.
+- These counterfactual signals guide multi-round specialist discussions, enabling agents to challenge unsupported hypotheses, refine differential diagnoses, and produce more interpretable reasoning trajectories.
+- Across three diagnostic benchmarks and seven LLMs, our method consistently improves diagnostic accuracy over prompting and prior multi-agent baselines, with the largest gains observed in complex and ambiguous cases.
+- Existing LLM-based approaches to clinical diagnosis largely rely on standard prompting strategies (e.g., zero-shot, few-shot, and chain-of-thought (CoT) prompting [14]) or on multi-agent frameworks that simulate multidisciplinary discussion [7, 15, 16, 17].
+- This evidence-testing process is critical for ensuring that a diagnosis is both supported and internally consistent, yet it is rarely made explicit in current LLM-based systems.
+- Second, although multi-agent frameworks introduce structured discussion[7, 16], they typically rely on fixed interaction protocols and do not explicitly verify how individual clinical findings contribute to diagnostic decisions[15, 16, 17].
+- To address these challenges, we propose a counterfactual case editing-based multi-agent diagnostic framework that turns the question “what if not?” into an explicit evidence-checking step during diagnosis.
+- Rather than reasoning over fixed evidence, the framework enables specialist agents to generate counterfactual variants of the clinical case by modifying selected findings, allowing them to evaluate how competing diagnoses change under alternative evidence conditions.
+- By comparing model predictions across original and edited cases, the framework identifies which clinical findings are most critical for supporting or distinguishing competing diagnoses.
+- Within the multi-agent framework, specialist agents use these signals to refine hypotheses, challenge unsupported conclusions, and guide discussion toward evidence- consistent diagnoses.
+- Instead of requiring full consensus, a final judge agent synthesizes the discussion and resolves disagreements based on the most relevant clinical evidence.
+
+=== ABLATION (10 sentences, first 12) ===
+- Rather than reasoning over fixed evidence, the framework enables specialist agents to generate counterfactual variants of the clinical case by modifying selected findings, allowing them to evaluate how competing diagnoses change under alternative evidence conditions.
+- We further conduct detailed analyses of multi-round discussion behavior and ablation studies to evaluate the contribution of each component of the framework.
+- 2.5 Ablation Study We conduct ablation studies by randomly selecting 30 cases from the test set of Medcasereasoning [8] given the computation limits.
+- The ablation study demonstrates that each functional module in the multi-agent diagnostic system contributes meaningfully to diagnostic performance.
+- Our method shows 9 (a) (b) Figure 5: Ablation study of Llama-3.1-8B-Instruct over different functional modules on Med- CaseReasoning.
+- In addition, the module ablation study (Figure 5a) shows that removing the counterfactual case editing component causes the largest accuracy drop (from 43.3% to 23.3%), highlighting that the counterfactual verification mechanism is the critical component of our method.
+- For each diagnosis d, we generate N counterfactual variants {C1′ , C2′ , .
+- For each candidate diagnosis, the specialist evaluates how the predicted diagnosis changes across the counterfactual variants, and whether those changes are consistent with medical knowledge (e.g., removing a core symptom should reduce confidence in a diagnosis that depends on it).
+- For the ablation study, we randomly select a representative stratified subset of 30 cases from MedCaseReasoning.
+- To control the family-wise error rate (FWER) across multiple comparisons in the ablation study, raw p-values are adjusted using the Holm–Bonferroni correction method.
+
+=== COST (11 sentences, first 12) ===
+- We introduce a summarizer agent to condense discussion rounds and maintain manageable token lengths, and we replace the requirement for full consensus with a judge agent that resolves disagreements when specialists cannot converge.
+- First, due to the computational cost of running the multi-agent diagnostic system across multiple models and random seeds, our evaluation uses relatively small test sets (80 cases for MIMIC and ER-Reason and 100 cases for MedCaseRea- soning), which is common in prior studies [16, 18].
+- Third, the CPG score requires access to model log probabilities, which limits the method to models that expose token-level probability outputs.
+- We also compute the logprobs of the diagnosis that is predicted using the edited case dˆ and define as PCE = P (dˆ | C ′ ).
+- We also compute a diagnosis shift score to measure semantic distance between diagnoses predicted through Corig and C ′ : ˆ = 1 − SemSim(d, d).
+- Due to the high computational cost and time-intensive nature of the clinical evaluation, we randomly sample 100 cases from MedCaseRea- soning for experiments.
+- We calculate the average case length in token level using GPT-4o through the OpenAI tokenizer.
+- GPT-5 mini7 is a cost-efficient OpenAI reasoning model designed to perform well on tasks such as mathematics, programming, and complex reasoning while maintaining lower latency and computational cost.
+- Diagnosis log-probabilities are derived directly from token-level probabilities in the open-source LLMs outputs using structured tags, enabling us to compute continuous probability estimates rather than relying on discrete confidence scores.
+- Due to the higher computational cost of running large models (DeepSeek and GPT5mini), we randomly sample 50 cases for MIMIC and ER-Reason, and 52 cases for MIMIC (13 cases for each disease) and report the evaluation results in Figure 2f– 2g.
+- Specifically, we compute Cohen’s kappa (κ) for the binary labels used in the “Error and Safety Assessment” criteria, and weighted Cohen’s kappa (κw ) for the Likert-scale ratings used in the “Reasoning Quality Assessment” and “Clinical Contribution” dimensions.
+
+=== SAMPLE_SIZE (8 sentences, first 12) ===
+- Interestingly, introducing new clinical variables through the Insert operation produces the largest median probability shift (∆P = 0.163), despite being the least frequently applied intervention (n = 90).
+- 2.5 Ablation Study We conduct ablation studies by randomly selecting 30 cases from the test set of Medcasereasoning [8] given the computation limits.
+- First, due to the computational cost of running the multi-agent diagnostic system across multiple models and random seeds, our evaluation uses relatively small test sets (80 cases for MIMIC and ER-Reason and 100 cases for MedCaseRea- soning), which is common in prior studies [16, 18].
+- Following the experiment design of MIMIC-CDM-FI, we randomly select 80 cases (20 for each disease) for all the experiments in this study.
+- Due to the high computational cost and time-intensive nature of the clinical evaluation, we randomly sample 100 cases from MedCaseRea- soning for experiments.
+- For the ablation study, we randomly select a representative stratified subset of 30 cases from MedCa

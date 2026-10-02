@@ -1,0 +1,104 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Diagnose, Localize, Align: A Full-Stack
+                                                  Framework for Reliable LLM Multi-Agent
+                                                    Systems under Instruction Conflicts
+                                                          Guancheng Wan†           Leixin Sun† BU     Longxu Dou            Zitong ShiBU
+
+                                                           Fang Wu       Eric Hanchen Jiang       Wenke Huang          Guibin Zhang
+                                                                        Hejia Geng      Xiangru Tang          Zhenfei Yin
+
+
+
+
+arXiv:2509.23188v3 [cs.CL] 15 Dec 2025
+                                                                                  Yizhou Sun       Wei Wang
+
+                                              University of California, Los Angeles     Sea AI Lab      Stanford University       University of Oxford
+
+                                                                     Yale University     NTU      NUS     BU Boston University
+                                                                                       † Equal contribution
+
+                                         Abstract: Large Language Model (LLM)-powered multi-agent systems (MAS) have rapidly advanced collab-
+                                         orative reasoning, tool use, and role-specialized coordination in complex tasks. However, reliability-critical
+                                         deployment remains hindered by a systemic failure mode: hierarchical compliance under instruction conflicts
+                                         (system–user, peer–peer), where agents misprioritize system-level rules in the presence of competing demands.
+                                         Moreover, widely used macro-level metrics (e.g., pass@k) obscure these micro-level violations and offer little
+                                         actionable guidance for remedy. In this work, we present a full-stack, three-stage framework: (1) Diagnose -
+                                         Contextualized Role Adherence Score (CRAS), a query-wise, context-aware scoring metric that decomposes role
+                                         adherence into four measurable dimensions; (2) Localize - attention drift analysis revealing that instruction
+                                         conflicts are resolved by attention heads that are largely concentrated in middle layers; (3) Align - Surgical
+                                         Alignment of Instruction Layers (SAIL), which installs LoRA only on the localized focal layers and optimizes a
+                                         token-weighted DPO-style preference objective that credits tokens by their focal attentional contribution. Across
+                                         standard benchmarks and MAS frameworks, our surgical approach improves instruction hierarchy compliance
+                                         (e.g., +5.60% with AutoGen on MedQA) without full-model finetuning.
+
+                                                    § Github (Training): https://github.com/GuanchengWan/DLA-SAIL-Training
+                                                   § Github (Inference): https://github.com/GuanchengWan/DLA-MAS-Inference
+                                                    HuggingFace Dataset: https://huggingface.co/datasets/Guancheng/DLA-CRAS
+
+=== SECTION HEADINGS ===
+Framework for Reliable LLM Multi-Agent | 1. Introduction | 3. Methodology | 4. Experiments | Methods | 5. Conclusion | Evaluation Role: {role} | Evaluation Rubrics:{rubric_sections} | limitations. This includes correcting false premises and
+
+=== BENCHMARK (9 sentences, first 12) ===
+- Across standard benchmarks and MAS frameworks, our surgical approach improves instruction hierarchy compliance (e.g., +5.60% with AutoGen on MedQA) without full-model finetuning.
+- Following II) localization that arbitration clusters in middle layers, we define these mid-depth layers as 2 (a) MedQA (+SAIL ↑) (b) SciBench (+SAIL ↑) (c) CRAS dims vs.
+- Empirically, this focal-layer regimen strengthens instruction hierarchy compliance without compromising general capabilities (e.g., AutoGen on MeDQA: Acc ↑ 5.60).
+- For task diversity, we employ four established datasets spanning scientific, medical, and general knowledge domains: MMLU, SciBench, GPQA, and MedQA.
+- Specifically, the Dylan framework enhanced with SAIL exhibits improvements across all tested datasets, achieving notable gains of +1.75% ACC and +1.16 CRAS on MMLU.
+- In contrast, the effects on other methods are more nuanced; while SelfConsistency shows a significant accuracy increase on MedQA (+2.60%), both it and MacNet experience performance degradation on GPQA, suggesting that the synergy between SAIL and the base framework is context-dependent.
+- This includes a significant +2.68% ACC gain on GPQA and a +1.26 CRAS improvement on MMLU.
+- MacNet registers the highest accuracy gain on MMLU (+3.11%); however, this is offset by performance decreases on other datasets such as SciBench.
+- Futhermore, the accuracy results reveal that increasing the rank to 16 does not provide consistent benefits and can even be demonstrably detrimental (e.g., on GPQA and MedQA).
+
+=== BASELINE (13 sentences, first 12) ===
+- While instruction fol- lowing has been widely studied for single-agent LLMs, de- ployment of MAS in reliability-critical settings is hindered by a distinct bottleneck: maintaining micro-level adherence to role- and system-level instructions across interacting agents and turns under hierarchical conflicts [4].
+- (a,b) SAIL strengthens MAS baselines under LLaMA3.1-8B while updating only focal layers; (c,d) instruction adherence and overall MAS performance are positively correlated, and CRAS validates this relation as a contextual adherence signal.
+- First, we benchmark SAIL against chosen baselines to assess its overall performance.
+- Baseline We adopt two instruction-tuned models as base architectures: LLaMA3.1-8B-Instruct and Qwen2.5- 7B-Instruct.
+- Notably, SelfConsistency integrated with SAIL—which had mixed results on LLaMA—now consistently outperforms its baseline across all metrics.
+- As shown in Figure 5, our method achieves a steady accuracy uplift over the baseline throughout the fine-tuning trajectory.
+- To test this, we compared our SAIL baseline rate of 1e-5 against a lower rate of 1e-6.
+- Multi-agent debate and population-based sampling further indicate that structured argumentation and self-consistency strengthen factuality, robustness, and solution diversity [16, 17].
+- Reasoning-oriented prompting (e.g., chain-of-thought) boosts compositional control but does not directly enforce hierarchical instruction compliance [28].
+- Self-consistency improves chain-of-thought reasoning in language models.
+- Finetuned language models are zero-shot learners.
+- Multitask prompted training enables zero-shot task generalization.
+
+=== ARCHITECTURE (60 sentences, first 12) ===
+- However, reliability-critical deployment remains hindered by a systemic failure mode: hierarchical compliance under instruction conflicts (system–user, peer–peer), where agents misprioritize system-level rules in the presence of competing demands.
+- Across standard benchmarks and MAS frameworks, our surgical approach improves instruction hierarchy compliance (e.g., +5.60% with AutoGen on MedQA) without full-model finetuning.
+- Introduction Large Language Model (LLM)-based multi-agent systems (MAS) have rapidly advanced collaborative reasoning, tool use, and division of labor [1, 2, 3].
+- While instruction fol- lowing has been widely studied for single-agent LLMs, de- ployment of MAS in reliability-critical settings is hindered by a distinct bottleneck: maintaining micro-level adherence to role- and system-level instructions across interacting agents and turns under hierarchical conflicts [4].
+- MAS-wide macro metrics (e.g., team task success, pass@k) mask these failure modes and offer little guidance for intervention [5] when agents face hierarchical instruction conflicts.
+- This motivates a first question embedded in our study: I) Measure: how can we quantify whether an Figure 1: A Case of MAS Collaboration Failure agent faithfully adheres to its role and constraints during from Poor Instruction Following.
+- CRAS programmatically instantiates a per-query, context-aware rubric on these axes and scores trajectories against it, producing interpretable axis-wise readouts and a calibrated aggregate score instead of a single coarse outcome.
+- Our analysis echoes evidence that only a subset of attention heads are functionally critical [7], revealing a coherent mid-layer locus for arbitration and providing precise targets for subsequent intervention.
+- Building upon CRAS (diagnose) and conflict-layer detection (localize), III) Align: can focal-only align- ment strengthen instruction hierarchy compliance without compromising general capabilities?
+- Empirically, this focal-layer regimen strengthens instruction hierarchy compliance without compromising general capabilities (e.g., AutoGen on MeDQA: Acc ↑ 5.60).
+- We reveal a fundamental gap between macro-level MAS metrics and micro-level role adherence under hierarchical instruction conflicts, and formalize it as a measurable, localizable, and repairable problem.
+- We develop a method that restricts updates to the localized focal layers and reweights token-level learning by attentional contribution in a token-guided DPO-style objective (SAIL), improving instruction hierarchy compliance while preserving broad capability.
+
+=== ABLATION (9 sentences, first 12) ===
+- Second, we perform ablation studies on the core modules to examine their individual effectiveness and recognize why our approach works.
+- Effectiveness Validating the Necessity of Meaningful Token-Level Rewards We conduct ablation studies to validate the effectiveness of our token-level reward mechanism.
+- The results demonstrate that our focal-layers based tuning synergizes best with a modest rank, achieving optimal performance without the need for higher-rank.
+- Thus, rank 8 offers a superior balance of efficacy and computational efficiency, delivering robust performance without the added parametric overhead of rank 16.
+- Direct Preference Optimization and Variants Direct Preference Optimization (DPO) reframes preference learning as a direct likelihood-ratio adjustment against a reference policy, bypassing explicit reward modeling and unstable RL objectives [8].
+- Building on DPO’s stability and simplicity, subsequent variants pursue better calibration, data efficiency, and robustness via ordinal/implicit formulations, rank-based objectives, and rejection–ranking schemes [29, 30, 31, 32, 33, 34].
+- Loss Curves for Effectiveness Analysis (a) Loss comparison for layer targeting ablation.
+- (b) Loss comparison for reward mechanism ablation.
+- (a) Ablation on the layer targeting strategy.
+
+=== COST (22 sentences, first 12) ===
+- SAIL eschews full-model finetuning by restricting preference optimization to these layers and weighting token-level updates by each token’s focal-head attentional contribution, thereby concentrating learning precisely where arbitration occurs while leaving non-focal parameters untouched.
+- We instantiate a token-guided DPO objective that incorporates these weights [8].
+- We develop a method that restricts updates to the localized focal layers and reweights token-level learning by attentional contribution in a token-guided DPO-style objective (SAIL), improving instruction hierarchy compliance while preserving broad capability.
+- First, under a given context ( Pi , T ), we instantiate a rubric and compute a Contextualized Role Adherence Score (CRAS), which serves as a fine-grained diagnostic signal and the supervision for preferences (Sec.
+- Finally, we perform focal-weighted direct preference optimization (SAIL): we build preference pairs using CRAS, weight token-level learning by the relative attentional contribution of focal heads, and update only 4 θfocal while freezing the rest (Sec.
+- 2m t =1 For stability, we compute ∆(l,h) per example and then average over the dataset D = Dnormal ∪ Dconflict .
+- The three axes are chosen to be minimal and complementary: ∆mag captures Intensity Shift of attention mass, ∆dir isolates Directional Reorientation of the pattern independent of scale, and ∆dist measures Distributional Reshaping across tokens via a symmetric divergence.
+- To visualize where arbitration concentrates, we compute the per-layer head count (6) ⃒ ⃒ nl = ⃒{(l, h) ∈ Hlocal }⃒ , l ∈ {1, .
+- Concretely, we restrict learnable LoRA parameters to θfocal and freeze the rest, making the optimization surgical both in structure (only focal layers) and in time (tokens with larger (focal) ct receive larger credit).
+- We detail three core ingredients—(i) preference construction, (ii) token-level credit assignment, and (iii) the loss—followed by (iv) the adapter instantiation confined to the focal layers.
+- For a rollout y, when producing token yt , define t −1 (l,h) ∑︁ ∑︁ At,j (focal) (l,h)∈Hlocal j=1 ct (y) = ∈ [0, 1] .
+- (9) L ∑︁ t −1 H ∑︁ (l,h) ∑︁ At,j l =1 h =1 j =1 This ratio measures the share of attribution assigned by focal heads at step t (attentions A(l,h) are taken from the current policy’s forward pass) and acts as a per-token weight for that rollout.

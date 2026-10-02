@@ -1,0 +1,69 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Efficient and accurate medical AI: MediLore and MediOut
+Correspondence: K. Hemalatha, hemalatha.kasirajan@vit.ac.in
+AbstractIntroductionThe integration of artificial intelligence (AI) in medical question-answering (QA) systems requires a careful balance between diagnostic accuracy and computational efficiency. Existing large language models (LLMs) achieve strong performance but are often limited by high memory usage, latency, and inconsistent behavior in handling rare or complex clinical queries. This study addresses these limitations by exploring efficient and robust modeling strategies for medical QA.MethodsTwo complementary approaches were developed: MediLore and MediOut. MediLore employs Weighted Low-Rank Adaptation (LoRA) adapter fusion to integrate domain-specific knowledge into a shared backbone model while reducing computational overhead. MediOut utilizes an output-level ensembling strategy that aggregates predictions from multiple fine-tuned models using semantic similarity-based scoring. Both models were trained and evaluated on clinically curated datasets, including MedQA, PubMedQA, and MedMCQA. Performance was assessed using BLEU, ROUGE, BERTScore, and BioBERT-based similarity metrics. Additionally, 4-bit quantization was applied to optimize deployment efficiency.ResultsMediOut achieved the highest performance across semantic evaluation metrics, with a BioBERT F1 score of 0.934 and strong improvements in semantic similarity and contextual alignment. MediLore retained up to 91% of the ensembling accuracy while reducing inference cost to approximately 0.3% of the baseline, significantly lowering latency from 141 seconds to 190 ms. BLEU score improvements were moderate (0.066-0.074), indicating that semantic alignment gains were more substantial than lexical overlap improvements.DiscussionThe results demonstrate that MediLore and MediOut provide complementary advantages in medical QA systems. MediLore enables efficient deployment in resource-constrained environments, while MediOut enhances robustness and semantic fidelity for complex clinical queries. The proposed framework highlights the trade-off between efficiency and accuracy, offering practical guidance for selecting appropriate deployment strategies in real-world healthcare applications. These findings contribute to the development of scalable, reliable, and clinically aligned AI systems for biomedical natural language processing.Keywords: LoRA adapter fusion, medical question answering, model compression, output ensembling, semantic similarity
+Abstract
+Introduction
+The integration of artificial intelligence (AI) in medical question-answering (QA) systems requires a careful balance between diagnostic accuracy and computational efficiency. Existing large language models (LLMs) achieve strong performance but are often limited by high memory usage, latency, and inconsistent behavior in handling rare or complex clinical queries. This study addresses these limitations by exploring efficient and robust modeling strategies for medical QA.
+Methods
+Two complementary approaches were developed: MediLore and MediOut. MediLore employs Weighted Low-Rank Adaptation (LoRA) adapter fusion to integrate domain-specific knowledge into a shared backbone model while reducing computational overhead. MediOut utilizes an output-level ensembling strategy that aggregates predictions from multiple fine-tuned models using semantic similarity-based scoring. Both models were trained and evaluated on cl
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Results | Discussion | Related work | Evaluation in open-ended medical QA contexts | Methodology | Dataset description and preprocessing | Results and analysis | Evaluation and performance metrics | Evaluation metric and its formulations | Experiment tracking and reproducibility | Evaluation/save strategy | Evaluation of MediOut | Ablation studies | Evaluation and clinical validation limitations | Data privacy considerations | Conclusion | Data availability statement | Data Availability Statement
+
+=== BENCHMARK (3 sentences, first 12) ===
+- Both models were trained and evaluated on clinically curated datasets, including MedQA, PubMedQA, and MedMCQA.
+- Datasets such as MedQA, PubMedQA, and MedMCQA were specifically chosen due to their credibility within medical QA research and their suitability for evaluating clinical decision-making abilities.
+- Comparative evaluation with baseline models Metric comparison For comprehensive comparative benchmarking, we evaluate our models against a set of widely recognized open-source medical QA baselines, including BioBERT, PubMedBERT, and MedQA-BERT.
+
+=== BASELINE (30 sentences, first 12) ===
+- MediLore retained up to 91% of the ensembling accuracy while reducing inference cost to approximately 0.3% of the baseline, significantly lowering latency from 141 seconds to 190 ms.
+- The key contributions of this work are as follows: We perform a structured empirical evaluation of weighted LoRA adapter merging (MediLore) within a medical question-answering (QA) setting, analyzing its efficiency and semantic alignment characteristics relative to baseline configurations.
+- Ensemble methods for diagnostic robustness In high-stakes medical decision-making, model ensembles consistently outperform single models by reducing variance and capturing complementary decision boundaries (Yang et al., 2023).
+- For example, weighted majority voting in tumor grading ensembles has improved robustness to noisy modalities such as low-resolution CT scans.
+- In radiology report summarization, lightweight tuning modules have matched full fine-tuning baselines at a fraction of the cost and GPU memory load (Wang et al., 2023).
+- Instead of relying solely on simple majority voting, MediOut employs a semantic-consensus aggregation strategy.
+- Impact studies Evaluation of MediOut The performance of MediOut was compared against individual models and the baseline.
+- The performance of the MediLore models was evaluated against baseline models, as shown in Table 3: Performance of MediLore models on medical QA task.
+- Model BLEU ROUGE-L BERTScore BioBERT similarity BioBERT (baseline) 0.60 0.64 0.74 0.83 MediLore DeepSeek-R1-Distill-Qwen-1.5B 0.70 0.73 0.90 0.93 MediLore Qwen2.5-Math-1.5B 0.67 0.71 0.88 0.91 As shown in Table 3, LoRA fine-tuning improves model performance across all evaluated metrics compared to the baseline model.
+- Comparative evaluation with baseline models Metric comparison For comprehensive comparative benchmarking, we evaluate our models against a set of widely recognized open-source medical QA baselines, including BioBERT, PubMedBERT, and MedQA-BERT.
+- The results shown in Table 6 indicate that the proposed architecture achieves higher scores than the evaluated baseline models across several evaluation metrics.
+- Performance comparison with baseline models.
+
+=== ARCHITECTURE (43 sentences, first 12) ===
+- MediOut utilizes an output-level ensembling strategy that aggregates predictions from multiple fine-tuned models using semantic similarity-based scoring.
+- BLEU score improvements were moderate (0.066-0.074), indicating that semantic alignment gains were more substantial than lexical overlap improvements.DiscussionThe results demonstrate that MediLore and MediOut provide complementary advantages in medical QA systems.
+- Discussion The results demonstrate that MediLore and MediOut provide complementary advantages in medical QA systems.
+- Ensemble-based systems also face critical deployment bottlenecks.
+- On the other hand, Output Ensembling, while more resource-intensive, offers improved robustness by aggregating the predictions of multiple diverse models, which is especially beneficial when handling low-prevalence or rare disease cases.
+- We implement and assess an output-level ensembling strategy (MediOut) that aggregates responses from multiple specialized medical QA models, examining its impact on semantic similarity and robustness under shared evaluation conditions.
+- Federated learning with LoRA modules (QI et al., 2024) addresses these issues by allowing parameter-efficient adapters to be trained locally at each clinic and then aggregated centrally in compressed form.
+- Architectures such as FDLoRA use a two-level aggregation scheme: local adapters capture hospital-specific patient distributions, while a global adapter accumulates generalized patterns from all sites (QI et al., 2024).
+- Federated LoRA adapter fusion has been applied in oncology, critical care monitoring, and infectious disease modeling, where continuous adaptation to new patient cohorts is essential.
+- Privacy-preserving sparsification ensures that the aggregation step does not inadvertently encode identifiable patterns from unique patients.
+- Dynamic output ensembling and semantic alignment Text-generating clinical models require not only correctness but also semantic fidelity to critical patient facts.
+- Adapter-level merging combines domain knowledge within model parameters, whereas output-level ensembling aggregates responses across models.
+
+=== ABLATION (8 sentences, first 12) ===
+- The DeepSeek-R1-Distill-Qwen-1.5B model, a distilled variant, provides fast response times and low resource requirements without significant loss of accuracy, making it more flexible for real-world systems.
+- This operation produces a merged adapter that blends knowledge from both model variants.
+- Specifically, it combines responses from independently fine-tuned variants of DeepSeek-1.5B and Qwen2.5-Math-1.5B, both augmented with LoRA adapters.
+- This setup supports error analysis, ablation studies, and debugging throughout development.
+- To quantify the contribution of LoRA-based fine-tuning, we performed various ablation experiments by removing the LoRA layers from both models and comparing performance.
+- Model BLEU ROUGE-L BERTScore BioBERT 0.59 0.63 0.73 PubMedBERT 0.61 0.65 0.76 Our System 0.67 0.71 0.87 Quantitative performance As demonstrated in Table 7, the MediLore variant achieves a notable 5.2% improvement in BERTScore F1 over the baseline (0.793 → 0.834), attributed to the application of Low-Rank Adaptation (LoRA).
+- Furthermore, the MediOut ensemble variant leverages the complementary strengths of individual fine-tuned models, leading to an additional 4.2% gain in BioBERT-based F1 score (0.896 → 0.934).
+- Ablation studies As shown in Table 9, the rank-16 MediLore configuration offers a good balance between accuracy and efficiency, emerging as the most practical setup for clinical deployment.
+
+=== COST (53 sentences, first 12) ===
+- Existing large language models (LLMs) achieve strong performance but are often limited by high memory usage, latency, and inconsistent behavior in handling rare or complex clinical queries.
+- MediLore retained up to 91% of the ensembling accuracy while reducing inference cost to approximately 0.3% of the baseline, significantly lowering latency from 141 seconds to 190 ms.
+- However, the practical deployment of these models in healthcare settings still faces major challenges, primarily due to their computational demands, inference latency, and inconsistency in performance across rare and complex medical queries.
+- Furthermore, while ComLoRA introduced adapter selection to reduce latency, it did not address clinical semantic alignment, relying instead on performance heuristics.
+- Ensemble systems, though promising in accuracy, often incur prohibitive computational costs and overlook adaptability to deployment environments such as ICUs or edge devices.
+- Weighted LoRA (Low-Rank Adaptation) merging provides an efficient model compression approach by integrating multiple fine-tuned adapters into a single backbone, significantly reducing memory usage and inference time.
+- Output Ensembling achieves the highest semantic and BioBERT similarity scores (0.7235 and 0.9339, respectively), while LoRA adapter fusion achieves up to 91% of the ensembling accuracy at just 0.3% of the inference cost, reducing latency from 141 seconds to 190 milliseconds per query.
+- We provide a comparative analysis of adapter-level fusion and output-level ensembling, quantifying trade-offs between computational efficiency (latency and memory usage) and alignment-based performance metrics.
+- We evaluate the behavior of LoRA-based adapter merging under resource-constrained conditions, including quantized deployment settings, to assess performance retention under reduced computational budgets.
+- Modular router-based LoRA systems dynamically select subsets of adapters based on inferred task embeddings, reducing inference cost while maintaining accuracy in clinical multi-task deployment settings.
+- In radiology report summarization, lightweight tuning modules have matched full fine-tuning baselines at a fraction of the cost and GPU memory load (Wang et al., 2023).
+- In particular, the interaction between computational efficiency (e.g., latency and memory footprint) and semantic alignment performance remains insufficiently examined in a controlled experimental framework.

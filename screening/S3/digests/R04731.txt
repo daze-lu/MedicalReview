@@ -1,0 +1,142 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2603.24973v1 [cs.MA] 26 Mar 2026
+
+Belief-Driven Multi-Agent Collaboration via Approximate Perfect
+Bayesian Equilibrium for Social Simulation
+Weiwei Fang
+
+Lin Li∗
+
+Kaize Shi
+
+311137@whut.edu.cn
+Wuhan University of Technology
+Wuhan, China
+
+cathylilin@whut.edu.cn
+Wuhan University of Technology
+Wuhan, China
+
+Kaize.Shi@unisq.edu.au
+University of Southern Queensland
+Toowoomba, Australia
+
+Yu Yang
+
+Jianwei Zhang
+
+yangyy@eduhk.hk
+The Education University of Hong
+Kong
+Hong Kong, China
+
+zhang@iwate-u.ac.jp
+Iwate University
+Morioka, Japan
+
+Abstract
+High-fidelity social simulation is pivotal for addressing complex
+Web societal challenges, yet it demands agents capable of authentically replicating the dynamic spectrum of human interaction.
+Current LLM-based multi-agent frameworks, however, predominantly adhere to static interaction topologies, failing to capture
+the fluid oscillation between cooperative knowledge synthesis and
+competitive critical reasoning seen in real-world scenarios. This
+rigidity often leads to unrealistic “groupthink” or unproductive
+deadlocks, undermining the credibility of simulations for decision
+support. To bridge this gap, we propose BEACOF, a belief-driven
+adaptive collaboration framework inspired by Perfect Bayesian Equilibrium (PBE). By modeling social interaction as a dynamic game
+of incomplete information, BEACOF rigorously addresses the circular dependency between collaboration type selection and capability estimation. Agents iteratively refine probabilistic beliefs
+about peer capabilities and autonomously modulate their collaboration strategy, thereby ensuring sequentially rational decisions
+under uncertainty. Validated across adversarial (judicial), openended (social) and mixed (medical) scenarios, BEACOF prevents
+coordination failures and fosters robust convergence toward highquality solutions, demonstrating superior potential for reliable social simulation. Source codes and datasets are publicly released at:
+https://github.com/WUT-IDEA/BEACOF.
+
+CCS Concepts
+• Computing methodologies → Modeling and simulation;
+Multi-agent systems.
+
+Keywords
+Social Simulation, Multi-Agent Collaboration, Perfect Bayesian
+Equilibrium, Large Language Models
+∗ Corresponding author
+
+This work is licensed under a Creative Commons Attribution-NonCommercialNoDerivatives 4.0 International License.
+WWW ’26, Dubai, United Arab Emirates
+© 2026 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-2307-0/2026/04
+https://doi.org/10.1145/3774904.3792976
+
+ACM Reference Format:
+Weiwei Fang, Lin Li, Kaize Shi, Yu Yang, and Jianwei Zhang. 2026. BeliefDriven Multi-Agent Collaboration via Approximate Perfect Bayesian Equilibrium for Social Simulation. In Proceedings of the ACM Web Conference
+2026 (WWW ’26), April 13–17, 2026, Dubai, United Arab Emirates. ACM, New
+York, NY, USA, 12 pages. https://doi.org/10.1145/3774904.3792976
+
+1
+
+Introduction
+
+Simulating complex societal dynamics constitutes a fundamental challenge in the pursuit of “Web for Good,” analogous to recent advancements in agent-based user simulation for web ecosystems [13, 23, 45]. It enables researchers and policymakers to anticipate the impacts of interventions in critical domains ranging from
+judicial fairness [17] to public health consensus [36]. In this context, Large Language Model (LLM)-based multi-agent systems have
+emerged as a transformative paradigm for high-fidelity social simulation [25, 28, 54]. By populating digital environments with agents
+capable of human-like re
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | 2 Related Work | frameworks for agents to reason about hidden opponent types and | framework from static one-shot interactions. | Methodology | 5 Experiments | 5.1 Experimental Setup | Method | framework’s efficacy in generating reliable social simulations, we | method attains statistical parity with the specialized cooperative | Ablation Study | Conclusion | Dataset Details and Statistics | dataset, specifically sampling 200 questions from the MedQA-USMLE | Dataset | approach.
+
+=== BENCHMARK (10 sentences, first 12) ===
+- We sample 200 questions from the MedQA dataset [19], where agents act as medical experts with distinct viewpoints.
+- 5.2 Baselines and Evaluation Metrics We compare BEACOF against three static paradigms: CAMEL [21] (cooperation), MAD [24] (competition; utilizing AgentsCourt [15] for debate), and ReConcile [4] (consensus; MedQA only).
+- MAD collapses on MedQA (e.g., 31.17% accuracy with Gemma3), as forced disagreement hinders knowledge synthesis.
+- 5.6 Case Study To validate the framework in high-stakes social simulations, we analyze a representative MedQA trajectory in Figure 4.
+- Case Cause Dangerous Driving Theft Fraud Intentional Injury 28 15 12 10 Case Cause A.2 Count Traffic Casualty Smuggling Illegal Business/Gambling Others (e.g., Assault) Total 12 8 7 8 100 MedQA Dataset (Mixed) To evaluate professional consensus-building, we utilize the MedQA dataset, specifically sampling 200 questions from the MedQA-USMLE test set.
+- Table 5: Distribution of Correct Answer Keys in the MedQA Dataset.
+- Dataset Court Debate MedQA Persona Chat Scenario Type Source Samples Key Modality Avg.
+- We employ ReConcile exclusively for the MedQA scenario.
+- In implementation, domain-specific placeholders (e.g., [DOMAIN_CONTEXT]) are instantiated with dataset-specific content (e.g., legal statutes for Court Debate, clinical vignettes for MedQA, or persona profiles for Persona Chat) at runtime.
+- By utilizing these templates, the framework standardizes the interaction flow across the Court Debate, MedQA, and Persona Chat scenarios, with the only variation being the semantic content of the bracketed placeholders.
+
+=== BASELINE (11 sentences, first 12) ===
+- Results demonstrate our approach achieves optimal or near-optimal performance in individual scenarios and superior cross-scenario generalization compared to baselines.
+- Other works utilize chain-of-thought [51] for collective reasoning or multi-round voting [4] for consensus.
+- Multi-Agent Debate (MAD) [24] employs argumentation strategies where agents engage in adversarial discussions to surface weaknesses in proposed solutions, effectively addressing the degenerationof-thought problem often observed in single-agent reasoning.
+- 5.2 Baselines and Evaluation Metrics We compare BEACOF against three static paradigms: CAMEL [21] (cooperation), MAD [24] (competition; utilizing AgentsCourt [15] for debate), and ReConcile [4] (consensus; MedQA only).
+- While specialized baselines suffer significant degradation when task dynamics shift, our belief-driven approach consistently achieves top-tier performance across diverse settings, effectively mitigating the limitations of fixed collaboration types.
+- Our method consistently outperforms the adversarial baseline (MAD) in Legal Articles F1 across all backbones (e.g., 41.43% vs.
+- Crucially, on the largest backbone (Qwen3), we reduce the Contradiction rate by approximately 50% compared to baselines (Ours: 13.30% vs.
+- In contrast, BEACOF successfully adapts to cooperative requirements, outperforming the consensus-focused baseline ReConcile across most settings.
+- Ultimately, our method attains statistical parity with the specialized cooperative baseline CAMEL (e.g., 84.67% vs.
+- B Dialogue Length (Turns) Count Percentage (%) 11 – 20 21 – 30 31 – 40 > 40 22 49 18 11 22.0 49.0 18.0 11.0 Total 100 100.0 Baselines To assess the effectiveness of belief-driven adaptation, we compare BEACOF against three representative frameworks that embody distinct positions on the interaction spectrum.
+- This framework utilizes a role-playing inception prompting mechanism to facilitate task decomposition, serving as a strong baseline for scenarios requiring high coherence but often prone to sycophancy.
+
+=== ARCHITECTURE (121 sentences, first 12) ===
+- Current LLM-based multi-agent frameworks, however, predominantly adhere to static interaction topologies, failing to capture the fluid oscillation between cooperative knowledge synthesis and competitive critical reasoning seen in real-world scenarios.
+- To bridge this gap, we propose BEACOF, a belief-driven adaptive collaboration framework inspired by Perfect Bayesian Equilibrium (PBE).
+- By modeling social interaction as a dynamic game of incomplete information, BEACOF rigorously addresses the circular dependency between collaboration type selection and capability estimation.
+- Agents iteratively refine probabilistic beliefs about peer capabilities and autonomously modulate their collaboration strategy, thereby ensuring sequentially rational decisions under uncertainty.
+- CCS Concepts • Computing methodologies → Modeling and simulation; Multi-agent systems.
+- Keywords Social Simulation, Multi-Agent Collaboration, Perfect Bayesian Equilibrium, Large Language Models ∗ Corresponding author This work is licensed under a Creative Commons Attribution-NonCommercialNoDerivatives 4.0 International License.
+- BeliefDriven Multi-Agent Collaboration via Approximate Perfect Bayesian Equilibrium for Social Simulation.
+- It enables researchers and policymakers to anticipate the impacts of interventions in critical domains ranging from judicial fairness [17] to public health consensus [36].
+- In this context, Large Language Model (LLM)-based multi-agent systems have emerged as a transformative paradigm for high-fidelity social simulation [25, 28, 54].
+- However, the fidelity of such social simulations hinges critically on the nature of collaboration.
+- Specifically, we define this fidelity as the capacity to autonomously modulate collaboration modes, mirroring the fluid transitions between consensus and conflict inherent in realworld social dynamics.
+- Authentic societal interactions—whether in a courtroom debate, a medical consultation, or an open social dialogue—are rarely static; they fluctuate dynamically between cooperative knowledge synthesis and competitive critical reasoning.
+
+=== ABLATION (5 sentences, first 12) ===
+- By populating digital environments with agents capable of human-like reasoning and interaction, these systems offer a microcosm for studying collective behavior and problemsolving without the ethical risks of real-world experimentation [41].
+- Without theoretical guarantees, the belief update mechanism in Eq.
+- WWW ’26, April 13–17, 2026, Dubai, United Arab Emirates                          & R X U W  ' H E D W H  0 H G 4 $  3 H U V R Q D  & K D W Figure 3: Ablation study (Llama3.1-8B-Instruct): removing belief updates or fixing collaboration type degrades performance across scenarios.
+- 5.5 Ablation Study To disentangle the contributions of belief modeling and adaptive switching, we conduct ablation studies using Llama3.1-8B across all scenarios.
+- We compare the BEACOF against two variants: (i) w/o Belief, which discards peer capability updates to rely solely on immediate payoffs; and (ii) w/o Type, which enforces a fixed collaboration type throughout the interaction.
+
+=== COST (6 sentences, first 12) ===
+- Conditioned on these signals, the agent computes an approximate best response 𝑐𝑖∗ via Eq.
+- (2) Agent Strategic Action: A Participant Agent 𝑖, conditioned on its private profile and the Meta-Agent’s outputs, computes an approximate best response strategy 𝑐𝑖∗ and generates an interaction message 𝑚𝑖∗ .
+- To reduce computational cost while preserving solution quality, we employ an early stopping criterion based on belief stabilization.
+- We fix the generation length to 4096 tokens with temperature 𝑇 = 0 to ensure reproducibility.
+- Input Length” denotes the average token count of the initial context provided to the agents.
+- Unlike standard role-playing prompts that rely solely on persona descriptions, our template dynamically injects the game-theoretic signals computed by the PBE mechanism.
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- We construct a curated dataset of 100 criminal cases, comprising 80 cases from the AgentsCourt benchmark [15] and 20 supplementary cases from China Judgements Online1 .
+- We sample 200 questions from the MedQA dataset [19], where agents act as medical experts with distinct viewpoints.
+- Case Cause Dangerous Driving Theft Fraud Intentional Injury 28 15 12 10 Case Cause A.2 Count Traffic Casualty Smuggling Illegal Business/Gambling Others (e.g., Assault) Total 12 8 7 8 100 MedQA Dataset (Mixed) To evaluate professional consensus-building, we utilize the MedQA dataset, specifically sampling 200 questions from the MedQA-USMLE test set.

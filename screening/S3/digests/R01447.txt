@@ -1,0 +1,117 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Guideline-Grounded Evidence Accumulation for High-Stakes Agent Verification
+
+Yichi Zhang 1 2 * Nabeel Seedat 2 3 Yinpeng Dong 1 Peng Cui 1 Jun Zhu 1 Mihaela van der Schaar 2
+
+arXiv:2603.02798v1 [cs.AI] 3 Mar 2026
+
+Abstract
+As LLM-powered agents have been used for highstakes decision-making, such as clinical diagnosis,
+it becomes critical to develop reliable verification
+of their decisions to facilitate trustworthy deployment. Yet, existing verifiers usually underperform
+owing to a lack of domain knowledge and limited
+calibration. To address this, we establish GLEAN,
+an agent verification framework with GuideLinegrounded Evidence AccumulatioN that compiles
+expert-curated protocols into trajectory-informed,
+well-calibrated correctness signals. GLEAN evaluates the step-wise alignment with domain guidelines and aggregates multi-guideline ratings into
+surrogate features, which are accumulated along
+the trajectory and calibrated into correctness probabilities using Bayesian logistic regression. Moreover, the estimated uncertainty triggers active verification, which selectively collects additional evidence for uncertain cases via expanding guideline
+coverage and performing differential checks. We
+empirically validate GLEAN with agentic clinical
+diagnosis across three diseases from the MIMICIV dataset, surpassing the best baseline by 12% in
+AUROC and 50% in Brier score reduction, which
+confirms the effectiveness in both discrimination
+and calibration. In addition, the expert study with
+clinicians recognizes GLEAN’s utility in practice.
+
+Figure 1. Guideline-grounded verification in clinical diagnosis.
+For an agent clinician with access to different examinations (bottom), GLEAN verifies its diagnosis by assessing alignment with
+clinical guidelines (top) at each step. The example on a patient with
+acute diverticulitis illustrates how GLEAN accumulates guidelinegrounded evidence into calibrated correctness probabilities along
+the execution (middle). While initial history at the first step aligns
+well with criteria, physical examination contradicts guidelines on
+abdominal tenderness and fever, dropping confidence to 0.5. Then,
+laboratory results recover the confidence, and CT imaging at the
+last step further confirms the diagnosis with higher confidence.
+
+the correctness of decisions made by agents (Venktesh et al.,
+2025). In clinical diagnosis, for example, mistakes in agent
+decisions should be flagged before they are acted upon in patient care (Graber, 2013; Davenport & Kalakota, 2019). Yet,
+high-stakes domains usually present a fundamental asymmetry that generation is cheap, while verification is intrinsically
+harder, as accurate checking often requires domain expertise (Arora et al., 2025). This raises a central question: How
+can we compile domain knowledge into reliable verification
+signals with calibrated correctness probabilities, enabling
+risk control via abstention or escalation?
+
+1. Introduction
+Large Language Models (LLMs) are increasingly serving as
+autonomous agents (Yao et al., 2023; Park et al., 2023; Liu
+et al., 2024) in high-stakes domains such as healthcare (Tang
+et al., 2024; Fan et al., 2025). As they are entrusted in these
+open-ended, risk-sensitive tasks, erroneous answers could
+lead to severe consequences in the real world. Therefore, it
+becomes critical to establish reliable verification that judges
+*
+
+Work done when visiting the van der Schaar lab at the University of Cambridge. 1 Tsinghua University 2 University of Cambridg
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | methods in both discrimination and calibration, achieving | 2. Related Work | results support guideline-grounded signals as informative | dataset D with evidence St and label Z as a sample, we | 4. Experiments | results due to additional training, which are still inferior to | methods with model-based rating. We provide the detailed | Method | framework and justify the soundness of the design. Below, | 5. Conclusion | evaluations. The Lancet, 342(8883):1317–1322, 1993. | Methods in Natural Language Processing, pp. 26113– | approach guided by domain expertise. In Proceedings of
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Pubmedqa: A dataset for biomedical research question answering.
+
+=== BASELINE (19 sentences, first 12) ===
+- We empirically validate GLEAN with agentic clinical diagnosis across three diseases from the MIMICIV dataset, surpassing the best baseline by 12% in AUROC and 50% in Brier score reduction, which confirms the effectiveness in both discrimination and calibration.
+- Meanwhile, training-free alternatives, including model-based ratings like LLM-as-aJudge (Zheng et al., 2023) and sampling-based estimates such as self-consistency (Wang et al., 2023), are still inadequate.
+- Sampling-based signals from self-consistency (Wang et al., 2023; Manakul et al., 2023) and semantic entropy (Kuhn et al., 2023; Farquhar et al., 2024) reflect variability in sampled outputs, but can be overconfident under consistent mistakes (Hobelsberger et al., 2025; Tan et al., 2025).
+- We compare GLEAN against diverse baselines.
+- Sampling-based baselines include Self-Consistency (Wang et al., 2023) and Semantic Entropy (Farquhar et al., 2024), which derive confidence from agreement and distributional entropy over 16 sampled trajectories.
+- Experimental Setup We hereby introduce experimental setups, covering datasets, implementation details, evaluation metrics, and baselines.
+- In contrast, baselines that mainly rely on the verifier’s implicit knowledge (e.g., P (True), LLM-as-a-Judge, and Self-Verification) underperform, indicating that internal criteria alone are insufficient for reliable high-stakes diagnosis verification.
+- While baselines often yield smaller and more saturating improvements, GLEAN, especially with multi-guideline aggregation, consistently improves performance, effectively exploiting additional sampled candidates.
+- For Qwen3-30B, the accuracy increases steadily from 58.94% to 73.8% / 76.7% / 78.3%, while self-consistency only achieves 70.0%.
+- Starting from the baseline of P (True) derived from the model’s own token probability for the agent output, the trajectory context brings a modest improvement, suggesting that being process-informed helps verification to a limited extent.
+- Deductive verification of chain-of-thought reasoning.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ARCHITECTURE (30 sentences, first 12) ===
+- GLEAN evaluates the step-wise alignment with domain guidelines and aggregates multi-guideline ratings into surrogate features, which are accumulated along the trajectory and calibrated into correctness probabilities using Bayesian logistic regression.
+- Therefore, it becomes critical to establish reliable verification that judges * Work done when visiting the van der Schaar lab at the University of Cambridge.
+- This inherently encourages St to aggregate step-wise contributions to the accumulated evidence.
+- While aggregating multiple guidelines improves robustness to randomness and single-guideline bias, surrogate evidence can still be insufficient for difficult cases, especially when subtle errors are missed due to incomplete coverage or when the evidence is not sample-specific enough.
+- GLEAN (i) retrieves guidelines for the final diagnosis, (ii) aggregates step-wise scores for alignment with multiple guidelines, (iii) accumulates them into β-discounted evidence, which is (iv) calibrated to yield confidence and uncertainty.
+- Beyond single-guideline scoring, we use a set of retrieved guidelines and aggregate their step-wise ratings into robust statistics to reduce variance in grounded evidence.
+- To preclude the impact from the varying numbers of available guidelines, we aggregate the guideline ratings into a single step-level feature st = Φ({st,g }g∈Ĝ ) ∈ [0, 1]d , To address the insufficient information provided by the collected guidelines, we conduct guideline expansion.
+- The rectified scores are then used for subsequent aggregation and evidence accumulation.
+- We fix the number of guidelines used for aggregation to K = 1, 3, with aggregation Φ({st,g }) = [min, avg]g∈Ĝ st,g .
+- Building on the strong results with a single guideline, multiguideline aggregation (K = 3) further improves robustness, consistently increasing AUROC and reducing Risk@0.5 as well as Brier score, without significantly changing ECE.
+- For instance, on Qwen3-30B for Diverticulitis, aggregation boosts AUROC from 0.9147 to 0.9789 while reducing Risk@0.5 from 0.1790 to 0.0802, with Brier dropping from 0.1263 to 0.0647.
+- With a threshold of ϵu = 0.5, active verification further improves AUROC and reduces risk beyond passive aggregation, with AUROC reaching 0.9856 and Risk@0.5 dropping to 0.0494 for the former example, while it also helps with calibration in terms of the Brier Metrics.
+
+=== ABLATION (8 sentences, first 12) ===
+- Besides, we also include an uninformed variant, where the judge provides ratings based on its internal knowledge, i.e., g = ∅, to better examine the contribution of guidelines.
+- The ablation in Table 2 confirms that the improvements from active verification come from two complementary sources of evidence.
+- The upper panel in Table 3 presents a component-wise ablation of our framework with Qwen2.5-7B by progressively adding key ingredients.
+- Ablation on active verification strategies.
+- Ablations on component design and guideline quality.
+- We use the following prompt for guideline-grounded step-wise rating and minimal changes are made for ablations.
+- Table 4 presents an ablation on different aggregation functions for combining multi-guideline ratings.
+- We ablate the discount factor β (Table 5) and the rectification factor α (Table 6).
+
+=== COST (28 sentences, first 12) ===
+- LLM-powered Agents LLMs have been deployed as autonomous agents (Yao et al., 2023) for multi-step problem solving, spanning software engineering (Jimenez et al., 2024), web browsing (Nakano et al., 2021), and computer use (Sager et al., 2025).
+- Learned verifiers, such as outcome and process reward models (Lightman et al., 2024; Pandit et al., 2025; Thatikonda et al., 2025), can internalize expert preferences at scale, but require costly annotations and may not generalize under domain shift (Yang et al., 2024b).
+- Model-based rating, e.g., token probability (Kadavath et al., 2022) and generative score (Zheng et al., 2023), depends on the internal knowledge and is often biased or weakly calibrated (Gu et al., 2024; Tian et al., 2025).
+- Examples include executing tests for code agents (Huang et al., 2023), validating actions in computer-use trajectories (Lu et al., 2025), and enforcing security or accesscontrol policies as safety guardrails (Xiang et al., 2025; Chen et al., 2025b).
+- Guideline-Grounded Surrogate Evidence However, in open-ended agentic settings, et , computed with the likelihood of observations and actions, is generally intractable, since these variables can be high-dimensional and partially described.
+- Specifically, following a common practice (Kadavath et al., 2022; Fanconi & van der Schaar, 2025), we ask the judge whether the step following the history aligns with the provided guideline and extract the token probability over a discrete label set {YES, NO}, resulting in a scalar rating st,g = J (YES|τ1:t−1 , ot , at , g) .
+- Given the availability of guidelines and the verification budget, we can set the number of guidelines for rating with |Ĝ| = K.
+- We take P (TRUE) (Kadavath et al., 2022) that uses the token likelihood of correctness from the verifier, and LLM-as-aJudge (Zheng et al., 2023) with prompted generative scoring for model-based rating methods.
+- We also provide results with ϵu = 0.0, which suggests a performance upper bound when active verification is applied to all samples, indicating the potential with sufficient budget.
+- Starting from the baseline of P (True) derived from the model’s own token probability for the agent output, the trajectory context brings a modest improvement, suggesting that being process-informed helps verification to a limited extent.
+- We provide additional experiments in Appendix B.2 on certain designs in GLEAN, crossagent verification and computational costs, along with detailed results for Best-of-N selection.
+- Cascaded language models for cost-effective human–ai decision-making.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- Analysis of computational costs with N = 16 for generation budget, T for execution steps, K for guidelines to use.

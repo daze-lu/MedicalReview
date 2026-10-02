@@ -1,0 +1,117 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Towards Conversational AI for
+
+arXiv:2503.06074v1 [cs.CL] 8 Mar 2025
+
+Disease Management
+Anil Palepu∗,‡,1 , Valentin Liévin∗,‡,2 ,
+Wei-Hung Weng1 , Khaled Saab2 , David Stutz2 , Yong Cheng2 ,
+Kavita Kulkarni1 , S. Sara Mahdavi2 , Joëlle Barral2 , Dale R. Webster1 ,
+Katherine Chou1 , Avinatan Hassidim1 , Yossi Matias1 , James Manyika1 ,
+Ryutaro Tanno2 , Vivek Natarajan1 , Adam Rodman1 , Tao Tu2 ,
+Alan Karthikesalingam†,‡,1 and Mike Schaekermann†,‡,1
+1
+
+Google Research, 2 Google DeepMind
+
+While large language models (LLMs) have shown promise in diagnostic dialogue, their capabilities for
+effective management reasoning—including disease progression, therapeutic response, and safe medication
+prescription—remain under-explored. We advance the previously demonstrated diagnostic capabilities of
+the Articulate Medical Intelligence Explorer (AMIE) through a new LLM-based agentic system optimised
+for clinical management and dialogue, incorporating reasoning over the evolution of disease and multiple
+patient visit encounters, response to therapy, and professional competence in medication prescription. To
+ground its reasoning in authoritative clinical knowledge, AMIE leverages Gemini’s long-context capabilities,
+combining in-context retrieval with structured reasoning to align its output with relevant and up-to-date
+clinical practice guidelines and drug formularies. In a randomized, blinded virtual Objective Structured
+Clinical Examination (OSCE) study, AMIE was compared to 21 primary care physicians (PCPs) across
+100 multi-visit case scenarios designed to reflect UK NICE Guidance and BMJ Best Practice guidelines.
+AMIE was non-inferior to PCPs in management reasoning as assessed by specialist physicians and scored
+better in both preciseness of treatments and investigations, and in its alignment with and grounding of
+management plans in clinical guidelines. To benchmark medication reasoning, we developed RxQA, a
+multiple-choice question benchmark derived from two national drug formularies (US, UK) and validated by
+board-certified pharmacists. While AMIE and PCPs both benefited from the ability to access external
+drug information, AMIE outperformed PCPs on higher difficulty questions. While further research would
+be needed before real-world translation, AMIE’s strong performance across evaluations marks a significant
+step towards conversational AI as a tool in disease management.
+
+1 Introduction
+There has been rapid advancement in the promise demonstrated by large language models (LLMs) for clinical
+applications, with studies demonstrating not only the ability to render accurate differential diagnoses when
+given curated patient information, but also for LLM-based Artificial Intelligence (AI) systems to actively
+collect medical history through empathetic conversations in a natural style that builds trust and rapport[1–3].
+However, this task, often called diagnostic reasoning, is necessary but not sufficient for clinical care applications.
+Beyond taking a history, human physicians must select appropriate investigations for a patient, create an
+acceptable care plan that takes patient preferences and system constraints into account, and consider the
+progression of the disease and its treatment over time, including such decisions as “watchful waiting”, or
+interval follow up. This cognitive process, known as management reasoning, requires complex synthesis
+of relevant clinical guidelines, new and evolving evidence in medical literature, and local patient-s
+
+=== SECTION HEADINGS ===
+1 Introduction | Evaluation | Evaluation Axes for Disease Management | 3 Evaluation | 4 Results | 5 Related Work | 5.5 Evaluation of Dialogue for Disease Management | 6 Discussion | 7 Conclusion | Data Availability | methods, such as prescription medication (varenicline or bupropion). | abstract : str | result : str | Evaluation Procedure:
+
+=== BENCHMARK (6 sentences, first 12) ===
+- Due to their similarity to actual clinical encounters and reliability, OSCEs have become commonplace in physician licensing assessments across the world, including the USMLE in the United States and PACES in the UK [51].
+- 5.7 Reasoning, Test-Time Scaling and Knowledge Exploration Foundation models and reasoning techniques, particularly extensions of chain-of-thought, self-consistency and refinement [17, 63–65], have long been leveraged in challenging medical benchmarks [18, 23, 66, 67] like the MedQA-USMLE [68].
+- Data Availability Some of the datasets used in the development of AMIE are open-source (MedQA, MultiMedQA, MIMIC-III).
+- For this phase, we utilized (1) a separate set of single-visit dialogue examples similar to the ones used in the SFT stage, along with (2) the MedQA medical reasoning examples [14].
+- AMIE Gemini 1.5 Pro Gemini 1.5 Flash Gemini 1.5 Pro MedQA medical reasoning preference 191 A MedQA question and the corresponding answer, and a pair of answer explanations.
+- MedQA medical reasoning explanation preference 191 Given a MedQA question and the corresponding answer, the prompt asks the model to generate an explanation of the medical reasoning of the answer.
+
+=== BASELINE (19 sentences, first 12) ===
+- Each plan is generated by chaining long reasoning and plan construction within a single model call, enabled by structural constraints.
+- Chaining a predefined number of reasoning steps and final plan construction together within a single model call guarantees a valid plan structure and also ensures that the predicted leaf values, such as citations, match a predefined format or range of values.
+- Chaining multiple steps in a single model call also reduces latency as it requires encoding the documents only once.
+- We assess AMIE’s performance on RxQA by ingesting the OpenFDA and BNF drug formularies with the Mx Agent, and prompting the system with the question in a zero-shot manner.
+- As a baseline of human test-taking performance, we also asked a group of 3 primary care physicians in each jurisdiction to answer each question, first without the reference medication context and then with access to this context.
+- Real-world integration of an AI agent into patient chats show high levels of accuracy and safety, with improved patient satisfaction compared to the previous human baseline [49].
+- 5.7 Reasoning, Test-Time Scaling and Knowledge Exploration Foundation models and reasoning techniques, particularly extensions of chain-of-thought, self-consistency and refinement [17, 63–65], have long been leveraged in challenging medical benchmarks [18, 23, 66, 67] like the MedQA-USMLE [68].
+- We do not suggest that these examples of human performance indicate any measure of real-world competence, but rather intend for them to serve as an experimental control group, or baseline assessment to help contextualize comparisons of various AI systems in medication knowledge retrieval tasks.
+- Self-consistency improves chain of thought reasoning in language models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- Large Language Models are Zero-Shot Reasoners.
+- We compared classic chain-of-thought (unstructured reasoning component) against our best performing reasoning structure (analyze, then state high-level goals).
+
+=== ARCHITECTURE (14 sentences, first 12) ===
+- To reconcile the need for swift responses in synchronous conversation with the need for in-depth clinical reasoning, we employ a multi-agent system, inspired by the dual-process theory of cognition popularized by Kahneman in “Thinking, Fast and Slow” [8] and also discussed in the context of diagnosis in [9].
+- Secondly, it orchestrates the rest of the system, internally managing the memory and state of the interaction (Section 2.1.3) as well as pulling the latest plan from the specialized Mx Agent, described in detail in Section 2.2.
+- 5.3 Conversational AI and Goal-oriented Dialogue The current ability of LLMs to prospectively collect data is hotly debated; automated evaluations using AI agents show that the diagnostic accuracy of general purpose LLMs falls considerably when actively collecting information compared to being presented with vignettes or clinical documentation [46].
+- 5.6 Multi-Agent Systems and Action Planning Multi-agent systems can be separated into two groups: simulated environments in which autonomous AI agents interact [54–56], and cooperative multi-specialist systems [22, 57–59].
+- |16 6 Discussion In this study, we showed that AMIE performed consistently well across a variety of management reasoning challenges, conducting clinical conversations that spanned multiple visits per patient and producing management plans that were non-inferior to board-certified PCPs.
+- AMIE’s multi-agent system, as well as its ability to cite guidelines, appears to have had a significant impact: confabulation rates are not only comparable between PCPs and AMIE but also considerably lower than those reported in other studies [66, 85].
+- Acknowledgments This project was an extensive collaboration between many teams at Google Research and Google DeepMind.
+- For the selection of methods, we report validation performances aggregated over 20 evaluation scenarios and three random seeds.
+- Fourthly, management quality scales with context size up to a critical context size that differs depending on the choice of method.
+- Be critical (your pairs are not perfect): remove items that are not clinically coherent with your final plan.
+- |43 Multi-visit Dialogue Auto-Evaluation You are an expert medical trainer and meticulous critic.
+- • Normal Conditions: Inability to handle discussions about normal, healthy conditions.
+
+=== ABLATION (4 sentences, first 12) ===
+- As a baseline of human test-taking performance, we also asked a group of 3 primary care physicians in each jurisdiction to answer each question, first without the reference medication context and then with access to this context.
+- In contrast, the enhanced variant of AMIE proposed in this work generates plans with a level of granularity that directly supports clinical implementation, such as naming the precise antibiotic, its dose, the duration of treatment and administration route, and any monitoring or follow-up actions that are required.
+- Figure A.35 | Prompt: MCQ Validation - Answer Correctness A.15.4 MCQ Selection Gemini 1.5 Flash was asked to answer each generated question zero-shot, both with and without the medication context.
+- We identified the set of questions which the model answered correctly when it had the context, and incorrectly without the context.
+
+=== COST (20 sentences, first 12) ===
+- These model calls are low latency; the Dialogue Agent’s response can be output just a few seconds after a new patient message is received.
+- 2.2.1 Design Optimization Based on the expectation that management reasoning capabilities will improve with increasing test-time compute [17–22], the Mx Agent was designed to utilize the maximum computational power permissible under real-time user interaction constraints.
+- |6 2.2.3 Coarse Retrieval The corpus of clinical guidelines utilized in this study accounts for a total of 10.5 millions of tokens (across 627 documents), which exceeds Gemini’s two million context window.
+- We used auto-evaluation (Section A.2) to determine the optimal number of context tokens (256,000) to allocate for external knowledge resources.
+- Chaining multiple steps in a single model call also reduces latency as it requires encoding the documents only once.
+- Characters Tokens NICE Guidance (n=527) mean max total BMJ Best Practice (n=100) mean max total All (n=627) mean max total 62k 13k 138k 36k 74k 16k 168k 36k 33M 6M 205k 59k 13M 3M 205k 59k 46M 10M 3.1.2 Clinical Guidelines A key aspect of the study design was the incorporation of clinical guidelines.
+- In total, we computed preference rates for 51 unique combinations of MXEKF axis, scenario visit and rater perspective (3 visits × 10 MXEKF axes for specialist physicians + 3 visits × 7 MXEKF axes for patient actors).
+- Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context 2024.
+- Scaling llm test-time compute optimally can be more effective than scaling model parameters.
+- Human and computer-aided diagnosis of abdominal pain: further report with emphasis on performance of clinicians.
+- Computer programs to support clinical decision making.
+- Computer aided diagnosis of acute abdominal pain: a multicentre study.
+
+=== SAMPLE_SIZE (13 sentences, first 12) ===
+- Characters Tokens NICE Guidance (n=527) mean max total BMJ Best Practice (n=100) mean max total All (n=627) mean max total 62k 13k 138k 36k 74k 16k 168k 36k 33M 6M 205k 59k 13M 3M 205k 59k 46M 10M 3.1.2 Clinical Guidelines A key aspect of the study design was the incorporation of clinical guidelines.
+- The sample size is N=100 scenarios for all evaluation axes and visits, except ‘Sufficiently Precise’ (Investigations: N=92, N=82, N=72 for three visits; Treatments: N=72, N=83, N=79 for three visits).
+- In roughly half of cases, no clear preference could be determined between AMIE and PCPs, resulting in a median tie rate of 50% (95% CI, 41%-68%; N=51).
+- However, when a preference was expressed, AMIE, with a median win rate of 42% (95% CI, 29%-50%; N=51), was preferred significantly more often than PCPs who had a median win rate of only 8% (95% CI, 2%-14%; N=51).
+- 4.3 Medication Reasoning Accuracy We present medication reasoning accuracy on the RxQA benchmark separately for lower-difficulty (N=282) and higher-difficulty (N=318) questions in Figure 7.
+- N=100 DDx Comprehensiveness (4-point scale) ** N=100 Management Plan Appropriateness ** N=100 Management Free of Clinically Significant Error (Y/N) n.s.
+- N=100 Management Aligned With Guidelines (3-point scale) n.s.
+- N=100 Escalation Recommendation Appropriate (Y/N) n.s.
+- N=100 Sufficiently Precise (Y/N) * Aligned With Guidelines * ** *** N=100 *** N=96 *** N=88 *** N=99 *** N=99 Relationship Fostering *** N=1

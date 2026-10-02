@@ -1,0 +1,85 @@
+=== FIRST PAGES (title, authors, abstract) ===
+LENS: L EARNING E NSEMBLE C ONFIDENCE FROM
+N EURAL S TATES FOR M ULTI -LLM A NSWER I NTE GRATION
+
+arXiv:2507.23167v1 [cs.CL] 31 Jul 2025
+
+Jizhou Guo
+Zhiyuan College
+Shanghai Jiao Tong University
+sjtu18640985163@sjtu.edu.cn
+
+A BSTRACT
+Large Language Models (LLMs) have demonstrated impressive performance
+across various tasks, with different models excelling in distinct domains and specific abilities. Effectively combining the predictions of multiple LLMs is crucial
+for enhancing system robustness and performance. However, existing ensemble
+methods often rely on simple techniques like voting or logits ensembling, which
+overlook the varying confidence and reliability of models in different contexts.
+In this work, we propose LENS (Learning ENsemble confidence from Neural
+States), a novel approach that learns to estimate model confidence by analyzing
+internal representations. For each LLM, we train a lightweight linear confidence
+predictor that leverages layer-wise hidden states and normalized probabilities as
+inputs. This allows for more nuanced weighting of model predictions based on
+their context-dependent reliability. Our method does not require modifying the
+model parameters and requires negligible additional computation. Experimental
+results on multiple-choice and boolean question-answering tasks demonstrate that
+LENS outperforms traditional ensemble methods by a substantial margin. Our
+findings suggest that internal representations provide valuable signals for determining model confidence and can be effectively leveraged for ensemble learning.
+
+1
+
+I NTRODUCTION
+
+Large Language Models (LLMs) have revolutionized the field of Natural Language Processing
+(NLP), demonstrating exceptional performance across a wide range of tasks, from text generation
+to question answering. These models, including Gemini Team et al. (2023) and GPT-4 Achiam
+et al. (2023) , have shown remarkable flexibility and adaptability, excelling in tasks with little to
+no task-specific tuning. However, the deployment of a single LLM in real-world scenarios is often insufficient to meet the varying demands of complex tasks. Different models exhibit different
+strengths depending on their training data, architecture, and fine-tuning, resulting in varying degrees
+of accuracy and reliability in different contexts.
+To enhance the performance and robustness of LLMs, ensemble methods, which combine predictions from multiple models, have become an increasingly popular approach. Simple techniques such
+as majority voting Chen et al. (2024) or logits ensembling are commonly used to aggregate predictions. These methods, however, are limited in that they fail to account for the varying levels of
+confidence and expertise exhibited by different models across diverse contexts. This is particularly
+problematic when models may perform well in certain domains but poorly in others, or when they
+produce predictions with differing levels of certainty.
+In this paper, we propose a novel ensemble method, LENS (Learning ENsemble confidence from
+Neural States), which addresses these challenges by learning model confidence based on internal representations rather than relying solely on final predictions. Specifically, we introduce a
+lightweight linear confidence predictor that analyzes the hidden states of each model at various
+layers and combines them with the normalized probabilities to estimate a model’s confidence in its
+1
+
+prediction. This enables more informed weighting of model predictions, w
+
+=== SECTION HEADINGS ===
+DATASETS | Method
+
+=== BASELINE (16 sentences, first 12) ===
+- Simple techniques such as majority voting Chen et al.
+- While traditional ensemble methods often rely on majority voting or probability averaging, they may fail to capture the nuanced reliability patterns of individual LLMs.
+- This section details our experimental setup and presents comparative results against strong baseline methods.
+- 4.3 BASELINE M ETHODS We compare our approach against two strong baseline ensemble methods: 4 Method CoinFlip BoolQ PrOntoQA ProofWriter SWAG MathQA Majority Vote Probability Max Max Confidence 58.0 58.0 58.8 78.2 80.9 84.1 46.7 45.3 47.6 75.3 68.7 75.2 56.0 57.3 58.8 24.7 22.7 25.2 Table 1: Performance comparison of different ensemble methods across datasets (accuracy in %).
+- Majority Vote This method makes decisions based on the most common prediction among all models, representing a simple yet robust ensemble approach.
+- Probability Max This baseline selects the prediction from the model with the highest raw probability output for its chosen class, without considering the model’s overall reliability patterns.
+- This setup ensures a fair comparison between our proposed ensemble method and the baseline approaches while maintaining computational efficiency.
+- Our proposed Max Confidence method consistently outperforms or matches the baseline approaches across most datasets.
+- Our experimental results demonstrate that our proposed max confidence method consistently outperforms baseline approaches, achieving strong performance on most tasks.
+- • Efficiency: By leveraging only the direct answer format in few-shot learning, we maintain computational efficiency while achieving strong performance.
+- Future work could explore several promising directions: • Cross-task Transferability: Investigating whether confidence patterns learned from one dataset can transfer effectively to other datasets or tasks, potentially enabling zero-shot ensemble learning • Multi-Agent Systems: Extending our method to modern multi-LLM systems Han et al.
+- The integration of advanced prompting techniques like chain-of-thought Wei et al.
+
+=== ARCHITECTURE (5 sentences, first 12) ===
+- (2024) or logits ensembling are commonly used to aggregate predictions.
+- Future work could explore several promising directions: • Cross-task Transferability: Investigating whether confidence patterns learned from one dataset can transfer effectively to other datasets or tasks, potentially enabling zero-shot ensemble learning • Multi-Agent Systems: Extending our method to modern multi-LLM systems Han et al.
+- (2022), as well as alternative confidence aggregation strategies beyond maximum-based selection, could further enhance the system’s capabilities.
+- The implications of this work extend beyond simple ensemble methods, potentially contributing to the broader fields of multi-agent systems and model interpretability research.
+- Llm multi-agent systems: Challenges and open problems.
+
+=== ABLATION (1 sentences, first 12) ===
+- For future research aiming to extend this work, several technical enhancements could be explored: (1) designing more sophisticated confidence predictor architectures beyond linear layers, (2) investigating alternative methods for integrating internal representations, and (3) conducting comprehensive ablation studies to analyze layer-wise contributions.
+
+=== COST (2 sentences, first 12) ===
+- Specifically, for the last token’s hidden state at each layer l, we apply: hli = LayerNorm(Hil )Wlm (1) where Hil is the hidden state at layer l, and Wlm is the model’s language modeling head.
+- We then compute normalized probabilities over the possible choices: pli = softmax(hli ) (2) This process yields a feature vector fi that concatenates probabilities across all layers: fi = [p1i ; p2i ; ...; pL i ] (3) where L is the number of layers in model Mi .
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- These instances are then randomly split into equal-sized training and test sets (250 instances each).

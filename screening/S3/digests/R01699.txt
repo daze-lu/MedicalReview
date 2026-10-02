@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud
+LLM Inference
+
+Jiangwen Dong 1 Jiayu Li 1 Tianhang Zheng 2 Wanyu Lin
+
+arXiv:2512.22137v5 [cs.DC] 10 Aug 2026
+
+Abstract
+
+1
+
+decision-making, and problem solving (Guo et al., 2025;
+Lin et al., 2025; Xiong et al., 2024; Yu et al., 2025). Yet,
+these gains come with substantial practical costs: high inference latency, large memory footprints, and non-trivial API
+expenses when served from the cloud (Yuan et al., 2025;
+Jiang et al., 2025). Such costs are particularly prohibitive
+for latency-sensitive and resource-constrained edge devices,
+where the goal is to achieve acceptable accuracy under strict
+latency and cost budgets, rather than maximizing accuracy
+in isolation (Ye et al., 2025; Tian et al., 2025).
+
+Edge-cloud collaborative inference is crucial for
+LLM-powered edge devices, as on-device models
+often lack the required reasoning capability, while
+cloud-only inference can be costly and slow under
+strict latency and token/API budgets. However,
+existing edge-cloud collaboration methods typically route input tasks based on their estimated
+difficulty. These static, coarse heuristics overlook
+subtask dependencies, missing opportunities for
+parallel execution and budget-adaptive routing.
+To this end, we propose HybridFlow, a resourceadaptive edge-cloud inference framework that enables parallel execution of interdependent subtasks. Specifically, we build a dependency-aware
+DAG for each input task, facilitating concurrent
+execution of subtasks once their dependencies
+are resolved, thereby reducing end-to-end latency.
+Additionally, we propose a dynamic benefit–cost
+utility model, optimizing the trade-off between
+accuracy, token/API cost, and latency in realtime. This dynamic routing minimizes unnecessary cloud usage while preserving reasoning
+quality. Across GPQA, MMLU-Pro, AIME24,
+and LiveBench-Reasoning, HybridFlow improves
+the cost-accuracy trade-off, reducing latency and
+cloud API usage while maintaining competitive
+accuracy. Code: https://github.com/
+WanyuGroup/ICML2026_HybridFlow
+
+A natural alternative is to deploy small models (SMs) ondevice, benefiting from lightweight designs such as quantization and distillation (Wang et al., 2025a; Qu et al., 2025).
+However, SM-only solutions often struggle on tasks that
+demand deep reasoning or broad knowledge due to limited
+model capacity. On the other hand, cloud-only LLM inference often conflicts with practical deployment constraints,
+particularly API cost budgets; end-to-end latency can also
+become prohibitive under unfavorable network or service
+conditions. This tension motivates edge-cloud collaboration, where an on-device SM collaborates with a cloud LLM
+to balance accuracy, latency, and cost (Yuan et al., 2025;
+Akhauri et al., 2025).
+Despite its promise, existing edge-cloud collaboration methods typically make coarse-grained decisions—e.g., routing
+at the query level or at a fixed reasoning-step granularity—
+based mainly on predicted task difficulty (Ding et al., 2024;
+Shao et al., 2025; Chen et al., 2024a). Two limitations
+follow. First, coarse routing may miss opportunities for
+fine-grained parallelism: many complex queries naturally
+decompose into interdependent parts, where unlocked parts
+could be executed concurrently, but coarse allocation forces
+largely sequential execution. Second, practical deployments
+face time-varying budgets and conditions (e.g., fluctuating
+network latency, dynamic API budgets, and varying edge
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | 4. Experiments | Datasets and Metrics. We evaluate HybridFlow on | Method | framework for orchestrating efficient edge-cloud LLM. | 5. Conclusion | method for complex reasoning. In Proceedings of the 31st | evaluation. | evaluation is limited.
+
+=== BENCHMARK (9 sentences, first 12) ===
+- Across GPQA, MMLU-Pro, AIME24, and LiveBench-Reasoning, HybridFlow improves the cost-accuracy trade-off, reducing latency and cloud API usage while maintaining competitive accuracy.
+- We evaluate HybridFlow on four challenging benchmarks (GPQA, AIME24, LiveBench-Reasoning, and MMLU-Pro), showing improved latency-cost 2 HybridFlow: Resource-Adaptive Subtask Routing for Efficient Edge-Cloud LLM Inference Plans 1 2 3 4 5 task1 task3 task2 task4 task Dependency Overwhelmed!
+- Results AIME24; MMLU-Pro (Wang et al., 2024), and LiveBenchReasoning (White et al., 2025).
+- On GPQA and MMLU-Pro, HybridFlow achieves 53.33% and 72.54%, respectively, narrowing the accuracy gap with all-cloud CoT to 4–7% while using less than half the API cost.
+- The latency reduction stems from parallel execution of independent subtasks: on MMLU-Pro, where the planner exposes the most parallelism, HybridFlow completes inference in 11.85 s compared with DoT’s 11.00 s and HybridLLM’s 14.90 s, despite using comparable or fewer cloud resources.
+- Method Model Metric GPQA MMLU-Pro AIME24 LiveBench-Reasoning Avg.
+- On comprehensive evaluations including GPQA, MMLU-Pro, AIME24, and LiveBench-Reasoning, HybridFlow effectively outperforms sequential and coarse-grained baselines, demonstrating significant reductions in both end-to-end latency and overall token consumption.
+- MMLU-Pro: A more robust and challenging multi-task language understanding benchmark.
+- To train the proposed resource-aware router, we construct an offline profiling dataset from 2,000 sampled queries drawn from two benchmarks: MMLU-Pro (different from the main test samples) and Math500 (covering general knowledge reasoning, targeting structured, multi-step reasoning).
+
+=== BASELINE (23 sentences, first 12) ===
+- trade-offs while maintaining competitive accuracy against strong structured reasoning baselines.
+- CoT prompting (Wei et al., 2022) enhances reasoning accuracy but often increases API and latency costs due to long intermediate chains.
+- task4 task5 Message Passing task1 Easy Task Task task2 PASTA task3 task5 task2 SoT task1 task3 Single Model task4 task5 CoT task1 task2 task3 task4 task5 DoT task1 task2 task3 task4 task5 HybridFlow (Ours) task2 SLM LLM So slow!
+- 2, existing frameworks typically sit at two extremes: approaches such as SoT (Ning et al., 2024) and PASTA (Jin et al., 2025) aggressively parallelize steps with limited regard for dependencies, while CoT (Wei et al., 2022) and DoT (Shao et al., 2025) enforce strictly sequential execution, preserving correctness but incurring high latency.
+- These exemplars are used as few-shot demonstrations for the planner.
+- Accuracy (%, mean ± std) of HybridFlow and baseline methods across four benchmarks.
+- Direct Prompt results (shaded) are reference single-model baselines and are excluded from ranking.
+- Across all benchmarks, methods that explicitly decompose tasks into structured intermediate steps show clear advantages over direct prompting.
+- As shown in Table 1, CoT with GPT-4.1 attains the highest overall accuracy among non-Prompt methods (58.99%), confirming the strong benefits of stepwise reasoning.
+- HybridFlow closely follows with an average accuracy of 55.34%, outperforming SoT and PASTA variants while remaining competitive with the strongest single-model reasoning approach.
+- On GPQA and MMLU-Pro, HybridFlow achieves 53.33% and 72.54%, respectively, narrowing the accuracy gap with all-cloud CoT to 4–7% while using less than half the API cost.
+- We compare HybridFlow with representative task decomposition methods from single-model and edgecloud collaborative paradigms, as well as a direct prompting baseline.
+
+=== ARCHITECTURE (33 sentences, first 12) ===
+- Edge-cloud collaborative inference is crucial for LLM-powered edge devices, as on-device models often lack the required reasoning capability, while cloud-only inference can be costly and slow under strict latency and token/API budgets.
+- However, existing edge-cloud collaboration methods typically route input tasks based on their estimated difficulty.
+- This tension motivates edge-cloud collaboration, where an on-device SM collaborates with a cloud LLM to balance accuracy, latency, and cost (Yuan et al., 2025; Akhauri et al., 2025).
+- Despite its promise, existing edge-cloud collaboration methods typically make coarse-grained decisions—e.g., routing at the query level or at a fixed reasoning-step granularity— based mainly on predicted task difficulty (Ding et al., 2024; Shao et al., 2025; Chen et al., 2024a).
+- (II) Subtask Allocation: The router encodes each subtask with semantic and resource features, predicts its utility score considering quality, latency, and API cost, and adaptively allocates it to either the edge SLM or the cloud LLM for efficient collaboration.
+- cloud inference framework that performs subtask-level, dependency-aware collaboration.
+- Edge-cloud collaboration often involves routing mechanisms where simpler models handle easier tasks and offload more complex ones to stronger models, or where tasks are decomposed and distributed across multiple models (Wang et al., 2025b; Siyan et al., 2025; Ding et al., 2024; Shao et al., 2025).
+- Preliminaries We consider an edge-cloud inference setting in which a small edge model Medge collaborates with a large cloud model Mcloud to solve a query Q.
+- HybridFlow Framework HybridFlow enables efficient edge-cloud collaborative inference by combining dependency-aware task planning with cost-aware routing.
+- end while Stage 3: Final Aggregation Combine all sub-results in topological order to form R.
+- HybridFlow achieves competitive accuracy while operating under edge-cloud collaboration constraints.
+- This demonstrates that HybridFlow’s planner produces decomposition structures not only logically aligned with the tasks but also highly executable by collaborating edge and cloud models.
+
+=== ABLATION (2 sentences, first 12) ===
+- HybridFlow closely follows with an average accuracy of 55.34%, outperforming SoT and PASTA variants while remaining competitive with the strongest single-model reasoning approach.
+- Ablation Study In this section, we conduct a series of ablation studies to validate the effectiveness of our adaptive allocation mechanism.
+
+=== COST (131 sentences, first 12) ===
+- Yet, these gains come with substantial practical costs: high inference latency, large memory footprints, and non-trivial API expenses when served from the cloud (Yuan et al., 2025; Jiang et al., 2025).
+- Such costs are particularly prohibitive for latency-sensitive and resource-constrained edge devices, where the goal is to achieve acceptable accuracy under strict latency and cost budgets, rather than maximizing accuracy in isolation (Ye et al., 2025; Tian et al., 2025).
+- Edge-cloud collaborative inference is crucial for LLM-powered edge devices, as on-device models often lack the required reasoning capability, while cloud-only inference can be costly and slow under strict latency and token/API budgets.
+- These static, coarse heuristics overlook subtask dependencies, missing opportunities for parallel execution and budget-adaptive routing.
+- Specifically, we build a dependency-aware DAG for each input task, facilitating concurrent execution of subtasks once their dependencies are resolved, thereby reducing end-to-end latency.
+- Additionally, we propose a dynamic benefit–cost utility model, optimizing the trade-off between accuracy, token/API cost, and latency in realtime.
+- Across GPQA, MMLU-Pro, AIME24, and LiveBench-Reasoning, HybridFlow improves the cost-accuracy trade-off, reducing latency and cloud API usage while maintaining competitive accuracy.
+- On the other hand, cloud-only LLM inference often conflicts with practical deployment constraints, particularly API cost budgets; end-to-end latency can also become prohibitive under unfavorable network or service conditions.
+- This tension motivates edge-cloud collaboration, where an on-device SM collaborates with a cloud LLM to balance accuracy, latency, and cost (Yuan et al., 2025; Akhauri et al., 2025).
+- Second, practical deployments face time-varying budgets and conditions (e.g., fluctuating network latency, dynamic API budgets, and varying edge load), while prior approaches often use static heuristics or fixed thresholds that do not adapt online.
+- These gaps raise the following question: How can we design an edge-cloud framework that performs adaptive, budget-aware scheduling and routing at a fine granularity, enabling fast and API-efficient inference on complex reasoning tasks?
+- (II) Subtask Allocation: The router encodes each subtask with semantic and resource features, predicts its utility score considering quality, latency, and API cost, and adaptively allocates it to either the edge SLM or the cloud LLM for efficient collaboration.

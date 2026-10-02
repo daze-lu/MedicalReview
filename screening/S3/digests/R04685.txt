@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Shared Prefixes, Better Credit: Adaptive Routing for Multi-Agent Reasoning
+Yiqing Liu, Zihao Wang, Hantao Yao, Wu Liu, Yongdong Zhang
+University of Science and Technology of China
+
+arXiv:2608.02291v1 [cs.AI] 3 Aug 2026
+
+Abstract
+Multi-agent reasoning (MAR) improves reasoning reliability
+through iterative solution exchange and refinement. Existing
+adaptive MAR methods typically learn routing decisions from
+query-level labels or trajectory-level returns, but such coarse
+supervision cannot accurately estimate the state-conditioned
+utility of individual operators in multi-step collaboration. We
+propose TreeCredit, a shared-prefix credit assignment framework for efficient adaptive MAR. Its core insight is to estimate
+operator utility through state-matched downstream comparisons, rather than directly attributing trajectory-level outcomes
+to preceding decisions. TreeCredit constructs shared-prefix
+collaboration trees by expanding candidate operators from
+the same intermediate state and assigns each state–operator
+pair a correctness-prioritized suffix credit based on the terminal correctness and cumulative additional cost of its complete
+continuation. These structured credits are converted into statelocal operator preferences to train a lightweight pairwise state
+router, which dynamically selects the next admissible operator
+during inference. Experiments on six reasoning benchmarks
+show that TreeCredit modestly improves accuracy while substantially reducing inference cost, achieving a better accuracy–
+cost trade-off than representative MAR methods.
+
+Introduction
+Large language model based multi-agent reasoning (MAR)
+enables multiple agents to exchange complementary analyses, refine intermediate solutions, and aggregate diverse
+opinions for complex reasoning tasks (Qian et al. 2024; Hong
+et al. 2024; Chen et al. 2024). By combining diverse reasoning capabilities with structured interaction, MAR systems
+improve robustness and solution quality over isolated inference. However, these gains often require additional model
+calls, message exchanges, and agent coordination, resulting in substantial inference overhead that increases with the
+scale and structural complexity of collaboration. Improving
+reasoning quality while controlling collaboration cost has
+therefore become a central objective for efficient multi-agent
+reasoning.
+To address these limitations, recent studies have shifted
+from predefined collaboration workflows toward adaptive
+routing and orchestration. MasRouter (Yue et al. 2025) and
+DAAO (Su et al. 2026) dynamically configure collaboration modes, agent roles, model assignments, and workflow
+depth based on query characteristics or estimated difficulty.
+
+Figure 1: Motivation for state-matched operator credit. (a)
+The same operator yields different outcomes across states.
+(b) Different operators at the same state produce different
+correctness and costs.
+
+MaAS (Zhang et al. 2025a) and BAMAS (Yang et al. 2026a)
+further construct query-dependent agentic architectures under performance and budget constraints. Graph-based approaches adapt communication structures by learning interaction topologies, sparsifying edges, or controlling agent
+participation and information visibility (Zhuge et al. 2024;
+Zhang et al. 2025b; Yang et al. 2026b; Wang et al. 2026a).
+More recently, sequential routing methods revise collaboration through state-conditioned policies that determine
+whether to continue debate, invoke additional models, or
+modify communication p
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | Methods | Experiments | Experimental Setup | Datasets: We evaluate TreeCredit on six benchmarks: | Dataset | Datasets are ordered by the × → ✓ rate in descending order. | datasets, TreeCredit corrects 1.44%–8.08% of all queries that | Ablation Study | Conclusion | framework that derives correctness-prioritized, state-local
+
+=== BENCHMARK (5 sentences, first 12) ===
+- 2023) 86.50 86.70 88.81 61.62 60.61 61.11 96.13 95.52 96.89 88.55 86.00 92.00 85.39 88.14 85.62 74.75 75.83 79.33 82.16 82.13 83.96 984 3,284 3,466 GPT+DS MMLU GPQA-D GSM8K MATH-500 MedQA LogiQA2.0 Avg.
+- Experiments Experimental Setup Datasets: We evaluate TreeCredit on six benchmarks: MMLU (Hendrycks et al.
+- 2021b) for mathematical reasoning, MedQA (Jin et al.
+- Among learned routing approaches, DAAO and AnyMAC Dataset GPQA-D LogiQA2.0 MedQA MMLU MATH-500 GSM8K × → ✓ (%) ✓ → × (%) ✓ → ✓ (%) × → × (%) 8.08 6.11 5.03 4.38 3.60 1.44 1.01 1.46 2.36 1.18 1.00 0.30 61.11 74.05 86.41 85.50 89.20 95.07 29.80 18.38 6.21 8.94 6.20 3.18 Table 2: Correctness transitions from the initial reference prediction to the final TreeCredit prediction over all queries.
+- Figure 4 shows that TreeCredit terminates most queries via initial accept at round 0, including 97.27% of GSM8K, 93.21% of MMLU, 88.22% of MedQA, and 88.20% of MATH-500 instances.
+
+=== BASELINE (12 sentences, first 12) ===
+- Models Accuracy (%) Methods Overall GPT CoT (Wei et al.
+- 2023) 87.04 87.11 87.92 64.65 67.68 68.18 95.60 94.47 95.83 87.17 88.60 91.00 90.02 90.97 90.57 76.08 76.40 76.59 83.43 84.21 85.02 738 3,501 3,529 DS CoT (Wei et al.
+- Single-agent baselines evaluate each model independently, whereas all collaboration and routing methods use the same pair.
+- For single-agent reasoning, we include Chainof-Thought (CoT) (Wei et al.
+- 2023), and five-sample Self-Consistency (Wang et al.
+- Main Results We compare TreeCredit with representative single-agent, multi-agent, and learned routing methods across six reasoning benchmarks, with the main results summarized in Table 1.
+- Among single-agent baselines, Chain-of-Thought requires the fewest tokens but achieves relatively lower accuracy.
+- On GPT-4.1-mini, Self-Consistency increases the average accuracy from 83.43% to 85.02%, at the cost of raising token consumption from 738 to 3,529.
+- These results suggest that state-adaptive collaboration provides a more favorable accuracy-cost trade-off than repeatedly sampling independent solutions from a single agent.
+- It strictly dominates Multi-Agent Debate, HCP-MAD, DAAO, AnyMAC, and Self-Consistency, which are both less accurate and more costly.
+- Chain-of-Thought and BAMAS use fewer tokens but incur substantial accuracy losses; for example, BAMAS saves 976 tokens but trails TreeCredit by 2.96 percentage points.
+- SelfConsistency Improves Chain of Thought Reasoning in Language Models.
+
+=== ARCHITECTURE (87 sentences, first 12) ===
+- Shared Prefixes, Better Credit: Adaptive Routing for Multi-Agent Reasoning Yiqing Liu, Zihao Wang, Hantao Yao, Wu Liu, Yongdong Zhang University of Science and Technology of China arXiv:2608.02291v1 [cs.AI] 3 Aug 2026 Abstract Multi-agent reasoning (MAR) improves reasoning reliability through iterative solution exchange and refinement.
+- Existing adaptive MAR methods typically learn routing decisions from query-level labels or trajectory-level returns, but such coarse supervision cannot accurately estimate the state-conditioned utility of individual operators in multi-step collaboration.
+- TreeCredit constructs shared-prefix collaboration trees by expanding candidate operators from the same intermediate state and assigns each state–operator pair a correctness-prioritized suffix credit based on the terminal correctness and cumulative additional cost of its complete continuation.
+- Introduction Large language model based multi-agent reasoning (MAR) enables multiple agents to exchange complementary analyses, refine intermediate solutions, and aggregate diverse opinions for complex reasoning tasks (Qian et al.
+- However, these gains often require additional model calls, message exchanges, and agent coordination, resulting in substantial inference overhead that increases with the scale and structural complexity of collaboration.
+- Improving reasoning quality while controlling collaboration cost has therefore become a central objective for efficient multi-agent reasoning.
+- To address these limitations, recent studies have shifted from predefined collaboration workflows toward adaptive routing and orchestration.
+- 2026) dynamically configure collaboration modes, agent roles, model assignments, and workflow depth based on query characteristics or estimated difficulty.
+- More recently, sequential routing methods revise collaboration through state-conditioned policies that determine whether to continue debate, invoke additional models, or modify communication patterns (Fan, Yoon, and Ji 2026; Zhang, Feng, and You 2025; Lu et al.
+- Collectively, these methods demonstrate the potential of adaptive orchestration to improve the trade-off between reasoning accuracy and inference cost.
+- Therefore, how to estimate the state-conditioned utility of intermediate operators is a critical aspect for learning efficient and reliable multi-agent routing policies.
+- As illustrated in Figure 1, applying different operators to the same intermediate state can lead to substantially different downstream correctness and inference costs, indicating that the preferred operator depends on the reached collaboration state.
+
+=== ABLATION (6 sentences, first 12) ===
+- Ablation Study We separate the ablation study into supervision and design analyses because they examine complementary aspects of TreeCredit.
+- TreeCredit 69.19 4,107 80.15 1,812 w/o Correctness-Prioritized Credit 64.95 4,573 78.63 2,049 w/o State-Conditioned Routing 68.04 5,368 79.07 2,166 Table 3: Ablation of TreeCredit design components.
+- Figure 5: Supervision ablations relative to TreeCredit on GPQA-D and LogiQA2.0.
+- This variant assigns positive or negative labels to all actions according to the final trajectory outcome, without comparing operators from the same state.
+- Without the correctness-first ordering, lower-cost actions may be preferred even when they reduce the likelihood of reaching a correct answer.
+- Because this variant cannot adapt to evolving agreement, confidence, and interaction history, it often continues reasoning in states that could already be terminated.
+
+=== COST (62 sentences, first 12) ===
+- TreeCredit constructs shared-prefix collaboration trees by expanding candidate operators from the same intermediate state and assigns each state–operator pair a correctness-prioritized suffix credit based on the terminal correctness and cumulative additional cost of its complete continuation.
+- Experiments on six reasoning benchmarks show that TreeCredit modestly improves accuracy while substantially reducing inference cost, achieving a better accuracy– cost trade-off than representative MAR methods.
+- Improving reasoning quality while controlling collaboration cost has therefore become a central objective for efficient multi-agent reasoning.
+- (b) Different operators at the same state produce different correctness and costs.
+- 2026a) further construct query-dependent agentic architectures under performance and budget constraints.
+- Collectively, these methods demonstrate the potential of adaptive orchestration to improve the trade-off between reasoning accuracy and inference cost.
+- As illustrated in Figure 1, applying different operators to the same intermediate state can lead to substantially different downstream correctness and inference costs, indicating that the preferred operator depends on the reached collaboration state.
+- Each operator is assessed by the final correctness and additional inference cost of the complete continuation it induces.
+- The shared prefix controls variation caused by preceding execution histories, while the complete suffix preserves the delayed accuracy–cost consequences of the current choice, as shown in Figure 1(b).
+- Correctness-Prioritized Suffix Credit then assigns each state–operator pair a structured credit based on the terminal correctness and cumulative additional cost of the best complete suffix represented in the sampled tree.
+- StateLocal Preference Extraction converts the resulting credits into pairwise operator preferences, prioritizing correct continuations and using lower cost to distinguish alternatives with equal correctness.
+- • Experiments across multiple complex reasoning benchmarks demonstrate that TreeCredit effectively reduces inference cost while improving task accuracy.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- Figure 4 shows that TreeCredit terminates most queries via initial accept at round 0, including 97.27% of GSM8K, 93.21% of MMLU, 88.22% of MedQA, and 88.20% of MATH-500 instances.

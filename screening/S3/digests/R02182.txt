@@ -1,0 +1,111 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MDAgents: An Adaptive Collaboration of LLMs for
+                                                        Medical Decision-Making
+
+
+                                                     Yubin Kim1 Chanwoo Park1 Hyewon Jeong1♮ Yik Siu Chan1
+                                                              Xuhai Xu1 Daniel McDuff2 Hyeonhoon Lee3
+                                                         Marzyeh Ghassemi1 Cynthia Breazeal1 Hae Won Park1
+                                                                  1
+
+
+
+
+arXiv:2404.15155v3 [cs.CL] 30 Oct 2024
+                                                                    Massachusetts Institute of Technology
+                                                                              2
+                                                                                Google Research
+                                                                     3
+                                                                       Seoul National University Hospital
+                                             {ybkim95,cpark97,hyewonj,yiksiuc,xoxu,mghassem,cynthiab,haewon}@mit.edu
+                                                                          dmcduff@google.com
+                                                                            hhoon@snu.ac.kr
+
+
+
+                                                                                          Abstract
+                                                      Foundation models are becoming valuable tools in medicine. Yet despite their
+                                                      promise, the best way to leverage Large Language Models (LLMs) in complex
+                                                      medical tasks remains an open question. We introduce a novel multi-agent frame-
+                                                      work, named Medical Decision-making Agents (MDAgents) that helps to address
+                                                      this gap by automatically assigning a collaboration structure to a team of LLMs.
+                                                      The assigned solo or group collaboration structure is tailored to the medical task at
+                                                      hand, a simple emulation inspired by the way real-world medical decision-making
+                                                      processes are adapted to tasks of different complexities. We evaluate our frame-
+                                                      work and baseline methods using state-of-the-art LLMs across a suite of real-world
+                                                      medical knowledge and medical diagnosis benchmarks, including a comparison of
+                                                      LLMs’ medical complexity classification against human physicians2 . MDAgents
+                                                      achieved the best performance in seven out of ten benchmarks on tasks requiring
+                                                      an understanding of medical knowledge and multi-modal reasoning, showing a sig-
+                                                      nificant improvement of up to 4.2% (p < 0.05) compared to previous methods’ best
+                                                      performances. Ablation studies reveal that MDAgents effectively determines medi-
+
+=== SECTION HEADINGS ===
+Abstract | 1       Introduction | 2        Related Works | 4      Experiments and Results | 4.1 Setup | 4.2 Results | 4.3 Ablation Studies | 5   Conclusion | Limitations and Future Works | methods. | Method                             Accuracy (%) | results. | 2. Limitations | framework, and areas for future improvement. | results? | 7. Experiment Statistical Significance | 8. Experiments Compute Resources | limitations, etc.
+
+=== BENCHMARK (20 sentences, first 12) ===
+- For example, GPT-4 [60], with richer prompt crafting, surpasses the passing score on USMLE by over 20 points and with prompt tuning can outperform fine-tuned models including Med-PaLM [58, 59].
+- 4.1 Setup To verify the effectiveness of our framework, we conduct comprehensive experiments with baseline methods on ten datasets including MedQA, PubMedQA, DDXPlus, SymCat, JAMA, MedBullets, Path-VQA, PMC-VQA, MIMIC-CXR and MedVidQA.
+- Medical Question Answering With MedQA [35], PubMedQA [36], MedBullets [9], and JAMA [9], we focus on question answering through text, involving both literature-based and conceptual medical knowledge questions.
+- Specifically, PubMedQA tasks models to answer questions using abstracts from PubMed, requiring synthesis of biomedical information.
+- MedQA tests the model’s ability to understand and respond to multiple-choice questions derived from medical educational materials and examinations.
+- MedBullets provides USMLE Step 2/3 type questions that demand 6 the application of medical knowledge and clinical reasoning.
+- 4.2 Results In Table 2, we report the classification accuracy on MedQA, PubMedQA, DDXPlus, SymCat, JAMA, MedBullets, Path-VQA, PMC-VQA and MedVidQA dataset.
+- Low Moderate High (a) (b) (c) (d) Figure 3: Experiment with the MedQA dataset (N=25 randomly sampled questions).
+- In simpler datasets * ns like MedQA, solo methods, leveraging Few-shot CoT and CoT-SC, achieved up to 83.9% accu- racy compared to the group’s best of 81.3%.
+- Pubmedqa: A dataset for biomedical research question answering.
+- Performance of chatgpt on usmle: Potential for ai-assisted medical education using large language models.
+- The MedQA dataset consists of professional medical board exams from the US, Mainland China, and Taiwan [35].
+
+=== BASELINE (30 sentences, first 12) ===
+- We evaluate our frame- work and baseline methods using state-of-the-art LLMs across a suite of real-world medical knowledge and medical diagnosis benchmarks, including a comparison of LLMs’ medical complexity classification against human physicians2 .
+- 3) Analysis and Synthesis - Solo queries use prompting techniques like Chain-of-Thought (CoT) and Self-Consistency (SC).
+- This agent assesses the complexity of the problem and determines whether it should be handled by a single agent, a MDT, or an ICT.
+- The domain expert who is recruited by recuriter LLM, applies few-shot prompting to the problem.
+- 4.1 Setup To verify the effectiveness of our framework, we conduct comprehensive experiments with baseline methods on ten datasets including MedQA, PubMedQA, DDXPlus, SymCat, JAMA, MedBullets, Path-VQA, PMC-VQA, MIMIC-CXR and MedVidQA.
+- We use 3-shot prompting for low-complexity cases and zero-shot prompting for moderate and high-complexity cases across all settings.
+- Baseline Methods • Solo: The baseline methods considered for the Solo setting include the following: Zero-shot [41] directly incorporates a prompt to facilitate inference, while Few-shot [8] involves a small number of examples.
+- Few-shot CoT [83] integrates rationales before deducing the answer.
+- Few-shot CoT-SC [82] builds upon Few-shot CoT by sampling multiple chains to yield the majority answer.
+- We compare our method (Adaptive) with several baselines in both Solo and Group settings.
+- This reveals the effectiveness of adaptive strategies integrated within our system, particularly when navigating through the text-only (e.g., DDXPlus where it outperformed the best performance of single-agent by 5.2% and multi-agent by 9.5%) and text-image datasets (e.g., Path-VQA, PMC-VQA and MIMIC-CXR).
+- In simpler datasets * ns like MedQA, solo methods, leveraging Few-shot CoT and CoT-SC, achieved up to 83.9% accu- racy compared to the group’s best of 81.3%.
+
+=== ARCHITECTURE (102 sentences, first 12) ===
+- We introduce a novel multi-agent frame- work, named Medical Decision-making Agents (MDAgents) that helps to address this gap by automatically assigning a collaboration structure to a team of LLMs.
+- The assigned solo or group collaboration structure is tailored to the medical task at hand, a simple emulation inspired by the way real-world medical decision-making processes are adapted to tasks of different complexities.
+- Notably, the combination of moderator review and external medical knowledge in group collaboration resulted in an average accuracy improvement of 11.8%.
+- The pain is: tugging, Burning … Ans Differential diagnosis: Log M-turns PSVT: 0.22, Anemia: 0.16,Panic attack: 0.14, Atrial fibrillation: N-rounds 0.11, Anaphylaxis: 0.11, Cluster headache: 0.09, Chagas: 0.07, LLM Collaborative Discussion Scombroid food poisoning: 0.07, HIV (initial infection): 0.01 Checker Integrated Care Team (ICT) Multi-modal Reasoning What does the circle in image D surround?
+- While decision-making tools including multi-agent LLMs [11, 86] have shown promise in non- medical domains [31, 32, 44, 46, 62, 65], their evaluation in health applications has been limited.
+- To date, their “generalist” design has not effectively integrated the real-world systematic MDM process [57] which requires an adaptive, collaborative, and tiered approach.
+- On the other hand, patients with injuries that involve multiple organs, chronic conditions with side effects, or superimposed diseases who often require multiple collaborative discussions (MDT) or sequential consultations (ICT) among specialty physicians [27, 61] are considered high complexity cases 3 .
+- Inspired by the way that clinicians make decisions in practice, we propose Medical Decision-making Agents (MDAgents), an adaptive medical decision-making framework that leverages LLMs to emulate the hierarchical diagnosis procedures ranging from individual clinicians to collaborative clinician teams (Figure 1).
+- We introduce MDAgents, the first adaptive decision-making framework for LLMs that mirrors real-world MDM processes via dynamic collaboration among AI agents based on task complexity.
+- Our approach leverages these techniques and the capabilities of general-purpose models while acknowledging that a solitary LLM [37, 48, 90] may not fully encapsulate the collaborative and multidisciplinary nature of real-world MDM.
+- We thus emphasize joinging multiple expert LLMs for effective collaboration in order to solve complicated medical tasks with greater accuracy.
+- Multi-Agent Collaboration An array of studies have explored effective collaboration frameworks between multiple LLM agents [47, 86] to enhance capability above and beyond an individual LLM [80].
+
+=== ABLATION (10 sentences, first 12) ===
+- Ablation studies reveal that MDAgents effectively determines medi- cal complexity to optimize for efficiency and accuracy across diverse medical tasks.
+- Furthermore, our ablations evidence MDAgents’ ability to find the appropriate complexity level for each MDM instance.
+- The output answer, denoted as ans, is directly obtained from the agent’s response to Q without the need for iterative refinement, formalized as ans = Agent(Q), with Agent representing the engaged PCP agent.
+- Our experiments and ablation studies highlight the framework’s performance, demonstrating robustness and efficiency by modulating agent numbers and temperatures.
+- 4.3 Ablation Studies Impact of Complexity Selection.
+- We evaluate the importance of the complexity assessment and adaptive process through ablation studies (Figure 5).
+- MedRAG [89] Table 3: Ablations for the impact of moderator’s review and is a systematic toolkit for MedRAG.
+- Accuracy of each ablation on text-only (left), text+image (center) and text+video (right) benchmarks are reported.
+- Ablation studies further elucidate the individual contributions of agents and strategies within the system, revealing the critical components and interactions that drive the framework’s success.
+- We specifically chose two ICC variants: • ICC2k (Two-way random effects, average measures): 0.269 [-0.14, 0.55] • ICC3k (Two-way mixed effects, average measures): 0.280 [-0.15, 0.57] ICC2k was selected because it assumes our raters are randomly selected from a larger population of similar raters, allowing for generalization of our findings.
+
+=== COST (20 sentences, first 12) ===
+- the number of API calls) by varying the number of agents.
+- Furthermore, multi-agent approaches run the risk of being computationally inefficient or expensive to employ and need to justify these costs with noticable performance gains [17].
+- Given that different models and frameworks could generalize better to different tasks [93], we propose a framework that dynamically assigns the optimal collaboration strategy at inference time based on the complexity of the query.
+- We use 50 samples per dataset for testing, and the inference time for each complexity was: low - 14.7s, moderate - 95.5s, and high - 226s in average.
+- This not only indicates efficiency in decision-making but also computational and economic benefits, considering the reduced number of API calls needed, especially when contrasted with the Solo and Group settings.
+- With regards to computational efficiency, the Solo setting (5-shot CoT-SC) resulted in a 6.0 and Group setting (MedAgents with N=5) resulted in a 20.3 API calls, suggesting a high computational cost without a corresponding increase in accuracy.
+- On the other hand, our Adaptive method exhibits a more economical use of resources, demonstrated by fewer API calls (9.3 with N=3) while maintaining high accuracy, a critical factor in deploying scalable and cost-effective medical AI solutions.
+- 9 (a) (b) (c) Figure 6: Impact of the number of agents on (a) Accuracy, (b) Number of API Calls on medical benchmarks with GPT-4 (V) and (c) Performance of three different settings under low (T=0.3) and high (T=1.2) temperatures on medical benchmarks.
+- In Biomedical informatics: computer applications in health care and biomedicine, pages 795–840.
+- Chatcad: Interactive computer-aided diagnosis on medical image using large language models, 2023.
+- D.2 Estimated Costs fo

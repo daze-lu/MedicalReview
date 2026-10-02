@@ -1,0 +1,131 @@
+=== FIRST PAGES (title, authors, abstract) ===
+CLEAR: Cross-Source Evidence Adjudication for Large Language
+Models in Medicine
+Shuai Wang1
+1
+
+arXiv:2609.16301v1 [cs.AI] 14 Sep 2026
+
+2
+
+Yize Zhao1,∗
+
+Qingyu Chen2,∗
+
+Department of Biostatistics, Yale School of Public Health, Yale University, New Haven, CT, USA
+Department of Biomedical Informatics and Data Science, Yale School of Medicine, Yale University,
+New Haven, CT, USA
+
+Abstract
+Medical knowledge evolves continuously, whereas the parametric knowledge encoded in
+large language models (LLMs) is fixed at training time. External retrieval, including retrievalaugmented generation (RAG), can provide access to newly available evidence, but retrieved
+information may be irrelevant, incomplete, or conflicting. As a result, external retrieval can in
+turn degrade the factual accuracy and evidence grounding of LLM outputs. To address this
+challenge, we propose CLEAR, an agentic framework for cross-source evidence adjudication in
+LLMs in medicine. CLEAR independently generates candidate answers from three complementary
+pathways—parametric knowledge, locally curated corpora, and dynamically retrieved evidence—
+reflecting three common sources of information available to LLMs. An aggregation verifier jointly
+evaluates the candidates, supporting evidence, provenance, and source-quality information to
+identify agreement and conflict across sources. An adjudication module then determines whether
+the current conclusion should be preserved or revised through complementary override-guard
+and challenge-audit mechanisms, while unresolved conflicts trigger targeted follow-up search and
+re-adjudication.
+We evaluate CLEAR on ten public benchmarks spanning multiple-choice and free-text
+settings using representative commercial and open-weight backbones (o3-mini and Qwen-3.59B). We compare CLEAR with direct inference and established RAG baselines under matched
+backbone settings. CLEAR achieves competitive performance across the ten benchmarks, with
+the largest gains observed in settings where direct inference or conventional retrieval provides a
+weaker baseline. In settings where parametric knowledge already supports strong performance,
+CLEAR generally remains competitive, whereas additional retrieval does not consistently improve
+performance. With Qwen-3.5-9B, the best CLEAR configurations improve performance by
+11.30 percentage points on NEJM-QA and 13.69 percentage points on MedRBench over the
+strongest evaluated baselines. Ablation studies further show that the full cross-source framework
+achieves stronger aggregate performance than individual evidence-source settings, while targeted
+follow-up search provides additional gains on unresolved cases. These findings suggest that an
+agentic framework can benefit LLMs not only by acquiring new evidence, but also by explicitly
+adjudicating conflicts across heterogeneous knowledge sources.
+
+1
+
+Introduction
+
+Large language models (LLMs) have shown remarkable potential across a wide range of knowledgeintensive tasks, demonstrating strong capabilities in language understanding, question answering,
+and complex reasoning Brown et al. [2020], Chowdhery et al. [2023], Touvron et al. [2023], Achiam
+*
+
+Co-corresponding authors: yize.zhao@yale.edu and qingyu.chen@yale.edu
+
+1
+
+et al. [2023]. By acquiring broad world knowledge from large-scale corpora during pretraining,
+these models provide a general foundation that can be further adapted to downstream domains.
+These capabilities have extended to medicine, where medically ad
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Method | Framework Overview | Data and Evaluation | Results | Results on MCQ Datasets | Results on Free-Text Datasets | Ablation Studies | Dataset | Result Interpretation and Manual Verification | Discussion | Limitations and future work | Data availability | Results on Additional Datasets
+
+=== BENCHMARK (37 sentences, first 12) ===
+- Taking medical question answering as an example, Med-PaLM achieved 67.6% accuracy on MedQA and increased the proportion of long-form answers judged to be aligned with scientific consensus from 61.9% for Flan-PaLM to 92.6% Singhal et al.
+- Med-PaLM 2 further increased MedQA accuracy to 86.5%, approaching expert-level performance on medical licensing examination questions Singhal et al.
+- Due to space constraints, we focus the main-text analysis on MedQA, PubMedQA, NEJM-QA, MedRBench, and HealthBench.
+- We additionally evaluate the framework on MedBullets Chen et al.
+- We evaluate multiple-choice question answering on MedQA, PubMedQA, and NEJM-QA.
+- Relative to MedQA and PubMedQA, NEJM-QA emphasizes more specialized medical knowledge and provides a setting with multiple clinically plausible alternatives.
+- We retain MedQA and PubMedQA not because they are expected to benefit most from retrieval, but because they represent standard evaluation settings in which strong parametric models and conventional local retrieval already perform well.
+- MedBullets contains USMLE Step 2 and Step 3-style multiple-choice questions with expert-written explanations.
+- MedExQA covers multiple medical specialties and provides multiple reference explanations for each question.
+- MMLU evaluates multitask knowledge across a broad range of academic and professional subjects, while MMLU-Pro provides a more challenging reasoningoriented extension with a larger answer space.
+- In detail, on MedQA, the CLEAR variants achieve performance comparable to or better than the Direct and MedRAG baselines across both the o3-mini and Qwen backbones.
+- On PubMedQA, although the CLEAR variants do not surpass MedRAG under the BM25 setting, their performance remains close.
+
+=== BASELINE (27 sentences, first 12) ===
+- We compare CLEAR with direct inference and established RAG baselines under matched backbone settings.
+- CLEAR achieves competitive performance across the ten benchmarks, with the largest gains observed in settings where direct inference or conventional retrieval provides a weaker baseline.
+- With Qwen-3.5-9B, the best CLEAR configurations improve performance by 11.30 percentage points on NEJM-QA and 13.69 percentage points on MedRBench over the strongest evaluated baselines.
+- In particular, with Qwen-3.5-9B, the best CLEAR configurations improve performance by 13.69 percentage points on MedRBench and 11.30 percentage points on NEJMQA over the strongest evaluated baselines.
+- The aggregation verifier therefore goes beyond simple answer aggregation or majority voting.
+- [2024a], following the same corpus setting as the MedRAG baselines, using BM25 with the top k = 16 retrieved snippets.
+- 2.7 Baselines and Framework Variants We evaluate all methods using the same answer-generation backbones to control for differences in the underlying model when comparing retrieval and evidence-adjudication strategies.
+- The Direct baseline answers each query using only the parametric knowledge encoded in the backbone model: adirect = M(q).
+- [2024a] as the retrievalaugmented baseline because it provides an established framework for medical question answering and supports controlled evaluation with different retrieval methods.
+- In detail, on MedQA, the CLEAR variants achieve performance comparable to or better than the Direct and MedRAG baselines across both the o3-mini and Qwen backbones.
+- Together, these results show that CLEAR remains competitive with the Direct and MedRAG baselines on commonly used medical QA benchmarks.
+- For overall NEJM-QA accuracy, all CLEAR variants outperform the evaluated baselines.
+
+=== ARCHITECTURE (44 sentences, first 12) ===
+- An aggregation verifier jointly evaluates the candidates, supporting evidence, provenance, and source-quality information to identify agreement and conflict across sources.
+- Ablation studies further show that the full cross-source framework achieves stronger aggregate performance than individual evidence-source settings, while targeted follow-up search provides additional gains on unresolved cases.
+- Taking medical question answering as an example, Med-PaLM achieved 67.6% accuracy on MedQA and increased the proportion of long-form answers judged to be aligned with scientific consensus from 61.9% for Flan-PaLM to 92.6% Singhal et al.
+- The framework independently generates candidate answers from parametric knowledge, locally curated evidence, and dynamically retrieved evidence; aggregates and adjudicates information across sources; and produces task-specific outputs.
+- An aggregation verifier then reasons over the resulting evidence bundle, determines whether the sources agree, conflict, or remain insufficiently supported, and assigns an appropriate routing decision.
+- This module combines an override guard, which prevents weak or misaligned dynamic evidence from inappropriately overturning a well-supported consensus, with a challenge audit, which allows credible new evidence 3 to correct a consensus that may be outdated or incomplete.
+- Second, an aggregation verifier assembles the candidate answers, retrieved evidence, and available source-quality information into a unified evidence bundle.
+- When the parametric and local pathways agree, their consensus is preserved unless the dynamic pathway provides sufficiently relevant and reliable evidence that directly resolves the disagreement.
+- Conversely, CLEAR does not assume that an existing consensus is necessarily correct.
+- 2.3 2.3.1 Cross-Source Aggregation and Adjudication Aggregation Verifier The candidate pathways provide complementary answers, but they do not by themselves determine which answer should govern the final response.
+- The aggregation verifier therefore constructs a unified evidence bundle: B = Aggregate (q, C, Sdynamic ) .
+- The aggregation verifier V reasons over this bundle and returns a structured preliminary decision: o0 = V(B) = (b a0 , z0 , j0 , γ0 ), (8) where b a0 is the preliminary answer, z0 is the routing decision, j0 is the supporting rationale, and γ0 is a confidence signal associated with the decision.
+
+=== ABLATION (12 sentences, first 12) ===
+- Ablation studies further show that the full cross-source framework achieves stronger aggregate performance than individual evidence-source settings, while targeted follow-up search provides additional gains on unresolved cases.
+- Variants that introduce an additional model for evidence assessment are described separately in the experimental setup.
+- 2.7 Baselines and Framework Variants We evaluate all methods using the same answer-generation backbones to control for differences in the underlying model when comparing retrieval and evidence-adjudication strategies.
+- We evaluate the framework separately on multiple-choice question (MCQ) and free-text benchmarks and further conduct ablation studies on its two key mechanisms.
+- In detail, on MedQA, the CLEAR variants achieve performance comparable to or better than the Direct and MedRAG baselines across both the o3-mini and Qwen backbones.
+- On PubMedQA, although the CLEAR variants do not surpass MedRAG under the BM25 setting, their performance remains close.
+- For overall NEJM-QA accuracy, all CLEAR variants outperform the evaluated baselines.
+- QPIS variant scores 79.77 and 73.30 Overall on the two backbones.
+- 3.3 Ablation Studies We conduct two ablation studies to examine cross-source adjudication and the targeted follow-up search mechanism.
+- Overall, the ablation studies show that the full CLEAR framework achieves stronger aggregate performance than any individual evidence-source setting, while targeted follow-up search provides additional gains on a subset of unresolved cases.
+- The source-ablation results illustrate this distinction.
+- The ablation results are consistent with a benefit from combining and adjudicating evidence across sources rather than simply relying on additional retrieved evidence.
+
+=== COST (5 sentences, first 12) ===
+- To address this challenge, previous studies have commonly adopted retrieval-augmented generation (RAG), which supplements the knowledge encoded in model parameters with external evidence retrieved at inference time Amugongo et al.
+- Given a query q, such as a medical question, the framework considers three complementary sources of knowledge and evidence: (1) parametric knowledge encoded in the backbone model, (2) evidence retrieved from locally curated corpora, and (3) dynamic evidence acquired at inference time from external information sources, such as web search.
+- The dynamic pathway acquires evidence from an external information space Kdynamic at inference time: Edynamic , Pdynamic = Search(q, Kdynamic ), (3) where Pdynamic records the provenance of the retrieved external evidence.
+- Online evidence is acquired at inference time through the web search interface described in the Methods section.
+- Qwen-3.5-9B is served through an OpenAI-compatible server and queried with temperature 0, top-p 0.95, and a maximum of 1024 output tokens, with a request timeout of 300 seconds.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Its English test set contains 1,273 questions, each with four answer options, and primarily evaluates professional medical knowledge and exam-style clinical reasoning.
+- It contains 655 questions spanning five specialties: general surgery, internal medicine, psychiatry, pediatrics, and obstetrics and gynecology.

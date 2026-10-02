@@ -1,0 +1,107 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Diagnosing Lower Extremity Arteriovenous Diseases Using Agentic LLMs
+Zicen Liao1 Yunhao Sun2 Matthew Purver1,3
+1
+Queen Mary University of London
+2
+The First Affiliated Hospital of Army Medical University, PLA
+3
+Jožef Stefan Institute
+z.liao@qmul.ac.uk sunyh25@alumni.sysu.edu.cn m.purver@qmul.ac.uk
+
+Abstract
+Large language models (LLMs) achieve strong
+results on medical benchmarks, but real outpatient diagnosis is iterative and requires stable, guideline-consistent reasoning rather than
+one-shot predictions. We study this problem
+in lower-extremity arteriovenous (LEA) diseases and introduce LEA-Dialog, a multi-turn
+diagnostic dialogue dataset covering six common diseases, with stage annotations for each
+turn and guideline-grounded probability trends.
+Building on this dataset, we further propose
+a process-aligned agentic framework for realworld patient consultations. In this framework,
+the patient interacts with a Doctor agent, while
+a Teacher agent audits guideline adherence and
+reasoning quality, provides corrective feedback
+to refine the Doctor agent’s behaviour, and ultimately produces a structured diagnostic report. An Evaluator agent then derives both
+turn-level and final rewards from the diagnostic conversations between the patient and the
+Doctor agent for PPO-based policy optimisation, while carefully selected high-quality diagnostic conversations are further used for supervised fine-tuning. For training, the patient
+is also simulated by a Patient agent that emulates real patient responses. In addition to final
+diagnostic accuracy, we evaluate unsupported
+claims, trend correctness, diagnostic-tree similarity, and repeated-run stability with a new
+metric, Rate-n. Experiments on both online
+and offline LLMs show that process-aligned
+multi-turn diagnosis reduces reasoning drift,
+improves stability, and yields the largest gains
+for smaller offline models.
+
+1
+
+Introduction
+
+Large language models (LLMs) have achieved
+strong performance on a wide range of medical
+benchmarks, including medical question answering, report generation, and simulated diagnosis.
+However, high benchmark accuracy alone does
+not make a system clinically usable. In outpa-
+
+tient practice, diagnosis is rarely a one-shot prediction: physicians iteratively summarise the current patient state, refine the differential diagnosis,
+ask targeted follow-up questions, and update their
+beliefs as new evidence emerges (Vessey and Galletta, 1991). In this setting, clinicians care not only
+about final correctness but also about stable and
+guideline-consistent reasoning (Yang et al., 2024;
+Rosenbacke et al., 2024).
+This gap is especially important for multi-turn
+diagnostic dialogue. A model may produce the correct final diagnosis while still showing undesirable
+behaviour during the interaction, such as drifting
+between incompatible hypotheses, asking poorly
+targeted questions, or generating unsupported intermediate claims. Such process-level failures reduce
+trust and make the model’s reasoning difficult to
+inspect in clinical workflows. Nevertheless, most
+existing evaluations of medical LLMs still focus
+primarily on final diagnostic accuracy, with limited
+attention to turn-level reasoning quality, diagnostic trajectory consistency, or repeated-run stability
+(Liu et al., 2024; Schmidgall et al., 2024; Fan et al.,
+2025; Wang et al., 2024; Lyu et al., 2024; Xu et al.,
+2024). In our setting, even strong online models
+can show noticeable variation across repeated runs
+on the same case,
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluation. | Related Work | 3.2 Data Composition | data, while keeping all dialogues grounded in a | evaluation of diagnostic trajectory quality and | Data Construction | Method | Experimental Setup | framework are provided in Appendix E. During | 5.3 Evaluation Metrics | Results | Conclusion | Limitations | dataset, the data reporting followed the STROBE,
+
+=== BENCHMARK (2 sentences, first 12) ===
+- MedBench: A comprehensive, standardised, and reliable benchmarking system for evaluating Chinese medical large language models.
+- CMB: A comprehensive medical benchmark in Chinese.
+
+=== BASELINE (2 sentences, first 12) ===
+- We compare each framework-enhanced Doctor model with its corresponding base model under direct prompting.
+- In the main paper, we 266 compare each such model against its corresponding base model under direct prompting.
+
+=== ARCHITECTURE (13 sentences, first 12) ===
+- More recent work has also begun to move from static question answering toward interactive diagnosis and simulated consultation, such as multi-agent clinical environments and conversational diagnostic systems (Schmidgall et al., 2024; Fan et al., 2025; Tu et al., 2025; Liu et al., 2025).
+- 4 Figure 1: Overview of the proposed multi-agent diagnostic framework, illustrating the interaction between the Doctor, Patient, Teacher, and Evaluator agents.
+- 4.2 Multi-Agent Diagnostic Framework Building on this diagnostic loop, we propose a multi-agent framework consisting of four roles: a Doctor agent, a Patient agent, a Teacher agent, and an Evaluator agent, shown in Figure 1.
+- These results indicate that, for final diagnostic performance, the effective use of external clinical knowledge is more critical than policy optimisation alone.
+- We annotate three error categories: (1) Summary error, where the model distorts the patient summary or omits key symptoms; (2) Reasoning error, where the model fails to follow the handbook-defined differential diagnostic logic; (3) Question-planning error, where the model fails to ask the most discriminative follow-up question at a critical decision point.
+- This indicates that the main bottleneck is often not missing medical knowledge, but failure to ask the most discriminative next question at critical branching points.
+- The simulated multi-agent setup and the use of GPT4o for the Patient, Teacher, and Evaluator roles may further introduce an LLM echo-chamber effect.
+- AI Hospital: Benchmarking large language models in a multiagent medical interaction simulator.
+- The primary evidence sources for the handbook were recent international clinical practice guidelines, diagnostic consensus statements, and other normative clinical documents.
+- The Buerger disease section was mainly based on the 2023 international diagnostic consensus, supplemented by recent review and treatment evidence.
+- Diagnostic criteria for Buerger’s disease: International Consensus of VAS – European Independent Foundation in Angiology/Vascular Medicine.
+- Endovascular Treatment of Critical Limb Ischemia in Buerger Disease (Thromboangiitis Obliterans) With Midterm Follow-Up: A Viable Option When Bypass Surgery Is Not Feasible.
+
+=== ABLATION (5 sentences, first 12) ===
+- We further conduct ablation studies on three key components of the framework: the companion guideline file, the Teacher agent, and the turn-level optimisation procedure, to isolate the contributions of process alignment, structured feedback, and reward-based optimisation.
+- In the handbook ablation study, access to the handbook substantially improves diagnostic accuracy for offline models and also yields a smaller but consistent improvement for online models.
+- 6.2 Teacher Reliability and Ablation We next provide a more detailed analysis of the Teacher agent’s performance.
+- Teacher ablation further shows that removing the Teacher yields only a modest change in overall diagnostic accuracy, but substantially weakens record consistency, guideline questioning adherence, and guideline reasoning adherence.
+- These ablations isolate the contributions of external process knowledge, structured auditing feedback, and reward-based optimisation, respectively.
+
+=== COST (1 sentences, first 12) ===
+- For questioning guideline non-adherence, it is more sensitive, identifying more problematic questioning steps at the cost of increased false positives and additional re-questioning.
+
+=== SAMPLE_SIZE (4 sentences, first 12) ===
+- Model Base Multi Only HB Only Multi+HB Qwen3-8B Qwen3-8B-T Qwen3-14B Qwen3-14B-T GPT-4o o3 19.8 23.2 23.5 25.7 87.6 93.1 27.2 27.3 31.0 31.3 89.3 93.3 62.1 65.4 69.3 71.1 90.9 96.9 89.7 90.3 92.3 94.0 96.0 97.7 Table 2: Performance comparison (Acc %) under different settings on the held-out test set (N = 60, 10 cases per disease).
+- The validation sample contains 102 dialogue histories, with 17 instances per disease, each independently assessed by three clinical experts.
+- In total, we sampled 102 dialogue histories, with 17 instances per disease.
+- Question Planning Error Reasoning Error Summary Error Total Number Rate 32 24 4 60 53.3% 40.0% 6.7% 100.0% Table 4: Distribution of process-level error types (N=60) 7 Conclusion We introduced LEA-Dialog and a process-aligned agentic framework for multi-turn diagnosis of lower-extremity arteriovenous diseases.

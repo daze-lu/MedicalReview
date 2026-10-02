@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MTDiag: A Multi-Turn Diagnostic Dataset Towards Clinically
+Meaningful LLM Evaluation
+Pia Chouayfati1 , Alexander M. Fichtl1 , Miriam Anschütz1 ,
+George Doumat2 , Georg Groh1
+1
+
+Technical University of Munich 2 Department of Internal Medicine, UT Southwestern
+
+Abstract
+
+scores on medical licensing benchmarks. However, a recent systematic review of 39 clinical
+LLM benchmarks highlights a severe knowledgepractice gap: while models achieve up to 90% accuracy on knowledge-based questions, performance
+drops to roughly 45% on practice-based diagnostic
+tasks (Gong et al., 2025). This degradation occurs
+because clinical diagnosis is fundamentally an interactive and incremental process of information extraction, prioritization, and synthesis under uncertainty. Existing benchmarks present models with
+complete, pre-structured, and often self-contained
+information. In reality, a physician must actively
+elicit information from a patient who may forget
+key symptoms, use imprecise language, or omit
+critical context. High performance on a vignette
+benchmark is therefore not predictive of real-world
+diagnostic competence (Alaa et al., 2025).
+
+arXiv:2608.25085v1 [cs.CL] 25 Aug 2026
+
+Clinical diagnosis is fundamentally interactive
+and incremental, yet the dominant paradigm
+for evaluating Large Language Models (LLMs)
+in medicine remains static QA benchmarks
+or template-based dialogues. These benchmarks say little about whether a model can
+serve as a diagnostic agent in a dynamic
+clinical encounter, with LLMs showing significant accuracy and reliability degradation
+in multi-turn settings. To address this issue, we present MTDiag, a large multiturn diagnostic dialogue dataset constructed
+from three heterogeneous sources: DDXPlus, MIMIC-IV, and published case reports
+(AJCR), covering common ED presentations
+as well as long-tail rare and atypical conditions. All cases are normalized into a canonical
+PatientVector schema anchored in the most
+comprehensive and widely-adopted medical
+knowledge bases (UMLS concept identifiers,
+with ICD-10 diagnosis codes). We release
+the PatientVector schema, a UserLM-8Bbased utterance-generation pipeline, and the
+physician-validated dataset that converts structured clinical evidence into natural-language
+utterances. Importantly, we introduce and motivate clinical knowledge-grounded metrics for
+evaluating LLMs as diagnostic agents, beyond
+diagnostic accuracy, for the task of multi-turn
+differential diagnosis.
+
+1
+
+Recent efforts toward conversational diagnostic
+AI (Tu et al., 2025; Fan et al., 2025; Johri et al.,
+2024) confirm this, finding clear accuracy and reliability degradation in interactive settings, while
+millions of users already seek medical guidance
+from general commercial LLMs. Alarmingly, a recent qualitative analysis by the medical community
+of patient conversations with commercial LLMs
+has shown that LLMs provide unsafe answers to
+patient-posed medical questions (Draelos et al.,
+2026).
+
+Introduction
+
+To address this gap, we present MTDiag, a large
+multi-turn diagnostic dialogue dataset constructed
+from three heterogeneous real and realistically simulated clinical sources and anchored in the UMLS
+(Fig. 1), which enables clinical reasoning evaluation beyond diagnostic accuracy. Our primary
+contributions are:
+
+Large language models (LLMs) are increasingly
+seen as viable tools to enhance healthcare by assisting physicians in their daily tasks (Vladika et al.,
+2026), but their suitability for direct patient-facing
+settings
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | approach has driven measurable progress, with | framework (Sangwon et al., 2025) further surface | evaluation target of Diagnosis Accuracy (Diagacc ) | Methodology | 4.1 Data Collection & Preprocessing | Discussion | Limitations | Data Governance and Release Constraints | Data Retention (ZDR) and prohibits sharing with | dataset for automatic medical diagnosis. Advances | Methods in Natural Language Processing (EMNLP), | Datasets Considered but Excluded | dataset makes use of four official MIMIC modules | data is augmented with a narrative History of | Data notes: | DATASET OVER 10 YEAR PERIOD | Data Extraction and Linkage | setups (Klang et al., 2024), making current LLMs | Evaluation | datasets, we can consider Ngold as the number of
+
+=== BENCHMARK (4 sentences, first 12) ===
+- Static Medical QA Benchmarks The standard for assessing the "clinical aptitude" of LLMs (and making the case for them as "medical assistants") has mostly relied on increasingly strong results on static QA benchmarks such as PubMedQA (Jin et al., 2019), MedQA (Jin et al., 2021), and MedMCQA (Pal et al., 2022), which aggregate questions from medical licensing exams and literature.
+- Pubmedqa: A dataset for biomedical research question answering.
+- Evaluating large language model diagnostic performance on jama clinical challenges via a multi-agent conversational framework.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== BASELINE (2 sentences, first 12) ===
+- Deduplication A hierarchical strategy retains one visit per patient (to prevent "frequent flyers" from saturating the baseline), prioritized by data richness (CDM + hospital course > CDM only > hospital course only > earliest visit).
+- The trivial binary baseline: did the examiner model produce a diagnosis matching the ground-truth ICD-10 code?
+
+=== ARCHITECTURE (30 sentences, first 12) ===
+- In reality, a physician must actively elicit information from a patient who may forget key symptoms, use imprecise language, or omit critical context.
+- Disease or Syndrome Solid edges denote hierarchical is a relations; dashed edges denote typed associative relations.
+- (3) Patient Orchestrator: A MedGemma (Sellergren et al., 2025) based runtime agent that selects contextually appropriate responses from the pre-generated utterance pool.
+- Static Medical QA Benchmarks The standard for assessing the "clinical aptitude" of LLMs (and making the case for them as "medical assistants") has mostly relied on increasingly strong results on static QA benchmarks such as PubMedQA (Jin et al., 2019), MedQA (Jin et al., 2021), and MedMCQA (Pal et al., 2022), which aggregate questions from medical licensing exams and literature.
+- AI Hospital (Fan et al., 2025) and the JAMA multi-agent framework (Sangwon et al., 2025) further surface reliability and consistency failures in interactive settings.
+- jaw claudication "My jaw hurts and I've been avoiding hard food." CUI dialogue runtime: Patient Orchestrator selects response from utterance pool I've had this headache for about three weeks.
+- At dialogue runtime, a Patient Orchestrator LLM answers examiner questions from the utterance pool.
+- Deduplication A hierarchical strategy retains one visit per patient (to prevent "frequent flyers" from saturating the baseline), prioritized by data richness (CDM + hospital course > CDM only > hospital course only > earliest visit).
+- Right: the full class hierarchy, showing how SymptomPresentation decomposes into Symptom (CUI + string) and Experience (Temporality, Locality, Characterization), and how Diagnosis carries ICD-10 code, CUI, and provenance_tier.
+- The Patient Orchestrator, powered by MedGemma (Sellergren et al., 2025), receives the examiner’s most recent question and selects which pre-generated utterance or combination of utterances to respond with.
+- MedGemma was chosen due to being the only medical-specialized and instruction-tuned model available via GWDG ChatAI, our ZDR-compliant inference provider, but it is possible to use any assistant LLM as Patient Orchestrator.
+- The orchestrator draws exclusively from the pre-generated utterance pool, ensuring responses remain grounded in case facts.
+
+=== ABLATION (10 sentences, first 12) ===
+- The WHO ICD-10 equivalent without the CM extension would be S52.5.
+- Utterance Pool CasePresentation optionally, mask features / inject variants, (personality, attitude, confusion, hedging, vagueness…) full patient context I dunno, maybe?
+- Elements of the PatientVector context can be selectively masked to produce presentation variants.
+- This block enables stratified evaluation and ablation by source.
+- The pipeline supports full variant expansion across persona parameters, masking policies, health literacy levels, and noise injections (described in Appendix C), but generating and validating this expansion at scale is left to future work.
+- To generate natural language patient utterances from the structured symptom representations in each case presentation variant, we make use of UserLM-8B (Naous et al., 2025), a model released by Microsoft Research that is trained to produce human-like user utterances rather than assistantstyle responses.
+- The persona parameters of the variant condition the generation to ensure that utterances are consistent with the patient profile.
+- The result is a pool of grounded, CUI-anchored utterance candidates per symptom per patient variant per PatientVector, which together constitute a structured collection of pre-generated patient expressions, reproducible and decoupled from live "utterance generation" inference.
+- Patient Orchestrator At dialogue runtime, the Patient agent acts as an orchestrator: given the Examiner’s most recent question or clarification, it selects which pre-generated utterance or combination of utterances best responds to that question, subject to the reveal conditions defined in the variant config (illustrated in Fig.
+- This is not free generation, the Patient draws from the pre-generated utterance pool for the current variant, ensuring that responses remain grounded in the case facts, and are not subject to the "orchestrator" LLM generation.
+
+=== COST (4 sentences, first 12) ===
+- The pipeline runs fully locally against a fixed UMLS release, producing reproducible, verifiable mappings with no external API calls.
+- This allows us to automatically compute clinically meaningful metrics from dialogue logs and systematically evaluate how LLMs reason, where they fail, and how they interact.
+- This is unsurprising, as LLMs encode token distributions rather than versioned database mappings.
+- The cost penalty C in Sdise captures efficiency implicitly, but turn count can also be reported directly as a standalone metric.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- (Hirosawa et al., 2024) compilation precisely because it provides pre-curated adult diagnostic cases with verified final diagnoses, yielding 415 cases from 392 reports (see Table 1).
+- Of the 392 cases, 391 were retrieved successfully; 1 failed due to an unavailable page and is excluded.

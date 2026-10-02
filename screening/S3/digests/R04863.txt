@@ -1,0 +1,119 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Should we be going MAD?
+A Look at Multi-Agent Debate Strategies for LLMs
+
+Andries Smit * 1 Nathan Grinsztajn * 1 Paul Duckworth * 1 Thomas D. Barrett 1 Arnu Pretorius 1
+
+arXiv:2311.17371v3 [cs.CL] 18 Jul 2024
+
+Abstract
+
+rate recall and manipulation of expert or technical knowledge. Following the increase in performance and popularity
+of large language models (LLMs) (Brown et al., 2020; OpenAI, 2023), there is a growing hope that these models could
+assist humans in various domains like medicine (Liévin
+et al., 2022; Han et al., 2023; Nori et al., 2023; Wang et al.,
+2023a; Singhal et al., 2023), education (Pardos & Bhandari, 2023; Kumar et al., 2024), and law (Lai et al., 2023).
+As a way to improve the reasoning abilities of these systems, prompting strategies have received significant attention, starting with few-shot (Brown et al., 2020), and chainof-thought (CoT) (Wei et al., 2022; Kojima et al., 2022). To
+further improve performance, a wide variety of strategies
+have been proposed to use interactive reasoning between
+multiple LLMs, by either generating answers in parallel to
+maintain a form of self-consistency (Wang et al., 2023b),
+or promoting models to simulate debate. These multi-agent
+approaches have recently seen an uptake in applications, e.g.
+language generation (Chan et al., 2023), machine translation
+and arithmetic reasoning (Liang et al., 2023), mathematical
+and strategic reasoning (Du et al., 2023), negotiation and bargaining (Fu et al., 2023), and notably, medical Q&A (Anil
+et al., 2023; Singhal et al., 2023; Nori et al., 2023). How to
+best utilize multiple agents for effective interactive reasoning is a prescient research question. However, to the best
+of our knowledge, there is no work comparing strategies,
+and there is no consensus for selecting one strategy over
+another.
+
+Recent advancements in large language models
+(LLMs) underscore their potential for responding
+to inquiries in various domains. However, ensuring that generative agents provide accurate and
+reliable answers remains an ongoing challenge.
+In this context, multi-agent debate (MAD) has
+emerged as a promising strategy for enhancing
+the truthfulness of LLMs. We benchmark a range
+of debating and prompting strategies to explore
+the trade-offs between cost, time, and accuracy.
+Importantly, we find that multi-agent debating systems, in their current form, do not reliably outperform other proposed prompting strategies, such
+as self-consistency and ensembling using multiple reasoning paths. However, when performing hyperparameter tuning, several MAD systems,
+such as Multi-Persona, perform better. This suggests that MAD protocols might not be inherently
+worse than other approaches, but that they are
+more sensitive to different hyperparameter settings and difficult to optimize. We build on these
+results to offer insights into improving debating
+strategies, such as adjusting agent agreement levels, which can significantly enhance performance
+and even surpass all other non-debate protocols
+we evaluated. We provide an open-source repository to the community with several state-of-theart protocols together with evaluation scripts to
+benchmark across popular research datasets.
+
+In this paper, we benchmark various prompting strategies,
+which include multi-agent debate (MAD), for answering
+multiple-choice questions across a wide range of domains.
+We explore the impact on, and trade-offs between, critical
+factors such as factual accuracy, time and cost. We provide
+an open-s
+
+=== SECTION HEADINGS ===
+Abstract | results to offer insights into improving debating | 1. Introduction | approach where multiple agents each provide their answers | 3. Experiments | datasets of the same category, and use this combination to | datasets, between the answer of the first agent given during the | dataset (376 multi-choice USMLE Q&A (Han et al., 2023)). | approach where agents not only reconsider their positions | Limitations We utilize API calls to a publicly available | 4. Conclusions
+
+=== BENCHMARK (23 sentences, first 12) ===
+- Medprompt’s effectiveness is demonstrated in its superior performance on the MedQA benchmark, showcasing its potential for medical diagnostics.
+- Benchmark of experiment configurations on MedQA dataset.
+- In this work, we focus on the 4-answer version of MedQA as used to evaluate Med-PaLM2 (Liang et al., 2023) and Medprompt (Nori et al., 2023).
+- • PubMedQA (Jin et al., 2019) containing 500 open domain questions, context and answers.
+- • MMLU (clinical topics only) (Hendrycks et al., 2021) consisting of 123 medical questions covering anatomy, clinical knowledge, college medicine, medical genetics, professional medicine, and college biology.
+- • MedQA (Jin et al., 2021) comprising of 1273 general medical knowledge questions from the US medical licensing exam (USMLE).
+- Recall that we include three standard medical datasets (MedQA, PubMedQA and MMLU), while also including three other reasoning datasets (CosmosQA, CIAR and GPQA).
+- In Figure 1, we present a scatter plot of the results of each experiment on the MedQA dataset, while equivalent analyses for the other datasets are given in Appendix A.1.
+- To further investigate this we provide box plots, in Figure 2, which show the distribution of performances for each QA system across the other datasets (MedQA’s results can be found in Figure 1).
+- Strikingly, the tendency is not always the same for each dataset: while MedQA and PubMedQA directly benefit from a high agreement, CIAR follows a reverse pattern.
+- To investigate further, we select the highest performing configurations of debating approaches from Figure 1, namely SoM, ChatEval and Multi-Persona, and a subset of MedQA dataset (376 multi-choice USMLE Q&A (Han et al., 2023)).
+- We call X in this We can see that modulating the agreement intensity in this way provides a substantial (≈15%) improvement in performance for Multi-Persona, and (≈5%) for SoM on the USMLE dataset.
+
+=== BASELINE (35 sentences, first 12) ===
+- As a way to improve the reasoning abilities of these systems, prompting strategies have received significant attention, starting with few-shot (Brown et al., 2020), and chainof-thought (CoT) (Wei et al., 2022; Kojima et al., 2022).
+- To further improve performance, a wide variety of strategies have been proposed to use interactive reasoning between multiple LLMs, by either generating answers in parallel to maintain a form of self-consistency (Wang et al., 2023b), or promoting models to simulate debate.
+- Importantly, we find that multi-agent debating systems, in their current form, do not reliably outperform other proposed prompting strategies, such as self-consistency and ensembling using multiple reasoning paths.
+- We provide an open-source suite of single-agent and MAD implementations for the research community to build upon, with a unified API to easily build and evaluate MAD systems.
+- Furthermore, many single-agent prompting strategies have been investigated in the context of medical Q&A.
+- (2022) applied CoT reasoning on top of Instruct GPT-3 (Ouyang et al., 2022), and achieves noticeable performance improvements.
+- Self-consistency (Wang et al., 2023b) samples multiple reasoning paths given a fixed prompt and selects the most frequent answer.
+- Whilst this is not a debate per se, as samples are rolled out independently, it relies on multiple API calls so we distinguish it from the single agent case that uses a single API call.
+- Ensemble Refinement (ER) (Singhal et al., 2023) extends self-consistency.
+- Medprompt (Nori et al., 2023) enhances AI-driven medical question answering by combining few-shot exemplar selection with a two-stage process: preprocessing correct GPT-4 training set responses as few-shot examples, and an inference step employing a k-Nearest Neighbours (kNN) lookup and ensemble refinement for answer generation.
+- Therefore, we only implement subcomponents of the full Medprompt, specifically, question randomization with few-shot chain-of-thought ensembling (Nori et al., 2023).
+- ChatEval (Chan et al., 2023) propose three MAD modes: (1) one-on-one, where each agent answers the provided question in turn, and each agent is provided with the history of all previous agents’ answers; (2) simultaneous-talk, where agents asynchronously generate responses in each round to 1 The few-shot Q&A examples with explanations are provided for each medical dataset in Singhal et al.
+
+=== ARCHITECTURE (98 sentences, first 12) ===
+- A Look at Multi-Agent Debate Strategies for LLMs Andries Smit * 1 Nathan Grinsztajn * 1 Paul Duckworth * 1 Thomas D.
+- To further improve performance, a wide variety of strategies have been proposed to use interactive reasoning between multiple LLMs, by either generating answers in parallel to maintain a form of self-consistency (Wang et al., 2023b), or promoting models to simulate debate.
+- These multi-agent approaches have recently seen an uptake in applications, e.g.
+- However, to the best of our knowledge, there is no work comparing strategies, and there is no consensus for selecting one strategy over another.
+- In this context, multi-agent debate (MAD) has emerged as a promising strategy for enhancing the truthfulness of LLMs.
+- Importantly, we find that multi-agent debating systems, in their current form, do not reliably outperform other proposed prompting strategies, such as self-consistency and ensembling using multiple reasoning paths.
+- We build on these results to offer insights into improving debating strategies, such as adjusting agent agreement levels, which can significantly enhance performance and even surpass all other non-debate protocols we evaluated.
+- In this paper, we benchmark various prompting strategies, which include multi-agent debate (MAD), for answering multiple-choice questions across a wide range of domains.
+- We explore the impact on, and trade-offs between, critical factors such as factual accuracy, time and cost.
+- Concretely, we provide a novel debate prompting strategy able to modulate the level of agreement between agents during a debate and improve upon the state-of-the-art for Q&A for a given model class.
+- A Look at Multi-Agent Debate Strategies for LLMs 2.
+- Multi-Agent Debate nullify the effects of agent order; and (3) simultaneous-talkwith-summarizer, which additionally summarizes answers provided in each round and overwrites the history available to all agents in future rounds.
+
+=== COST (38 sentences, first 12) ===
+- We benchmark a range of debating and prompting strategies to explore the trade-offs between cost, time, and accuracy.
+- We explore the impact on, and trade-offs between, critical factors such as factual accuracy, time and cost.
+- Whilst this is not a debate per se, as samples are rolled out independently, it relies on multiple API calls so we distinguish it from the single agent case that uses a single API call.
+- That is, the agents adapt their behaviour based on information provided by other agents at inference time, with no gradient-based parameter updates being required.
+- Left: Accuracy vs average cost ($) per question.
+- The size of the dots reflects the average number of API calls required per question.
+- GPT-3 is a large-scale transformer-based generative LLM (Vaswani et al., 2017; Kaplan et al., 2020) available via API calls.
+- Although not the current most powerful model available via API, we selected GPT-3.5 for its optimal balance between performance and cost efficiency, crucial for conducting a broad range of experiments, whereas more powerful models would’ve been prohibitively expensive.
+- It also has lower costs associated with it.
+- While there is a noticeable trend indicating improved performance with increased cost and API usage, our findings reveal that the relationship between performance and resource investment is complex and highly dependent on specific hyperparameters and dataset/system configurations.
+- Notably, some MAD strategies do not consistently outperform more cost-effective non-debating approaches like Medprompt, even with optimized prompting.
+- Results First, we attempt to see whether various prompting protocols affect performance significantly enough to justify their API costs.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- We subsampled 500 questions for economic and time feasibility.

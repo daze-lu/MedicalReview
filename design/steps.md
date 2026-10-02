@@ -882,6 +882,8 @@ pdftotext medical-review.pdf - | grep -c '??'    # 必须为 0
 | `python3 extraction/sent.py <PMC全文名不含.txt> [条数=12]` | 从 `documents/fulltext_pmc/` 抽含百分数且提到基线/多代理的句子 |
 
 > 前三个工具读 `extraction/text/<名>.txt`，最后一个读 `documents/fulltext_pmc/<名>.txt`，**文件名都不带扩展名**。
+>
+> **用 `grep` 搜这些文本时一律加 `-a`。** 16 个文件含 NUL 字节，普通 `grep` 会判定为二进制并**静默返回空结果**，不报错。Python 读取不受影响。
 
 ---
 

@@ -1,0 +1,114 @@
+=== FIRST PAGES (title, authors, abstract) ===
+From Debate to Decision: Conformal Social Choice for Safe Multi-Agent
+                                                                     Deliberation
+
+                                                     Mengdie Flora Wang1 , Haochen Xie1 , Guanghui Wang 1 , Aijing Gao,
+                                                         Guang Yang1 , Ziyuan Li2 , Qucy Wei Qiu2 , Fangwei Han2 ,
+                                                         Hengzhi Qiu 2 , Yajing Huang2 , Bing Zhu2 , Jae Oh Woo1
+                                                                   1
+                                                                     AWS Generative AI Innovation Center,
+                                                           2
+                                                             HSBC Holdings Plc., HSBC Technology Center, China
+
+
+                                                              Abstract
+                                            Multi-agent debate improves LLM reasoning,
+
+
+
+
+arXiv:2604.07667v1 [cs.AI] 9 Apr 2026
+                                            yet agreement among agents is not evidence
+                                            of correctness. When agents converge on a
+                                            wrong answer through social reinforcement,
+                                            consensus-based stopping commits that error
+                                            to an automated action with no recourse. We
+                                            introduce Conformal Social Choice, a post-hoc
+                                            decision layer that converts debate outputs into
+                                            calibrated act-versus-escalate decisions. Ver-
+                                                                                                   Figure 1: The cost of acting without calibrated refusal.
+                                            balized probability distributions from heteroge-
+                                                                                                   Consensus stopping never escalates (0% escalation rate)
+                                            neous agents are aggregated via a linear opinion
+                                                                                                   but commits to high error rates (up to 32.1%). Confor-
+                                            pool and calibrated with split conformal predic-
+                                                                                                   mal stopping trades automation for safety: by escalating
+                                            tion, yielding prediction sets with a marginal
+                                                                                                   uncertain cases to human review, it dramatically reduces
+                                            coverage guarantee: the correct answer is in-
+                                                                                                   error among the cases it does act on. At α=0.05, 81.9%
+                                            cluded with probability ≥ 1−α, without as-
+                                                                                                   of wrong-consensus cases are escalated instead of acted
+                                            sumptions on individua
+
+=== SECTION HEADINGS ===
+Abstract | 1   Introduction | 2   Related Work | 4   Experimental Setup | Dataset. We evaluate on MMLU-Pro (Wang | 6   Conclusion
+
+=== BENCHMARK (12 sentences, first 12) ===
+- On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek- R1, Qwen-3 32B), coverage stays within 1–2 debate to a single point estimate—majority vote points of the target.
+- (iii) Operational mitigation: hoc decision layer that converts debate outputs into On eight MMLU-Pro domains, the conformal layer calibrated act-versus-escalate decisions, requiring provides a safer operating point—coverage within no retraining and no access to model internals.
+- We evaluate on MMLU-Pro (Wang = {y : Psocial (y | x) ≥ 1 − q̂}.
+- The expanded option For a new test input x, the system executes the space (compared to MMLU’s 4 options) makes the debate, computes Psocial (· | x), and constructs the task substantially harder and better differentiates prediction set: methods.
+- (%) 2 84.6 79.0 62.5 69.6 97.1 77.8 88.9 53.9 83.3 69.2 75.0 57.1 84.6 79.4 90.9 93.3 3 70.0 92.9 75.0 92.3 90.0 42.9 100.0 100.0 100.0 100.0 75.0 80.0 72.7 71.4 100.0 83.3 Table 1: Conformal prediction results with early stopping on MMLU-Pro (Haiku + DeepSeek-R1 + Qwen-3 32B).
+- On eight empirically coincides with substantially higher MMLU-Pro domains, the conformal layer inter- singleton accuracy than consensus stopping.
+- Preprint, MMLU-Pro’s 10-option format; on tasks with arXiv:2510.12697.
+- MMLU-Pro: A more robust Pettit, Catherine Olsson, Sandipan Kundu, Saurav and challenging multi-task language understanding Kadavath, Andy Jones, Anna Chen, Ben Mann, benchmark.
+- The eight MMLU-Pro do- renormalized to sum to one.
+- Vote H+D+Q (Rd 2) 79.6 65.8 88.7 89.8 94.0 87.2 80.3 82.3 H+D+Q (Rd 3) 80.0 66.7 88.6 89.9 94.2 87.4 80.7 82.3 Table 4: Point-estimate baselines (%) on MMLU-Pro.
+- (%) 2 86.4 73.8 64.3 66.7 97.4 66.7 88.9 73.3 75.0 75.0 80.8 55.6 88.2 84.0 88.9 94.4 3 75.0 91.7 80.0 90.9 91.7 50.0 78.6 100.0 100.0 50.0 75.0 66.7 70.0 77.3 83.3 66.7 Table 6: Conformal prediction results with entropy-based weighting (λ=1) and early stopping on MMLU- Pro.
+- (%) 2 — — — — 93.8 — — — 3 — — — — — — — — 0 65.77 60.62 82.86 83.54 91.72 85.78 80.44 81.45 Accuracy 1 77.32 64.07 86.57 89.08 94.08 86.97 81.91 81.20 (%) 2 79.79 64.97 87.46 89.08 93.93 86.49 82.15 81.70 3 79.79 66.06 87.28 89.54 94.23 86.73 82.89 81.70 Table 8: Conformal prediction results at α = 0.01 (99% target coverage) across debate rounds 0–3 on MMLU-Pro.
+
+=== BASELINE (17 sentences, first 12) ===
+- On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek- R1, Qwen-3 32B), coverage stays within 1–2 debate to a single point estimate—majority vote points of the target.
+- detects agreement but cannot tell whether it is cor- rect, and point-estimate aggregation—majority vot- ing, weighted averaging, or argmax—then commits 1 Introduction the system, discarding uncertainty that could have Multi-agent debate systems often end in unani- flagged the error (Genest and Zidek, 1986).
+- We em- consistency (Wang et al., 2023) provide comple- ploy a heterogeneous ensemble of N LLM agents mentary signals, but all remain single-agent meth- to promote diversity of reasoning strategies (Liang ods.
+- Unlike majority vot- iff Psocial (y | x) ≥ 1− q̂), directly linking set mem- ing, which reduces each agent’s output to a single bership to social probability and making the auto- vote, the social probability preserves the intensity mate/escalate decision transparently interpretable.
+- Given the calibration set distinction that majority voting loses entirely.
+- The set size |C(x)| provides a calibrated mea- Baselines.
+- ods, where debate + majority voting achieves the Proposition 3 (Conditions for singleton automa- highest accuracy (66.7–94.2% across domains), tion).
+- Then: (1) |C(x)| = and static majority voting (Appendix Table 4 and 1 (automation) iff p1 ≥ τ and p2 < τ ; equivalently, C).
+- with point-estimate majority voting (Appendix D), At α=0.05, coverage remains near 95% across all where accuracy plateaus after round 1 and provides rounds for most domains.
+- Self-consistency improves chain Preprint, arXiv:2305.19118.
+- Single Agent (Greedy) threshold q̂ is computed independently for each do- uses standard top-1 prediction from each individual main and each debate round, enabling analysis of LLM, providing a lower bound on ensemble per- how coverage and set size evolve across rounds.
+- Single Agent Self-Reflection has a single agent iteratively review and revise its answer over D Point-Estimate Baselines k rounds, testing whether multi-round reasoning without diversity suffices.
+
+=== ARCHITECTURE (125 sentences, first 12) ===
+- When agents converge on a wrong answer through social reinforcement, consensus-based stopping commits that error to an automated action with no recourse.
+- We introduce Conformal Social Choice, a post-hoc decision layer that converts debate outputs into calibrated act-versus-escalate decisions.
+- balized probability distributions from heteroge- Consensus stopping never escalates (0% escalation rate) neous agents are aggregated via a linear opinion but commits to high error rates (up to 32.1%).
+- At α=0.05, 81.9% cluded with probability ≥ 1−α, without as- of wrong-consensus cases are escalated instead of acted sumptions on individual model calibration.
+- Each arrow connects the same domain under the hierarchical action policy maps singleton sets two stopping rules.
+- On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek- R1, Qwen-3 32B), coverage stays within 1–2 debate to a single point estimate—majority vote points of the target.
+- The key finding is not or argmax—and uses agreement as the stopping that debate becomes more accurate, but that signal.
+- The real deployment question is not who the conformal layer makes its failures action- won the debate?
+- able: 81.9% of wrong-consensus cases are inter- Current systems have no answer to this ques- cepted at α=0.05.
+- LLM agents conform to perceived majority act on cases where debate is confidently wrong, opinions (Perez et al., 2023; Sharma et al., 2024), the remaining conformal singletons reach 90.0– and in multi-agent debate this social reinforcement 96.8% accuracy (up to 22.1pp above consensus stopping)—a selection effect, not a reasoning can produce wrong consensus: agents converge improvement.
+- detects agreement but cannot tell whether it is cor- rect, and point-estimate aggregation—majority vot- ing, weighted averaging, or argmax—then commits 1 Introduction the system, discarding uncertainty that could have Multi-agent debate systems often end in unani- flagged the error (Genest and Zidek, 1986).
+- The re- mous answers—and unanimous answers can still sult is uncalibrated commitment: wrong consensus be wrong.
+
+=== ABLATION (3 sentences, first 12) ===
+- N i πi (y | x), which is invariant to any permuta- tion of the agent indices.
+- F.1 Stringent Coverage: α = 0.01 Results F Ablation: Uniform vs.
+- Our entropy-based weight- maintain large sets: Law’s average set size of ing ablation (Appendix F) shows negligible differ- 6.99 reflects genuine ambiguity among 10 options, ences from uniform weights after debate conver- where multiple answers may appear plausible un- gence; however, accuracy-based or learned weight- der different legal interpretations.
+
+=== COST (14 sentences, first 12) ===
+- Ver- Figure 1: The cost of acting without calibrated refusal.
+- This safety comes at the cost on an incorrect answer with high apparent confi- of automation, but the operating point is user- dence.
+- These are aggregated via a linear opinion pool into social probabilities (Stage 2), calibrated using a held-out set to compute the conformal threshold q̂ (Stage 3), and used to construct prediction sets with a hierarchical action policy (Stage 4).
+- The 1–2 points of the 1−α target, singleton accuracy up pipeline aggregates verbalized probability distri- to 22.1pp above consensus stopping—at the cost butions from heterogeneous LLM agents into a of resolving fewer cases autonomously (§5).
+- coverage guarantee is marginal—the action pol- Proposition 2 (Threshold form of the prediction icy provides a well-calibrated risk budget over the set).
+- The expanded option For a new test input x, the system executes the space (compared to MMLU’s 4 options) makes the debate, computes Psocial (· | x), and constructs the task substantially harder and better differentiates prediction set: methods.
+- The threshold (terminate when all agents agree)—is fast but fun- q̂ is computed independently per domain and round.
+- Conformal singleton accuracy is 90.0– ping yields higher singleton accuracy than con- 96.8% across all eight domains (Table 2), up to 22.1 sensus stopping, at the cost of resolving fewer percentage points higher than consensus stopping cases automatically.
+- The cepts 81.9% of wrong-consensus cases at α=0.05, gains in singleton accuracy come at the cost and the remaining singletons achieve 90.0–96.8% of automation coverage: on Math (−0.3pp), accuracy—a selection effect of calibrated refusal, conformal stopping offers no advantage, while on not a reasoning improvement.
+- Improving factuality and reasoning in language models through Computational cost.
+- scores), the debate overhead may be prohibitive for latency-sensitive applications.
+- The generation temperature is set to 0.7 r X with top-p sampling at 1.0 and a maximum token srank nc (x, y) = Psocial (σ(j) | x).
+
+=== SAMPLE_SIZE (6 sentences, first 12) ===
+- ematics (n=1,351), Physics (n=1,299), Chem- 3.5 Stage 4: Prediction Set Construction and istry (n=1,132), Law (n=1,101), Engineering Action Policy (n=969), Economics (n=844), Health (n=818), and Psychology (n=798).
+- By aggregating prediction introduces only 2 new wrong singletons verbalized probabilities from heterogeneous agents out of 4,158 samples (0.05%), yielding a net via a linear opinion pool and calibrating with split error-prevention ratio of 240:1 (Appendix G).
+- Engineering (n=969) combines applied problem- solving across multiple disciplines.
+- For each domain, a (n=844) requires analytical reasoning over mar- 50/50 random split of the data produces calibra- ket and policy concepts.
+- Health (n=818) covers tion and test sets (exchangeability is maintained biomedical knowledge with clinical reasoning.
+- We evaluate at miscoverage chology (n=798) involves behavioral science with levels α ∈ {0.05

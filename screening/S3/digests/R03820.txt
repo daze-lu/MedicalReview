@@ -1,0 +1,114 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedConMA: A Confidence-Driven
+Multi-agent Framework for Medical Q&A
+Rui Wang1,3 , Yonghe Chen1,3 , Weiyu Zhang1,3(B) , Jiasheng Si1,3 ,
+Hongjiao Guan1,3 , Xueping Peng2 , and Wenpeng Lu1,3
+1
+
+Key Laboratory of Computing Power Network and Information Security, Ministry
+of Education, Shandong Computer Science Center (National Supercomputer Center
+in Jinan), Qilu University of Technology (Shandong Academy of Sciences),
+Jinan, China
+2
+Australian Artiﬁcial Intelligence Institute, University of Technology Sydney,
+Sydney, Australia
+3
+Shandong Provincial Key Laboratory of Computing Power Internet and Service
+Computing, Shandong Fundamental Research Center for Computer Science,
+Jinan, China
+zwy@qlu.edu.cn
+Abstract. Medical Q&A tasks aim to address healthcare questions by
+analyzing medical data, playing a critical role in supporting patient
+care and informed decision-making. Recent research on LLMs in medical
+Q&A tasks underscores their potential to tackle complex medical questions through advanced reasoning and the integration of external knowledge. However, these studies predominantly emphasize complex questions, often overlooking simpler ones, which leads to increased computational overhead and higher risks of inaccuracies. To overcome these challenges, we propose a multi-agent framework that diﬀerentiates between
+complex and simple questions by leveraging conﬁdence scores generated
+by distinct agents. The framework dynamically generates domain-speciﬁc
+agents that assess question diﬃculty based on conﬁdence scores, allowing
+for the application of tailored processing strategies. Ultimately, agents
+converge on a ﬁnal answer through a voting mechanism. Our approach
+demonstrates signiﬁcant improvements across eight datasets, highlighting the eﬀectiveness of the proposed framework. Our code can be found
+at https://github.com/w1031343245/MedConMA.git.
+Keywords: Multi Agents · Medical Q&A · Large Language Model
+
+1
+
+Introduction
+
+Medical Q&A tasks play a pivotal role in healthcare by delivering precise answers
+to a diverse spectrum of medical questions [16]. These questions range from simple factual information to complex decisions involving diagnosis and treatment
+[15, 22]. The accuracy and timeliness of these responses are crucial for guiding
+clinical decisions and optimizing patient outcomes. In multiple-choice Q&A settings, the task shifts to selecting the most suitable response from a set of options
+[29], where the selected answer must not only be accurate but also highly relevant
+to the patient’s speciﬁc condition [9, 19].
+c
+ The Author(s), under exclusive license to Springer Nature Singapore Pte Ltd. 2025
+X. Wu et al. (Eds.): PAKDD 2025, LNAI 15872, pp. 421–433, 2025.
+https://doi.org/10.1007/978-981-96-8180-8_33
+
+422
+
+R. Wang et al.
+
+Fig. 1. An example of our framework. The top section shows the assistant agent assigning a suitable domain agent based on the question; the middle section indicates the
+domain agent seeking additional knowledge for complex question; and the bottom
+section reﬂects that a voting mechanism is used to select the option chosen by the
+majority of agents.
+
+Existing approaches to medical Q&A tasks using LLMs can be broadly classiﬁed into several strategies. One prominent method involves ﬁne-tuning pretrained models like GPT and BERT on domain-speciﬁc medical datasets to
+improve their ability to generate accurate and contextually relevant clinical
+responses [2, 13, 31]. For instance, the Med-BERT model [23], designed spec
+
+=== SECTION HEADINGS ===
+Abstract. Medical Q&A tasks aim to address healthcare questions by | Introduction | datasets. | Related Work | Method | Experiments | Experimental Setup | Dataset | Results and Analysis | Ablation Study | Conclusion
+
+=== BENCHMARK (14 sentences, first 12) ===
+- A notable approach is the hybrid LLM-KG system employed in projects like PubMedQA [10], which combines deep language comprehension with biomedical databases to deliver more contextually aware and precise answers.
+- For MMLU sub-tasks with fewer than 300 samples, all available samples are used.
+- MedQAUSMLE [9] and MedMCQA [19] are multiple-choice question datasets centered on the medical domain.
+- MedQA-USMLE comprises questions derived from the United States Medical Licensing Examination (USMLE), while MedMCQA is a recently developed large-scale dataset designed to reﬂect real-world medical entrance exam questions.
+- PubMedQA [10] is a specialized biomedical questionanswering dataset sourced from PubMed abstracts, where the task involves answering research questions with yes, no, or maybe.
+- Lastly, the MMLU [7] dataset spans 57 subjects across STEM, humanities, and social sciences.
+- 5 Results and Analysis As shown in Table 2, our framework achieves the highest accuracy across all datasets except for PubMedQA.
+- Accuracy performance of GPT-4 API on MedMcQA and MedQA-USMLE Method MedMCQA MedQA-USMLE zero_shot 71.0 82.7 few_shot 56.0 81.0 cot 70.7 84.3 84.7 MedConMA 73.3 Table 4.
+- Conduct ablation experiments on the MedMCQA dataset.
+- For challenging datasets such as MedMCQA, increasing the number of agents improved accuracy (54.7% ← 58.7%), likely due to the need for specialized agents to address multi-domain complexity.
+- However, for simpler datasets such as MMLU sub-tasks, adding more agents slightly reduced accuracy (e.g., 78.2% ← 77.0%) because simpler questions require fewer domains, and extra agents can dilute the eﬀectiveness of key experts.
+- 3, are based on 1,000 MedMCQA data points and show that the Knowledge Adjustment method works well for classifying questions, allowing the model to output varying conﬁdence levels based on question diﬃculty.
+
+=== BASELINE (9 sentences, first 12) ===
+- 4.3 Baselines We compare our method against four baseline approaches and one multi-agent framework to better evaluate its eﬀectiveness.
+- The four baseline methods include Zero-shot [12], Few-shot [17], Chain-of-Thought (CoT) [28], and a combination of Few-shot and CoT.
+- Table 2 shows that adding more prompt content, such as in the Few-shot method and the combined Few-shot with CoT method, can sometimes introduce excessive information.
+- Accuracy performance of GPT-4 API on MedMcQA and MedQA-USMLE Method MedMCQA MedQA-USMLE zero_shot 71.0 82.7 few_shot 56.0 81.0 cot 70.7 84.3 84.7 MedConMA 73.3 Table 4.
+- The eﬀectiveness of our framework is validated through extensive comparisons with four baseline methods and a multi-agent approach across eight datasets, highlighting its capability to eﬃciently manage questions of varying complexity.
+- Kojima, T., Gu, S.S., Reid, M., Matsuo, Y., Iwasawa, Y.: Large language models are zero-shot reasoners.
+- Mann, B., et al.: Language models are few-shot learners.
+- Tang, X., et al.: MedAgents: large language models as collaborators for zero-shot medical reasoning.
+- Wei, J., et al.: Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ARCHITECTURE (29 sentences, first 12) ===
+- Medical Q&A tasks aim to address healthcare questions by analyzing medical data, playing a critical role in supporting patient care and informed decision-making.
+- To overcome these challenges, we propose a multi-agent framework that diﬀerentiates between complex and simple questions by leveraging conﬁdence scores generated by distinct agents.
+- Keywords: Multi Agents · Medical Q&A · Large Language Model 1 Introduction Medical Q&A tasks play a pivotal role in healthcare by delivering precise answers to a diverse spectrum of medical questions [16].
+- Many existing methods treat all data uniformly, focusing on overall MedConMA: A Conﬁdence-Driven Multi-agent Framework for Medical Q&A 423 dataset performance without accounting for the varying complexity of questions.
+- To address the challenges arising from varying levels of complexity in medical QA datasets, we propose a novel Conﬁdence-Driven Multi-Agent Framework.
+- For more ambiguous or potentially misleading questions, the framework incorporates a multi-round voting mechanism [30], where diﬀerent agents aggregate their responses.
+- This collaborative, multi-agent design improves both accuracy and robustness, as each agent leverages its domain expertise to reﬁne the ﬁnal prediction, resulting in more reliable answers for complex medical questions.
+- (2) The framework incorporates a multi-agent voting mechanism, which signiﬁcantly enhances performance, particularly when dealing with datasets containing a large number of ambiguous or misleading questions.
+- 2.2 Multi-agent in Medical Domains Recent research explore the integration of multi-agent framework with LLMs to improve performance across various tasks.
+- (2024) [14] propose a framework in which multiple agents collaborate to tackle complex queries, with each agent specializing in distinct components of the problem.
+- (2023) [4, 26] leverage multi-agent systems in medical question answering, where agents contribute diverse knowledge and perspectives to a single question, thereby enhancing accuracy and the depth of reasoning.
+- While these multi-agent approaches enhance the robustness of LLMs in handling complex tasks, they fail to consider the varying complexity of questions encountered in real-world medical applications.
+
+=== ABLATION (3 sentences, first 12) ===
+- Conduct ablation experiments on the MedMCQA dataset.
+- 5.1 Ablation Study Our framework comprises three key modules: agent gathering, question answering, and agent voting.
+- To evaluate the contribution of each module, we conducted an ablation study by removing individual components and measuring the impact on overall accuracy.
+
+=== COST (2 sentences, first 12) ===
+- The ﬁrst challenge is the substantial cost of acquiring and annotating the vast amount of domain-speciﬁc medical data required for training [11].
+- Medical data is often subject to strict privacy regulations, and expert annotation is both time-intensive and costly, limiting the availability of high-quality datasets [3].
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Due to resource limitations, we select 300 samples from each dataset for the experiments.
+- For MMLU sub-tasks with fewer than 300 samples, all available samples are used.

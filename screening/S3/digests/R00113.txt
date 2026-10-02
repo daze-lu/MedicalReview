@@ -1,0 +1,56 @@
+=== FIRST PAGES (title, authors, abstract) ===
+A Self-Controlled Benchmark of Retrieval-Augmented Generation for Large Language Models on Clinical Guideline Questions
+Correspondence: babak.saravi@med.uni-duesseldorf.de
+These authors contributed equally to this work.
+AbstractBackground/Objectives: Large language models (LLMs) show promise for clinical decision support, yet their accuracy in interpreting specialized medical guidelines remains uncertain. Retrieval-augmented generation (RAG) may enhance performance by grounding responses in authoritative knowledge bases. This study aimed to compare the accuracy, comprehensiveness, and safety of RAG-enhanced versus standard LLMs for answering clinical questions derived from the German S3 guideline for oral cavity carcinoma. Methods: We conducted a prospective, single-blind benchmark study evaluating six LLMs: one RAG-enhanced model (Custom GPT with guideline access), one consensus-based model (ConsensusGPT), and four standard models (DeepSeek-V3.2, Mistral Small 3.2, Qwen3-Next-80B, GPT-OSS-120B). Fifty clinical questions covering 17 guideline domains were presented to each model three times, yielding 900 evaluations. Three expert reviewers assessed responses using 5-point Likert scales for accuracy, comprehensiveness, and clarity, under a single-blind procedure, the effectiveness of which was tested by a pre-specified manipulation check. We then ran a paired within-model experiment in which each base model was queried with and without guideline access through a transparent, openly released retrieval pipeline, and scored every response with a condition-blind automated judge alongside deterministic retrieval metrics computed from the logs. Secondary outcomes included hallucination rates and guideline citation behavior. Inter-rater reliability was assessed using intraclass correlation coefficients (ICCs). Results: In a paired within-model design that held each base model fixed, adding transparent guideline retrieval improved accuracy—significantly in the three weaker open-weight models (Mistral, Qwen3, and GPT-OSS) and directionally in the already-strong DeepSeek and GPT-5 bases. Because a pre-specified blinding check found that experts could still identify retrieval-augmented answers with 98.5% accuracy, we anchored causal interpretation on measures that do not depend on the human raters, ranked by their independence: deterministic, log-derived retrieval metrics first, and then an automated, condition-blind LLM judge, whose agreement with the experts (Spearman ρ = 0.81, 95.7% within-one agreement) establishes shared calibration rather than independence from their bias. Deterministically from the retrieval logs, citation groundedness rose from 0% to 51–89% and retrieval recall@5 was 92%. On the judge, content-level hallucination fell from 42% to 4% and accuracy rose by a pooled +0.64 points (95% CI 0.47–0.80); the accuracy gain persisted after adjustment for response length (+0.48, 95% CI 0.22–0.73), which retrieval shortened rather than lengthened. The accuracy gain was large for weaker base models and small or non-significant for already-strong ones, whereas the hallucination and auditability gains were consistent across all models. The human ratings reproduced the judge’s accuracy effect (+0.61, 95% CI 0.49–0.74), and GPT-5 run through the transparent pipeline showed no significant difference from the proprietary Custom GPT (judge accuracy 4.48 vs. 4.58). Conclusions: Guideline retrieval yields a reproducible, largely base-independent i
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | Evaluation Dimensions and Rating Criteria. | 3. Results | 4. Discussion | 5. Conclusions | Data Availability Statement
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Studies evaluating GPT-4 on the United States Medical Licensing Examination (USMLE) have reported accuracy rates of 85–90% [22,23], substantially higher than the 2.54–2.86 mean scores on the original human scale (the same models scored 3.40–4.08 on the automated judge, Table 6) observed for non-RAG models in our study.
+
+=== BASELINE (3 sentences, first 12) ===
+- Similarly, no significant differences were found among the four models without guideline access (DeepSeek, Mistral, Qwen3, GPT-OSS; all pairwise p > 0.05), suggesting comparable baseline performance when LLMs lack domain-specific knowledge retrieval.
+- The oracle-retrieval condition reached 4.96 accuracy with 0% hallucination for DeepSeek (a single-model existence proof, not a general ceiling).
+- The oracle-retrieval arm was single-model, evidence beyond the index guideline is limited to a single same-specialty pilot, the groundedness and recall metrics depend on a team-built gold question-to-section mapping (inter-annotator agreement reported), and hosted generation is bounded by API and model-version stability.
+
+=== ARCHITECTURE (25 sentences, first 12) ===
+- Methods: We conducted a prospective, single-blind benchmark study evaluating six LLMs: one RAG-enhanced model (Custom GPT with guideline access), one consensus-based model (ConsensusGPT), and four standard models (DeepSeek-V3.2, Mistral Small 3.2, Qwen3-Next-80B, GPT-OSS-120B).
+- Clinical practice guidelines represent the gold standard for evidence-based medical decision-making, synthesizing the best available evidence with expert consensus to provide actionable recommendations.
+- The five-year survival rate remains approximately 40–50%, highlighting the critical importance of guideline-concordant care in improving patient outcomes [9].
+- A critical limitation of standard LLMs is their reliance on knowledge acquired during pre-training, which may be outdated, incomplete, or incorrect for specialized medical domains [11].
+- S3 guidelines represent the highest methodological quality level in the German guideline classification system, featuring systematic evidence searches, formal consensus processes, and explicit recommendation grades.
+- Recommendation grades in the guideline follow the GRADE system: Grade A (“shall”/strong recommendation, based on high-quality evidence), Grade B (“should”/moderate recommendation), Grade 0 (“may”/open recommendation), and Expert Consensus (EK, based on clinical expertise when evidence is lacking).
+- Discrepancies were resolved through discussion with a senior consultant.
+- The models were chosen to represent three deployment paradigms relevant to the clinical setting rather than to sample the model landscape exhaustively: a guideline-grounded retrieval-augmented system (Custom GPT), a literature-augmented system (ConsensusGPT), and unaugmented base models.
+- Model versions and access: Custom GPT and ConsensusGPT were built on GPT-5 via the OpenAI interface; the four open-weight checkpoints were accessed via the DeepInfra API (deepseek-ai/DeepSeek-V3.2-Exp, mistralai/Mistral-Small-3.2-24B-Instruct-2506, Qwen/Qwen3-Next-80B-A3B-Instruct, openai/gpt-oss-120b); the transparent-pipeline arm used gpt-5-chat-latest (OpenAI).
+- For Custom GPT and ConsensusGPT, queries were executed manually through the respective web interfaces, with responses copied verbatim to the dataset.
+- Prior to the main evaluation, reviewers completed a calibration session involving joint assessment of 10 pilot responses with discussion of rating criteria and resolution of discrepancies.
+- All 650 responses of the paired round—including Custom GPT and ConsensusGPT—were re-randomized and re-scored on the normalized text by the three blinded experts.
+
+=== ABLATION (2 sentences, first 12) ===
+- 4.78); no equivalence margin was pre-specified, and the interval does not exclude a modest difference in either direction, showing the flagship result is reproducible without the vendor interface.
+- Refitting the paired model with length as a covariate attenuated but did not remove the retrieval effect (pooled +0.48 points, 95% CI 0.22–0.73, p < 0.001, vs.
+
+=== COST (14 sentences, first 12) ===
+- We then ran a paired within-model experiment in which each base model was queried with and without guideline access through a transparent, openly released retrieval pipeline, and scored every response with a condition-blind automated judge alongside deterministic retrieval metrics computed from the logs.
+- Retrieval-augmented generation (RAG) has emerged as a promising approach to address this limitation by enabling models to access and cite authoritative knowledge bases at inference time [12,13].
+- Additional widely used systems (e.g., Claude, Gemini, GPT-4o, Llama-3.x) were not included, primarily to manage cost and keep the study scope tractable; the selection is therefore paradigm-representative rather than exhaustive, and broader model coverage is a direction for future work.
+- Maximum token length was set to 2000 tokens to accommodate comprehensive responses.
+- The guideline was parsed with PyMuPDF and segmented into structure-aware chunks of approximately 400 tokens with 64-token overlap.
+- Generation used temperature 0.2, a 2000-token limit, and three replicates, and every retrieved passage was logged.
+- A minimum interval of 1.5 s was enforced between consecutive API calls to respect rate limits and ensure independent responses.
+- Responses were automatically saved to a structured dataset after each query, with timestamps and token usage metadata.
+- We applied a deterministic normalizer that deleted all source-identifying citations and provided-context and version references uniformly across arms; a token-level audit and a manual spot-check of 50 responses confirmed that only citation and meta tokens were removed and no clinical content was altered.
+- Estimated marginal means and the pre-specified contrast of Custom GPT (RAG) versus the mean of the five comparator models were computed with Kenward–Roger-adjusted degrees of freedom.
+- Citation groundedness and faithfulness were computed deterministically from the logs.
+- To test directly whether an automated judge simply rewards longer answers, we computed the length of every scored response and refitted the paired models with length as a covariate, and examined the length-accuracy association within and across conditions.
+
+=== SAMPLE_SIZE (6 sentences, first 12) ===
+- Each of the 50 questions was presented to each of the six LLMs three times (replicates) to assess response consistency, yielding a total of 900 query-response pairs (50 × 6 × 3).
+- For clarity of counts, the original study comprised 900 responses (6 systems × 50 questions × 3 replicates); the paired round re-scored 650 arm-question responses (13 arms × 50); and the automated judge (Section 2.6.5) scored 1100 responses.
+- With 50 questions × 3 replicates = 150 observations per LLM (total N = 900), we exceeded this requirement by 39%.
+- Mixed-Effects Sensitivity Analysis Because the response-level observations were clustered—each of the 50 questions was answered by all six models, with three replicates per model—we performed a confirmatory mixed-effects analysis.
+- Question types included factual questions (n = 396, 44.0%), recommendation-level questions (n = 306, 34.0%), clinical decision questions (n = 108, 12.0%), and case vignettes (n = 90, 10.0%).
+- Difficulty levels were distributed as easy (n = 162, 18.0%), medium (n = 414, 46.0%), and hard (n = 324, 36.0%).

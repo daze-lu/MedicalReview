@@ -1,0 +1,110 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at ICLR 2026
+
+T EXTUAL E QUILIBRIUM P ROPAGATION
+C OMPOUND AI S YSTEMS
+
+FOR
+
+D EEP
+
+Minghui Chen1,2 , Wenlong Deng2,3 , James Zou4 , Han Yu1 , Xiaoxiao Li2,3∗
+1
+Nanyang Technological University 2 University of British Columbia
+3
+Vector Institute 4 Stanford University
+
+arXiv:2601.21064v3 [cs.LG] 2 Apr 2026
+
+A BSTRACT
+Large language models (LLMs) are increasingly deployed as part of compound
+AI systems that coordinate multiple modules (e.g., retrievers, tools, verifiers)
+over long-horizon workflows. Recent approaches that propagate textual feedback
+globally (e.g., TextGrad (Yuksekgonul et al., 2025)) make it feasible to optimize
+such pipelines, but we find that performance degrades as system depth grows.
+In particular, long-horizon agentic workflows exhibit two depth-scaling failure
+modes: (1) exploding textual gradient, where textual feedback grows exponentially with depth, leading to prohibitively long message and amplifies evaluation biases; and (2) vanishing textual gradient, where limited long-context ability causes models overemphasize partial feedback and compression of lengthy
+feedback causes downstream messages to lose specificity gradually as they propagate many hops upstream. To mitigate these issues, we introduce Textual
+Equilibrium Propagation (TEP), a local learning principle inspired by Equilibrium Propagation in energy-based models (Scellier & Bengio, 2017). TEP
+includes two phases: 1) a free phase where a local LLM critics iteratively refine prompts until reaching equilibrium (no further improvements are suggested);
+and 2) a nudged phase which applies proximal prompt edits with bounded modification intensity, using task-level objectives that propagate via forward signaling rather than backward feedback chains. This design supports local prompt
+optimization followed by controlled adaptation toward global goals without the
+computational burden and signal degradation of global textual backpropagation.
+Across long-horizon QA benchmarks and multi-agent tool-use dataset, TEP consistently improves accuracy and efficiency over global propagation methods such
+as TextGrad. The gains grows with depth, while preserving the practicality of
+black-box LLM components in deep compound AI system. Code is available on
+https://github.com/MinghuiChen43/TEP.
+
+1
+
+I NTRODUCTION
+
+Compound artificial intelligence (AI) systems (i.e., pipelines that coordinate large language models
+(LLMs), retrievers, tools, verifiers, etc.) are becoming a popular way for deploying AI in settings
+that require multi-step sequential reasoning and external tools (Yao et al., 2023; Shinn et al., 2023).
+Emerging benchmarks place greater emphasis on long-horizon behaviors such as multi-hop reasoning, iterative planning, and multi-tool interaction at realistic scales (e.g., WebArena (Zhou et al.,
+2024) for web interaction, and ToolBench (Qin et al., 2024) for large-scale tool calls). As workflow
+depth and task complexity grow, single-agent architectures reveal fundamental limitations: they
+lack the specialized expertise for diverse subtasks (Khattab et al., 2024), accumulate errors without
+intermediate correction (Shinn et al., 2023), and hit context limits when handling long execution
+traces (Liu et al., 2024).
+TextGrad (Yuksekgonul et al., 2025) pioneered “automatic differentiation via text” for compound
+AI systems. It back-propagates textual feedback from an LLM-as-judge upstream through the computation graph to update agent configuration
+
+=== SECTION HEADINGS ===
+approach is correct; pure implementation | Limitations in long-horizon reasoning tasks | frameworks while remaining model-agnostic. | Method | Ablation on TEP Components. Figure 4 | Evaluation Framework:
+
+=== BENCHMARK (5 sentences, first 12) ===
+- PubMedQA (Jin et al., 2019) (biomedical QA).
+- Method CoT HBC DSPy TextGrad TextGrad w/ Sum TEP (Ours) PubMedQA Medical Analysis (Acc.) STARK-PRIME Complex Retrieval (MRR) HotpotQA RAG (F1) BigCodeBench Verified Code Gen.
+- Pubmedqa: A dataset for biomedical research question answering.
+- D.3 TEP C ONVERGENCE A NALYSIS Figure 5 provides detailed convergence analysis of TEP on PubMedQA, demonstrating distinct optimization dynamics at local and global levels.
+- TEP ×1 ×2 841 1450 1856 4224 1673 2740 1902 2587 To better demonstrate the efficiency, we demonstrate the token usage under task PubMedQA and shown in Table 4, TEP has comparable token usage to TextGrad at the smaller scale, but grows much more slowly as the scale increases, leading to substantially less token cost at most ×2 for TextGrad with at scale 2.
+
+=== BASELINE (15 sentences, first 12) ===
+- As workflow depth and task complexity grow, single-agent architectures reveal fundamental limitations: they lack the specialized expertise for diverse subtasks (Khattab et al., 2024), accumulate errors without intermediate correction (Shinn et al., 2023), and hit context limits when handling long execution traces (Liu et al., 2024).
+- 6 Published as a conference paper at ICLR 2026 Baselines.
+- We compare TEP against five strong baselines, summarized below.
+- Chain-of-Thought (CoT) (Wei et al., 2022): Standard prompting with step-by-step reasoning; no learning or prompt updates.
+- We detail the computational cost of each baselines in the Appendix D.4.
+- Method CoT HBC DSPy TextGrad TextGrad w/ Sum TEP (Ours) PubMedQA Medical Analysis (Acc.) STARK-PRIME Complex Retrieval (MRR) HotpotQA RAG (F1) BigCodeBench Verified Code Gen.
+- TextGrad with Summarization shows modest improvements over vanilla TextGrad on retrieval tasks (STARK-PRIME) but its performance drops on reasoning-heavy tasks (HotpotQA, BigCodeBench), suggesting that compression-based solutions cannot fully address textual gradient issues.
+- 8 Method Object GPQA (Acc.) Counting (Acc.) CoT TextGrad TextGrad w/ Sum TEP (Ours) 38.5 41.0 39.5 44.5 72.4 74.2 68.9 81.6 Published as a conference paper at ICLR 2026 hierarchical arithmetic (e.g.,“4 pallets, each with 3 crates, each with 5 boxes, each with 2 bags of 40 screws; 360 discarded—how many remain?”).
+- We compare four methods: CoT (baseline), TextGrad (full backpropagation), TextGrad+Summ.
+- Table 3 shows TEP outperforms all baselines.
+- falls below CoT (39.5%), indicating that compression weakens nuanced reasoning signals.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ARCHITECTURE (45 sentences, first 12) ===
+- TEP includes two phases: 1) a free phase where a local LLM critics iteratively refine prompts until reaching equilibrium (no further improvements are suggested); and 2) a nudged phase which applies proximal prompt edits with bounded modification intensity, using task-level objectives that propagate via forward signaling rather than backward feedback chains.
+- Across long-horizon QA benchmarks and multi-agent tool-use dataset, TEP consistently improves accuracy and efficiency over global propagation methods such as TextGrad.
+- ······ Unit Test Generator Agent Final Code Generator Agent Figure 1: Textual gradient failure modes in deep compound AI systems, an example bug report propagates through a multi-agent code generation pipeline (Problem Analyzer → Code Generator → Test Generator → Final Validator).
+- Bottom–Vanishing gradients: Compression to manage gradient explosion strips away critical specifics (file paths, line numbers, test cases), leaving only generic, non-actionable advice.
+- Critical corrections get buried in long contexts, triggering the “lost in the middle” effect (Liu et al., 2024).
+- TEP adapts this idea to agentic workflows: • Free phase: local LLM critics iteratively refine prompts at each node in the workflow until reaching an “equilibrium”, where no more improvement is suggested by the local critics.
+- This paper makes the following three key contributions: • Identification of critical gaps: We analyze fundamental limitations of TextGrad-style optimization in deep compound AI systems, and formalize exploding and vanishing textual gradients as depth-dependent failure modes that make global backpropagation ineffective for long agentic workflow.
+- • Comprehensive empirical validation: Through extensive experiments on multi-step QA and multi-agent tool-use benchmarks, we demonstrate that TEP consistently outperforms TextGrad (Yuksekgonul et al., 2025) with advantages at greater depths.
+- Compound AI systems that orchestrate multiple LLMs, tools, and other components (Wu et al., 2024a; Khattab et al., 2024) have inspired new optimization approaches for multi-step agentic workflows (Yao et al., 2023; Shinn et al., 2023).
+- A critic LLM evaluates node outputs and generates textual feedback.
+- The update operator Uv is implemented as an LLM that takes the textual feedback gv and current parameters θv as inputs, then produces updated parameters θv′ by rewriting prompts, adjusting hyperparameters, or generating new instructional text that incorporates the critic’s suggestions.
+- For multi-node chains, the update at node v depends on downstream feedback: θv′ = Uv (gv , θv ), gv = C(zv , θv , g ′ ), (3) ′ where g aggregates textual gradients from descendant nodes.
+
+=== ABLATION (4 sentences, first 12) ===
+- This design supports local prompt optimization followed by controlled adaptation toward global goals without the computational burden and signal degradation of global textual backpropagation.
+- 4.5 A BLATION S TUDIES Ablation on TEP Components.
+- TEP Component Ablation Analysis Performance (%) 50 40 30 20 48.7 39.0 HotpotQA (F1) BigCodeBench (Pass Rate) 36.8 36.2 33.5 22.3 10 0 Removing the nudged phase leads to severe ull) ged /o Free TEP (F /o Nud TEP w TEP w degradation—on H OTPOT QA the score colMethod Variants lapses to 22.3% F1 (a 26.4 point drop).
+- This shows that purely local equilibrium (free phase) is not enough to achieve system-level coordina- Figure 4: Component ablation analysis demontion: nodes converge to isolated local optima strating the necessity of both TEP phases across that fail to compose into globally coherent so- task types.
+
+=== COST (37 sentences, first 12) ===
+- Vanishing Textual Gradient Vanishing fix suggestion: • Over-abstraction per agent • Anchors (file/line/tests) ↓ • Becomes non-actionable [Previous 1,624 tokens] + "Complete repository analysis for similar issues: [...
+- Top–Exploding gradients: Each agent adds context to preserve information, causing exponential token growth that buries the actionable one-line fix beneath layers of accumulated texts.
+- OPTIMAS (Wu 3 Published as a conference paper at ICLR 2026 et al., 2025) employs locally trained rewards but requires costly parameter fine-tuning and global evaluations.
+- Let B(g) denote the token count required to transmit feedback g (a practical constraint that TEP’s bounded local updates respect).
+- (4) The key distinction from numerical gradients is that backpropagated textual feedback grows exponentially with SCG depth, potentially exceeding LLM context limits (e.g., 128K tokens).
+- Exploding gradients lead to context overflow and high computational costs, while vanishing gradients leave upstream nodes with generic, unusable feedback.
+- We detail the computational cost of each baselines in the Appendix D.4.
+- We measure two key metrics: feedback token count B(s) quantifying message complexity, and effective update rate ρ(s) measuring the fraction of nodes that successfully improve their outputs based on received feedback.
+- The token count increases from 2K at s = 1 to over 32K at s = 5, approaching the context limits of modern LLMs.
+- When TextGrad uses summarization to manage token budgets (TextGrad w/ Sum), gradient specificity decays quickly with depth.
+- Compressed feedback loses actionable details—transforming specific corrections like “fix undefined variable result on ...” into generic suggestions like “improve code quality”—validating our analysis of information decay under bounded token constraints.
+- TEP exhibits fundamentally different scaling behavior, keeping nearly constant token complexity and showing only modest performance degradation (37% to 33% update success rate).

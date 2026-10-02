@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Article
+
+GuidelineGuard: An Agentic Retrieval-Augmented Generation
+Framework with Sentence-Level Citation Auditing for
+Guideline-Grounded Question Answering
+Farida Far Poor
+Department of Electrical and Computer Engineering, University of Denver, Denver, CO 80208, USA;
+farida.farpoor@du.edu
+
+Abstract
+
+Academic Editors: Pengbin Feng,
+Jiahong Chen, Xuhui Peng, Zhilin
+Zhang and Zhengyang Lu
+Received: 31 July 2026
+Revised: 31 August 2026
+Accepted: 7 September 2026
+Published: 9 September 2026
+
+Background: Large language models (LLMs) can produce clinically plausible recommendations that are not adequately supported by authoritative evidence. Objectives:
+We introduce GuidelineGuard, a modular multi-agent retrieval-augmented generation
+pipeline in which a separate Auditor verifies claim–sentence support before a recommendation is surfaced. Methods: The original evaluation used a 73-sentence guideline corpus
+and GG-Bench-60, with replication across three open-weight backbones. In response to
+reviewer concerns about benchmark size and selective evaluation, we added a sourcetraceable GG-Bench-200 stress test and the complete 500-case held-out PQA-L test split
+of PubMedQA. The revision experiments compare single-pass RAG, a paired multi-agent
+no-Auditor ablation, and GuidelineGuard; the paired runner is designed to share the
+Planner–Retriever–Clinician draft so that the Auditor is the only intervention. Checkpoint verification confirmed an identical observable pre-audit state for all 200 GG-Bench
+cases and 496/500 PubMedQA cases; four PubMedQA cases were regenerated after quotainterrupted resumption and were correct commitments in both arms. Because the originally used hosted Llama endpoints became unavailable after the initial experiments, the
+expanded runs use openai/gpt-oss-20b for generation and openai/gpt-oss-120b for
+the Auditor. Results: On GG-Bench-200, single-pass RAG achieved 0.970 operational
+accuracy, while the no-Auditor and GuidelineGuard arms achieved 0.955 and 0.925, respectively. GuidelineGuard committed on 186/200 cases (coverage 0.930) and was correct
+on 185/186 commitments (selective accuracy 0.995); all 186 commitments cited at least
+one gold evidence identifier. Relative to the paired no-Auditor arm, the gate rejected six
+otherwise-correct commitments and no incorrect commitment. On PubMedQA-500, singlepass RAG achieved 0.644 operational accuracy at 0.950 coverage, the no-Auditor arm 0.638
+at 0.896 coverage, and GuidelineGuard 0.550 at 0.736 coverage. Selective accuracy increased
+across those operating points from 0.678 to 0.712 to 0.747. Within the 496 PubMedQA
+cases with verified-identical observable pre-audit state, the gate rejected 36 incorrect and
+45 correct pre-audit commitments, demonstrating both error enrichment and a substantial
+false-rejection cost. Conclusions: The expanded results support GuidelineGuard as a
+selective claim–evidence verification mechanism, not as a universally more accurate generator. Its value is the explicit, auditable coverage–risk trade-off; the appropriate verification
+threshold is task- and cost-dependent and requires prospective clinical validation.
+
+Copyright: © 2026 by the author.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+
+Keywords: clinical decision support; large language models; multi-agent systems; retrievalaugmented generation; clinical guidelines; hallucination; patient safety
+
+distributed under the terms and
+conditions of the Creative Commons
+Attrib
+
+=== SECTION HEADINGS ===
+Framework with Sentence-Level Citation Auditing for | Abstract | 1. Introduction | methodology for it. | 3. Methods | 4. Results | 5. Discussion | 6. Limitations | 8. Conclusions
+
+=== BENCHMARK (26 sentences, first 12) ===
+- In response to reviewer concerns about benchmark size and selective evaluation, we added a sourcetraceable GG-Bench-200 stress test and the complete 500-case held-out PQA-L test split of PubMedQA.
+- Checkpoint verification confirmed an identical observable pre-audit state for all 200 GG-Bench cases and 496/500 PubMedQA cases; four PubMedQA cases were regenerated after quotainterrupted resumption and were correct commitments in both arms.
+- On PubMedQA-500, singlepass RAG achieved 0.644 operational accuracy at 0.950 coverage, the no-Auditor arm 0.638 at 0.896 coverage, and GuidelineGuard 0.550 at 0.736 coverage.
+- Within the 496 PubMedQA cases with verified-identical observable pre-audit state, the gate rejected 36 incorrect and 45 correct pre-audit commitments, demonstrating both error enrichment and a substantial false-rejection cost.
+- Tools like Med-PaLM-2, GPT-4, and MedGemma [5–7] have shown strong results on medical exam-style questions, such as the USMLE.
+- We additionally validate the pipeline on an external, public benchmark, PubMedQA, that we did not author, where its calibrated-abstention behavior is preserved.
+- LLMs in Clinical Decision Support Med-PaLM-2 [5], GPT-4 [6] and MedGemma [7] have driven rapid progress on medical question answering benchmarks, including USMLE-style multiple-choice exams.
+- We therefore treat GG-Bench-60 as a transparent, author-constructed benchmark rather than as an independently curated clinical examination set, and we use the external PubMedQA evaluation as a complementary check against benchmark-construction bias.
+- Second, we replaced the earlier 100-case PubMedQA convenience subset with the 500-case held-out PQA-L test split.
+- We reproduce the PubMedQA authors’ label-stratified two-fold split logic with random seed 0 and use the 500-item test fold.
+- PubMedQA supplies expert yes/no/maybe answer labels but not sentence-level gold rationale identifiers, so reference-based citation metrics such as Gold-Evidence Recall are not defined for this benchmark.
+- Post-run checkpoint verification found identical observable pre-audit state (Planner sub-queries, retrieved identifiers, and claim count) for all 200 GGBench-200 cases and 496/500 PubMedQA cases.
+
+=== BASELINE (36 sentences, first 12) ===
+- A head-to-head comparison against five baselines, one of which removes the Auditor to isolate its contribution and one of which (Self-RAGstyle self-critique) tests whether the safety property requires separating the verifier from the generator.
+- Baselines We compare GuidelineGuard against five baselines that span the design space: 1.
+- Zero-shot LLM (same Llama-3.1-8B-Instant, no retrieval, no agents).
+- Chain-of-thought (zero-shot with an explicit “think step by step” instruction).
+- Self-RAG (self-critique) [17]-style baseline.
+- This is not a strictly like-for-like comparison with GuidelineGuard, whose CF is produced by the operational Auditor during inference, nor with Self-RAG, where self-judgment is part of the baseline.
+- System Zero-shot Chain-of-thought Single-pass RAG Self-RAG (self-critique) Multi-agent (no Auditor) GuidelineGuard (ours) Acc.
+- The qualitative ordering is preserved across backbones: GuidelineGuard ties the strongest baseline on Selective Accuracy and dominates on Gold-Evidence Recall.
+- [95% CI] Zero-shot Chain-of-thought Single-pass RAG Self-RAG (self-critique) Multi-agent (no Auditor) GuidelineGuard (ours) 60 60 60 60 60 60 60 60 60 60 54 52 56 57 59 59 52 51 0.933 [0.867, 0.983] 0.950 [0.883, 1.000] 0.983 [0.950, 1.000] 0.983 [0.950, 1.000] 0.963 [0.907, 1.000] 0.981 [0.942, 1.000] Citation validity and citation coverage.
+- On GG-Bench-60, no system emitted a single non-existent identifier, so CV = 1.000 for all systems, including single-pass RAG; we therefore do not claim that any baseline fabricates identifiers.
+- The lower coverage of the retrieval baselines is driven by cases in which they committed to an answer without attaching any evidence, not by invalid identifiers.
+- Mean per-query wall-clock latency was 12.7 s for GuidelineGuard, versus 6.0 s for single-pass RAG, 3.0 s for chain-of-thought, and 1.5 s for zero-shot.
+
+=== ARCHITECTURE (41 sentences, first 12) ===
+- Objectives: We introduce GuidelineGuard, a modular multi-agent retrieval-augmented generation pipeline in which a separate Auditor verifies claim–sentence support before a recommendation is surfaced.
+- The revision experiments compare single-pass RAG, a paired multi-agent no-Auditor ablation, and GuidelineGuard; the paired runner is designed to share the Planner–Retriever–Clinician draft so that the Auditor is the only intervention.
+- This article is an open access article Keywords: clinical decision support; large language models; multi-agent systems; retrievalaugmented generation; clinical guidelines; hallucination; patient safety distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license.
+- We introduce GuidelineGuard, a multi-agent architecture in which the act of recommending and the act of verifying that the recommendation is supported by a specific guideline sentence are performed by separate agents with different objectives, separate contexts, and separate prompts.
+- The catch is that the critic and the generator are the same model looking at the same context, so the check inherits whatever biases produced the original answer.
+- Multi-Agent LLM Systems for Medicine Recent work on clinical abstention distinguishes uncertainty-driven from safety-driven abstention and frames the decision as a cost-sensitive trade-off [24].
+- Multi-agent debate [25], MedAgents [26], AgentClinic [27], and MDAgents [28] have shown that role specialization helps in medical reasoning.
+- These systems mostly tackle collaborative accuracy: several agents talk until they agree on an answer.
+- Most multi-agent systems share a single context window across all agents; here, we close that shortcut.
+- We therefore position GuidelineGuard at the intersection of three traditions (clinical CDS, faithful RAG, https://doi.org/10.3390/computation14090210 Computation 2026, 14, 210 5 of 26 and multi-agent LLM systems) and introduce both the architecture as well as the evaluation methodology for it.
+- Orchestration is a thin custom Python loop with strict JSON I/O and schema validation; no agent framework dependency is required.
+- Crucially, the critic is the same model that wrote the draft, so there is no separation between generator and verifier; this is precisely the bias GuidelineGuard’s Auditor is designed to avoid.
+
+=== ABLATION (19 sentences, first 12) ===
+- The revision experiments compare single-pass RAG, a paired multi-agent no-Auditor ablation, and GuidelineGuard; the paired runner is designed to share the Planner–Retriever–Clinician draft so that the Auditor is the only intervention.
+- This ablation isolates the verifier’s contribution.
+- The expanded experiments focus on the three systems needed for the reviewer-critical ablation: single-pass RAG, multi-agent without Auditor, and GuidelineGuard.
+- For the focal comparison against the multi-agent ablation, the aggregate claim-level tally underlying CF is 45/70 verified claims for GuidelineGuard versus 54/68 for the ablation; this difference is interpreted as evidence that the Auditor is a stricter gate, not as evidence that it increases raw citation faithfulness.
+- GuidelineGuard achieved a CF of 0.731, versus 0.781 for single-pass RAG (∆ = −5.0 pp) and 0.842 for the multi-agent ablation without Auditor (∆ = −11.1 pp).
+- At first glance the ablation appears to dominate the full pipeline on CF; however, the ablation achieves this by surfacing every claim the Clinician proposes, including borderline paraphrases that an independent verifier would not endorse.
+- CF is a joint case-level faithfulness/coverage diagnostic; SelfRAG CF is self-judged, whereas RAG and the multi-agent ablation use an independent LLM judge.
+- Citation Coverage asks how often a system attaches at least one citation to its output, and here the systems differ: single-pass RAG cited in 88.3% of cases, Self-RAG in 91.7%, GuidelineGuard in 96.7%, and the multi-agent ablation in 100.0%.
+- By comparison, single-pass RAG cited gold evidence in 53/60 committed cases (0.883; FA = 0.117), while the multi-agent ablation did so in 53/54 committed cases (0.981; FA = 0.019).
+- GuidelineGuard reaches 0.967 accuracy and 1.000 Selective Accuracy (58/58 committed), tying single-pass RAG and the multi-agent ablation on Selective Accuracy; its two non-correct cases are both explicit abstentions rather than misclassifications, so the abstention rate is 3.3% and there is not a single guideline misclassification.
+- Gold-Evidence Recall is 0.950 and Citation Faithfulness is 0.850, again marginally below the multi-agent ablation (0.892) on raw CF while retaining the two structural guarantees the ablation lacks: a guaranteed-valid citation for every committed answer (Citation Validity = 1.000) and the ability to abstain.
+- On overall accuracy, the two retrieval baselines lead (single-pass RAG and the multi-agent ablation both 0.71, 95% CI [0.62, 0.80]), while GuidelineGuard scores 0.61 ([0.51, 0.71]), because GuidelineGuard is the only system that abstains, declining to commit on 16% of items where it cannot verify an answer against the abstract.
+
+=== COST (30 sentences, first 12) ===
+- Within the 496 PubMedQA cases with verified-identical observable pre-audit state, the gate rejected 36 incorrect and 45 correct pre-audit commitments, demonstrating both error enrichment and a substantial false-rejection cost.
+- Its value is the explicit, auditable coverage–risk trade-off; the appropriate verification threshold is task- and cost-dependent and requires prospective clinical validation.
+- Computerized clinical decision support (CDS) systems were proposed to address this, but their effectiveness has been mixed.
+- Self-RAG [17] added reflection tokens so the model can critique itself at generation time.
+- Multi-Agent LLM Systems for Medicine Recent work on clinical abstention distinguishes uncertainty-driven from safety-driven abstention and frames the decision as a cost-

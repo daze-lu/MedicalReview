@@ -1,0 +1,99 @@
+=== FIRST PAGES (title, authors, abstract) ===
+S-DAG: A Subject-Based Directed Acyclic Graph for Multi-Agent Heterogeneous
+                                                                         Reasoning
+                                                                     Jiangwen Dong* 1 , Zehui Lin* 1 , Wanyu Lin†1, 2 , Mingjin Zhang2
+                                           1
+                                               Department of Data Science and Artificial Intelligence, The Hong Kong Polytechnic University, Hong Kong SAR, China
+                                                           2
+                                                             Department of Computing, The Hong Kong Polytechnic University, Hong Kong SAR, China
+
+
+
+
+arXiv:2511.06727v2 [cs.MA] 19 Nov 2025
+                                                                        Abstract                              development of a general-purpose LLM is promising (Mu-
+                                           Large Language Models (LLMs) have achieved impressive              muni and Mumuni 2025; Kojima et al. 2022), it becomes
+                                           performance in complex reasoning problems. Their effective-        evident that a single LLM often struggles to handle complex
+                                           ness highly depends on the specific nature of the task, espe-      reasoning tasks, especially when these problems span mul-
+                                           cially the required domain knowledge. Existing approaches,         tiple disciplines (Feng et al. 2025a). This limitation raises
+                                           such as mixture-of-experts, typically operate at the task level;   higher demands for model training and fine-tuning (Hoff-
+                                           they are too coarse to effectively solve the heterogeneous         mann et al. 2022). In this context, multi-agent systems based
+                                           problems involving multiple subjects. This work proposes a         on LLMs have emerged, aiming to leverage the collective
+                                           novel framework that performs fine-grained analysis at the         intelligence and specialized expertise of multiple agents to
+                                           subject level equipped with a designated multi-agent collab-       tackle complex and multidisciplinary problems (Guo et al.
+                                           oration strategy for addressing heterogeneous problem rea-
+                                                                                                              2024; Du et al. 2023; Talebirad and Nadiri 2023; Han et al.
+                                           soning. Specifically, given an input query, we first employ a
+                                           Graph Neural Network to identify the relevant subjects and         2024; Gu et al. 2025; Liang et al. 2024; Yao et al. 2025)1 .
+                                           infer their interdependencies to generate an Subject-based Di-        Existing research has explored the mixture-of-experts
+                                           rected Acyclic Graph (S-DAG), where nodes represent sub-           (MoE) framework that dynamically selects the most suitable
+                                           jects and edges encode information flow. Then, we profile the      LLMs for a given problem (Masoud
+
+=== BENCHMARK (15 sentences, first 12) ===
+- subject subsets of standard benchmarks (MMLU-Pro, GPQA, The most relevant to us is Symbolic-MoE, which analyzes MedMCQA) to better reflect complex, real-world reason- the required subject knowledge for a task and then utilizes ing tasks.
+- Chemistry Math 0.3 Chemistry 0.6 Biology 0.1 • We curate multi-subject evaluation datasets by manu- ally selecting samples that require multi-subject knowl- Math Chemistry Biology edge from three challenging benchmarks—MMLU-Pro, Chemistry Agent Agent Agent Agent GPQA, and MedMCQA.
+- Randomly initialized node embedding MMLU-Pro 1173 503 4.4 {hi }i∈V .
+- MedMCQA 396 169 3.5 1: for each question Q do 2: Step 1: Question Embedding Table 2: Overview of the curated multi-subject datasets used 3: Embed the question: hQ ← BERT(Q).
+- 2025) is a challenging porting subjects—linked via directed edges—provide com- extension of the MMLU benchmark, covering 14 college- plementary knowledge.
+- agents: support agents supply contextual input that enriches MedMCQA (Pal, Umapathi, and Sankarasubbu 2022) is a the reasoning of dominant agents.
+- These models, typi- formation flow dependency between two subject domains, cally ranging from 7B to 13B parameters, are computation- Category Method Model MMLU-Pro GPQA MedMCQA Avg.
+- 2025) LLM Pool 48.13 ± 0.62 45.92 ± 0.51 78.55 ± 0.61 57.53 S-DAG (Ours) LLM Pool 50.98 ± 0.19 49.82 ± 0.24 78.38 ± 0.35 59.73 Table 3: Performance comparison of single-model and multi-model approaches on MMLU-Pro, GPQA, and MedMCQA.
+- We evalu- agent is instantiated from the most suitable LLM based on ate the performance of various reasoning frameworks across the subject assignments derived from the S-DAG and LLM selected samples from MMLU-Pro, GPQA, and MedM- identification process.
+- 2025), which conducts skill-level expert MoE shows strong performance on MedMCQA (78.55%), selection.
+- Accuracy is averaged across MMLU-Pro, GPQA, and MedMCQA.
+- Medmcqa: A Large-scale Multi-subject Multi-choice Zhang, G.; Yue, Y.; Li, Z.; Yun, S.; Wan, G.; Wang, K.; Dataset for Medical Domain Question Answering.
+
+=== BASELINE (23 sentences, first 12) ===
+- For clarity, we organize and multi-agent collaboration baselines in accuracy and ef- the existing heterogeneous reasoning paradigms in Table 1.
+- Extensive experiments demon- Multi-Agent Subject-Specific Collaboration strate that our approach substantially outperforms both single-model and multi-model baselines in terms of ac- Prior Method Our Method curacy and computational efficiency.
+- Figure 1: Comparison of the prior method with single agent and the proposed S-DAG approach with multi-agent col- 2 Related Work laboration.
+- Existing approaches can be grouped by the framework, S-DAG, enables fine-grained subject-specific number of models involved: (1) Single-Model Approaches Question: Say the pupil of your eye has a diameter of 5 mm and you have a telescope Agent with an aperture of 50 cm.
+- Closed-Source Single Model CoT (Wei et al.
+- 2022) GPT4o-mini 49.42 ± 0.27 47.31 ± 0.52 78.82 ± 0.35 58.52 Open-Source CoT Qwen2.5 72b 50.81 ± 0.46 48.98 ± 0.35 80.44 ± 0.47 60.08 Single Model CoT Llama3.3 70b 51.92 ± 0.39 48.83 ± 0.41 79.36 ± 0.61 60.04 CoT Qwen2.5 7b 41.86 ± 0.29 44.51 ± 0.58 72.07 ± 0.39 52.81 Single-Model Self-Refine (Madaan et al.
+- 2025) LLM Pool 48.13 ± 0.62 45.92 ± 0.51 78.55 ± 0.61 57.53 S-DAG (Ours) LLM Pool 50.98 ± 0.19 49.82 ± 0.24 78.38 ± 0.35 59.73 Table 3: Performance comparison of single-model and multi-model approaches on MMLU-Pro, GPQA, and MedMCQA.
+- We compare various baselines across closed-source, open-source, single-agent and multi-agent settings.
+- CQA, including both single-model and multi-model set- tings, as well as open-source and closed-source configura- Baselines.
+- Our selection of baselines is guided by the tions.
+- Our S-DAG framework uate single-model methods to test whether a single, high- achieves the highest average accuracy (59.73%).
+- It consis- performance, general-purpose LLM can effectively han- tently outperforms both single-model and multi-model base- dle multi-subject reasoning.
+
+=== ARCHITECTURE (80 sentences, first 12) ===
+- In this context, multi-agent systems based problems involving multiple subjects.
+- This work proposes a on LLMs have emerged, aiming to leverage the collective novel framework that performs fine-grained analysis at the intelligence and specialized expertise of multiple agents to subject level equipped with a designated multi-agent collab- tackle complex and multidisciplinary problems (Guo et al.
+- Subsequently, the pertise score, and select the top-performing one for match- mixture-of-agents (MoA) paradigm leveraging multi-agent ing the corresponding subject of the S-DAG.
+- Such subject- collaboration is proposed to deal with more complex prob- model matching enables graph-structured multi-agent collab- lems by combining the strengths of diverse LLMs (Du et al.
+- For clarity, we organize and multi-agent collaboration baselines in accuracy and ef- the existing heterogeneous reasoning paradigms in Table 1.
+- These results highlight the effectiveness of subject- These prior works often assume queries belong to a single aware reasoning and structured collaboration in addressing knowledge domain or simply rely on a single “best” model complex and multi-subject problems.
+- Very rare work consid- https://github.com/WanyuGroup/AAAI2026 S-DAG ers the fine-grained subject-specific information of the prob- lem, not to mention multi-agent collaboration at the subject Extended version — https://arxiv.org/abs/2511.06727 level, as shown in Figure 1.
+- Such limitation hinders their ap- plicability of prior works in heterogeneous reasoning tasks, 1 Introduction where seamless integration of cross-domain knowledge is In recent years, intelligent agents based on large language critical.
+- Category Example Work Subject-Level Analysis MAS Collaboration Subject-Specific Collaboration GraphRouter (Feng, Shen, and You 2025) % % % Routing SymbolicMoE (Chen et al.
+- % Multi-Agent System (MAS) Knowledge Card (Feng et al.
+- Unlike prior methods that either perform single-domain routing or lack fine-grained problem understanding, S-DAG supports detailed subject-level analysis and enables dynamic, subject-specific multi-agent collaboration for more effective reasoning.
+- decomposition and graph-structured multi-agent collabo- A Single Question that Encompasses Multiple Subjects ration mechanism for the multi-subject problem.
+
+=== ABLATION (13 sentences, first 12) ===
+- Despite being com- as the 70B open-source LLMs and Qwen variants, we use posed of smaller, domain-specific expert models, S-DAG API-based inference, while smaller expert models in the achieves performance competitive with large-scale, mono- LLM pool are deployed locally.
+- This indicates that structured coordination Variant GNN Coord.
+- Time (s) # LLM Calls w/o GNN, random model % % S-DAG 41.12 14.21 5.1 w/ GNN, random model !
+- % S-DAG 42.19 14.82 4.1 w/o GNN, profiled model % !
+- S-DAG 59.73 15.02 4.1 Table 4: Ablation study on the effects of coordination (GNN), model selection (LLM profiling), and graph structure.
+- To evaluate the impact of graph topology, we compare our S- 4.3 Ablation Study DAG with a fully connected graph (FCG) variant.
+- As il- To quantify the contribution of individual components in lustrated in Figure 3, the FCG allows unrestricted bidirec- our S-DAG framework, we conduct a structured ablation tional communication among all subject nodes, which leads study, as presented in Table 4.
+- Experiments evaluate the effectiveness of this design choice, we conduct on three challenging benchmarks show that S-DAG con- an ablation study comparing our learned S-DAG with one sistently outperforms both single-model and multi-model derived purely from LLM-generated subject weights.
+- Ablation significantly lower accuracy compared to 59.73% achieved studies further highlight the benefits of the DAG structure by our GNN-based approach.
+- C Ablation Study To better understand the contribution of each component in our framework, we conduct a series of ablation experiments on the MMLU-Pro, GPQA, and MedMCQA benchmarks.
+- To measure the impact of profiling, we compare our system against a variant where expert agents are selected uniformly at random for each subject.
+- The ablation confirms that subject-aware model selection is critical for effective multi-agent collaboration, as it ensures that each subtask is handled by the most capable model based on prior subject-specific evaluations.
+
+=== COST (15 sentences, first 12) ===
+- To address this limitation, we GNN is used at inference time to construct a S-DAG for any introduce a trainable GNN module that learns to model sub- new question, guiding the structure and flow of LLM-based ject dependencies through iterative message-passing over a agent collaboration tailored to the problem’s subject compo- subject-level graph.
+- In averaged across three trials, and we compute the standard total, we select 14 expert LLMs spanning a broad range of deviations as the statistical indicator.
+- It surpasses the closed-source GPT-4o-mini is set to 0.7, and the maximum output length is fixed at 4096 (58.52%) and closely matches the performance of open- tokens across all LLMs.
+- Inference efficiency is measured via average inference time and the number of LLM calls per instance.
+- and cost-effective solution for complex reasoning tasks.
+- Inference time denotes structured, directional coordination leads to more efficient the average wall-clock latency required to process a single and effective performance.
+- LLM 5 Conclusion call count indicates the average number of distinct language We present S-DAG, a novel framework for heterogeneous model calls per instance, serving as a proxy for computa- reasoning that leverages fine-grained subject-level analy- tional and monetary cost.
+- The baselines, achieving competitive accuracy with large-scale results show that using the LLM-generated S-DAG yields a LLMs at significantly lower computational cost.
+- Advances in Neu- to Use Large Language Models While Reducing Cost and ral Information Processing Systems, 36: 59636–59661.
+- Candidate keywords: Math, Physics, Chemistry, Law, Engineering, Economics, Health, Psy- chology, Business, Biology, Philosophy, Computer Science, History, Medicine, Other.
+- Agent [A] said: {response} Agent [B] said: {response} To evaluate efficiency, we report th

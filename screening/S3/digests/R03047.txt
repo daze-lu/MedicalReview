@@ -1,0 +1,122 @@
+=== FIRST PAGES (title, authors, abstract) ===
+DFPE: A Diverse Fingerprint Ensemble for Enhancing LLM Performance
+
+Seffi Cohen
+
+Niv Goldshlager Nurit Cohen-Inger Bracha Shapira
+Ben Gurion University, Beer Sheva, 8410501, Israel
+
+arXiv:2501.17479v2 [cs.LG] 6 Feb 2025
+
+Abstract
+Large Language Models (LLMs) have shown
+remarkable capabilities across various natural
+language processing tasks but often struggle to
+excel uniformly in diverse or complex domains.
+We propose a novel ensemble method - Diverse
+Fingerprint Ensemble (DFPE), which leverages
+the complementary strengths of multiple LLMs
+to achieve more robust performance. Our approach involves: (1) clustering models based
+on response "fingerprints" patterns, (2) applying a quantile-based filtering mechanism to remove underperforming models at a per-subject
+level, and (3) assigning adaptive weights to remaining models based on their subject-wise
+validation accuracy. In experiments on the
+Massive Multitask Language Understanding
+(MMLU) benchmark, DFPE outperforms the
+best single model by 3% overall accuracy and
+5% in discipline-level accuracy. This method
+increases the robustness and generalization of
+LLMs and underscores how model selection,
+diversity preservation, and performance-driven
+weighting can effectively address challenging,
+multi-faceted language understanding tasks.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated remarkable capabilities across a wide range
+of natural language processing tasks (Chang et al.,
+2024; Matarazzo and Torlone, 2025). Yet, when
+confronted with complex multitask benchmarks
+such as the Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2020), a single LLM often struggles to excel uniformly across
+all subjects. The MMLU benchmark encompasses
+diverse subjects, each varying in difficulty and domain breadth. These variations pose significant
+challenges, revealing performance gaps that no individual model can easily bridge.
+Ensembling multiple LLMs provides a promising avenue to overcome these limitations (Tekin
+et al., 2024; Jiang et al., 2023b; Mavromatis et al.,
+
+Lior Rokach
+
+2024; Xu et al., 2025). By leveraging the complementary strengths of different models, an ensemble can achieve greater accuracy, robustness, and
+adaptability than any single model alone (Lu et al.,
+2024). However, maximizing the potential of an
+ensemble requires careful selection and integration
+of its models. Key challenges include identifying
+models that offer complementary strengths, preserving a diverse set of solution strategies, adapting
+to subject-specific difficulties, and efficiently aggregating predictions. In this paper, we present the
+Diverse Fingerprint Ensemble (DFPE) method that
+aims to optimize the ensemble for a particular subject, thereby improving the performance of LLMs
+on that subject. Our approach optimizes the ensemble of models by combining effective model selection, subject-level adaptivity, and adaptive weighting. The key contributions of our method include:
+• Diversity Preservation through Response Pattern Clustering: To ensure the ensemble incorporates diverse problem-solving strategies, we
+capture each model’s response patterns through
+validation-set "fingerprints" and cluster them using DBSCAN. This systematically maintains
+complementary approaches while filtering redundancy, preventing the ensemble from converging
+to a single solution path and enhancing its ability
+to handle varying question types.
+• Subject-Specialized Expertise Allocation: To
+balance domain-specific
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Method | Related Work | Experimental Setup | Dataset | Evaluation Metrics | Results | methods on the MMLU benchmark. As shown | results equivalent to the best single model. | Discussion | method that leverages diversity and adaptivity to | Conclusion | Limitations
+
+=== BENCHMARK (14 sentences, first 12) ===
+- In experiments on the Massive Multitask Language Understanding (MMLU) benchmark, DFPE outperforms the best single model by 3% overall accuracy and 5% in discipline-level accuracy.
+- Yet, when confronted with complex multitask benchmarks such as the Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2020), a single LLM often struggles to excel uniformly across all subjects.
+- The MMLU benchmark encompasses diverse subjects, each varying in difficulty and domain breadth.
+- We evaluate our approach on the MMLU benchmark using a diverse pool of up to 9 billion parameters LLMs.
+- 2 Related Work Ensembling techniques have been widely explored as a means to boost the performance of LLMs on complex multitask benchmarks like MMLU.
+- However, many of these solutions do not adapt well to subject-wise performance variations, which becomes crucial for wide-ranging benchmarks like MMLU.
+- Overall, DFPE stands out by forgoing further training or complex fine-tuning, relying instead on validation-driven selection and weighting to construct a subject-adaptive, diversity-optimized ensemble that excels on challenging multitask benchmarks like MMLU.
+- We rely on the Massive Multitask Language Understanding (MMLU) benchmark (Hendrycks et al., 2020), incorporate a set of Large Language Models (LLMs) with varying capabilities, and use few-shot validation to guide quantile-based selection and adaptive weighting.
+- 4.1 Dataset We evaluate our method on the MMLU benchmark (Hendrycks et al., 2020), which consists of 57 subjects spanning a diverse range of disciplines, including STEM fields, humanities, and social sciences.
+- The MMLU dataset is distributed under the MIT License, which allows for free use, modification, and distribution as long as the original copyright notice and license terms are maintained.
+- Table 2: Overall accuracies of the base LLMs on the MMLU benchmark.
+- The best single model in our experiments achieves 70.76% overall-accuracy on MMLU, with a disciplineaccuracy of 69%.
+
+=== BASELINE (24 sentences, first 12) ===
+- In experiments on the Massive Multitask Language Understanding (MMLU) benchmark, DFPE outperforms the best single model by 3% overall accuracy and 5% in discipline-level accuracy.
+- By leveraging the complementary strengths of different models, an ensemble can achieve greater accuracy, robustness, and adaptability than any single model alone (Lu et al., 2024).
+- “Zero/Few-Shot Training” indicates methods that do not require additional training or fine-tuning.
+- DFPE requires no additional training, uses few-shot validation for subject adaptivity, and ensures diversity via clustering and quantile-based filtering.
+- Our ensemble achieves a final accuracy of 73.5%, outperforming the best single model by 3%, and improves the discipline-level accuracy by 5%.
+- Table 1 compares these ensemble approaches with respect to (a) zero/few-shot training needs, (b) subject adaptivity, and (c) explicit diversity optimization.
+- Our method, DFPE, is distinguished by its reliance on few-shot validation rather than intensive training, its explicit per-subject clustering and filtering to maintain competence and diversity, and an adaptive weighting mechanism that emphasizes strong models without discarding minor yet potentially useful perspectives.
+- Retain models satisfying αi,k ≥ αq,k , ensuring a baseline level of competence per subject.
+- • Quantile-based Competence: The quantile threshold removes weak models, guaranteeing a baseline performance level.
+- We rely on the Massive Multitask Language Understanding (MMLU) benchmark (Hendrycks et al., 2020), incorporate a set of Large Language Models (LLMs) with varying capabilities, and use few-shot validation to guide quantile-based selection and adaptive weighting.
+- The given benchmark data is partitioned into a few-shot validation set for model selection and fingerprint generation, and a separate test set for the final evaluation.
+- The best single model in our experiments achieves 70.76% overall-accuracy on MMLU, with a disciplineaccuracy of 69%.
+
+=== ARCHITECTURE (11 sentences, first 12) ===
+- Key challenges include identifying models that offer complementary strengths, preserving a diverse set of solution strategies, adapting to subject-specific difficulties, and efficiently aggregating predictions.
+- An exponential weighting scheme is then applied to these representatives before their final, weighted votes are aggregated to produce the answer or fine-grained subject-level adaptivity.
+- Ensemble Prediction: Aggregate the weighted predictions of the selected models via a weighted voting mechanism, producing the final answer.
+- We aggregate their votes using the assigned weights: X Vk,l (c) = w̃i,k · I[ĉi,k,l = c].
+- end for for each test question qk,l in Sk do Aggregate predictions with weighted votes: X  ĉk,l = arg max wi,k · I[ĉi,k,l = c] .
+- To enhance clarity, we aggregated the results at the subject level into discipline-level outcomes.
+- 5.5 Discussion Our extensive experimental results provide several key insights into the effectiveness and practical implications of DFPE.
+- We organize our discussion around three main aspects: performance characteristics, Model Pool Homogeneity, parameter insensitivity, and trade-offs for practical considerations.
+- 6 Conclusion Limitations While DFPE demonstrates significant improvements, several limitations warrant discussion: Dependence on Few-Shot Validation Data DFPE relies on few-shot validation data for initial model selection and weighting.
+- Ensemble learning for heterogeneous large language models with deep parallel collaboration.
+- a survey on collaborative strategies in the era of large language models.
+
+=== COST (9 sentences, first 12) ===
+- A prominent direction involves assembling mul- tiple models to capitalize on their unique abilities, as seen in LLM-TOPLA (Tekin et al., 2024), PackLLM (Mavromatis et al., 2024), and SweetSpan (Xu et al., 2025), each of which coordinates output information at various granularities (e.g., token- or span-level).
+- Compute the qquantile accuracy threshold αq,k for subject Sk .
+- For models Mi , compute accuracy αi,k on validation Qk , filter out those below q-quantile.
+- • Practical Simplicity: Operating at the output level avoids complex token- or span-level computations, making the method more scalable.
+- Overall, DFPE attains the highest average accuracy (0.740) and achieves the top score in 9 out of 20 disciplines Discipline-Accuracy 0.690 0.676 0.727 0.740 (Business, Chemistry, Communication, Computer Science, Engineering, Ethics, Logic, Physics, and Statistics).
+- Parameter Sensitivity and Trade-offs Our sensitivity analyses, shown in Figure 3, reveal important trade-offs between accuracy, computational cost, and model participation: Quantile Threshold: Low thresholds (e.g., 0.05) maximize accuracy by including more models, increasing cost.
+- For practical applications, we identify three deployment configurations that balance performance and efficiency: High-Accuracy Mode: Uses most available models, achieving maximum accuracy at higher computational cost.
+- Costas Mavromatis, Petros Karypis, and George Karypis.
+- A Appendix A While our main results focus on the optimal accuracy configuration, practitioners often need to balance performance gains against computational costs.

@@ -1,0 +1,132 @@
+=== FIRST PAGES (title, authors, abstract) ===
+1
+
+Sequential Consensus for Multi-Agent LLM
+Debates:
+A Wald-SPRT compute governor with calibration-based failure detection
+Andrea Morandi
+Cisco Systems, Inc.
+
+arXiv:2605.19193v1 [cs.LG] 18 May 2026
+
+amorandi@cisco.com
+
+Abstract—Multi-agent debate can improve LLM factuality
+and reasoning, but most recipes still choose a fixed round
+count. That wastes compute on easy items and hides a harder
+systems question: when is the consensus signal informative enough
+to stop paying for more debate? We adapt Wald’s Sequential
+Probability Ratio Test (SPRT) as a plug-in compute governor
+for LLM debates. After each round, an LLM judge emits a [0, 1]
+consensus score on the latest agent positions; a Wald monitor
+accumulates the log-likelihood ratio of “useful convergence”
+against “not yet useful” and stops when either boundary is
+crossed, or returns a capped best-effort outcome at Rmax .
+Under the standard i.i.d. likelihood assumptions, the rule inherits
+SPRT type-I/type-II error guarantees; in deployment, the more
+important object is the calibration itself, which estimates whether
+the judge score separates useful from unhelpful convergence in
+a given task domain. We ground the claims along two tracks:
+(i) a Monte-Carlo simulation under calibrated Beta likelihood
+models that characterises working curves, error rates, capping
+behaviour, and sensitivity; and (ii) a real-LLM evaluation on
+200 attempted MMLU and 200 attempted GSM8K items, with
+three heterogeneous agents (gpt-5, claude-opus-4-6, gemini-2.5pro) and a claude-opus-4-6 consensus judge, using disjoint 40item calibration subsets. On GSM8K the rule terminates in
+1.01 average rounds (4.06 LLM calls) at 97.0% accuracy versus
+99.0% for fixed-5 debate at 15 calls—a 3.7× call reduction at
+−2pp accuracy. On MMLU the rule degrades to its Rmax =8
+cap on 99.5% of items because the judge cannot discriminate
+correct from incorrect multiple-choice consensus (calibrated KL
+≈ 0); accuracy still matches fixed-5 debate within noise (94.2%
+vs 93.8%) but cost rises by 2.1×. The main empirical point is
+therefore not that SPRT makes debate more accurate. It is that a
+classical sequential test can act as a cheap compute-control and
+failure-detection layer, saving calls precisely when the judge’s
+score correlates with correctness and warning when it does not.
+
+I. I NTRODUCTION
+A strong recipe has emerged for lifting LLM factuality and
+reasoning: multi-agent debate. The idea is straightforward —
+rather than trust a single LLM call, spin up a few agents
+(typically 3–5), have each put forward a competing answer,
+let them critique each other over a few rounds, then aggregate.
+Du et al. [1] showed that two rounds of debate substantially
+improve TriviaQA factual accuracy and GSM8K reasoning.
+Liang et al. [2] and other recent work then extended the recipe
+to longer debates and specialised roles. One pattern recurs
+across all this work: a fixed number of rounds — 2 in Du
+et al., 3–5 in later work. The empirics, however, show this is
+Corresponding author: amorandi@cisco.com
+
+wasteful. On easy questions the agents converge in round 1;
+on hard questions they may not converge even by round 5; the
+fixed-round recipe stays popular only because it is the path of
+least implementation resistance.
+Our proposed alternative is adaptive, but deliberately modest. After each round, an LLM judge produces a consensus
+score in [0, 1] that summarises how closely the latest agent
+positions align. Read as a sequential observation, it feeds
+Wald’s SPR
+
+=== SECTION HEADINGS ===
+Abstract—Multi-agent debate can improve LLM factuality | evaluation in Section VI-H reveals an important boundary | evaluation on JudgeBench is left for future work. | method of moments on a disjoint n = 40 calibration subset | data, expressive enough to track empirical score distributions. | results in Section VI. (V1) Calibration mis-specification. | evaluation runs. | Discussion. The takeaway: at fixed error rates, expected | evaluation in Section VI-H (item gsm8k-00365, protocol | Data Mining, 2017.
+
+=== BENCHMARK (46 sentences, first 12) ===
+- On MMLU the rule degrades to its Rmax =8 cap on 99.5% of items because the judge cannot discriminate correct from incorrect multiple-choice consensus (calibrated KL ≈ 0); accuracy still matches fixed-5 debate within noise (94.2% vs 93.8%) but cost rises by 2.1×.
+- score sequences; and (b) a real-LLM evaluation on 200 attempted MMLU and 200 attempted GSM8K items using three heterogeneous agents (gpt-5, claude-opus-4-6, gemini2.5-pro) routed through a uniform OpenAI-compatible gateway, with a claude-opus-4-6 consensus judge and per-task calibrations fit on disjoint 40-item subsets (Section VI-H).
+- The real evaluation qualitatively validates the 2 compute-savings mechanism on GSM8K and surfaces a clean negative result on MMLU — the calibration diagnostic is the headline empirical contribution of this paper.
+- The real-LLM evaluation in Section VI-H reveals an important boundary case: when the calibrated likelihoods are nearly indistinguishable (symmetric KL ≈ 0, as we observe on MMLU), the loglikelihood ratio has no drift, the cap rate approaches 100%, and the guarantees degrade to the trivial statement that capping always fires.
+- In the simulation study (Section VI) the three per-task calibrations are MMLU : f0 = Beta(3.5, 6.0), f1 = Beta(6.0, 3.0); GSM8K : f0 = Beta(3.5, 5.5), f1 = Beta(4.5, 2.0); JudgeBench : f0 = Beta(2.0, 5.0), f1 = Beta(4.0, 2.5), chosen by grid search so that the empirical avg-round count at α = β = 0.05, Rmax = 8 lands on the headline numbers in Table I.
+- Under the MMLU calibration above, D(f1 ∥f0 ) = 1.99 nats and D(f0 ∥f1 ) = 1.84 nats; at α = β = 0.05 the asymptotic prediction is E[R | H1 ] ≈ 1.33 and E[R | H0 ] ≈ 1.44.
+- Average round count of 2.38 across MMLU is the operational headline; the asymptotic formula is a lower-bound forecasting tool, not a tight predictor in this regime.
+- Under the MMLU calibration, Rmax = 8, α = β = 0.05, the empirical type-I/II inflation as a function of ρ is: ρ = 0 gives (α̂, β̂) = (0.015, 0.017); ρ = 0.2 gives (0.026, 0.029); ρ = 0.41 gives (0.044, 0.048); ρ = 0.6 gives (0.065, 0.072).
+- A worked numerical example Take the calibrated MMLU likelihood models above: f0 = Beta(3.5, 6.0) (no-consensus, mean µ0 = 0.37) and f1 = Beta(6.0, 3.0) (consensus, mean µ1 = 0.67).
+- Second, Section VI-H reports a real-LLM evaluation on 200 attempted MMLU and 200 attempted GSM8K items with three heterogeneous agents (gpt-5, claude-opus-4-6, gemini-2.5-pro), which qualitatively validates the compute-savings mechanism on GSM8K and surfaces a clean negative result on MMLU.
+- Beta(3.5, 6.0), Beta(6.0, 3.0) Beta(3.5, 5.5), Beta(4.5, 2.0) Beta(2.0, 5.0), Beta(4.0, 2.5) 5.0 5.0 5.0 2.38 2.61 2.49 −2.62 −2.39 −2.51 98.3% 98.1% 98.2% Task MMLU subset GSM8K JudgeBench-preference F.
+- Per-decision-type breakdown JudgeBench’s 38% no-consensus rate mirrors a smaller assumed prior on consensus (π = 0.62 vs MMLU’s 0.78) plus a slightly less separated (f0 , f1 ) pair.
+
+=== BASELINE (20 sentences, first 12) ===
+- [3] showed that drawing many CoT traces and majority-voting them lifts reasoning.
+- As an ensemble, self-consistency operates in a single pass.
+- Concurrent LLM-literature work uses sequential testing to decide when to stop sampling for self-consistency; the setting there (singleagent ensembling) differs from ours (multi-agent interaction), and the formal hypothesis pair therefore differs too.
+- Within ±10%, avg-round count moves by at most 0.17 rounds (from a 2.38 baseline) and classification accuracy stays within 0.003 of the optimum.
+- (a) Average debate rounds at α = β = 0.05, Rmax = 8 versus the fixed-5 baseline.
+- (D) Loose error budget α = β = 0.20: the working-curve sweep gives 1.5 avg-rounds at 5.0 accuracy points lower than the α = 0.05 baseline.
+- At frontier-model strength on these public benchmarks, single-round multi-agent majority vote (B1, 3 LLM calls) already sits very close to the permodel accuracy ceiling: 94.4% on MMLU and 99.0% on GSM8K.
+- Fixed-5 debate (B2) matches B1 within noise on both tasks (93.8% MMLU, 99.0% GSM8K), so the headline “B3 versus B2” contrast actually rests on a B2 that itself provided no measurable benefit over the cheaper B1 baseline.
+- AVG CALLS COUNTS THE CALLS REQUIRED BY EACH PROTOCOL ; THE FIXED -5 BASELINE DOES NOT RUN A PER - ROUND STOPPING JUDGE .
+- Comparison with other adaptive baselines Two simpler adaptive rules serve as extra baselines.
+- Threshold-based baselines are smoke tests; the SPRT is the deployment-grade rule.
+- In the simulation the rule trims that by ≈ 50% on average relative to a fixed-5 baseline; the real-LLM evaluation refines this picture — a 3.7× cost cut on GSM8K, at the price of a small accuracy hit, and a 2.1× cost increase on MMLU where the calibrated likelihoods collapse (Section VI-H).
+
+=== ARCHITECTURE (130 sentences, first 12) ===
+- 1 Sequential Consensus for Multi-Agent LLM Debates: A Wald-SPRT compute governor with calibration-based failure detection Andrea Morandi Cisco Systems, Inc.
+- arXiv:2605.19193v1 [cs.LG] 18 May 2026 amorandi@cisco.com Abstract—Multi-agent debate can improve LLM factuality and reasoning, but most recipes still choose a fixed round count.
+- That wastes compute on easy items and hides a harder systems question: when is the consensus signal informative enough to stop paying for more debate?
+- We adapt Wald’s Sequential Probability Ratio Test (SPRT) as a plug-in compute governor for LLM debates.
+- After each round, an LLM judge emits a [0, 1] consensus score on the latest agent positions; a Wald monitor accumulates the log-likelihood ratio of “useful convergence” against “not yet useful” and stops when either boundary is crossed, or returns a capped best-effort outcome at Rmax .
+- On GSM8K the rule terminates in 1.01 average rounds (4.06 LLM calls) at 97.0% accuracy versus 99.0% for fixed-5 debate at 15 calls—a 3.7× call reduction at −2pp accuracy.
+- On MMLU the rule degrades to its Rmax =8 cap on 99.5% of items because the judge cannot discriminate correct from incorrect multiple-choice consensus (calibrated KL ≈ 0); accuracy still matches fixed-5 debate within noise (94.2% vs 93.8%) but cost rises by 2.1×.
+- The main empirical point is therefore not that SPRT makes debate more accurate.
+- I NTRODUCTION A strong recipe has emerged for lifting LLM factuality and reasoning: multi-agent debate.
+- The idea is straightforward — rather than trust a single LLM call, spin up a few agents (typically 3–5), have each put forward a competing answer, let them critique each other over a few rounds, then aggregate.
+- [1] showed that two rounds of debate substantially improve TriviaQA factual accuracy and GSM8K reasoning.
+- [2] and other recent work then extended the recipe to longer debates and specialised roles.
+
+=== ABLATION (3 sentences, first 12) ===
+- [2] pushed the recipe further by introducing role specialisation, and several recent surveys catalogue more variants in topology and communication structure.
+- Ablations and judge sensitivity In the simulation we report two lightweight stress tests that complement the real-LLM evaluation: (A) Mis-calibration: the −25% end of the sensitivity sweep gives a conservative under-scoring perturbation — it costs 0.4 accuracy points and adds 0.48 rounds (see Fig.
+- The two remaining ablations — (B) debating-agent doubles as consensus judge, and (C) hard cap Rmax = 4 — need real LLM debates to evaluate meaningfully (B), or are trivial to add to the simulation (C: drop Rmax from 8 to 4; the cap rate climbs from ≤ 1% to ∼ 8% on MMLU, classification accuracy drops by ∼ 1 point).
+
+=== COST (38 sentences, first 12) ===
+- 1 Sequential Consensus for Multi-Agent LLM Debates: A Wald-SPRT compute governor with calibration-based failure detection Andrea Morandi Cisco Systems, Inc.
+- That wastes compute on easy items and hides a harder systems question: when is the consensus signal informative enough to stop paying for more debate?
+- We adapt Wald’s Sequential Probability Ratio Test (SPRT) as a plug-in compute governor for LLM debates.
+- On MMLU the rule degrades to its Rmax =8 cap on 99.5% of items because the judge cannot discriminate correct from incorrect multiple-choice consensus (calibrated KL ≈ 0); accuracy still matches fixed-5 debate within noise (94.2% vs 93.8%) but cost rises by 2.1×.
+- It is that a classical sequential test can act as a cheap compute-control and failure-detection layer, saving calls precisely when the judge’s score correlates with correctness and warning when it does not.
+- It is a computecontrol layer: any existing debate orchestrator can wrap the rule without modifying the per-round prompt: after every round, the orchestrator queries "stop?" and complies when the answer is yes.
+- The real evaluation qualitatively validates the 2 compute-savings mechanism on GSM8K and surfaces a clean negative result on MMLU — the calibration diagnostic is the headline empirical contribution of this paper.
+- Most of the cost sits in the LLM calls within debate_round and consensus_judge.
+- Calibration To calibrate (α0 , β0 ) for a pure consensus/no-consensus monitor, take a small set of “no-consensus” debates — agent pairs known to disagree on the question’s central claim — compute the empirical mean and variance of sr across rounds, and match Beta moments.
+- A production calibration set of 50–100 in-domain debates is usually small enough to be feasible offline; the real-LLM evaluation in Section VI-H uses a tighter disjoint n = 40 budget per task.
+- Second, Section VI-H reports a real-LLM evaluation on 200 attempted MMLU and 200 attempted GSM8K items with three heterogeneous agents (gpt-5, claude-opus-4-6, gemini-2.5-pro), which qualitatively validates the compute-savings mechanism on GSM8K and surfaces a clean negative result on MMLU.
+- Loosening to α = 0.10 saves ≈ 0.4 rounds and costs ≈ 0.9 accuracy points 5 TAB

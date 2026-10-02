@@ -1,0 +1,87 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ClinicalRAG: Enhancing Clinical Decision Support through Heterogeneous
+Knowledge Retrieval
+Yuxing Lu, Jinzhuo Wang∗
+Xukai Zhao
+Department of Big Data and Biomedical AI Department of Landscape Architecture
+College of Future Technology
+School of Architecture
+Peking University
+South China University of Technology
+Guangzhou, China
+Beijing, China
+yxlu0613@gmail.com wangjinzhuo@pku.edu.cn zhaoxukai0208@163.com
+Abstract
+Large Language Models (LLMs) have revolutionized text generation across diverse domains,
+showcasing an ability to mimic human-like text
+with remarkable accuracy. Yet, these models
+frequently encounter a significant hurdle: producing hallucinations, a flaw particularly detrimental in the healthcare domain where precision is crucial. In this paper, we introduce ClinicalRAG, a novel multi-agent pipeline to rectify
+this issue by incorporating heterogeneous medical knowledge—both structured and unstructured—into LLMs to bolster diagnosis accuracy. ClinicalRAG can extract related medical
+entities from user inputs and dynamically integrate relevant medical knowledge during the
+text generation process. Comparative analyses
+reveal that ClinicalRAG significantly outperforms knowledge-deficient methods, offering
+enhanced reliability in clinical decision support. This advancement marks a pivotal proofof-concept step towards mitigating misinformation risks in healthcare applications of LLMs.
+
+1
+
+Figure 1: Overview of ClinicalRAG. Different from
+direct generation without any knowledge enhancement,
+ClinicalRAG utilizes heterogeneous medical knowledge
+to parse and cross-reference user inputs. It then integrates this to formulate diagnoses and provide relevant
+references, thereby supporting clinical decision-making.
+
+various subfields and formats, which poses significant challenges for traditional models that rely on
+a one-size-fits-all approach to knowledge integration and application. As a result, the discrepancies
+among knowledge sources impede the models’ ability to utilize knowledge prompts from all available
+sources effectively. In light of this, we aim to propose a method that can seamlessly integrate and
+accommodate all source of medical knowledge.
+Retrieval-Augmented Generation (RAG) offers
+a powerful approach for harnessing the implicit
+knowledge embedded within LLMs alongside diverse explicit knowledge sources (Hu and Lu,
+2024). Through real-time retrieval of pertinent information during the generation phase, RAG models are adept at delivering outputs that are both
+precise and contextually relevant (Wu et al., 2024).
+Consequently, it empowers the models to efficiently
+access domain-specific information, enhancing the
+quality of the generated content.
+In this paper, we introduce a Clinical Retrieval
+Augmented Generation (ClinicalRAG) pipeline
+(Fig. 1), a novel framework designed to enhance
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated remarkable capabilities in generating
+human-like text across various domains (Achiam
+et al., 2023; Touvron et al., 2023; Singhal et al.,
+2023). However, these models often produce hallucinations—generating inaccurate or entirely fictitious information. This issue is particularly critical
+in sensitive domains like healthcare, where misinformation can have dire repercussions (Zawiah
+et al., 2023). The underlying cause of such hallucinations largely stems from the model’s insufficient
+domain-specific knowledge.
+Medical domain is characterized by its vast array of knowledge, which includes bo
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | methods such as simple prompt learning and direct | Related work | methods are proposed to deal with more complex | Methods | Experiments | Dataset | 4.2 Experiment settings | Ablation study | experiments, the temperature parameter (Brown | Conclusion
+
+=== BASELINE (2 sentences, first 12) ===
+- One useful method is Chain-of-Thought (Wei et al., 2022) which mimics human problem-solving processes by breaking down complex questions into simpler, manageable parts.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ARCHITECTURE (8 sentences, first 12) ===
+- In this paper, we introduce ClinicalRAG, a novel multi-agent pipeline to rectify this issue by incorporating heterogeneous medical knowledge—both structured and unstructured—into LLMs to bolster diagnosis accuracy.
+- This issue is particularly critical in sensitive domains like healthcare, where misinformation can have dire repercussions (Zawiah et al., 2023).
+- Our contributions are threefold and can be summarized as follows: 1) We develope a multi-agent integration approach, where each agent is responsible for a specific part of the ClinicalRAG process.
+- This preliminary step is critical, as it establishes the foundational context required for subsequent knowledge retrieval processes.
+- We employ a multi-agent strategy in Clini65 Figure 2: ClinicalRAG framework.
+- To supplement this, we 3.4 Knowledge reference generation KRG agent aims to aggregate the relevant medical knowledge K retrieved by HKI into a standardized 66 Table 1: Diagnosis performance comparison (Avg(SD)).
+- Furthermore, the implementation of the ClinicalRAG pipeline consistently enhances model performance, where 5 Conclusion In this paper, we presented ClinicalRAG, a novel multi-agent pipeline that significantly enhances the accuracy and reliability of clinical decision support provided by LLMs.
+- By seamlessly integrating heterogeneous medical knowledge—ranging from structured knowledge graphs and to unstructured medical knowledge bases and online resources—ClinicalRAG addresses the critical challenge of hallucinations and inaccuracies in LLMgenerated content within the healthcare domain.
+
+=== ABLATION (3 sentences, first 12) ===
+- Model Direct classification ClinicalRAG pipeline LSTM+Attn BERT MedKPL 69.17(0.88) 74.07(2.15) 77.78(2.51) - GPT-3.5-Turbo GPT-4.0 Llama-2-7b Llama-2-13b 80.04(0.41) 82.78(1.25) 77.90(1.69) 78.93(1.02) 81.75(0.65) 84.94(1.48) 79.47(2.50) 80.55(1.25) Table 2: Ablation study of different agents and input lengths (Avg(SD)).
+- Full ClinicalRAG Pipeline - w/o MEE agent - w/o KNL agent - w/o KRG agent Input Length - 2048 tokens - 1024 tokens GPT-3.5-Turbo Llama-2-7b 81.75(0.65) 80.85(1.90) 79.53(0.86) 81.77(0.84) 79.47(2.50) 79.03(1.53) 78.64(1.66) 79.44(1.62) 80.81(1.28) 77.87(1.86) 78.46(1.42) 77.53(1.57) construct a knowledge database from a selection of medical textbooks.
+- 4.2 Experiment settings 4.4 Ablation study To quantitatively evaluate the contribution of different modules in ClinicalRAG, we conducted a series of ablation studies, the results are shown in Table 2.
+
+=== COST (4 sentences, first 12) ===
+- 2) We design an effective solution for the extraction and integration of heterogeneous medical knowledge, which, compared to long text inputs, allows for the low-cost acquisition of high-quality information.
+- Full ClinicalRAG Pipeline - w/o MEE agent - w/o KNL agent - w/o KRG agent Input Length - 2048 tokens - 1024 tokens GPT-3.5-Turbo Llama-2-7b 81.75(0.65) 80.85(1.90) 79.53(0.86) 81.77(0.84) 79.47(2.50) 79.03(1.53) 78.64(1.66) 79.44(1.62) 80.81(1.28) 77.87(1.86) 78.46(1.42) 77.53(1.57) construct a knowledge database from a selection of medical textbooks.
+- We then look into the impact of input length on the ClinicalRAG generation performance, where we limit the input length to 2048 and 1024 tokens respectively.
+- In our experiments, we choose four mainstream available LLMs: GPT-3.5-Turbo (Ouyang et al., 2022), GPT-4.0 (Achiam et al., 2023), Llama-2-7b, Llama2-13b (Touvron et al., 2023) in our experiments, where GPT-3.5 and GPT-4 are accessed through OpenAI API, and Llama-2-13b, Llama-2-13b with a token size of 4096 are deployed locally.

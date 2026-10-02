@@ -1,0 +1,130 @@
+=== FIRST PAGES (title, authors, abstract) ===
+One Model, Many Minds: Unlocking Multi-Agent Synergy in a Single
+Agent via Mixture of Roles
+Zhichen Zeng1 , Huiyuan Chen2 , Jingru Cheng2 , Juan Zha2 , Ming Liu2 , Ying Chen2 ,
+Xiyuan Yang1 , Chaosheng Dong2 , Haiyang Zhang2 , Hanghang Tong1
+1
+
+University of Illinois Urbana-Champaign, 2 Amazon
+zhichenz@illinois.edu
+
+arXiv:2608.27338v1 [cs.MA] 27 Aug 2026
+
+Abstract
+Specializing Large Language Models (LLMs)
+toward distinct abilities underpins successes
+ranging from personalized assistants to multiagent systems (MAS). Single-agent paradigms
+rely on pre-defined personas or steering vectors to induce specialization, yet they impose a
+single fixed specialization that fails to adapt to
+diverse queries. Conversely, MAS achieves dynamic multi-perspective problem solving by orchestrating agents with distinct text-based roles,
+but fusing these specializations requires multiturn interactions that inflate context length and
+inference cost. To address these limitations,
+we propose Mixture of Roles (MoRe), which
+adaptively composes multiple specializations
+into a single steering vector for single-turn inference. Specifically, MoRe learns a diversified
+codebook of steering vectors, each of which
+encodes a latent role. A query-aware router
+dynamically fuses the codebook into a steering vector that encompasses multiple roles. By
+steering the backbone LLM with the composed
+vector, MoRe enables multi-perspective specialization in a single-agent, single-turn inference
+process. The proposed MoRe can be efficiently
+trained via a three-stage SFT curriculum and
+GRPO post-training, while the backbone LLM
+remains frozen. Experiments across reasoning
+and personality benchmarks show that MoRe
+outperforms single-agent baselines by 2.2% on
+average, and achieves performance on par with
+MAS while reducing token cost by 20×.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated remarkable capabilities across diverse natural language tasks (Achiam et al., 2023; Grattafiori
+et al., 2024; Comanici et al., 2025; Guo et al., 2025).
+Beyond general-purpose competence, recent studies show that LLMs benefit substantially from being specialized toward distinct behaviors, cognitive
+modes, or expert roles (Chen et al., 2025b; Wei
+et al., 2026c; Sun et al., 2025). Conditioning a
+
+model on a specialization elicits targeted expertise and reasoning styles that a generic prompt
+fails to evoke, powering applications from roleconditioned reasoning to personalized assistance.
+The single-agent paradigm induces LLM
+specialization primarily through explicit roleplaying (Chen et al., 2024a; Shanahan et al., 2023;
+Shao et al., 2023) or implicit activation steering (Turner et al., 2024; Li et al., 2023b). Specifically, role-playing assigns textual role descriptions, whereas activation steering directly injects
+a pre-computed steering vector into the hidden
+layers to elicit targeted behaviors. While computationally efficient, both approaches rely on predefined specializations, i.e., textual personas or precomputed steering vectors, that enforce a single
+static perspective (Wei et al., 2026c; Sun et al.,
+2025). Consequently, the single-agent paradigms
+lack the capacity for query-specific adaptivity or
+multi-perspective reasoning.
+In contrast, multi-agent systems (MAS) dynamically integrate multi-perspective specialization via
+multi-turn interactions (Liang et al., 2024; Du et al.,
+2023; Liu et al., 2024c; Wu et al., 2023). By instantiating agents with distinct roles via explicit
+text-ba
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Works | Methodology | Experiments | Experimental Setup | Experiment pipeline. We adopt 7 candidate roles, | Method | dataset. Different datasets exhibit distinct routing | Ablation Study | results are shown in Figure 6a. First, even uniform | Conclusion | Limitations | evaluations. arXiv preprint arXiv:2504.10481. | Experiment Details | Data Scientist | Datasets | experiments. | Experimental Setup And Hyper-params
+
+=== BENCHMARK (12 sentences, first 12) ===
+- We assess task-oriented specialization on five reasoning benchmarks spanning general knowledge (MMLU (Hendrycks et al., 2020),TriviaQA (Joshi et al., 2017)), mathematics (MATH (Hendrycks et al., 2021),GSM8K (Cobbe et al., 2021)), and domain expertise (MedQA (Jin et al., 2021)).
+- MedQA instead combines Experts 4–6, initialized from the teacher, skeptic, and doctor.
+- In contrast, the broad disciplinary coverage of MMLU leads to a more dispersed routing pattern involving Experts 5, 6, 8, 9.
+- Some roles exhibit intuitive alignment with particular tasks: for example, the mathematician role performs strongly on mathematical reasoning benchmarks, while the doctor role achieves the best Text performance on MedQA for both backbones.
+- Role MMLU TriviaQA MATH GSM8K MedQA AvgAcc Llama-8B-Instruct Math.
+- Role MMLU TriviaQA MATH GSM8K MedQA AvgAcc Math.
+- Our designs are as follows • Multi-choice questions (MMLU, MedQA).
+- B.4 Datasets We evaluate on five reasoning benchmarks spanning general knowledge (MMLU, TriviaQA), mathematics (MATH,GSM8K), and domain expertise (MedQA), including • MMLU (Hendrycks et al., 2020) consists of multiple-choice questions across 57 subjects for assessing general knowledge and problemsolving abilities.
+- • MedQA (Jin et al., 2021) consists of multiplechoice questions collected from professional medical board exams.
+- The benchmarks used in this work, including MMLU (Hendrycks et al., 2020), TriviaQA (Joshi et al., 2017), MATH (Hendrycks et al., 2021), GSM8K (Cobbe et al., 2021)), MedQA (Jin et al., 2021) and PersonalityBench (Deng et al., 2025), are credited to their respective authors.
+- F GSM8K MedQA • Domain: Multiple-choice medical question answering derived from professional medical licensing examinations.
+- • Metric: exact match Statistics For Data We summarize the dataset statistics as follows F.6 F.1 MMLU • Domain: Open-ended situational question answering for evaluating personality expression.
+
+=== BASELINE (41 sentences, first 12) ===
+- Single-agent paradigms rely on pre-defined personas or steering vectors to induce specialization, yet they impose a single fixed specialization that fails to adapt to diverse queries.
+- By steering the backbone LLM with the composed vector, MoRe enables multi-perspective specialization in a single-agent, single-turn inference process.
+- Experiments across reasoning and personality benchmarks show that MoRe outperforms single-agent baselines by 2.2% on average, and achieves performance on par with MAS while reducing token cost by 20×.
+- The single-agent paradigm induces LLM specialization primarily through explicit roleplaying (Chen et al., 2024a; Shanahan et al., 2023; Shao et al., 2023) or implicit activation steering (Turner et al., 2024; Li et al., 2023b).
+- Consequently, the single-agent paradigms lack the capacity for query-specific adaptivity or multi-perspective reasoning.
+- A single agent with the fixed mathematician specialization may fall short on the remaining capabilities.
+- Conversely, MAS allows agents with different specializations to collaborate, but the collaboration pipeline requires multi-turn inference Figure 1: Comparison between single agent, MAS and MoRe.
+- MoRe achieves dynamic multi-perspective specialization within single-turn inference, outperforming single-agent methods while achieving higher efficiency than MAS.
+- Therefore, we ask the following research question: Can a single agent acquire dynamic multi-perspective specialization within single-turn inference?
+- By steering with the composed vector, we equip the single agent with a dynamic multi-perspective specialization, eliminating the textual communication overhead of MAS entirely.
+- We enable dynamic multiperspective specialization within single-agent inference by replacing multi-turn textual coordination with activation-space composition.
+- Extensive experiments show that MoRe outperforms single-agent specialization baselines by 2.2% on average and achieves performance competitive with MAS baselines while reducing the cost cost by 20×.
+
+=== ARCHITECTURE (25 sentences, first 12) ===
+- Conversely, MAS achieves dynamic multi-perspective problem solving by orchestrating agents with distinct text-based roles, but fusing these specializations requires multiturn interactions that inflate context length and inference cost.
+- Specifically, role-playing assigns textual role descriptions, whereas activation steering directly injects a pre-computed steering vector into the hidden layers to elicit targeted behaviors.
+- In contrast, multi-agent systems (MAS) dynamically integrate multi-perspective specialization via multi-turn interactions (Liang et al., 2024; Du et al., 2023; Liu et al., 2024c; Wu et al., 2023).
+- Conversely, MAS allows agents with different specializations to collaborate, but the collaboration pipeline requires multi-turn inference Figure 1: Comparison between single agent, MAS and MoRe.
+- 2.2 Multi-Agent System Multi-agent system (MAS) tackle complex tasks by orchestrating multiple LLM agents with dis- tinct, prompt-defined roles.
+- CAMEL (Li et al., 2023a) pioneered role-playing between communicative agents, and AutoGen (Wu et al., 2023) provides a general conversational programming framework for composing agents.
+- AgentVerse (Chen et al., 2024b) dynamically recruits collaborator agents and studies emergent group behaviors, and DyLAN (Liu et al., 2024c) adaptively selects agent teams and interaction structures on the fly.
+- Multiagent debate frameworks (Du et al., 2023; Liang et al., 2024) improve factuality and reasoning by letting agents critique and revise others answers.
+- We also evaluate MAS baselines including LLM Debate (Du et al., 2023), AutoGen (Wu et al., 2023), AgentVerse (Chen et al., 2024b), and DyLAN (Liu et al., 2024c).
+- Unlike MAS approaches, which rely on repeated model calls, iterative discussions, and communication among multiple agents, MoRe only requires a single model call.
+- It therefore provides a favorable balancing between performance and efficiency, matching the reasoning quality of substantially more expensive multi-agent pipelines while avoiding their large token overhead.
+- This design combines the efficiency of single-agent steering with the adaptivity of multi-agent collaboration.
+
+=== ABLATION (6 sentences, first 12) ===
+- As the composed vector is orderinvariant, the probability of sampling a specific unordered subset S given a query Q marginalized over all possible permutations, that is X π(S | Q) = Pr(s|Q) s∈perm(S) = X K Y softmax( gτ )n g , j/ ∈{s1 ,...,sn−1 } softmax( τ )j (5) P s∈perm(S) n=1 where g is the routing logit, τ is the temperature, and perm(·) is the set of all possible permutations.
+- (a) Router and Codebook (b) Steering Position Figure 6: Ablation studies.
+- 4.5.1 Ablation Study We first study the benefits of two key modules: the learnable codebook and the router.
+- We consider four variants, including: (1) base, which ablates both modules and uniformly fuse fixed CAA vectors, (2) +router, which ablates the codebook and uses the learned router to fuse the fixed CAA vector, (3) +codebook, which ablates the router and uniformly fuse the learned vectors, and (4) MoRe, which jointly employs both learned modules.
+- Third, MoRe significantly outperforms both ablated variants: the codebook provides diverse steering directions, while the router adaptively selects and combines them according to each input.
+- We further examine the effects of steering position using four variants, including: (1) Resp that steers the response tokens; (2) Prmt that steers all prompt tokens, (3) Prmt-First that steers the first prompt token, and Prmt-Last that steers the last prompt token.
+
+=== COST (45 sentences, first 12) ===
+- Conversely, MAS achieves dynamic multi-perspective problem solving by orchestrating agents with distinct text-based roles, but fusing these specializations requires multiturn interactions that inflate context length and inference cost.
+- Experiments across reasoning and personality benchmarks show that MoRe outperforms single-agent baselines by 2.2% on average, and achieves performance on par with MAS while reducing token cost by 20×.
+- Specifically, role-playing assigns textual role descriptions, whereas activation steering directly injects a pre-computed steering vector into the hidden layers to elicit targeted behaviors.
+- While computationally efficient, both approaches rely on predefined specializations, i.e., textual personas or precomputed steering vectors, that enforce a single static perspective (Wei et al., 2026c; Sun et al., 2025).
+- The two paradigms thus present a dilemma between computational cost and reasoning capability.
+- Extensive experiments show that MoRe outperforms single-agent specialization baselines by 2.2% on average and achieves performance competitive with MAS baselines while reducing the cost cost by 20×.
+- Recent works have shifted from explicit prompt engineering to implicit representation engineering, where activation steering has emerged as an efficient alternative, directly modulating the model’s hidden activations at inference time.
+- Across these designs, the gains stem from fusing multiple specialized perspectives, yet the fusion is realized via expensive multi-turn text communication, where inference cost grows with the number of agents and rounds.
+- , qT ), where qi is the i-th token, LLM produces hidden (ℓ) states ht ∈ Rd for token position t at layer ℓ.
+- h (·) is the hidden state of layer-ℓ⋆ mean-pooled over answer tokens.
+- Given the token embeddings of the input query X = Emb(Q) ∈ RT ×d , a multi-head crossattention module utilizes the expert probe U as the query to attend the token embeddings X that serve as the keys and values, that is  Z = MHA U W Q , XW K , XW V , (3) where W Q , W K , W V ∈ Rd×d are the projection matrices.
+- Such design enables each candidate vec- tor to attend the 

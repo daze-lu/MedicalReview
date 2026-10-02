@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+C ORRECTNESS C OVERAGE E VALUATION FOR M EDICAL
+M ULTIPLE -C HOICE Q UESTION A NSWERING BASED ON THE
+E NHANCED C ONFORMAL P REDICTION F RAMEWORK
+
+arXiv:2503.05505v2 [cs.CL] 8 May 2025
+
+A P REPRINT
+Yusong Ke1 Hongru Lin2 Yuting Ruan3 Junya Tang1∗ Li Li1
+1
+School of Electronic and Information Engineering, Tongji University
+2
+School of Electrical and Information Engineering, Hunan University
+3
+School of Economics and Management, Fuzhou University
+{2253737, junyatang, lili}@tongji.edu.cn
+2625277644@hnu.edu.cn 072203234@fzu.edu.cn
+
+May 9, 2025
+
+A BSTRACT
+Large language models (LLMs) are increasingly adopted in medical question-answering (QA)
+scenarios. However, LLMs can generate hallucinations and nonfactual information, undermining
+their trustworthiness in high-stakes medical tasks. Conformal Prediction (CP) provides a statistically
+rigorous framework for marginal (average) coverage guarantees but has limited exploration in medical
+QA. This paper proposes an enhanced CP framework for medical multiple-choice question-answering
+(MCQA) tasks. By associating the non-conformance score with the frequency score of correct options
+and leveraging self-consistency, the framework addresses internal model opacity and incorporates a
+risk control strategy with a monotonic loss function. Evaluated on MedMCQA, MedQA, and MMLU
+datasets using four off-the-shelf LLMs, the proposed method meets specified error rate guarantees
+while reducing average prediction set size with increased risk level, offering a promising uncertainty
+evaluation metric for LLMs.
+Keywords Large Language Models · Conformal Prediction · Medical Multiple-Choice Question-Answering · Average
+Prediction Set Size
+
+1
+
+Introduction
+
+Recently, large language models (LLMs)[1, 2, 3, 4, 5] have gained prominence as revolutionary instruments in realworld medical question-answering (QA) applications[6, 7], offering significant potential to help both patients and
+healthcare professionals effectively address medical inquiries [8, 9, 10]. In contemporary healthcare practices, many
+people rely on online search engines to obtain health-related information [11]. Despite the promising capabilities
+of LLMs, concerns persist about the reliability of their generated responses [12, 13, 14], particularly in light of the
+potential hazards associated with inaccurate or contradictory information. Such risks are especially critical in clinical
+settings, where misinformation can lead to adverse outcomes and potentially endanger patient safety [15]. Unlike
+general-domain QA tasks, medical QA often involves domain-specific terminology, context-sensitive reasoning, and
+high-stakes decision-making, where even minor inaccuracies may have significant consequences. Therefore, ensuring
+the reliability and trustworthiness of model outputs is not merely a performance issue, but a fundamental requirement
+for real-world applicability. These challenges highlight the need for rigorous uncertainty quantification frameworks
+with formal guarantees, and strongly motivate the adaptation and extension of conformal prediction methods specifically
+for the medical QA domain.
+∗
+
+Corresponding Author
+
+Correctness Coverage for Medical MCQA
+
+A P REPRINT
+
+Uncertainty quantification (UQ) has emerged as a critical methodology for assessing the reliability of LLM output [16,
+17, 18, 19, 20]. Existing UQ techniques can be broadly categorized into white-box and black-box approaches. White-box
+methods utilize internal model information, such as loga
+
+=== SECTION HEADINGS ===
+evaluation metric for LLMs. | Introduction | Related Work | Method | Experiments | Datasets | Evaluation Metrics | Conclusions
+
+=== BENCHMARK (16 sentences, first 12) ===
+- Evaluated on MedMCQA, MedQA, and MMLU datasets using four off-the-shelf LLMs, the proposed method meets specified error rate guarantees while reducing average prediction set size with increased risk level, offering a promising uncertainty evaluation metric for LLMs.
+- 4.1 4.1.1 Experimental Settings Datasets The study utilizes three widely recognized benchmark datasets—MedMCQA, MedQA, and the multi-task MMLU dataset—to rigorously assess the performance of the proposed approach across diverse medical question-answering (QA) scenarios.
+- The MedMCQA dataset is curated explicitly for real-world medical entrance examinations, encompassing over 194,000 6 Correctness Coverage for Medical MCQA A P REPRINT high-quality multiple-choice questions [35].
+- The MedQA dataset offers a multilingual multiple-choice question dataset.
+- The MMLU dataset evaluates multi-task language understanding across 57 diverse tasks, including humanities, social sciences, hard sciences, and law.
+- For the MMLU and MedMCQA datasets, each comprising four answer options per question, the number of candidate responses M is set to 20, aligning with established practices [21].
+- For the MMLU-Pro dataset, where each sample includes ten multiple-choice options, M is increased to 50 to approximate the model output distribution more accurately.
+- Subsequently, coverage performance is assessed using the testing subset, and corresponding results for MedMCQA, MedQA, and MMLU are shown in Figures 2, 3, and 4.
+- Alpha meta-llama-Llama-3.2-1B-Instruct meta-llama-Llama-3.2-3B-Instruct Qwen-Qwen2.5-1.5B-Instruct Qwen-Qwen2.5-3B-Instruct y=x 0.8 Error Rate 0.6 0.4 0.2 0.0 0.1 0.2 0.3 0.4 0.5 Alpha 0.6 0.7 0.8 0.9 Figure 2: Empirical Miscoverage Rate (EMR) for the MedMCQA dataset across different confidence levels (α).
+- In Figure 2, which displays the MedMCQA dataset results, a consistent trend of increasing error rates is observed as the confidence level α rises.
+- A similar pattern is evident in Figure 3, representing the MedQA dataset.
+- For the MMLU dataset, as shown in Figure 4, four distinct categories are analyzed: high school biology, anatomy, clinical knowledge, and college medicine.
+
+=== BASELINE (7 sentences, first 12) ===
+- By associating the non-conformance score with the frequency score of correct options and leveraging self-consistency, the framework addresses internal model opacity and incorporates a risk control strategy with a monotonic loss function.
+- In contrast, black-box uncertainty measures, rooted in self-consistency theory, evaluate uncertainty based on the semantic diversity of multiple outputs generated for the same input without requiring access to the model’s internal states [25, 26, 27].
+- Using self-consistency theory [34], the enhanced CP framework utilizes the frequency score within the sampling set as a proxy for the probability of the option.
+- To mitigate these limitations, recent research has introduced self-consistency-based approaches, which enhance model robustness by measuring the agreement across multiple independently generated responses.
+- Building upon this paradigm, the present study integrates self-consistency mechanisms within a conformal prediction framework, enabling the construction of uncertainty-aware prediction sets that offer formal statistical coverage guarantees, while maintaining task-specific reliability in high-stakes medical QA scenarios.
+- Additionally, self-consistency frameworks and ensemble methods have been proposed to compute confidence scores by aggregating the outputs from diverse model iterations [25].
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ARCHITECTURE (12 sentences, first 12) ===
+- Such risks are especially critical in clinical settings, where misinformation can lead to adverse outcomes and potentially endanger patient safety [15].
+- ∗ Corresponding Author Correctness Coverage for Medical MCQA A P REPRINT Uncertainty quantification (UQ) has emerged as a critical methodology for assessing the reliability of LLM output [16, 17, 18, 19, 20].
+- 2.1 Natural Language Generation tasks in the medical domain The application of Natural Language Generation (NLG) in the medical domain has become a critical area of research, driven by the growing reliance on advanced technologies to optimize patient care and clinical communication.
+- Additionally, self-consistency frameworks and ensemble methods have been proposed to compute confidence scores by aggregating the outputs from diverse model iterations [25].
+- Despite their potential, many existing approaches lack formal statistical guarantees, representing a significant limitation in clinical settings where precision and reliability are critical.
+- The capability is particularly critical in medical QA applications, where the implications of erroneous predictions can be severe, and clinicians must often rely on automated responses to inform clinical decision-making.
+- The Non-Conformity Score is critical in bridging classification and QA tasks by providing a unified metric for evaluating prediction quality across different task types.
+- This property is critical for maintaining the theoretical monotonicity required for robust empirical risk management.
+- 4.2.3 Uncertainty Estimation of LLMs The Average Prediction Set Size (APSS) metric is a critical indicator of model uncertainty, demonstrating a clear inverse relationship with the risk level α.
+- Overall, the APSS metric serves as a reliable measure of model uncertainty and offers critical insights into model optimization strategies for achieving more precise and selective predictions under varying confidence thresholds.
+- The assessment centered on two critical performance indicators: Empirical Error Rate (EMR) and Average Prediction Set Size (APSS).
+- It provides a more predictable balance between error rate and average set size, making it a preferred choice for high-stakes applications where reliability and stability are critical.
+
+=== ABLATION (1 sentences, first 12) ===
+- (iii) Extensive evaluation and ablation studies on three popular medical benchmarks are conducted using four pre-trained LLMs, demonstrating the effectiveness and robustness of the enhanced CP framework.
+
+=== COST (8 sentences, first 12) ===
+- Given that access to internal model information may not be feasible in practical medical MCQA scenarios, the enhanced CP framework defines the NS as one minus the probability of the correct option for each calibration data point, generates multiple outputs for the same medical query, and computes the frequency score for each option.
+- Additionally, self-consistency frameworks and ensemble methods have been proposed to compute confidence scores by aggregating the outputs from diverse model iterations [25].
+- Unlike general-purpose QA tasks, medical MCQA involves domain-specific, often rare and compound terminology, 4 Correctness Coverage for Medical MCQA A P REPRINT which is typically segmented into multiple sub-tokens during language model processing.
+- This characteristic introduces inconsistency in token-level semantic evaluations, leading to unstable and biased uncertainty estimates.
+- , m} do Let yi∗ be the correct label for xi 5 Compute non-conformity score: αi = 1 − p̂i,yi∗ 3 4 (m+1) Count class frequencies in {yj } to obtain p̂m+1,1 , .
+- The parameter input_length refers to the embedding length of the input prompt after being encoded by the tokenizer of the current language model.
+- Additionally, the maximum generation length for both tasks is set to 36 tokens, ensuring that generated responses are sufficiently detailed while avoiding excessive constraints imposed by model limitations.
+- What uncertainties do we need in bayesian deep learning for computer vision?
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- It includes 12,723 questions in English, 34,251 in simplified Chinese, and 14,123 in traditional Chinese, along with a large-scale corpus of medical textbook content to support reading comprehension models.

@@ -1,0 +1,139 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ConRub-Med: Reinforcement Learning with Consensus Rubrics for Open-Ended
+Medical Question Answering
+Taojie Zhu1,2∗ , Yuan Xia2† , Tao Sun2 , Yizhi Wang1 , Yan Chen1
+Qunshan He2,3 , Tian Guan1 , Jian Wang2 , Jinjie Gu2 , Junwei Liu2 , Yonghong He1†
+1
+
+Tsinghua University 2 Ant Group 3 Zhejiang University
+zhongjing.xy@antgroup.com, heyh@sz.tsinghua.edu.cn
+
+arXiv:2608.10996v1 [cs.CL] 11 Aug 2026
+
+Abstract
+Reinforcement learning with verifiable rewards has been especially effective in mathematics and coding, where answers can
+be checked automatically. Many open-ended medical questions lack comparably cheap outcome verifiers: responses
+may be partly correct, incomplete, or contain clinically consequential errors. Rubrics written or validated by physicians
+offer strong clinical grounding, but involving experts in every instance is costly. Model-generated rubrics make this supervision scalable. We introduce ConRub-Med to preserve
+useful distinctions as rubric feedback moves from construction to policy optimization. For each prompt, three heterogeneous language models propose atomic criteria independently; a separate model reviews them, retaining only criteria
+with semantic support from all three generators. Three-State
+scoring distinguishes correct coverage, missing information,
+and incorrect claims. Errors receive negative rather than zero
+credit. When every response in a complete Group Relative
+Policy Optimization (GRPO) group receives the same final
+reward, a pairwise judge provides sequence advantages only
+if both candidate orders agree, without changing the scalar
+rewards. Groups without ties use vanilla GRPO. In a blinded
+study matched by question, two medical experts rate panels
+from the full pipeline as more clinically relevant than panels
+produced by one generator. Across the evaluated open models, ConRub-Med ranks first on six of nine benchmarks and
+achieves the highest medical and generalization averages. Using the resulting rubric dataset of 5,166 prompts, it scores
+38.98 ± 1.04 (mean ± SD) on HealthBench-Hard, compared
+with InfiMed-ORBIT’s 33.60 with 8,000 samples and 37.30
+with 28,000.
+
+1
+
+Introduction
+
+Reinforcement learning with verifiable rewards (RLVR) has
+made large-scale policy exploration effective most visibly in
+mathematics and software reasoning. These domains offer
+relatively cheap, repeatable checks, such as answer matching
+or rule-based validation, so many sampled trajectories can be
+evaluated without human labels for every rollout (Shao et al.
+2024; Wei et al. 2025). This scaling depends on an automatic
+outcome signal that can score every sampled trajectory.
+∗
+†
+
+This work was completed during an internship at Ant Group.
+Corresponding author.
+
+Many open-ended medical questions lack a comparably
+cheap, single outcome verifier. Their answers are not simply right or wrong: they may express the same content in
+different forms, be partly correct yet incomplete, or contain
+one unsafe claim amid otherwise useful content. These distinctions are especially consequential in medical QA, where
+quality spans factuality, relevance, safety, and appropriate uncertainty (Arora et al. 2025). The challenge is therefore not
+merely to sample more responses, but to obtain feedback rich
+enough to identify medically meaningful differences among
+them.
+Rubrics written or validated by physicians offer strong
+clinical grounding, but involving experts in every instance
+is costly and hard to scale (Arora et al. 2025; Lyu et al.
+2026). Rubrics ge
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | Limitation of scalar rewards | Experiments | Experimental Setup | Data and training. Criterion-source variants use four | Ablation Studies | Limitations | Conclusion | Dataset Construction and Reproducibility | dataset described above. Table 3 reports its source allocation | Dataset construction and reward inputs. A standalone | Data Construction | DATA
+
+=== BENCHMARK (12 sentences, first 12) ===
+- Med PubMed MMLU GPQA IFEval HB-Hard MedXpert Arena MCQA QA Med Med.
+- 2026b), MedMCQA (Pal, Umapathi, and Sankarasubbu 2022), PubMedQA (Jin et al.
+- 2019), and an aggregate over MMLU medical subjects (Hendrycks et al.
+- Across the open-weight models in Table 1, ConRub-Med ranks first on six of nine benchmarks: HealthBench-Hard, MedXpertQA-Text, DiagnosisArena-MCQ, WritingBench, GPQA-Diamond, and MMLU-Medical.
+- The gains include 3.69 points on HealthBench-Hard, 3.30 on DiagnosisArena, and 6.80 on PubMedQA, while the three generalization scores change little or decline.
+- PubMedQA: A Dataset for Biomedical Research Question Answering.
+- MedMCQA: A Large-scale Multi-Subject Multi-Choice Dataset for Medical Domain Question Answering.
+- MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding.
+- Benchmark Items Rate HealthBench-Hard MedXpertQA-Text DiagnosisArena-MCQ MedMCQA PubMedQA MMLU-Medical WritingBench GPQA-Diamond IFEval-Loose 0 0.00% 8 0.33% 0 0.00% 4 0.10% 0 0.00% 0 0.00% 0 0.00% 0 0.00% 0 0.00% Total 12 0.10% Table 4: Potential duplicate items identified after exact-match checking and candidate-level screening.
+- The medical results are mixed: HealthBench-Hard increases from 9.46 to 33.17, while MedXpertQA-Text, DiagnosisArena-MCQ, and MedMCQA decline.
+- At the final checkpoint, Three-State finishes below the shared base on four of the nine main-table benchmarks: MedXpertQA-Text, MedMCQA, PubMedQA, and IFEval-Loose, with changes of −0.81, −0.55, −4.80, and −42.89 points.
+- Pairwise Advantages recover the small MedXpertQAText and MedMCQA declines, leave the final PubMedQA score nearly unchanged, and reduce the IFEval-Loose decline by 30.32 points.
+
+=== BASELINE (10 sentences, first 12) ===
+- Separately, if criterion judgments aggregate to identical final rewards, vanilla group-relative optimization provides no direction within the group (Shao et al.
+- The binary baseline asks whether each criterion is satisfied: bij ∈ {yes, no}, |C(q)| X 1 ⊮[bij = yes].
+- , 𝑑" = −1, +1 Otherwise, use vanilla GRPO Advantage Normolization + R1 R2 R3 R4 Pairwise judge Output: A (wins), B (wins), or same Shuffle pairs - ⚖ ↔ Replace only the zero GRPO signal Native GRPO Advantage 𝑅# − 𝜇( 𝐴$%&' = # 𝜎( + 𝜖 𝑅) = ⋯ = 𝑅* ⟹ 𝐴$%&' = 0, # 0 Lenth Penalty final scalar reward： 𝑅!
+- Non-tied groups retain vanilla GRPO advantages.
+- 4 Experiments Experimental Setup Models and baselines.
+- GRPO + DPO is our matched baseline: it uses the same data, three-state rewards, accepted exact-tie pairs, seed, and training budget as ConRub-Med, adding an unweighted DPO term with β = 2 to vanilla GRPO (Rafailov et al.
+- Relative to Qwen3-4B-Instruct-2507, it improves HealthBenchHard by 32.68 points and GPQA-Diamond by 17.41 points, and it outperforms the matched GRPO + DPO baseline on all six medical benchmarks.
+- As training progresses, scalar reward therefore distinguishes fewer responses, leaving more groups with zero vanilla GRPO advantages.
+- Under vanilla GRPO, every response in these exact-tie groups would have zero group-relative advantage.
+- In every affected update, at least one exact-tie group that would contribute no group-relative policy-gradient signal under vanilla GRPO instead supplies a nonzero training direction.
+
+=== ARCHITECTURE (32 sentences, first 12) ===
+- Separately, if criterion judgments aggregate to identical final rewards, vanilla group-relative optimization provides no direction within the group (Shao et al.
+- (i) We introduce Consensus Rubric Construction, in which three models generate criteria independently and a separate reviewer retains criteria supported by all three.
+- RaR compares weighted aggregation with holistic scoring, while alternating reinforcement learning with contextual rubric rewards (ARL-RR) alternates across semantic rubric classes to avoid fixed scalarization (Gunjal et al.
+- Figures 1 and 2 summarize the method: consensus construction defines C(q), three-state scoring maps criterion verdicts to a scalar reward Ri , and bidirectionally consistent comparisons supply pair-local sequence advantages when a complete group has exactly equal final rewards.
+- Consensus Rubric Construction If a generated criterion is incorrect, every sampled response for that prompt is judged against it.
+- Rollout group ConRub-Med -1 Deepseek-v4-pro Claude-sonnet-4.5 5,166 prompts 59,378 consensus instances Gradient signal Omissions are neutral; wrong medical assertions are penalized.
+- The remaining panels summarize consensus rubric construction, three-state scoring, and pairwise sequence advantages for exact final-reward ties.
+- Index Prompt q Consensus criteria C(q) = {c₁, c₂, …, cm} Rollout group (responses to q) y1 2 y2 … yi yk c2 c3 c4 ya correct missing correct wrong … yb correct missing correct wrong … Verdict → score missing = 0 +1 0 +1 −1 … = rcrit(𝑦a; 𝑞) yb +1 0 +1 −1 … = rcrit(𝑦b; 𝑞) 0, 𝐿& ≤ 𝑀 − 𝐵, 𝐿 − 𝑀−𝐵 𝑝#$% 𝐿& = −𝑤ℓ & , 𝑀 − 𝐵 < 𝐿& ≤ 𝑀, 𝐵 −𝑤ℓ , 𝐿& > 𝑀.
+- Rubric-source variants use binary scoring on matched 5,166prompt sets; indented rows retain Consensus Rubrics and vary scoring or tie handling.
+- Claude Sonnet 4.5 (claude-sonnet-4-5-20250929), or the complete consensus flow.
+- 2019), and an aggregate over MMLU medical subjects (Hendrycks et al.
+- Among the binary-scoring variants, Consensus Rubrics obtain the highest medical average, 49.26 versus 47.51–48.93 for the single-generator conditions.
+
+=== ABLATION (17 sentences, first 12) ===
+- |C(q)| j=1 Both pointwise variants add the same soft-overlength penalty (Yu et al.
+- i,t All variants use the following per-group objective, combining group-relative advantages with asymmetric clipping (Yu 1 Directional Criterion Credit ?
+- All controlled variants initialize from Qwen3-4B-Instruct-2507 (Qwen Team 2025), with Qwen3-32B (Yang et al.
+- Criterion-source ablations use GPT-5 Mini (gpt-5-mini2025-08-07), Gemini 2.5 Pro (gemini-2.5-pro), Medical Evaluation Generalization & Retention Diag.
+- Rubric-source variants use binary scoring on matched 5,166prompt sets; indented rows retain Consensus Rubrics and vary scoring or tie handling.
+- Criterion-source variants use four frozen 5,166-prompt manifests with identical prompt order.
+- For controlled comparisons, all trained variants are evaluated on the same benchmark examples with identical decoding settings, output limits, and invalid-output handling.
+- Ablation Studies Table 2 reports the component-level comparisons.
+- Among the binary-scoring variants, Consensus Rubrics obtain the highest medical average, 49.26 versus 47.51–48.93 for the single-generator conditions.
+- The improvement is not uniform, however: its IFEval-Loose score is lower than those of the single-generator variants, leaving a generalization average of 64.69.
+- ConRub-Med also produces the shortest responses among the compared variants.
+- Matched ablations clarify how the feedback path contributes: Three-State scoring mainly improves medical performance, while Pairwise Advantages produce larger generalization gains by recovering an optimization signal in tied groups.
+
+=== COST (19 sentences, first 12) ===
+- Rubrics written or validated by physicians offer strong clinical grounding, but involving experts in every instance is costly.
+- For token t of response i, define the current-toold-policy importance ratio ρi,t (θ) = πθ (yi,t | q, yi,<t ) .
+- πθold (yi,t | q, yi,<t ) Let Atrain denote the advantage supplied to that token.
+- Broadcast to Response Tokens same / inconsistent / invalid / failed 𝐴$%&'( = 𝐴#!
+- GRPO + DPO is our matched baseline: it uses the same data, three-state rewards, accepted exact-tie pairs, seed, and training budget as ConRub-Med, adding an unweighted DPO term with β = 2 to vanilla GRPO (Rafailov et al.
+- They use binary scoring, the same seed, and the same three-epoch schedule, so the comparison changes the criterion source while holding the prompt set, reward form, and training budget fixed.
+- Rubric construction also relies on several large hosted models, and future work could examine whether smaller open models provide comparable criteria at lower cost.
+- Given the compute cost of eight-response on-policy rollouts with an online 32B judge, we limit controlled policy comparisons to one training seed.
+- DeepSeek-V4: Towards Highly Efficient MillionToken Context Intelligence.
+- Rates are computed over unique prompts in each benchmark.
+- The reward function uses only criterion text: criterion weights and deterministic-rule routing are inactive, and the length penalty uses the global rollout limit instead of target_response_tokens.
+- We compute percentile 95% confidence intervals using 10,000 bootstrap replicates at the question level, stratified by the assigned single generator.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Using the resulting rubric dataset of 5,166 prompts, it scores 38.98 ± 1.04 (mean ± SD) on HealthBench-Hard, compared with InfiMed-ORBIT’s 33.60 with 8,000 samples and 37.30 with 28,000.
+- The resulting 59,378 instances comprise 49,046 consensus-constructed content criteria and 10,332 global controls.

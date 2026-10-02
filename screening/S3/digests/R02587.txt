@@ -1,0 +1,174 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2511.20490v1 [cs.LG] 25 Nov 2025
+
+MTBBench: A Multimodal Sequential Clinical
+Decision-Making Benchmark in Oncology
+
+Kiril Vasilev1∗
+Alexandre Misrahi2∗
+Eeshaan Jain2∗†
+3
+3
+Phil Cheng
+Petros Liakopoulos
+Olivier Michielin3
+Michael Moor1‡
+Charlotte Bunne2‡
+1
+ETH Zürich 2 EPFL 3 HUG
+github.com/bunnelab/MTBBench
+huggingface.co/datasets/EeshaanJain/MTBBench
+
+Abstract
+Multimodal Large Language Models (LLMs) hold promise for biomedical reasoning, but current benchmarks fail to capture the complexity of real-world clinical
+workflows. Existing evaluations primarily assess unimodal, decontextualized
+question-answering, overlooking multi-agent decision-making environments such
+as Molecular Tumor Boards (MTBs). MTBs bring together diverse experts in
+oncology, where diagnostic and prognostic tasks require integrating heterogeneous
+data and evolving insights over time. Current benchmarks lack this longitudinal
+and multimodal complexity. We introduce MTBBench, an agentic benchmark
+simulating MTB-style decision-making through clinically challenging, multimodal,
+and longitudinal oncology questions. Ground truth annotations are validated by
+clinicians via a co-developed app, ensuring clinical relevance. We benchmark
+multiple open and closed-source LLMs and show that, even at scale, they lack
+reliability—frequently hallucinating, struggling with reasoning from time-resolved
+data, and failing to reconcile conflicting evidence or different modalities. To address these limitations, MTBBench goes beyond benchmarking by providing an
+agentic framework with foundation model-based tools that enhance multi-modal
+and longitudinal reasoning, leading to task-level performance gains of up to 9.0%
+and 11.2%, respectively. Overall, MTBBench offers a challenging and realistic
+testbed for advancing multimodal LLM reasoning, reliability, and tool-use with a
+focus on MTB environments in precision oncology.
+
+1
+
+Introduction
+
+Recent advances in large multi-modal and language models have opened the door to general-purpose
+clinical agents capable of reasoning across diverse biomedical tasks (Moor et al., 2023). Visionlanguage models can describe pathology images (Lu et al., 2024a; Dai et al., 2025; Lu et al., 2024b),
+LLMs can summarize clinical notes (Choudhuri et al., 2025; Yang et al., 2024), and medical agents are
+increasingly able to query tools, retrieve knowledge, and even hold multi-turn clinical conversations
+(Schmidgall et al., 2024; Wang et al., 2025a). These developments have prompted growing interest
+in using agents to support complex workflows (Wang et al., 2024a, 2025b; Gao et al., 2024; Lee
+et al., 2024; Yue et al., 2024; Fallahpour et al., 2025) like those seen in molecular tumor boards
+(MTBs) (Tsimberidou et al., 2023), where oncologists, radiologists, pathologists, and geneticists
+jointly analyze a patient’s evolving case (Fig. 4).
+∗
+
+These authors contributed equally.
+Correspondence to: eeshaan.jain@epfl.ch
+‡
+Co-last authorship.
+†
+
+39th Conference on Neural Information Processing Systems (NeurIPS 2025).
+
+a.
+
+hematology
+
+digital pathology
+
+multi-modal
+patient data
+
+longitudinal
+patient
+histories
+
+IHC
+
+radiology
+
+knowledge
+databases
+
+incl. oncologists,
+geneticists,
+pathologists, etc.
+
+etc.
+H&E
+
+resources
+and tools
+
+molecular
+tumor
+board
+
+patient
+
+genomics
+
+bioinformatics
+tools
+expert
+consensus
+criteria
+
+Sequencing
+Treatment
+Diagnosis
+Labtests
+Pathology
+
+ongoing
+clinical trials
+database
+
+Vision
+LMs
+time
+
+b.
+multi-modal
+longitudinal
+benchmark
+
+Is there evid
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | related works, see Appendix B. | Results on MTBBench without Tools | Results on MTBBench with Tools | Conclusion | Methods in Natural Language Processing (EMNLP), 2024. | Related Work
+
+=== BENCHMARK (1 sentences, first 12) ===
+- Early efforts focused on textual data, such as EHRNoteQA (Kweon et al., 2024), which uses discharge summaries to evaluate clinical understanding, and MedQA (Jin et al., 2020), which tests medical licensing exam-style questions.
+
+=== BASELINE (11 sentences, first 12) ===
+- 3 Empirical Evaluation We evaluate models on both the multi-modal and longitudinal tracks of MTBBench under two conditions: (i) baseline inference without tool support and (ii) augmented inference with access to domain-specific tools, across several metrics, including their accuracy, analysis on multi-modal understanding and ability to reason across temporally-resolved data.
+- The strongest overall performance is achieved by internvl3-78b at 69.1% accuracy, outperforming closed-source baselines like gpt4o by 2.5%.
+- The longitudinal track reveals persistent weaknesses in baseline LLMs.
+- In this setup, we augment the baseline LLMs with access to external tools, including foundation model-based modules (UNI, Chen et al.
+- Results are reported per task and model, and improvements are measured relative to tool-free baselines.
+- Outcome and recurrence tasks, which showed low baseline performance, also benefit modestly from the improved visual reasoning capabilities.
+- Outcome prediction—which already exhibited strong baseline performance—also sees incremental gains, underscoring the potential of even generic tools to enhance structured clinical reasoning.
+- Foundation models trained on biomedical corpora or medical imaging datasets have demonstrated promising capabilities in generalization and zero-shot reasoning (Moor et al., 2023).
+- In the longitudinal evaluation track, the conversation begins with baseline clinical information and the introduction of the primary cancer type.
+- The CONCH foundation model is utilized for zero-shot region-ofinterest (ROI) classification, where candidate labels are supplied by the LLM.
+- In this case, the tool-augmented model uses the output of the ABMIL model that quantifies the percent of positive cells in a IHC core, which, in contrast to the zero-shot LLM, leads to the correct answer.
+
+=== ARCHITECTURE (12 sentences, first 12) ===
+- Existing evaluations primarily assess unimodal, decontextualized question-answering, overlooking multi-agent decision-making environments such as Molecular Tumor Boards (MTBs).
+- H&E resources and tools molecular tumor board patient genomics bioinformatics tools expert consensus criteria Sequencing Treatment Diagnosis Labtests Pathology ongoing clinical trials database Vision LMs time b.
+- 2.3 Agent System Current LLM-based systems struggle to reason across multiple modalities and timepoints (Hager et al., 2024; AlSaad et al., 2024)—a critical requirement in real-world clinical decision-making.
+- These embeddings are aggregated using an attention-based multiple instance learning (ABMIL) (Ilse et al., 2018) model trained to regress the percentage of positively stained cells.
+- Despite both models accessing the same number of modalities, mistralsmall + T OOLS is able to properly address the question, i.e., which marker is critical in a given pathological analysis.
+- Looking forward, future work will explore extending MTBBench to more diverse clinical domains and incorporating interactive elements—paving the way for evaluating agents not only as reasoning tools but as potential collaborators in real-world precision oncology.
+- Clinicalagent: Clinical trial multi-agent system with large language model-based reasoning.
+- Pathfinder: A multi-modal multi-agent system for medical diagnostic decision-making applied to histopathology.
+- Scientists contribute molecular profiling data—such as tumor mutational burden (TMB), microsatellite instability (MSI) status, fusion events, and biomarker expression—that are critical for matching patients to targeted therapies (Tsimberidou et al., 2023).
+- Treatment options are proposed by the MTB members based on this integrated evidence, and consensus recommendations are recorded and relayed to the treating physician for final decisionmaking.
+- The UniV2 foundation model is applied to each patch to generate feature embeddings, which are subsequently aggregated using the ABMIL.
+- On the other hand, qwen25-7b cannot identify the correct subtype because it only requested the primary tumor slide, which is too high level to identify the critical features for cancer subtype identification.
+
+=== ABLATION (1 sentences, first 12) ===
+- If a sample has been taken and sequenced, additional 19 patient data is provided in tabular format, such as gene mutations, copy number alterations, and structural variants.
+
+=== COST (4 sentences, first 12) ===
+- Each cell reports the model’s mean accuracy, with confidence intervals computed by resampling (with replacement) 1,000 times from the set of patient–question pairs within each task.
+- For each task, we sample with replacement from the set of question outcomes per model, compute the mean accuracy per sample, and extract the 2.5th and 97.5th percentiles to define the confidence interval.
+- To ensure compatibility and optimal performance, we adhere strictly to the preprocessing and usage guidelines outlined in the model card, including image normalization and text-token preparation for the dual-encoder architecture.
+- The reranker jointly embeds the query and each article’s abstract as a text pair and computes a logit-based relevance score.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- For the overlapping sets, the external reviewers received 45 questions to review via the app, and the QA pairs were rated as Good as is, Needs minor rewording, or Inappropriate.
+- 18 Table 3: Average inter-rater agreement metrics of ten experts over 45 questions.

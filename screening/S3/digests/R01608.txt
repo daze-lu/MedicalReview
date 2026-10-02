@@ -1,0 +1,103 @@
+=== FIRST PAGES (title, authors, abstract) ===
+SMAGDi: Socratic Multi Agent Interaction Graph
+                                              Distillation for Efficient High Accuracy Reasoning
+
+
+                                                   Aayush Aluru∗                     Myra Malik∗                  Samarth Patankar∗
+                                             aayush.aluru09@gmail.com           maliknmyra@gmail.com        samarth.patankar10@gmail.com
+
+                                              Spencer Kim                   Kevin Zhu                       Sean O’Brien       Vasu Sharma
+
+
+
+
+arXiv:2511.05528v1 [cs.AI] 29 Oct 2025
+                                                                  kevin@algoverseairesearch.org
+
+                                                                                  Algoverse AI Research
+
+
+
+                                                                                         Abstract
+
+                                                      Multi-agent systems (MAS) often achieve higher reasoning accuracy than single
+                                                      models, but their reliance on repeated debates across agents makes them computa-
+                                                      tionally expensive. We introduce SMAGDi, a distillation framework that transfers
+                                                      the debate dynamics of a five-agent Llama-based MAS into a compact Socratic
+                                                      decomposer-solver student. SMAGDi represents debate traces as directed inter-
+                                                      action graphs, where nodes encode intermediate reasoning steps with correctness
+                                                      labels and edges capture continuity and cross-agent influence. The student is
+                                                      trained with a composite objective combining language modeling, graph-based
+                                                      supervision, contrastive reasoning, and embedding alignment to preserve both
+                                                      fluency and structured reasoning. On StrategyQA and MMLU, SMAGDi com-
+                                                      presses a 40B multi-agent system into a 6B student while retaining 88% of its
+                                                      accuracy, substantially outperforming prior distillation methods such as MAGDi,
+                                                      standard KD, and fine-tuned baselines. These results highlight that explicitly mod-
+                                                      eling interaction graphs and Socratic decomposition enable small models to inherit
+                                                      the accuracy benefits of multi-agent debate while remaining efficient enough for
+                                                      real-world deployment.
+
+
+                                         1        Introduction
+
+                                         Large Language Models (LLMs) have proven adept at generation, problem-solving, translation, and
+                                         summarization, performing well on various benchmarks. An LLM’s capability to learn from vast
+                                         amounts of data allows it to handle complex tasks logically and fluently. Although LLMs have
+
+=== SECTION HEADINGS ===
+Abstract | 1        Introduction | 2     Related Works | 3     Methodology | 4     Experimental Setup | 5     Results and Analysis | data are shown in Table 1. | 6     Conclusion | 7     Limitations
+
+=== BENCHMARK (19 sentences, first 12) ===
+- On StrategyQA and MMLU, SMAGDi com- presses a 40B multi-agent system into a 6B student while retaining 88% of its accuracy, substantially outperforming prior distillation methods such as MAGDi, standard KD, and fine-tuned baselines.
+- 4 Experimental Setup 4.1 Benchmarks and Models We use the following two datasets to test the performance of our and our competitors’ models: (1) the StrategyQA benchmark of general analytical accuracy (Geva et al., 2021), (2) and the MMLU benchmark of general knowledge (Hendrycks et al., 2021).
+- For StrategyQA, models trained on 80% of the data and tested on the remaining 20%; for MMLU, models trained on 1000 examples from the auxiliary train split and tested on the 14000 testing split.
+- We tested both the StrategyQA and MMLU datasets on the Llama 3.1-8B-Instruct.
+- StrategyQA MMLU SAS 77.9 69.4 MAS 84.2 76.4 Table 1: Baseline and multi-agent system results with Llama 3.1-8B-Instruct showing MAS outperforms SAS by an average of 7%.
+- We found that the use of a MAS provides higher accuracy than the use of an SAS, +6.3% on StrategyQA and +7% on MMLU.
+- 7 StrategyQA MMLU 3B F-Baseline 67.9 62.4 3B Standard KD 62.7 63.0 3B MAGDi 68.3 64.0 3B SMAGDi 74.6 66.1 1B F-Basline 59.4 49.0 1B SMAGDi 62.4 52.2 Table 2: Performance metrics for different strategies (percentages rounded to the nearest tenth), showing SMAGDi outperforms all existing baselines across both datasets.
+- Method 1: Fine-Tuned Baseline Compared to the fine-tuned baseline model, our SMAGDI model improved accuracy on both the StrategyQA and MMLU benchmark.
+- Our SMAGDi model had a +6.7% for Strategy QA and +3.7% for MMLU.
+- Method 2: Standard Knowledge Distillation When tested against SKD, our model had a 12.9% accuracy increase in the Strategy QA benchmark, and a 3.1% increase in the MMLU benchmark.
+- Similarly, there was a 2.1% increase in accuracy when tested in the MMLU benchmark.
+- As seen in Table 2, our pipeline scales well over differently sized models too, +3.0% for StrategyQA and +3.2% for MMLU.
+
+=== BASELINE (28 sentences, first 12) ===
+- On StrategyQA and MMLU, SMAGDi com- presses a 40B multi-agent system into a 6B student while retaining 88% of its accuracy, substantially outperforming prior distillation methods such as MAGDi, standard KD, and fine-tuned baselines.
+- It inadequately replicates the remarkably diverse reasoning mechanics of a MAS because it is a single-agent system (SAS), leading to a reduction in accuracy (Curran et al., 2023; Peng et al., 2024).
+- Our work proposes SMAGDi (Socratic Multi-Agent Graph Distillation), a novel framework that integrates Socratic Chain of Thought (SCoT) distillation with multi-agent graph representations to overcome MAGDi’s limitations.
+- Unlike standard knowledge distillation methods focusing primarily on output replication, Socratic CoT emphasizes cross-agent collaboration and systematic problem decomposition (Shridhar et al., 2023).
+- Our approach addresses the Research Question: How can a model distilled through Socratic Chain of Thought from a multi-agent system teacher optimize computational efficiency while maintaining superior reasoning capabilities?
+- 2.2 Socratic Chain-of-Thought Distillation (SCoT) Socratic Chain-of-Thought (SCoT) is a knowledge distillation technique that trains its student model on rationals elicited from the teacher model when solving a particular problem, training the student to simplify and solve complex problems in a similar step-by-step manner to the teacher.
+- 2.3 MAGDi Multi-agent methods have long been known to provide better responses on complex tasks compared to single-agent systems, but lack the efficiency needed for them to be feasible.
+- A graph convolutional network is used to distill the processes into a smaller model, which then performs zero-shot inference.
+- However, MAGDi uses a single-agent system, which has been proven to perform worse than modular systems in reasoning situations(Curran et al., 2023; Peng et al., 2024).
+- 3 Methodology In this work, we developed SMAGDi (Socratic Multi-Agent Interaction Graph Distillation), enabling efficient deliberation over multi-step problems by simulating domain-specific personas through SCoT (Socratic Chain-of-Thought) to mimic these analysis processes.
+- 3.2.2 SCoT After training, the decomposer and solver agents will recursively generate and answer sub-questions built off Pi , through zero-shot inferencing.
+- 4.2 Baselines To evaluate the performance of SMAGDi, we ran three other models and systems as baselines.
+
+=== ARCHITECTURE (46 sentences, first 12) ===
+- We introduce SMAGDi, a distillation framework that transfers the debate dynamics of a five-agent Llama-based MAS into a compact Socratic decomposer-solver student.
+- SMAGDi represents debate traces as directed inter- action graphs, where nodes encode intermediate reasoning steps with correctness labels and edges capture continuity and cross-agent influence.
+- On StrategyQA and MMLU, SMAGDi com- presses a 40B multi-agent system into a 6B student while retaining 88% of its accuracy, substantially outperforming prior distillation methods such as MAGDi, standard KD, and fine-tuned baselines.
+- These results highlight that explicitly mod- eling interaction graphs and Socratic decomposition enable small models to inherit the accuracy benefits of multi-agent debate while remaining efficient enough for real-world deployment.
+- Multi-agent systems (MAS) have been explored as a solution to combat this issue.
+- These sys- tems leverage collaborative reasoning among multiple agents to enhance accuracy through diverse perspectives (Ramirez-Medina et al., 2025; Bersenev et al., 2024; Talebirad and Nadiri, 2023).
+- However, MASs introduce substantial computational overhead due to repeated interactions across multiple rounds of debate.
+- MAGDi (Multi-Agent Graph Distillation) is an advancement addressing these limitations by employ- ing graph-based representations to capture multi-agent reasoning traces (Chen et al., 2024).
+- This hinders its ability to preserve the nuances of collaboration, leading to an incomplete knowledge transfer from the teacher system.
+- Our work proposes SMAGDi (Socratic Multi-Agent Graph Distillation), a novel framework that integrates Socratic Chain of Thought (SCoT) distillation with multi-agent graph representations to overcome MAGDi’s limitations.
+- Unlike standard knowledge distillation methods focusing primarily on output replication, Socratic CoT emphasizes cross-agent collaboration and systematic problem decomposition (Shridhar et al., 2023).
+- Our approach addresses the Research Question: How can a model distilled through Socratic Chain of Thought from a multi-agent system teacher optimize computational efficiency while maintaining superior reasoning capabilities?
+
+=== ABLATION (2 sentences, first 12) ===
+- The decomposer and solver in the student unit are both Llama 3.2-3B models, and to test the scaling abilities of our system, we performed a brief ablation using the Llama 3.2-1B model (Grattafiori et al., 2024).
+- However, MAGDi used a different MAS for their paper without these mechanisms, meaning that we can not ascertain that MAGDi’s results were comprehensive and reflected the system’s full capabilities.
+
+=== COST (7 sentences, first 12) ===
+- This forces the model to mimic the probability distributions of the teacher model’s logits, allowing the student to obtain similar next-token predictions as the teacher.
+- Three of these loss components are derived from MAGDi - language modeling (MAGDi’s next-token prediction), graph-based node classification, and con- trastive reasoning (Chen et al., 2024).
+- It uses the standard causal (auto-regressive) cross-entropy loss, encouraging the model to predict each token in a sequence given only the preceding tokens.
+- T 1X LLM = − log P (xt | x<t ; θ) T t=1 Where: • xt is the ground truth token at position t, • x<t is the sequence of tokens before t, • T is the length of the sequence, • θ denotes the model parameters.
+- Notably, other experiments comparing multi and single-agent systems show similar results, including a 38% higher accuracy in a MAS relative to a SAS (88% vs 50%) in an ultimatum game, with an insignificant difference in runtime costs (Sreedhar and Chilton, 2024; Gao et al., 2025).
+- As the 1B model has fewer parameters, the ability of our pipeline to effectively transfer knowledge highlights its effectiveness in low-compute environments.
+- In application, alternatives that provide similar results with minimal computational costs would prove to be more efficient.

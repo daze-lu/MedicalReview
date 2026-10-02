@@ -1,0 +1,113 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedCache: Efficient and Temporally Valid Memory for Longitudinal Clinical
+Agents
+Hei Ting (Una) Chan∗ , Chenwei Wu∗ , Xueshen Liu, Boyuan Zheng,
+Liyue Shen, Jiasi Chen, Z. Morley Mao
+
+arXiv:2608.29528v1 [cs.LG] 30 Aug 2026
+
+University of Michigan, Ann Arbor, MI, USA
+{hei, chenweiw, liuxs, boyuann, liyues, jiasi, zmao}@umich.edu
+
+Abstract
+Longitudinal clinical agents must maintain an evolving patient
+state from evidence distributed across visits, time points, and
+specialties. However, how agent memory should be designed
+for this setting remains unclear. We introduce a benchmark
+of multi-visit, multi-specialty patient records that evaluates
+long-context evidence retrieval, cross-time evidence aggregation, and cross-specialty clinical reasoning. Using this benchmark, we systematically study four memory design choices:
+curation, organization, retrieval, and memory-augmented reasoning. We find that temporal validity is more important than
+simply retaining more history; specialty-factorized memory
+reduces context but can hide shared evidence; and multiple
+agents help when specialists must reason together, not merely
+when evidence comes from multiple memories. Guided by
+these findings, we propose MedCache, a hybrid framework
+that constructs temporally valid patient memory, organizes
+evidence into overlapping specialty views, routes each query
+to relevant memories, and adaptively invokes one or multiple
+specialists. Experiments show that MedCache improves reasoning accuracy and memory efficiency over strong singleagent and multi-agent baselines, while generalizing across
+model backbones and external datasets.
+
+Introduction
+Personalized medical AI agents are rapidly moving beyond
+single-shot question-answering prototypes toward long-term
+care systems for continuous patient support and longitudinal disease management (Ant Group 2025; Universal Health
+Services 2025; Shi et al. 2026). In real-world deployment,
+agents must maintain an evolving representation of patient
+state from information distributed across visits, specialties,
+and care settings. Their decisions may depend on long-range
+clinical history, including medication changes and physiological trajectories, while forgetting patient-specific constraints
+or relying on outdated information can lead to unsafe recommendations. Reliable, longitudinal agent memory is therefore a foundational requirement for safe, personalized, and
+continuous clinical reasoning.
+Agent-memory research has made notable progress in
+general domains beyond medical applications (Zhang et al.
+2025), such as long conversations and extended coding
+∗
+
+These authors contributed equally.
+
+sessions, through both single-agent and multi-agent approaches. Single-agent systems (SAS) leverage approaches
+like retrieval-augmented generation (Arslan et al. 2024),
+summarization (Yu et al. 2025), or structured memory (Chhikara et al. 2025) to give one agent unified access
+to past information. Multi-agent systems (MAS) instead divide memory and reasoning across role-specialized agents,
+allowing each agent to focus on a smaller and more relevant
+context (Zhang et al. 2026; Wu and Shu 2026). Longitudinal
+medical records, however, introduce additional challenges.
+Laboratory values, diagnoses, and medications may change
+over time, while clinically relevant evidence may be spread
+across departments and recorded months or years apart. A
+single-agent system can preserve a holistic view of the patient, but it may need to process a large amount o
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | methods perform on longitudinal clinical reasoning? | Ablation Analysis | Limitations | Conclusion | Methodology: Standards of Care in Diabetes—2025. Diabetes Care, 48. | dataset statistics can be found in Tab. 10. | Method Details | Dataset | method consumes compiled guideline modules directly, it
+
+=== BASELINE (18 sentences, first 12) ===
+- Experiments show that MedCache improves reasoning accuracy and memory efficiency over strong singleagent and multi-agent baselines, while generalizing across model backbones and external datasets.
+- sessions, through both single-agent and multi-agent approaches.
+- Single-agent systems (SAS) leverage approaches like retrieval-augmented generation (Arslan et al.
+- A single-agent system can preserve a holistic view of the patient, but it may need to process a large amount of outdated, irrelevant, and clinically diverse information in one context.
+- A single agent can usually integrate evidence retrieved from several memories, while multiple specialists are more helpful in the scenario when distinct clinical constraints must be evaluated and reconciled.
+- We evaluate SAS memory systems including raw long-context baselines, RAG (Lewis et al.
+- 1 compares representative raw-context, single-agent memory, and multi-agent memory systems across longcontext retrieval, cross-time aggregation, and cross-specialty reasoning.
+- Among single-agent approaches, Zep achieves the strongest overall accuracy at .731 while using only 3.9k input tokens, with strong retrieval (.886) and crosstime performance (.870) but much lower cross-specialty accuracy (.413).
+- The raw long-context baseline also remains limited at .705 overall despite processing 29.7k input tokens.
+- Overall, these results do not identify a uniformly superior single-agent or multiagent architecture in terms of effectiveness and efficiency.
+- The strongest existing baseline, ClinicalAgents, reaches .915 while processing 31.5k input tokens per question.
+- MedAgents: Large Language Models as Collaborators for Zero-Shot Medical Reasoning.
+
+=== ARCHITECTURE (46 sentences, first 12) ===
+- We introduce a benchmark of multi-visit, multi-specialty patient records that evaluates long-context evidence retrieval, cross-time evidence aggregation, and cross-specialty clinical reasoning.
+- Experiments show that MedCache improves reasoning accuracy and memory efficiency over strong singleagent and multi-agent baselines, while generalizing across model backbones and external datasets.
+- sessions, through both single-agent and multi-agent approaches.
+- Multi-agent systems (MAS) instead divide memory and reasoning across role-specialized agents, allowing each agent to focus on a smaller and more relevant context (Zhang et al.
+- A multi-agent system may better match the multi-specialty structure of patient history, but how to efficiently organize this long-context memory with MAS is nontrivial: it can split shared evidence across agents, repeat the same information across multiple calls, or produce conflicting specialist recommendations.
+- The benchmark evaluates long-context evidence retrieval, cross-time evidence aggregation, and cross-specialty clinical reasoning.
+- Our study yields several critical findings.
+- Our main contributions are threefold: • We introduce a benchmark for longitudinal clinical agent memory using multi-visit, multi-specialty patient records, covering long-context evidence retrieval, cross-time evidence aggregation, and cross-specialty clinical reasoning.
+- Medical multi-agent reasoning and serving.
+- MedAgents organizes multidisciplinary consultation through iterative consensus (Tang et al.
+- 2024), while MDAgents adapts solo or group collaboration to case complexity (Kim et al.
+- 2026), and ClinicalAgents combines mutable working memory with search-based orchestration (Ge et al.
+
+=== ABLATION (3 sentences, first 12) ===
+- Table 3: Ablation over memory organization, agent activation, and output integration.
+- Qwen 3.6-35B-A3B Mistral-24B System Table 5: Fixed-seed component ablation on 188 questions: 82 long-context evidence-retrieval questions, 46 cross-time aggregation questions, and 60 cross-specialty reasoning questions.
+- The Cross-Specialty improvement under two ablations corresponds to only two questions and does not offset the larger losses elsewhere.
+
+=== COST (35 sentences, first 12) ===
+- Finally, memory-augmented MAS reasoning is not uniformly better than SAS despite increased inference costs.
+- 2025), and MedicalAgentsBench evaluates complex diagnosis and treatmentplanning problems under accuracy and cost constraints (Tang et al.
+- Input tokens for MAS are summed across agents.
+- Among single-agent approaches, Zep achieves the strongest overall accuracy at .731 while using only 3.9k input tokens, with strong retrieval (.886) and crosstime performance (.870) but much lower cross-specialty accuracy (.413).
+- The raw long-context baseline also remains limited at .705 overall despite processing 29.7k input tokens.
+- System Long-Context RAG Mem0 MemGPT Zep MDAgents Med-SRAF ClinicalAgents C1: Outdated C2: Missed C3: Fabricated 0.549 0.536 0.599 0.407 0.721 0.797 0.639 0.572 0.413 0.440 0.284 0.479 0.210 0.166 0.312 0.373 0.038 0.025 0.117 0.114 0.069 0.037 0.048 0.056 Multi-agent systems generally achieve higher overall accuracy, but their gains likewise vary by task and cost.
+- MDAgents provides a more balanced result, but requires 23.9k input tokens and 2.69 model calls per question.
+- The learned gate matches the LLM selector while reducing routing latency significantly.
+- For criteria governed by a deterministic arithmetic or threshold rule in the specialist guidelines, MedCache recomputes the decision directly from the routed patient values and compares it with the generated answer.
+- The strongest existing baseline, ClinicalAgents, reaches .915 while processing 31.5k input tokens per question.
+- MedCache numerically improves accuracy by .021 while using 8.7k tokens, a 3.6× reduction.
+- 0.6 Robustness to Increasing Distractors input tokens / query 30k 20k 10k 5k 2k ideal 1.0 Overall accuracy 0.9 0.8 0.5 marker size scales with # LLM calls Raw context SAS memory MAS memory Ours Pareto frontier 0.4 0.3 0.0 0.2 0.4 0.6 0.8 1.0 Normalized context efficiency Figure 3: Accuracy–context trade-off on LEMMA-Bench.
+
+=== SAMPLE_SIZE (2 sentences, first 12) ===
+- Qwen 3.6-35B-A3B Mistral-24B System Table 5: Fixed-seed component ablation on 188 questions: 82 long-context evidence-retrieval questions, 46 cross-time aggregation questions, and 60 cross-specialty reasoning questions.
+- On 360 questions from 150 ICU stays, the learned gate raises cross-owner accuracy from .583 to .858 and achieves .856 overall while reading 27.5% of patient memory.

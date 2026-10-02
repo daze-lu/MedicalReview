@@ -1,0 +1,131 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Uncertainty-Guided Latent Diagnostic Trajectory Learning for Sequential
+Clinical Diagnosis
+Xuyang Shen1
+
+Haoran Liu2 Dongjin Song1 Martin Renqiang Min3
+1
+University of Connecticut
+2
+Texas A&M University
+3
+NEC Laboratories America
+
+Abstract
+
+arXiv:2604.05116v1 [cs.AI] 6 Apr 2026
+
+Clinical diagnosis requires sequential evidence
+acquisition under uncertainty. However, most
+Large Language Model (LLM) based diagnostic systems assume fully observed patient information and therefore do not explicitly model
+how clinical evidence should be sequentially
+acquired over time. Even when diagnosis is formulated as a sequential decision process, it is
+still challenging to learn effective diagnostic trajectories. This is because the space of possible
+evidence-acquisition paths is relatively large,
+while clinical datasets rarely provide explicit
+supervision information for desirable diagnostic paths. To this end, we formulate sequential diagnosis as a Latent Diagnostic Trajectory
+Learning (LDTL) framework based on a planning LLM agent and a diagnostic LLM agent.
+For the diagnostic LLM agent, diagnostic action sequences are treated as latent paths and
+we introduce a posterior distribution that prioritizes trajectories providing more diagnostic
+information. The planning LLM agent is then
+trained to follow this distribution, encouraging
+coherent diagnostic trajectories that progressively reduce uncertainty. Experiments on the
+MIMIC-CDM benchmark demonstrate that our
+proposed LDTL framework outperforms existing baselines in diagnostic accuracy under a
+sequential clinical diagnosis setting, while requiring fewer diagnostic tests. Furthermore,
+ablation studies highlight the critical role of
+trajectory-level posterior alignment in achieving these improvements.
+
+1
+
+Figure 1: An real-world example of the sequential clinical diagnosis system.
+
+or imaging studies to order in the next step. Each
+newly acquired result will help refine the clinicians’
+hypothesis and progressively reduces uncertainty
+until sufficient confidence is reached for a final
+diagnosis decision. A concrete real-world example of the sequential clinical diagnosis system is
+shown in Figure 1. Throughout this process, physicians must balance diagnostic accuracy with constraints of time, cost, and patient burden, making
+test selection a key part of clinical decision-making
+(Rajpurkar et al., 2022).
+Recent advances in LLMs have demonstrated
+their strong capabilities in medical reasoning and
+diagnosis (McDuff et al., 2025; Brown et al., 2020;
+Achiam et al., 2023; Singhal et al., 2023b). However, most existing approaches assume a full information setting in which all structured and unstructured patient data (including test results) are
+available and accessible beforehand (Singhal et al.,
+2023a; Gilson et al., 2023; Achiam et al., 2023).
+This assumption, however, is impractical due to
+the aforementioned real-world sequential clinical
+diagnosis process in which clinicians need to determine which tests to be ordered before making
+a confident diagnosis. Recent benchmarks such
+
+Introduction
+
+Accurate and timely diagnosis is a fundamental
+and sequential process in clinical practice. In realworld clinical settings, when a patient was admitted
+to a hospital, clinicians seldom can obtain all necessary patient information at once. Instead, they
+typically start with partially observed information
+such as symptoms and medical history, and sequentially decide which examinations, laboratory tests,
+1
+
+as MIMIC-CDM (
+
+=== SECTION HEADINGS ===
+Abstract | ablation studies highlight the critical role of | Introduction | Related Work | methods primarily rely on reward optimization or | Methodology | Experiments | Experimental Setup | Dataset and Pre-processing | Evaluation Metrics | Method | method LA-CDM (Bani-Harouni et al., 2025b). | experiments are conducted using publicly available | method compared with a various set of static and | 4.3 Ablation Study | Conclusion | Limitations | framework on broader clinical domains datasets | Dataset Preprocessing and Training Details
+
+=== BENCHMARK (1 sentences, first 12) ===
+- How does chatgpt perform on the united states medical licensing examination (usmle)?
+
+=== BASELINE (17 sentences, first 12) ===
+- Experiments on the MIMIC-CDM benchmark demonstrate that our proposed LDTL framework outperforms existing baselines in diagnostic accuracy under a sequential clinical diagnosis setting, while requiring fewer diagnostic tests.
+- • Based on the real-world abdominal diagnosis benchmark MIMIC-CDM (Hager et al., 2024), our proposed LDTL framework outperform existing baselines while substantially reducing the number of required tests.
+- More broadly, general LLM agent frameworks such as ReAct (Yao et al., 2022), Reflexion (Shinn et al., 2023), and Chain-of-Thought prompting (Wei et al., 2022) demonstrate the effectiveness of multi-step reasoning and tool use (Schick et al., 2023; Yao et al., 2023).
+- The planner LLM is optimized by aligning its policy with this posterior through Lplanner = T X 4 Experiments In this section, we describe the experimental setup and evaluate LDTL through comparisons with baseline methods, ablation studies, efficiency analysis, and case studies.
+- 5 Table 1: Performance comparison of our method LDTL and baseline methods.
+- Based on this backbone, we compare our method against several representative baselines that differ in how diagnostic information is acquired and utilized.
+- These baselines assess performance under non-adaptive but structured information acquisition.
+- This baseline isolates the benefit of learned planning compared to uninformed exploration.
+- We further compare with prior language agent decision frameworks, 4.2 Main Results Table 3 presents the diagnostic performance of our method compared with a various set of static and sequential baselines.
+- Under zero-shot static strategies, diagnostic performance drops substantially when information is limited.
+- The improvement over static baselines is not due to the amount of information provided, but to the difference in inference structure.
+- ReAct is a prompting-based, zero-shot baseline, whereas LA-CDM optimizes the agent via task-specific training objectives and learns to couple hypothesis refinement with action selection.
+
+=== ARCHITECTURE (11 sentences, first 12) ===
+- Furthermore, ablation studies highlight the critical role of trajectory-level posterior alignment in achieving these improvements.
+- Other efforts explore multi-agent or consultation style systems for clinical decision-making (Liu et al., 2024; Chen et al., 2025), emphasizing sequential reasoning and structured collaboration.
+- LDTL Framework The details of Latent Diagnostic Trajectory Learning (LDTL) framework are illustrated in Figure 2, we instantiate the diagnostic policy using two collaborative LLM agents: a planning LLM agent and a diagnosic LLM agent.
+- Although optimization is performed locally at each step, the posterior q(a | ht , y) aggregates information from trajectory level preferences, thereby imposing structural regularization over diagnostic paths.
+- Rather than aggregating heterogeneous evidence in a single forward pass, the model performs intermediate belief updates before incorporating additional observations.
+- Overall, the results demonstrate that structured test planning is critical for reliable clinical decisionmaking.
+- Static aggregation of information is insufficient, and naive action selection degrades performance, whereas trajectory-aware planning substan- tially improves prediction accuracy.
+- 85.2 78.7 LDTL 93.4 91.7 98.9 95.4 78.8 87.9 As shown in Table 2, the three variants exhibit a clear performance hierarchy.
+- Unlike w/o LP, it aligns the planner with a trajectory-aware posterior derived from diagnostic improvement, aggregating trajectory-level preferences into action-level supervision that regularizes the distribution of diagnostic paths beyond standard state conditioned policy learning.
+- These findings demonstrate that trajectory-aware regularization is critical for stable and effective clinical planning under partial information.
+- Map: Evaluation and multi-agent enhancement of large language models for inpatient pathways.
+
+=== ABLATION (10 sentences, first 12) ===
+- Furthermore, ablation studies highlight the critical role of trajectory-level posterior alignment in achieving these improvements.
+- The planner LLM is optimized by aligning its policy with this posterior through Lplanner = T X 4 Experiments In this section, we describe the experimental setup and evaluate LDTL through comparisons with baseline methods, ablation studies, efficiency analysis, and case studies.
+- In addition, LA-CDM incorporates dedicated training signals for hypothesis quality and decision efficiency, which improves performance compared with its untrained counterpart and other prompting-only variants.
+- We compare random selection (RS), a state-conditioned planner without latent path regularization (w/o LP), and our full model with trajectory-level posterior alignment.
+- Method RS w/o LP Acc 84.8 88.6 Macro-F1 83.7 88.5 App.
+- 85.2 78.7 LDTL 93.4 91.7 98.9 95.4 78.8 87.9 As shown in Table 2, the three variants exhibit a clear performance hierarchy.
+- Training a state conditioned planner without latent path regularization (w/o LP) improves accuracy to 88.6%.
+- However, this variant optimizes action selection only at the step level, without enforcing consistency over entire diagnostic trajectories.
+- Unlike w/o LP, it aligns the planner with a trajectory-aware posterior derived from diagnostic improvement, aggregating trajectory-level preferences into action-level supervision that regularizes the distribution of diagnostic paths beyond standard state conditioned policy learning.
+- Figure 4 reports the number of 7 Figure 3: Case studies comparing our method LDTL with the variant without latent path regularization (w/o LP).
+
+=== COST (10 sentences, first 12) ===
+- Throughout this process, physicians must balance diagnostic accuracy with constraints of time, cost, and patient burden, making test selection a key part of clinical decision-making (Rajpurkar et al., 2022).
+- While reinforcement learning has been explored for cost-sensitive test selection (Yu et al., 2023; Sun et al., 2024; Schulman et al., 2017) and hypothesis-driven clinical agents (Bani-Harouni et al., 2025b), rewarddriven optimization alone does not provide explicit control over the structure of diagnostic trajectories.
+- In parallel, medical test selection has been studied as a cost sensitive sequential decision problem.
+- These methods primarily rely on reward optimization or cost and accuracy trade-offs, without imposing structural constraints over latent diagnostic paths.
+- During training, the action posterior q(at | ht , y) is computed using the ground-truth diagnosis y to provide supervision for the planning LLM agent.
+- During inference time, the planning LLM agent selects actions directly according to its learned policy πθ (at | ht ) without access to the true label.
+- These metrics allow us to examine the tradeoff between diagnostic accuracy and information acquisition cost.
+- Frontiers of Computer Science, 18(6):186345.
+- Deep reinforcement learning for cost-effective medical diagnosis.
+- (For proprietary LLMs, we perform evaluation through inference-only API calls without using the data for model training, fine-tuning, or retention.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- Our method LDTL frequently reaches a diagnosis in early stages, with a large portion of cases terminating after a single step with 318 cases, suggesting that the model is able to identify informative evidence early in the diagnostic process.

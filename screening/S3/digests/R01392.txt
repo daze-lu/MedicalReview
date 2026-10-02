@@ -1,0 +1,111 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Semantic Cooperative Games for Contribution
+Attribution in LLM-Based Multi-Agent Systems
+
+Pengyi Jiang∗
+New York University
+pj2366@nyu.edu
+
+Xiaoguang Zhu∗
+University of California, Davis
+xgzhu@ucdavis.edu
+
+Quanyan Zhu†
+New York University
+qz494@nyu.edu
+
+arXiv:2607.18255v1 [cs.AI] 14 May 2026
+
+Abstract
+Contribution attribution has become a central problem in LLM-based multi-agent
+systems, where final outputs are produced through multiple agents, message exchanges, and ordered workflow dependencies. Existing attribution methods often
+rely on counterfactual valuation, such as removing agents or comparing score
+changes across altered agent subsets. In language-mediated workflows, these methods require repeated model calls, introduce high variance, and do not explicitly
+capture the intermediate semantic states through which agents produce, preserve,
+and transform task-relevant information. We propose Semantic Cooperative Games
+(SCG), a framework that represents a realized language flow as a semantic generation hypergraph and induces an agent-level semantic value function on this
+structure. We define the Semantic Shapley Value (SSV) to allocate contribution
+over semantic support logic, and introduce SLIC, a single-trajectory algorithm that
+constructs the semantic hypergraph, recovers minimal semantic supports, applies
+Boolean absorption, and computes SSV without rerunning agent subsets. We prove
+that SSV reduces to the classical Shapley value under standard set-based, fully
+observable, and no-order-dependence conditions. On a medical benchmark satisfying these conditions, SLIC reduces computation cost by 93.3% while remaining
+highly consistent with a Monte Carlo Shapley baseline. In more general multi-role
+workflows, SSV aligns with perturbation-induced score-drop profiles and exposes
+cases where semantic contribution and failure impact diverge. Overall, SLIC provides a fast, counterfactual-free, and interpretable attribution method for complex
+LLM-based multi-agent systems. Code is avaiable at: SCG_SENSITIVITY
+
+1
+
+Introduction
+
+Large language model (LLM)-based multi-agent systems increasingly solve complex tasks by distributing computation across interacting agents with specialized roles, communication protocols, and
+explicit workflow structures. Frameworks such as CAMEL [Li et al., 2023a], AutoGen [Wu et al.,
+2023], MetaGPT [Hong et al., 2024], and MedAgents [Tang et al., 2024] demonstrate the value of
+this organization for task decomposition, deliberative reasoning, and domain-specific collaboration.
+However, system behavior is no longer determined by a single model response. It emerges from
+sequences of agent actions, message dependencies, and intermediate semantic transformations. This
+makes it difficult to determine which agents shape the final output and where failures originate.
+This motivates the contribution attribution problem (CAP): given a realized workflow trace, a valuereading interface, and a set of participating agents, assign each agent a contribution score that explains
+its role in producing the observed output. Such attribution supports failure diagnosis [Zhang et al.,
+2025b], workflow comparison [Yang et al., 2025], agent pruning [Zhang et al., 2025a], and robustness
+∗ Equal contribution.
+† Corresponding author.
+
+Preprint.
+
+analysis [Chan et al., 2024]. CAP is also a concrete instance of the broader credit assignment problem,
+including temporal credit assignment in reinforcement learning [Sutton, 1984] and structural cre
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experiments | Evaluation Protocol | Method | Experiment 2: Diagnosing Complex Multi-Role Multi-Agent Architectures | Conclusion | Methods in Natural Language Processing, December 2023b. | Related Works | Limitations and Discussion | Experiment 2. | Discussion and Summary | Evaluation protocol. | Experiment group | 2. Limitations | 7. Experiment statistical significance | 8. Experiments compute resources | limitations, etc.
+
+=== BASELINE (19 sentences, first 12) ===
+- On a medical benchmark satisfying these conditions, SLIC reduces computation cost by 93.3% while remaining highly consistent with a Monte Carlo Shapley baseline.
+- However, system behavior is no longer determined by a single model response.
+- In a medical benchmark satisfying the reduction conditions, SLIC matches a Monte Carlo baseline while reducing computation cost by 93.3%.
+- Since the baseline judge still exhibits run-level disagreement on a small subset of rubric items, the main analysis removes those ambiguous items; the corresponding statistics and cause analysis are given in Appendix J.3.
+- Under the same low-call regime as the holistic judge, SLIC reduces the L1 error from 12.90 to 6.61 and raises Kendall τb to 0.814, outperforming both LOO and the holistic baseline.
+- We do not scale this consistency experiment further in the main text because MC-style baselines require repeated subset scoring, and their cost grows exponentially with the number of agents.
+- Method Kendall τb ↑ L1 Error ↓ API Calls (per case) ↓ Cost Reduction ↑ 1.000 0.575 0.479 0.814 0.00 15.08 12.90 6.61 7R (avg 95.9) 4R (avg 54.8) R (avg 13.7) R (avg 13.7) Baseline 42.9% 85.7% 85.7% Monte Carlo (GT) Leave-One-Out (LOO) Holistic LLM Judge SLIC (Ours) Table 2: Task settings and agent responsibilities in Experiment 2.
+- Second, removal baselines can fail under redundancy: if two agents provide equivalent critical inputs, removing either one can leave the other sufficient to reconstruct the result, causing LOO / C3-style methods to underestimate both.
+- MedAgents: Large language models as collaborators for zero-shot medical reasoning.
+- In multi-agent reinforcement learning, COMA uses a counterfactual baseline to isolate the marginal effect of each agent action on joint return [Foerster et al., 2018], and subsequent work studies credit assignment under global rewards and collective objectives [Nguyen et al., 2018].
+- J.3 Baseline Judge Instability and De-ambiguation This section provides more direct evidence for the internal uncertainty of the baseline judge, which underlies the discussion of baseline error in the main text.
+- The mitigation strategy adopted in the paper is therefore to apply 3-run majority voting to each rubric and remove all items with 2:1 disagreement from the main analysis.
+
+=== ARCHITECTURE (76 sentences, first 12) ===
+- Overall, SLIC provides a fast, counterfactual-free, and interpretable attribution method for complex LLM-based multi-agent systems.
+- Code is avaiable at: SCG_SENSITIVITY 1 Introduction Large language model (LLM)-based multi-agent systems increasingly solve complex tasks by distributing computation across interacting agents with specialized roles, communication protocols, and explicit workflow structures.
+- Frameworks such as CAMEL [Li et al., 2023a], AutoGen [Wu et al., 2023], MetaGPT [Hong et al., 2024], and MedAgents [Tang et al., 2024] demonstrate the value of this organization for task decomposition, deliberative reasoning, and domain-specific collaboration.
+- CAP is also a concrete instance of the broader credit assignment problem, including temporal credit assignment in reinforcement learning [Sutton, 1984] and structural credit assignment in multi-agent systems [Agogino and Tumer, 2004].
+- This counterfactual valuation route spans multi-agent reinforcement learning, cooperative game theory, and LLM-agent workflow attribution.
+- COMA estimates agent-specific counterfactual action values with a centralized critic [Foerster et al., 2018], and difference-reward methods compare global rewards with counterfactual rewards obtained by removing or clamping an agent’s contribution [Wolpert and Tumer, 2001, Nguyen et al., 2018].
+- In LLM-based collaboration, C3 estimates message-level causal impact through fixed-continuation replay and leave-one-out interventions [Chen et al., 2026], while ShapleyFlow evaluates alternative agentic workflow configurations [Yang et al., 2025].
+- Despite their different intervention targets and aggregation rules, these methods share a common dependency: attribution is mediated by scalar values assigned to hypothetical configurations.
+- This adds model calls, stochastic variance, and sensitivity to decoding, prompting, and orchestration details.
+- In LLM-based multi-agent systems, contribution is expressed through the realized trajectory, where agents produce intermediate content, pass information downstream, reuse prior messages, and transform semantic states.
+- Thus, SSV extends the classical Shapley value from unordered coalitions to 2 A realized multi-agent workflow B A D C Input Output Previous research: counterfactual route Our view: semantic route B A D C rerun many alternatives intervene estimate contributions realized task-relevant language flow semantics attribute on a single trajectory Figure 1: Counterfactual vs.
+- It then extracts minimal link-level supports, maps links to agents through ownership, applies Boolean absorption, and aggregates multilinear coefficients to obtain SSV.
+
+=== ABLATION (1 sentences, first 12) ===
+- The framework is intended to make multi-agent AI systems more transparent, but it does not remove the need for broader governance, auditing, and responsible deployment practices.
+
+=== COST (43 sentences, first 12) ===
+- We define the Semantic Shapley Value (SSV) to allocate contribution over semantic support logic, and introduce SLIC, a single-trajectory algorithm that constructs the semantic hypergraph, recovers minimal semantic supports, applies Boolean absorption, and computes SSV without rerunning agent subsets.
+- On a medical benchmark satisfying these conditions, SLIC reduces computation cost by 93.3% while remaining highly consistent with a Monte Carlo Shapley baseline.
+- The perturbed system is then sampled or rerun, and attribution is computed from the resulting value differences: sample / rerun value difference [ −−−−−−−−−→ Attribution.
+- Problem 2: Rerun-based valuation is costly and unstable.
+- Bottom left: The traditional counterfactual route estimates contributions by masking components and rerunning the workflow to measure value changes, requiring many model calls and high computational cost.
+- Contributions are computed directly from this dependency structure via the Semantic Shapley Value, with no reruns.
+- To compute SSV from a single trajectory, we propose SLIC (Semantic Logic Inversion for Contribution).
+- In a medical benchmark satisfying the reduction conditions, SLIC matches a Monte Carlo baseline while reducing computation cost by 93.3%.
+- • We define the Semantic Shapley Value (SSV) and introduce a single-trajectory algorithm that computes SSV without counterfactual reruns.
+- • We validate SCG/SLIC on reduction-consistency and structural-diagnosis benchmarks, showing that SLIC reduces computation cost while preserving Shapley consistency and that SSV provides interpretable attribution in complex multi-role workflows.
+- The key idea is to compute agent contributions directly from a single realized execution by leveraging its semantic structure.
+- A workflow is transformed into a semantic generation hypergraph G, from which SLIC traces value dependencies, recovers minimal support logic, and computes the Semantic Shapley Value (SSV).
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- We retain only complex cases with at least R ≥ 7 rubric items and sample 50 cases for the main test set.
+- 4.2.1 Task Setup We build a diagnostic multi-agent benchmark with four task settings and 50 cases per setting.
+- J.3.1 Case-wise instability statistics Table 5 and Fig.11 reports the distribution of 2:1 vote splits over 15 Cases (206 rubrics in total).

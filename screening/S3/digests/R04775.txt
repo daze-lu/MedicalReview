@@ -1,0 +1,117 @@
+=== FIRST PAGES (title, authors, abstract) ===
+iMAD: Intelligent Multi-Agent Debate for Efficient and Accurate LLM Inference
+Wei Fan, JinYi Yoon, Bo Ji
+
+arXiv:2511.11306v2 [cs.CL] 2 Dec 2025
+
+Department of Computer Science, Virginia Tech, Blacksburg, VA, USA
+{fanwei, jinyiyoon, boji}@vt.edu
+
+Abstract
+Large Language Model (LLM) agent systems have advanced
+rapidly, driven by their strong generalization in zero-shot settings. To further enhance reasoning and accuracy on complex
+tasks, Multi-Agent Debate (MAD) has emerged as a promising framework that engages multiple LLM agents in structured debates to encourage diverse reasoning. However, triggering MAD for every query is inefficient, as it incurs substantial computational (token) cost and may even degrade
+accuracy by overturning correct answers from single-agent.
+To address these limitations, we propose intelligent MultiAgent Debate (iMAD), a token-efficient framework that selectively triggers MAD only when it is likely to be beneficial
+(i.e., correcting an initially wrong answer). To achieve this
+goal, iMAD learns generalizable model behaviors to make
+accurate debate decisions. Specifically, iMAD first prompts
+a single agent to produce a structured self-critique response,
+from which we extract 41 interpretable linguistic and semantic features capturing hesitation cues. Then, iMAD uses a
+lightweight debate decision classifier, trained using our proposed FocusCal loss without test-dataset-specific tuning, to
+make robust zero-shot debate decisions. Through extensive
+experiments using six (visual) question answering datasets
+against five competitive baselines, we show that iMAD significantly reduces token usage (by up to 92%) while also improving final answer accuracy (by up to 13.5%).
+
+Code — https://github.com/Fanwei100/iMAD
+Figure 1: Overall workflow of iMAD.
+
+1
+
+Introduction
+
+With the rapid progress in Large Language Models (LLMs),
+agent systems have shown impressive zero-shot reasoning
+capabilities across tasks such as (visual) question answering,
+problem solving, or code generation. This ability in zeroshot settings, without access to evaluation data, makes LLM
+agents appealing for real-world applications by enabling
+fast and scalable deployment across diverse domains (Wan
+et al. 2023; Yang, Tsai, and Yamada 2025). These agent systems typically rely on a single LLM agent to generate stepby-step reasoning, using methods like Chain-of-Thought
+(CoT) (Wei et al. 2022) or Self-Consistency (Wang et al.
+2023). However, these approaches often suffer from limited
+Copyright © 2026, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights reserved.
+
+diversity and may overlook alternative reasoning paths as
+they rely on a single agent’s perspective.
+To address this limitation, recent studies have explored
+multi-agent systems that enable collaboration or debate
+among multiple agents to enhance reasoning and decisionmaking (Liang et al. 2024; Chen, Saha, and Bansal 2024).
+Among these approaches, Multi-Agent Debate (MAD), inspired by the role of structured discourse in human cognition, has emerged as a particularly promising framework (Wu et al. 2024). In MAD, multiple agents independently reason over a query and critique each other’s output
+through structured interactions, stimulating adversarial dialogue and iterative refinement (Liang et al. 2024; Tillmann
+2025). Such interactions encourage diverse reasoning paths
+
+be informative and can be efficiently extracted (i.e., without
+requiring repeated sampling or addit
+
+=== SECTION HEADINGS ===
+Abstract | experiments using six (visual) question answering datasets | Introduction | framework for token-efficient MAD in the zero-shot setting. | limitations that hinder their practical deployment. First, due | Related Work | Dataset | Framework Overview | setup; and (iv) GD (Liu et al. 2024), which clusters 5 agents | Evaluation | Datasets. We evaluate on six datasets across textual QA | datasets in Table 4. For each instance, we precompute the | Conclusion | Methods in Natural Language Processing, 17889–17904. | results in a small but consistent accuracy drop of about 0.5% | evaluation data to tune its confidence threshold, violating the | results highlight its consistent gains over DOWN. | results indicate that even features with low SHAP and PCA | evaluation. The ablation studies focus on (i) the structured | Ablation Study on Structured Self-Critique | datasets and tasks compared with the standard CoT prompt. | Ablation Study on FocusCal Loss | Experimental Setup. We evaluate iMAD on the six | methods decide when to trigger debate. DOWN relies solely | datasets (e.g., PubMedQA and GQA) generalizes well to the | Discussion | datasets without additional tuning. A limitation is that the
+
+=== BENCHMARK (24 sentences, first 12) ===
+- MEDQA MMLU GSM8K 76.6 86.8 71.3 653 764 618 81.9 89.5 76.4 4,034 3,348 3,446 OKVQA VQA-v2 ScienceQA 88.3 77.5 86.0 1,945 2,245 1,720 89.8 81.0 89.4 7,803 8,796 6,777 Table 1: Comparison of accuracy (Acc) and average token costs (# Token) per question between single-agent CoT and MAD frameworks across QA and VQA datasets.
+- 2024), we observe that MAD achieves a higher accuracy than CoT, with gains ranging from 1.5% (on OKVQA) to 5.3% (on MEDQA).
+- To support task-agnostic generalization, we use PubMedQA (Jin et al.
+- The QA benchmarks include (i) MedQA: USMLE-style medical QA (Jin et al.
+- 2021); (ii) MMLU: professional exam questions (Hendrycks et al.
+- For example, on MEDQA, iMAD reduces token cost by 62.7% while improving accuracy by 4.7%.
+- On MEDQA, iMAD uses 68% fewer tokens than MAD and 92% fewer than GD, while achieving the highest accuracy.
+- For example, iMAD successfully flips 16.2% of cases on GSM8K and 7.1% on MEDQA, approaching their respective upper bounds of 19.1% and 11.9% (see Table 2).
+- The only exception is MMLU, where MAD performs slightly better.
+- This is because many MMLU questions are short and factual across diverse domains, wrong single-agent answers often sound fluent and confident, giving few hesitation cues and causing the classifier to miss some needed debates.
+- PubMedQA: A Dataset for Biomedical Research Question Answering.
+- iMAD (All Features) Acc (%) # Token Acc (%) # Token MEDQA MMLU GSM8K 81.7 88.7 84.0 1,381 1,061 1,107 82.0 89.2 84.8 1,300 1,010 1,025 OKVQA VQA-v2 ScienceQA 90.0 80.4 90.8 2,783 3,633 3,196 90.3 81.3 90.8 2,601 3,489 2,893 Average 85.9 2,194 86.4 2,053 Table 6: Feature necessity study in iMAD.
+
+=== BASELINE (139 sentences, first 12) ===
+- iMAD: Intelligent Multi-Agent Debate for Efficient and Accurate LLM Inference Wei Fan, JinYi Yoon, Bo Ji arXiv:2511.11306v2 [cs.CL] 2 Dec 2025 Department of Computer Science, Virginia Tech, Blacksburg, VA, USA {fanwei, jinyiyoon, boji}@vt.edu Abstract Large Language Model (LLM) agent systems have advanced rapidly, driven by their strong generalization in zero-shot settings.
+- However, triggering MAD for every query is inefficient, as it incurs substantial computational (token) cost and may even degrade accuracy by overturning correct answers from single-agent.
+- Specifically, iMAD first prompts a single agent to produce a structured self-critique response, from which we extract 41 interpretable linguistic and semantic features capturing hesitation cues.
+- Then, iMAD uses a lightweight debate decision classifier, trained using our proposed FocusCal loss without test-dataset-specific tuning, to make robust zero-shot debate decisions.
+- Through extensive experiments using six (visual) question answering datasets against five competitive baselines, we show that iMAD significantly reduces token usage (by up to 92%) while also improving final answer accuracy (by up to 13.5%).
+- 1 Introduction With the rapid progress in Large Language Models (LLMs), agent systems have shown impressive zero-shot reasoning capabilities across tasks such as (visual) question answering, problem solving, or code generation.
+- These agent systems typically rely on a single LLM agent to generate stepby-step reasoning, using methods like Chain-of-Thought (CoT) (Wei et al.
+- diversity and may overlook alternative reasoning paths as they rely on a single agent’s perspective.
+- (C2) How to design a mechanism that intelligently decides when to trigger MAD for efficient and accurate inference in the zero-shot setting?
+- To address these challenges, we propose intelligent MultiAgent Debate (iMAD), a lightweight debate-triggering framework for token-efficient MAD in the zero-shot setting.
+- We summarize our main contributions along with the key components of iMAD as follows: and perspective shifts, enabling agents to recover from faulty initial answers and thus often outperform single-agent systems (Liang et al.
+- Most MAD systems consume three to five times more tokens than single-agent baselines (Liu et al.
+
+=== ARCHITECTURE (226 sentences, first 12) ===
+- iMAD: Intelligent Multi-Agent Debate for Efficient and Accurate LLM Inference Wei Fan, JinYi Yoon, Bo Ji arXiv:2511.11306v2 [cs.CL] 2 Dec 2025 Department of Computer Science, Virginia Tech, Blacksburg, VA, USA {fanwei, jinyiyoon, boji}@vt.edu Abstract Large Language Model (LLM) agent systems have advanced rapidly, driven by their strong generalization in zero-shot settings.
+- To further enhance reasoning and accuracy on complex tasks, Multi-Agent Debate (MAD) has emerged as a promising framework that engages multiple LLM agents in structured debates to encourage diverse reasoning.
+- To address these limitations, we propose intelligent MultiAgent Debate (iMAD), a token-efficient framework that selectively triggers MAD only when it is likely to be beneficial (i.e., correcting an initially wrong answer).
+- To achieve this goal, iMAD learns generalizable model behaviors to make accurate debate decisions.
+- Then, iMAD uses a lightweight debate decision classifier, trained using our proposed FocusCal loss without test-dataset-specific tuning, to make robust zero-shot debate decisions.
+- To address this limitation, recent studies have explored multi-agent systems that enable collaboration or debate among multiple agents to enhance reasoning and decisionmaking (Liang et al.
+- Among these approaches, Multi-Agent Debate (MAD), inspired by the role of structured discourse in human cognition, has emerged as a particularly promising framework (Wu et al.
+- To address these challenges, we propose intelligent MultiAgent Debate (iMAD), a lightweight debate-triggering framework for token-efficient MAD in the zero-shot setting.
+- Despite this benefit, MAD frameworks face two critical limitations that hinder their practical deployment.
+- This raises a key question: When should a debate be performed to preserve the benefits of MAD while avoiding unnecessary token costs and potential accuracy degradation?
+- There are two key challenges to achieving this goal: (C1) How to design an effective prompt that guides the single-agent response to expose richer features for making a debate decision?
+- This prompt stimulates a lightweight internal mini-debate without adding input tokens and incurs only minimal additional output tokens.
+
+=== ABLATION (14 sentences, first 12) ===
+- We further provide additional analysis of token efficiency and inference time in Appendix B, and present additional results, including ablation studies on structured self-critique prompting and FocusCal loss, as well as cross-LLM evaluation, in Appendix C.
+- A Tutorial on Principal Component Analysis.
+- Then, we present additional performance analyses on token efficiency and inference time in Appendix B and report ablation studies on the structured self-critique prompt and FocusCal loss, as well as cross-LLM results using Qwen 3.0 and GPT-5 nano in Appendix C.
+- If the maximum number of rounds is reached without the Judge ever setting Preference to “Yes”, the system enters a finalization stage in which the Judge must select the bestsupported answer from the existing arguments and produce a final decision.
+- Second, contributions from Principal Component Analysis (PCA) (Shlens 2014) summarize how much each feature influences the top principal components, which are the directions in which the feature values vary the most across examples.
+- We then sort all 41 features by this joint score and remove the bottom 20% of features.
+- Specifically, we remove the following eight features that fall into the bottom 20% by joint score: qtype do, qtype who, qtype when, qtype how, qtype where, qtype is, qtype does, and NegativeReason CertaintyCount.
+- As shown in Table 6, removing these low-ranked features results in a small but consistent accuracy drop of about 0.5% 14 Dataset iMAD (w/o Bottom 20%) a coarse indicator of token usage and must be interpreted together with accuracy.
+- We normalize the SHAP importance scores and PCA loadings for each feature, sum them to obtain a joint importance score, and remove the bottom 20% of features.
+- Single-Agent Full-Debate Selective MAD (s) MAD (s) (s) C Additional Evaluation Results To further assess both the effectiveness of the two key design components in iMAD and its generality across different LLMs, we present two ablation studies and a cross-LLM evaluation.
+- This much larger number of in- C.1 Ablation Study on Structured Self-Critique Prompt Design To evaluate the impact of prompt design, we compare the structured self-critique prompt used in iMAD with a standard CoT prompt that does not include self-critique.
+- C.2 Dataset Prompt w/o Self-Critique Prompt w/ Self-Critique Acc (%) # Token Acc (%) # Token MEDQA MMLU GSM8K 80.2 88.3 77.6 1,222 943 988 82.0 89.2 84.8 1,300 1,010 1,025 OKVQA VQA-v2 ScienceQA 88.1 78.9 88.4 2,342 3,314 2,541 90.3 81.3 90.8 2,601 3,489 2,893 Table 10: Performance of single-agent prompts with and without self-critique across QA and VQA datasets.
+
+=== COST (159 sentences, first 12) ===
+- iMAD: Intelligent Multi-Agent Debate for Efficient and Accurate LLM Inference Wei Fan, JinYi Yoon, Bo

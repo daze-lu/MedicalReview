@@ -96,11 +96,24 @@ def attempts(row: dict) -> list[tuple[str, str]]:
     return out
 
 
+def read_to_end(stream) -> bytes:
+    """Read until EOF. A single read(n) can return fewer than n bytes while more remain, which
+    truncated large PDFs at buffer boundaries; only a loop that ends on an empty read is safe."""
+    chunks, total = [], 0
+    while total <= MAX_BYTES:
+        chunk = stream.read(262144)
+        if not chunk:
+            break
+        chunks.append(chunk)
+        total += len(chunk)
+    return b"".join(chunks)
+
+
 def fetch_once(url: str) -> tuple[str, bytes]:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/pdf,text/xml,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
-            return str(r.status), r.read(MAX_BYTES + 1)
+            return str(r.status), read_to_end(r)
     except urllib.error.HTTPError as e:
         return str(e.code), b""
     except Exception as e:                                    # URLError, timeout, bad TLS, redirect loop
@@ -119,9 +132,12 @@ def fetch(url: str) -> tuple[str, bytes]:
 
 
 def usable(kind: str, data: bytes) -> bool:
+    """A %PDF- header only proves the first bytes arrived; %%EOF near the end proves the file is whole."""
     if not data or len(data) > MAX_BYTES:
         return False
-    return data[:5] == b"%PDF-" if kind == "pdf" else b"<article" in data[:8000]
+    if kind != "pdf":
+        return b"<article" in data[:8000]
+    return data[:5] == b"%PDF-" and b"%%EOF" in data[-2048:]
 
 
 def pdf_to_text(path: Path) -> str:

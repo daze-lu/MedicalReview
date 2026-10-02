@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Uncertainty-Aware Trust Estimation for Multi-LLM Systems via
+Structured Expert Judgement
+Jiawei Zheng and Jiazhen Zhang
+DigitLab, University of Exeter
+j.zheng2@exeter.ac.uk, j.zhang15@exeter.ac.uk
+
+arXiv:2607.20529v1 [cs.LG] 10 Jul 2026
+
+Abstract
+
+LLMs frequently exhibit severe miscalibration, often producing confident yet incorrect predictions
+and hallucinations (Kumaran et al., 2026; Leng
+et al., 2024; Xiong et al., 2023). Such overconfident
+failures are particularly dangerous in high-stakes
+settings like healthcare, where users may rely on
+confidence signals to assess trustworthiness (Zhou
+et al., 2025; Qin et al., 2024).
+Accurately expressing uncertainty is essential
+for reliable and trustworthy employment of LLMs.
+Prior work has studied uncertainty estimation and
+calibration in LLMs, showing that they are often miscalibrated and prone to overconfident errors (Xiong et al., 2023; Tian et al., 2023; Kumaran
+et al., 2026). However, these methods operate at
+the level of individual models, assuming that uncertainty can be addressed within a single model.
+In practice, however, individual models exhibit
+varying reliability across different inputs and domains. (Lincoln et al., 2026; Kruse et al., 2025;
+Chen et al., 2025). Different LLMs exhibit complementary strengths, generalising better in different
+regions of the input space due to differences in
+training data, objectives, and architectures (Chan
+et al., 2022). This diversity motivates combining
+multiple LLMs to improve robustness. However, it
+also raises a key challenge: models vary not only
+in accuracy, but in the quality of their uncertainty
+estimates (Kumaran et al., 2026).
+Most existing aggregation methods, such as majority voting and equal averaging, remain accuracycentric and treat all models as equally reliable, without accounting for differences in uncertainty quality (Wang et al., 2022; Chen et al., 2025). As a result, poorly calibrated or overconfident models can
+disproportionately skew the final prediction. One
+recent method estimates uncertainty from model
+disagreement (Kruse et al., 2025), but does not
+directly address which models should be trusted.
+Consequently, unreliable or miscalibrated models
+may still exert substantial influence on the final
+
+Large Language Model (LLM) ensembles are
+increasingly used to improve reliability by combining predictions from multiple LLMs. However, existing aggregation methods typically
+assume that all models are equally trustworthy,
+overlooking differences in uncertainty quality.
+This assumption is poorly suited to heterogeneous LLMs, whose reliability and capability
+vary significantly, making naive aggregation
+vulnerable to unreliable or adversarial experts.
+In this work, we formulate multi-LLM aggregation as a problem of uncertainty-aware trust estimation. We adapt structured expert judgment
+from decision theory, using context-aware calibration questions to estimate expert reliability
+based on the quality of its probabilistic predictions. Specifically, we employ Cooke-style log
+weighting, which penalises overconfident incorrect predictions and favours well-calibrated
+experts. We evaluate our approach on MMLU
+and MMLU-Pro across homogeneous, heterogeneous, and contaminated expert panels. Results show that while aggregation methods perform similarly in homogeneous settings, Cooke
+weighting becomes critical under heterogeneity and contamination. It achieves a superior
+accuracy-reliability balance and remains robust
+when unreliable experts
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | approach | method (Cooke, 1991), which assigns weights to | Methods | Related work | Experimental setup | Datasets | experiments. This metric captures a failure mode | method can be accurate on average but still produce | Results | Evaluation metrics | Method | methods. On MMLU, the majority vote obtains the | methods, substantially outperforming majority vote | results show the main benefit of context-aware trust | Ablation analysis | Conclusion | Discussion | Limitations | approach to open-ended generation tasks remains | approach to multi-LLM uncertainty quantification. | 2022. Data distributional properties drive emergent | Experimental setup details | results show that Cooke weighting assigns most of
+
+=== BENCHMARK (40 sentences, first 12) ===
+- We evaluate our approach on MMLU and MMLU-Pro across homogeneous, heterogeneous, and contaminated expert panels.
+- We evaluate our approach on MMLU (Hendrycks et al., 2021) and MMLUPro (Wang et al., 2024) across three progressively challenging regimes: 1) homogeneous panels of frontier models, 2) heterogeneous panels combining models of varying capability, and 3) contaminated panels containing explicitly noisy or adversarial experts.
+- We assume that predictions satisfy: Z pi (y | x) ≥ 0, pi (y | x) dy = 1 (3) 4 Experimental setup 4.1 Datasets y 3.3 Context-aware trust estimation We conduct experiments on MMLU and MMLUPro, two widely used benchmarks for assessing knowledge-intensive reasoning in large language models.
+- MMLU consists of four-choice multiplechoice questions across a broad range of domains, including science, mathematics, academic, and professional subjects.
+- MMLU-Pro is a more challenging extension of MMLU with more challenging questions and more subtle distinctions between answer choices.
+- Table 1 presents the results for the homogeneous frontier panel on MMLU and MMLU-Pro.
+- On MMLU, majority vote achieves the highest accuracy (94.19%), with Cooke weighting close behind (94.04%).
+- On MMLU-Pro, Cooke weighting performs best overall, reaching 88.03% accuracy and slightly outperforming the best solo model.
+- On MMLU-Pro, Cooke weighting achieves the best NLL and Brier score, indicating the strongest probabilistic prediction quality among the compared • Equal averaging: All experts receive equal weight, and their probability distributions are averaged.
+- On MMLU, the majority vote obtains the lowest NLL and Brier score, while Cooke weighting remains competitive.
+- This pattern suggests that Cooke weighting is not uniformly dominant in homogeneous settings, but it offers a strong uncertainty-aware aggregation rule, especially on the more difficult MMLU-Pro benchmark.
+- On MMLU, the majority vote is slightly higher at 2.14%, while others all obtain the lowest OE.
+
+=== BASELINE (18 sentences, first 12) ===
+- However, these methods operate at the level of individual models, assuming that uncertainty can be addressed within a single model.
+- Most existing aggregation methods, such as majority voting and equal averaging, remain accuracycentric and treat all models as equally reliable, without accounting for differences in uncertainty quality (Wang et al., 2022; Chen et al., 2025).
+- In particular, Cooke weighting maintains strong accuracy while significantly reducing overconfident failures and preventing the severe performance degradation observed in other baselines.
+- Baselines We compare the proposed Cooke trust estimation against solo models and several commonly used aggregation strategies, including: • Majority vote: Each expert votes for the highest-probability answer.
+- On MMLU, majority vote achieves the highest accuracy (94.19%), with Cooke weighting close behind (94.04%).
+- This baseline tests whether uncertainty-aware aggregation provides benefits beyond simple correctness.
+- On MMLU, the majority vote obtains the lowest NLL and Brier score, while Cooke weighting remains competitive.
+- On MMLU, the majority vote is slightly higher at 2.14%, while others all obtain the lowest OE.
+- On MMLU-Pro, Cooke weighting achieves the lowest OE among the weighted methods at 2.34%, close to global weighting at 2.35% and below majority vote at 3.42%.
+- In contrast, the majority vote achieves a relatively strong NLL on MMLU (0.303), but this does not translate to robustness under the more challenging MMLU-Pro setting, where its NLL degrades substantially (0.645).
+- The majority vote exhibits a higher OE (3.20 on MMLU), reflecting its inability to control overconfident failures.
+- A similar trend is observed in both MMLU and MMLU-Pro, Cooke weighting achieves the strongest overall performance among ensemble methods, substantially outperforming majority vote and equal averaging.
+
+=== ARCHITECTURE (47 sentences, first 12) ===
+- Most existing aggregation methods, such as majority voting and equal averaging, remain accuracycentric and treat all models as equally reliable, without accounting for differences in uncertainty quality (Wang et al., 2022; Chen et al., 2025).
+- However, existing aggregation methods typically assume that all models are equally trustworthy, overlooking differences in uncertainty quality.
+- This assumption is poorly suited to heterogeneous LLMs, whose reliability and capability vary significantly, making naive aggregation vulnerable to unreliable or adversarial experts.
+- In this work, we formulate multi-LLM aggregation as a problem of uncertainty-aware trust estimation.
+- Results show that while aggregation methods perform similarly in homogeneous settings, Cooke weighting becomes critical under heterogeneity and contamination.
+- These findings suggest that Multi-LLM aggregation requires not just combining predictions, but calibrating trust under uncertainty.
+- In this work, we frame multi-LLM aggregation as an uncertainty-aware trust estimation problem.
+- To answer this, we adapt Cooke’s method (Cooke, 1991; Colson and Cooke, 2018), a classical framework from decision theory for combining uncertain forecasts from different experts, to estimate the reliability of the LLM aggregation.
+- In homogeneous settings, aggregation methods perform similarly.
+- However, as heterogeneity and contamination increase, uncertainty-aware weighting becomes critical.
+- More recently, (Kruse et al., 2025) proposes estimating uncertainty in multi-LLM systems using information-theoretic disagreement.
+- Unlike prior LLM ensemble methods, which focus on combining predictions, our work focuses on uncertainty-aware trust estimation, enabling robust aggregation under heterogeneous and contaminated expert panels.
+
+=== ABLATION (6 sentences, first 12) ===
+- 5.4 Ablation analysis We finally analyse the sensitivity of calibrationbased aggregation to the amount of seed data.
+- Figure 5 shows the seed-size ablation in the heterogeneous expert panel on the MMLU-Pro dataset.
+- The ablation results further suggest that Cooke weighting does not require a large seed set to be useful, but additional seed questions improve the stability of subject-level estimates.
+- 0.88 Accuracy 0.87 accuracy_weighting cooke_log_weighting equal_probability global_weighting majority_vote 0.86 0.85 0.84 10 20 30 40 Seed questions per subject 50 7 Figure 5: Seed question size ablation analysis on heterogeneous expert panels on MMLU-Pro.
+- B.3 B.4 Ablation analysis We analyse how the value of τ affects the final accuracy and other probabilistic quality metrics on the subject-level contaminated panels.
+- biology business computer science economics psychology 0.90 0.9 0.8 0.7 0.6 0.5 0.4 0.3 accuracy_weighting cooke_log_weighting global_weighting 0 2 4 6 8 Figure 13: Ablation analysis of τ on NLL in subjectlevel contaminated panels.
+
+=== COST (8 sentences, first 12) ===
+- normalised probabilities over candidate outputs, or token-level likelihoods for sequence generation.
+- Seed questions are used only to estimate expert reliability and compute aggregation weights.
+- For each expert ei and context c, we compute a context-specific score: X 1 si,c = c log pi (yj | xj ), (4) |Dseed | c (xi ,yj )∈Dseed c where Dseed = {(xj , yj ) : cj = c} contains calibration examples in context c.
+- The corresponding weights of the expert ei is computed by: exp(τ Si,c ) wi,c = PM m=1 exp(τ Sm,c ) 4.2 We evaluate aggregation methods across three progressively challenging regimes designed to isolate the role of uncertainty-aware trust estimation.
+- 3.4 Uncertainty-aware aggregation Given context-dependent weights of each expert, we compute the aggregated predictions as: pagg (y | x) = M X wi,c pi (y | x).
+- • Global weighting: Each expert receives a single weight computed from its overall seed-set log score across all subjects.
+- biology business computer science economics psychology accuracy_weighting cooke_log_weighting global_weighting 0.80 Figure 7: Weight distribution in heterogeneous panel on MMLU.
+- biology business computer science economics psychology 0.90 0.9 0.8 0.7 0.6 0.5 0.4 0.3 accuracy_weighting cooke_log_weighting global_weighting 0 2 4 6 8 Figure 13: Ablation analysis of τ on NLL in subjectlevel contaminated panels.

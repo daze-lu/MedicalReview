@@ -1,0 +1,141 @@
+=== FIRST PAGES (title, authors, abstract) ===
+GraphMed-LT: Patient-Specific Graph Memory with Latent Clinical
+Thought Refinement for Multi-Turn Medical Conversations
+Zhaohan Meng1,2 , Zaiqiao Meng1,3 , Siwei Liu4 , Hao Xu2 , Ke Yuan5,6 , Iadh Ounis1
+1
+
+arXiv:2510.03536v3 [cs.CL] 22 Aug 2026
+
+2
+
+School of Computing Science, University of Glasgow
+Brigham and Women’s Hospital, Harvard Medical School, Harvard University
+3
+Language Technology Lab, University of Cambridge
+4
+School of Natural and Computing Science, University of Aberdeen
+5
+School of Cancer Sciences, University of Glasgow
+6
+Cancer Research UK Scotland Institute
+z.meng.3@research.gla.ac.uk
+Abstract
+
+Multi-turn medical question answering (QA)
+aims to model realistic clinical diagnosis,
+where a doctor gathers patient information
+across multiple turns of conversation. Existing multi-turn medical conversation systems
+have shown promising progress, but they often
+rely on accumulated conversation histories as
+memory, leaving clinical evidence fragmented
+across turns. We propose GraphMed-LT, a
+patient-specific graph memory approach with
+latent clinical thought refinement for multi-turn
+medical conversations. GraphMed-LT extracts
+patient-specific clinical triplets from patient responses, retrieves relevant knowledge triplets,
+and organises them into an incrementally updated graph memory. The graph memory is
+projected into graph-conditioned evidence tokens and refined inside a trainable doctor agent
+through hidden-state feedback, enabling the
+agent to update its internal clinical context
+before asking follow-up questions or producing the final answer. Experiments on three
+multi-turn medical QA benchmarks show that
+GraphMed-LT consistently outperforms existing multi-turn medical conversation baselines
+across multiple LLM backbones, achieving up
+to a 6.3 percentage-point absolute improvement
+over the strongest baseline. Further analyses
+show that GraphMed-LT asks more answerable
+follow-up questions and provides consistent
+gains across medical specialties.1
+
+1
+
+Introduction
+
+Traditional medical question answering (QA) is
+typically formulated as a single-turn task, where
+all patient information is provided at once (Jin
+et al., 2019; Pal et al., 2022). As illustrated in
+1
+
+The source code for GraphMed-LT is publicly available
+at https://github.com/ZhaohanM/GraphMed-LT.
+
+Fig. 1, this differs from multi-turn medical conversations, where patient information is collected
+progressively through doctor–patient interaction.
+Although existing approaches have achieved strong
+performance in single-turn QA, they do not fully reflect real-world clinical practice, where diagnoses
+are formed through iterative questioning and progressive evidence accumulation (Hendrycks et al.,
+2021). A central challenge in multi-turn medical
+conversations is that clinically relevant evidence
+is distributed across turns, requiring effective integration for reliable multi-hop reasoning (Jin et al.,
+2024; Wang et al., 2023). This motivates structured
+mechanisms for organising and integrating clinical
+evidence acquired across turns.
+Existing methods for multi-turn medical reasoning have achieved promising performance by optimising information-seeking behaviour, enabling
+doctor agents to ask follow-up questions and acquire missing patient evidence before making a
+decision (Hu et al., 2024; Chen et al., 2025; Meng
+et al., 2026). MEDIQ (Li et al., 2024) established
+a doctor–patient conversation setting in which a
+doctor agent actively queries a patient simulator
+and reasons o
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | approach with latent clinical thought refinement for | Methodology | Method | Experimental Setup | Datasets We evaluate GraphMed-LT on | method interacts with the same patient-response | Results | datasets. Qwen-2.5-72B is used as the doctor backbone. | Related Work | Conclusions | Limitations | dataset for biomedical research question answering. | Methods in Natural Language Processing and the | framework for disease diagnosis via doctor-enhanced | Evaluation temperature | Evaluation top-p | Datasets Description | dataset (Johri et al., 2023, 2024). It is used | Dataset
+
+=== BENCHMARK (28 sentences, first 12) ===
+- To assess whether this design improves both final diagnosis and the intermediate information-seeking process, we evaluate GraphMed-LT on three multiturn medical conversation datasets: iCRAFT-MD, iMedQA, and iMedMCQA (Johri et al., 2023, 2024; Li et al., 2024; Pal et al., 2022).
+- As the graph remains compact in practice (around 36 nodes per example on iMedQA), this adds little cost relative to LLM generation.
+- iMedQA (Li et al., 2024) is used for training and in-domain testing, with 10,178 training cases, 1,272 validation cases, and 1,273 test cases.
+- iMedMCQA is derived from MedMCQA (Pal et al., 2022) by converting 200 questions into multi-turn conversations, and is used as an additional zero-shot test set.
+- On iMedQA, GraphMed-LT reaches 73.0 with Qwen-2.5-72B, compared with 67.5 for ProMed.
+- On iMedMCQA, GraphMed-LT also achieves the highest accuracy, reaching 72.0 with Qwen-2.5-72B compared with 68.6 for the strongest baseline.
+- GraphMedLT obtains 62.9 AQR on iCRAFT-MD, 60.4 on iMedQA, and 61.8 on iMedMCQA, improving over the strongest baseline by 5.1, 4.4, and 5.1 percentage points, respectively.
+- Removing latent thoughts causes the largest accuracy drop, from 73.0 to 66.8 on iMedQA with Qwen-2.5-72B, showing that hidden-state refinement is central to internalising graph-conditioned evidence.
+- (b) Accuracy–efficiency trade-off on iMedQA.
+- 4(a), increasing the number of latent refinement steps K improves accuracy and then saturates: iMedQA rises from 68.8 at K = 1 to 73.0 at K = 5, iMedMCQA from 65.5 to 72.0, and iCRAFT-MD from 77.1 to 79.1, with little gain beyond K = 5.
+- With 20% of triplets removed, GraphMed-LT still reaches 77.9 on iCRAFT-MD, 70.0 on iMedQA, and 67.4 on iMedMCQA.
+- We conduct this analysis on iMedQA with Qwen-2.572B as a representative setting, and report accuracy against the average number of follow-up questions.
+
+=== BASELINE (18 sentences, first 12) ===
+- Experiments on three multi-turn medical QA benchmarks show that GraphMed-LT consistently outperforms existing multi-turn medical conversation baselines across multiple LLM backbones, achieving up to a 6.3 percentage-point absolute improvement over the strongest baseline.
+- Experimental results show that GraphMed-LT consistently outperforms seven strong baselines across multiple LLM backbones.
+- • We conduct extensive experiments across three multi-turn medical conversation datasets, showing that GraphMed-LT consistently outperforms strong baselines across multiple LLM backbones.
+- † indicates a significant improvement over the strongest baseline (paired t-test, p < 0.05).
+- iCRAFT-MD (Johri et al., 2024) is a dermatology-focused zero-shot test set with 140 clinically realistic patient–doctor interactions.
+- iMedMCQA is derived from MedMCQA (Pal et al., 2022) by converting 200 questions into multi-turn conversations, and is used as an additional zero-shot test set.
+- 4 Results In this section, we answer five Research Questions (RQ) about GraphMed-LT: its overall effectiveness against strong baselines (Sec.
+- Compared with the strongest baseline in each setting, GraphMedLT provides consistent gains of 3.3–6.3 percentage points.
+- On iMedMCQA, GraphMed-LT also achieves the highest accuracy, reaching 72.0 with Qwen-2.5-72B compared with 68.6 for the strongest baseline.
+- GraphMedLT obtains 62.9 AQR on iCRAFT-MD, 60.4 on iMedQA, and 61.8 on iMedMCQA, improving over the strongest baseline by 5.1, 4.4, and 5.1 percentage points, respectively.
+- Figure 3: Answerable question rate (%) comparison with multi-turn medical conversation baselines across datasets.
+- These results show that GraphMed-LT achieves higher accuracy than the strongest baselines while using a comparable number of follow-up questions.
+
+=== ARCHITECTURE (6 sentences, first 12) ===
+- We then use a GAT to propagate information over the graph and aggregate the final node representations into a graph-level representation:  gt = Pool GATθgraph (Gt ) , (2) where θgraph denotes the trainable parameters of the graph encoder and Pool(·) denotes attention pooling over node representations.
+- HAIformer (Zhao et al., 2024) incorporated human– AI collaboration for diagnostic decision-making.
+- Medagentsim: Self-evolving multiagent simulations for realistic clinical interactions.
+- Doctoragent-rl: A multi-agent collaborative reinforcement learning system for multiturn clinical dialogue.
+- Ddo: Dual-decision optimization for llmbased medical consultation via multi-agent collaboration.
+- Haiformer: Human-ai collaboration framework for disease diagnosis via doctor-enhanced transformer.
+
+=== ABLATION (3 sentences, first 12) ===
+- The triplet agent is used by GraphMedLT and its ablation variants; it is fixed so that differences among these variants reflect how the same structured evidence is organised and integrated.
+- We conduct comprehensive component ablations to examine whether GraphMed-LT’s gains come from structured triplet preprocessing, patient-specific graph memory, retrieved knowledge, or latent clinical thought refinement.
+- The triplet agent is used only by GraphMed-LT and its ablation variants.
+
+=== COST (46 sentences, first 12) ===
+- The graph memory is projected into graph-conditioned evidence tokens and refined inside a trainable doctor agent through hidden-state feedback, enabling the agent to update its internal clinical context before asking follow-up questions or producing the final answer.
+- The graph memory is projected into graph-conditioned evidence tokens, which are in turn injected into a trainable doctor large language model (LLM) and refined through continuous-space hidden-state feedback before follow-up questioning or final answer prediction.
+- • We introduce latent clinical thought refinement, a continuous-space reasoning mechanism that refines graph-conditioned evidence tokens inside a trainable doctor agent through hidden-state feedback.
+- 2 shows how GraphMed-LT organises patient evidence across turns into graph-conditioned evidence tokens for latent clinical thought refinement in the doctor agent.
+- Inject graph-based evidence tokens Tr iplet Agent 5.
+- L atent Clinical Thoughts (I ter ative Refinement) z1 h1 K z2 Extr act tr iplets K Evidence token (Leg, has_symptom, swelling) ...
+- Prompt token Thought token Frozen Trainable Figure 2: Left: The overview of GraphMed-LT follows steps 1–5: the doctor asks a follow-up question, the patient responds, the triplet agent extracts and retrieves triplets, and the patient-specific graph memory projects them into graph-based evidence tokens for the doctor agent.
+- Right: (1) graph-based evidence tokens zi are paired with thought tokens hi ; (2) during the K-step loop, zi remains fixed while hi is updated through hidden-state feedback; (3) the K final sequence [z1 , hK 1 , .
+- 2.4 Patient-Specific Graph Memory The patient-specific graph memory module incrementally organises triplets acquired across conversation turns into a patient-specific graph, encodes the graph with a graph attention network (GAT) (Veličković et al., 2018), and projects the resulting representation into graph-conditioned evidence tokens for the doctor agent.
+- Clinical entities are initialised using BiCA embeddings computed from their textual forms.
+- As the graph remains compact in practice (around 36 nodes per example on iMedQA), this adds little cost relative to LLM generation.
+- The graph-level representation gt is mapped into the input embedding space of the doctor agent through a trainable graph-to-token projector: Zt = Projθproj (gt ) = [z1 , .
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- iMedMCQA is derived from MedMCQA (Pal et al., 2022) by converting 200 questions into multi-turn conversations, and is used as an additional zero-shot test set.

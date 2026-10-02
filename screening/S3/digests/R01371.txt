@@ -1,0 +1,119 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Evolving Interactive Diagnostic Agents
+in a Virtual Clinical Environment
+Pengcheng Qiu1,2,∗ , Chaoyi Wu1,2,∗ , Junwei Liu3,4,∗ , Qiaoyu Zheng1,2 , Yusheng Liao1,2 ,
+Haowen Wang3 , Yun Yue3 , Qianrui Fan3 , Shuai Zhen3 , Jian Wang3 , Jinjie Gu3 ,
+Yanfeng Wang1,2 , Ya Zhang1,2,† and Weidi Xie1,2,†
+1
+
+Shanghai Jiao Tong University, Shanghai, China
+Shanghai Artificial Intelligence Laboratory, Shanghai, China
+3
+Intelligence Healthcare Department, AntGroup, Hangzhou, China
+4
+Intelligence Computing and Sensing Laboratory, Peking University, Beijing, China
+∗
+†
+Equal contributions
+Corresponding author
+Ya Zhang: ya_zhang@sjtu.edu.cn; Weidi Xie: weidi@sjtu.edu.cn
+
+arXiv:2510.24654v2 [cs.CL] 10 Feb 2026
+
+2
+
+In this paper, we present a framework for training large language models (LLMs) as diagnostic agents with
+reinforcement learning, enabling them to manage multi-turn interactive diagnostic processes, adaptively
+select examinations, and commit to final diagnoses. Unlike instruction-tuned models trained on static case
+summaries, our method acquires diagnostic strategies through dynamic exploration and outcome-based
+feedback, mapping evolving patient states to the next optimal examination and subsequent diagnosis.
+Our contributions include: (i) we present a diagnostics world model trained with electronic health
+records (EHRs), termed as DiagGym, which enables to emit examination outcomes conditioned on
+patient history and recommended examination, serving as a virtual clinical environment to support
+closed-loop in-silico training and evaluation for interactive diagnosis; (ii) we train an interactive diagnostic
+agent, DiagAgent, via end-to-end, multi-turn reinforcement learning within the environment, to learn
+dynamic diagnostic policies that optimizes both interactive effectiveness and final accuracy; (iii) We
+introduce a comprehensive multi-center diagnostic benchmark, DiagBench, designed to evaluate multiturn diagnostic interaction trajectories. The benchmark comprises 2.2K physician-validated cases sourced
+from four distinct distributions, alongside 3.3K physician-written rubrics for granular process-oriented
+evaluation. (iv) Extensive evaluations demonstrate DiagAgent’s superior performance across both
+in-domain and out-of-domain (OOD) settings. DiagAgent significantly outperforms 11 state-ofthe-art LLMs (including DeepSeek-v3 and Claude-4-Sonnet) and 2 prompt-engineered agents. In the
+end-to-end setting, it delivers a 11.20% increase in diagnostic accuracy and a 17.58% boost in examination
+recommendation F1 score, while consistently maintaining state-of-the-art performance across all three
+external OOD centers. Furthermore, in rubric-based evaluations, it surpasses the next-best model
+by 7.1% in weighted rubric score. These findings indicate that learning policies in interactive clinical
+environments confers dynamic and clinically meaningful long-term diagnostic management abilities that
+are unattainable through passive training alone.
+
+1 Introduction
+Large language models (LLMs) have made tremendous progress in advancing medical AI, achieving strong
+performance on rigorous benchmarks, including USMLE-style examinations, and across diverse clinical
+tasks [1, 2, 3, 4, 5]. Recent advances in reasoning [6, 7] and post-training methods such as supervised
+fine-tuning (SFT) [8, 9, 10] have spurred interest in diagnostic applications, where the challenge is not simply
+answering a question but managing a complex, evolving patient case.
+Clinical diagnosi
+
+=== SECTION HEADINGS ===
+1 Introduction | Results | 3 Results | 3.1 Evaluation for DiagGym | 3.2 Evaluation for DiagAgent | dataset. | 3.3 Ablation Study | Method | 4 Discussion | Limitations and Future Work | 5 Methods | Data Construction | evaluation. | framework. | data construction | 6 Data Availability | results. | evaluation final score is binary 1/0, indicating yes/no. | Data Construction & Filtering | Evaluation (LLM-as-a-Judge) | Results"? | result and ground truth examination result | Evaluation: Check for: | abstract, non-clinical text), output only: "Insufficient".
+
+=== BENCHMARK (1 sentences, first 12) ===
+- 1 Introduction Large language models (LLMs) have made tremendous progress in advancing medical AI, achieving strong performance on rigorous benchmarks, including USMLE-style examinations, and across diverse clinical tasks [1, 2, 3, 4, 5].
+
+=== BASELINE (40 sentences, first 12) ===
+- Each case comprises two components: (i) patient profile: baseline information including chief complaint, present and past medical history, social history, allergies, family history, and the final diagnosis; (ii) examination chain: the chronological sequence of actual examination results, serving as ground truth.
+- It significantly outperforms competitive baselines, for example, achieving a similarity score of 3.565 compared to 2.576 for DeepSeek-v3 and 2.495 for Qwen2.5-72B.
+- In contrast, baselines exhibit polarized behaviors: models like DeepSeek-v3-671B and MedGemma-27B show high diversity but suffer from large distribution gaps (poor fidelity), whereas Qwen2.5-72B produces overly deterministic outputs with minimal diversity.
+- Computational Efficiency Existing large-scale baselines trade performance for heavy resource demands.
+- Physician Evaluation As shown in Table 2, DiagGym consistently outperforms baselines, achieving the highest average similarity score (4.49) and a dominant majority-vote consistency of 95%, whereas baselines fluctuate between 44% and 74%.
+- Qualitatively, physicians noted that DiagGym effectively avoids common baseline failure modes, such as over-extrapolation and logical inconsistencies, maintaining balanced coverage and strict alignment with the case context.
+- It is reliable and well-suited to serve as a virtual clinical environment for dynamic diagnostic agent training with Reinforcement Learning, substantially outperforming current open-source baselines.
+- 3.2 Evaluation for DiagAgent We next evaluate our diagnostic model, DiagAgent, against leading LLMs and agentic systems (baselines described in Section 5.4), focusing on its ability to manage complete multi-turn diagnostic trajectories.
+- As shown in Table 3, the benchmark comprises a total |7 Table 2 | Human ratings comparing DiagGym with baseline models.
+- Score Physician 1 Physician 2 Physician 3 Majority Vote DeepSeek-v3-671B 4.66 4.49 3.11 4.09 54.00 58.00 42.00 54.00 Qwen2.5-72B 4.50 4.37 3.04 3.97 46.00 44.00 32.00 44.00 MedGemma-27B 4.56 4.28 2.82 3.89 73.00 75.00 56.00 74.00 DiagGym 4.71 4.70 4.05 4.49 96.00 94.00 92.00 95.00 Table 3 | Data Statistics of DiagBench.
+- This performance establishes a massive margin over baselines: it improves examination recommendation by over 40% compared to the strongest medical LLM (MedGemma) and exceeds general-purpose models like DeepSeek-v3 by nearly 48%.
+- This significantly outperforms both the strongest open-source baseline (Llama3.3-70B) and proprietary SOTA models (GPT-4o).
+
+=== ARCHITECTURE (39 sentences, first 12) ===
+- These rubrics specify critical interactive diagnostic steps and rules, each assigned a weighted score, providing a rigorous standard for measuring the validity of the agent’s interactive decision-making process.
+- This order-of-magnitude acceleration, achieved without compromising generative quality, is critical for the rapid interactions required in diagnostic agent reinforcement learning.
+- These rubrics delineate critical diagnostic interaction logic and necessary examinations within the diagnostic process.
+- Detailed rubrics can capture the temporal logic (which examinations should be recommended first) and critical rule-out steps essential to rigorous clinical reasoning (which examinations must be done).
+- This suggests that without a well-aligned foundation, multi-agent coordination alone cannot overcome the complexity of interactive diagnostic reasoning and may even exacerbate hallucination-driven errors.
+- Comparison of turn lengths reveals that these multi-agent systems suffer from premature closure, averaging fewer than 2.5 turns and terminating inquiry before gathering sufficient information.
+- This results in low recall and stagnation in diagnostic accuracy, further validating that “expert discussion” prompts cannot substitute for a well-aligned underlying policy.
+- This indicates that inference-time discussion alone is insufficient to ensure procedural quality without fundamental policy alignment.
+- DiagAgent-14B establishes a decisive lead with an aggregate weighted score of 50.27%, creating a substantial gap of over 10% compared to both the strongest proprietary (Claude-4-sonnet) and open-source (Qwen3-235B) baselines.
+- b compares the aggregate weighted proportion of satisfied rubrics(%) across different LLMs in different model sizes on the MIMIC-IV dataset.
+- The agent exhibits high coherence and dynamic strategy adjustment: it orders a CBC and, upon receiving a result showing an elevated but non-critical neutrophil count, appropriately requests a wound culture to identify the causative organism.
+- While the agent’s diagnostic reasoning is highly |15 effective—it correctly orders hCG and subsequent pelvic ultrasound based on the patient’s unstable presentation, rapidly confirming the diagnosis—the evaluation reveals critical omissions in immediate emergency care.
+
+=== ABLATION (10 sentences, first 12) ===
+- Then, we carry out ablation studies to |4 investigate the effectiveness of our approach design.
+- Models are grouped into three categories: basic LLMs, agentic systems, and our DiagAgent variants.
+- DiagAgent variants deliver substantial gains across all metrics.
+- c benchmarks our DiagAgent variants against 11 leading LLMs and 2 agentic systems on the MIMIC-IV dataset.
+- For instance, when the CBC is requested, it provides results consistent with an acute |14 Table 4 | Results of ablation study.
+- 5.4 Baselines Here, we introduce the baseline LLMs involved in our experiments: • Qwen2.5 [44] and Qwen3 [45] are series of high-performance open-source language models developed by the Qwen team, available in variants ranging from 0.5 to 72 billion parameters.
+- • MedGemma [50] is a recent medical LLM developed by Google as a variant of the Gemma3 collection.
+- Count 0.12 0.33 0.35 0.25 0.15 A.3 Ablation on Training Compute (FLOPs) To investigate whether the performance limitations of Supervised Fine-tuning (SFT) baselines stem from insufficient training steps or computational budget, we conducted an ablation study focusing on training duration.
+- Epoch Epoch Supplementary Figure 1 | Ablation study on the impact of training epochs (FLOPs) for Supervised Fine-tuning (SFT).
+- For textual-type examinations, only radiology examinations with more than 100 occurrences were considered, yielding five types: “LIVER OR GALLBLADDER US (SINGLE ORGAN)”, “CT HEAD W/O CONTRAST”, “CT HEAD W/O CONTRAST Q111 CT HEAD”, “CHEST (PA AND LAT)”, and “CHEST (PORTABLE AP)”.
+
+=== COST (20 sentences, first 12) ===
+- It is inherently an interactive long-term decision-making process under uncertainty: clinicians must synthesize partial information, decide which examination to recommend, or whether to commit to a diagnosis, that balance informativeness, timeliness, cost, and safety.
+- Due to cost constraints, the physician evaluation utilized a random sample of 100 instances.
+- In sharp contrast, DiagGym operates on a single A100 GPU with sub-second latency (≈0.5s).
+- Furthermore, DiagAgent reduces both the average dialogue turns and token length, proving that the transition from static imitation (SFT) to dynamic feedback learning (RL) fosters more efficient and decisive diagnostic reasoning.
+- To ensure the SFT baseline was not limited by insufficient compute, we analyzed the impact of training duration in Supplementary Section A.3.
+- However, given the high cost of evaluation — due to the use of various commercial models – we adopted a disease-wise sampling strategy.
+- The loss function, a standard token-wise auto-regressive objective inspired by GPT-series models [40], minimizes the negative log-likelihood of the ground-truth examination result êt tokens: Lrecon = − T X X t=1 log Φenv (êit | at+1 , Et , B), (9) i where êit denotes the i-th token of the examination result et and Et denotes the former examination records in the examination set.
+- The learning rate was 4 × 10−5 , and the maximum input length was 8,192 tokens.
+- The model is optimized with an autoregressive text generation loss computed only over tokens labeled as assistant response in the dialogues: X Lcold = − log Φdiag (yi | y≤i−1 ), (10) yi ∈assitant where yi is a token, y≤i−1 is the preceding context, and the loss is restricted to assistant response tokens.
+- All models share the same hyperparameters: a maximum sequence length of 8192 tokens, a learning rate of 1 × 10−5 , and training on eight NVIDIA A100 GPUs.
+- We set the training batch size to 512, the maximum response length to 8192 tokens, the learning rate to 1 × 10−6 , and the rollout number to 5.
+- We exclude closed-source API-based LLMs due to their high latency and cost, which make them impractical for scalable RL training.
+
+=== SAMPLE_SIZE (15 sentences, first 12) ===
+- Furthermore, to enable fine-grained qualitative evaluation, we engaged senior physicians to author 3.3K weighted evaluation rubrics for a subset of 399 cases.
+- Due to cost constraints, the physician evaluation utilized a random sample of 100 instances.
+- For example, for the 750 cases sourced from MIMIC-IV, this expanding into 4,485 turns for evaluation, consisting 3,735 intermediate turns for examination recommendation and 750 final turns for diagnosis.
+- DiagGym Data Construction MIMIC-IV discharge note MIMIC-IV labevents MIMIC-IV microbiologyevents MIMIC-IV radiology N = 331,794 N = 118,171,368 N = 3,228,714 N = 66,542,177 Mapping examinations to each admission (Select examinations conducted 24 hours before admissio

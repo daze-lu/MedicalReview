@@ -1,0 +1,226 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedChain: Bridging the Gap Between LLM Agents
+and Clinical Practice with Interactive Sequence
+
+Jie Liu1 , Wenxuan Wang2 , Zizhan Ma3 , Guolin Huang4 , SU Yihang3 ,
+Kao-Jung Chang5,6 , Wenting Chen1 , Haoliang Li1 , Linlin Shen4 , Michael Lyu3
+
+arXiv:2412.01605v2 [cs.CL] 10 Oct 2025
+
+1
+
+The City University of Hong Kong 2 Renmin University of China
+3
+The Chinese University of Hong Kong 4 Shenzhen University
+5
+National Yang Ming Chiao Tung University 6 Taipei Veterans General Hospital
+Project: https://github.com/ljwztc/MedChain
+
+Abstract
+Clinical decision making (CDM) is a complex, dynamic process crucial to healthcare delivery, yet it remains a significant challenge for artificial intelligence systems.
+While Large Language Model (LLM)-based agents have been tested on general
+medical knowledge using licensing exams and knowledge question-answering
+tasks, their performance in the CDM in real-world scenarios is limited due to the
+lack of comprehensive benchmark that mirror actual medical practice. To address
+this gap, we present MedChain, a dataset of 12,163 clinical cases that covers
+five key stages of clinical workflow. MedChain distinguishes itself from existing
+benchmarks with three key features of real-world clinical practice: personalization,
+interactivity, and sequentiality. Further, to tackle real-world CDM challenges, we
+also propose MedChain-Agent, an AI system that integrates a feedback mechanism
+and a MedCase-RAG module to learn from previous cases and adapt its responses.
+MedChain-Agent demonstrates remarkable adaptability in gathering information
+dynamically and handling sequential clinical tasks, significantly outperforming existing approaches. The relevant dataset and code will be released upon acceptance
+of this paper.
+
+1
+
+Introduction
+
+At the intersection of artificial intelligence and healthcare lies one of medicine’s most complex
+challenges: Clinical Decision Making (CDM). In healthcare delivery, CDM demands not only the
+integration of diverse data sources and continuous assessment of evolving clinical scenarios, but also
+evidence-based judgments for diagnosis and treatment [46]. While crucial for optimal patient care,
+this intricate process imposes significant cognitive demands on healthcare professionals, making it an
+ideal candidate for AI assistance [42].
+Recent advances in Large Language Model (LLM)-based agents [34, 49, 15, 44, 16, 71] have emerged
+as an effective solution for complex decision-making tasks, from software development [38] to office
+automation [57]. In the medical domain, these LLMs have demonstrated impressive performance on
+medical licensing exams [45, 36] and knowledge-based assessments [13, 10, 30]. While LLMs have
+consistently scored well above passing thresholds in these benchmark [45], it is crucial to recognize
+that these assessments fall short of capturing the complexity of real-world CDM, where errors can
+cascade through multiple decision stages, as illustrated in Figure 1. Based on our analysis, CDM
+exhibits three key characteristics.
+39th Conference on Neural Information Processing Systems (NeurIPS 2025) Track on Datasets and Benchmarks.
+
+2362 cases
+
+1392
+
+Model Name
+
+Initial
+
+Specialty
+Referral
+
+History
+Taking
+
+Examination
+
+Diagnosis
+
+Treatment
+
+Claude-3.5
+
+2362
+
+1342
+
+880
+
+765
+
+483
+
+332
+
+GPT-4o-mini
+
+2362
+
+1287
+
+843
+
+719
+
+446
+
+253
+
+InternVL2
+
+2362
+
+1109
+
+747
+
+635
+
+383
+
+235
+
+LLaVa
+
+2362
+
+765
+
+521
+
+427
+
+241
+
+122
+
+Qwen2
+
+2362
+
+1175
+
+780
+
+601
+
+382
+
+224
+
+MDAgent
+
+2362
+
+559
+
+359
+
+305
+
+171
+
+11
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Works | Evaluation of LLM in Medcine | Data Collection | Experiments | Experimental Setup | Framework | Methods | Method | Evaluation in Existing Diagnosis Datasets | Ablation Studies and Discussion | Conclusion | Limitations | dataset and address the specialty imbalance. | Abstract. | Dataset Standardization | evaluations and improves the reproducibility of the benchmark. | Evaluation Prompt | Evaluation | Related Work Discussion | result}" | Data summary：把当前病例的情况提取出12维信息，加⼊RAG—DataSet | 2. Limitations | results? | 7. Experiment statistical significance | 8. Experiments compute resources | limitations, etc.
+
+=== BENCHMARK (11 sentences, first 12) ===
+- Leading benchmarks such as MultiMedQA [45] integrate various medical QA datasets (e.g., MedQA [19], MedMCQA [36]), emphasizing performance on medical licensing examination materials.
+- Other benchmarks like PubMedQA [20] focus on research-oriented queries, while several Chinese medical benchmarks [55, 2] evaluate models through multiple-choice questions from medical licensing exams.
+- Implementation of agent frameworks based on InternVL2, evaluated on multiple medical benchmarks including MedQA [19], PubMedQA [20], PathVQA [17], and MedBullets [3].
+- 5.3 Evaluation in Existing Diagnosis Datasets Moreover, we evaluate MedChain-Agent on several well-established medical QA datasets, including MedQA [19], PubMedQA [20], PathVQA [17], and MedBullets [3].
+- Medbench: A large-scale chinese benchmark for evaluating medical large language models.
+- How does chatgpt perform on the united states medical licensing examination (usmle)?
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medbench: A comprehensive, standardized, and reliable benchmarking system for evaluating chinese medical large language models.
+- Climedbench: A large-scale chinese benchmark for evaluating medical large language models in clinical scenarios.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- Cmb: A comprehensive medical benchmark in chinese.
+
+=== BASELINE (11 sentences, first 12) ===
+- Our study evaluates both single-agent and multi-agent systems.
+- In the single-agent evaluation, we compare with zero-shot manner, few-shot manner, CoT [58], Self-consistency [56] and RAG [23].
+- For instance, within the single-agent frameworks, GPT-4o-mini and InternVL2 achieve average scores of 0.4156 and 0.3859, respectively.
+- As shown in Table 2, our framework demonstrates strong performance compared to both single-agent baselines and multi-agent alternatives.
+- Even with HuaTuoGPT, which has relatively lower baseline performance, our framework still achieves a 3.33% improvement.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning, 2024.
+- Self-consistency improves chain of thought reasoning in language models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- For Task 1, we will divide the tasks of identifying primary and secondary departments into two subtasks based on the Chain of Thought (CoT) approach: first identifying the primary department, followed by identifying the secondary department.
+- 基因治疗 - 主诉：{zhusu} - 既往史：{jiwangshi} - 现病史：{xianbingshi} - 查体结果：{chati} - 就诊科室：{keshi} - 诊断结果：{jieguo} 仅回复⼀个或多个治疗项⽬的名称，不要包含其他任何解释，并确保回答在上述⼗⼀项之中。 Figure 29: The prompt of task 1 to 5 for other baseline.
+- • The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines.
+
+=== ARCHITECTURE (51 sentences, first 12) ===
+- Secondly, unlike real clinical scenarios where decisions build upon previous steps, existing benchmarks present clinical tasks as independent problems [40], missing the critical interdependencies in the diagnostic process.
+- MedChain: To address these critical gaps, we introduce MedChain, a novel benchmark designed to evaluate LLM-based agents in real-world clinical scenarios.
+- To overcome these limitations, we propose MedChain-Agent, a multi-agent collaborative framework that enables LLMs with feedback mechanism and MedCase-RAG to dynamically gather information and handle sequential clinical tasks.
+- • We propose a multi-agent framework based on the characteristics of CDM, called MedChainAgent.
+- While these benchmarks effectively assess general medical knowledge, they fail to capture three critical aspects of real-world clinical decision-making (see Appendix Table 6), i.e., personalization in patient care, the interactive nature of clinical consultations, and the sequential dependency of medical decisions, where each step builds upon previous findings.
+- Sequential decision-making is critical in medical practice, as each patient experiences a continuous journey from initial triage through treatment to recovery.
+- Recent research has explored different approaches: Agent Hospital [25] provides medical scenario simulation, while several frameworks [66, 47, 22] focus on specific medical stages with multi-agent architectures.
+- AI Hospital [11] explores interactive clinical scenarios, but it falls short in handling multi-modal medical imaging and lacks a comprehensive benchmark for evaluating multi-agent performance.
+- We obtained formal permission from the website administrators to use the data for scientific research purposes.
+- 5 4 MedChain-Agent Framework 4.1 Multi-agent System with Feedback The MedChain-Agent framework introduces a multi-agent system that simulates the complex, interconnected nature of medical decision-making.
+- They engage in collaborative discussions that mirror real-world medical consultations.
+- Summarizing Agent: Acts as a central coordinator, consolidating insights from general agents into coherent decisions.
+
+=== ABLATION (11 sentences, first 12) ===
+- This suggests that open-source 7 Table 3: Ablation Study for Key Components for MedChain-Agent.
+- 5.4 Ablation Studies and Discussion (1) Ablation Study for Key components in MedChain-Agent: To assess our framework’s components, we conduct ablation studies as shown in Table 3.
+- (2) Ablation Study for Three Key Characteristics in MedChain: To validate the effectiveness of personalization, interactivity, and sequentiality within our benchmark, we conduct an ablation study as shown in Table 5.
+- ’w/o Person’ means all detailed patient profiles are omitted from the input, resulting in a lack of personalized information that makes correct diagnosis more challenging for the model.
+- ’w/o Seq’ means we use the ground truth from the previous stage as input to the next stage, rather than using the model’s previous output, which simplifies the benchmark.
+- ’w/o Inter’ means we directly provide all patient examination results as input without requiring the agent to autonomously inquire about the patient’s condition, also simplifying the benchmark.
+- Removing patient-specific information (w/o Person.) consistently degrades performance across all models in diagnosis tasks (with drops ranging from 2.51% to 10.31%), demonstrating that personalized information is crucial for accurate clinical decision-making.
+- 8 Table 5: The ablation study for three key characteristics in MedChain.
+- Setting Setting Model Diagnosis Treatment Full MedAgent MDAgent gpt-4o-mini InternVL2 MedChain-Agent 0.4106 0.3959 0.4157 0.4378 0.4802 0.3673 0.3620 0.3930 0.4472 0.4613 MedAgent MDAgent gpt-4o-mini InternVL2 MedChain-Agent 0.3075 ↓ 0.3283 ↓ 0.3906 ↓ 0.3702 ↓ 0.4159 ↓ 0.3754 ↑ 0.3109 ↓ 0.3406 ↓ 0.2527 ↓ 0.4310 ↓ a) w/o Person.
+- Similarly, the improved performance observed after removing interactive information gathering (w/o Inter.) confirms the effectiveness of interactivity in our benchmark design.
+- or both ablation and comparative experiments, we split our dataset into training and test sets in a 7:3 ratio.
+
+=== COST (6 sentences, first 12) ===
+- In proceedings of Medical Image Computing and Computer Assisted Intervention – MICCAI 2025, volume LNCS 15964.
+- We employ direct quantitative matching without tokenizing this feature, using a Text Embedding model for quantification.
+- Experiments compute resources Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+- • The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+- • The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute.
+- • The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn’t make it into the paper).
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- Our evaluation process examined a random sample of 6,000 cases (49.3% of the dataset).
+- expands the scale and diversity of medical cases, comprising 12,163 cases across 19 specialties and 156 subspecialties, including 7,338 medical images.
+- This represents a substantial advancement over AI Hospital’s dataset of 506 cases with limited specialty coverage, enabling more comprehensive evaluation of LLMs’ medical capabilities across diverse clinical scenarios.

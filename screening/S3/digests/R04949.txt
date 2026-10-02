@@ -1,0 +1,146 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2509.26062v1 [cs.CL] 30 Sep 2025
+
+DyFlow: Dynamic Workflow Framework for Agentic
+Reasoning
+
+Yanbo Wang1 , Zixiang Xu1 , Yue Huang2 , Xiangqi Wang2 , Zirui Song1
+Lang Gao1 , Chenxi Wang1 , Xiangru Tang3 , Yue Zhao4 , Arman Cohan3
+Xiangliang Zhang2 , Xiuying Chen1,†
+1
+Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)
+2
+University of Notre Dame, 3 Yale University, 4 University of Southern California
+Email: wyf23187@gmail.com † Corresponding author
+
+Abstract
+Agent systems based on large language models (LLMs) have shown great potential
+in complex reasoning tasks, but building efficient and generalizable workflows
+remains a major challenge. Most existing approaches rely on manually designed
+processes, which limits their adaptability across different tasks. While a few
+methods attempt automated workflow generation, they are often tied to specific
+datasets or query types and make limited use of intermediate feedback, reducing
+system robustness and reasoning depth. Moreover, their operations are typically
+predefined and inflexible. To address these limitations, we propose DyFlow, a
+dynamic workflow generation framework that adaptively constructs and adjusts
+reasoning procedures based on task requirements and real-time intermediate feedback, thereby enhancing cross-task generalization. DyFlow consists of two core
+components: a designer and an executor. The designer decomposes complex
+problems into a sequence of sub-goals defined by high-level objectives and dynamically plans the next steps based on intermediate outputs and feedback. These
+plans are then carried out by the executor, which executes each operation using
+dynamic operators with context-aware parameterization, enabling flexible and
+semantically grounded reasoning. We systematically evaluate DyFlow across
+diverse domains, including social reasoning, biomedical tasks, mathematical problem solving, and code generation. Results demonstrate that DyFlow significantly
+outperforms existing baselines, achieving substantial Pass@k improvements and
+exhibiting robust generalization across diverse domains. The code is publicly
+available at https://github.com/wyf23187/DyFlow.
+
+1
+
+Introduction
+
+Large language models (LLMs) have demonstrated remarkable abilities in language understanding,
+generation, and complex reasoning tasks [1, 2, 3]. They support many applications, from dialogue
+systems and content generation to autonomous agents and multi-step decision-making [4, 5, 6, 7].
+Recently, there has been a growing trend of deploying LLMs as agents, where multiple LLMs
+collaborate to tackle complex tasks. Debate-based systems enable agents to critique each other’s
+solutions [8], and team-based agents distribute tasks across specialized roles [9, 10].
+However, most existing multi-agent frameworks use static, pre-defined workflows, as illustrated
+in Figure 1. Each agent’s role and task sequence is fixed beforehand, proceeding rigidly without
+intermediate feedback. For instance, CAMEL [10] assigns agents pre-defined roles via system
+prompts, MetaGPT [9] enforces collaboration based on standard operating procedures, and AutoGen
+[5] and OpenAgents [11] orchestrate agents through static communication graphs or APIs. When
+39th Conference on Neural Information Processing Systems (NeurIPS 2025).
+
+Static
+Workflow
+
+Dataset-specific
+Workflow
+
+Question-specific
+Workflow
+
+Execution-adaptive
+Workflow
+Feedback
+
+Dataset1
+Dataset2
+
+Question1
+
+Question2
+
+• Subgoal
+• OP sequence
+• OP configuration
+
+P
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Dataset-specific | Related Work | Methodology: DyFlow Framework | Experiments | ablation studies, and qualitative behaviors through case analyses. | Experimental Setup | Method | Ablation Study | Conclusion | Experiment Details | Dataset Statistics | Dataset | Limitations | Result: Code fails at runtime due to incorrect parsing. | Result: Code passes all tests and produces correct output.
+
+=== BENCHMARK (12 sentences, first 12) ===
+- We consider 5 diverse reasoning domains, each represented by a benchmark dataset: (1) Logical Reasoning using the LiveBench dataset [26], (2) Math Reasoning using the MATH benchmark [27], (3) Medical Reasoning with PubMedQA [4], (4) Code Reasoning via HumanEval [28], and (5) Social Reasoning using the SocialMaze [29] benchmark.
+- DyFlow is trained only on MATH, PubMedQA, and LiveBench.
+- Method SocialMaze PubMedQA MATH LiveBench HumanEval Avg.
+- Notably, while trained only on MATH, PubMedQA, and LiveBench, DyFlow generalizes robustly to the held-out HumanEval and SocialMaze benchmarks.
+- For each setting, we select three domains from SocialMaze, PubMedQA, MATH, LiveBench, and HumanEval for training, and evaluate performance on the two excluded domains.
+- For example, when training on MATH, PubMedQA, and LiveBench, we test on SocialMaze and HumanEval.
+- Variant w/o KTO w/o SFT w/o Dynamic Operator w/o Dynamic Planning DyFlow (Full) 4.3 SocialMaze PubMedQA MATH LiveBench HumanEval Avg.
+- Pubmedqa: A dataset for biomedical research question answering.
+- 250 MATH LiveBench PubMedQA SocialReasoning HumanEval Count 200 150 100 50 0 REVIEW GENERATE TERMINATE ORGANIZE DECOMPOSE REFINE GENERATE GENERATE ENSEMBLE DEFAULT SOLUTION ANSWER SOLUTION PROBLEM ANSWER PLAN CODE REFINE CODE Figure 6: Operator usage frequency across reasoning domains.
+- D.2 Domain Dataset Social Reasoning Medical Reasoning Math Reasoning Logic Reasoning Code Reasoning SocialMaze PubMedQA MATH LiveBench HumanEval #Train #Test Metric 87 84 84 50 55 262 251 250 150 109 Accuracy Accuracy Accuracy Accuracy pass@1 Designer Training We use Phi-4 [30] as the designer policy πθ , trained on 2 Nvidia A6000 GPUs with LoRA-based parameter-efficient tuning [37].
+- First, supervised fine-tuning is performed on 1.5k design results from MATH, PubMedQA, and Livebench, using a cutoff length of 2048, batch size 1 with gradient accumulation steps of 4, learning rate 5 × 10−6 , cosine learning rate scheduler with warmup ratio 0.1, bf16 precision, and 3 training epochs.
+- DyFlow is trained only on MATH, PubMedQA, and LiveBench; Dyflow training cost is computed using only the MATH portion.
+
+=== BASELINE (32 sentences, first 12) ===
+- Results demonstrate that DyFlow significantly outperforms existing baselines, achieving substantial Pass@k improvements and exhibiting robust generalization across diverse domains.
+- Experimental results demonstrate that DyFlow significantly outperforms strong baselines.
+- In single-agent systems, Reflexion [19] performs retrospective self-evaluation across episodes, while Tree of Thoughts [20] enables trajectory-level revision via search.
+- HumanEval and SocialMaze are held out to assess zero-shot generalization to unseen reasoning domains.
+- The figures in ↑ / ↓ indicate the absolute change with respect to the Vanilla baseline.
+- We compare DyFlow with a comprehensive set of baselines across two categories: (1) Prompting-based methods, including Vanilla prompting, CoT [32], Self-Consistency (SC) [33], LLM-Debate [8], and Self-Refine [34].
+- 4.1.1 Performance Comparison Overall Performance Table 1 reports the performance of DyFlow and all baselines across five reasoning domains.
+- In particular, DyFlow achieves 17.18 on SocialMaze, a challenging multi-turn benchmark that requires high-level reasoning, substantially outperforming all baselines in this zero-shot setting.
+- As shown in Figure 3, DyFlow consistently outperforms CoT across all k values from 1 to 5, with increasingly wider margins at higher k.
+- CoT DyFlow 0.69 0.64 0.59 0.54 1 2 3 k 4 5 Figure 3: Average pass@k comparisons beNotably, DyFlow reaches a near-perfect Pass@5 of tween DyFlow and CoT across 5 benchmarks.
+- We include MaAS as the strongest existing baseline.
+- Cross-Executor Generalization To further evaluate Table 3: DyFlow’s generalization capability across executor mod- Each test domain is excluded during els, we compare its performance with CoT prompting training.
+
+=== ARCHITECTURE (20 sentences, first 12) ===
+- Recently, there has been a growing trend of deploying LLMs as agents, where multiple LLMs collaborate to tackle complex tasks.
+- Debate-based systems enable agents to critique each other’s solutions [8], and team-based agents distribute tasks across specialized roles [9, 10].
+- However, most existing multi-agent frameworks use static, pre-defined workflows, as illustrated in Figure 1.
+- For instance, CAMEL [10] assigns agents pre-defined roles via system prompts, MetaGPT [9] enforces collaboration based on standard operating procedures, and AutoGen [5] and OpenAgents [11] orchestrate agents through static communication graphs or APIs.
+- DyFlow is built on a hierarchical designer-executor architecture and operates in a sequenced manner: Given a task, the high-level designer initializes the process by planning the first subgoal and its corresponding operator execution graph based on the task requirements.
+- For example, MetaGPT [9] follows standard operating procedures (SOPs) encoded into prompt templates to coordinate collaborative coding, while AutoGen [5] orchestrates multi-agent dialogues through rigid communication graphs.
+- In multi-agent frameworks, AutoGen [5] supports retrying failed actions within fixed communication rounds.
+- We compare DyFlow with a comprehensive set of baselines across two categories: (1) Prompting-based methods, including Vanilla prompting, CoT [32], Self-Consistency (SC) [33], LLM-Debate [8], and Self-Refine [34].
+- The baseline generates a fixed reasoning path based on Finalize Answer Critical Flaw: Missing Branch Answer: 16 initial inputs and executes it without revisiting intermediIgnores the case cos B = -0.8, leading to an incomplete solution.
+- Autogen: Enabling next-gen llm applications via multi-agent conversation.
+- Improving factuality and reasoning in language models through multiagent debate.
+- Metagpt: Meta programming for multi-agent collaborative framework.
+
+=== ABLATION (7 sentences, first 12) ===
+- 2 • We demonstrate DyFlow’s robustness across diverse domains, models, and tasks through systematic experiments covering generalization, efficiency, and ablation.
+- Our goals are to assess its performance advantage over existing agent planning frameworks, its generalization capabilities to unseen datasets and executor models, the contribution of each component through ablation studies, and qualitative behaviors through case analyses.
+- All DyFlow variants in this setting use MR, QR, LR 6.11 17.18 the same DyPlanner.
+- Table 4: Ablation study on DyFlow using DyPlanner as the designer and Phi-4 as the executor.
+- The full system outperforms all ablated variants across five reasoning tasks.
+- Variant w/o KTO w/o SFT w/o Dynamic Operator w/o Dynamic Planning DyFlow (Full) 4.3 SocialMaze PubMedQA MATH LiveBench HumanEval Avg.
+- 13.36 15.65 12.21 11.45 17.18 68.53 69.32 68.92 68.53 72.91 72.40 73.20 72.80 72.80 76.40 43.33 45.33 40.67 40.00 48.67 89.63 91.46 90.24 89.63 92.07 57.45 59.00 56.97 56.48 61.45 Ablation Study To assess the contribution of DyFlow’s core components, we conduct ablation experiments targeting both the designer training process and the execution-time mechanisms, as summarized in Table 4.
+
+=== COST (22 sentences, first 12) ===
+- Here, Lsingle pref is computed based on whether each subgraph G is labeled as preferred or discarded, with β controlling the alignment strength between πθ and πref .
+- At inference time, both the designer and the executor are run with temperature 0.01 to ensure stable and deterministic behaviors.
+- Detailed cost of different designers is in Figure 9.
+- As shown in Table 9, DyPlanner offers a more cost-efficient and scalable alternative without sacrificing performance.
+- For instance, Phi-4 with DyFlow achieves performance close to GPT-4.1-mini with CoT, while incurring only half the cost.
+- 4.4 Case Study Question: Given , where , and compute the positive difference between two possible values of Ground Truth: 16 Decompose Plan Generate Review Refine Organize CoT Step 1: Identify Angle Recognize that sin B = 0.6, implying cos B = ±0.8 Step 2: Choose Branch Proceed only with cosB = 0.8, assuming one angle.
+- Step 3: Compute , Terminate DyFlow Simplify the problem Generate Plan Compute + Check Major Issues Fix Gaps Accept We conduct a qualitative comparison between DyFlow Only compute BC1, obtaining a result of 6.
+- At step t, DyFlow observes st , computes the summary zt = fsummary (st ), and samples a subgraph Gt ∼ πDyFlow ( · | zt ) .
+- D.3 Inference and Evaluation At inference time, both the designer and executor are run with temperature 0.01 to ensure deterministic outputs.
+- D.4 Cost Analysis We report the cost of DyFlow in both training and inference, and compare it with baseline systems using proprietary or open-weight models.
+- As shown in Table 9, DyPlanner achieves the lowest inference cost across all domains while maintaining comparable or superior performance to larger proprietary designers such as GPT-4.1 and Claude-3.7.
+- This confirms the effectiveness of our training pipeline, which distills high-quality planning behavior into a lightweight designer with minimal runtime cost.

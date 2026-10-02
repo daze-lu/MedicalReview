@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint
+
+FATHOM -D EEP R ESEARCH : U NLOCKING L ONG
+H ORIZON I NFORMATION R ETRIEVAL AND S YNTHESIS
+FOR SLM S
+Kunal Singh*†
+Fractal AI Research
+kunal.singh@fractal.ai
+
+arXiv:2509.24107v1 [cs.AI] 28 Sep 2025
+
+Shreyas Singh*
+Fractal AI Research
+shreyas.singh@fractal.ai
+Pradeep Moturi*
+Fractal AI Research
+pradeep.moturi@fractal.ai
+
+A BSTRACT
+Tool-integrated reasoning has emerged as a key focus for enabling agentic applications. Among these, DeepResearch Agents have gained significant attention
+for their strong performance on complex, open-ended information-seeking tasks.
+We introduce Fathom-DeepResearch, an agentic system composed of two specialized models. The first is Fathom-Search-4B, a DeepSearch model trained
+from Qwen3-4B and optimized for evidence-based investigation through live web
+search and targeted webpage querying. Its training combines three advances: (i)
+DUETQA, a ~5K-sample dataset generated via multi-agent self-play that enforces
+strict web-search dependence and heterogeneous source grounding; (ii) RAPO, a
+zero-overhead extension of GRPO that stabilizes multi-turn Reinforcement Learning with Verifiable Rewards through curriculum pruning, reward-aware advantage
+scaling, and per-prompt replay buffers; and (iii) a steerable step-level reward
+that classifies each tool call by cognitive behavior and marginal utility, enabling
+explicit control over search trajectory breadth, depth, and horizon. These improvements enable reliable extension of tool-calling beyond 20 calls when warranted.
+The second is Fathom-Synthesizer-4B, trained from Qwen3-4B, which converts
+multi-turn DeepSearch traces into structured, citation-dense DeepResearch Reports
+for comprehensive synthesis. Evaluated on DeepSearch benchmarks (SimpleQA,
+FRAMES, WebWalker, Seal0, MuSiQue) and DeepResearch-Bench, the system
+achieves state-of-the-art performance in the open-weights category while demonstrating strong generalization to diverse reasoning tasks including HLE, AIME-25,
+GPQA-Diamond, and MedQA.
+https://github.com/FractalAIResearchLabs/Fathom-DeepResearch
+
+1
+
+I NTRODUCTION
+
+Recent advancements in reasoning capabilities of Large Language Models (LLMs) have enabled a
+significant performance advancement across a diverse set of tasks, such as mathematical reasoning,
+code generation (Jain et al., 2024; DeepSeek-AI et al., 2025; Singh et al., 2025b;a). We are not only
+witnessing expert level performance on academic benchmarks, but are perceiving a paradigm shift
+towards agentic intelligence. Owing to tool-integrated reasoning, these models can now autonomously
+observe, reason and interact with complex and dynamic environments. Contemporary state-of-theart tool-augmented AI systems like DeepResearch (OpenAI, 2025b), have exhibited super-human
+performance in highly sophisticated long-horizon, deep-information retrieval and synthesis tasks (Du
+et al., 2025). These agents transcend the limitations of static parametric knowledge by implementing
+* Equal contribution.
+†
+
+Project lead.
+
+1
+
+Preprint
+
+Figure 1: Comparison of Fathom-Search-4B on prominent DeepSearch benchmarks (WebWalker,
+SimpleQA). Our model consistently outperforms strong open-source & closed source baselines.
+
+dynamic reasoning frameworks that autonomously partition multifaceted queries, coordinate multiple
+tool interactions, and integrate heterogeneous information sources into unified, evidence-supported
+conclusions.
+However, a substantial performance gap remains between proprietary implementations (Open
+
+=== SECTION HEADINGS ===
+conclusions.
+
+=== BENCHMARK (3 sentences, first 12) ===
+- Evaluated on DeepSearch benchmarks (SimpleQA, FRAMES, WebWalker, Seal0, MuSiQue) and DeepResearch-Bench, the system achieves state-of-the-art performance in the open-weights category while demonstrating strong generalization to diverse reasoning tasks including HLE, AIME-25, GPQA-Diamond, and MedQA.
+- 7 Preprint Table 1: Accuracy(%) of Fathom-Search-4B on DeepSearch benchmarks SimpleQA, FRAMES, WebWalker, Seal0, Musique and general reasoning benchmarks HLE, AIME-25, GPQA-D, MedQA.
+- General reasoning (4): HLE (Phan et al., 2025), AIME-25 (AIME, 2025), GPQA-Diamond (Rein et al., 2024), MedQA (Jin et al., 2021).
+
+=== BASELINE (13 sentences, first 12) ===
+- Our model consistently outperforms strong open-source & closed source baselines.
+- This degradation stems from reward hacking: the agent collapses into repetitive, identical tool calls because the vanilla RLVR objective provides no incentive for efficiency or diversity in tool use.
+- We generate questions using two frontier web search enabled LRMs, M1 (O3) and M2 (O4-mini) (OpenAI, 2025a), acting as proxy web-crawling agents that produce QA pairs and as independent verifiers to that ensure question solvability; a third model, M3 (GPT-4o), is a non-search model used for controlled paraphrasing/obfuscation of questions and as a baseline verifier without search.
+- We retain a candidate pair (q, a) only if two independent search-enabled LRMs M1 and M2 produce the same correct answer while a strong non-search baseline M3 fails.
+- 2.5 S TEERABLE S TEP -L EVEL R EWARD D ESIGN FOR S EARCH T OOLS We design our novel Steerable Step-Level Reward that alleviates the reward-hacking challenge faced by RLVR training in the multi-turn, tool-interaction setting using vanilla reward (Eq.
+- Starting from the vanilla RLVR objective in (Eq.
+- 4 BASELINES , B ENCHMARKS & M ETRICS Baselines.
+- Tokens 87.8 88.1 55.2 57.2 33.8 39.0 14.4 19.8 9,000 5,000 Table 4: Ablation on using our steerable step-level reward compared to the vanilla trajectory-level RLVR reward for Stage-2 training.
+- By directly shaping the utility of each intermediate step, it encourages controlled growth in response length without inflating reasoning traces with redundant tool call spam, thereby yielding both efficiency and stability in multi-step reasoning, outperforming the vanilla RLVR reward function on all DeepSearch tasks as shown in Table.
+- 8, RAPO with vanilla rewards during Stage-2 training saturates before 6,000 tokens and yields only marginal accuracy gains (Table 4) as question difficulty increases, when the steerable step-level reward is absent.
+- Vanilla Reward) & (ii) tem that addresses critical gaps in open-source deep bottom.
+- Sfr-deepresearch: Towards effective reinforcement learning for autonomously reasoning single agents.
+
+=== ARCHITECTURE (6 sentences, first 12) ===
+- However, a substantial performance gap remains between proprietary implementations (OpenAI, 2025b; Team, 2025a;c) and open-source (Team, 2025b; AI, 2025) alternatives, making the development of robust DeepResearch architectures a critical challenge.
+- They rely on handcrafted heuristics, graph expansion, or multi-stage LLM orchestration, limiting scalability, topical diversity, and adaptability to new domains.
+- The inherently exploratory nature of these problems necessitates sophisticated information synthesis capabilities, a critical gap that existing approaches fail to address.
+- We release a 5K sample dataset created through our novel multi-agent self-play pipleline, which has verifiable question-answer pairs, impossible to answer without live web search, for DeepSearch model training.
+- Using these aggregates we define our Steerable Step-Level Reward as:   (i) 0.1 ∗ Riformat + max (1 − ρ), 0.5 , if apred = agt , ri =   0.1 ∗ Rformat + c1 ∗ min 1, ∆S + c2 ∗ min 1, ∆Q , if a(i) ̸= agt .
+- Vanilla Reward) & (ii) tem that addresses critical gaps in open-source deep bottom.
+
+=== ABLATION (3 sentences, first 12) ===
+- (3) Limited training data characterized by high and hard-to-reduce intrinsic information uncertainty: Training datasets such as TriviaQA (Joshi et al., 2017), and multi-hop variants like 2WIKI(Ho et al., 2020), and HotpotQA (Yang et al., 2018) represent problems where solutions can often be found through minimal set queries or even from a model’s parametric knowledge alone.
+- 10 Preprint Table 3: Ablation on using RAPO as the policy optimization algorithm for Stage-1 training compared to GRPO.
+- Tokens 87.8 88.1 55.2 57.2 33.8 39.0 14.4 19.8 9,000 5,000 Table 4: Ablation on using our steerable step-level reward compared to the vanilla trajectory-level RLVR reward for Stage-2 training.
+
+=== COST (14 sentences, first 12) ===
+- However, GRPO struggles to scale to multiturn tool-augmented environments, because external tool interaction responses induce distribution shift in the policy model from its set token generation patterns, this leads to decoding instability and malformed generations.
+- We optimize the policy model with a token-level clipped loss defined as follows: LGRPO = Ti G h i  1 X 1 X πθ (oi,t | x, Ht−1 ) min ri,t Âi,t , clip ri,t , 1 − ϵ, 1 + ϵ Âi,t , ri,t = G i=1 Ti t=1 πθold (oi,t | x, Ht−1 ) (2) For a group of G sampled rollouts with scalar rewards {ri }, group-relative advantages defined as: v u G G X u X ri − µR 1 1 Âi,t = , µR = G rj , σR = t G (rj − µR )2 .
+- we inroduce RAPO a lightweight, zero additional rollout cost extension of GRPO designed to stabilize multi-turn, tool-augmented training by mitigating Bad group σR =0 pathologies while also preserving sample efficiency.
+- Second, to counter the dilution of gradients when only a few groups in a batch are informative, we rescale token-level advantages of Good groups inversely with their batch frequency (Eq.
+- 6) This adjustment preserves effective gradient magnitude without requiring costly re-sampling as in DAPO (Yu et al., 2025), ensuring that updates remain stable even when informative groups are sparse.
+- (iii) The per-claim verification budget Bv controls verification depth: higher Bv permits multiple creditable cross-checks per claim, promoting verification.
+- Each rollout is capped at 32 tool-interaction steps, with each step limited to 8,192 output tokens.
+- We use the Qwen3-4B model (Yang et al., 2025) as the base, which supports a maximum context length of 40,960 tokens; we utilize the full window during training.
+- We use bf16, FlashAttention-2, a 65,536-token context, gradient accumulation of 8, cosine LR with peak 5.0 × 10−5 , Adam (β1 =0.9, β2 =0.95), and sequence parallel size 4.Context extension.
+- Our DeepSearch traces exhaust Qwen3-4B’s native 40,960-token context window, so we extend the effective context during SFT using YaRN RoPE scaling: rope_scaling:{type=yarn, factor=2.0}.
+- This increases the usable positional range to 65,536 tokens, allowing the synthesizer to ingest the full investigation trace and generate high-quality synthesis while preserving section alignment and citation locality.
+- Tokens 87.8 88.1 55.2 57.2 33.8 39.0 14.4 19.8 9,000 5,000 Table 4: Ablation on using our steerable step-level reward compared to the vanilla trajectory-level RLVR reward for Stage-2 training.
+
+=== SAMPLE_SIZE (3 sentences, first 12) ===
+- In the Seeded Question setting, we maintain a seed bank of 100 questions; given a seed q0 , the generator rewrites it into a new question q by integrating one or more sampled facts while preserving the multi-hop scaffold of q0 .
+- This combined pool is adversarially filtered against the Stage-1 checkpoint, yielding 5,077 instances.
+- Rewritten across sampled themes, this yields 2,500 questions for training.

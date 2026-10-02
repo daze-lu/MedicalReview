@@ -1,0 +1,132 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Unifying Temporal and Structural Credit Assignment in LLM-Based
+Multi-Agent Prompt Optimization
+
+Wenwu Li1
+
+arXiv:2605.30227v1 [cs.MA] 28 May 2026
+
+1
+
+Yuran Song1
+
+Mingze Zhao2
+
+Wenhao Li* 1
+
+Tongji University, Shanghai, China, {wenwu,2250753,bjin,whli}@tongji.edu.cn
+2
+The University of Hong Kong, Hong Kong, China, zhaomingze@connect.hku.hk
+
+Abstract
+While Multi-Agent Systems (MAS) empower
+Large Language Models to tackle complex reasoning tasks through collaborative interaction, optimizing their dynamics remains a formidable challenge due to the discrete, non-differentiable nature
+of the computation graph and the sparsity of global
+supervisory signals. Existing black-box optimizers struggle to attribute trajectory-level failure to
+specific local components, resulting in inefficient,
+high-variance exploration. We argue that tractable
+MAS optimization needs structural inductive biases to disentangle error signals. We propose temporal and structural credit assignment, which
+decomposes the objective along two axes: (i) temporal credit, using state-space bottlenecks to identify critical rounds, and (ii) structural credit, using
+stationary role policies to isolate agent contributions. Leveraging these decomposed signals, we
+introduce a discrete, verbalized block coordinate
+descent algorithm for iterative refinement. Rather
+than indiscriminate global updates, it alternates
+between optimizing role prompts and aggregation
+protocols, using LLM-generated “proxy gradients”
+to target only the identified weak links. Across
+diverse reasoning benchmarks, our approach substantially reduces query complexity while improving performance, providing a principled and interpretable path toward self-improving MAS.
+
+1
+
+Bo Jin1
+
+INTRODUCTION
+
+Large Language Models (LLMs) have evolved from static
+text generators into dynamic reasoning engines, achieving
+remarkable success in mathematical reasoning, code generation, and complex planning [Brown et al., 2020, Wei et al.,
+* Corresponding author.
+
+2022]. To transcend the limitations of single-model inference, recent research has shifted toward MAS, where specialized agents collaborate via iterative critique-and-revision
+cycles [Zhuge et al., 2024, Zhang et al., 2025a]. By distributing tasks across diverse roles (e.g., proposer, debater,
+synthesizer), MAS frameworks can theoretically solve problems that are intractable for a single monolithic model [Li
+et al., 2024a].
+However, optimizing the interaction dynamics of MAS
+presents a formidable challenge. From an optimization perspective, an LLM-based MAS operates as a discrete, nondifferentiable computation graph. Unlike neural network
+training where backpropagation precisely attributes error to
+specific weights, MAS optimization suffers from the Credit
+Assignment Problem (CAP) in its most severe form: the
+supervisory signal is typically sparse (a single scalar score
+at the terminal state) and global (applying to the entire trajectory) [Sutton and Barto, 2018, Foerster et al., 2018]. Existing approaches often treat the entire system as a black
+box [Deng et al., 2022, Fernando et al., 2023, Guo et al.,
+2023], applying derivative-free optimization or heuristic
+aggregation [Nagpal et al., 2025, Ai et al., 2025].
+While effective for simple chains, these methods struggle
+in complex multi-round collaborations because they ignore
+the internal causal structure of the reasoning process. Optimizing a system with N agents over R rounds essentially
+involves searching in a space of O(N
+
+=== SECTION HEADINGS ===
+Abstract | INTRODUCTION | RELATED WORKS | METHODOLOGY | EXPERIMENTS | datasets and models compared with unoptimized prompts | Frameworks and Baselines. We evaluate our approach | datasets (e.g., MedMCQA), whereas temporal optimization | method yields more incorrect→correct repairs and fewer | framework to more dynamic coordination regimes such as | method for nondifferentiable minimization. Journal of | EVALUATION AND PROMPT OPTIMISATION PROMPTS
+
+=== BENCHMARK (13 sentences, first 12) ===
+- We report results on AQuA [Ling et al., 2017], MedMCQA [Pal et al., 2022], GPQA [Rein et al., 2024], and MMLU [Hendrycks et al., 2021b,a].
+- For instance, on MedMCQA with LLaMA3-8B, our approach improves accuracy by 7.0% relative to the baseline, while on GPQA with Qwen2.5-7B the gain is 2.1%.
+- Even on datasets with higher initial accuracy, such as AQuA and MMLU, we observe consistent improvements.
+- The ablations show complementary effects: role-only (structural) updates yield larger gains on role-sensitive datasets such as MedMCQA, while aggregator-only (temporal) updates are more beneficial on consolidation-heavy tasks such as GPQA.
+- Combining both consistently gives the best accuracy across MedMCQA and MMLU, outperforming either component alone.
+- Figure 3 visualizes the LLaMA3-8B Debate results on MedMCQA and MMLU, highlighting the consistent gains from credit-guided prompt optimization.
+- Structural optimization contributes more on role-sensitive datasets (e.g., MedMCQA), whereas temporal optimization is most effective on datasets where aggregator consolidation is critical (e.g., GPQA).
+- Figure 3: LLaMA3-8B Debate results on MedMCQA and MMLU: the combined temporal+structural credit-guided optimization yields the strongest gains, with structural-only and temporal-only providing smaller improvements over the baseline.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- """ C EXTENDED ANALYSIS OF THE DYLAN BASELINE ON MMLU (EXAMPLE) To aid reproducibility and provide deeper insight into system behavior, we analyzed the evaluation log file 8080_dylan_mmlu_2026-02-19_21-20-23.txt.
+- D EXTENDED ANALYSIS OF OPTIMIZED DYLAN ON MMLU (EXAMPLE) In addition to the baseline analysis, we examined the log file from the optimized DyLAN system (8080_dylan_mmlu_2026-02-19_21-20-44.txt).
+- The log comprises 500 multiple-choice questions from the MMLU dataset.
+
+=== BASELINE (25 sentences, first 12) ===
+- To transcend the limitations of single-model inference, recent research has shifted toward MAS, where specialized agents collaborate via iterative critique-and-revision cycles [Zhuge et al., 2024, Zhang et al., 2025a].
+- This mimics Block Coordinate Descent in the discrete prompt space, ensuring stability and convergence compared to joint optimization baselines.
+- The following section specifies datasets, protocols, and baselines, and then quantifies how the credit signals translate into measurable gains and interpretability across benchmarks.
+- Accordingly, we emphasize no test-set exposure, rather than zero-shot performance, on the reported test set.
+- 5.2 MAIN RESULTS AND ANALYSIS Based on the analyses in this section, the experiments aim to answer four research questions: RQ1: Does credit-guided prompt optimization consistently improve accuracy across datasets and models compared with unoptimized prompts and a black-box baseline?
+- We use Qwen2.57B-Instruct, LLaMA3-8B-Instruct, and Gemma-7B-Instruct for the main experiments, and decoding settings are kept identical across baselines and our method.
+- RQ1: EFFECTIVENESS Table 1 summarizes the performance of our credit-guided prompt optimization compared to two baselines: the unmodified prompts and a black-box optimization baseline.
+- For instance, on MedMCQA with LLaMA3-8B, our approach improves accuracy by 7.0% relative to the baseline, while on GPQA with Qwen2.5-7B the gain is 2.1%.
+- We compare against: (i) the unmodified baseline prompts, (ii) a black-box prompt optimization baseline using DSPy MIPRO (multi-stage instruction and demonstration optimization) [Opsahl-Ong et al., 2024] that performs agent-wise non-informed prompt search, and (iii) our credit-aware optimization.
+- Credit-guided prompt optimization delivers broad, reliable accuracy gains across datasets and model families, outperforming both the unoptimized prompts and the black-box baseline, which supports its generalizability and robustness.
+- The main number is the mean accuracy, and the right-side annotation reports the delta relative to the corresponding MAS baseline: “-” marks the baseline, ↑ denotes an increase, and ↓ denotes a decrease.
+- Both components independently improve accuracy relative to the baseline.
+
+=== ARCHITECTURE (97 sentences, first 12) ===
+- We propose temporal and structural credit assignment, which decomposes the objective along two axes: (i) temporal credit, using state-space bottlenecks to identify critical rounds, and (ii) structural credit, using stationary role policies to isolate agent contributions.
+- Rather than indiscriminate global updates, it alternates between optimizing role prompts and aggregation protocols, using LLM-generated “proxy gradients” to target only the identified weak links.
+- To transcend the limitations of single-model inference, recent research has shifted toward MAS, where specialized agents collaborate via iterative critique-and-revision cycles [Zhuge et al., 2024, Zhang et al., 2025a].
+- By distributing tasks across diverse roles (e.g., proposer, debater, synthesizer), MAS frameworks can theoretically solve problems that are intractable for a single monolithic model [Li et al., 2024a].
+- Existing approaches often treat the entire system as a black box [Deng et al., 2022, Fernando et al., 2023, Guo et al., 2023], applying derivative-free optimization or heuristic aggregation [Nagpal et al., 2025, Ai et al., 2025].
+- While effective for simple chains, these methods struggle in complex multi-round collaborations because they ignore the internal causal structure of the reasoning process.
+- First, state-space bottleneck via aggregation.
+- We introduce an explicit Aggregation Module at each round to summarize Preprint.
+- CONCRETE EXAMPLE ILLUSTRATION Section 3-Spatiotemporal Credit Assignment Section 1-Multi-Agent Iterative Reasoning Task Input Agent A (Planner) Round 1 Section 2-Aggregation Module (Core Mechanism) Agent B (Solver) Agent C (Critic) Round 2 Round R Aggregation Module Inputs: Agent messages from the current round B.
+- Spatial Credit Assignment (Across Agents) Temporal Weights Inputs: Aggregated system states S1, S2, ..., SR Inputs: Agent outputs across rounds Spatial Weights Attribute outcome changes to agent-specific contributions.
+- Prompt A Measure marginal impact of each aggregation update on the final outcome.
+- Agent B Identify limiting or effective agent roles Identify critical reasoning rounds and suppress low-value states Spatiotemporal Credit-Guided Prompt Optimization Framework Low Prompt C EXAMPLE REASONING ROUNDS 0.89 Initial destinations...
+
+=== ABLATION (2 sentences, first 12) ===
+- 5.4 RQ2: ABLATIONS To understand the source of improvements, we perform ablation experiments.
+- The ablations show complementary effects: role-only (structural) updates yield larger gains on role-sensitive datasets such as MedMCQA, while aggregator-only (temporal) updates are more beneficial on consolidation-heavy tasks such as GPQA.
+
+=== COST (11 sentences, first 12) ===
+- Prioritize destination logic and flow over initial cost (Agent A).
+- From the completed trajectory, we compute temporal credit across rounds (identifying critical rounds) and structural/spatial credit across agents (identifying effective or limiting roles).
+- descent, we utilize LLM-based critics to compute “proxy gradients”—decomposed credit scores that guide targeted textual updates only to the bottleneck components.
+- MAS-GPT [Chen et al., 2024] illustrates generative offline learning, trading development-time cost for inference-time efficiency and cross-domain transfer.
+- (0) (0) Initialize: {ϕi }, {ψt }; k ← 0; while not converged do // Step 1: Structural block update (fix {ψt }) Compute {Cirole }N i=1 ; Select low-credit roles I (k) ⊆ {1, .
+- (k) ← ϕi for i ∈ / I (k) ; // Step 2: Temporal block update (fix {ϕi }) Compute {Cttime }R t=1 ; Select low-credit rounds T (k) ⊆ {1, .
+- Starting from (Φ k performs two alternating phases: We repeat Phases A–B until a fixed budget is exhausted or the held-out performance saturates.
+- We keep Ψ(k) fixed, roll out trajectories, compute {Cirole }, select a subset of low-credit roles (e.g., bottom-K or below a threshold), and update only their prompts using textual gradients (Eq.
+- We then keep Φrole,(k+1) fixed, roll out trajectories again (or reuse logged trajectories when applicable), compute {Cttime }, select low-credit rounds, and update only their aggregation prompts:  Ψ(k+1) ← AGG O PT Ψ(k) ; Φrole,(k+1) , {Cttime } .
+- Models generate free-form text, and we deterministically extract the predicted option using a fixed 5 parsing rule: the first occurrence of a standalone A/B/C/D token in the output.
+- Second, fixed-budget prompt edits are performed using only the optimization split; the test split is never accessed.
+
+=== SAMPLE_SIZE (1 sentences, first 12) ===
+- Out of 500 questions, the system answered 279 correctly (55.8% accuracy).

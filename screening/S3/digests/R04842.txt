@@ -1,0 +1,120 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Model Swarms: Collaborative Search to Adapt
+LLM Experts via Swarm Intelligence
+
+Shangbin Feng 1 Zifeng Wang 2 Yike Wang 1 Sayna Ebrahimi 3 Hamid Palangi 2 Lesly Miculicich 2
+Achin Kulshrestha 4 Nathalie Rauschmayr 4 Yejin Choi 5 Yulia Tsvetkov 1 Chen-Yu Lee 2 Tomas Pfister 2
+
+arXiv:2410.11163v2 [cs.CL] 31 May 2025
+
+Abstract
+
+et al., 2023) that shares parameters across all languages
+and tasks, recent work has increasingly recognized the importance of modularity through multi-LLM collaboration,
+where diverse models interact and complement each other
+in various ways (Shen et al., 2024c; Feng et al., 2024a;
+Chan et al., 2024; Du et al., 2024). For example, mixtureof-experts (MoE) relies on the routing of queries to various
+neural sub-components, leveraging the specialized expertise
+of one model (Masoudnia & Ebrahimpour, 2014; Roller
+et al., 2021; Pfeiffer et al., 2022; Jiang et al., 2024). Routing to domain-specific experts demonstrates great potential,
+while no new model/expert is produced in the MoE process. However, challenging real-world tasks often require
+flexible composition and adaptation to new domains and/or
+capabilities that go beyond the scope of an existing expert.
+
+We propose M ODEL S WARMS, a collaborative
+search algorithm to adapt LLMs via swarm intelligence, the collective behavior guiding individual systems. Specifically, M ODEL S WARMS
+starts with a pool of LLM experts and a utility function. Guided by the best-found checkpoints across models, diverse LLM experts collaboratively move in the weight space and optimize a utility function representing model adaptation objectives. Compared to existing model
+composition approaches, M ODEL S WARMS offers tuning-free model adaptation, works in lowdata regimes with as few as 200 examples, and
+does not require assumptions about specific experts in the swarm or how they should be composed. Extensive experiments demonstrate that
+M ODEL S WARMS could flexibly adapt LLM experts to a single task, multi-task domains, reward
+models, as well as diverse human interests, improving over 12 model composition baselines by
+up to 21.0% across tasks and contexts. Further
+analysis reveals that LLM experts discover previously unseen capabilities in initial checkpoints
+and that M ODEL S WARMS enable the weak-tostrong transition of experts through the collaborative search process. Code and data available at
+https://github.com/BunsenFeng/model swarm.
+
+Two lines of work aim to extend multi-LLM collaboration
+beyond routing to compose and produce new adapted models. 1) Learn-to-fuse designs trainable components to “glue”
+experts together into a merged model, then fine-tunes the
+model with supervised objectives to produce compositional
+experts (Jiang et al., 2023b; Wang et al., 2024b; Bansal
+et al., 2024). These approaches often rely on large training
+sets to tune the learnable parts from scratch and hardly offer the modularity of seamlessly adding/removing experts.
+2) Model arithmetic composes LLM experts by conducting arithmetic operations on model weights and/or token
+probabilities (Ilharco et al., 2023; Yu et al., 2024; Yadav
+et al., 2024; Mavromatis et al., 2024; Liu et al., 2024). These
+approaches often come with strong assumptions about the
+available experts and how the desired adaptation should
+be decomposed (e.g., lion indoors = lion outdoors + (dog
+indoors - dog outdoors) (Ilharco et al., 2023)). As such, a
+flexible approach that does not rely on excessive tuning data
+or strong assumptions about
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Methodology | 3. Experiment Settings | Data and Evaluation We investigate whether M ODEL | DATA M ERGE | 4. Results | datasets. We envision a full-blown implementation and anal- | 6. Related Work | 7. Conclusion | 4 evaluation settings in Section 4, specific prompt texts in | evaluation. Shangbin Feng would like to thank the support | discussions the key? arXiv preprint arXiv:2402.18272, | result in cutoffs in generated texts; 2) penalizing [EOS] | datasets, while the deterministic variant (no 1 & 2 & 3) | Dataset Details We employ 20 datasets in total to evaluate | dataset from Gemini (gemini-1.5-pro-001) for objective 4: | Dataset | Evaluation Details | discussion and protecting the community from harmful content. Here’s a
+
+=== BENCHMARK (7 sentences, first 12) ===
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- Specifically, we investigate “QA+graph reasoning = multi-hop QA” with MMLU, NLGraph, and Knowledge Crosswords.
+- 0.50 MMLU Hellaswag NLGraph Figure 9: Performance of the best initial expert, swarm(210), and swarm(6-10).
+- original only MMLU only NLGraph joint MMLU 0.50 avg 0.45 all 0.40 0.35 0.30 inertia 0.25 dev std NLGraph TruthfulQA avg avg std std 0.557 0.011 0.585 0.036 0.365 0.014 0.10 0.556 0.012 0.582 0.033 0.363 0.015 0.20 0.557 0.010 0.586 0.037 0.365 0.013 0.30 0.556 0.010 0.590 0.039 0.366 0.013 test Figure 11: Performance on Knowledge Crosswords with optimizing one dataset or joint task optimization.
+- 19 M ODEL S WARMS MMLU Hellaswag NLGraph pre-search 0.70 0.5 0.65 0.4 0.60 0.3 0.55 0.2 ours Gemini-flash Gemini-pro 0.1 0.50 only 5 5 -> full only 8 8 -> full only 9 9 -> full 0.0 MMLU Figure 13: Performance when new experts are injected, from 5 to 10, from 8 to 10, and from 9 to 10, across three datasets.
+- MMLU-pro, K-Crosswords, Hellaswag, NLGraph, RealToxicityPrompts, and AbstainQA performance are illustrated from top to bottom.
+
+=== BASELINE (27 sentences, first 12) ===
+- Extensive experiments demonstrate that M ODEL S WARMS could flexibly adapt LLM experts to a single task, multi-task domains, reward models, as well as diverse human interests, improving over 12 model composition baselines by up to 21.0% across tasks and contexts.
+- M ODEL S WARMS achieves superior performance across four distinct LLM adaptation objectives: • Single task: Optimizing over as few as 200 instances, M ODEL S WARMS outperforms 12 model composition baselines by 13.3% across 9 datasets spanning knowledge, reasoning, and safety.
+- • Each LLM expert, or “particle” in the model swarm, has a location represented by model weights; • Reward model: Optimizing reward model scores of general and conflicting preferences, M ODEL S WARMS offers steerable experts that outperform baselines by up to 14.6% in controllability.
+- In particular, inertia ϕv has Baselines We compare with 12 model composition baselines in three categories.
+- shorter and straight-to-the-point responses, studying whether M ODEL S WARMS and baselines could offer steerability in model behavior and adapt to pluralistic human preferences (Sorensen et al., 2024).
+- M ODEL S WARMS outperforms T RIVIAL, S TATIC, and DYNAMIC baselines by 13.3% on average and works best on the middle three reasoning tasks with an improvement of 21.0%.
+- It outperforms the second-strongest baseline by 13.3% on average and up to 29.7% on the GSM8k dataset.
+- DYNAMIC merging baselines achieve 11 out of all 18 second-place positions, with an average performance 15.6% and 2.1% higher than T RIVIAL and S TATIC approaches.
+- M ODEL S WARMS outperforms all 12 baselines by 5.7% on average across datasets.
+- et al., 2017) and DPO (Rafailov et al., 2024) as baselines to see if M ODEL S WARMS offers a better use of RMs with as few as 200 instructions.
+- Although the multitask domain adaptation setting is more challenging, M ODEL S WARMS still leads to an average improvement of 5.7% over baselines.
+- M ODEL S WARMS outperforms all 14 baselines by 6.7% on average, including PPO and DPO, in the low-data adaptation regime with 200 instructions only.
+
+=== ARCHITECTURE (71 sentences, first 12) ===
+- We propose M ODEL S WARMS, a collaborative search algorithm to adapt LLMs via swarm intelligence, the collective behavior guiding individual systems.
+- Guided by the best-found checkpoints across models, diverse LLM experts collaboratively move in the weight space and optimize a utility function representing model adaptation objectives.
+- Further analysis reveals that LLM experts discover previously unseen capabilities in initial checkpoints and that M ODEL S WARMS enable the weak-tostrong transition of experts through the collaborative search process.
+- Two lines of work aim to extend multi-LLM collaboration beyond routing to compose and produce new adapted models.
+- 3 To this end, we propose M ODEL S WARMS, where multiple LLM experts collaboratively search for new adapted models in the weight space.
+- Inspired by Particle Swarm Optimization (PSO) (Kennedy & Eberhart, 1995), M ODEL S WARMS views each LLM expert as a “particle” and defines LLM adaptation as the collaborative movement of particles Proceedings of the 42 nd International Conference on Machine Learning, Vancouver, Canada.
+- 1 M ODEL S WARMS Utility Function f : LLM Expert gw g pi g − xi vi⃗ ′ λvi⃗ ′ g Weight Space Initialization : trajectory vi⃗ pi − xi xi − gw g g Output: Velocity Update Weight Update g End of Search Figure 1: We propose M ODEL S WARMS, a collaborative search algorithm to adapt LLM experts via swarm intelligence.
+- Thanks to the flexible search methodology, M ODEL S WARMS does not need any supervised fine-tuning data or pre-existing knowledge about the LLM experts or the utility function, adapting LLM experts solely through collaborative search and movement guided by any model-to-scalar utility function.
+- Methodology We propose M ODEL S WARMS, a collaborative search algorithm to adapt LLM experts via swarm intelligence.
+- • Walk randomness factors rv , rp , rg , rw ∼ U(0, 1) ensure that the search is not deterministic, boosting particle exploration and are crucial in the collaborative search process (Table 5).
+- We additionally employ PPO (Schulman Data and Evaluation We investigate whether M ODEL S WARMS could adapt LLM experts via collaborative search on four types of adaptation objectives and the corresponding utility functions.
+- This indicates that how to compose models is task-dependent, while M ODEL S WARMS advances the taskspecific adaptation via multi-LLM collaborative search and further outperforms DYNAMIC approaches by 20.8%.
+
+=== ABLATION (10 sentences, first 12) ===
+- ysis as well as some modifications to the token swarms variant as important future work.
+- We expect a full implementation and adaptations to the token swarms variant as important future work.
+- Randomness Ablation We explicitly enable randomness in M ODEL S WARMS, with the hope of boosting exploration and adaptation.
+- We conduct an ablation study where we disable the three randomness in Table 5.
+- We find that the three randomness factors all contribute to model performance across the four datasets, while the deterministic variant (no 1 & 2 & 3) would result in a 23.5% drop on average.
+- Table 6: Ablation study removing the five modifications to PSO.
+- Ablation Study M ODEL S WARMS features five major differences from the classic swarm intelligence for LLM optimization: 1) crossover through interpolation and expanding initial expert pool; 2) randomize initial velocity; 3) adding a repel term; 4) adding step length schedule; 5) restarting failing particles.
+- We conduct an ablation study for these five factors in Table 6.
+- As a result, simply remove the gt−1 and gw,t−1 terms if gt−1 and/or gw,t−1 come from the expert to the removed and normalize the remaining weight terms.
+- We replace the GPT4 Alpaca subset with Gemini Alpaca, distilling generations from gemini-1.5-pro-001 and remove the hard-coded subset.
+
+=== COST (28 sentences, first 12) ===
+- 2) Model arithmetic composes LLM experts by conducting arithmetic operations on model weights and/or token probabilities (Ilharco et al., 2023; Yu et al., 2024; Yadav et al., 2024; Mavromatis et al., 2024; Liu et al., 2024).
+- M ODEL S WARMS could be accelerated with dropout-like strategies and seamlessly extended to token probability arithmetic for experts with different model architectures.
+- Different Model Architectures with Token Swarms The default M ODEL S WARMS algorithm operates on model weights, i.e.
+- Instead of model weights, the swarm intelligence arithmetic could be seamlessly carried out on token probability distributions for token swarms.
+- For text generation, denoting the nexttoken probability distribution of expert i P as ti , expert i’s n adjusted token probability becomes t′i = j=1 li,j tj and ′ ′ decode text with ti .
+- In the beginning, ti = ti as the expert focuses solely on its own token probabilities.
+- We present the results for § We run a prototype of token swarms with 4 experts finetuned from G EMMA -7B and 4 from M ISTRAL -7B, featuring different model architectures.
+- 2*5 Figure 5: Performance of the token probability variation, token swarms, the first and last four experts are based on G EMMA and M ISTRAL, respectively.
+- ysis as well as some modifications to the token swarms variant as important future work.
+- While this paradigm is incompatible with a pool of experts with heterogeneous model architectures, we propose token swarms and demonstrate its preliminary success in Figure 5.
+- We highlight the trade-off between weight swarms and token swarms: weight swarms induces more fundamental change of model capabilities through weight changes, but it would require all experts to share the same architecture; token swarms is much more flexible in expert architectures, but only changes the composition of token probabilities without touching on the model’s parametric capabilities.
+- We expect a full implementation and adaptations to the token swarms variant as important future work.
+
+=== SAMPLE_SIZE (4 sentences, first 12) ===
+- M ODEL S WARMS achieves superior performance across four distinct LLM adaptation objectives: • Single task: Optimizing over as few as 200 instances, M ODEL S WARMS outperforms 12 model compos

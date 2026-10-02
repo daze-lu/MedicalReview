@@ -1,0 +1,138 @@
+=== FIRST PAGES (title, authors, abstract) ===
+D EEP M ED: Building a Medical DeepResearch Agent via Multi-hop
+Med-Search Data and Turn-Controlled Agentic Training & Inference
+Zihan Wang♠, ♡ * Hao Wang♡ * Shi Feng♠† Xiaocui Yang♠ Daling Wang♠
+Yiqun Zhang♠ Jinghao Lin♡ Haihua Yang♡ Xiaozhong Ji♡
+♠
+Northeastern University, ♡ ByteDance
+{2310744@stu.neu.edu.cn, fengshi@cse.neu.edu.cn}
+
+Abstract
+
+arXiv:2601.18496v2 [cs.AI] 4 Feb 2026
+
+Medical reasoning models remain constrained
+by parametric knowledge and are thus susceptible to forgetting and hallucinations. DeepResearch (DR) models ground outputs in verifiable evidence from tools and perform strongly
+in general domains, but their direct transfer
+to medical field yields relatively limited gains.
+We attribute this to two gaps: task characteristic and tool-use scaling. Medical questions
+require evidence interpretation in a knowledgeintensive clinical context; while general DR
+models can retrieve information, they often
+lack clinical-context reasoning and thus “find
+it but fail to use it,” leaving performance limited by medical abilities. Moreover, in medical scenarios, blindly scaling tool-call can inject noisy context, derailing sensitive medical
+reasoning and prompting repetitive evidenceseeking along incorrect paths. Therefore, we
+propose D EEP M ED. For data, we deploy a
+multi-hop med-search QA synthesis method
+supporting the model to apply the DR paradigm
+in medical contexts. For training, we introduce
+a difficulty-aware turn-penalty to suppress excessive tool-call growth. For inference, we
+bring a monitor to help validate hypotheses
+within a controlled number of steps and avoid
+context rot. Overall, on seven medical benchmarks, D EEP M ED improves its base model by
+9.79% on average and outperforms larger medical reasoning and DR models.
+
+1
+
+Introduction
+
+In the medical field, reasoning models (Liu et al.,
+2025b; Zhang et al., 2025b; Huang et al., 2025)
+can achieve stronger diagnostic performance than
+conventional LLMs, while they remain constrained
+by the limits of parametric knowledge (Chen et al.,
+2024). It can induce hallucinations and spurious attributions, leading to diagnostic bias and potential
+* Equal contribution.
+†
+
+Corresponding author.
+
+Figure 1: General search tasks typically provide definitive answers online, but medical tasks are different;
+while online information can assist, the final answer
+relies on medical reasoning (up). D EEP M ED shows significant improvements over its base reasoning model on
+medical benchmarks, and outperforms larger medical
+reasoning model and general DR models (down).
+
+clinical risks (Feng et al., 2025; Thirunavukarasu
+et al., 2023). While the emerging DeepResearch
+(DR) paradigm in general domains tightly integrates web search with model reasoning, grounding generation in verifiable external evidence and
+thereby reducing hallucinations (Li et al., 2025b,c).
+DR has shown strong capability in complex problem solving and multi-step reasoning, particularly
+in open-domain question answering (QA) (Wei
+et al., 2025; Zhou et al., 2025). Nevertheless, directly transferring general-purpose DR models to
+medical settings remains highly challenging.
+We evaluated Tongyi-DeepResearch (Team et al.,
+2025b), a strong DR model trained with large-scale
+agentic training, on medical benchmarks and found
+
+that its gains in medical tasks are modest against its
+base reasoning model - Qwen3-30BA3B-Thinking
+as shown in Fig. 1, especially when contrasted
+with its substantial improvements on general search
+tasks. Two
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | setup (typically a single tool call) for four trials, | Experiments | Ablation Study | datasets: OE Monitor (OEM) trigger counts and the | Conclusion | Limitations | Evaluation Setup | Dataset | data from medical literature and clinical records. | Experiments Details | Evaluation Criteria
+
+=== BENCHMARK (22 sentences, first 12) ===
+- 4.2.1 Challenging Medical QA Filter Following prior work (Liu et al., 2025b; Huang et al., 2025), we curate a hard subset from the training split of existing datasets (e.g., MedQAUSMLE).
+- 48.4% 33.4% 20.4% 15.7% 16.6% PubMedQA Visited URLs 3.8% 1.6% MedXpert Medical Literature (29.2%) Clinical Reference (24.0%) Other (21.6%) Medical Education (13.4%) Public Health (7.1%) Community (4.7%) 80 59.2% Percentage 60 40 20 Figure 6: Distribution of website categories visited by DeepMed via the Visit tool.
+- 40.8% 41.8% 29.0% 15.7% 10.6% 1.7% MedMCQA 1.2% MedQA-USMLE Figure 5: Answer outcome breakdown: most correct predictions stem from tool use and self-correction, while errors caused by later tool use or reasoning are rare.
+- Category Medical Literature Clinical Reference Medical Education Public Health Medical Community Representative Root Domains pubmed.ncbi.nlm.nih.gov nejm.org uptodate.com mayoclinic.org amboss.com medbullets.com cdc.gov nih.gov researchgate.net forums.studentdoctor.net Table 3: Representative root domains for each category of visited web sources.
+- Medical Education sites account for 13.4% (e.g., AMBOSS, MedBullets), while Public Health (7.1%) and Medical Community platforms (4.7%) play supplementary roles.
+- HLE-MED 30 MedMCQA 160 89 MedQAUSMLE 11 89 MedXpert 0 96 25 75 20 40 60 80 100 Figure 8: LLM-based comparison of whether the evidence used by the base model or D EEP M ED for the final decision is more complete and reliable.
+- w/o OE CMExam 400 100 Numbers 11 MedMCQA 6 5.7 20 300 80 60 200 40 100 20 OE ACC.
+- 5.6 MMLUPro-Med 200 25 Numbers 18/149, respectively, further showing that harder questions are more likely to drive the model into an over-evidence state.
+- On HLE-Med (149 questions), the trigger counts are 32/149 and Evidence and Logical Completeness Analysis To more directly assess how D EEP M ED benefits from the DeepResearch paradigm—particularly in evidence seeking and hallucination reduction—we compare it with its base model on instances where both models answer correctly (MedXpert, MMLUPro, MedMCQA, and MedQA-USMLE).
+- PubMedQA: A dataset for biomedical research question answering.
+- Benchmarking large language models on cmexam–a comprehensive chinese medical exam dataset.
+- Medmcqa : A large-scale multisubject multi-choice dataset for medical domain question answering.
+
+=== BASELINE (9 sentences, first 12) ===
+- 2.2 Medical Reasoning Models LLMs are widely used in medicine (Liu et al., 2024; Wu et al., 2024; Qiu et al., 2024), and stronger chain-of-thought reasoning often brings substantial performance gains.
+- 3 Preliminaries DeepResearch Paradigm Standard “thinking” models implement slow thinking by first producing a chain of thought (CoT) (Jaech et al., 2024; Guo et al., 2025) wrapped in <think> tags to analyze the input problem x, and then output the final answer y.
+- The resulting trace can be written as T = ⟨x, (CoT), y⟩.
+- Specifically, M1 = 0 if token at falls within x or Toolres , and Mt = 1 for tokens within CoT and ToolCall .
+- As in ASFT, only the model-generated components (i.e., CoT and Toolcall ) participate in optimization in ARL.
+- 5 Experiments 5.1 Settings Baselines and Datasets.
+- We select a total of 13 models for our baselines spanning three groups: Awesome General Models, Medical reasoning models, and DeepResearch models.
+- Experiments show consistent gains over the base model on seven medical benchmarks and improvements over several larger or more data-trained baselines.
+- We compare DeepMed against three categories of strong baselines.
+
+=== ARCHITECTURE (6 sentences, first 12) ===
+- 4.1 ASFT with Multi-hop Med-Search QA Agentic SFT is a critical stage in training DeepResearch models.
+- We hope to collaborate with medical institutions in future work to incorporate more stable and authoritative information sources and to enable more realistic evaluations.
+- For web-based evidence retrieval, we only access publicly available content and report aggregated findings; we encourage compliance with website terms and applicable data policies.
+- This highlights the advantage of our web-based synthesis method, which aggregates evidence across multiple authoritative sources.
+- However, by iteratively refining its search queries to specifically investigate complications of posterior duodenal ulcers, the model retrieved critical evidence identifying the gastroduodenal artery as the structure most susceptible to erosion.
+- Case Discussion: The gastroduodenal artery is located just behind the posterior wall of the first part of the duodenum.
+
+=== ABLATION (5 sentences, first 12) ===
+- Following prior work (Lu et al., 2025; Yu et al., 2025b), we remove the KL-divergence regularization term.
+- So we have three variants: (i) a model using open-source general multi-hop data from Deepdive (Lu et al., 2025) for SFT; (ii) an RL model without turn-penalty; and (iii) removing the OE Monitor from the RL model.
+- w/o OE CMExam 400 100 Numbers 11 MedMCQA 6 5.7 20 300 80 60 200 40 100 20 OE ACC.
+- w/o OE Figure 7: An illustration of D EEP M ED-SFT/RL on four datasets: OE Monitor (OEM) trigger counts and the number of correct predictions with OEM versus correct predictions continued inference without OEM.
+- This protein is distinct from a less common variant found in roughly 20% of cases.
+
+=== COST (12 sentences, first 12) ===
+- For training, a multi-turn dialogue-style formulation is used: the loss on nonmodel-generated segments (i.e., Toolres ) is masked out, and the standard SFT objective is applied to all remaining tokens, as defined in Eq.
+- LSFT (θ) = − |T | X Mt · log πθ (at | a<t , x) , (2) t=1 a denotes the tokens of the trajectory and Mt ∈ {0, 1} is a binary mask.
+- Specifically, M1 = 0 if token at falls within x or Toolres , and Mt = 1 for tokens within CoT and ToolCall .
+- turn-budget check defined as T ≜ Ni ≤ N̄suc G Ni is the number of interaction rounds and N̄suc is the mean turn count over true rollouts in the group G.
+- The advantage Âi is computed by normalizing the rewards within the group average: A <think>...
+- This early-stopping fallback is preferable to letting the model continue iterating under an increasingly corrupted context—where redundant tool calls bloat the prompt, exacerbate context rot, and may end only when the turn budget is exhausted.
+- Medbrowsecomp: Benchmarking medical deep research and computer use.
+- Context rot: How increasing input tokens impacts llm performance.
+- During the walks, we store every visited entity description and every accessed webpage in a local cache, which helps reduce cost by avoiding redundant retrieval in subsequent visits.
+- The maximum sequence length is set to 40K tokens.
+- The maximum sequence length remains 40K tokens, the clipping range ϵ is set to 0.2, and the learning rate is set to 1 × 10−6 .
+- Subsequently, we segment the webpage content into chunks of 100k tokens.
+
+=== SAMPLE_SIZE (8 sentences, first 12) ===
+- On HLE-Med (149 questions), the trigger counts are 32/149 and Evidence and Logical Completeness Analysis To more directly assess how D EEP M ED benefits from the DeepResearch paradigm—particularly in evidence seeking and hallucination reduction—we compare it with its base model on instances where both models answer correctly (MedXpert, MMLUPro, MedMCQA, and MedQA-USMLE).
+- We evaluate the model on the Biology/Medicine text subset 1 with 149 questions.
+- In our experiments, we utilize the text subset that contains 2,450 questions.
+- We employ the biology and health subsets, totaling 1535 questions.
+- • PubMedQA (Jin et al., 2019) contains 500 questions to evaluate the model’s ability of answering clinical inquiries based on medical articles.
+- We intentionally encourage the inclusion of numerical attributes in the synthesis prompt, since numbers such as prevalence rates and medication dosages are common sources of hallucination compared to entity • MedMCQA (Pal et al., 2022) includes 4,183 questions designed to address real-world medical entrance exam questions.
+- We focus on the USMLE subset, comprising 1,273 questions.
+- https://huggingface.co/datasets/futurehouse/ hle-gold-bio-chem 1 • CMExam (Liu et al., 2023) consists of 6,811 questions sourced from the Chinese National Medical Licensing Examination.

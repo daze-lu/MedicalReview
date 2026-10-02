@@ -1,0 +1,133 @@
+=== FIRST PAGES (title, authors, abstract) ===
+X-MAS: Towards Building
+Multi-Agent Systems with Heterogeneous LLMs
+
+1
+
+arXiv:2505.16997v1 [cs.AI] 22 May 2025
+
+Qimin Wu
+1
+
+Rui Ye1,* Xiangrui Liu1,*
+Xianghe Pang1 Zhenfei Yin2,3 Lei Bai4
+
+Siheng Chen1,†
+
+Shanghai Jiao Tong University 2 University of Oxford 3 The University of Sydney
+4
+Shanghai AI Laboratory * Equal Contributions † Corresponding Author
+X-MAS: https://github.com/MASWorks/X-MAS
+
+Abstract
+LLM-based multi-agent systems (MAS) extend the capabilities of single LLMs by
+enabling cooperation among multiple specialized agents. However, most existing
+MAS frameworks rely on a single LLM to drive all agents, constraining the system’s intelligence to the limit of that model. This paper explores the paradigm of
+heterogeneous LLM-driven MAS (X-MAS), where agents are powered by diverse
+LLMs, elevating the system’s potential to the collective intelligence of diverse
+LLMs. We introduce X-MAS-Bench, a comprehensive testbed designed to evaluate the performance of various LLMs across different domains and MAS-related
+functions. As an extensive empirical study, we assess 27 LLMs across 5 domains
+(encompassing 21 test sets) and 5 functions, conducting over 1.7 million evaluations to identify optimal model selections for each domain-function combination.
+Building on these findings, we demonstrate that transitioning from homogeneous
+to heterogeneous LLM-driven MAS can significantly enhance system performance
+without requiring structural redesign. Specifically, in a chatbot-only MAS scenario,
+the heterogeneous configuration yields up to 8.4% performance improvement on
+the MATH dataset. In a mixed chatbot-reasoner scenario, the heterogeneous MAS
+could achieve a remarkable 47% performance boost on the AIME dataset. Our
+results underscore the transformative potential of heterogeneous LLMs in MAS,
+highlighting a promising avenue for advancing scalable, collaborative AI systems.
+
+1
+
+Introduction
+
+Large language models (LLMs) such as GPT [1], Gemini [2], Qwen [3], have been applied across various domains. However, despite their remarkable capabilities, LLMs often struggle with multifaceted,
+complex, and real-world problems due to inherent limitations such as hallucinations [4, 5].
+In response to these limitations, LLM-based multi-agent systems (MAS) have emerged as a promising
+solution [6, 7, 8]. MAS involves the collaboration of multiple agents, each specialized in specific
+functions, to address problems more effectively than a single model could. his paradigm has been
+successfully applied across various scenarios, including software development [7, 9], mathematics [10,
+11], and scientific discovery [12, 13]. For instance, ChatDev [7], MetaGPT [9], and EvoMAC [14]
+utilize multiple coding agents (e.g., coders and testers) to improve software programming, while AI
+co-scientist [8] employs a MAS to enhance biomedical and scientific research.
+Despite notable progress, most existing MAS frameworks rely on a single LLM to drive all agents [9,
+7, 11, 6, 14, 15, 16]. This manner inherently limits the system’s intelligence to that of the underlying
+model. For example, if a single LLM produces fundamental errors in certain facts, these mistakes are
+unlikely to be corrected through the collaboration of agents powered by the same model. Inspired
+Preprint. Under review.
+
+X-MAS-Bench: Evaluating LLMs for MAS
+QA
+Q
+
+A
+
+Five
+Functions Evaluation
+
+Q
+
+A
+
+Planning
+
+E
+
+Q
+
+A
+
+Five
+Domains Mathematics
+
+Coding
+
+Science
+
+A
+
+27
+LLMs
+
+X-MAS-Design: Heterogeneous MAS
+
+Aggregati
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | evaluation. Below we detail the designed assessment of each function. | Experiments in Evaluating LLMs across Functions and Domains | Evaluation | Experiments in Chatbot-only Scenarios | Experiments in Mixed Chatbot-Reasoner Scenarios | Ablation Study | Conclusions | Limitations | Experimental Setups | Experiments on X-MAS in Chatbot-Only Scenarios | Experiments setups of X-MAS-Design in Chatbot-Only Scenarios | Experiments on X-MAS in Mixed Chatbot-Reasoner Scenarios
+
+=== BENCHMARK (5 sentences, first 12) ===
+- We test MAS on a held-out test splits of MATH-500, MBPP, SciBench, PubMedQA, and FinanceBench, covering the examined 5 domains.
+- These methods are tested on AIME-2024 and held-out splits of MBPP, SciBench, PubMedQA and FinanceBench, covering the five examined domains.
+- MMLU-pro: A more robust and challenging multi-task language understanding benchmark.
+- Medmcqa: A large-scale multisubject multi-choice dataset for medical domain question answering.
+- Pubmedqa: A dataset for biomedical research question answering.
+
+=== BASELINE (3 sentences, first 12) ===
+- MAS involves the collaboration of multiple agents, each specialized in specific functions, to address problems more effectively than a single model could.
+- Individual LLMs exhibit substantial performance disparities when evaluated across different domains and functions, underscoring the limitations of relying on a single model in a homogeneous MAS.
+- These baselines also serve to demonstrate the variance among manually configured pipelines in the absence of systematic design guidance.
+
+=== ARCHITECTURE (61 sentences, first 12) ===
+- Our results underscore the transformative potential of heterogeneous LLMs in MAS, highlighting a promising avenue for advancing scalable, collaborative AI systems.
+- In response to these limitations, LLM-based multi-agent systems (MAS) have emerged as a promising solution [6, 7, 8].
+- MAS involves the collaboration of multiple agents, each specialized in specific functions, to address problems more effectively than a single model could.
+- For example, if a single LLM produces fundamental errors in certain facts, these mistakes are unlikely to be corrected through the collaboration of agents powered by the same model.
+- Specifically, we consider 5 representative functions of agents in MAS, including questionanswering [15, 9], revise [14, 23], aggregation [24, 25], planning [26, 10], and evaluation [16, 7]; as well as 5 common domains, including mathematics, coding, science, medicine, and finance—spanning 21 test sets.
+- For example, when assessing aggregation, each query is input into several pre-defined LLMs, whose outputs are concatenated to be aggregated by the examined LLM.
+- The aggregated responses of various LLMs are then evaluated and compared.
+- To validate our idea, we examine three existing MAS frameworks—LLMDebate [15], AgentVerse [16], and DyLAN [11]—as well as a prototype MAS designed by us, which incorporates all five functions in one system.
+- LLM-based multi-agent systems (MAS) leverage multiple LLM-based agents to collaborate for better task solving than single LLM [16, 9, 28, 6].
+- Focusing on general tasks, debate-based methods [15, 25] enable multiple experts in debating for better solutions; AgentVerse [16] and DyLAN [11] dynamically adjust the agent team for task solving; while MAS-GPT [6] trains an LLM for generating MAS.
+- MoA [32] and ReConcile [33] enable multiple LLMs for discussion, however, involving all candidate LLMs without considering their appropriateness.
+- Specifically, we consider 5 representative functions of agents in MAS—question-answering [15, 9], revise [14, 23], aggregation [24, 25], planning [26, 10], and evaluation [16, 7].
+
+=== ABLATION (1 sentences, first 12) ===
+- 4.4 Ablation Study Increasing the number of candidate models enhances the performance of X-MAS-Design.
+
+=== COST (5 sentences, first 12) ===
+- We set each model’s maximum token limit to its own capacity, 8192 tokens maxed, with a temperature of 0.5 by default.
+- Meanwhile, the top models are not always those with the largest sizes, indicating the potential of improving both performance and cost.
+- In the era where reasoning models prevail, our experiments point out a potential direction: further scaling compute with X-MAS that mixes chatbots and reasoners.
+- Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context.
+- Less is more: Using multiple LLMs for applications with lower costs.

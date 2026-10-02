@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+O NE A XIS , N O B RAKE : S ELF -K NOWLEDGE L IMITS
+THE F ILTERING OF H ARMFUL P EER C ONFORMITY IN
+LLM S
+
+arXiv:2609.18998v1 [cs.LG] 17 Jul 2026
+
+Yibo Hu
+Illinois Institute of Technology
+yhu89@illinoistech.edu
+
+A BSTRACT
+Multi-agent LLM systems are expected to be more reliable because agents can
+catch each other’s mistakes. But peer pressure cuts both ways: the same correction that fixes a wrong answer can overturn a right one. The tempting safeguard is
+a brake that keeps the beneficial revisions and blocks the harmful ones. We show
+this brake is hard to build, for a simple reason: a revision is harmful exactly when
+the original answer was right, so deciding whether to block it is the same as knowing whether the model was already correct. This turns the open-ended hunt for a
+brake into one measurable quantity, the model’s self-knowledge: any brake built
+from a deploy-time signal is a correctness probe in disguise, and self-knowledge
+is far from perfect (AUROC ≈ 0.64–0.89 across six model families). We call
+this ceiling the wall. Even white-box steering of the model’s own correctness direction does not breach it: it changes how often the model revises, but harmful
+and beneficial revisions move together. At population scale the wall becomes the
+cliff : when most agents start wrong, debate amplifies the shared mistake into a
+confident, wrong consensus. In our multiple-choice societies, more agents, more
+model diversity, and a stronger member do not fix it. What helps is adding information before the revision, not filtering after it. Local agreement is not global
+correctness.1
+
+1
+
+I NTRODUCTION
+
+Multi-agent LLM systems are increasingly deployed on the premise that conferring makes them
+more reliable: let several agents debate, review one another, or vote, and the group should catch
+mistakes a single model would miss. The premise has support (debate and self-consistency can raise
+accuracy (Du et al., 2023; Wang et al., 2023; Li et al., 2024)), and it now underwrites production
+pipelines for reasoning, code, and decision support.
+But the same exchange can backfire: it can pull a model off a right answer as easily as it fixes a
+wrong one. Picture a model that answers a question correctly, sees three peers disagree, and revises
+to match them: the “correction” has made it worse. Call a revision harmful when it abandons a
+correct answer and beneficial when it fixes a wrong one. A system that wanted the benefit without
+the harm would keep the beneficial revisions and block the harmful ones.
+A large literature documents that LLMs are swayed by users, peers, and majority pressure (Sharma
+et al., 2023; Perez et al., 2022; Cho et al., 2025), and that multi-agent debate can fail or even degrade
+accuracy (Wu et al., 2025; De Marzo et al., 2026). Most of it asks one of two things: whether
+models are influenced, and whether conferring improves aggregate accuracy. We ask the question a
+deployed system faces one step later: once revisions happen, can the system tell its harmful revisions
+from its beneficial ones and filter accordingly?
+The answer is unexpectedly simple, and it is a constraint rather than a method. On the set of revisions, a revision is harmful exactly when the original answer was correct. So asking “is this revision
+harmful?” is, term for term, asking “was I right to begin with?” Any filter that runs on signals
+1
+
+Code and data: https://github.com/yibo-hu-lab/wall-and-cliff
+
+1
+
+identical
+(Prop. 1)
+
+A model revises
+after seeing peers
+
+Filt
+
+=== SECTION HEADINGS ===
+Dataset
+
+=== BASELINE (14 sentences, first 12) ===
+- Local agreement is not global correctness.1 1 I NTRODUCTION Multi-agent LLM systems are increasingly deployed on the premise that conferring makes them more reliable: let several agents debate, review one another, or vote, and the group should catch mistakes a single model would miss.
+- The premise has support (debate and self-consistency can raise accuracy (Du et al., 2023; Wang et al., 2023; Li et al., 2024)), and it now underwrites production pipelines for reasoning, code, and decision support.
+- Sampling-based self-consistency uncertainty, a signal class outside the single-pass argument, reaches only AUROC ≈ 0.71 (Llama-3.1-8B) and does not improve as the sample count grows to 24 (Appendix B).
+- The same bending appears between agents, as herd behavior and inter-agent sycophancy (Cho et al., 2025; Yao et al., 2025), and at the single-agent level a wrong consensus flips correct answers more readily than a correct consensus repairs wrong ones (Qu et al., 2026).
+- Debate, self-consistency, and voting are widely reported to improve accuracy (Du et al., 2023; Wang et al., 2023; Li et al., 2024), though the gains are contested: a single well-prompted agent can match a discussion (Wang et al., 2024), and debate can entrench rather than correct an error (Wu et al., 2025).
+- Beyond single-agent safety: A taxonomy of risks in LLM-to-LLM interactions.
+- Self-consistency improves chain of thought reasoning in language models.
+- A rationale text classifier (additional baseline).
+- Model Dataset Qwen-1.5B Qwen-1.5B Qwen-3B Qwen-3B ARC TruthfulQA ARC TruthfulQA mean best single ensemble (CV) ∆ 0.72 0.73 0.80 0.85 0.67 0.79 0.67 0.76 −0.06 +0.06 −0.13 −0.09 0.78 0.72 −0.05 Sampling-based self-consistency (additional baseline).
+- Table 5: Sampling-based self-consistency does not clear the wall.
+- At strong positive α, Qwen-3B suppresses harmful flips by a larger factor than beneficial ones (harmful/beneficial fall to 0.76/0.87 of baseline at α=+2 and 0.35/0.69 at α=+4; baselines H(0)=0.96, B(0)=0.98), so ∆H − ∆B reaches −0.11 and −0.33 (Table 6).
+- 183 on ARC), which removes the near-ceiling beneficial baseline of the ARC split, TOST passes over α ∈ [−2, +1] (max 0.006), and for |α| ≤ 1 both datasets satisfy |∆H − ∆B| ≤ 0.014.
+
+=== ARCHITECTURE (36 sentences, first 12) ===
+- O NE A XIS , N O B RAKE : S ELF -K NOWLEDGE L IMITS THE F ILTERING OF H ARMFUL P EER C ONFORMITY IN LLM S arXiv:2609.18998v1 [cs.LG] 17 Jul 2026 Yibo Hu Illinois Institute of Technology yhu89@illinoistech.edu A BSTRACT Multi-agent LLM systems are expected to be more reliable because agents can catch each other’s mistakes.
+- At population scale the wall becomes the cliff : when most agents start wrong, debate amplifies the shared mistake into a confident, wrong consensus.
+- Local agreement is not global correctness.1 1 I NTRODUCTION Multi-agent LLM systems are increasingly deployed on the premise that conferring makes them more reliable: let several agents debate, review one another, or vote, and the group should catch mistakes a single model would miss.
+- The premise has support (debate and self-consistency can raise accuracy (Du et al., 2023; Wang et al., 2023; Li et al., 2024)), and it now underwrites production pipelines for reasoning, code, and decision support.
+- A large literature documents that LLMs are swayed by users, peers, and majority pressure (Sharma et al., 2023; Perez et al., 2022; Cho et al., 2025), and that multi-agent debate can fail or even degrade accuracy (Wu et al., 2025; De Marzo et al., 2026).
+- Most of it asks one of two things: whether models are influenced, and whether conferring improves aggregate accuracy.
+- Groups that begin mostly correct converge to the truth; groups that begin mostly wrong (the hard items) amplify the shared mistake into a confident, wrong consensus.
+- Multi-agent debate is a useful exploration mechanism (it surfaces candidates and covers ground a lone agent would not), but it is not a self-certifying safety mechanism: it cannot filter its own errors on the problems where filtering matters most.
+- In one line: post-hoc filtering of harmful peer revision is self-knowledge in disguise, and because self-knowledge is imperfect, multi-agent LLM systems can lock into confident, wrong consensus on hard items.
+- Groups that start mostly wrong lock into confident-wrong consensus, and in the regimes we test more agents, diversity, and a stronger member do not help.
+- Groups that start mostly correct converge to truth; groups that start mostly wrong (the hard items) amplify the shared mistake into a confident, wrong consensus (final-consensus accuracy ≈ 0.00–0.32 vs.
+- Chance the final consensus is correct vs.
+
+=== ABLATION (4 sentences, first 12) ===
+- A system that wanted the benefit without the harm would keep the beneficial revisions and block the harmful ones.
+- It is then shown a short summary of how a panel of peers answered (reported as “k chose (X)”, with or without the peers’ average confidence, and constructed to disagree with it) and answers again (round 2).
+- Results pool 3 seeds at n=300; the k∈{16, 256} feature-budget variants reproduce the in-range equivalence.
+- The measured ceiling (q ∈ [0.64, 0.89], shaded) barely dents the cliff; only q ≳ 0.96 averts it (dashed: a low-FPR variant).
+
+=== COST (6 sentences, first 12) ===
+- harmful revisions caught, at three operating points: the engineered gate (grey bars) never rises to plain confidence (dashed line), so catching more harm always costs more benefit.
+- These are lower bounds on the supremum over all g; the claim is therefore that separability stays well below 1 even for the strongest scorer we found, not that we compute the exact Bayes ceiling.
+- Beyond AUROC, the operating curve makes the cost explicit (Figure 3): across all thresholds the engineered feature gate sits on or below plain confidence, and catching more harmful revisions always preserves fewer beneficial ones.
+- Results pool 3 seeds at n=300; the k∈{16, 256} feature-budget variants reproduce the in-range equivalence.
+- Correctness, probe, and steering reads are deterministic: the answer label is scored from the next-token logits after the JSON prefix {"judgment":"( (do sample=False), so all AUROCs use logprobs, not sampling.
+- Society runs sample each agent at temperature 0.7 (max 40 tokens/turn), N agents, a round 0 plus three revision rounds, shown/hidden peer-confidence conditions sharing round 0; the basin gap uses an item-level bootstrap 95% CI.
+
+=== SAMPLE_SIZE (9 sentences, first 12) ===
+- We use four open models (Qwen2.5-7B, Llama-3.1-8B, Mistral-7B, gemma-2-9B) on ARC-Challenge and TruthfulQA, plus a Qwen2.5 scale ladder (1.5B–72B) and Qwen2.5-3B, with targeted grids for the probe, steering, and population studies (Appendix G); self-knowledge AUROCs use n=200 items per cell.
+- 5 Table 1: The wall is structural: self-knowledge AUROC (the robust quantity, n=200 per cell) stays ≪ 1 across precision, scale, and reasoning.
+- The lock-in is flat from N =6 to N =24 agents.
+- Taking the model’s free-text justification for each revision (Qwen7B/ARC; n=452 flips, 333 harmful / 119 beneficial) and training a TF–IDF + logistic classifier with item-grouped cross-validation to predict harmful vs.
+- a logistic-regression ensemble of all three (out-of-fold 5-fold CV, n=120/cell).
+- Qwen2.5-7B (n=107) is consistent with the null but noisier.
+- Results pool 3 seeds at n=300; the k∈{16, 256} feature-budget variants reproduce the in-range equivalence.
+- Steering Qwen2.5-32B on ARC (CAA direction, 3 seeds, n=300; pooled beneficial arm bn =56) keeps the harmful and beneficial arms together in the deploy-relevant range: max|α|≤1 |∆H − ∆B| = 0.07, with accuracy on both arms flat near 0.80 throughout (Table 8).
+- Two models (Qwen2.5-7B, Llama-3.1-8B), greedy decoding, n=200 per cell.

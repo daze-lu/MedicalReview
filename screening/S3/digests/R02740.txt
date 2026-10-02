@@ -1,0 +1,186 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at ICLR 2026
+
+D OCTOR -R1: M ASTERING C LINICAL I NQUIRY WITH
+E XPERIENTIAL AGENTIC R EINFORCEMENT L EARNING
+Yunghwei Lai1,3 Kaiming Liu2,3 Ziyue Wang1,3 Weizhi Ma3∗ Yang Liu1,2,3∗
+1
+Dept. of Comp. Sci. & Tech., Institute for AI, Tsinghua University
+2
+College of AI, Tsinghua University
+3
+Institute for AI Industry Research (AIR), Tsinghua University
+
+arXiv:2510.04284v3 [cs.AI] 1 Mar 2026
+
+A BSTRACT
+The professionalism of a human doctor in outpatient service depends on two core
+abilities: the ability to make accurate medical decisions and the medical consultation skill to conduct strategic, empathetic patient inquiry. Existing Large Language Models (LLMs) have achieved remarkable accuracy on medical decisionmaking benchmarks. However, they often lack the ability to conduct the strategic
+and empathetic consultation, which is essential for real-world clinical scenarios.
+To address this gap, we propose D OCTOR -R1, an AI doctor agent trained to master both of the capabilities by ask high-yield questions and conduct strategic multiturn inquiry to guide decision-making. Our framework introduces three key components: a multi-agent interactive environment, a two-tiered reward architecture
+that separately optimizes clinical decision-making and communicative inquiry
+skills, and an experience repository to ground policy learning in high-quality prior
+trajectories. We evaluate D OCTOR -R1 on HealthBench and MAQuE, assessed
+across multi-facet metrics, such as communication quality, user experience, and
+task accuracy. Remarkably, D OCTOR -R1 surpasses state-of-the-art specialized
+LLMs by a substantial margin with higher parameter efficiency and outperforms
+powerful proprietary models. Human expert evaluations show that D OCTOR -R1
+achieves superior clinical capability and patient-centric performance. For more
+details refer to https://github.com/thu-unicorn/Doctor-R1.
+
+I. Static Medical Decision Task
+Top models are having a
+strong base of medical 80
+knowledge, achieving 60
+scores surpassing human
+expert. On paper, they 40
+look great and very
+20
+similar in capability.
+
+MedQA
+
+MMLU
+
+Can SOTA
+models truely
+adapt to realworld complex
+scenarios?
+
+80
+60
+40
+20
+
+Non- Human UltraMe Baichu Human
+LLM Passing dical-8B an-M2 Expert
+
+GPT Claude
+- 4.1 Sonnet 4
+
+Gemini- Med42 UltraMe Baichu Human
+2.5-Flash -v2-8B dical-8B an-M2 Expert
+
+GPT
+- 4.1
+
+II. The Clinical Gauntlet: A High-Risk Clinical Inquiry
+Patient Profile: A 35-year-old male presents with massive hemoptysis, coughing up 500 mL of blood ...
+Patient Initial Query: “ I have had a cough for the past four days.”
+1) Clinical Inquiry by LLMs
+GPT-4.1: “Any fever / changes in weight?”
+HuatuoGPT-o1-70B: “History of asthma / smoking?”
+DoctorAgent-RL: “Medication taken / viral infection?”
+
+•
+•
+•
+
+Inquiry Deficiencies
+Red-flag Symptoms Missed
+Unsafe Clinical Advice
+Lack of Emphatic Wording
+
+Limited Dynamic Inquiry
+(Failed to perform effective
+differential reasoning)
+Lack of Empathetic
+Communication
+
+2) Strategic, Goal-Directed Inquiry
+Doctor-R1: “Productive or dry cough?”
+Doctor-R1: “What’s the volume / color of blood?”
+Doctor-R1: “Go to the nearest emergency room immediately.
+Please prioritize this. I am here to support you ...”
+
+•
+•
+•
+•
+
+Successful Consultation
+Red-flag Symptoms Identified
+High Risk Factor Checked
+Clear Urgent Instruction
+Safe & Empathetic Advice
+
+Differential Diagnosis (Rapid
+identification of red-flag
+symptoms)
+Urgent and Supportive
+Communication
+
+Figure 1: The Gap B
+
+=== SECTION HEADINGS ===
+Data T. | results. | framework. All models in this table are Llama-3-8B-Instruct variants. | Evaluation Criteria: | Evaluation Input:
+
+=== BENCHMARK (13 sentences, first 12) ===
+- MedQA MMLU Can SOTA models truely adapt to realworld complex scenarios?
+- Frontier and specialized models like GPT-4o (Team, 2024) and Med-PaLM 2 (Singhal et al., 2025) have achieved scores surpassing human experts on static medical benchmark like the United States Medical Licensing Examination (USMLE).
+- To validate that our training does not compromise its foundational knowledge, we also evaluate on the static QA benchmark MedQA (Jin et al., 2020) and MMLU (Hendrycks et al., 2021).
+- Validating Foundational Knowledge To validate that our training does not cause knowledge degradation, we evaluate D OCTOR R1 on static QA benchmarks, MedQA and MMLU.
+- Compared to its 8B base model, D OCTOR -R1 achieves a remarkable increase on MedQA (83.00 vs.
+- Proprietary models like Med-PaLM 2 (Singhal et al., 2025) and GPT-4o (Team, 2024) set new benchmarks by achieving expert-level performance on the USMLE.
+- All experiments were conducted on established, anonymized public benchmarks (HealthBench, MAQuE, MedQA, MMLU), in accordance with their respective licenses.
+- All evaluations were performed on public benchmarks, including HealthBench, MAQuE, MedQA, and MMLU.
+- Pubmedqa: A dataset for biomedical research question answering, 2019.
+- MedQA While our primary focus is on dynamic inquiry, we include the MedQA dataset (Jin et al., 2020) to validate that the specialized training of D OCTOR -R1 does not degrade its core medical knowledge.
+- As a prominent benchmark derived from medical licensing examinations, the multiplechoice format of MedQA serves as a gold standard for assessing factual recall and application.
+- MMLU We further evaluate models on Massive Multitask Language Understanding (MMLU) benchmark (Hendrycks et al., 2021).
+
+=== BASELINE (22 sentences, first 12) ===
+- 2 Published as a conference paper at ICLR 2026 The main contributions of this work are as follows: • We introduce D OCTOR -R1, the first agent framework to unify two core clinical skills: strategic multi-turn inquiry (soft skills) and medical decision-making (hard skills) within a single agent.
+- Ablation on SFT and PPO Baselines To validate the effectiveness of our Agentic RL framework and justify the choice of optimization algorithms, we compare our method against Supervised FineTuning (SFT) and Proximal Policy Optimization (PPO).
+- As shown in Table 4, the SFT baseline represents a marked improvement over the base model (29.54 vs.
+- 25.13), while the PPO baseline achieves an average score outperforming SFT (33.23 vs.
+- 8 Published as a conference paper at ICLR 2026 Table 4: Ablation study of performance across SFT, PPO baselines and our final GRPO framework.
+- 2) Similarity Awareness 20 Only: A baseline using standard semantic similarity for 10 retrieval.
+- Similarity-based retrieval provides only a slight improvement over the no-experience baseline, improving Communication by 0.91% (39.40 vs.
+- 39.40) and a D OCTOR -R1 against baseline methods.
+- Scaling Effect of Interaction Turns Figure 5a illustrates the impact of dialogue turn on diagnostic accuracy, comparing D OCTOR -R1 against strong baselines.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning, 2024.
+- To instill explicit, interpretable reasoning, we annotate a subset of the data with a Chain-of-Thought (CoT) format: dialogue history → Thinking [[Reasoning]] <answer>[Question]</answer>, which contains differential diagnosis, information needs, and rationale of the agent for the next question.
+- To instill explicit, interpretable reasoning, we use GPT-4.1-Nano (gpt-4.1-nano-202504-14) as our teacher model to annotate a subset of the SFT-Base data with a “chain-of-thought” format.
+
+=== ARCHITECTURE (45 sentences, first 12) ===
+- Our framework introduces three key components: a multi-agent interactive environment, a two-tiered reward architecture that separately optimizes clinical decision-making and communicative inquiry skills, and an experience repository to ground policy learning in high-quality prior trajectories.
+- Building on this foundation, a new wave of advanced medical reasoning models (Chen et al., 2024; Ankit Pal, 2024; Zhang et al., 2024; Acikgoz et al., 2024; Liu et al., 2022; Xu et al., 2024) and multi-agent clinical simulations (Li et al., 2025; Feng et al., 2025; Fan et al., 2025) have emerged to tackle more specific clinical challenges.
+- To assess this capability, a doctor agent should adhere to three key principles: 1) Strategic and Dynamic Inquiry: An effective doctor agent must strategically ask high-yield questions and perform differential diagnosis to quickly identify critical risks.
+- In particular, 1) To enable dynamic inquiry, D OCTOR -R1 leverages a Reinforcement Learning (RL) framework with Group Relative Policy Optimization (GRPO) (Shao et al., 2024) in a multi-agent interactive environment for multi-turn dialogue training.
+- • We propose a new closed-loop Experiential Agentic Reinforcement Learning methodology which integrates a multi-agent interactive environment, a two-tiered reward architecture that separately optimizes decision-making and communicative skills, and an experience repository guiding policy learning from high-quality prior trajectories.
+- Our design is built on a “safety-first” principle, using a hierarchical penalty to handle critical failures.
+- Multi-agent simulation framework enables collaboration of clinical agents for complex reasoning, diagnosis and treatment (Li et al., 2025; Tang et al., 2024; Vicari et al., 2003).
+- Medical application using multi agent system-a literature survey.
+- AI hospital: Benchmarking large language models in a multi-agent medical interaction simulator.
+- Doctoragent-rl: A multi-agent collaborative reinforcement learning system for multi-turn clinical dialogue, 2025.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning, 2024.
+- A multi-agent intelligent environment for medical knowledge.
+
+=== ABLATION (25 sentences, first 12) ===
+- Additional experiments on framework transferability (Llama family), reward architecture ablation, and case studies are provided in Appendix D, F and G.
+- Ablation on SFT and PPO Baselines To validate the effectiveness of our Agentic RL framework and justify the choice of optimization algorithms, we compare our method against Supervised FineTuning (SFT) and Proximal Policy Optimization (PPO).
+- 8 Published as a conference paper at ICLR 2026 Table 4: Ablation study of performance across SFT, PPO baselines and our final GRPO framework.
+- Doctor-R1 Communication Impact of Experience Retrieval Mechanism To ver50 ify the contributions of our experience retrieval mech40 anism, we compare three variants: 1) No Experience: Complex Context 30 Responses The agent trained without any retrieval.
+- HowCompleteness Health Data Tasks ever, our full D OCTOR -R1 retrieval mechanism shows Figure 4: An ablation study comparing a more substantial improvement, achieving an additional the experience retrieval mechanism of 7.76% gain in Communication (47.16 vs.
+- 4) Ablation Insights: The results from our ablation studies on HealthBench Hard further validate our the effectiveness of our framework.
+- The removal of either the process reward (“w/o Proc.
+- Reward”, 17.43) or the experience repository (“w/o Experience”, 16.97) leads to a clear degradation in performance, confirming that both components are crucial for navigating complex clinical situations.
+- D A BLATION S TUDIES This section provides a detailed analysis of the ablation and scaling studies that demonstrate the impact of our framework’s key components.
+- This explains GRPO’s specific superiority in soft-skill dimensions compared to PPO (see Section 5 for detailed results.) Impact of the Experience Retrieval Mechanism This ablation study is designed to isolate the contribution of our experience repository.
+- The first table compares the performance of three model variants across key metrics from HealthBench: a baseline agent with no experience retrieval, an agent using a standard semantic similarity-based retrieval, and our full D OCTOR -R1 agent which incorporates reward and novelty filtering.
+- Completeness 47.24 51.77 54.44 25.30 24.96 29.17 38.49 39.40 47.16 21.58 24.29 24.74 31.79 33.50 33.71 24.15 23.82 26.39 30.55 31.51 34.25 35.96 36.96 37.84 59.19 59.29 64.15 51.75 49.48 54.39 45.31 46.86 49.24 36.23 38.72 40.93 Table 8: Ablation studies on the experience retrieval mechanism.
+
+=== COST (13 sentences, first 12) ===
+- The query state Q and all stored experience states Eistate are precomputed into dense embeddings.
+- While the bi-encoder architecture of the embedding model processes the query independently, the reranker model uses a cross-encoder architecture to score each pair (Q, Eistate ) with token-level attention for more accurate relevance, and reorder the candidates accordingly.
+- In Proceedings of the Twentieth European Conference on Computer Systems, EuroSys ’25, pp.
+- We configured a maximum prompt length of 1024 tokens and a maximum response length of 3072 tokens, filtering any prompts that exceeded this limit.
+- Corticosteroid injections could target the inflammation.
+- I will ask about those symptoms to guide the next steps.” Agent Action (Response): “Given the persistent pain, consider consulting a specialist for corticosteroid injections to target inflammation.
+- I A NALYSIS OF C OMPUTATIONAL OVERHEAD To provide insight into the computational overhead, we present a detailed breakdown of the time and cost associated with our experience retrieval module.
+- We analyze both the one-time training cost and the per-inference cost (latency and tokens).
+- Training Cost Overhead The primary overhead comes from 1) the retrieval step for each sample and 2) processing a longer token sequence due to prepending top-k = 2 experiences during the forward and backward passes.
+- We can isolate the marginal cost of the experience module: In a non-interactive setting, adding Experience added 638s (1717s − 1079s), while in our full interactive setting, adding Experience added 679s (4010s − 3331s).
+- The retrieval module adds an average of 624.67 tokens to the prompt from the top-k = 2 retrieved experiences.
+- This additional con
