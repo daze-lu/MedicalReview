@@ -29,6 +29,13 @@ S3 = ROOT / "screening" / "S3"
 FIELDS = ["record_id", "decision", "reason_code", "study_group", "pub_status",
           "background_candidate", "justification"]
 
+# Clarification C-2 in the instructions illustrates the IN1 line by naming three calibration records
+# AND their verdicts. Those three also occur in the main batches, so for them the reviewers read the
+# answer in their own binding instructions: their agreement is not independent and inflates kappa.
+# Kappa is therefore reported both ways, and the primary figure is the one that excludes them.
+ILLUSTRATED_IN_INSTRUCTIONS = {"R02350", "R02378", "R02831"}
+CALIBRATION_SET = Path(__file__).resolve().parents[2] / "screening" / "S3" / "calibration" / "S3_calibration.jsonl"
+
 
 def load(side: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
@@ -92,12 +99,38 @@ def main() -> None:
             w.writeheader(); w.writerows(rows)
 
     overall = kappa([inc(A[i]) for i in ids], [inc(B[i]) for i in ids])
+    clean_ids = [i for i in ids if i not in ILLUSTRATED_IN_INSTRUCTIONS]
+    overall_clean = kappa([inc(A[i]) for i in clean_ids], [inc(B[i]) for i in clean_ids])
+
+    # The 12 calibration records recur in the main batches, which yields a free intra-reviewer
+    # consistency check: did each reviewer decide the same record the same way twice, weeks apart,
+    # without being able to see the earlier verdict?
+    intra = {}
+    if CALIBRATION_SET.exists():
+        import json as _json
+        cal_ids = [_json.loads(l)["record_id"] for l in CALIBRATION_SET.open(encoding="utf-8")
+                   if l.strip()]
+        for side, batches in (("RA", A), ("RB", B)):
+            cpath = S3 / "calibration" / f"{side}.csv"
+            if not cpath.exists():
+                continue
+            cal = {r["record_id"]: r for r in csv.DictReader(cpath.open(encoding="utf-8"))}
+            pairs = [(cal[i], batches[i]) for i in cal_ids if i in cal and i in batches]
+            same = sum(1 for c, b in pairs if inc(c) == inc(b))
+            flips = [c["record_id"] for c, b in pairs if inc(c) != inc(b)]
+            intra[side] = {"n": len(pairs), "same_decision": same,
+                           "consistency": round(same / len(pairs), 4) if pairs else None,
+                           "flipped": flips}
     per_batch = {}
     for b in sorted({A[i]["batch"] for i in ids}):
         sub = [i for i in ids if A[i]["batch"] == b]
         per_batch[b] = kappa([inc(A[i]) for i in sub], [inc(B[i]) for i in sub])
     summary = {"records_both_reviewers": len(ids), "records_one_reviewer_only": only,
-               "overall": overall, "per_batch": per_batch,
+               "overall": overall,
+               "overall_excluding_instruction_illustrated": overall_clean,
+               "instruction_illustrated_records": sorted(ILLUSTRATED_IN_INSTRUCTIONS & set(ids)),
+               "intra_reviewer_consistency_on_calibration_records": intra,
+               "per_batch": per_batch,
                "decision_disagreements": len(dis), "code_only_conflicts": len(codes),
                "pub_status_conflicts": sum(1 for r in merged if r["pub_status"] == ""),
                "exclusion_codes_agreed": dict(sorted(Counter(
@@ -106,7 +139,9 @@ def main() -> None:
                                           encoding="utf-8")
 
     print(f"两位评审都判过的记录: {len(ids)}" + (f"   仅一方: {only}" if only else ""))
-    print(f"总体  n={overall['n']}  po={overall['po']}  κ={overall['kappa']}")
+    print(f"总体          n={overall['n']}  po={overall['po']}  κ={overall['kappa']}")
+    print(f"排除被指令点名的 3 条后  n={overall_clean['n']}  po={overall_clean['po']}  "
+          f"κ={overall_clean['kappa']}   ← 以此为主要指标")
     print(f"  都纳入 {overall['both_include']} | 都排除 {overall['both_exclude']} | "
           f"仅 A 纳入 {overall['A_only']} | 仅 B 纳入 {overall['B_only']}")
     print(f"\n决定分歧 {len(dis)}  |  仅排除码不同 {len(codes)}  |  pub_status 不一致 "
@@ -115,6 +150,11 @@ def main() -> None:
     for b, k in per_batch.items():
         print(f"  batch {b}: n={k['n']:>3}  po={k['po']}  κ={k['kappa']}")
     print("\n两人一致的排除码分布:", summary["exclusion_codes_agreed"])
+    if intra:
+        print("\n评审自身前后一致性（校准轮 vs 正式批次，同一记录判两次）:")
+        for side, v in intra.items():
+            print(f"  {side}: {v['same_decision']}/{v['n']} 一致 ({v['consistency']})"
+                  + (f"  改判: {v['flipped']}" if v["flipped"] else ""))
     if dis:
         print("\n待裁定的决定分歧:")
         for r in dis:
