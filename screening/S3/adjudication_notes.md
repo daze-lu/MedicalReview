@@ -393,3 +393,37 @@ R02785 的 1,000 道 MedQA 题被按 NBME 四个胜任力维度重新分层，�
 4. **规则文件**：A-R16 与 A-R15 的门控比例款待 ARB 定夺后补入 `adjudication_rules_v1.md`。
 5. **论文局限须加一句**：第一轮只裁分歧、本轮才对一致判定回套最终规则集，
    改判的 11 条全部来自"两人一致却都在旧规则下判的"区间——这正是 A-R13 所预告的缺陷的实际规模，应如实报告。
+
+## 8. 第 7 节之后的落地情况（2026-10-02 结算）
+
+第 7 节写的是「本轮之后必须做的事」，以下记录实际结果，使计数有单一真实来源。
+
+1. **纳入数由 138 进一步降至 136。** 第 7 节的 138 是全量重套（149→138）之后的数。其后两位**提取者**
+   在读全文时各自独立提出 R00244 / R03086（AMIE, Nature）不满足 IN1（C-7 流水线无裁决：原文写
+   "the Mx agent is invoked **as a tool** by the dialogue agent"；C-8 集成精炼；RxQA 仅由 Mx agent
+   单独作答，不满足 A-R11 同一实验限定），按 A-R13 同 study 一并改判 X1。
+   **当前权威计数：`screening/S3/S3_final.csv` 共 548 条，include=True **136** 条**，
+   与 `extraction/v2/included_reports.csv` 的 136 条逐条一致（已核，无多无缺）。
+   凡仍写 138 或 149 的文字均为过期，PRISMA 流程图一律以 `analysis/flow_counts.py` 从 `S3_final.csv` 现算为准。
+
+2. **A-R13 跨 report 一致性已重跑**，并新增**第三条合并通道**。
+   `study_groups.py` 原有两条通道（共享标识符；题名/摘要相似度 ≥0.82）查不出
+   **R02761（ST075, SeM-Agents, ICASSP）与 R02924（ST080, MDTeamGPT, arXiv）是同一实验的两份报告** ——
+   题名相似度 0.58、摘要 Jaccard 0.21，远低于阈值。依据来自**提取值**而非散文：
+   MedQA 与 PubMedQA 上 9 对（基准，基线准确率）完全相同，其中 8 对连 `baseline_config` 相同，
+   9 对全部为 gpt-4-turbo 自跑、无一引用。登记于 `screening/S3/study_merges_manual.csv`，
+   由 `analysis/duplicate_study_check.py` 检出，E-B 先行标记、E-A 独立印证。
+   **合并后：136 份 report → 134 项研究**（另一项多 report 研究为 R00258+R02777，题名相似度 0.91）。
+
+3. **编号已对齐，且以提取清单为准。** `study_id` 此前由脚本顺序重编，与清单错位（86/91 不一致）。
+   已改为**稳定分配**：每组沿用其成员已有的最小编号，被吸收的编号留空不复用。
+   R02924 由 ST080 并入 **ST075**，**ST080 空出**（空号即合并痕迹），R02744（KAMAC）仍为 ST074。
+   实测确认错位只是重命名：两套编号在 89 份已提取 report 上诱导的**划分完全相同**，
+   唯一差异就是本次合并，聚类稳健推断未被污染。
+   **规则**：分析阶段的聚类单元一律由 `report_ids` 连接 `study_groups.csv` 得出，
+   不直接采信提取表的 `study_id` 列。
+
+4. **批次清单已按改判后的 `S3_final.csv` 重生成。** 已核：`included_reports.csv` 与
+   EA/EB 待做批次（EA 09–11、EB 08–11）均不含任何 `include=False` 记录。
+   已排除的 R03086 在 EA/EB 的 batch_07 中各留 **1 行 `eg_tier=background` 说明行、零比较行** ——
+   两位提取者独立作出同一处理，该行作为留痕保留，定量合并一律剔除 `eg_tier=background`。

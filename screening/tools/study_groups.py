@@ -31,6 +31,9 @@ POOL_SRC = ROOT / "search" / "dedup" / "dev_v3_no_openalex" / "unique_records.js
 # the settled set, not the pre-adjudication merge
 MERGED = S3 / "S3_final.csv"
 OUT, MERGES = S3 / "study_groups.csv", S3 / "study_merges.csv"
+# Channel 3: merges that prose similarity cannot see, each justified by extracted VALUES.
+MANUAL = S3 / "study_merges_manual.csv"
+MANIFEST = ROOT / "extraction" / "v2" / "included_reports.csv"
 
 STOP = re.compile(r"\b(a|an|the|of|for|and|or|in|on|to|with|via|using|towards?|through)\b")
 PREPRINT_PREFIX = ("10.1101/", "10.48550/", "10.21203/", "10.31234/", "10.2139/")
@@ -54,6 +57,32 @@ class UF:
     def union(self, a, b):
         ra, rb = self.find(a), self.find(b)
         if ra != rb: self.p[max(ra, rb)] = min(ra, rb)
+
+
+# Words that look like a system name but are shared by unrelated papers; matching on these would
+# flag most of the corpus against itself.
+GENERIC_NAME = {"abstract", "introduction", "llm", "llms", "gpt", "ai", "mas", "rag", "qa", "medqa",
+                "pubmedqa", "medmcqa", "mmlu", "usmle", "medical", "multi", "agent", "agents",
+                "framework", "benchmark", "survey", "study", "towards", "evaluating", "rethinking"}
+
+
+def system_names(title: str) -> set:
+    """Distinctive system names in a title: the part before a colon, plus CamelCase/caps-digit tokens.
+
+    A paper names its system in the title far more reliably than two versions of it share wording, so
+    this is the signal that survives a full abstract and subtitle rewrite between preprint and
+    publication.
+    """
+    out = set()
+    head = (title or "").split(":", 1)[0] if ":" in (title or "") else ""
+    for tok in re.split(r"[^A-Za-z0-9+\-]+", f"{head} {title or ''}"):
+        if len(tok) < 4 or tok.lower() in GENERIC_NAME:
+            continue
+        # CamelCase, an internal digit, or ALLCAPS -- the shapes system names actually take
+        if (re.search(r"[a-z][A-Z]", tok) or re.search(r"[A-Za-z]\d|\d[A-Za-z]", tok)
+                or (tok.isupper() and len(tok) >= 4)):
+            out.add(tok.lower())
+    return out
 
 
 def jaccard(a: set, b: set) -> float:
@@ -111,14 +140,78 @@ def main() -> None:
                                    "title_a": src[a]["title"][:90], "title_b": src[b]["title"][:90],
                                    "preprint_side": ",".join(pre)})
 
+    # 3. manual merges: two reports of one experiment whose titles and abstracts differ too much for
+    #    channel 2 to catch. Admissible only with evidence from extracted values, recorded in the file.
+    if MANUAL.exists():
+        for m in csv.DictReader(MANUAL.open(encoding="utf-8")):
+            a, b = m["record_a"].strip(), m["record_b"].strip()
+            if a in uf.p and b in uf.p:
+                uf.union(a, b)
+                reasons[tuple(sorted((a, b)))] = f"manual: {m['basis']}"
+                sim_merges.append({"record_a": a, "record_b": b, "basis": f"manual: {m['basis']}",
+                                   "title_a": src[a]["title"][:90], "title_b": src[b]["title"][:90],
+                                   "preprint_side": ""})
+
+    # 4. CANDIDATE flag (never an automatic merge): two titles sharing a distinctive system name.
+    #    This is what channels 1-2 structurally cannot see. Measured on the real case: R02924
+    #    "MDTeamGPT: A Self-Evolving LLM-based Multi-Agent Framework..." and R04866 "MDTeamGPT:
+    #    Mitigating Context Collapse..." are the arXiv and ACL versions of ONE study, yet score
+    #    title similarity 0.450 and abstract Jaccard 0.000 -- the ACL abstract was rewritten, and
+    #    title normalisation dilutes the one shared signal ("MDTeamGPT") to a single token among
+    #    fifteen. Flagged for human/ARB verification rather than merged, because a shared system name
+    #    can also mean a later paper evaluating an earlier system.
+    sysname_candidates = []
+    for i, a in enumerate(ids):
+        na = system_names(src[a]["title"])
+        if not na:
+            continue
+        for b in ids[i + 1:]:
+            if uf.find(a) == uf.find(b):
+                continue
+            shared_name = na & system_names(src[b]["title"])
+            if shared_name:
+                sysname_candidates.append({"record_a": a, "record_b": b,
+                                           "shared_system_name": ";".join(sorted(shared_name)),
+                                           "title_a": src[a]["title"][:90],
+                                           "title_b": src[b]["title"][:90]})
+    if sysname_candidates:
+        with (S3 / "study_sysname_candidates.csv").open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(sysname_candidates[0]))
+            w.writeheader(); w.writerows(sysname_candidates)
+
     groups = defaultdict(list)
     for rid in ids:
         groups[uf.find(rid)].append(rid)
-    study_of, n = {}, 0
-    for root in sorted(groups):
-        n += 1
+
+    # study_id must be STABLE across runs: 4,739 extraction rows already carry it, and a sequential
+    # recount would shift every id above a newly merged group and silently break that join. So a group
+    # keeps the lowest id its members already had; merging leaves a GAP where the absorbed id was,
+    # which is a visible record of the merge rather than a renumbering.
+    # The authoritative prior numbering is the EXTRACTION MANIFEST, not this script's own last output:
+    # every extracted row carries the manifest's study_id, so the manifest is what must stay joinable.
+    # Reversing this once produced a real collision — a regenerated study_groups.csv gave the merged
+    # study ST074 while the manifest's ST074 was a different study (R02744, KAMAC).
+    prior: dict[str, str] = {}
+    for src_file in (MANIFEST, OUT):
+        if src_file.exists():
+            for r in csv.DictReader(src_file.open(encoding="utf-8")):
+                if r.get("study_id"):
+                    prior.setdefault(r["record_id"], r["study_id"])
+    used = set(prior.values())
+    study_of: dict[str, str] = {}
+    fresh = max((int(v[2:]) for v in used if v.startswith("ST") and v[2:].isdigit()), default=0)
+    for root in sorted(groups, key=lambda r: sorted(groups[r])):
+        have = sorted({prior[rid] for rid in groups[root] if rid in prior})
+        if have:
+            sid = have[0]
+        else:
+            fresh += 1
+            while f"ST{fresh:03d}" in used:
+                fresh += 1
+            sid = f"ST{fresh:03d}"
+            used.add(sid)
         for rid in sorted(groups[root]):
-            study_of[rid] = f"ST{n:03d}"
+            study_of[rid] = sid
 
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["record_id", "study_id", "n_reports_in_study",
@@ -139,7 +232,7 @@ def main() -> None:
         w.writeheader(); w.writerows(sim_merges)
 
     multi = sum(1 for g in groups.values() if len(g) > 1)
-    print(f"纳入 report {len(ids)} 份  ->  study {n} 项")
+    print(f"纳入 report {len(ids)} 份  ->  study {len(set(study_of.values()))} 项")
     print(f"  含多份 report 的 study: {multi}")
     print(f"  按相似度（非共享标识符）合并的对: {len(sim_merges)}  -> {MERGES.name} 待核")
     for m in sim_merges[:10]:

@@ -97,10 +97,22 @@ PMC 来源的全文仍在 `documents/fulltext_pmc/`。**搜索一律用 `grep -a
   `benchmark_actually_scored`、`acc_source`，以及一行 `acc_note` 说明为何降级。
   它们不进合并，精细化没有收益。
 
-判 `eg_tier` 看 codebook §5：MedQA / MedMCQA / MMLU 医学六科目 = primary；
-PubMedQA(选择题) / MedXpertQA(Text) / MedBullets / MMLU-Pro health / 中文医考 = secondary；
-自建量表、交互式改写、题目子集、无 §5 分组的基准 = evidence-map 或 background。
-`screening/S3/eg_tier_overrides.csv` 里的记录强制 evidence-map。
+**`eg_tier` 的判法（已裁定，优先于本 brief 早先的简写）**：
+
+层级**跟随 codebook §5 的分组**，只要 (a) 该基准在 §5 中有分组，且 (b) 题目以**原生考试选择题形式**被评分：
+- primary：MedQA（各变体）、MedMCQA、MMLU 医学六科目
+- secondary：PubMedQA(选择题形式)、MedXpertQA(Text)、MedBullets、MMLU-Pro health、中文医考
+
+**抽样方式改变 `eg_id`，不改变 tier。** 难度子集、题目子集、定种子子样都记进 `sampling_method`，
+该 EG 仍按其基准的层级计 —— §5 本身就规定 MedAgentsBench「按构成基准分别归组，并标注为难题子集抽样」。
+MedQA 的一个难度子集**仍然是 MedQA**。
+
+**只有这些落 evidence-map / background**：`eg_tier_overrides.csv` 列明的记录；自建量表；
+§5 无分组的基准（HLE、CureBench、GPQA、BioMaze 等）；以及**非选择题形式的改写**
+（自由作答后用余弦相似度判对错、改成多轮问诊、改成断言核验）。
+
+> 早先那句"题目子集 → evidence-map"是我的简写错误。按字面执行会把约 340 行、约 100 个 primary 行
+> 逐出合并 —— 其中包括本综述最大的单一证据来源。E-A 按 §5 判是对的。
 
 ## 三条本批之前已定的新规则
 
