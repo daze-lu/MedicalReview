@@ -415,3 +415,20 @@
 R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework」（IEEE CCWC 2026，`10.1109/ccwc67433.2026.11393824`，★★）与同会议 R02860（`…11393764`）疑为研究者本人或其课题组的论文 —— 依据是研究者下载目录中存在 `Multi-Agent Debate Framework_CCWC_final.pdf` 及多个带评审者缩写的递进稿件版本。若确认，需：(1) 按 PRISMA 条目 26 申报 competing interests；(2) 该记录的纳排、提取、偏倚评价**不得由研究者本人（ARB）裁定**，须另行安排；(3) 在 `decision-log.md` 与 `amendments.csv` 留痕。**尚未确认，未作任何处理。**
 
 **一处隐私失误（已修）**：`file_downloads.py` 初版在扫描下载目录后把 205 个未识别文件名打印出来，其中含护照、I-20、税表、账单等私人文件。脚本只读前几页寻找 DOI、未改动任何文件，但列出文件名本身不当。已改为仅报数量，`--list-unmatched` 方可查看。
+
+### E-029 · UNLV 补检执行：Embase、Scopus、WoS、Cochrane（2026-12-06 11:55–12:45 PST）
+
+研究者在 Chrome 中完成机构登录（AI 不接触凭据）；AI 经 Claude in Chrome 键入 `search/supplement/unlv_2026-10-17/strategies/*_candidate_v3.txt` 的主行与补充行原文，提交前在页面内核对 SHA-256。
+
+| 库 | 主行 | 补充行 | 并集 | 导出 |
+|---|---|---|---|---|
+| Embase（Embase.com，EZproxy） | 1,550 | 144 | 1,574 | 1,574 |
+| Scopus（www.scopus.com） | 2,678 | 398 | 2,734 | 2,722（平台少导出 12 条） |
+| WoS Core Collection（10 索引） | 1,642 | 226 | 1,676 | 1,676 |
+| Cochrane CENTRAL | 54 | 7 | 56 | 未取得 |
+| SinoMed | 未检索 | | | |
+
+- 原始导出：`search/supplement/unlv_2026-10-17/raw/`（5 个 RIS）；运行记录：`evidence/*_20261206.txt`；`search/search-log.csv` 新增 4 行（run_type = `supplement`）。
+- 去重（`dedup_supplement.py`）：5,972 条 → 3,350 簇；已在已筛池 2,009，仅见于 OpenAlex v3 232，全新 1,109。sentinel 11/12 被补检检出（SN09 四库未检出，收录状态未核）。
+- **发现既有缺口**：OpenAlex v3（2026-10-01）从未并入已筛池，2,128 条从未筛选。见 failures.md、D-038。
+- 小事故：Embase 在 Elsevier 登录跳转后检索历史清空，三行重跑，计数一致。Scopus 与 WoS 第二段的下载被 Chrome 留在临时文件名下，核对 TY/ER 计数与末条完整后复制；Downloads 中的重复副本经 SHA-256 一致后移入废纸篓。
