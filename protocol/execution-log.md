@@ -452,3 +452,9 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - **ARB 抽查**：按种子 20260925 从 1,476 条排除中抽 10%，共 148 条（含两人原因码、备注与摘要）→ `S2/arb_spotcheck_S2.csv`。
 - **综述**：至少一位标 `review_for_citation_chasing` 的 87 条 → `S2/reviews_for_citation_chasing.csv`。
 - **下一步**：307 条进入 S3 全文；全文获取需按 plan 逐项取得研究者授权后再下载。
+
+### E-032 · 补筛 S3 全文获取清单（2026-12-10）
+- `screening/backlog_2026-12-06/s3_manifest_backlog.py` → `S3/fulltext_manifest.csv`、`S3/fulltext_manifest_summary.md`。途径与顺序同 E-026/E-027（arXiv、Europe PMC、ACL、OpenAlex `best_oa_location`、Semantic Scholar `openAccessPdf`），另加 Zenodo、figshare、OSF 的公开文件接口；无标识符的记录按题名查 OpenAlex，规范化题名完全一致才采用（9 条借此补到 DOI）。只调用元数据接口，诚实 UA，**未下载任何文件**。
+- 307 条中 **134 条有开放途径**（约 172 MB；★★/★ 18 条），**173 条暂无**：SSRN 33、Springer 29、Elsevier 21、Zenodo 存档无 PDF 21、无标识符 16、IEEE 9、JMIR Preprints 9、其他 35。★★/★ 共 34 条，其中 16 条暂无开放途径（JMIR Preprints 5、IEEE 4、Springer 3 等）。
+- 307 条均未与主 S3 已获取的全文重复（按 DOI、arXiv ID、规范化题名核对）。
+- **下载尚未开始**，等待研究者按 plan 授权。
