@@ -458,3 +458,13 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - 307 条中 **134 条有开放途径**（约 172 MB；★★/★ 18 条），**173 条暂无**：SSRN 33、Springer 29、Elsevier 21、Zenodo 存档无 PDF 21、无标识符 16、IEEE 9、JMIR Preprints 9、其他 35。★★/★ 共 34 条，其中 16 条暂无开放途径（JMIR Preprints 5、IEEE 4、Springer 3 等）。
 - 307 条均未与主 S3 已获取的全文重复（按 DOI、arXiv ID、规范化题名核对）。
 - **下载尚未开始**，等待研究者按 plan 授权。
+
+### E-033 · 补筛 S3 全文获取：开放获取部分（2026-12-10）
+- **授权**：研究者于本日对 E-032 清单回复「授权下载」，范围为 A 类 134 篇开放获取全文（约 172 MB，落盘 `documents/`）。
+- **工具**：`screening/tools/fetch_documents.py` 增加 `--log`、`--index` 参数（补筛另记 `screening/backlog_2026-12-06/S3/retrieval_log.csv`、`fulltext_index.csv`，不混入主 S3 索引），并支持 zenodo、figshare、osf 途径（按 DOI 命名）。诚实 UA，未伪装浏览器。先 dry-run：134 条待取，无文件名冲突。
+- **结果**：下载 **80** 篇（约 110 MB；OpenAlex 开放链接 46、Europe PMC 20、ACL 6、arXiv 5、Zenodo 3），另有 2 条命中已在盘的 PMC 全文；失败 52 条（出版方对脚本 403 约 30 次、链接落到 HTML 页面约 20 次、OSF 3 条）。7 条 PMC 网站链接失败后改走 Europe PMC XML：1 条取回、2 条已在盘、4 条 Europe PMC 无全文（HTTP 500）。OSF 3 条为预注册（2 条无附件、1 条已撤回 410），没有论文可下。
+- **★★/★ 34 条**：已取得 17 条，暂缺 17 条。
+- **两条内容偏薄**，S3 时需注意：R05374 的 Europe PMC XML 只有前置信息、无正文；R07071 的 Zenodo PDF 仅约 2,900 字符。
+- **获取时发现 4 对漏去重的「预印本—正式发表」**（JMIR 预印本 DOI `10.2196/preprints.N` 与正式 DOI `10.2196/N` 不同，题名常有改动，原去重规则抓不到）：R06804 ↔ R00275（主池，S3 已排除 X1）、R06688 ↔ R00645（主池，S3 已排除）、R06689 ↔ R00609（主池在题名/摘要阶段排除，预印本在补筛 S2 被放行）、R07174 ↔ R05869（均在补筛 S3）。**拟处理**：前两对沿用主池 S3 判定；R07174 并入 R05869 一并判定；R06689 留在 S3 按全文判定，若纳入则 R00609 的排除须一并复核。待 ARB 确认。
+- 另查 Crossref：9 条无途径的 JMIR 预印本中 3 条已正式发表（R07076、R07668 于 JMIR AI，R07752 于 JMIR Medical Informatics，均 ★★），为 gold OA，但 JMIR 拦截脚本，列入浏览器获取。
+- **待手动获取清单** `S3/manual_retrieval_list.csv`（229 条，含建议链接与应存文件名）：浏览器可免费获取 105（SSRN、JMIR、TechRxiv、学位论文库、被拦截的 OA 出版方等；★★ 9）、需图书馆权限 75（★★ 6、★ 1）、只有题名 17、数据/代码/预注册存档无论文 28（★★ 1）、上述重复 4。

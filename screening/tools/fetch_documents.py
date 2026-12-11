@@ -12,6 +12,7 @@ DOI_<doi with . / - replaced by _>.pdf, PMC<digits>.xml/.txt. Files already pres
 and never overwritten; they are logged as already_present so the index stays complete.
 
 Usage: python3 screening/tools/fetch_documents.py [--limit N] [--route arxiv|pmc|acl|s2_oa] [--dry-run]
+         [--manifest M --log L --index I]   (other record sets, e.g. the backlog S3, keep their own log/index)
 """
 from __future__ import annotations
 
@@ -33,7 +34,9 @@ DOCS, PMC_DIR, TEXT_DIR = ROOT / "documents", ROOT / "documents" / "fulltext_pmc
 LOG, INDEX = ROOT / "screening" / "S3" / "retrieval_log.csv", ROOT / "screening" / "S3" / "fulltext_index.csv"
 
 USER_AGENT = "MedicalReview-SR/1.0 (systematic review; open-access full text)"
-PAUSE_S = {"arxiv": 3.1, "pmc": 1.0, "acl": 1.5, "s2_oa": 2.0, "openalex_oa": 2.0}
+PAUSE_S = {"arxiv": 3.1, "pmc": 1.0, "acl": 1.5, "s2_oa": 2.0, "openalex_oa": 2.0,
+           "zenodo": 2.0, "figshare": 2.0, "osf": 2.0}
+DOI_NAMED_ROUTES = ("s2_oa", "openalex_oa", "zenodo", "figshare", "osf")  # stored as DOI_<doi>.pdf
 DEFAULT_PAUSE_S = 2.0
 TIMEOUT_S = 120
 # arXiv answers 406 and publishers 429/503 when they are rate-limiting rather than refusing:
@@ -62,7 +65,7 @@ def target(route: str, url: str, dois: str, record_id: str) -> tuple[str, str] |
     if route == "acl":
         m = re.search(r"aclanthology\.org/(.+?)\.pdf", url)
         return (f"ACL_{m.group(1)}", "pdf") if m else None
-    if route in ("s2_oa", "openalex_oa"):
+    if route in DOI_NAMED_ROUTES:
         doi = next((d for d in dois.split(";") if d.strip()), "")
         return (f"DOI_{sanitise_doi(doi)}" if doi else f"REC_{record_id}", "pdf")
     return None
@@ -268,7 +271,13 @@ def main() -> None:
     ap.add_argument("--slow", type=float, default=1.0, metavar="N",
                     help="multiply every inter-request pause by N. arXiv throttles an IP for a while after "
                          "bulk access, so the tail of a large run needs --slow 10 or more to come back.")
+    ap.add_argument("--log", help="retrieval log to append to (default: screening/S3/retrieval_log.csv)")
+    ap.add_argument("--index", help="record -> file index to update (default: screening/S3/fulltext_index.csv)")
     args = ap.parse_args()
+    if args.log:
+        globals()["LOG"] = Path(args.log).resolve()
+    if args.index:
+        globals()["INDEX"] = Path(args.index).resolve()
     if args.slow != 1.0:
         for route in PAUSE_S:
             PAUSE_S[route] *= args.slow
