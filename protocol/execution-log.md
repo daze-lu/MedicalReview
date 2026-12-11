@@ -479,3 +479,7 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - **2026-12-10 续**：研究者指示「继续下载，但是尚未发表的文章不要下载」→ R07008（JMIR 预印本，未录用）移出获取范围；已下载的 R05091（SSRN 预印本）是否保留留待研究者决定。研究者已在 Chrome 登录 UNLV，经 EZproxy 在出版方页面逐篇点击 PDF / 下载按钮（Chrome 内置 PDF 查看器的下载键或 Springer 的"Download conference paper PDF"，只取单章，不取整书），未用脚本批量取文件。
 - **新取得 6 篇**：R05271（IEEE JBHI）、R05749（IEEE CBMS）、R05848（IEEE）、R05596（Springer MICCAI）、R06244（Springer CHIP）、R07668（JMIR AI 录用稿）。按题名与 DOI 识别后存 `documents/DOI_*.pdf`，索引 `manual`。
 - **★★/★ 34 条现状**：已有全文 25 条；仍缺 R05515、R05934、R07752、R05576（下载被 Chrome 拦截或需人机验证）；取不到 R07441、R07617；R07008 按研究者指示不取；R07021 为 R02016 的重复。
+- **全文存放核查（2026-12-10，研究者要求"下载的文章放到项目目录，不要留在 Downloads"）**：浏览器下载的论文已全部从 Downloads 移入 `documents/`（按 DOI 命名，原文件核对 SHA-256 后删除）。另补到 R05515（Springer，延迟落盘）与 R07752（JMIR Med Inform 录用稿）。Downloads 中按 DOI/arXiv/题名扫描，已无本综述论文（一份 AIM 文章因页眉与某条无 DOI 记录的"题名"相同而误配，非本综述论文，未动）。
+  - 存放位置：PDF 统一在 `documents/`（686 个，1.7 GB）；PMC 全文 `documents/fulltext_pmc/`（XML 83 + 文本）；纯文本 `extraction/text/`（685）与 `extraction/text_layout/`（131）；三者均 git 忽略。
+  - 索引一致：主 S3 索引 548 条有文件、补筛 S3 索引 92 条有文件，所指文件与文本全部在盘。`documents/` 中另有 133 个 PDF 不被任一 S3 索引引用（2026-09-23 至 10-02，试点期与提取前材料：arXiv 65、PMID 56、DOI 8、ACL 3、其他 1）。
+  - ★★/★ 34 条：已有全文 27 条；仍缺 R05934（IEEE）、R05576（ScienceDirect 人机验证）。
