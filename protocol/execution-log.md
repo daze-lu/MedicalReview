@@ -483,3 +483,15 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
   - 存放位置：PDF 统一在 `documents/`（686 个，1.7 GB）；PMC 全文 `documents/fulltext_pmc/`（XML 83 + 文本）；纯文本 `extraction/text/`（685）与 `extraction/text_layout/`（131）；三者均 git 忽略。
   - 索引一致：主 S3 索引 548 条有文件、补筛 S3 索引 92 条有文件，所指文件与文本全部在盘。`documents/` 中另有 133 个 PDF 不被任一 S3 索引引用（2026-09-23 至 10-02，试点期与提取前材料：arXiv 65、PMID 56、DOI 8、ACL 3、其他 1）。
   - ★★/★ 34 条：已有全文 27 条；仍缺 R05934（IEEE）、R05576（ScienceDirect 人机验证）。
+
+### E-035 · 补筛 S3 其余全文：开放部分（2026-12-11，进行中）
+- **指示**：研究者要求「先下载需要全文筛选的」，即补筛 S3 中仍无全文的 215 条，再开始全文双人筛选。沿用 E-034 的指示「尚未发表的文章不要下载」：SSRN 35、JMIR Preprints 6、ResearchGate 3、TechRxiv 2 共 46 条预印本不在本轮获取范围（R06948 TechRxiv 记录的 venue 标为 IEEE Access，可能已发表，待核）。另不取 deposit_no_paper 28 条与 title_only 17 条（无论文本体）。实际获取范围 122 条：开放 53、图书馆 69。
+- **方式**：开放仓储与小型 OA 期刊用 curl / urllib（诚实 UA：`MedicalReview-fulltext-retrieval/1.0`），落盘后按 DOI 或题名核对；出版方页面在研究者本人的 Chrome 中逐篇打开 PDF、点 Chrome PDF 查看器的下载键，每篇一次，未用脚本批量取文件。Cookie 横幅一律选拒绝非必要 Cookie。
+- **新取得 23 条**（补筛 S3 有全文由 92 增至 115）：
+  - MDPI 2（R05079、R05603）；Wiley 摘要增刊 3（R05115、R05329、R05376，已核对目标摘要在增刊文本中）；OUP 3（R06214、R05701、R05444）；ACM 2（R05523、R05690）；IEEE Access 1（R05778）；Diabetes Care 1（R06191）。
+  - 开放仓储 / 学位论文 6：R07006（DepositOnce）、R07274（UChicago）、R07809（Swinburne figshare API）、R07731（UT Austin）、R06785（Deep Blue）；OA 期刊 3：R06282、R07841、R07136（纯图像 PDF，文本用 macOS Vision OCR 生成）。
+  - 仅有网页全文、无 PDF 3：R07306（ESR EPOS 海报，6 个分节页合并）、R06869（GMS 会议摘要）、R06193（Annals Singapore）；原始 HTML 存 `documents/<stem>.html`，文本存 `extraction/text/`，索引 route `html`。
+- **人机验证，未代为完成（留研究者处理）**：ScienceDirect（Elsevier 22 条，含 R05576）、JAMA（R06273）、BMJ（R07716）、HKUST 仓储（R07489）。
+- **实为订阅内容，需图书馆**：R06703、R06251（Nature 系）、R05600（Wiley IJD）。
+- **取不到 / 非论文**：R07419（MBZUAI 学位论文，仓储只有摘要，无文件）；R07166（IEEE DataPort 数据集页）。
+- **图书馆 69 条暂停**：UNLV EZproxy 登录已过期，Chrome 停在 UNLV 登录页，待研究者本人登录后继续。
