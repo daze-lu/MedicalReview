@@ -495,3 +495,6 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - **实为订阅内容，需图书馆**：R06703、R06251（Nature 系）、R05600（Wiley IJD）。
 - **取不到 / 非论文**：R07419（MBZUAI 学位论文，仓储只有摘要，无文件）；R07166（IEEE DataPort 数据集页）。
 - **图书馆 69 条暂停**：UNLV EZproxy 登录已过期，Chrome 停在 UNLV 登录页，待研究者本人登录后继续。
+- **2026-12-11 续（图书馆部分）**：研究者重新登录 UNLV 后，经 EZproxy 在出版方页面逐篇点击 PDF 按钮下载（Springer "Download chapter / conference paper PDF"、Wiley "Download PDF"/ePDF 下载），新取得 25 条：Springer 书章与会议论文 19、Springer 期刊 3（R06081、R06070、R05565）、Wiley 摘要增刊 3（R05411、R05313、R05373、R05297 中已核对目标摘要在增刊文本中，共 4 条）。补筛 S3 有全文增至 **140 / 307**。
+  - UNLV 未订阅（页面只提供购买）：R07186、R07649、R05671（Springer）。点击后未落盘、待重试：R06807、R06114。
+  - **EZproxy 返回"User Exceeded Data Usage"，已立即停止**（见 `failures.md`）。图书馆部分剩余 44 条未取：Elsevier 20（含 3 本 Elsevier eBooks 章节）、IEEE 6（含 ★ R05934）、Springer 5、Nature 系 2、Wolters Kluwer 3、Taylor & Francis 1、OUP 1、SAGE 1、ASCO 1、ACG 1、JEIT 1、JRAR 1。
