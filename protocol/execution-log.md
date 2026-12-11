@@ -476,3 +476,6 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - **重复 1 篇**：R07021 为 Underline 会议报告页（404），即主池 R02016（MedLA，AAAI 2026 / arXiv 2509.23725，主 S3 已纳入）；题名前缀 "322 - " 使去重漏配。
 - **待研究者处理**：R05576（ScienceDirect）出现 Cloudflare 人机验证，**不代为完成**；R07668、R07752、R07008 三篇 JMIR PDF 可取（200, %PDF-），但 Chrome 在同一站点第一次自动下载后拦截后续下载，需研究者在 Chrome 中允许该站点"自动下载"或自行点击下载。
 - 一次尝试已撤回：曾在本机 127.0.0.1 起一个接收端，让页面把已取得的 PDF 交给它；Chrome 对"公网页面访问本地网络"需要用户授权，请求挂起，未传出任何数据，已停止接收端。另：检查下载目录时一次命令误列出了整个 Downloads 目录的文件名（仅在会话内显示，未外传），此后只按论文文件名检查。
+- **2026-12-10 续**：研究者指示「继续下载，但是尚未发表的文章不要下载」→ R07008（JMIR 预印本，未录用）移出获取范围；已下载的 R05091（SSRN 预印本）是否保留留待研究者决定。研究者已在 Chrome 登录 UNLV，经 EZproxy 在出版方页面逐篇点击 PDF / 下载按钮（Chrome 内置 PDF 查看器的下载键或 Springer 的"Download conference paper PDF"，只取单章，不取整书），未用脚本批量取文件。
+- **新取得 6 篇**：R05271（IEEE JBHI）、R05749（IEEE CBMS）、R05848（IEEE）、R05596（Springer MICCAI）、R06244（Springer CHIP）、R07668（JMIR AI 录用稿）。按题名与 DOI 识别后存 `documents/DOI_*.pdf`，索引 `manual`。
+- **★★/★ 34 条现状**：已有全文 25 条；仍缺 R05515、R05934、R07752、R05576（下载被 Chrome 拦截或需人机验证）；取不到 R07441、R07617；R07008 按研究者指示不取；R07021 为 R02016 的重复。
