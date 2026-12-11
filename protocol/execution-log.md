@@ -498,3 +498,14 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - **2026-12-11 续（图书馆部分）**：研究者重新登录 UNLV 后，经 EZproxy 在出版方页面逐篇点击 PDF 按钮下载（Springer "Download chapter / conference paper PDF"、Wiley "Download PDF"/ePDF 下载），新取得 25 条：Springer 书章与会议论文 18、Springer 期刊 3（R06081、R06070、R05565）、Wiley 摘要增刊 4（R05411、R05313、R05373、R05297，按题名匹配到增刊文本）。补筛 S3 有全文增至 **140 / 307**。
   - UNLV 未订阅（页面只提供购买）：R07186、R07649、R05671（Springer）。点击后未落盘、待重试：R06807、R06114。
   - **EZproxy 返回"User Exceeded Data Usage"，已立即停止**（见 `failures.md`）。图书馆部分剩余 44 条未取：Elsevier 20（含 3 本 Elsevier eBooks 章节）、IEEE 6（含 ★ R05934）、Springer 5、Nature 系 2、Wolters Kluwer 3、Taylor & Francis 1、OUP 1、SAGE 1、ASCO 1、ACG 1、JEIT 1、JRAR 1。
+
+### E-036 · 补筛 S3 全文双人筛选：首批 139 条（2026-12-11）
+- **指示**：研究者「开始筛选 140 篇」。其中 R05374 的 Europe PMC 文本只是占位页（全文为 499 MB 整本增刊 PDF），无可筛文本，暂按未获取处理；实际筛选 139 条。
+- **流程与主池 S3 相同**：`s3_prep_backlog.py` 复用 `screening/tools/s3_prep.py` 的 digest（同一摘录规则）；种子 20261211 打乱分 4 批（35/35/35/34）→ `S3/batches/`。R-A、R-B 各 4 个独立代理，判定依据 `screening/fulltext_instructions_v2.md` 与 `S3/reviewer_brief.md`（主池说明 + 补筛专用段：增刊只判对应摘要、HTML 全文读 text_file）。各代理专用临时目录，互不可见。合并用 `s3_merge_backlog.py`（主池 `s3_merge.py` 原逻辑）。digest 含全文摘录，加入 `.gitignore`，可由脚本重建。
+- **结果**：纳入 14、排除 125；**决定层面 κ = 1.00**（po 1.00，0 条决定分歧；主池为 0.906）。两人一致的排除码：X1 67、X2 35、X7 16、X5 1、X6 1。仅排除码不同 5 条（A-R5，不计入 κ）：R05825、R05866、R05917（X1/X2）、R07131（X1/X2）、R07509（X4/X1）。pub_status 无冲突。两人 139 条理由文本无一相同；完全一致可能与本批多为明显排除有关，非独立性证据不足的信号，但记录在此供 ARB 判断。
+- **纳入 14 条**：R05271、R05603、R05801、R05899、R06304、R06311、R06804、R07076、R07252、R07664、R07809、R07814、R07842、R07850。两位评审均标注"不确定、按规则从宽纳入"的有 R05899、R06804、R07076、R07664、R07842（IN1 边界或 IN2 边界）；R07076、R07252、R07814 为自建题库（INHOUSE）。
+- **需 ARB 处理**：
+  - **R06804 与主池 R00275 是同一研究（E-033 已标出），主池 S3 判 X1 排除，补筛两人均判纳入**——同一研究两个结论，需统一。
+  - 5 条排除码冲突；背景候选 R07839、R07863。
+  - 评审提出的规则空白：论文含多代理系统但只有单模型臂在范围内基准上有数值，应判 X1 还是 X2/X4（R07509、R06785、R05091、R07274 各有不同处理）。
+  - 说明 v2 要求把 COI 记录写入 `protocol/coi_records.csv`，而作业说明禁止改 `protocol/`；本批无 COI 记录，未触发。
