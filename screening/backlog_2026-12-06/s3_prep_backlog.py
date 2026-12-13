@@ -14,6 +14,11 @@ Output  S3/pool.jsonl                 one row per backlog S3 record (307)
         S3/batches/batch_NN.jsonl     pool rows per batch (records with a digest only)
 
 Usage: python3 screening/backlog_2026-12-06/s3_prep_backlog.py [--batches 4]
+       python3 screening/backlog_2026-12-06/s3_prep_backlog.py --append [--batches 1]
+
+--append keeps every existing batch file untouched and puts only the records with a digest that are not
+yet in any batch (texts retrieved after the earlier rounds) into new batches numbered after the last one.
+The shuffle seed is SEED + the first new batch number, so each later round is reproducible on its own.
 """
 from __future__ import annotations
 
@@ -73,21 +78,33 @@ def main() -> None:
         for r in rows:
             out.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    order = sorted(ready, key=lambda r: r["record_id"])
-    random.Random(SEED).shuffle(order)
     bdir = S3 / "batches"
     bdir.mkdir(exist_ok=True)
-    for old in bdir.glob("batch_*.jsonl"):
-        old.unlink()
-    size = -(-len(order) // nb)
-    for i in range(nb):
+    first = 1
+    if "--append" in sys.argv:
+        batched, last = set(), 0
+        for old in sorted(bdir.glob("batch_*.jsonl")):
+            last = max(last, int(old.stem.split("_")[1]))
+            batched |= {json.loads(l)["record_id"] for l in old.open(encoding="utf-8") if l.strip()}
+        ready = [r for r in ready if r["record_id"] not in batched]
+        first = last + 1
+        seed = SEED + first
+        print(f"append: {len(batched)} already batched in batch_01..{last:02d}; {len(ready)} new")
+    else:
+        seed = SEED
+        for old in bdir.glob("batch_*.jsonl"):
+            old.unlink()
+    order = sorted(ready, key=lambda r: r["record_id"])
+    random.Random(seed).shuffle(order)
+    size = -(-len(order) // nb) if order else 0
+    for i in range(nb if order else 0):
         part = order[i * size:(i + 1) * size]
         if not part:
             continue
-        with (bdir / f"batch_{i + 1:02d}.jsonl").open("w", encoding="utf-8") as f:
+        with (bdir / f"batch_{first + i:02d}.jsonl").open("w", encoding="utf-8") as f:
             for r in sorted(part, key=lambda r: r["record_id"]):
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        print(f"batch_{i + 1:02d}: {len(part)}")
+        print(f"batch_{first + i:02d}: {len(part)}")
     short = [r["record_id"] for r in rows if r["retrieval_status"] in HELD and not r["digest_file"]]
     print(f"pool {len(rows)}; with digest {len(ready)}; held but text <500 chars: {short}")
 
