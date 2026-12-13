@@ -509,3 +509,11 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
   - 5 条排除码冲突；背景候选 R07839、R07863。
   - 评审提出的规则空白：论文含多代理系统但只有单模型臂在范围内基准上有数值，应判 X1 还是 X2/X4（R07509、R06785、R05091、R07274 各有不同处理）。
   - 说明 v2 要求把 COI 记录写入 `protocol/coi_records.csv`，而作业说明禁止改 `protocol/`；本批无 COI 记录，未触发。
+
+### E-037 · 补筛 S3 图书馆获取续：UNLV 额度恢复后再取 31 条（2026-12-12 至 12-13）
+- **指示**：研究者问「unlv 的额度是否恢复了」→ 经 EZproxy 打开 R05934 时已不再出现 "User Exceeded Data Usage"，而是跳到 UNLV 登录页；研究者本人登录后（AI 不输入账号密码），研究者「继续下载」「继续」。
+- **方式（守 E-028）**：逐篇打开出版商页面，点页面自带的 PDF 按钮，再在 Chrome PDF 查看器里点下载；不拼直链、不批量循环。Chrome 有时弹出 macOS「存储为」对话框，AI 对 Chrome 只有只读权限，由研究者本人点「存储」。Cookie 弹窗一律选拒绝非必要 Cookie。会议摘要增刊一律只取单条摘要：ClinicalKey 的单条摘要 PDF（R05397、R05381、R05222、R05336），或从 HTML 页只提取该条摘要正文（R05301 T&F 整本论文集、R06791 JACS「Endocrine」分区、R06984 AJG），后三条以文本归档（route `html`，`extraction/text/`），未下载整本增刊。R07273 的 DOI 指向期刊目录页，按摘要确认为 DPMN 一文，开放获取，以诚实 UA curl 取得。
+- **新取得 31 条**：IEEE R05934 ★、R05933、R05868、R05952、R05908、R06170；Springer R06114、R06807；ClinicalKey/Elsevier R05636、R06055、R05397、R05581、R07564、R05381、R05222、R05336；Elsevier 电子书章节 R07729、R07591、R07238；Nature 系 R06589、R05703，以及原列"开放但实为付费"的 R06251、R06703；Wiley R05600；OUP R05751；T&F R05301；Wolters Kluwer R06005、R06791、R06984；SAGE R05287；OPAST R07273。补筛池有正文的记录由 140 增至 **171**。
+- **确认取不到 16 条**（`retrieval_log.csv` 记 `no_access`）：UNLV 未订阅 —— Springer R05671、R07186、R07649；ScienceDirect ESWA R05560、Knowledge-Based Systems R05545（R05673、R05675 同刊，未逐篇打开，按同刊推定）、Pattern Recognition R05589、IPM R05763；IJGC 增刊摘要 R07028；JID 年会摘要 R07580；Revista Clínica Española R06858；ASCO JCO CCI 来信 R05999。其他 —— R05231 DOI 无法解析；R05416 DOI 指向 Hepatology 增刊作者索引，期刊站内检索未找到该摘要；R05719（JEIT）脚本 403、浏览器页面无响应。
+- **记录修正**：`file_dl.py` 增加同一记录重复下载的去重（相同 SHA-256 的副本删除）与按文件名指定记录（`--force`，用于标题前缀被拆开排版的 R05336 与 R07273）；此前 R07564 重复归档产生的 2 行重复日志已删除。
+- **下一步**：新取得 31 条进入补筛 S3 双人全文筛选（新批次 batch_05 起编号，避免与首批冲突）。
