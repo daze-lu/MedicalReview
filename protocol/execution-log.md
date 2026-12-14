@@ -548,3 +548,8 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
   - 归档：只复制 Zotero 存储目录中本次新增（按修改时间筛）的文件，不读其他条目、不删除源文件（`file_dl.py --dir … --keep`）。batch_1 得 21 篇，batch_2_3 得 62 篇；文件全部对应到记录。
 - **结果**：主池有 DOI 的已发表记录 150 条（扣除事后发现的 Authorea 预印本 R01220 等）中 110 条已有全文；主池有正文的记录由 548 增至 **658 / 771**。仍缺：有 DOI 的 40 条（Elsevier 15、Springer 4、Blood 摘要 3、SCITEPRESS 3 等，含 10 月确认取不到的 5 条）；无 DOI 61 条（多为 CNKI 硕士论文、CLEF/CEUR 会议论文）。
 - **记录问题**（筛选时注明）：R01220 DOI 前缀 10.22541 为 Authorea 预印本，事后改记 `preprint`（按 A-012 应 X11）；R03376 PDF 内 DOI（10.53555/xw0erc10）与记录 DOI（10.53555/mvmmjg64）不符，题名一致，按题名归档；R02833 为心脏数字健康增刊单条摘要页（2 页）；Zotero 对 Word-Sequence Entropy 一条取到的是 Submitted Version（作者稿），筛选可用，提取时以发表版为准。
+
+### E-041 · 补筛 S3 补取全文：Zotero 批量（2026-12-13）
+- **指示**：研究者「批量取补充检索文章」。补筛无全文 136 条中：预印本 49 不取（A-012）；图书馆已确认取不到 16 不重试；Zenodo/Figshare/Mendeley 存档 25 不取（数据集或代码，非同行评审发表，筛选时按 X11/X7 处理）；无 DOI 17 留待单独处理；其余 29 条出版商页面上的已发表文章（多为 Elsevier，此前被机器人验证拦住）导出为 `screening/backlog_2026-12-06/S3/zotero_import/backlog_batch_1.ris`。
+- **执行**：同 E-040（研究者已连 UNLV VPN，AI 按其此前指示在 Zotero 中点「Find Full Text」，经剪贴板导入，覆盖研究者剪贴板内容）；只复制本次新增文件。
+- **结果**：仅 5 / 29 找到全文：R05082、R05125、R06486、R07716，以及 R05685（Zotero 取到的是 medRxiv 预印本版，正式版为 IJMI；筛选可用，提取须以发表版为准）。补筛有正文的记录 171 → **176 / 307**。其余 24 条未找到：Elsevier 19（Zotero 直连 ScienceDirect 多被拦，需在浏览器逐篇取）、JAMA Pediatrics R06273、Underline 讲座 R07021、SJSU 学位论文 R07617（禁阅至 2027-05）、HKUST 学位论文 R07489、IEEE DataPort 数据集 R07166、R07419 无文件。
