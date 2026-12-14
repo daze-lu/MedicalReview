@@ -538,3 +538,13 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - 已不再需要下载的：补筛无全文的 50 条预印本、主池无全文中的约 8 条预印本，均直接记 X11，不计入 "reports not retrieved"。
 - **研究者确认处理方式**（同日）：采纳"含预印本的原结果作敏感性分析一并报告"。核对代码后发现这与现有分析结构一致：主分析口径本就只收同行评审行（`analysis/lib/selection.py` 的 `base_eligible` 要求 `peer_reviewed`），预设敏感性分析 S8「纳入预印本（IN7 门放开）」即放开该门的结果。因此修订改变的是**纳入研究的口径与 PRISMA 计数**（仅预印本的研究记 X11、不计入纳入研究），不改变主分析的计算；仅预印本研究的已提取数据保留，只用于 S8。修订前的分析输出即提交 `90c023c` 的 `analysis/outputs/analysis_provisional.json`。
 - **会改变主分析的情形**：核实后若某预印本已有同行评审版本，该研究的 `pub_status` 将改为发表、以发表版数据为准，从而进入主分析。须在核实 18 条（及另 62 条再查）之后重跑主分析与 GRADE。
+
+### E-040 · 主池 S3 补取全文：浏览器逐篇 + Zotero 批量（2026-12-13）
+- **指示**：研究者「继续下载需要的文章」（按 A-012 只取已发表的）。主池无全文 223 条 → `screening/S3/manual_retrieval_list.csv`：预印本 9（含 3 条 10.64898 medRxiv/bioRxiv 新前缀）不取；无 DOI 61；有 DOI 的已发表 153（IEEE 55、Springer 19、Elsevier 16、ACM 10、MDPI 7 等）。10 月已确认取不到的 5 条 `**` 不重试。
+- **浏览器逐篇（E-028 方式）**：研究者重新登录 UNLV 后，经 EZproxy 逐篇点 IEEE Xplore 的 PDF 按钮，取得 IEEE 26 篇（含 `*` R00347、R02204、R03051）；MDPI 1 篇（R01581）。研究者已关掉 Chrome「下载前询问保存位置」，不再弹存储对话框。归档脚本此前与下载并行运行导致漏收，改为下一轮再归档。
+- **改用 Zotero 批量**：研究者问能否用平台 API 批量下载。答复：经代理由 AI 系统性抓取出版商 PDF 不可（E-028）；开放获取 API 可行但增量小；出版商 TDM API 需研究者申请密钥且多要校园 IP。研究者选 Zotero。核查本机 Zotero 10.0.9 程序代码：桌面版设置里无代理页，「查找全文」直接访问 doi.org / Unpaywall，不经 EZproxy；研究者随后连上 UNLV VPN。
+  - 剩余 118 条有 DOI 的已发表记录导出为 `screening/S3/zotero_import/batch_{1,2,3}.ris`（每条带标签 `MedicalReview-S3` 与记录号）。
+  - **偏离 E-028，经研究者明确指示**：研究者先让 AI 查看结果，随后说「你来点看看」。AI 经 computer-use 在 Zotero 中全选合集并点右键「Find Full Text」（两次：batch_1 40 条；batch_2、3 合并 78 条，经剪贴板导入，覆盖了研究者剪贴板内容）。下载由 Zotero 按其正常速率、经研究者的 VPN 完成，AI 未写脚本访问出版商。
+  - 归档：只复制 Zotero 存储目录中本次新增（按修改时间筛）的文件，不读其他条目、不删除源文件（`file_dl.py --dir … --keep`）。batch_1 得 21 篇，batch_2_3 得 62 篇；文件全部对应到记录。
+- **结果**：主池有 DOI 的已发表记录 150 条（扣除事后发现的 Authorea 预印本 R01220 等）中 110 条已有全文；主池有正文的记录由 548 增至 **658 / 771**。仍缺：有 DOI 的 40 条（Elsevier 15、Springer 4、Blood 摘要 3、SCITEPRESS 3 等，含 10 月确认取不到的 5 条）；无 DOI 61 条（多为 CNKI 硕士论文、CLEF/CEUR 会议论文）。
+- **记录问题**（筛选时注明）：R01220 DOI 前缀 10.22541 为 Authorea 预印本，事后改记 `preprint`（按 A-012 应 X11）；R03376 PDF 内 DOI（10.53555/xw0erc10）与记录 DOI（10.53555/mvmmjg64）不符，题名一致，按题名归档；R02833 为心脏数字健康增刊单条摘要页（2 页）；Zotero 对 Word-Sequence Entropy 一条取到的是 Submitted Version（作者稿），筛选可用，提取时以发表版为准。
