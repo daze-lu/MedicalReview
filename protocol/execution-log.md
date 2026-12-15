@@ -553,3 +553,16 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
 - **指示**：研究者「批量取补充检索文章」。补筛无全文 136 条中：预印本 49 不取（A-012）；图书馆已确认取不到 16 不重试；Zenodo/Figshare/Mendeley 存档 25 不取（数据集或代码，非同行评审发表，筛选时按 X11/X7 处理）；无 DOI 17 留待单独处理；其余 29 条出版商页面上的已发表文章（多为 Elsevier，此前被机器人验证拦住）导出为 `screening/backlog_2026-12-06/S3/zotero_import/backlog_batch_1.ris`。
 - **执行**：同 E-040（研究者已连 UNLV VPN，AI 按其此前指示在 Zotero 中点「Find Full Text」，经剪贴板导入，覆盖研究者剪贴板内容）；只复制本次新增文件。
 - **结果**：仅 5 / 29 找到全文：R05082、R05125、R06486、R07716，以及 R05685（Zotero 取到的是 medRxiv 预印本版，正式版为 IJMI；筛选可用，提取须以发表版为准）。补筛有正文的记录 171 → **176 / 307**。其余 24 条未找到：Elsevier 19（Zotero 直连 ScienceDirect 多被拦，需在浏览器逐篇取）、JAMA Pediatrics R06273、Underline 讲座 R07021、SJSU 学位论文 R07617（禁阅至 2027-05）、HKUST 学位论文 R07489、IEEE DataPort 数据集 R07166、R07419 无文件。
+
+### E-042 · 主池 S3 双人全文筛选：批次 17–20（110 条新取全文）（2026-12-14/15）
+- **范围**：E-040 新取得全文的 110 条主池记录（主池有正文 548 → 658）。批次文件置于中性目录 `screening/S3/batches/S3_batch_{17..20}.jsonl`（洗牌种子 20261213，避开 RB/batches 旧批次），每行含 digest/text/full_text_file 路径。R-A、R-B 各自独立判定，依据 `screening/fulltext_instructions_v2.md`（含 A-012 口径：预印本按 v2 正常判定并标 `pub_status=preprint`，X11 排除留待 finalize）。
+- **准备**：`s3_prep.py` 生成 110 份新 digest；因新 digest 为版权文本摘录，`.gitignore` 增加 `screening/S3/digests/`（10 月已跟踪的 548 份保持跟踪不变，`git checkout` 还原旧 digest，避免改动第一轮评审所见输入）；`pool.jsonl` 重新生成（771 条、658 有 digest、113 条 X10 候选）。
+- **执行波折**：首轮 8 个评审代理全部因账号周用量上限（HTTP 429）失败；重开后网关（`ANTHROPIC_BASE_URL=http://127.0.0.1:8080`）频繁 5 分钟流超时（ECONNRESET / stream idle timeout），8 个代理先后中断多次，R-A batch 20 代理另因上下文膨胀压缩失败而弃用、换新代理重开。应对：全部改为"边判边增量落盘"，中断即从原上下文恢复；已判定记录零丢失。根治建议（已告知研究者）：设 `CLAUDE_STREAM_IDLE_TIMEOUT_MS=1800000`。
+- **结果**（`s3_merge.py` 合并，658 条双人判定齐全）：
+  - 分批 κ：b17 = 0.4717（po 0.929，2 条决定分歧）、b18 = 0.8871（1 条）、b19 = 1.000、b20 = 1.000。b17 偏低主要因 R03328、R04695 两条实质分歧（均 R-B 纳入 / R-A 排除 X2）。
+  - 新增纳入（本轮）：R02825 PrismPrompt（b17，双人一致）、R03328 DoctorRAG（b17，分歧）、R04695 AgentChain（b17，分歧）、R01380 med-guard、R01948 ai-on-trial、R02475 tcm-casf-mas、R03073 bayesian-decoding-game、R04720 multi-llm-collab-attacks（b18，双人一致）、R01861 icer（b18，分歧：R-B 纳入 INHOUSE / R-A 排除 X2）、R02504 BlkMaC（b19，双人一致）、R00347 CRITIC-RAG、R03206 CARE（b20，双人一致）。
+  - 理由码冲突 23 条（b17–20，均同为排除、码归属不同，如 X1 vs X2），进 `code_conflicts.csv` 待核。
+  - 预印本：仅 R01220（Authorea，X2 排除 + `pub_status=preprint`）；R03877 取到 arXiv 投稿版但有期刊 DOI（EAAI），标 published 并注明版本；其余全部 published。
+  - **记录问题**：R03376 证实 DOI/题录不符——全文实为酒精依赖男性抑郁与性功能障碍横断面调查（HAMD/ASEX，DOI 10.53555/xw0erc10），与题录 agentic-AI 综述无关，双人一致按实际内容排除（X1），register 需注明；R02283 digest 文本与题录不符（正文为无关会议摘要），双人一致排除。
+- **需 ARB 裁定**（新增 3 条决定分歧）：R03328（venue 字符串 NeurIPS vs DOI 指向 10.52202 会议录；MedQA 兼作 KB 源）、R04695（结果以攻击诱导 ASR/准确率下降报告 vs 干净考试成绩）、R01861（INHOUSE EHRNoteQA 多选 vs X2）。另有评审自行标注的边界记录：R02825（边缘专家 deliberation 强度）、R03206（CARE 未跑赢 Zero-shot，纳入依据 IN1–IN3；Coordination Agent"综合讨论"是否构成内容裁决）、R00347（3B 小模型 verifier 是否合格代理）、R04720（安全论文仅 Attack-III 臂满足 IN2）、R02504（controller 聚合偏编排还是裁决）、R01380/R02475（INHOUSE 判定）、R03073（generator/verifier 可能同模型角色扮演）、R00582 与 R02204 为同一研究两个版本（均 X1 排除，已注明配对）。
+- **现状**：主池 S3 已筛 658 / 771（有全文者全部完成双人筛选）；剩余 113 条无全文（40 有 DOI + 61 无 DOI + 12 其他）。补筛 S3 不受影响。
