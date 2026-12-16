@@ -1,0 +1,88 @@
+%% main.tex — npj Digital Medicine draft (systematic review)
+%% Class per paper/npj_template/README.md: \documentclass[pdflatex,sn-nature]{sn-jnl} (npj journals
+%% submit through eJP, which needs the pdflatex option).
+%% Body text lives in parts/*.tex; numbers come only from generated macros:
+%%   numbers.tex, numbers_extra.tex   <- emit_manuscript_numbers.py (regenerate after any pipeline change)
+%% Springer Nature asks for a single .tex file at final submission; \input is used for this working
+%% draft and the parts will be inlined before submission.
+
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+% Numeric macros end in \xspace; these tokens must not get a space in front of them.
+\xspaceaddexceptions{\% \ensuremath \_ \$ \{ \} \/}
+
+\raggedbottom
+
+\input{numbers}
+\input{numbers_extra}
+\input{parts/01_title_abstract}% defines \paperTitle, \paperShortTitle, \paperKeywords, \paperAbstract, \paperAbstractShort
+
+% English draft-status box. It replaces numbers.tex's own \ProvisionalBanner (written in Chinese)
+% and is built from the same generated macros, plus the unfinalised screening counts.
+\newcommand{\DraftStatusBox}{%
+\begin{center}\fcolorbox{red}{yellow!20}{\parbox{0.94\linewidth}{
+\textbf{DRAFT --- NOT FOR CITATION.} All numbers are provisional. Full-text screening is not
+finalised (\FlowPendingDecisions\ main-arm reports reviewed but not settled; \BacklogPendingDecisions\
+supplementary-arm reports with full text in hand not yet dual-reviewed). Amendment A-012 (exclusion
+of preprint-only studies, code X11) is not yet applied to the flow counts. Extraction is reconciled
+for \Reconciled\ of \StudiesTotal\ included studies, including all \PrimaryStudies\ studies of the
+primary analysis. The review is not yet registered. The tests of H1--H4, the comparator-type
+gradient and the cost-efficiency indices have not been computed. Regenerate numbers.tex and
+numbers\_extra.tex with \texttt{emit\_manuscript\_numbers.py} after the pipeline is re-run.}}\end{center}}
+
+\begin{document}
+
+\title[\paperShortTitle]{\paperTitle}
+
+% Author details are deliberately left as placeholders: to be completed by the authors.
+\author*[1]{\fnm{[Given name]} \sur{[Family name]}}\email{[corresponding author e-mail]}
+\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}
+
+% Use \paperAbstract for the working draft (organised by the PRISMA 2020 abstract checklist) and
+% \paperAbstractShort for submission, once the journal's current word limit has been checked.
+\abstract{\paperAbstract}
+
+\keywords{\paperKeywords}
+
+\maketitle
+
+\DraftStatusBox
+
+\input{parts/02_introduction}
+\input{parts/03_methods_a}
+\input{parts/04_methods_b}
+\input{parts/05_methods_c}
+\input{parts/06_results}
+\input{parts/07_discussion}
+
+\backmatter
+
+\input{parts/08_other_information}
+
+\bmhead{Supplementary information}
+Supplementary Note 1, full search strategies for every source (PRISMA-S); Supplementary Note 2,
+amendments and deviations; Supplementary Table 3, full-text exclusion list with the item-16b
+boundary cases; Supplementary Table 4, full table of study characteristics; Supplementary Table 5,
+per-study risk-of-bias judgements with reasons; Supplementary Table 6, per-comparison data; and the
+PRISMA 2020 checklist with page numbers. To be assembled from the project repository before
+submission.
+
+\bmhead{Acknowledgements}
+To be completed by the authors.
+
+\bibliography{refs,refs_included}
+
+\end{document}

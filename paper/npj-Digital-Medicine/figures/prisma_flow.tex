@@ -1,0 +1,93 @@
+% figures/prisma_flow.tex — PRISMA 2020 flow diagram (item 16a), driven entirely by generated macros.
+% Included from parts/06_results.tex. Two database routes are shown because they were screened in
+% two arms: the main search (with the citation search) and the supplementary search with the OpenAlex
+% run of 1 October. Counts are the current state of the pipeline and include decisions not yet settled.
+\begin{sidewaysfigure}[p]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  stage/.style={font=\scriptsize\bfseries, align=left, anchor=base west},
+  box/.style={draw, rounded corners=2pt, align=left, inner sep=3.5pt, anchor=north west},
+  arm/.style={box, text width=4.7cm},
+  excl/.style={box, text width=2.6cm, fill=black!6},
+  arr/.style={-{Stealth[length=1.8mm]}, semithick}]
+
+% ---------------- column x positions (cm); the rotated text block is 19.4 cm wide ----------------
+\def\xc{0}      % stage labels
+\def\xm{2.9}    % main-arm boxes
+\def\xe{7.95}   % main-arm exclusions
+\def\xs{11.05}  % supplementary-arm boxes
+\def\xf{16.1}   % supplementary-arm exclusions
+
+% ---------------- row 1: identification ----------------
+\node[arm] (m1) at (\xm,0) {\textbf{Main arm.} Records identified from databases
+($n=\SrcMainDatabases$; seven sources, 25 September 2026) and by citation search ($n=\SrcCitations$).
+Total $n=\FlowIdentified$.};
+\node[excl] (e1) at (\xe,0) {Duplicates removed before screening ($n=\FlowDuplicates$)};
+
+\node[arm] (s1) at (\xs,0) {\textbf{Supplementary arm.} Records identified from databases
+($n=\SuppRouteIdentified$: OpenAlex $n=\SrcOpenAlex$; Embase, Scopus and Web of Science
+$n=\SuppExportedTotal$). Cochrane Library: $n=\SuppCochraneHits$ hits, not exported.};
+\node[excl] (f1) at (\xf,0) {Removed before screening: already screened, or duplicates
+($n=\SuppRouteRemoved$)};
+
+% ---------------- row 2: screening ----------------
+\node[arm] (m2) at (\xm,-2.95) {Title screening: $n=\FlowScreened$, excluded $\FlowSOneExcluded$.
+Title-and-abstract screening: $n=\FlowSTwoScreened$ (incl.\ \KappaSTwoBMainN\ re-screened after their
+abstracts were obtained), excluded $\FlowSTwoExcluded$.};
+
+\node[arm] (s2) at (\xs,-2.95) {New records ($n=\BacklogRecords$; \BacklogCarriedOver\ kept the earlier
+decision of the screened record they duplicate). Title screening: $n=\BacklogScreened$, excluded
+$\BacklogSOneExcluded$. Title-and-abstract screening: $n=\BacklogSTwoScreened$, excluded
+$\BacklogSTwoExcluded$.};
+
+% ---------------- row 3: eligibility ----------------
+\node[arm] (m3) at (\xm,-5.95) {Reports sought for retrieval ($n=\FlowSought$); not retrieved
+($n=\FlowNotRetrieved$); assessed for eligibility ($n=\FlowAssessed$)};
+\node[excl] (e3) at (\xe,-5.95) {Excluded ($n=\FlowExcludedReports$): not a multi-agent system $\FlowExclXOne$; not an
+examination multiple-choice task $\FlowExclXTwo$; not original research $\FlowExclXSeven$; no
+extractable result $\FlowExclXFive$; no baseline $\FlowExclXSix$. Reviewed, not yet settled:
+$n=\FlowPendingDecisions$};
+
+\node[arm] (s3) at (\xs,-5.95) {Reports sought for retrieval ($n=\BacklogSought$); not retrieved
+($n=\BacklogNotRetrieved$); full text assessed ($n=\BacklogAssessed$)};
+\node[excl] (f3) at (\xf,-5.95) {Excluded ($n=\BacklogExcludedReports$): not a multi-agent system
+$\BacklogExclXOne$; not an examination multiple-choice task $\BacklogExclXTwo$; not original research
+$\BacklogExclXSeven$; no extractable result $\BacklogExclXFive$; no baseline $\BacklogExclXSix$; reason
+code not yet unified $\BacklogExclUncoded$.
+Full text in hand, not yet reviewed: $n=\BacklogPendingDecisions$};
+
+% ---------------- row 4: included ----------------
+\node[arm] (m4) at (\xm,-8.35) {\textbf{Reports included ($n=\FlowIncludedReports$;
+\FlowIncludedStudies\ studies)}: peer-reviewed \IncPublished, preprints \IncPreprint, status not
+recorded \IncPubUnknown. Primary analysis: \MainK\ studies recorded as peer-reviewed
+(\StudPubUnverified\ with the venue unconfirmed), \MainN\ matched comparisons.};
+\node[arm] (s4) at (\xs,-8.35) {\textbf{Reports included ($n=\BacklogIncludedReports$)}:
+peer-reviewed \BacklogIncPublished, preprints \BacklogIncPreprint. Not yet extracted.};
+
+% ---------------- arrows ----------------
+\draw[arr] (m1.south) -- (m2.north);
+\draw[arr] (m1.east) -- (e1.west);
+\draw[arr] (s1.south) -- (s2.north);
+\draw[arr] (s1.east) -- (f1.west);
+\draw[arr] (m2.south) -- (m3.north);
+\draw[arr] (s2.south) -- (s3.north);
+\draw[arr] (m3.south) -- (m4.north);
+\draw[arr] (m3.east) -- (e3.west);
+\draw[arr] (s3.south) -- (s4.north);
+\draw[arr] (s3.east) -- (f3.west);
+
+% ---------------- stage labels ----------------
+\node[stage] at (\xc,-0.75) {Identification};
+\node[stage] at (\xc,-3.45) {Screening};
+\node[stage] at (\xc,-6.35) {Eligibility};
+\node[stage] at (\xc,-8.80) {Included};
+
+\end{tikzpicture}
+\caption{PRISMA 2020 flow of records through the review (provisional). The main search and the
+supplementary search with the OpenAlex run were screened in two arms with the same rules; database and
+citation-search records were de-duplicated together before screening; reports
+reviewed but not settled, and full texts in hand but not yet reviewed, are shown explicitly and enter
+no synthesis. Amendment A-012 (exclusion of preprint-only studies, X11) is not yet reflected in these
+counts.}\label{fig:prisma}
+\end{sidewaysfigure}
