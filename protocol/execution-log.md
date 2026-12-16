@@ -566,3 +566,8 @@ R01364「Enhancing Medical Question Answering via a Multi-Agent Debate Framework
   - **记录问题**：R03376 证实 DOI/题录不符——全文实为酒精依赖男性抑郁与性功能障碍横断面调查（HAMD/ASEX，DOI 10.53555/xw0erc10），与题录 agentic-AI 综述无关，双人一致按实际内容排除（X1），register 需注明；R02283 digest 文本与题录不符（正文为无关会议摘要），双人一致排除。
 - **需 ARB 裁定**（新增 3 条决定分歧）：R03328（venue 字符串 NeurIPS vs DOI 指向 10.52202 会议录；MedQA 兼作 KB 源）、R04695（结果以攻击诱导 ASR/准确率下降报告 vs 干净考试成绩）、R01861（INHOUSE EHRNoteQA 多选 vs X2）。另有评审自行标注的边界记录：R02825（边缘专家 deliberation 强度）、R03206（CARE 未跑赢 Zero-shot，纳入依据 IN1–IN3；Coordination Agent"综合讨论"是否构成内容裁决）、R00347（3B 小模型 verifier 是否合格代理）、R04720（安全论文仅 Attack-III 臂满足 IN2）、R02504（controller 聚合偏编排还是裁决）、R01380/R02475（INHOUSE 判定）、R03073（generator/verifier 可能同模型角色扮演）、R00582 与 R02204 为同一研究两个版本（均 X1 排除，已注明配对）。
 - **现状**：主池 S3 已筛 658 / 771（有全文者全部完成双人筛选）；剩余 113 条无全文（40 有 DOI + 61 无 DOI + 12 其他）。补筛 S3 不受影响。
+
+### E-043 · 按 D-041 缩减待取全文清单、登记 X10（2026-12-16）
+- **操作**：`screening/manual_download_2026-12-15.md` 按 D-041 改写，只保留再试一次的 83 条（A1 有 DOI 未试 54 条；B 无 DOI 可公开获取 29 条）；其余 75 条写入 `screening/S3/x10_register.csv`（`status=X10`，`barrier` 三类：`confirmed_no_access_via_UNLV` 26、`chinese_source_no_UNLV_route` 19、`source_unverifiable` 30），83 条记 `pending_manual`。登记表覆盖主池与补筛两池（`pool` 列）。
+- **对流程计数的影响**：无。`analysis/flow_counts.py` 与 `emit_manuscript_numbers.py` 按 `fulltext_index.csv` 中有无全文计 "reports not retrieved"，本来就包括这 158 条；研究者每取到一篇，该数即减一。
+
