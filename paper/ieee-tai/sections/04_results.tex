@@ -1,0 +1,297 @@
+%% sections/04_results.tex -- PRISMA 2020 items 16-22.
+%% NUMBER RULE: no literal result; every number is a macro (shared/numbers*.tex, tai_numbers.tex).
+%% \Main* is the reconciled primary analysis; \SensSix* is S6. \TaiShift* = change in the median over
+%% comparisons; the Robust column comes from the analysis code (study-level medians); build_tai.py asserts
+%% that both levels give the same verdict. Sentences that group several analyses under one
+%% macro ("at most \TaiShiftNineAbs") were checked against all \TaiShift* values at each build.
+
+\section{Results}\label{sec:results}
+
+\subsection{Study Selection}\label{sec:results-selection}
+
+Fig.~\ref{fig:prisma} shows the flow of records. Of \FlowSought\ reports sought in the main search,
+\FlowNotRetrieved\ could not be retrieved. Of the \FlowAssessed\ assessed, \FlowDecided\ were decided
+before the data were extracted: \FlowIncludedReports\ reports of \FlowIncludedStudies\ studies were
+included, and most exclusions were not LLM multi-agent systems (X1, \FlowExclXOne) or not examination
+multiple-choice tasks (X2, \FlowExclXTwo). The remaining \TaiLateScreened, obtained later, were screened
+in duplicate after extraction: \TaiLateIncluded\ were included by both reviewers, \TaiLateExcluded\
+excluded and \TaiLatePending\ await adjudication. These and the \BacklogIncludedReports\ reports
+included from the supplementary search have not been extracted and do not enter the analyses.
+
+Of the \ExdecStudies\ included studies, \ExdecInPrimary\ contributed to the primary analysis,
+\ExdecNoPairedValue\ reported no paired comparison and \ExdecExcludedWithComparator\ failed an admission
+criterion: available only as a preprint (\GatePreprint), no primary-tier benchmark (\GateTierNotPrimary),
+no within-study comparison with a single-agent baseline (\GateNoTypeA), no comparison on the same
+backbone and items (\GateMatchLevel), an attribution flag on every comparison (\GateAttribution), a
+baseline chosen on accuracy (\GateBaselineOnOutcome), or no comparison meeting all criteria at once
+(\GateRowCombination) (Table~S2).
+
+\input{figures/prisma_flow}
+
+\subsection{Characteristics of the Primary Studies}\label{sec:results-characteristics}
+
+The \MainK\ primary studies (Table~\ref{tab:studies}) contributed \RowsPrimary\ comparison rows
+(Table~S3). Of these, \TieRows\ formed \TieSets\ tie sets, each reduced to its median, leaving \MainN\
+comparisons. MedQA supplied \BenchMedQAN\ comparisons (\BenchMedQAStudies\ studies), the medical subsets
+of MMLU \BenchMMLUMedN\ (\BenchMMLUMedStudies\ studies) and MedMCQA \BenchMedMCQAN\
+(\BenchMedMCQAStudies\ studies). Most comparisons (\SubgScaleSixN\ of \MainN) used closed-source or
+undisclosed models or systems built from models of different scale bands; the distribution by scale band
+and number of agents is in Table~S4. Proposed systems supplied \TaiArmProposedN\ comparisons and
+competing multi-agent systems re-run by the study authors \TaiArmCompetitorN. Debate and parallel
+generation were each used in \SubgMechDebateK\ and \SubgMechParallelK\ studies, role specialization in
+\SubgMechRoleK, hierarchy in \SubgMechHierK\ and verification or critique in \SubgMechVerifyK. Reasoning models were the backbone, or one
+of the backbones, in \TaiReasoningRows\ rows from \TaiReasoningStudies\ studies. The matched baseline was
+zero-shot direct prompting in \BaseZeroShotDirectPct\% of comparisons, zero-shot chain-of-thought in
+\BaseZeroShotCotPct\% and chain-of-thought with self-consistency in \BaseCotSelfConsistencyPct\%. The
+peer-reviewed venue of \StudPubUnverified\ study awaits confirmation.
+
+\begin{table*}[!t]
+\caption{Studies Contributing to the Primary Analysis, in Descending Order of Median Gain}
+\label{tab:studies}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllllrrcl@{}}
+\toprule
+Study & Ref. & Benchmark(s) & Scale band(s) & Agents & $n$ & $\Delta$Acc & S6 & RoB & $R$ \\
+\midrule
+\inputrows{tables/tab_studies.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\textwidth}{\footnotesize $n$, comparisons after tie sets were reduced to their median;
+$\Delta$Acc, median gain against the matched baseline (pp); S6, the same against the strongest reported
+single agent; RoB, overall risk of bias (H, high; SC, some concerns; L, low); $R$, median ratio of LLM
+calls per question to the baseline's (US\$, ratio of monetary cost; tok, ratio of tokens; below 1, the
+multi-agent system was cheaper); NR, not reported. Scale bands by active parameters: SB1 $\leq$4B, SB2 $>$4--10B, SB3 $>$10--35B, SB4
+$>$35--90B, SB5 $>$90B open-weight, SB6 closed-source, undisclosed, or a system built from models of
+different bands. Agents: A1 two, A2 three to four, A3 five to seven, A4 eight or more, A5 dynamic.
+MMLU-med, medical subsets of MMLU. $^{a}$Peer-reviewed venue awaiting confirmation; the preprint is
+cited. $^{b}$Call ratios derived by us from the described architecture.}
+\end{table*}
+
+\subsection{Risk of Bias}\label{sec:results-rob}
+
+All \StudiesTotal\ included studies were rated: \RobAllHigh\ were at high overall risk of bias,
+\RobAllSome\ had some concerns and \RobAllLow\ were at low risk. Among the \MainK\ primary studies,
+\RobPrimaryHigh\ were at high risk and none at low risk (Table~\ref{tab:robdomains}; per-study
+judgments in Table~S5). Model-version traceability (D3) was rated high in \RobPrimDThreeHigh\ and
+randomness and uncertainty (D4) in \RobPrimDFourHigh\ primary studies, because most studies named a model
+family without a dated version and reported a single run. Studies at high risk supplied
+\GradeRiskHighRows\ of the \GradeRiskAllRows\ primary rows (\GradeRiskHighPct\%).
+
+\begin{table}[!t]
+\caption{Risk of Bias by Domain in the \MainK\ Primary Studies (Number of Studies)}
+\label{tab:robdomains}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Judgment & Overall & D1 & D2 & D3 & D4 & D5 & D6 \\
+\midrule
+Low & \RobPrimaryLow & \RobPrimDOneLow & \RobPrimDTwoLow & \RobPrimDThreeLow & \RobPrimDFourLow & \RobPrimDFiveLow & \RobPrimDSixLow \\
+Some concerns & \RobPrimarySome & \RobPrimDOneSome & \RobPrimDTwoSome & \RobPrimDThreeSome & \RobPrimDFourSome & \RobPrimDFiveSome & \RobPrimDSixSome \\
+High & \RobPrimaryHigh & \RobPrimDOneHigh & \RobPrimDTwoHigh & \RobPrimDThreeHigh & \RobPrimDFourHigh & \RobPrimDFiveHigh & \RobPrimDSixHigh \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize D1, baseline comparability; D2, evaluation set and sampling; D3,
+model-version traceability; D4, randomness and uncertainty; D5, selective reporting; D6, separability of
+attribution. D1, D5 and D6 are critical domains: a high rating on any of them makes the overall
+rating high.}
+\end{table}
+
+\subsection{Accuracy Gain Against the Matched Baseline (RQ1)}\label{sec:results-primary}
+
+Against the matched baseline, the median gain over the \MainN\ comparisons was \MainMedian\pp\ (95\% CI
+\MainCIlo\ to \MainCIhi), and the median of study-level medians was \MainStudyMedian\pp\
+(\MainStudyCIlo\ to \MainStudyCIhi). Of the comparisons, \MainPctAtMID\% reached the MID of \MID\pp, and
+\MainPosStudies\ of the \MainK\ studies had a positive median. Effects varied widely: the interquartile
+range ran from \MainQOne\ to \MainQThree\pp, \MainNegRows\ comparisons were negative, and
+\MainNegStudies\ studies had a negative median (Fig.~\ref{fig:perstudy}).
+
+Three contrasts made after the data had been seen qualify this estimate. First, systems that a study
+proposed had a higher median gain (\TaiArmProposedMedian\pp, 95\% CI \TaiArmProposedCIlo\ to
+\TaiArmProposedCIhi; \TaiArmProposedK\ studies) than re-run competing systems (\TaiArmCompetitorMedian\pp,
+\TaiArmCompetitorCIlo\ to \TaiArmCompetitorCIhi; \TaiArmCompetitorK\ studies); within the
+\TaiArmPairK\ studies that had both, the median difference was \TaiArmPairMedian\pp\ (\TaiArmPairCIlo\ to
+\TaiArmPairCIhi). Second, systems built from several different models supplied \TaiHeteroRows\ rows from
+\TaiHeteroStudies\ studies; without them, the median was \TaiNoHeteroMedian\pp\ (\TaiNoHeteroCIlo\ to
+\TaiNoHeteroCIhi; \TaiNoHeteroK\ studies). Third, in the \TieSets\ tie sets the gain of one multi-agent
+arm differed across the tied baselines by a median of \TieRangeMedian\pp, mainly because
+\TaiTieSetsEnsemble\ of these sets (\TaiTieSetsEnsembleStudies\ studies) held the results of a system's
+member models; reducing every tie set to its least favorable baseline, for these sets the best member
+model, gave a median of \TaiTieMinMedian\pp.
+
+\subsection{Dependence on the Comparator (RQ2)}\label{sec:results-s6}
+
+Against the strongest reported single agent (\SensSixK\ studies, \SensSixN\ comparisons), the median
+gain was \SensSixMedian\pp\ (95\% CI \SensSixCIlo\ to \SensSixCIhi), and the median of study-level
+medians was \SensSixStudyMedian\pp. The interval includes both zero and the MID, and its
+upper limit is below the primary median. Of the comparisons,
+\SensSixPctAtMID\% reached the MID and \SensSixNegRows\ were negative, and \SensSixNegStudies\ studies
+had a negative median. The median gain fell by \TaiShiftSixAbs\pp, more than the MID, so the primary
+estimate fails the pre-specified robustness criterion. The S6 median was lower than the primary median
+in \SSixLowerStudies\ studies and equal in \SSixEqualStudies, in which the matched baseline was itself
+the most accurate single agent. The two benchmarking studies that compared many frameworks illustrate
+the range: MedAgentBoard \cite{st063} gave \StudyMedagentboardMedian\pp\ against the matched baseline and
+\StudyMedagentboardSSixMedian\pp\ against the strongest reported single agent, and MedicalAgentsBench
+\cite{st065} gave \StudyMedicalagentsbenchMedian\ and \StudyMedicalagentsbenchSSixMedian\pp. Before the
+corrections described in Section~\ref{sec:methods-extraction} and Table~S1, the S6 median was
+\TaiSSixPreMedian\pp\ (\TaiSSixPreCIlo\ to \TaiSSixPreCIhi; \TaiSSixPreK\ studies), with the same
+verdict.
+
+\input{figures/per_study_fig}
+
+\subsection{Sensitivity Analyses}\label{sec:results-sensitivity}
+
+Apart from S6, no sensitivity analysis moved the median gain by the MID (Table~\ref{tab:sensitivity}).
+Excluding rows at high risk of bias for baseline comparability (S1) or selective reporting (S3),
+excluding retrieval or tool use (S4, corrected filter, which removed \RowsRagTool\ rows from
+\StudRagTool\ studies), excluding the study with author overlap (S7), or admitting secondary-tier and
+evidence-map sets (S9) moved it by at most \TaiShiftNineAbs\pp. Admitting the reconciled
+preprint-only studies (S8) lowered it by \TaiShiftEightAbs\pp, but S8 and S9 cover only reconciled studies
+and cannot show how the unreconciled evidence would change the estimate. One comparison per study (S5)
+lowered it by \TaiShiftFiveAbs\pp\ and necessarily discards most comparisons. The analysis restricted to
+strictly matched comparisons (S2) was empty because the extraction did not record whether prompting and
+call budget were both equal, so no comparison was coded as strictly matched.
+
+\begin{table}[!t]
+\caption{Sensitivity Analyses of the Median Gain (pp)}
+\label{tab:sensitivity}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrcrrc@{}}
+\toprule
+ & $k$ & $n$ & Median & 95\% CI & St.\ med. & Shift & Robust \\
+\midrule
+Primary & \MainK & \MainN & \MainMedian & \MainCIlo, \MainCIhi & \MainStudyMedian & -- & -- \\
+S1 & \SensOneK & \SensOneN & \SensOneMedian & \SensOneCIlo, \SensOneCIhi & \SensOneStudyMedian & \TaiShiftOne & \SensOneRobust \\
+S2 & \SensTwoK & \SensTwoN & -- & -- & -- & -- & n/a \\
+S3 & \SensThreeK & \SensThreeN & \SensThreeMedian & \SensThreeCIlo, \SensThreeCIhi & \SensThreeStudyMedian & \TaiShiftThree & \SensThreeRobust \\
+S4$^{a}$ & \SensFourCorrK & \SensFourCorrN & \SensFourCorrMedian & \SensFourCorrCIlo, \SensFourCorrCIhi & \SensFourCorrStudyMedian & \TaiShiftFourCorr & \SensFourCorrRobust \\
+S5 & \SensFiveK & \SensFiveN & \SensFiveMedian & \SensFiveCIlo, \SensFiveCIhi & \SensFiveStudyMedian & \TaiShiftFive & no$^{b}$ \\
+S6 & \SensSixK & \SensSixN & \SensSixMedian & \SensSixCIlo, \SensSixCIhi & \SensSixStudyMedian & \TaiShiftSix & \SensSixRobust \\
+\ifanonymous
+S7 & --$^{d}$ & --$^{d}$ & --$^{d}$ & --$^{d}$ & --$^{d}$ & --$^{d}$ & \SensSevenRobust \\
+\else
+S7 & \SensSevenK & \SensSevenN & \SensSevenMedian & \SensSevenCIlo, \SensSevenCIhi & \SensSevenStudyMedian & \TaiShiftSeven & \SensSevenRobust \\
+\fi
+S8 & \SensEightK & \SensEightN & \SensEightMedian & \SensEightCIlo, \SensEightCIhi & \SensEightStudyMedian & \TaiShiftEight & (\SensEightRobust)$^{c}$ \\
+S9 & \SensNineK & \SensNineN & \SensNineMedian & \SensNineCIlo, \SensNineCIhi & \SensNineStudyMedian & \TaiShiftNine & (\SensNineRobust)$^{c}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize S1, exclude rows rated high for baseline comparability; S2,
+strictly matched comparisons only; S3, exclude rows rated high for selective reporting; S4, exclude
+retrieval or tool use; S5, one comparison per study; S6, strongest reported single agent as comparator;
+S7, exclude the study with author overlap; S8, admit preprint-only studies; S9, admit secondary-tier and
+evidence-map sets. $k$, studies; $n$, comparisons; Median and CI over comparisons (bootstrap over
+studies); St.\ med., median of study-level medians; Shift, change in the median over comparisons from
+the primary analysis; Robust, shift below the MID (\MID\pp) at both levels, no change of direction and at most
+half the comparisons removed. S1--S6 were pre-specified, S7--S9 added by amendment. $^{a}$Corrected filter. $^{b}$Fails only
+the retention criterion, which one comparison per study necessarily trips. $^{c}$Reconciled studies
+only (Section~\ref{sec:methods-synthesis}); robustness to the full evidence cannot be judged.
+\ifanonymous $^{d}$Withheld for anonymous review because it could identify the study.\fi}
+\end{table}
+
+\subsection{Inference Cost (RQ3)}\label{sec:results-cost}
+
+A cost ratio could be computed for \RowsR\ of the \RowsPrimary\ primary rows (\RowsRPct\%) from \StudR\
+of the \MainK\ studies, in three units that cannot be combined. For LLM calls per question
+(\StudRCalls\ studies), study-level median ratios were \TaiRCallsRepStudyMin\ to \TaiRCallsRepStudyMax\
+where reported and \TaiRDerivedStudyMedian\ in the one study whose ratios we derived; for tokens
+(\StudRTokens\ studies), \TaiRTokensStudyMin\ to \TaiRTokensStudyMax; and for monetary cost (\StudRUsd\
+studies), \TaiRUsdStudyMin\ to \TaiRUsdStudyMax. The call ratios are small because, where costs were
+reported, the selection rule chose the baseline closest in cost, often itself a multi-call configuration;
+in absolute terms the multi-agent arms made \TaiCallsAbsStudyMin\ to \TaiCallsAbsStudyMax\ calls per
+question (study medians, \TaiCallsAbsStudies\ studies that reported them). In a window set after the data
+had been seen (ratio between 0.8 and 1.25 in any unit), there were \TaiNearBudgetRows\ comparisons from
+\TaiNearBudgetStudies\ studies (\TaiNearBudgetCallsRows\ in calls, \TaiNearBudgetTokensRows\ in tokens and
+\TaiNearBudgetUsdRows\ in US\$); none was matched by design, and only \TaiNearBudgetSCRows\ (from
+\TaiNearBudgetSCStudies\ studies) had a self-consistency baseline, too few for the pre-specified test of
+H4.
+
+\subsection{Moderators and Item Difficulty}\label{sec:results-moderators}
+
+The questions on the number of agents, model scale and collaboration mechanism could be answered only
+with between-study contrasts, which cannot separate these factors from everything else that differs
+between studies; the descriptive subgroup medians are in Table~S4. They differed little between
+mechanisms, from \SubgMechDebateMedian\pp\ for systems with debate to \SubgMechHeteroMedian\pp\ for
+systems built from different models, with overlapping intervals. Only \StudDiffStratified\ studies
+reported accuracy by item difficulty, fewer than the three the protocol required, so whether
+multi-agent systems gain more on hard items could not be addressed.
+
+\subsection{Reporting Practice (RQ3)}\label{sec:results-reporting}
+
+Table~\ref{tab:standard} summarizes what the primary studies reported. Only \StudCostAny\ of the \MainK\
+reported any inference cost, \StudMultiRun\ reported repeated runs and \StudSeedStated\ stated random
+seeds; for \RowsEgSplitOrSamplingNRPct\% of rows the split or item sampling was not stated, and
+\StudPredPublic\ released per-item predictions.
+
+\begin{table}[!t]
+\caption{Reporting Practice in the \MainK\ Primary Studies and the Evaluation Standard It Motivates}
+\label{tab:standard}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Standard item & Why it is needed & Current practice \\
+\midrule
+Strongest single agent on the same model, items and retrieval access & Separates the gain from the
+choice of comparator & A stronger single agent than the matched baseline in \SSixLowerStudies\ of \MainK\ \\
+Self-consistency control at the same call and token budget; for systems of several models, a vote of the
+same models without exchange & Separates interaction from extra inference and from ensembling &
+\TaiNearBudgetSCStudies\ of \MainK\ near the same cost \\
+Configurations chosen on a validation split, number tried stated & Prevents selection of the best
+result on the test items & Not assessed \\
+Calls, tokens and cost per question for every arm & Prices the gain & \StudCostAny\ of \MainK, any
+cost \\
+Repeated runs with dispersion and seeds; paired test over items & Shows whether a gain exceeds
+run-to-run and item variation &
+\StudMultiRun\ repeated runs; \StudSeedStated\ seeds \\
+Dated model version & Makes results reproducible & Undated in \RobPrimDThreeHigh\ (D3 high) \\
+Split and item sampling stated & Identifies the items compared & Missing in \RowsEgSplitOrSamplingNRPct\%
+of rows \\
+Code and per-item predictions released & Allows reanalysis and difficulty strata & Code:
+\StudCodeUrl; per-item predictions: \StudPredPublic \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Counts are numbers of studies unless stated.}
+\end{table}
+
+\subsection{Reporting Bias and Certainty of Evidence (RQ1)}\label{sec:results-grade}
+
+Two indirect signs of reporting bias were found. Of the \BenchNamedMention\ screened main-search reports
+with full text that named an eligible benchmark, \BenchNamedXTwo\ (\BenchNamedXTwoPct\%) reported no
+examination-style multiple-choice result on it. The median gain in the peer-reviewed primary studies
+(\GradePubPublishedMedian\pp) exceeded that in the \PreprintSSixK\ reconciled preprint-only studies
+(\GradePubPreprintMedian\pp) by \GradePubGap\pp; \TaiPreprintContrastCand\ of these \PreprintSSixK\ have a
+possible peer-reviewed version that has not yet been checked.
+
+Starting from \gradestart\ certainty (Section~\ref{sec:methods-grade}), the primary estimate was downgraded on four domains, by
+\GradeDown\ levels in total: one each for risk of bias, inconsistency and indirectness, and two for
+publication bias (Table~\ref{tab:grade}). Certainty in the accuracy gain is therefore \gradelevel; it
+would remain \gradelevel\ without the publication-bias downgrade. No downgrade was made for imprecision
+because the interval excludes zero, is \MainCIWidth\pp\ wide and rests on \MainK\ studies; it does not,
+however, reflect the uncertainty from the choice of comparator (S6). The cost ratio was not graded because cost data were too
+sparse.
+
+\begin{table}[!t]
+\caption{Certainty of Evidence (Adapted GRADE) for the Accuracy Gain Against the Matched Baseline}
+\label{tab:grade}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.55cm}c@{}}
+\toprule
+Domain & Threshold; observed value & Levels \\
+\midrule
+Risk of bias & $>$50\% of rows from studies at high risk ($-$1; $>$75\%, $-$2); \GradeRiskHighRows\ of \GradeRiskAllRows\ rows (\GradeRiskHighPct\%) & \GradeDownRiskLabel \\
+Inconsistency & $\geq$25\% of studies with a negative median or interquartile range $>$3 MIDs ($-$1; $-$2 if $\geq$40\% negative and IQR $>$3 MIDs); \GradeIncNegStudies\ of \GradeIncStudies\ studies (\GradeIncNegPct\%), IQR \GradeIncIqr\pp & \GradeDownInconsistencyLabel \\
+Indirectness & Fixed $-$1 for a surrogate outcome; $-$1 more if evidence-map comparisons $>$25\% of all extracted comparisons; \GradeEvidenceMapPct\% & \GradeDownIndirectnessLabel \\
+Imprecision & Interval includes zero, is wider than 4 MIDs, or rests on $<$10 studies ($-$1 each); excludes zero, width \MainCIWidth\pp, \MainK\ studies & \GradeDownImprecisionLabel \\
+Publication bias & Benchmark named but not used in $\geq$10\% of reports ($-$1); peer-reviewed and preprint-only medians differ by $\geq$1 MID ($-$1); \GradePubNamedPct\%$^{a}$ and \GradePubGap\pp & \GradeDownPublicationLabel \\
+\midrule
+Overall & Start \gradestart; \GradeDown\ levels down, floored at the lowest level & \gradelevel \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize \MainK\ studies, \MainN\ comparisons; median \MainMedian\pp\ (95\%
+CI \MainCIlo\ to \MainCIhi). MID, \MID\pp. $^{a}$Value at grading (\GradePubNamedN\ of
+\GradePubNamedD\ reports); the current value, \BenchNamedXTwoPct\%, also exceeds the threshold.}
+\end{table}

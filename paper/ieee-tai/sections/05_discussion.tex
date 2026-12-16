@@ -1,0 +1,108 @@
+%% sections/05_discussion.tex -- PRISMA 2020 items 23a-d. Numbers are macros only. Figures quoted from
+%% the prior review (30 comparisons, eight studies, OR 2.22, 1.31-3.74; Sun et al. = st008) were checked
+%% against its full text (npj rounds 1 and 3; TAI round 1). The tier-rule example (ST038, rated some
+%% concerns; lost to all four baselines on Llama-3.1-8B by 8.3 to 13.3 pp) is from
+%% extraction/v2/reconciled/ST038.csv and protocol/rob_final_batch*.csv (TAI round-1 fact check).
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Principal Findings}
+
+Across \MainK\ studies, LLM multi-agent systems were more accurate on medical examination questions
+than single-agent baselines selected without regard to accuracy, by a median of \MainMedian\
+percentage points, at \gradelevel\ certainty (RQ1). How large the gain is depends on the comparator
+(RQ2). Against the strongest reported single agent it fell to \SensSixMedian\ points, below the MID,
+with an interval that includes zero and a negative median in \SensSixNegStudies\ of \SensSixK\ studies,
+so the published evidence neither establishes nor excludes an advantage over that comparator.
+
+Neither estimate is the gain attributable to collaboration, and the biases run in both directions. The
+matched baseline is usually a single zero-shot prompt, and the second step of the selection rule defers
+to the baseline the authors designated, so the primary estimate also credits the multi-agent system with
+whatever its additional prompting, sampling and aggregation contribute. Where a
+system built from several models was compared with its member models (\TaiTieSetsEnsembleStudies\ of
+\TaiHeteroStudies\ such studies), the median member served as baseline, which also credits ensembling;
+the post hoc analyses without these systems or against the best member lowered the median by
+\TaiNoHeteroShiftAbs\ and \TaiTieMinShiftAbs\pp, less than the MID (Section~\ref{sec:results-primary}).
+Proposed systems had a higher median than re-run competing systems, which may reflect more careful
+tuning of the authors' own systems, less faithful re-implementation of competitors or selective
+publication of systems that won; the contrast was made post hoc.
+
+In the other direction, the strongest reported single agent is the best of several noisy results, which
+favors the comparator. A single accuracy had a median binomial standard error of \TaiSESingleMedian\pp\
+(over the \TaiSEDiffRows\ rows that stated their number of items); choosing the best of two to five
+independent results raises it by chance by about \TaiWinnerLo\ to \TaiWinnerHi\pp, and by less when the
+results come from the same items. Selection could therefore account for part, but probably not all, of
+the \TaiShiftSixAbs\pp\ fall. If the multi-agent configurations were themselves the best of several
+tried, both estimates are too high.
+
+The comparison that would isolate collaboration, a multi-agent system against non-interacting
+self-consistency at the same budget, was pre-specified (H4), but only \TaiNearBudgetSCStudies\ primary
+studies reported one near the same cost (RQ3). Because the selection rule picks the baseline closest in cost
+(Section~\ref{sec:results-cost}), reported cost ratios understate the extra inference, and studies that
+reported cost were compared with costlier, and possibly stronger, baselines than those that did not. Few studies reported cost, repeated runs or dated model versions
+(Table~\ref{tab:standard}), so the data cannot say whether the gain is bought with additional inference.
+
+\subsection{Relation to Other Evidence}
+
+The direction of our primary estimate agrees with the prior meta-analysis, which reported an odds ratio
+of 2.22 (95\% CI 1.31 to 3.74) for 30 comparisons from eight studies \cite{zhu2026landscape}; our
+analysis shows that the size of the gain depends on the comparator, which that review took as reported.
+Its pooled studies were not restricted to examination benchmarks; of those it names, one \cite{st008} is
+in our primary analysis, and its full study list was not available to us. The two benchmarking studies
+that reached opposite conclusions \cite{st063,st065} both gave smaller or negative gains against the
+strongest reported single agent (Section~\ref{sec:results-s6}), which suggests that their disagreement
+reflects the comparators they emphasized. Outside medicine, where comparisons controlled the number of
+responses or calls, debate added little or nothing beyond voting \cite{huang2024selfcorrect,
+choi2025debatevote,wunderlich2605}, and a strongly prompted single agent nearly matched multi-agent
+discussion \cite{wang2024rethinking}. Our findings are consistent with these results, but the medical
+evidence cannot test them, because it lacks the budget-matched controls they used.
+
+\subsection{Limitations}
+
+The evidence has four limitations. First, examination accuracy is a surrogate, and no included study
+showed that it transfers to clinical tasks. Second, evaluation conditions were poorly reported, so
+within-study sampling error could not be propagated and our intervals reflect variation between
+comparisons and studies only. Third, results are tied to the model versions available when each study
+was run, and benchmark contamination, which several open-weight models show on public medical benchmarks
+\cite{st065}, was rarely checked. Fourth, two admission rules remove evidence that is not a random
+subset. The \PreprintSSixK\ reconciled preprint-only studies reported smaller gains
+(\GradePubPreprintMedian\ versus \GradePubPublishedMedian\pp), so the peer-review restriction may
+inflate the primary estimate, although most preprint-only studies have not been reconciled and
+\TaiPreprintContrastCand\ of the \PreprintSSixK\ may have a peer-reviewed version. The tier
+rule excluded in-house and secondary benchmarks, including results in which a multi-agent system was
+less accurate than all of its single-agent baselines on one model, although admitting the reconciled
+secondary-tier evidence lowered the median by only \TaiShiftNineAbs\pp\ (S9).
+
+The review process has its own limitations. This is an interim report: \TaiLateIncluded\ reports
+included after extraction, \TaiLatePending\ pending decisions and \BacklogIncludedReports\ reports from
+the supplementary search are not yet analyzed, and \TaiPreprintCandStudies\ preprint-only studies have a possible peer-reviewed
+version found by title match; if confirmed, the \TaiPreprintCandEligible\ of them that meet the other
+admission criteria would enter the primary analysis. Pairs of AI agents built on similar
+models did all screening, extraction and risk-of-bias assessment, so their agreement measures
+consistency rather than validity. Disagreements were settled under written rules by an AI execution
+agent acting on the review lead's authorization, not by the review lead item by item, and the planned
+spot checks were not completed. Before reconciliation, the two extraction agents' estimates of the median
+of study-level medians differed by about the MID (\ArmAMedian\ versus \ArmBMedian\pp), which is why every
+study in the analyses was reconciled against its source. Several analytic rules were fixed or corrected
+after results had been seen: the peer-review restriction, the GRADE thresholds, the tie-set rule and the
+definition of the strongest reported single agent, together with corrections to its values in seven
+studies and to the publication status of one study. The protocol was frozen after a pilot whose results
+had been seen, registration is retrospective, the reviewer model was changed for the last four full-text
+batches without registration, and \FlowNotRetrieved\ main-search reports, including Chinese-language
+sources, were not retrieved.
+
+\subsection{Implications for Evaluating Multi-Agent Systems}
+
+The gaps above define a minimum evaluation standard (Table~\ref{tab:standard}). Its first two items
+address the comparator and budget problems directly: a strongest single-agent baseline on the same
+model, items and retrieval access, and a self-consistency control at the same call and token budget
+(for systems of several models, a vote of the same models without exchange). A third asks how the
+reported configuration was chosen, because selecting it on the test items inflates the gain. The others
+make a difference of a few points interpretable: cost per question, repeated runs with dispersion, a
+dated model version, a stated split and sampling, and public per-item predictions, which would also allow
+gains to be stratified by item difficulty. The standard applies general recommendations for agent evaluation \cite{kapoor2024agents} to the
+gaps found here; it is not specific to medicine and applies wherever multi-agent systems are compared
+with single models on question-answering benchmarks. Until studies
+report this information, a benchmark gain over an author-chosen single agent should not be taken as
+evidence that collaboration between agents improves accuracy, still less that it improves clinical
+decisions.

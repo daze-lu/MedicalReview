@@ -1,0 +1,67 @@
+%% sections/02_background.tex -- definitions, the comparison problem, prior comparative evidence.
+%% Statements about cited works were checked against their full texts or abstract pages: npj review
+%% rounds 1 and 3; TAI round 1 (st063 wording "best single LLM"; st129 is an included study, MedQA/
+%% PubMedQA/MMLU, not budget-matched); arXiv abstract pages of guo2024survey, tran2025survey,
+%% snell2024testtime, brown2024monkeys, choi2025debatevote, huang2024selfcorrect, wang2024rethinking and
+%% kapoor2024agents read 2026-12-16 (Choi: vote over the agents' initial answers; Huang: equal number of
+%% responses; Brown: voting without a verifier plateaus; Snell: FLOPs-matched, prompt-difficulty dependent).
+%% The eight mechanisms are those analyzed as subgroups (Table S4); the six MMLU subsets are listed in
+%% design/plan.md section 3.
+
+\section{Background}\label{sec:background}
+
+\subsection{LLM Multi-Agent Systems}
+
+LLM-based multi-agent systems assign roles, profiles and communication protocols to several model
+instances so that they can plan, discuss or check one another's work \cite{guo2024survey}; surveys
+classify their collaboration by actors, structure, strategy and coordination protocol
+\cite{tran2025survey}. In this review a system is multi-agent when at least two LLM agents, each with its
+own role or context (separate instances or different models), take part and a second agent evaluates,
+critiques, adjudicates or aggregates the content of another agent's output before the final answer. Designs evaluated on medical examinations
+include multi-agent debate, introduced for general reasoning \cite{du2024debate}; panels of simulated
+clinical experts that discuss and vote \cite{st041}; agents that review one another's reasoning
+\cite{st005}; and coordinators that recruit specialists according to question complexity or subject
+\cite{st057,st056}. We classify systems by eight collaboration mechanisms that they combine:
+debate, verification or critique, role specialization, hierarchy, parallel generation, self-refinement,
+heterogeneous models and early stopping (ending the discussion once agents agree).
+
+The definition excludes non-interacting sampling and voting. Self-consistency
+\cite{wang2023selfconsistency} samples several chain-of-thought reasoning paths \cite{wei2022cot} from
+one model and returns the majority answer; repeated sampling raises the chance that some sample is
+correct, although without a verifier the gain from majority voting levels off \cite{brown2024monkeys}.
+More generally, in a comparison matched for computation, additional inference let a smaller model
+outperform a much larger one on questions of suitable difficulty \cite{snell2024testtime}. Self-consistency is therefore the
+natural control for a multi-agent system: it spends additional calls without interaction.
+
+\subsection{What a Comparison Has to Control}
+
+Three choices determine what a reported gain means, in medicine as in any domain where multi-agent
+systems are benchmarked; general guidance on agent evaluation already asks for cost-controlled
+comparisons and simple strong baselines \cite{kapoor2024agents}. The first is the comparator. A baseline chosen by the authors after results are
+known, or one prompted less carefully than the multi-agent system, credits the system with the
+difference in prompting. Choosing the strongest of several single-agent results instead selects on the
+outcome and favors the comparator, so neither choice is neutral; a rule fixed in advance and applied to
+every study at least makes the choice reproducible. The second is the inference budget. When the
+multi-agent system makes more calls than its baseline, part of its gain can come from sampling and
+aggregation alone. Outside medicine, multi-agent debate did not outperform
+self-consistency with the same number of responses \cite{huang2024selfcorrect}; majority voting over the
+agents' first answers, which needs fewer calls than debate, accounted for most of the gains attributed
+to debate \cite{choi2025debatevote}; and on MMLU-Pro, debate and mixture-of-agents exceeded
+self-consistency only by small margins at equal compute \cite{wunderlich2605}. A single agent with a
+strong prompt nearly matched the best multi-agent discussion \cite{wang2024rethinking}, which is the
+comparator problem again. The third is evaluation practice: which items and split
+were used, whether the model version is dated, and whether results come from one run or several, which
+determines whether a difference of a few points exceeds run-to-run variation.
+
+\subsection{Prior Comparative Evidence}
+
+Studies that compared several systems under common conditions disagree. MedAgentBoard found that
+multi-agent frameworks did not consistently surpass the best single LLM \cite{st063}, whereas
+MedicalAgentsBench found that agent frameworks added accuracy even to strong reasoning models
+\cite{st065}. An evaluation of debate protocols on MedQA, PubMedQA and medical MMLU subsets found that
+they did not reliably outperform self-consistency or other ensembling strategies, without holding the
+budget equal \cite{st129}. One systematic review with meta-analysis, available as a preprint, pooled, as
+odds ratios, 30 comparisons from eight studies of medical question answering in general (which it calls
+``MedQA'', not only the benchmark of that name) and concluded that multi-agent collaboration improves accuracy on such tasks
+\cite{zhu2026landscape}. It did not rate the certainty of the evidence; the present review addresses
+this and the gaps stated in Section~\ref{sec:intro} for medical examination benchmarks.
