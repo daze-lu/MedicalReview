@@ -1,0 +1,284 @@
+%% parts/04_discussion.tex -- Discussion (npj Article: no subheadings, no separate limitations or
+%% conclusions section). PRISMA 2020 items 23a-d. Ported 2026-12-16 from paper/ieee-tai/sections/
+%% 05_discussion.tex (Sec. V) and 06_conclusion.tex (Sec. VI), keeping the fixes of TAI review rounds 1-3;
+%% previous npj text in archive/draft_2026-12-16_20p/ and archive/draft_2026-12-17_pre-RQ/.
+%% Numbers are macros only. Figures quoted from the prior review (30 comparisons, eight studies, OR 2.22,
+%% 1.31-3.74) were checked against its full text (npj rounds 1 and 3; TAI round 1; v3 round 1 plan §6).
+%% Checked wording of cited works: snell2024testtime "outside medicine the benefit of additional
+%% inference depends on question difficulty" (TAI rounds 1-2); st065 contamination of open-weight models
+%% (TAI round 1); gallifant2025tripodllm only as a general reporting guideline for LLM studies;
+%% kapoor2024agents for general agent-evaluation guidance; huang2024selfcorrect "debate did not outperform
+%% self-consistency with the same number of responses" (refs.bib comment: Section 4, GSM8K, equal number
+%% of responses); wunderlich2605 "at equal compute on MMLU-Pro, debate and mixture-of-agents exceeded
+%% self-consistency by 1.3 and 2.7 points" (v4 C-07; checked 2026-12-17 in extraction/text/
+%% arXiv_2605.01566.txt, abstract and Sec. 4.1 "under comparable compute budgets, debate and MoA gain +1.3
+%% and +2.7 percentage points"; BBH only in an appendix, so not named).
+%% choi2025debatevote (v4 C-02), checked 2026-12-17: no full text in the repository. Sources checked:
+%% refs.bib comment ("majority voting is over the agents' initial answers", Sec. 2-3.1, HTML v2); the
+%% abstract in screening/records.json (AX2508.17536) and search/arxiv_raw.json ("seven NLP benchmarks";
+%% "Majority Voting alone accounts for most of the performance gains typically attributed to MAD"); the
+%% citation reviewer's reading of the arXiv HTML v2 (Table 1 includes MMLU Professional Medicine). Hence
+%% no longer "outside medicine" and no longer grouped with studies that "controlled the number of
+%% responses or calls"; new wording "on seven benchmarks including a medical MMLU subset, majority voting
+%% over the agents' first answers accounted for most of the gains of debate".
+%% ROUND v4 (2026-12-17, WRITING_BRIEF_v4.md): restructured around RQ1-RQ4 of increasing depth.
+%% ROUND v4-1 (2026-12-17, reviews/v4/round1_decisions.md): applied E-03 (prior-review paragraph moved into
+%% the RQ1 interpretation; interim sentence moved to the limitations and softened per F comparative item 8;
+%% sign-test sentence deleted), E-04 (RQ4 reasoning kept here only; call-ratio mechanism cut to "the
+%% ratios understate"), E-05/F-04/item 6 (best-of-k interpreted against the paired gap, no numbers; the
+%% values are in Results; context-sharing losses now general and qualitative, "removing or disrupting",
+%% M-17), M-02 (agent-number direction reflects the reported configuration), M-05/F-06 (strongest single
+%% agent: configuration, not difference; "some were another member model"), C-02, C-07, item 1
+%% (like-for-like \RqBase* ranges; "differed in", not "because", C-05), item 2 (shared-source studies in
+%% the fourth limitation), item 3 (both self-consistency summaries), E-02 (RQ2 order cost -> agents and
+%% rounds -> self-consistency), E-10 (prescription said once: structural-obstacle sentence kept,
+%% "Answering RQ2 to RQ4 requires ..." deleted, open questions shortened), E-16 (conclusion states both
+%% ends of the S6 interval), E-17 (first sentence of the baseline paragraph), E-18 (study-by-component
+%% contrast; reported system), E-27 (self-consistency in the summary paragraph).
+%% Paragraphs: (1) principal findings RQ1->RQ4; (2) RQ1, prior review, comparator within and across
+%% studies, benchmarking studies; (3) RQ1, biases in both directions; (4) RQ2, cost, agents and rounds,
+%% self-consistency, prior work; (5) RQ3 and RQ4; (6) implications, Table 5; (7) limitations of the
+%% evidence; (8) limitations of the review process; (9) conclusion and open questions.
+%% Guarded comparative sentences: emit_derived_numbers.py ("below the MID", "includes both zero and the
+%% MID", "neither establishes nor excludes", S6 CIhi > MID for "one of about the MID", "smaller gains",
+%% "less than the MID" for the ensemble analyses, "gained more"); emit_rq_numbers.py (both
+%% self-consistency CIs include zero; every like-for-like cell above the median gain; mechanism and
+%% hard-vs-other differences < \RqBaseRangeMin; zero-shot share > 50% "usually a single zero-shot prompt";
+%% ablation losses >= 20 pp exist ("some were very large"); \DvWinnerHi < \RqGapMedian "part of the
+%% paired gap"; shared-source dedup shift < MID; no agent ablation with cost; one study with >= 3 agent
+%% counts; no study with hard and other items; every mechanism contrast favoured the reported system;
+%% no factor in more than two studies; no costed mechanism ablation at equal cost).
+%% Guards (asserted in emit_rq_numbers.py): st063/st065 both lower against the strongest single agent;
+%% "the configuration the authors reported tended to be the more accurate one" (M-02; 3 of 4 studies,
+%% no macro); the two shared-source studies are the H2 studies (\RqScaleStudies; decision item 2).
+%% Removed in v4-1 (unguarded or restating Results): "less accurate than all of its single-agent baselines"
+%% (F-17), "differed by about the MID" (warn-only), the \DvTieSetsEnsembleStudies/\DvHeteroStudies count,
+%% the \DvShiftSixAbs comparison (F-04), the context-sharing count, the rounds sentence, per-item count.
+%% Length after v4-1: 1,894 words by build_npj.py.
+%% ROUND v4-2 (2026-12-18, reviews/v4/round2_decisions.md items 1, 2, 6):
+%%  - A-01/item 1: "chance could account for part of its paired gap" (guard in emit_rq_numbers.py:
+%%    \DvWinnerHi < \RqGapMedian); numbers stay in Results.
+%%  - A-02/A-03/A-04/A-05/K-03/item 2: implications paragraph mirrors Table 5 ("minimum standard for
+%%    benchmark comparisons"; strong single-agent baselines tuned with the same effort on a validation
+%%    split, not chosen on test items; budget includes a reasoning model's own tokens; unparseable-output
+%%    rate per arm; difficulty strata independent of the arms); validation-split clause dropped from the
+%%    ablation item because Table 5 now applies it to every arm (row 1); health systems ask for the first
+%%    two items and the cost per question of every arm; clinical-evaluation sentence addressed to health
+%%    systems and regulators alike (stated once).
+%%  - A-03/A-10/K-07: limitation 2 gives \RqParseNRStudies/\RqExtractNRStudies; limitation 3 gives
+%%    \RqContamStudies of \MainK (replaces unguarded "rarely") plus one clause on the consequence;
+%%    limitation 1 "this review did not assess whether examination gains transfer" (replaces the
+%%    unextracted claim "no included study showed").
+%%  - A-04: one sentence in the RQ2 paragraph; st065 checked 2026-12-18 in extraction/text/
+%%    arXiv_2503.07459.txt (summary l.36-49: "internalized and externalized approaches each independently
+%%    improve performance, and that their benefits compound").
+%%  - A-05/item 4: snell wording now "depends on question difficulty and is not necessarily largest on the
+%%    hardest items" (supported by the abstract as checked in v3 round 1: compute-matched gains "on
+%%    problems where a smaller base model attains somewhat non-trivial success rates"; no local full
+%%    text). ST065 hard-set selection checked 2026-12-18 in arXiv_2503.07459.txt l.433-436 ("Questions
+%%    where less than 50% of models provide correct answers ... are categorized as hard candidates");
+%%    ST065 and ST048 are the two hard-subset studies (tables/si_primary_comparisons.csv).
+%%  - A-06/C-19: the three general-domain findings (already in the Introduction) condensed to one
+%%    sentence, "disagree on whether debate adds to voting over independent answers" (huang: SC with the
+%%    same responses, GSM8K; choi: vote over first answers; wunderlich: +1.3/+2.7 pp at equal compute).
+%%  - A-11 ("access to its strongest member"); C-03 ("percentage points (pp)" once, then \pp); C-07/R-06
+%%    and the lead author's note: "execution agent" as in Methods; the three errors now in Methods
+%%    (D-032, "proved wrong ... were corrected"), and the Discussion claims no more (who found them is
+%%    not recorded); C-08 (Medprompt in the configuration list); C-11 ("same inference budget",
+%%    "near-equal cost"); C-17 (two RQ1 cross-references dropped); C-18 ("may reflect"); C-19 (interim
+%%    sentence no longer circular; call range dropped from the health-system sentence); C-28 (new
+%%    paragraph at "Across studies"); C-29 ("On cost"); K-05 (health-system sentence positive form);
+%%    K-11 ("or as a reason to pay for several model calls per answer").
+%%  - Not applied: A-12/A-13/A-14 (consider; no bib entries / Table 5 owns the rows); K-10 latency.
+%%  - New sentences needing guards: "One of the \RqDiffHardStudies studies evaluated only on hard subsets
+%%    kept items that most of a set of models had failed" (needs st065 in the hard-subset studies);
+%%    "none compared mechanisms at near-equal cost" uses the existing 0.8-1.25 guard.
+%% Length after v4-2: 1,948 words by build_npj.py.
+%% Typed process facts with sources: "three statements ... proved wrong" (decision log D-032; Methods
+%% risk of bias); "last four full-text batches" (Supplementary Table 5, batches 17-20).
+%% ROUND v4-3 (2026-12-18, reviews/v4/round3_decisions.md; last round: fix and tighten). Supersedes the
+%% paragraph list and guard notes above where they differ.
+%%  - Paragraphs now: (1) principal findings, cites Table 4 (E-13); (2) RQ1 prior review and comparator
+%%    within studies; (3) baseline spread across studies (the delta_base caveat moved here from limitation
+%%    4, E-16; "upper bound" dropped, item 7 of F3's unguarded list); (4) biases both ways; (5) RQ2;
+%%    (6) RQ3; (7) RQ4, own paragraph (E-03); (8) implications, Table 5; (9) limitations of the evidence;
+%%    (10) limitations of the review process; (11) conclusion.
+%%  - Item 1/F3-01: limitation 2 "no primary study stated how unparseable answers were scored" (guard
+%%    RqParseNRStudies == k); extraction count kept with a pointer to Table 5 (E-16).
+%%  - Item 2/M3-01/F3-06: one clause, "chance alone could produce a paired gap of the typical size ... although
+%%    most positive gaps exceed what chance would give" (guards: |RqChanceExcessMedian - RqGapMedian| < 1;
+%%    RqChanceExcessMedian < RqGapPosMedian and RqChanceBelowGap > RqChanceK/2). \DvWinnerHi guard and
+%%    "upper bound" no longer used here.
+%%  - Item 3/M3-02: "only \RqPrespecAnalyzed of the \RqPrespecFactors factors pre-specified in the
+%%    codebook were ablated at all" (counts only; the unablated factors are not named because no assert
+%%    checks their names). "all \RqMechPairs study-by-component ablation contrasts" (E-04, F3-02, M3-04;
+%%    guard RqMechPairsNeg == 0); "no ablation compared mechanisms at near-equal cost" (mech_R guard).
+%%  - Item 4/M3-05: limitation 4 "counting these once or excluding both studies changed the primary median
+%%    by less than the MID" (guards on RqSharedDedupMedian and RqSharedDropMedian); H2 caveat kept (guard
+%%    set(h2) == {ST104, ST115}). No claim that the context-sharing ablations come from the same pair (no
+%%    assert) and none about author overlap (Results owns the facts).
+%%  - F3-03: "Medprompt" dropped (Results and Methods drop it too). F3-05/M3-03: "single-agent baselines
+%%    without tools or retrieval on the same model and benchmark family"; post hoc list says "coarsened
+%%    baseline cells" (no "like-for-like").
+%%  - E-05 (health-system sentence: "the published comparisons do not show"); E-09 ("although ...
+%%    compounded" deleted; reasoning-token clause shortened); E-10 ("only \RqSCNearStudies studies supplied
+%%    one at near-equal cost, and then within a post hoc window"); E-12 (interim: one clause, cites
+%%    Results); E-17 (closing clause cut); F3-08 ("with one of up to \SensSixCIhi pp" instead of "about the
+%%    MID"); F3 unguarded items 3 and 5: "weighted toward one benchmarking study" deleted; "seldom
+%%    reported" replaced by "available for both arms in \StudR of the \MainK studies".
+%%  - Post hoc list in the review-process paragraph adds the chance excess and the extension of the
+%%    ablation analysis beyond the pre-specified factors (items 2 and 3).
+%%  - Not applied: E-06 audience lists (Introduction owns the change); M3-07 (decision: not done).
+%%  - Guarded by the lead author (emit_rq_numbers.py): "rarely released"; self-consistency now "compatible
+%%    ... with one of up to \RqSCStudyCIhi" (was "a small one", not supported by a 4-pp upper limit); "a lucky draw" (interpretation
+%%    of the two guarded chance comparisons).
+%% Length after v4-3: 1,949 words by build_npj.py.
+
+\section{Discussion}\label{sec:discussion}
+
+We asked how much of the reported advantage of LLM multi-agent systems on medical examination
+questions survives a fair comparison, at what cost, for which items, and by which mechanism
+(Table~\ref{tab:rqsummary}). Against a matched single-agent baseline, multi-agent systems were more
+accurate by a median of \MainMedian\ percentage points (pp), at \gradelevel\ certainty; against the
+strongest reported single agent the gain fell to \SensSixMedian\pp, below the minimal important
+difference (MID) of \MID\pp, with an interval that includes both zero and the MID, so the published
+evidence neither establishes nor excludes an advantage over that comparator (RQ1). What the gain
+costs, and whether it reflects interaction or additional inference, could not be determined: cost was
+available for both arms in \StudR\ of the \MainK\ studies, and the gain over self-consistency had
+intervals that include zero (RQ2). No primary study reported the gain by item difficulty within one
+evaluation (RQ3), and the within-study ablations of mechanisms were too sparse, and too uniformly
+favorable to the reported system, to rank mechanisms (RQ4).
+
+The direction of the primary estimate agrees with a prior meta-analysis of medical question answering,
+which reported an odds ratio of 2.22 (95\% CI 1.31 to 3.74) for 30 comparisons from eight studies not
+restricted to examination benchmarks \citep{zhu2026landscape}, but that review took comparators as
+reported, and the size of the gain depends on them. Within studies, the matched baseline was usually a
+single zero-shot prompt, whereas \RqStrongDiffStudies\ of the \MainK\ studies reported a stronger single
+agent on the same model and benchmark. In \RqStrongPromptOrSampling\ of them, the strongest was a
+prompting (chain-of-thought or few-shot) or self-consistency configuration, and in some systems built
+from different models it was one of the member models. Part of the gain credited to collaboration may
+thus be obtainable from one model configured differently, or from a system's best member alone. The two
+benchmarking studies that reached opposite conclusions \citep{st063,st065} both gave smaller or negative
+gains against the strongest reported single agent, which suggests
+that their disagreement reflects the comparators they emphasized.
+
+Across studies, single-agent baselines without tools or retrieval on the same model and benchmark
+family differed by \RqBaseRangeMin\ to \RqBaseRangeMax\pp\ in the \RqBaseCells\ cells where this could
+be estimated, more than the primary median gain in each. These cells merge versions and subsets of a
+benchmark, and their baselines also differed in item set, answer options, and prompting
+(Supplementary Table~6); whatever its source, a spread this size means that a single-agent result from
+another paper cannot serve as a comparator. Differences in the gain between
+studies that are smaller than this spread, including those between mechanisms and between hard and
+other item sets, are not evidence of an effect under the protocol's rule (Methods,
+\nameref{sec:methods-synthesis}).
+
+Neither comparator isolates collaboration, and the biases run both ways. Some favor the
+multi-agent system. Because the selection rule defers to the baseline the authors designated (Methods,
+\nameref{sec:methods-extraction}), the primary estimate also credits the system with its additional
+prompting, sampling, and aggregation, and, where a system built from different models was compared with
+the median of its members, with access to its strongest member and with ensembling, although excluding
+these systems or comparing them with their best member changed the median by less than the MID.
+Proposed systems gained more than re-run competing systems, which may reflect more careful tuning, less
+faithful re-implementation, or selective publication. Other biases favor the comparator. The strongest
+reported single agent is the best of several noisy results; chance alone could produce a paired gap of
+the typical size, so part of the fall in the gain against this comparator reflects a lucky draw,
+although most positive gaps exceed what chance would give. If the multi-agent configurations were
+themselves the best of several tried, both estimates are too high.
+
+On cost, where it was reported for both arms the selection rule favored the baseline closest in cost
+(Results, \nameref{sec:results-rq2}), so the available ratios understate the extra inference. Call
+counts also miss the reasoning tokens of reasoning models. Ablations of the number of agents cannot show whether the gain per added agent declines:
+none reported cost, only \RqLadderThree\ study tested three or more agent counts, and the configuration
+the authors reported tended to be the more accurate one, so the direction of each ablation may reflect
+which agent count they chose to report. The comparison that would separate collaboration from
+additional inference, against self-consistency at the same inference budget, was pre-specified, but
+only \RqSCNearStudies\ studies supplied one at near-equal cost, and then within a post hoc window. At
+any cost, the median gain over self-consistency was \RqSCMedian\pp\ over comparisons and
+\RqSCStudyMedian\pp\ over study medians, and both intervals include zero, so the evidence is compatible
+both with no advantage and with one of up to \RqSCStudyCIhi\pp. For a health system paying for several calls per answer,
+the published comparisons do not show that a multi-agent system is more accurate than the same number
+of calls spent on repeated sampling of one model. Studies largely outside medicine disagree on whether
+debate adds to voting over independent answers
+\citep{huang2024selfcorrect,choi2025debatevote,wunderlich2605}, and the medical evidence cannot
+adjudicate between them.
+
+On item difficulty, the benefit of additional inference outside medicine depends on question difficulty
+and is not necessarily largest on the hardest items \citep{snell2024testtime}, but per-item predictions,
+needed to build difficulty strata, were rarely released. One of the \RqDiffHardStudies\ studies
+evaluated only on hard subsets kept items that most of a set of models had failed \citep{st065}, a
+selection that favors any method that answers again (regression to the mean).
+
+On mechanisms, all \RqMechPairs\ study-by-component ablation contrasts favored the reported system, but
+no component was ablated in more than \RqMechMaxK\ studies, only \RqPrespecAnalyzed\ of the
+\RqPrespecFactors\ factors pre-specified in the codebook were ablated at all, and no ablation compared
+mechanisms at near-equal cost. Ablations designed and reported by a system's authors would show this
+pattern if unhelpful results went unreported or if components were kept because they helped on the
+test items, so they show that a system depends on its components, not that one mechanism is better
+than another. A very large loss on removing or disrupting a component (Supplementary Table~7) shows that
+a system was built around it, not what it adds over a well-configured single agent. The obstacle is
+structural: the published ablations are few and do not overlap, so their factors cannot be varied one
+at a time by combining studies.
+
+These gaps suggest a minimum standard for benchmark comparisons (Table~\ref{tab:standard}) that
+applies general recommendations for agent evaluation \citep{kapoor2024agents} to the problems found
+here and complements reporting guidelines for LLM studies such as TRIPOD-LLM
+\citep{gallifant2025tripodllm}. Strong single-agent baselines on the same model, items, and retrieval
+access, tuned with the same effort on a validation split rather than chosen on the test items, show how
+much of a gain survives a fair comparison (RQ1); self-consistency at the same inference budget,
+including a reasoning model's own tokens, with the cost of every arm, shows what the gain costs and
+whether interaction adds to additional inference (RQ2); the rate of unparseable outputs in every arm
+separates reasoning from formatting; per-item predictions, with difficulty strata defined independently
+of the arms compared, show where the gain arises (RQ3); and ablations of every component, including
+those that did not help, show which mechanism produces it (RQ4). Developers who claim that a
+multi-agent design is more accurate should report these items, and journals, peer reviewers, and health
+systems assessing a vendor's claim can ask for the first two and for the cost per question of every
+arm. Meeting the standard makes a benchmark comparison fair; it does not show clinical benefit, which
+for health systems and regulators alike requires evaluation on the clinical task a tool is meant for.
+
+This report is interim (Results, \nameref{sec:results-selection}), and the update may change these
+estimates. The evidence has five limitations. First, examination accuracy is a surrogate, and this
+review did not assess whether examination gains transfer to clinical tasks. Second, evaluation
+conditions were poorly reported: no primary study stated how unparseable answers were scored and
+\RqExtractNRStudies\ stated no answer-extraction rule (Table~\ref{tab:standard}), so part of a gain may
+reflect formatting; within-study sampling error could not be propagated, so our intervals reflect
+variation between comparisons and studies only. Third, results are tied to the model versions available
+when each study was run, and benchmark contamination (test questions present in a model's training
+data), which several open-weight models show on public medical benchmarks \citep{st065}, was checked in
+\RqContamStudies\ of the \MainK\ studies; it affects both arms of a comparison but adds to the spread of
+baselines across studies. Fourth, the within-study evidence for RQ2 to RQ4 is sparse and
+author-selected. Two studies reported identical values whose origin is unresolved; counting these once
+or excluding both studies changed the primary median by less than the MID, but the two supply the only
+within-study evidence on model size. Fifth, the peer-review restriction may inflate the primary
+estimate, because the reconciled preprint-only studies reported smaller gains (Results,
+\nameref{sec:results-grade}) and most preprint-only studies are not yet reconciled; the benchmark-tier
+rule (Methods, \nameref{sec:methods-eligibility}) excluded in-house and secondary benchmarks, although
+admitting the reconciled ones (sensitivity analysis S9) lowered the median by only \DvShiftNineAbs\pp.
+
+The review process has its own limitations. Pairs of AI agents built on the same model did all
+screening, extraction, and risk-of-bias assessment (Methods, \nameref{sec:methods-ai}), so their
+agreement measures consistency rather than validity, and extracted values were checked against their
+sources by AI agents, not by a human. Disagreements were settled under written rules by an AI execution
+agent authorized by the review lead, a human author; the review lead's spot check of exclusions was not
+completed; and three statements that the execution agent wrote into rating rules proved wrong and were
+corrected. Several rules were fixed or corrected after results had been seen (Supplementary Table~5):
+the peer-review restriction, the GRADE thresholds, the tie-set rule, and the definition and values of
+the strongest reported single agent; the last carries the comparator finding, but the verdict was the
+same before the corrections (Results, \nameref{sec:results-rq1}). Several analyses were post hoc
+(Methods, \nameref{sec:methods-synthesis}): the comparison with self-consistency at any cost, the
+coarsened baseline cells, the chance excess of the strongest single agent, and the extension of the
+ablation analysis beyond the pre-specified factors. The research questions were regrouped and reordered
+after the results were known, without adding a question. The protocol was frozen after a pilot whose
+results had been seen, registration is retrospective, the reviewer model was changed for the last four
+full-text batches without registration, and \FlowNotRetrieved\ main-search reports, including
+Chinese-language sources, were not retrieved.
+
+In conclusion, the published comparisons suggest, at \gradelevel\ certainty, that LLM multi-agent
+systems answer medical examination questions more accurately than a matched single-agent baseline, but
+against the strongest reported single agent the evidence is compatible both with no advantage and with
+one of up to \SensSixCIhi\pp, and what the gain costs, where it holds, and what produces it remain
+unanswered. Until studies report the items in Table~\ref{tab:standard}, a benchmark gain over an
+author-chosen single agent should not be taken as evidence that collaboration between agents improves
+accuracy, still less that it improves clinical decisions, or as a reason to pay for several model calls
+per answer. The open questions are whether a gain survives strong single agents and
+self-consistency at equal budget, whether it is larger on hard items, which mechanism
+carries it, and whether it transfers to clinical tasks.

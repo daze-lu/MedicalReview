@@ -3,47 +3,61 @@
 LLM 多代理系统在医学考试题上的性能—成本权衡（系统综述，B 线）。模板：Springer Nature LaTeX
 模板（`paper/npj_template/`，类选项 `sn-nature`）。**当前是工作草稿，数字为过程性结果，不得引用。**
 
-## 构建与更新数字
+## 构建与更新数字（2026-12-18 更新）
+
+从仓库根目录起，按顺序运行。上游三步只在提取或筛选数据变化后需要；**`main_analysis.py` 必须带
+`--source reconciled`**，默认值 `arms` 会把 `analysis_provisional.json` 覆盖成两个提取臂的结果，
+`\Main*` 随之出错。
 
 ```bash
+python3 analysis/main_analysis.py --source reconciled   # 上游 1：主分析、敏感性、亚组 -> analysis/outputs/analysis_provisional.json
+python3 analysis/grade.py --source reconciled           # 上游 2：GRADE -> analysis/outputs/grade_reconciled.json
+python3 analysis/exclusion_decomposition.py             # 上游 3：排除原因分解 -> analysis/outputs/exclusion_decomposition.csv
 cd paper/npj-Digital-Medicine
-python3 emit_manuscript_numbers.py                 # 1. 重新生成全部数字宏和生成表（流水线有任何变化后都先跑）
-latexmk -pdf -interaction=nonstopmode main.tex     # 2. 正文 -> main.pdf（目标 ≤20 页）
-python3 build_supplementary.py                     # 3. 由仓库文件生成 supplementary.tex
-latexmk -xelatex -interaction=nonstopmode supplementary.tex   # 4. 补充材料 -> supplementary.pdf（含中文检索式，须用 XeLaTeX）
+python3 emit_manuscript_numbers.py   # numbers.tex、numbers_extra.tex 及生成表（Table 1 表体、Fig. 2 数据、si_*.csv）
+python3 build_npj.py                 # 依次跑 emit_derived_numbers.py、emit_rq_numbers.py、emit_included_refs.py，
+                                     # 检查题目/摘要字数和全部断言，再 latexmk -> main.pdf
+python3 build_supplementary.py       # 生成 supplementary.tex
+TZ=UTC latexmk -xelatex -interaction=nonstopmode supplementary.tex   # 含中文检索式，须用 XeLaTeX
 ```
 
-稿件里**不手抄任何结果数字**：正文只用宏。宏来自两个生成文件，各有溯源清单：
+需要 TeX Live 2026（`build_npj.py` 里写死了本机路径 `/Volumes/samsung/texlive/2026/bin/universal-darwin`，
+换机器时设环境变量 `TEX_BIN`）和 Python 3.11+（只用标准库）。
 
-| 文件 | 内容 | 溯源 |
-|---|---|---|
-| `numbers.tex` | 项目自带的 `analysis/emit_numbers.py` 的输出（输出重定向到本目录，`paper/latex/` 不受影响）：主池流程计数、GRADE、偏倚风险、两个提取臂 `\ArmA*`/`\ArmB*` | `numbers_manifest.json` |
-| `numbers_extra.tex` | 该脚本尚未输出的宏：**调和后主分析 `\Main*`**、敏感性 `\SensOne*`…`\SensNine*`、亚组 `\Subg*`、补检一路的流程 `\Supp*`/`\Backlog*`、未定稿数、排除码、κ、成本（**按指标分开**）、报告实践、GRADE 依据 | `numbers_extra_manifest.json` |
+稿件里**不手抄任何结果数字**：正文只用宏。宏来自四个生成文件，各有溯源清单：
 
-## 文件（2026-12-16 改为 20 页版）
+| 文件 | 生成脚本 | 内容 | 溯源 |
+|---|---|---|---|
+| `numbers.tex` | `emit_manuscript_numbers.py`（调用 `analysis/emit_numbers.py`） | 流程计数、GRADE、偏倚风险、两个提取臂 `\ArmA*`/`\ArmB*`（**不是主分析**） | `numbers_manifest.json` |
+| `numbers_extra.tex` | `emit_manuscript_numbers.py` | 调和后主分析 `\Main*`、敏感性 `\Sens*`、亚组 `\Subg*`、补检流程、κ、成本（按指标分开）、报告实践 | `numbers_extra_manifest.json` |
+| `numbers_derived.tex` | `emit_derived_numbers.py` | 派生量 `\Dv*`（逐行位移、近等预算窗、best-of-k 上界等），带断言 | `numbers_derived_manifest.json` |
+| `numbers_rq.tex` | `emit_rq_numbers.py` | RQ1–RQ4 `\Rq*`（配对差距、同类基线离散度、同源去重、自洽性、消融、难度、答案解析），带守卫断言；另写补充表 6–7 的数据 `tables/si_rq_*.csv` | `numbers_rq_manifest.json` |
 
-按 npj Digital Medicine 的 Article 格式重写（内容类型页 2026-12-16 读取：题目 ≤15 词且无标点；摘要 ≤150 词、
-无小标题；引言无小标题；结果有小标题；讨论无小标题、不设单独的局限或结论节；**方法放最后，且全部方法必须在正文**；
-参考文献约 60 条以内；图注每幅 ≤350 词）。旧的 44 页稿在 `archive/draft_2026-12-15/`。
+## 文件（2026-12-18，RQ1–RQ4 版）
 
 ```
 main.tex                    合并稿（草稿状态框可用 \draftfalse 关闭）
-parts/01_title_abstract     标题、关键词、摘要（150 词）
-parts/02_introduction       引言
-parts/03_results            结果（Fig. 1 流程图、Table 1 研究特征、Table 2 偏倚、Fig. 2 逐研究、Table 3 敏感性、Table 4 GRADE）
-parts/04_discussion         讨论（含证据与过程的局限）
-parts/05_methods            方法
-parts/06_declarations       数据与代码可用性、致谢（资助）、作者贡献、利益冲突
-figures/prisma_flow.tex     流程图（宏驱动）
-figures/per_study_*         逐研究图（生成）
-tables/tab_primary_studies.tex   Table 1 表体（生成）
-tables/si_primary_comparisons.csv  补充表 5 的数据（生成）
-tables/si_subgroups.tex     补充表 4（亚组，宏驱动）
-si_amendments_en.csv        补充表 1（修订与偏离的英文摘要，据 protocol/amendments.csv 与决策日志手写）
-build_supplementary.py      生成 supplementary.tex：补充说明 1 检索式；补充表 1–6
-refs.bib / refs_included.bib  参考文献（后者由 emit_included_refs.py 生成，仅主分析 28 项；其余纳入研究见补充表 2）
-reviews/                    评审报告（REVIEW_BRIEF_v2.md 为 20 页版的评审说明）
+parts/01_title_abstract     标题、关键词、摘要（≤150 词）
+parts/02_introduction       引言（末段列 RQ1–RQ4）
+parts/03_results            结果：筛选（Fig. 1）、研究特征（Table 1）、偏倚（Table 2）、RQ1（Fig. 2、Table 3）、
+                            RQ2、RQ3、RQ4（Table 4 各问题证据汇总）、报告实践（Table 5 评价标准）、GRADE（Table 6）
+parts/04_discussion         讨论（按 RQ1→RQ4，含局限）
+parts/05_methods            方法（含 Statistics and reproducibility）
+parts/06_declarations       数据与代码可用性、资助、作者贡献、利益冲突
+figures/                    流程图（宏驱动）、逐研究图（生成）
+tables/                     Table 1 表体与补充表数据（生成）
+si_amendments_en.csv        补充表 5（修订与偏离，英文摘要）
+build_supplementary.py      生成 supplementary.tex：补充说明 1；补充表 1 纳入研究、2 比较行、3 亚组、4 偏倚、
+                            5 修订与偏离、6 同模型同题库基线、7 消融、8 PRISMA 2020/PRISMA-S/SWiM 清单
+                            （与 ../ieee-tai 共用；npj 编号由 NPJ_NUMBER 映射）
+refs.bib / refs_included.bib  参考文献（后者由 emit_included_refs.py 生成）
+WRITING_BRIEF_v4.md         本版写作说明（研究问题、结构、术语、17 条标准）
+reviews/v4/                 本版评审：REVIEW_BRIEF.md、各轮报告 roundN_<角色>.md、roundN_decisions.md
+archive/                    旧稿（draft_2026-12-17_pre-RQ/ 为改 RQ 前的版本）
 ```
+
+**注意**：`analysis/lib/`、`parts/`、`emit_derived_numbers.py`、`emit_rq_numbers.py`、`build_npj.py` 目前未纳入
+git（`.gitignore` 排除了 `lib/` 与 `parts/`），克隆仓库无法复现，提交前须由作者处理。
 
 ## 合并时做过的更正（2026-12-15）
 
@@ -72,7 +86,8 @@ reviews/                    评审报告（REVIEW_BRIEF_v2.md 为 20 页版的�
 - `analysis/grade.py` 的"命名基准但未评分"比例用的是写死的 52/298（因为
   `analysis/outputs/benchmark_mention_vs_use.json` 不存在），需要重跑 `benchmark_mention_vs_use.py` 核实。
 - GRADE"偏倚风险"一栏的分母是未折叠的 249 行，而主分析的 n 是折叠后的 195，稿件里已分别说明。
-- H1–H4 检验、对照类型梯度、δ_base、ΔAcc–R Pareto、ICAR/CEI、按结局 R 的 GRADE 都还没有算。
+- （2026-12-18）H1–H4 的研究数都不足以做符号检验，已在稿中说明；δ_base 已按同类基线计算（偏离方案，见补充表 5）。
+  对照类型梯度、ΔAcc–R Pareto、ICAR/CEI、按结局 R 的 GRADE 仍未计算。
 - `emit_numbers.py` 若吸收 `numbers_extra.tex` 的宏，可删除 `emit_manuscript_numbers.py`。
 
 **评审状态**

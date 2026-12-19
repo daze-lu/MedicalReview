@@ -1,0 +1,30 @@
+# Round 3 decisions (lead author, 2026-12-18)
+
+Reports: round3_editor.md (E-), round3_factcheck.md (F3-), round3_methods.md (M3-). All must-fix accepted; should-fix accepted where no new analysis is needed. This is the last revision round: fix, tighten, do not expand.
+
+## Analysis changes made (emit_rq_numbers.py; numbers_rq.tex)
+
+1. **Unparseable answers (F3-01).** Tie/consensus rules no longer count as handling of unparseable answers: \RqParseNRStudies = \MainK (all 29 primary studies; \RqParseNRRows rows). Write "no primary study stated how unparseable answers were scored" (guarded). Table 5 current practice: "Not stated in any primary study".
+2. **Chance excess of the strongest single agent (M3-01, F3-06, A-01).** Now computed per comparison with k = number of single-agent results the study reported on that evaluation group and model (median \RqChanceKMedian, up to \RqChanceKMax), each comparison's own SE: median expected excess under independence \RqChanceExcessMedian pp across the \RqChanceK positive-gap comparisons — about as large as the median paired gap \RqGapMedian over all comparisons (guarded), but smaller than the gap in \RqChanceBelowGap of the \RqChanceK positive-gap comparisons (median positive gap \RqGapPosMedian; guarded). Correlation on shared items lowers the excess; unextracted results raise k. Conclusion to write: chance selection could explain a gap of the typical size, so the fall from the matched baseline to the strongest single agent partly reflects selection of a lucky comparator, but most positive gaps exceed what chance would give. Drop \DvWinnerLo/\DvWinnerHi and "upper bound" from text. Results states it once (RQ1 paired-gap paragraph); Discussion one clause; Methods describes the computation (post hoc, round-3 review).
+3. **Adaptive routing back in RQ4 (M3-02).** The codebook (protocol/codebook_v1.0.md §2, decision 2) fixed six main Type B factors (debate, role division, heterogeneous models, verification, early stopping, adaptive routing). Adaptive routing had been excluded; it is now analyzed: \RqMechStudies studies, \RqMechRows rows, \RqMechFactors components, \RqMechPairs study-by-component contrasts, \RqMechPairsNeg favoring the ablated version, median \RqMechPairMedian. Of the six pre-specified factors, \RqPrespecAnalyzed were ever ablated (debate, role division, verification, adaptive routing; none for heterogeneous models or early stopping). Disclose in Methods and Supplementary Table 5: the analysis was extended post hoc from the six codebook factors to every single-component ablation; model swaps, prompting changes, and agent/round counts are excluded from RQ4 (agent and round counts are RQ2).
+4. **Shared-source studies (M3-05).** Besides counting repeated values once (\RqSharedDedupMedian), report dropping both shared-source studies: \RqSharedDropMedian (95% CI \RqSharedDropCIlo to \RqSharedDropCIhi; \RqSharedDropK studies). Both guarded. Methods: the planned leave-one-out is reported as these two analyses.
+
+## Wording decisions
+
+- **Baseline cells (M3-03, F3-05).** Rename "like-for-like" to "single-agent baselines without tools or retrieval" (they still differ in prompting, option count and item set; say so in one clause). Abstract: "on the same model and benchmark family" or similar; do not say "same-benchmark". Supplementary Table 6 column header and legend accordingly.
+- **Ablation counts (E-04, F3-02, M3-04).** Abstract and text: "all \RqMechPairs study-by-component ablation contrasts favored the reported system" (never "all ablations").
+- **Abstract (E-04).** "\RqSCNearStudies studies at near-equal cost"; baseline-spread claim with "(\RqBaseCells cells, \RqBaseCellStudies studies)" if words allow; ≤150 words by build_npj.py.
+- **Results structure (E-01).** RQ1 order: primary estimate → comparator (S6, paired gap, kinds, chance excess) → baseline variation → robustness (sensitivity analyses incl. shared-source analyses) → heterogeneity incl. H2 (stated as the two shared-source studies, not "these same two").
+- **Results/Discussion duplication (E-02).** Remove from Results the three interpretive clauses the Discussion repeats (agent count chosen by authors; regression to the mean on hard items; ablations designed by authors) — keep the facts (e.g. \RqAgentReportedBetter of \RqAgentStudies), interpret only in Discussion.
+- **Discussion (E-03).** Split RQ3 and RQ4 into two paragraphs. Medprompt (F3-03): either define/cite consistently in Results, Discussion and Methods or drop it everywhere; prefer dropping the name.
+- **Sign-test unit (M3-06).** Methods: the study is the unit of the sign test.
+- **Supplementary Table 3 (F3-04).** ST065's hard subset was selected by model failure, not rubric-defined — fix in the supplement source (whatever file or code writes that label; report if it comes from data).
+- **M3-07** (classify strongest single agent as another configuration vs another member model): not done; the text already says some were member models. **M3-08** (untracked files, hard-coded GRADE value 52/298, README): repository matters for the authors; README already updated; the hard-coded GRADE value is reported to the user.
+
+## Assignments
+
+- Results (parts/03_results.tex): items 1–4; E-01, E-02; baseline-cell rename; Table 4 (RQ4 row counts via macros; RQ1 rows); Table 5 parse row; any Results should-fix in the three reports.
+- Discussion (parts/04_discussion.tex): items 1–4 as interpretation; E-03; F3-03, F3-05; ablation wording; keep ≤1,950 words.
+- Abstract + Introduction (parts/01, parts/02): abstract items; any Introduction should-fix.
+- Methods (parts/05_methods.tex): items 2–4 described as implemented (post hoc labels), M3-06, baseline-cell rename, Medprompt consistency.
+- Supplement (build_supplementary.py, si_amendments_en.csv): Supplementary Table 5 deviation rows for item 3 (factor set extension + adaptive routing) and item 2 (chance-excess computation, post hoc); Table 6 rename; Table 7 legend defines adaptive routing; F3-04.

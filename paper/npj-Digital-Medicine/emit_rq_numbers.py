@@ -1,0 +1,688 @@
+#!/usr/bin/env python3
+"""Numbers for the four research questions (RQ1-RQ4) that the other generators do not emit.
+
+Run after emit_manuscript_numbers.py and emit_derived_numbers.py:
+
+    python3 paper/npj-Digital-Medicine/emit_rq_numbers.py
+
+Writes numbers_rq.tex (macros \\Rq...), numbers_rq_manifest.json (source of each macro) and two
+tables for the Supplementary Information: tables/si_rq_baselines.csv (RQ1, single-agent baselines of
+the same model and benchmark across studies) and tables/si_rq_ablations.csv (RQ2 and RQ4, within-study
+ablations). Everything is read from the reconciled extraction (extraction/v2/reconciled) through
+analysis/lib, the same loader the primary analysis uses.
+
+Mapping of the manuscript's questions to the protocol (design/plan.md section 1.3):
+  RQ1 (gain, dependence on the comparator, baseline variation) = protocol main question + protocol RQ1
+  RQ2 (cost, number of agents, self-consistency at equal budget) = protocol RQ2, H1 and H4
+  RQ3 (item difficulty) = protocol RQ4 and H3
+  RQ4 (collaboration mechanism) = protocol RQ3
+The rules below follow plan sections 4.2 and 9.1-9.3: a moderator claim needs a within-study (Type B)
+contrast; between-study differences are descriptive only.
+
+The asserts at the end guard sentences in the manuscript that compare these values; the build stops
+if new data make one of them false.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+import statistics as st
+import sys
+from collections import Counter, defaultdict
+from dataclasses import replace
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "analysis"))
+from lib.dataset import load_reconciled, num  # noqa: E402
+from lib import selection as S  # noqa: E402
+from lib.estimators import MID, summarise  # noqa: E402
+
+SRC = "extraction/v2/reconciled via lib.dataset.load_reconciled"
+macros: dict[str, str] = {}
+manifest: dict[str, str] = {}
+
+
+def put(name: str, value, source: str) -> None:
+    if not re.fullmatch(r"Rq[A-Za-z]+", name):
+        raise ValueError(f"bad macro name {name}")
+    v = str(value)
+    if v.startswith("-"):
+        v = r"\ensuremath{-}" + v[1:]
+    macros[name] = v
+    manifest[name] = source
+
+
+def r1(x: float) -> Decimal:
+    return Decimal(repr(round(float(x), 10))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+
+def sgn(x: float) -> str:
+    d = r1(x)
+    return "0.0" if d == 0 else f"{d:+.1f}"
+
+
+def ppu(x: float) -> str:
+    return f"{r1(x):.1f}"
+
+
+def sign_test_two_sided(pos: int, neg: int) -> float:
+    """Exact two-sided binomial sign test (ties dropped before calling)."""
+    n = pos + neg
+    if n == 0:
+        return float("nan")
+    k = min(pos, neg)
+    p = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * p)
+
+
+# ---------------------------------------------------------------------------------------------
+# Shared eligibility for secondary contrasts. Same gates as the primary analysis (peer-reviewed,
+# primary benchmark tier, matched on model and items, nothing that breaks attribution, no retrieval
+# advantage), except that the row need not carry the accuracy-blind matched baseline.
+# ---------------------------------------------------------------------------------------------
+def study_median_ci(rows_, iterations: int = 4000, seed: int = 20260923) -> tuple:
+    """Percentile 95% CI of the median of study-level medians, resampling studies (tie-collapsed rows)."""
+    import random
+    from lib.estimators import collapse_ties
+    by = defaultdict(list)
+    for study, val, _ in collapse_ties(rows_):
+        by[study].append(val)
+    meds = [st.median(v) for v in by.values()]
+    rng = random.Random(seed)
+    boots = sorted(st.median([rng.choice(meds) for _ in meds]) for _ in range(iterations))
+    return boots[int(0.025 * iterations)], boots[int(0.975 * iterations) - 1]
+
+
+def secondary_gate(r) -> bool:
+    if not (r.study and r.peer_reviewed and r.eg_tier == "primary" and r.delta_acc is not None
+            and r.match_level in {"core3", "strict"}):
+        return False
+    if r.disqualifying_flags or r.baseline_selected_on_outcome:
+        return False
+    if retrieval_advantage(r):
+        return False
+    return True
+
+
+def yes(cell: str) -> bool:
+    """The extraction writes TRUE/FALSE in some tables and Y/N in others; accept both."""
+    return (cell or "").strip().upper() in {"Y", "YES", "TRUE", "1"}
+
+
+def retrieval_advantage(r) -> bool:
+    """Retrieval or tools in the multi-agent arm without equal access for the comparator. Written to
+    read both codings; selection.primary_spec reads only Y/N, the mismatch reported in Methods."""
+    return (yes(r.rag_used) or yes(r.tool_used)) and not yes(r.baseline_same_access)
+
+
+def is_hard_subset(r) -> bool:
+    e = (r.eg_id or "").lower()
+    return "hard" in e or "difficulty" in e
+
+
+def bench_family(r) -> str:
+    s = ((r.eg_id or "").lower().split("|")[0]) or (r.raw.get("benchmark") or "").lower()
+    for key in ("pubmedqa", "medmcqa", "medqa", "mmlu_pro", "mmlu", "medbullets", "medxpertqa"):
+        if key in s:
+            return key
+    return s
+
+
+def model_name(r) -> str:
+    """Backbone id with date suffixes removed and the two spellings of GPT-3.5 Turbo merged."""
+    x = (r.raw.get("backbone_id") or "").lower().strip()
+    x = re.sub(r"[-_ ](\d{4}-?\d{2}-?\d{2}|\d{4})$", "", x)
+    return {"gpt-3.5": "gpt-3.5-turbo", "gpt35": "gpt-3.5-turbo"}.get(x, x)
+
+
+# Agent counts on each side of the within-study agent-number ablations. The extraction records the
+# multi-agent arm's n_agents but not the ablated variant's; the variant's count is read from its
+# baseline_arm_id, which names it. Values checked against the rows' acc_note on 2026-12-17.
+#   (study, substring of baseline_arm_id): (agents in the reported system, agents in the variant)
+AGENT_LEVELS = {
+    ("ST002", "topk6"): (4, 6),             # GoA selects 4 of the pool; variant selects 6
+    ("ST008", "mcc4"): (3, 4),              # MCC with three models; variant adds a fourth
+    ("ST048", "mad2"): (3, 2),              # MAD-3 versus MAD-2
+    ("ST074", "3_initial_experts"): (1, 3),  # KAMAC starts from one expert; variants start from 3 or 5
+    ("ST074", "5_initial_experts"): (1, 5),
+}
+# Rounds ablations: variants known to run fewer rounds than the reported system (checked 2026-12-17 against
+# the rows' acc_note: ST062 runs Tmax = 2 exploration rounds; "tmax1" runs one, and "w/o E-Agent" was
+# coded by reconciliation as a single retrieval round).
+ROUND_FEWER = {("ST062", "tmax1")}
+# Rows coded n_rounds that also remove an agent, so they change more than one factor (round 1 fact-check):
+# ST062 "w/o E-Agent" removes the exploration agent together with its retrieval rounds.
+ROUND_NOT_SINGLE = {("ST062", "wo_e_agent")}
+MECH_FACTORS_EXCLUDED = {"backbone", "prompt_strategy", "cot_used", "n_agents", "n_rounds", "batch_size",
+                         "multiple-or-unclear", ""}
+# ctl_adaptive (adaptive routing) is codebook factor F6 and stays in RQ4 (round-3 methods review: excluding a
+# pre-specified factor was an undisclosed deviation).
+
+
+def compute() -> None:
+    rows, _ = load_reconciled()
+    prim = [r for r in rows if S.primary_spec(r)]
+    main = summarise(prim, "main")
+    base_acc = sorted(r.acc_baseline for r in prim if r.acc_baseline is not None)
+    q = st.quantiles(base_acc, n=4)
+    def nr(cell) -> bool:
+        return (cell or "").strip().upper().startswith("NR") or not (cell or "").strip()
+    by_st = defaultdict(list)
+    for r in prim:
+        by_st[r.study].append(r)
+    # A cell counts as stating how unparseable answers were scored only if it is about parsing; tie or
+    # consensus rules (ST008, ST022) are recorded in the same field but are not (round-3 fact-check).
+    def parse_stated(cell) -> bool:
+        c = (cell or "").lower()
+        return not nr(cell) and any(w in c for w in ("pars", "invalid", "unanswer", "format", "extract", "refus"))
+    put("RqParseNRStudies", sum(1 for v in by_st.values() if not any(parse_stated(r.raw.get("parse_failure_handling")) for r in v)),
+        SRC + " (primary studies stating no handling of unparseable answers in any row; tie rules do not count)")
+    put("RqParseNRRows", sum(1 for r in prim if not parse_stated(r.raw.get("parse_failure_handling"))), SRC + " (primary rows, same)")
+    put("RqExtractNRStudies", sum(1 for v in by_st.values() if all(nr(r.raw.get("answer_extraction")) for r in v)),
+        SRC + " (primary studies stating no answer-extraction rule in any row)")
+    put("RqContamStudies", sum(1 for v in by_st.values() if any(not nr(r.raw.get("contamination_check")) for r in v)),
+        SRC + " (primary studies reporting any contamination or memorization check)")
+    put("RqCostReportedStudies", len({r.study for r in prim if (r.raw.get("cost_source") or "") == "reported"}),
+        SRC + " (primary studies that reported any inference cost themselves; derived-from-architecture excluded)")
+    put("RqBaseAccRows", len(base_acc), SRC + " (primary rows with a matched-baseline accuracy)")
+    put("RqBaseAccMedian", f"{r1(st.median(base_acc))}", SRC + " (median matched-baseline accuracy, %)")
+    put("RqBaseAccQOne", f"{r1(q[0])}", SRC + " (first quartile of matched-baseline accuracy, %)")
+    put("RqBaseAccQThree", f"{r1(q[2])}", SRC + " (third quartile, %)")
+    put("RqBaseAccMin", f"{r1(base_acc[0])}", SRC + " (lowest matched-baseline accuracy, %)")
+    put("RqBaseAccMax", f"{r1(base_acc[-1])}", SRC + " (highest matched-baseline accuracy, %)")
+
+    # ======================= RQ1a: how much of the gain depends on the comparator ===================
+    # Within each primary row, the strongest single-agent result the study reported for the same model
+    # and benchmark minus the matched baseline. Non-negative by construction (the strongest is at
+    # least the matched baseline); 0 where the matched baseline was itself the strongest.
+    gap_rows = [replace(r, delta_acc=r.acc_strongest - r.acc_baseline) for r in prim
+                if r.acc_strongest is not None and r.acc_baseline is not None]
+    gap = summarise(gap_rows, "gap")
+    put("RqGapK", gap["k"], SRC + " + primary_spec rows with acc_strongest_single_agent (studies)")
+    put("RqGapN", gap["n"], SRC + " (tie-collapsed comparisons)")
+    put("RqGapMedian", ppu(gap["median"]), SRC + " (median of acc_strongest - acc_baseline, pp)")
+    put("RqGapQOne", ppu(gap["q1"]), SRC + " (first quartile of the gap)")
+    put("RqGapQThree", ppu(gap["q3"]), SRC + " (third quartile of the gap)")
+    put("RqGapCIlo", ppu(gap["ci_lo"]), SRC + " (study-cluster bootstrap 95% CI, lower)")
+    put("RqGapCIhi", ppu(gap["ci_hi"]), SRC + " (study-cluster bootstrap 95% CI, upper)")
+    put("RqGapAtLeastMID", gap["n_at_least_mid"], SRC + " (comparisons whose gap >= MID 2.0 pp)")
+    by_study_gap = defaultdict(list)
+    for r in gap_rows:
+        by_study_gap[r.study].append(r.delta_acc)
+    gap_study_meds = {s: st.median(v) for s, v in by_study_gap.items()}
+    put("RqGapStudiesZero", sum(1 for v in gap_study_meds.values() if v == 0),
+        SRC + " (studies whose median gap is 0: the matched baseline was the strongest)")
+    # Chance excess of the strongest single agent (post hoc; round-3 methods review). For each comparison with a
+    # positive gap, k = distinct single-agent results the study reported on the same evaluation group and model
+    # (Type A arms, excluding multi-model votes and human comparators); expected excess of the best of k
+    # independent results over their mean = E[max of k standard normals] x SE of one accuracy (row n_items and
+    # baseline accuracy; the median SE where n_items is missing). Correlation on shared items lowers it.
+    def e_max(k: int) -> float:
+        if k <= 1:
+            return 0.0
+        # E[max] = integral of x * k * phi(x) * Phi(x)^(k-1) dx, trapezoid on [-8, 8]
+        h, tot = 0.001, 0.0
+        x = -8.0
+        while x <= 8.0:
+            phi = math.exp(-x * x / 2) / math.sqrt(2 * math.pi)
+            Phi = 0.5 * (1 + math.erf(x / math.sqrt(2)))
+            tot += x * k * phi * Phi ** (k - 1) * h
+            x += h
+        return tot
+    arms: dict[tuple, set] = defaultdict(set)
+    for r in rows:
+        cfg = (r.raw.get("baseline_config") or "").lower()
+        if r.comparison_type == "A" and r.study and not cfg.startswith(("multi-model-vote", "human")):
+            arms[(r.study, r.eg_id, r.raw.get("backbone_id"))].add(r.raw.get("baseline_arm_id") or cfg)
+    ses_all = []
+    for r in prim:
+        n_i = num((r.raw.get("n_items") or "").split(" ")[0])
+        if n_i and r.acc_baseline is not None and 0 < r.acc_baseline < 100:
+            p_ = r.acc_baseline / 100
+            ses_all.append(100 * math.sqrt(p_ * (1 - p_) / n_i))
+    se_med = st.median(ses_all)
+    excess, ks = [], []
+    for r in gap_rows:
+        if r.delta_acc <= 0:
+            continue
+        k = max(2, len(arms[(r.study, r.eg_id, r.raw.get("backbone_id"))]))
+        n_i = num((r.raw.get("n_items") or "").split(" ")[0])
+        p_ = (r.acc_baseline or 50) / 100
+        se = 100 * math.sqrt(p_ * (1 - p_) / n_i) if n_i and 0 < p_ < 1 else se_med
+        excess.append(e_max(k) * se)
+        ks.append(k)
+    put("RqChanceK", len(excess), SRC + " (comparisons with a positive gap used for the chance excess)")
+    put("RqChanceKMedian", f"{st.median(ks):g}", SRC + " (median number of single-agent results per comparison)")
+    put("RqChanceKMax", max(ks), SRC + " (largest number of single-agent results per comparison)")
+    put("RqChanceExcessMedian", ppu(st.median(excess)), SRC + " (median expected chance excess of the best single agent, pp, under independence)")
+    put("RqChanceExcessOverGap", sum(1 for r, e in zip([g for g in gap_rows if g.delta_acc > 0], excess) if e >= r.delta_acc),
+        SRC + " (comparisons whose own gap is no larger than their expected chance excess)")
+    pos_gaps = [g.delta_acc for g in gap_rows if g.delta_acc > 0]
+    put("RqGapPosMedian", ppu(st.median(pos_gaps)), SRC + " (median gap among comparisons with a positive gap, pp)")
+    put("RqChanceBelowGap", len(excess) - int(macros["RqChanceExcessOverGap"]),
+        SRC + " (positive-gap comparisons whose gap exceeds their expected chance excess)")
+    put("RqGapStudiesMID", sum(1 for v in gap_study_meds.values() if v >= MID),
+        SRC + " (studies whose median gap >= MID)")
+
+    # What the strongest single agent was, where it differed from the matched baseline.
+    def strongest_kind(cfg: str) -> str:
+        c = cfg.lower()
+        if "self-consistency" in c or "+sc" in c or "sc," in c or "x5" in c:
+            return "sampling"
+        if "rag" in c:
+            return "retrieval"
+        if "self-refine" in c or "reflexion" in c:
+            return "refine"
+        if "cot" in c or "few-shot" in c or "medprompt" in c:
+            return "prompting"
+        return "other"
+    kinds: dict[str, set] = defaultdict(set)
+    for r in prim:
+        if r.acc_strongest is None or r.acc_baseline is None or r.acc_strongest - r.acc_baseline <= 0:
+            continue
+        kinds[strongest_kind(r.raw.get("strongest_single_agent_config") or "")].add(r.study)
+    differing = set().union(*kinds.values()) if kinds else set()
+    put("RqStrongPromptOrSampling", len(kinds.get("prompting", set()) | kinds.get("sampling", set())),
+        SRC + " (studies whose strongest single agent used prompting or sampling, either kind)")
+    put("RqStrongDiffStudies", len(differing), SRC + " (studies with a strongest single agent above the matched baseline)")
+    for kind, tag in (("sampling", "Sampling"), ("prompting", "Prompting"), ("retrieval", "Retrieval"),
+                      ("refine", "Refine"), ("other", "Other")):
+        put(f"RqStrong{tag}", len(kinds.get(kind, set())),
+            SRC + f" (studies whose strongest single agent was of kind '{kind}'; a study can count in several)")
+
+    # ======================= RQ1b: single-agent baselines across studies (delta_base) ===============
+    # Protocol RQ1 / plan 9.1: range of baseline accuracy for the same benchmark and model across
+    # studies, estimable with at least three studies. The protocol's cell (same evaluation group and
+    # model) never reached three studies, so cells are coarsened to benchmark family x model; each
+    # study contributes the median of its own-run matched baselines (rows marked primary, baseline run
+    # by the study, not cited); hard subsets excluded (they are RQ3), subsamples and topical subsets kept.
+    cell: dict[tuple, dict] = defaultdict(lambda: defaultdict(list))
+    detail: dict[tuple, dict] = defaultdict(dict)
+    for r in rows:
+        if not (r.study and r.peer_reviewed and r.eg_tier == "primary" and r.primary
+                and r.comparison_type == "A" and r.acc_baseline is not None):
+            continue
+        if (r.raw.get("baseline_numbers") or "").strip().lower() != "run" or is_hard_subset(r):
+            continue
+        key = (bench_family(r), model_name(r))
+        cell[key][r.study].append(r.acc_baseline)
+        detail[key][r.study] = {
+            "n_items": (r.raw.get("n_items") or "").split(" ")[0],
+            "n_options": (r.raw.get("n_options") or "").split(" ")[0],
+            "subset": (r.eg_id or "").split("|")[-1],
+            "prompt": (r.raw.get("baseline_config") or ""),
+        }
+    estimable_all = {k: v for k, v in cell.items() if len(v) >= 3}
+    # Like-for-like version used in the text: baselines without tools or retrieval, and an identical value
+    # that studies of one shared-baseline group (screening/S3/shared_baseline_sources.csv) report on the same
+    # benchmark and model counted once (the lowest study ID kept), since such values are not independent runs.
+    groups = []
+    with (ROOT / "screening" / "S3" / "shared_baseline_sources.csv").open(encoding="utf-8") as fh:
+        for g in csv.DictReader(fh):
+            groups.append(set((g.get("study_ids") or "").split(";")))
+    def tool_or_rag(cfg: str) -> bool:
+        c = cfg.lower()
+        return "tool" in c or "rag" in c or "retriev" in c
+    lfl: dict[tuple, dict] = {}
+    dropped_shared = set()
+    for k, v in cell.items():
+        kept = {s_: vals for s_, vals in v.items() if not tool_or_rag(detail[k][s_]["prompt"])}
+        meds = {s_: st.median(vals) for s_, vals in kept.items()}
+        for s_ in sorted(meds):
+            for t in sorted(meds):
+                if t > s_ and t in kept and s_ in kept and abs(meds[s_] - meds[t]) < 1e-9 \
+                        and any({s_, t} <= g for g in groups):
+                    kept.pop(t); dropped_shared.add((k, t))
+        lfl[k] = kept
+    estimable = {k: v for k, v in lfl.items() if len(v) >= 3}
+    put("RqBaseSharedDropped", len(dropped_shared), SRC + " (benchmark x model cells in which a shared-source identical baseline was counted once)")
+    # Primary analysis with comparisons that repeat, value for value, another study of the same shared-baseline
+    # group counted once (planned for group SB03 in screening/S3/shared_baseline_sources.csv).
+    seen, dup = {}, []
+    for r in sorted(prim, key=lambda r: r.study):
+        key = (bench_family(r), model_name(r), r.acc_baseline, r.acc_mas)
+        if key in seen and any({seen[key], r.study} <= g for g in groups) and seen[key] != r.study:
+            dup.append(r)
+        else:
+            seen.setdefault(key, r.study)
+    dedup = summarise([r for r in prim if r not in dup], "dedup")
+    put("RqSharedDupRows", len(dup), SRC + " (primary rows that repeat another study's values in a shared-baseline group)")
+    put("RqSharedDupStudies", len({r.study for r in dup}) + len({seen[(bench_family(r), model_name(r), r.acc_baseline, r.acc_mas)] for r in dup}),
+        SRC + " (studies involved in those repeated values)")
+    put("RqSharedDedupMedian", sgn(dedup["median"]),
+        SRC + " (primary median with repeated shared-source comparisons counted once, pp)")
+    shared_studies = {r.study for r in dup} | {seen[(bench_family(r), model_name(r), r.acc_baseline, r.acc_mas)] for r in dup}
+    without = summarise([r for r in prim if r.study not in shared_studies], "without_shared")
+    put("RqSharedDropMedian", sgn(without["median"]), SRC + " (primary median without both shared-source studies, pp)")
+    put("RqSharedDropCIlo", sgn(without["ci_lo"]), SRC + " (its 95% CI lower)")
+    put("RqSharedDropCIhi", sgn(without["ci_hi"]), SRC + " (its 95% CI upper)")
+    put("RqSharedDropK", without["k"], SRC + " (studies)")
+    put("RqSharedDedupCIlo", sgn(dedup["ci_lo"]), SRC + " (its 95% CI lower)")
+    put("RqSharedDedupCIhi", sgn(dedup["ci_hi"]), SRC + " (its 95% CI upper)")
+    # The protocol's cell is the evaluation group (benchmark, version, split, sampling) x model.
+    proto: dict[tuple, set] = defaultdict(set)
+    for r in rows:
+        if (r.study and r.peer_reviewed and r.eg_tier == "primary" and r.primary and r.comparison_type == "A"
+                and r.acc_baseline is not None and (r.raw.get("baseline_numbers") or "").strip().lower() == "run"
+                and not is_hard_subset(r)):
+            proto[(r.eg_id, r.raw.get("backbone_id"))].add(r.study)
+    put("RqBaseProtoCellMax", max(len(v) for v in proto.values()),
+        SRC + " (most studies in any protocol cell, evaluation group x model)")
+    ranges = {}
+    for k in sorted(estimable):
+        meds = {s: st.median(v) for s, v in estimable[k].items()}
+        ranges[k] = max(meds.values()) - min(meds.values())
+    ranges_all = {}
+    table = []
+    for k in sorted(estimable_all):
+        meds = {s: st.median(v) for s, v in estimable_all[k].items()}
+        ranges_all[k] = max(meds.values()) - min(meds.values())
+        for s, m in sorted(meds.items(), key=lambda kv: kv[1]):
+            d = detail[k][s]
+            table.append({"benchmark": k[0], "model": k[1], "study": s, "baseline_acc": f"{m:.1f}",
+                          "n_items": d["n_items"], "n_options": d["n_options"], "item_set": d["subset"],
+                          "baseline_config": d["prompt"],
+                          "like_for_like": "yes" if (k in estimable and s in estimable[k]) else
+                          ("shared value" if (k, s) in dropped_shared else "no")})
+    with (HERE / "tables" / "si_rq_baselines.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(table[0]) if table else ["benchmark"])
+        w.writeheader()
+        w.writerows(table)
+    put("RqBaseCellsTwo", sum(1 for v in cell.values() if len(v) >= 2),
+        SRC + " (benchmark x model cells with own-run matched baselines from >= 2 studies)")
+    put("RqBaseCells", len(estimable), SRC + " (cells with >= 3 studies: delta_base estimable)")
+    put("RqBaseCellStudies", len({s for v in estimable.values() for s in v}), SRC + " (studies in those cells)")
+    if ranges:
+        put("RqBaseRangeMin", ppu(min(ranges.values())), SRC + " (smallest delta_base, pp)")
+        put("RqBaseRangeMax", ppu(max(ranges.values())), SRC + " (largest delta_base, pp)")
+        put("RqBaseRangeMedian", ppu(st.median(ranges.values())), SRC + " (median delta_base, pp)")
+        put("RqBaseCellsAboveGain", sum(1 for v in ranges.values() if r1(v) > r1(main["median"])),
+            SRC + " (cells whose delta_base exceeds the primary median gain)")
+    put("RqBaseAllCells", len(estimable_all), SRC + " (cells with >= 3 studies when tool/retrieval baselines and shared values are kept)")
+    put("RqBaseAllRangeMax", ppu(max(ranges_all.values())), SRC + " (largest range with all baseline types kept, pp)")
+    put("RqBaseAllRangeMin", ppu(min(ranges_all.values())), SRC + " (smallest range with all baseline types kept, pp)")
+
+    # ======================= RQ2: number of agents, rounds, self-consistency =======================
+    agent_rows = [r for r in rows if r.comparison_type == "B" and r.ablated_factor == "n_agents"
+                  and secondary_gate(r)]
+    more_minus_fewer: dict[str, list] = defaultdict(list)
+    ablation_table = []
+    for r in agent_rows:
+        barm = (r.raw.get("baseline_arm_id") or "")
+        hit = [v for (s, sub), v in AGENT_LEVELS.items() if s == r.study and sub in barm]
+        if not hit:
+            raise SystemExit(f"agent-number ablation without recorded levels: {r.study} {barm}")
+        mas_n, var_n = hit[0]
+        diff = r.delta_acc if mas_n > var_n else -r.delta_acc
+        # R is reported system / variant; orient it like diff (more agents / fewer agents)
+        r_more = None if r.R is None else (r.R if mas_n > var_n else 1 / r.R)
+        more_minus_fewer[r.study].append(diff)
+        ablation_table.append({"rq": "RQ2", "study": r.study, "factor": "n_agents",
+                               "contrast": f"{max(mas_n, var_n)} vs {min(mas_n, var_n)} agents",
+                               "delta_pp": f"{diff:+.1f}", "benchmark": r.eg_id, "model": r.raw.get("backbone_id"),
+                               "R": "" if r_more is None else f"{r_more:.2f}",
+                               "cost_metric": "" if r.R is None else (r.raw.get("cost_metric_used") or "")})
+    agent_meds = {s: st.median(v) for s, v in more_minus_fewer.items()}
+    rep_minus_var: dict[str, list] = defaultdict(list)
+    for r in agent_rows:
+        rep_minus_var[r.study].append(r.delta_acc)
+    put("RqAgentReportedBetter", sum(1 for v in rep_minus_var.values() if st.median(v) > 0),
+        SRC + " (agent-number studies in which the reported configuration was the more accurate)")
+    put("RqAgentStudies", len(agent_meds), SRC + " (studies with a within-study agent-number ablation)")
+    put("RqAgentRows", len(agent_rows), SRC + " (rows)")
+    put("RqAgentMoreBetter", sum(1 for v in agent_meds.values() if v > 0), SRC + " (studies: more agents more accurate)")
+    put("RqAgentMoreWorse", sum(1 for v in agent_meds.values() if v < 0), SRC + " (studies: more agents less accurate)")
+    diffs = [d for v in more_minus_fewer.values() for d in v]
+    put("RqAgentDiffMin", sgn(min(diffs)), SRC + " (smallest more-minus-fewer difference, pp)")
+    put("RqAgentDiffMax", sgn(max(diffs)), SRC + " (largest more-minus-fewer difference, pp)")
+    put("RqAgentWithR", sum(1 for r in agent_rows if r.R is not None), SRC + " (agent-number rows with a cost ratio)")
+    # Ladders: the same system at three or more agent counts within one study (needed for H1).
+    ladder: dict[tuple, set] = defaultdict(set)
+    for r in rows:
+        if not (r.study and r.peer_reviewed and r.eg_tier == "primary" and r.acc_mas is not None):
+            continue
+        n = num(r.raw.get("n_agents"))
+        if n is not None:
+            ladder[(r.study, r.raw.get("arm_id"), r.eg_id, r.raw.get("backbone_id"))].add(n)
+    for r in agent_rows:   # add both sides of each ablation, since the variant's count is not on its own row
+        barm = (r.raw.get("baseline_arm_id") or "")
+        a, b = [v for (s, sub), v in AGENT_LEVELS.items() if s == r.study and sub in barm][0]
+        ladder[(r.study, r.raw.get("arm_id"), r.eg_id, r.raw.get("backbone_id"))] |= {a, b}
+    ladder_studies = {k[0] for k, v in ladder.items() if len(v) >= 3}
+    put("RqLadderThree", len(ladder_studies),
+        SRC + " (studies with one system evaluated at >= 3 agent counts on one benchmark and model)")
+    round_rows = [r for r in rows if r.comparison_type == "B" and r.ablated_factor == "n_rounds" and secondary_gate(r)
+                  and not any(s_ == r.study and sub in (r.raw.get("baseline_arm_id") or "")
+                              for (s_, sub) in ROUND_NOT_SINGLE)]
+    for r in round_rows:   # the stored delta is "more rounds minus fewer" only if the variant has fewer rounds
+        barm = r.raw.get("baseline_arm_id") or ""
+        if not any(s == r.study and sub in barm for (s, sub) in ROUND_FEWER):
+            raise SystemExit(f"rounds ablation without a recorded direction: {r.study} {barm}")
+    put("RqRoundStudies", len({r.study for r in round_rows}), SRC + " (studies with a rounds ablation)")
+    put("RqRoundRows", len(round_rows), SRC + " (rows of rounds ablations, one factor changed)")
+    if round_rows:
+        put("RqRoundDiffMin", sgn(min(r.delta_acc for r in round_rows)), SRC + " (rounds ablation, more minus fewer)")
+        put("RqRoundDiffMax", sgn(max(r.delta_acc for r in round_rows)), SRC + " (rounds ablation, more minus fewer)")
+    for r in round_rows:
+        ablation_table.append({"rq": "RQ2", "study": r.study, "factor": "n_rounds",
+                               "contrast": "more vs fewer rounds", "delta_pp": f"{r.delta_acc:+.1f}",
+                               "benchmark": r.eg_id, "model": r.raw.get("backbone_id"),
+                               "R": "" if r.R is None else f"{r.R:.2f}",
+                               "cost_metric": "" if r.R is None else (r.raw.get("cost_metric_used") or "")})
+
+    # Against self-consistency (the same model sampled several times, majority answer), at any cost.
+    sc_rows = [r for r in rows if r.comparison_type == "A" and secondary_gate(r)
+               and "self-consistency" in (r.raw.get("baseline_config") or "").lower()]
+    sc = summarise(sc_rows, "sc")
+    put("RqSCK", sc["k"], SRC + " (studies comparing with a self-consistency baseline, secondary gate)")
+    put("RqSCN", sc["n"], SRC + " (tie-collapsed comparisons)")
+    put("RqSCMedian", sgn(sc["median"]), SRC + " (median gain over self-consistency, pp)")
+    put("RqSCCIlo", sgn(sc["ci_lo"]), SRC + " (study-cluster bootstrap 95% CI, lower)")
+    put("RqSCCIhi", sgn(sc["ci_hi"]), SRC + " (study-cluster bootstrap 95% CI, upper)")
+    put("RqSCStudyMedian", sgn(sc["study_median"]), SRC + " (median of study-level medians of the gain over self-consistency, pp)")
+    sc_slo, sc_shi = study_median_ci(sc_rows)
+    put("RqSCStudyCIlo", sgn(sc_slo), SRC + " (bootstrap over studies of the median of study medians, 95% CI lower)")
+    put("RqSCStudyCIhi", sgn(sc_shi), SRC + " (bootstrap over studies of the median of study medians, 95% CI upper)")
+    sc_counts = Counter(r.study for r in sc_rows)
+    top_s, top_n = sc_counts.most_common(1)[0]
+    put("RqSCTopStudyRows", top_n, SRC + f" (rows contributed by the study with most self-consistency rows: {top_s})")
+    put("RqSCRowsAll", len(sc_rows), SRC + " (self-consistency rows before tie collapsing)")
+    put("RqSCWithR", len({r.study for r in sc_rows if r.R is not None}),
+        SRC + " (of those studies, with a cost ratio on any self-consistency row)")
+    sc_by_study = defaultdict(list)
+    for r in sc_rows:
+        sc_by_study[r.study].append(r.delta_acc)
+    put("RqSCStudiesNeg", sum(1 for v in sc_by_study.values() if st.median(v) < 0),
+        SRC + " (studies whose median gain over self-consistency is negative)")
+    near_sc = [r for r in sc_rows if r.R is not None and 0.8 <= r.R <= 1.25]
+    put("RqSCNearStudies", len({r.study for r in near_sc}), SRC + " (self-consistency rows at 0.8 <= R <= 1.25: studies)")
+    put("RqSCNearRows", len(near_sc), SRC + " (rows)")
+    if near_sc:
+        put("RqSCNearMin", sgn(min(r.delta_acc for r in near_sc)), SRC + " (near-budget gains over self-consistency)")
+        put("RqSCNearMax", sgn(max(r.delta_acc for r in near_sc)), SRC + " (near-budget gains over self-consistency)")
+
+    # ======================= RQ3: item difficulty =================================================
+    # A within-study test of H3 needs the same study to report the gain on hard and on easier items.
+    hard_studies = {r.study for r in prim if is_hard_subset(r)}
+    other_studies = {r.study for r in prim if not is_hard_subset(r)}
+    put("RqDiffBothStudies", len(hard_studies & other_studies),
+        SRC + " (primary studies reporting gains on a hard subset and on other items)")
+    put("RqDiffHardStudies", len(hard_studies), SRC + " (primary studies evaluated on a hard subset)")
+    hard = summarise([r for r in prim if is_hard_subset(r)], "hard")
+    put("RqDiffHardRows", hard["n"], SRC + " (tie-collapsed comparisons on hard subsets)")
+    put("RqDiffHardMedian", sgn(hard["median"]), SRC + " (median gain on hard subsets, between-study)")
+    rest = summarise([r for r in prim if not is_hard_subset(r)], "rest")
+    put("RqDiffRestMedian", sgn(rest["median"]), SRC + " (median gain on other item sets)")
+    put("RqDiffRestK", rest["k"], SRC + " (studies contributing other item sets)")
+    put("RqDiffRestN", rest["n"], SRC + " (tie-collapsed comparisons on other item sets)")
+
+    # ======================= RQ4: collaboration mechanism ==========================================
+    mech_rows = [r for r in rows if r.comparison_type == "B" and secondary_gate(r)
+                 and r.ablated_factor not in MECH_FACTORS_EXCLUDED]
+    pair: dict[tuple, list] = defaultdict(list)
+    for r in mech_rows:
+        pair[(r.study, r.ablated_factor)].append(r.delta_acc)
+        ablation_table.append({"rq": "RQ4", "study": r.study, "factor": r.ablated_factor,
+                               "contrast": "reported system vs same system with the factor removed or changed",
+                               "delta_pp": f"{r.delta_acc:+.1f}", "benchmark": r.eg_id,
+                               "model": r.raw.get("backbone_id"), "R": "" if r.R is None else f"{r.R:.2f}",
+                               "cost_metric": "" if r.R is None else (r.raw.get("cost_metric_used") or "")})
+    pair_meds = {k: st.median(v) for k, v in pair.items()}
+    per_factor = Counter(f for (_, f) in pair)
+    mech_R_rows = [r for r in mech_rows if r.R is not None]
+    put("RqMechRDerived", sum(1 for r in mech_R_rows if (r.raw.get("cost_source") or "").startswith("derived")),
+        SRC + " (mechanism rows whose cost ratio we derived from the described architecture)")
+    put("RqMechRReported", sum(1 for r in mech_R_rows if (r.raw.get("cost_source") or "") == "reported"),
+        SRC + " (mechanism rows whose cost ratio the study reported)")
+    put("RqMechStudies", len({s for s, _ in pair}), SRC + " (studies with a single-mechanism ablation)")
+    put("RqMechRows", len(mech_rows), SRC + " (rows)")
+    put("RqMechFactors", len(per_factor), SRC + " (distinct mechanism factors ablated)")
+    put("RqMechMaxK", max(per_factor.values()), SRC + " (most studies ablating any one factor)")
+    # The frozen codebook (protocol/codebook_v1.0.md section 2, decision 2) fixed six main Type B factors F1-F6.
+    prespec = ("m_debate", "m_role", "m_hetero", "m_verify", "m_early_stop", "ctl_adaptive")
+    adaptive_rows = [r for r in rows if r.comparison_type == "B" and secondary_gate(r) and r.ablated_factor == "ctl_adaptive"]
+    put("RqPrespecFactors", len(prespec), "protocol/codebook_v1.0.md section 2 (main Type B factors fixed before extraction)")
+    put("RqPrespecAblated", sum(1 for f in prespec if f in per_factor),
+        SRC + " (of the six codebook factors, those ablated in any admitted row)")
+    if {f for f in prespec if f in per_factor} != {"m_debate", "m_role", "m_verify", "ctl_adaptive"}:
+        raise SystemExit("Results/Discussion name the ablated codebook factors (debate, role division, verification, "
+                         f"adaptive routing); now {sorted(f for f in prespec if f in per_factor)}")
+    put("RqPrespecAnalyzed", sum(1 for f in prespec if f in per_factor),
+        SRC + " (of the six codebook factors, those in the RQ4 ablation analysis)")
+    put("RqMechFactorsAtMax", sum(1 for v in per_factor.values() if v == max(per_factor.values())),
+        SRC + " (factors ablated in that many studies)")
+    top5 = sorted(mech_rows, key=lambda r: -r.delta_acc)[:5]
+    named_at_max = {"m_agg", "m_context", "m_debate", "m_recruit", "m_hier", "m_topology", "m_verify"}
+    at_max = {f for f, v in per_factor.items() if v == max(per_factor.values())}
+    if at_max != named_at_max:
+        raise SystemExit(f"Results names the factors ablated in the most studies; now {sorted(at_max)}")
+    mech_top5_context = all(r.ablated_factor == "m_context" for r in top5)
+    put("RqMechPairs", len(pair_meds), SRC + " (study x factor contrasts)")
+    pos = sum(1 for v in pair_meds.values() if v > 0)
+    neg = sum(1 for v in pair_meds.values() if v < 0)
+    put("RqMechPairsPos", pos, SRC + " (contrasts in which the reported system was more accurate)")
+    put("RqMechPairsNeg", neg, SRC + " (contrasts in which removing the factor was more accurate)")
+    put("RqMechPairMedian", sgn(st.median(pair_meds.values())), SRC + " (median of study x factor medians, pp)")
+    put("RqMechWithR", sum(1 for r in mech_rows if r.R is not None), SRC + " (mechanism rows with a cost ratio)")
+    put("RqMechWithRStudies", len({r.study for r in mech_rows if r.R is not None}), SRC + " (studies)")
+    for factor, tag in (("m_debate", "Debate"), ("m_topology", "Topology"), ("m_verify", "Verify"),
+                        ("m_context", "Context")):
+        put(f"RqMech{tag}K", per_factor.get(factor, 0), SRC + f" (studies ablating {factor})")
+
+    with (HERE / "tables" / "si_rq_ablations.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(ablation_table[0]))
+        w.writeheader()
+        w.writerows(sorted(ablation_table, key=lambda d: (d["rq"], d["factor"], d["study"])))
+
+    # How many studies in the within-study contrasts are outside the primary analysis (they can enter
+    # these contrasts without a matched-baseline row that meets every primary criterion).
+    prim_studies = {r.study for r in prim}
+    put("RqSCInPrimary", len({r.study for r in sc_rows} & prim_studies), SRC + " (self-consistency studies among the primary studies)")
+    put("RqAgentInPrimary", len(set(agent_meds) & prim_studies), SRC + " (agent-number studies among the primary studies)")
+    put("RqMechInPrimary", len({s for s, _ in pair} & prim_studies), SRC + " (mechanism-ablation studies among the primary studies)")
+    put("RqWithinStudies", len({r.study for r in sc_rows} | set(agent_meds) | {r.study for r in round_rows}
+                                 | {s for s, _ in pair}),
+        SRC + " (studies contributing any within-study contrast for RQ2 or RQ4)")
+
+    # ======================= model scale (protocol H2), within study ================================
+    scale: dict[tuple, dict] = defaultdict(lambda: defaultdict(list))
+    for r in prim:
+        a = num(r.raw.get("active_params_b"))
+        if a is not None:
+            scale[(r.study, r.raw.get("arm_id"), r.eg_id)][a].append(r.delta_acc)
+    h2: dict[str, list] = defaultdict(list)
+    for k, v in scale.items():
+        if len(v) >= 2:
+            h2[k[0]].append(st.median(v[min(v)]) - st.median(v[max(v)]))
+    put("RqScaleStudies", len(h2), SRC + " (primary studies with the same system on two or more model sizes)")
+    put("RqScaleSmallerBetter", sum(1 for v in h2.values() if st.median(v) > 0),
+        SRC + " (of those, the gain was larger with the smaller model)")
+
+    # ======================= guards for sentences in the manuscript ================================
+    m = lambda k: float(macros[k].replace(r"\ensuremath{-}", "-"))  # noqa: E731
+    assert m("RqGapMedian") > 0, "RQ1: 'the strongest single agent exceeded the matched baseline' no longer true"
+    assert int(macros["RqBaseCells"]) < 10, "RQ1: 'only a few benchmark-model cells' no longer true"
+    assert min(r.delta_acc for r in gap_rows) >= 0, "RQ1: 'this gap cannot be negative' no longer true"
+    st074 = [d for d in more_minus_fewer.get("ST074", [])]
+    assert st074 and all(d < 0 for d in st074) and macros["RqLadderThree"] == "1", \
+        "RQ2: 'in the one study with three agent counts, accuracy was lower with more agents' no longer true"
+    mech_R = [r.R for r in mech_rows if r.R is not None]
+    assert all(x > 1 for x in mech_R), "RQ4: 'each costed reported system used more inference than its ablation' no longer true"
+    assert not any(0.8 <= x <= 1.25 for x in mech_R), "RQ4: 'none compared mechanisms at equal cost' no longer true"
+    assert macros["RqSCInPrimary"] == macros["RqSCK"], "Table 5: 'self-consistency in \\RqSCK of \\MainK' needs \\RqSCInPrimary"
+    # Guards for Discussion sentences that compare these values with macros of numbers_extra.tex.
+    extra = (HERE / "numbers_extra.tex").read_text(encoding="utf-8")
+    def xval(name: str) -> float:
+        v = re.search(r"\\newcommand\{\\%s\}\{(.*?)\\xspace\}" % name, extra).group(1)
+        return float(v.replace(r"\ensuremath{-}", "-"))
+    sub_meds = [xval(f"SubgMech{t}Median") for t in
+                ("Debate", "EarlyStop", "Hetero", "Hier", "Parallel", "Role", "Selfrefine", "Verify")]
+    assert max(sub_meds) - min(sub_meds) < m("RqBaseRangeMin") and \
+        abs(m("RqDiffHardMedian") - m("RqDiffRestMedian")) < m("RqBaseRangeMin"), \
+        "Discussion: 'differences between mechanisms and between hard and other items are smaller than the spread' no longer true"
+    assert xval("BaseZeroShotDirectPct") + xval("BaseZeroShotCotPct") > 50, \
+        "Discussion: 'the matched baseline was usually a single zero-shot prompt' no longer true"
+    ctx = [v for (s_, f), v in pair.items() if f == "m_context"]
+    assert ctx and all(max(v) >= 20 for v in ctx), \
+        "Discussion: 'very large losses on removing context sharing' (>= 20 pp in each study) no longer true"
+    assert abs(m("RqSharedDropMedian") - main["median"]) < MID, "RQ1: 'dropping both shared-source studies barely changes the estimate' no longer true"
+    assert abs(m("RqSharedDedupMedian") - main["median"]) < MID, "RQ1: 'counting shared values once barely changes the estimate' no longer true"
+    derived = (HERE / "numbers_derived.tex").read_text(encoding="utf-8")
+    win_hi = float(re.search(r"\\newcommand\{\\DvWinnerHi\}\{([0-9.]+)", derived).group(1))
+    assert abs(m("RqChanceExcessMedian") - m("RqGapMedian")) < 1.0, \
+        "Results/Discussion: 'chance could produce an excess about as large as the median paired gap' no longer true"
+    assert m("RqChanceExcessMedian") < m("RqGapPosMedian") and int(macros["RqChanceBelowGap"]) * 2 > int(macros["RqChanceK"]), \
+        "Results/Discussion: 'most positive gaps exceed their chance excess' no longer true"
+    for nm in ("Medagentboard", "Medicalagentsbench"):
+        m6, m0 = xval(f"Study{nm}SSixMedian"), xval(f"Study{nm}Median")
+        assert m6 < 0 or m6 < m0, f"Discussion: '{nm}: smaller or negative gain against the strongest single agent' no longer true"
+    assert int(macros["RqParseNRStudies"]) == main["k"], "Results/Discussion: 'no primary study stated how unparseable answers were scored' no longer true"
+    assert xval("StudPredPublic") * 5 <= main["k"], "Discussion: 'per-item predictions were rarely released' no longer true"
+    assert m("RqSCStudyCIhi") >= m("RqSCCIhi"), "Discussion quotes the study-level upper limit as the larger one"
+    assert "ST065" in hard_studies, "Discussion: 'one of the hard-subset studies (ST065) kept items most models failed' no longer applies"
+    assert mech_top5_context, "Results: 'the largest ablation losses came from context sharing' no longer true"
+    assert set(h2) == {"ST104", "ST115"}, "Results/Discussion: 'the two H2 studies are the two shared-source studies' no longer true"
+    assert int(macros["RqAgentReportedBetter"]) * 2 > int(macros["RqAgentStudies"]), \
+        "Results: 'a study tends to report its more accurate configuration' no longer true"
+    assert int(macros["RqMechRReported"]) == 0, "RQ4: 'no study reported the cost of an ablation' no longer true"
+    assert m("RqSCStudyCIlo") < 0 < m("RqSCStudyCIhi"), "RQ2: 'both self-consistency summaries have intervals that include zero' no longer true"
+    assert int(macros["RqBaseAllRangeMax"].split(".")[0]) > int(macros["RqBaseRangeMax"].split(".")[0]), "RQ1 wording on tool baselines"
+    assert macros["RqBaseProtoCellMax"] and int(macros["RqBaseProtoCellMax"]) < 3, "Methods: 'the protocol cell never reached three studies' no longer true"
+    contrast_rows = sc_rows + agent_rows + round_rows + mech_rows
+    assert not any(retrieval_advantage(r) for r in contrast_rows), \
+        "Methods: 'no row in these contrasts had retrieval or tools without equal access' no longer true"
+    # Methods: "with five or fewer studies the smallest attainable two-sided P of a sign test, 2^(1-k),
+    # exceeds 0.05, so the protocol's sign tests of H1-H4 were not run". Each hypothesis must still be
+    # in that situation for the sentence to hold.
+    for key, h in (("RqLadderThree", "H1"), ("RqScaleStudies", "H2"), ("RqDiffBothStudies", "H3"),
+                   ("RqSCNearStudies", "H4")):
+        k = int(macros[key])
+        assert k <= 4 and (k == 0 or 2 ** (1 - k) > 0.05), f"{h}: Methods says k <= 4 (one-sided 2^-k > 0.05 too); now k={k}"
+    assert int(macros["RqAgentMoreBetter"]) > 0 and int(macros["RqAgentMoreWorse"]) > 0, \
+        "RQ2: 'adding agents helped in some studies and hurt in others' no longer true"
+    assert int(macros["RqAgentWithR"]) == 0, "RQ2: 'no agent-number ablation reported its cost' no longer true"
+    assert int(macros["RqDiffBothStudies"]) == 0, "RQ3: 'no study reported both hard and other items' no longer true"
+    assert int(macros["RqMechMaxK"]) <= 2, "RQ4: 'no mechanism was ablated in more than two studies' no longer true"
+    assert int(macros["RqMechPairsNeg"]) == 0, "RQ4: 'every ablation favoured the reported system' no longer true"
+    assert int(macros["RqBaseCellsAboveGain"]) == int(macros["RqBaseCells"]), \
+        "RQ1: 'in every estimable cell the spread exceeded the median gain' no longer true"
+    assert m("RqSCCIlo") < 0 < m("RqSCCIhi"), "RQ2: 'the interval for the gain over self-consistency includes zero' no longer true"
+
+
+def main() -> None:
+    compute()
+    lines = ["% GENERATED by emit_rq_numbers.py -- do not edit by hand. Sources: numbers_rq_manifest.json."]
+    for k in sorted(macros):
+        lines.append(f"\\newcommand{{\\{k}}}{{{macros[k]}\\xspace}}")
+    (HERE / "numbers_rq.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (HERE / "numbers_rq_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"{len(macros)} RQ macros -> numbers_rq.tex")
+
+
+if __name__ == "__main__":
+    main()

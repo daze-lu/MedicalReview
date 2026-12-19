@@ -1,0 +1,555 @@
+%% parts/03_results.tex -- Results (npj Article: subheadings). PRISMA 2020 items 16-22.
+%% Ported 2026-12-16 from the IEEE TAI draft after its three review rounds; revised in v3 round 1.
+%% ROUND v4 (2026-12-17, WRITING_BRIEF_v4.md): reorganized around four research questions of increasing
+%% depth (RQ1 size of the gain and dependence on the comparator; RQ2 cost, number of agents,
+%% self-consistency; RQ3 item difficulty; RQ4 collaboration mechanisms). Old subsections
+%% sec:results-primary, -s6, -sensitivity, -cost, -moderators were merged into sec:results-rq1..rq4.
+%% New: paired gap strongest-minus-matched (\RqGap*), kinds of strongest single agent (\RqStrong*),
+%% baseline variation across studies (\RqBase*, Supplementary Table 6), model scale (\RqScale*),
+%% self-consistency at any cost (\RqSC*, replaces \DvNearBudgetSC*), agent-number and rounds ablations
+%% (\RqAgent*, \RqLadderThree, \RqRound*), item difficulty (\RqDiff*), mechanism ablations (\RqMech*,
+%% Supplementary Table 7), Table 4 (tab:rqsummary), Table 5 rows on the strongest single agent
+%% (\RqStrongDiffStudies) and on ablation reporting. Mechanism counts moved from Characteristics to RQ4.
+%% Removed: the inaccurate sentence on \StudDiffStratified studies "reporting accuracy by difficulty"
+%% (they were evaluated on hard subsets only); "equal in \SSixEqualStudies, in which the matched baseline
+%% was itself the most accurate" (only 29 - \RqStrongDiffStudies studies had no stronger single agent in
+%% any comparison; checked with lib.dataset.load_reconciled on 2026-12-17).
+%% CHECKS (2026-12-17): \Rq* wording against numbers_rq_manifest.json and emit_rq_numbers.py (asserts:
+%% gap > 0; cells < 10; every cell above the median gain; H1-H4 "five or fewer"; agents helped in some,
+%% hurt in others; no agent ablation with cost; no study with hard and other items; no mechanism in more
+%% than two studies; no ablation favoured the ablated version; self-consistency CI includes zero).
+%% Supplementary Table 6 description against tables/si_rq_baselines.csv (item set, option count,
+%% baseline configuration); Supplementary Table 7 against tables/si_rq_ablations.csv (ST074 the only
+%% study with >= 3 agent counts, accuracy lower with 3 and with 5 initial agents than with 1; mechanism
+%% rows with R: ST022 R = 2, ST005 R = 4-6, all > 1.25; per-contrast medians positive although two ST005
+%% rows are negative). "Unspecified or other" strongest single agent = configuration string with no
+%% recognizable keyword (strongest_kind() in emit_rq_numbers.py; ST022, ST034, ST056, ST059, ST062, ST065,
+%% ST099, ST129). Sentences kept from v3 keep the wording guarded by emit_derived_numbers.py.
+%% ROUND v4.1 (2026-12-17, reviews/v4/round1_decisions.md): items 1-6, E-02/04/05/06/07/08/09/11/18/20/
+%% 21/23/24/25/26, M-02/04/05/07, F-03/05-10/13/14, C-01/05/08/09/10/15. RQ subsections no longer restate
+%% the question. RQ1: order now primary estimate -> post hoc contrasts -> sensitivity analyses (+ shared-
+%% source dedup \RqSharedDup*, ST104/ST115, which are also the two H2 studies; H2 moved out of the post hoc
+%% list) -> S6 -> paired gap + best-of-k chance excess (\DvWinner*, compared with \RqGapMedian, guarded
+%% win_hi >= gap/2) + kinds ("configuration of the strongest"; "zero-shot direct ... or other"; Medprompt
+%% added; another member model possible) -> baseline variation like-for-like (\RqBase*, all-types range
+%% \RqBaseAll* once; \RqBaseCellsTwo and the external-baseline sentence dropped). Tie-set "mainly because"
+%% removed (unguarded). RQ2 order cost -> agents/rounds -> self-consistency; ST005 derived calls named;
+%% near-budget counts are rows, window "in any unit" (no per-unit macro for self-consistency); "none was
+%% matched by design" dropped; agent direction caveat (no macro: RqAgentReportedBetter missing); ST008
+%% adds a different model; rounds = retrieval exploration (\RqRoundRows); SC both summaries + ST065 share.
+%% RQ4: "component", "study-by-component contrasts"; seven factors at \RqMechMaxK listed by name (from
+%% tables/si_rq_ablations.csv; no count macro); largest row losses from context sharing (checked in the csv:
+%% top five rows are m_context; unguarded); cost derived for \RqMechRDerived rows, reported for none
+%% (guarded). Interpretation of ablations left to the Discussion. Table 4: rows reordered, paired gap and
+%% \RqStrongPromptOrSampling added, cost row with reported/derived calls, RQ3 k in studies. Table 5 cost
+%% row notes \StudRDerived. Dropped: reasoning-model sentence, duplicate critical-domain rule (now in the
+%% Table 2 note), duplicate preprint-candidate clause in GRADE, Methods restatements. Prose -420 words.
+%% ROUND v4.2 (2026-12-18, reviews/v4/round2_decisions.md items 1, 2 (Table 5), 5): best-of-k now an
+%% upper bound under independence, "part of the paired gap" (guard win_hi < RqGapMedian, A-01). Table 5
+%% retitled "a minimum standard for benchmark comparisons", 7 rows: strong baselines with equal tuning
+%% effort; validation split for every arm; self-consistency at the same call and token budget including
+%% reasoning tokens; cost; new answer-extraction/unparseable row (\RqParseNRStudies, \RqExtractNRStudies);
+%% ablations; reproducibility row merged (+ contamination \RqContamStudies, difficulty strata defined
+%% independently of the arms); footnote states once that the standard concerns benchmark evidence and
+%% clinical evaluation is still required (A-02/03/04, K-03). Characteristics: baseline accuracy
+%% (\RqBaseAcc*, K-02), reasoning models (\DvReasoning*, A-04); few-shot and self-refinement defined at
+%% first use. "pp" defined at first use in RQ1 (C-03). Medprompt name dropped (no bib entry), described
+%% instead (C-08). delta_base: "cell" defined; "coarsened" (C-06); counts reconcile (\RqBaseCellsTwo cells
+%% with >= 2 studies -> \RqBaseAllCells with >= 3 -> \RqBaseCells like-for-like, \RqBaseCellStudies
+%% studies in all); like-for-like restriction and hard-subset contrast labelled post hoc (R-05). RQ3: ST065
+%% hard items = those fewer than half of the models answered correctly (checked in
+%% extraction/text/arXiv_2503.07459.txt, "Benchmark construction"); ST048 "50 sampled hard questions",
+%% selection not described (extraction/text/DOI_10_1109_icassp55912_2026_11461952.txt, Table 1 caption).
+%% RQ2: near-budget sentence (\DvNearBudget*) dropped, window moved to the self-consistency sentence and
+%% labelled post hoc (C-10); number of self-consistency samples not extracted (A-09); 116 = rows before
+%% tie reduction (C-09). RQ4: "component" throughout, hierarchy and early stopping glossed (C-04, K-04);
+%% "none the ablated version" (guard RqMechPairsNeg == 0). Sensitivity paragraph shortened, S4 removal
+%% counts and the equal-retrieval estimate moved to the Table 3 note (K-06). Cut: GRADE indirectness
+%% restatement (C-19). Reporting practice gains one sentence on answer parsing and contamination.
+%% Lead-author note 2026-12-18: \StudCostAny counts ST005 (derived); text and Table 5 now use
+%% \RqCostReportedStudies (studies that reported any cost themselves) plus ST005 as derived.
+%% ROUND v4.3 (2026-12-18, reviews/v4/round3_decisions.md; last round): RQ1 reordered (E-01): primary ->
+%% S6 + paired gap + chance excess + kinds + benchmarking studies -> baseline variation -> robustness
+%% (Table 3, shared-source dedup + drop both, \RqSharedDrop*, "no author in common" checked in
+%% refs_included.bib, origin unresolved) -> heterogeneity (3 post hoc contrasts + H2 as "the shared-source
+%% studies above", guard set(h2) == {ST104, ST115}). Chance excess now per comparison (\RqChance*,
+%% \RqGapPosMedian; guards |excess - gap| < 1 and excess < positive-gap median with a majority above);
+%% \DvWinner* and "upper bound" dropped. "Like-for-like" -> "without tools or retrieval", "benchmark
+%% family"; within-cell differences named (prompting, options, item set; tables/si_rq_baselines.csv).
+%% Baseline paragraph leads with the finding (E-07). Interpretive clauses removed (E-02: agent count
+%% chosen, regression to the mean, "designed by authors"). RQ2 opens with the finding (E-14); SC
+%% definition and "samples not extracted" cut (E-15). RQ4: ablations first, prevalence second (E-11);
+%% adaptive routing included (\RqMech* now 75 rows, 13 components, 20 contrasts; seven components at
+%% \RqMechMaxK unchanged, checked in tables/si_rq_ablations.csv; top five losses still m_context);
+%% \RqPrespec* sentence (names of the four ablated codebook factors from the csv; unguarded). Unparseable
+%% answers: none of the primary studies (guard RqParseNRStudies == MainK); Table 5 cell reworded.
+%% Table 5 cost cell (F3-07); Table 4 RQ1 adds chance excess, RQ4 adds \RqPrespec*. Study selection
+%% trimmed to totals (E-12; stage counts in Fig. 1). Medprompt not named (described). Prose -60 words.
+%% NUMBER RULE: no literal result; every number is a macro (numbers.tex, numbers_extra.tex,
+%% numbers_derived.tex, numbers_rq.tex). \ArmA*/\ArmB* not used. R never pooled across units.
+%% Review is single-anonymized: the S7 row is shown in full and ST022 is named.
+
+\section{Results}\label{sec:results}
+
+\subsection{Study selection}\label{sec:results-selection}
+
+Two search routes were screened separately under the same rules (Fig.~\ref{fig:prisma}). The main
+search, of seven databases and a forward citation search of \CitBenchmarks\ benchmark papers,
+identified \FlowIdentified\ records. Of the \FlowAssessed\ full-text reports assessed,
+\FlowIncludedReports\ reports of \FlowIncludedStudies\ studies were included before the data were
+extracted; most exclusions were not LLM multi-agent systems (X1, \FlowExclXOne) or not examination
+multiple-choice tasks (X2, \FlowExclXTwo). The remaining \DvLateScreened\ reports, obtained later, were
+screened in duplicate after extraction, and \DvLateExcluded\ of them were excluded. The supplementary
+search of OpenAlex, Embase, Scopus, and Web of Science yielded \BacklogRecords\ new records after duplicates and
+records already screened were removed; a Cochrane CENTRAL search could not be exported.
+
+Of the \FlowIncludedReports\ included main-search reports, \IncPublished\ were peer-reviewed
+publications, \IncPreprint\ were preprints, and \IncPubUnknown\ had no recorded status. Of the
+\ExdecStudies\ included studies, \ExdecInPrimary\ contributed to the primary analysis and
+\ExdecNoPairedValue\ reported no paired comparison. The other \ExdecExcludedWithComparator\ were not
+admitted (Supplementary Table~1): \GatePreprint\ were available only as preprints, \GateTierNotPrimary\
+used none of the primary benchmarks (MedQA, MedMCQA, and six medical subsets of MMLU), \GateNoTypeA\ had
+no within-study comparison with a single-agent baseline, \GateMatchLevel\ had none on the same model and
+items, \GateAttribution\ carried on every comparison a flag that prevents attributing the gain to the
+multi-agent system (for example, retrieval available only to it), \GateBaselineOnOutcome\ chose the
+baseline on accuracy, and \GateRowCombination\ had no comparison that met all criteria at once.
+Preprint-only studies enter only sensitivity analysis S8 (Methods, \nameref{sec:methods-eligibility}).
+
+This report is interim. The analysis data were fixed on \DataLockDate. Not yet analyzed are the
+\DvLateIncluded\ late-screened main-search reports that both reviewers included, the \DvLatePending\
+that await adjudication, the \BacklogIncludedReports\ reports included from the supplementary search,
+and the \BacklogPendingDecisions\ supplementary full texts that await a decision. In addition,
+\DvPreprintCandStudies\ preprint-only studies have a possible peer-reviewed version, found by title
+match and not yet checked; if confirmed, the \DvPreprintCandEligible\ of them that meet the other
+admission criteria could enter the primary analysis after reconciliation.
+
+\input{figures/prisma_flow}
+
+\subsection{Characteristics of the primary studies}\label{sec:results-characteristics}
+
+The \MainK\ primary studies (Table~\ref{tab:studies}) contributed \RowsPrimary\ comparison rows. Each
+row compares one multi-agent configuration with a single-agent baseline on one benchmark (Supplementary
+Table~2). Where several baselines were equally eligible under the selection rule, they formed a tie set
+that contributed its median gain; \TieRows\ rows formed \TieSets\ tie sets of \TieMinSize\ to
+\TieMaxSize\ baselines, leaving \MainN\ comparisons. MedQA supplied \BenchMedQAN\ comparisons
+(\BenchMedQAStudies\ studies), the medical subsets of MMLU \BenchMMLUMedN\ (\BenchMMLUMedStudies\
+studies), and MedMCQA \BenchMedMCQAN\ (\BenchMedMCQAStudies\ studies). Most comparisons
+(\SubgScaleSixN\ of \MainN) used closed-source or undisclosed models or combined models of different
+sizes; the distribution by model size and by number of agents is in Table~\ref{tab:studies} and
+Supplementary Table~3. Systems that a study proposed supplied \DvArmProposedN\ comparisons, and
+competing multi-agent systems that the study authors re-ran supplied \DvArmCompetitorN. A reasoning
+model, which generates its own reasoning tokens before answering, was used in \DvReasoningRows\ primary
+rows from \DvReasoningStudies\ studies.
+
+The matched baseline was
+zero-shot direct prompting in \BaseZeroShotDirectPct\% of comparisons, zero-shot chain-of-thought in
+\BaseZeroShotCotPct\%, and chain-of-thought with self-consistency in \BaseCotSelfConsistencyPct\%. The
+remaining comparisons used a vote of the member models (\BaseMultiModelVoteN), self-refinement (an
+agent revising its own answer; \BaseSelfRefineN), a single agent with retrieval (\BaseSingleAgentRagN)
+or tools (\BaseSingleAgentToolsN), or few-shot direct prompting, whose prompt includes a few worked
+examples (\BaseFewShotDirectN). The matched baselines answered a median of \RqBaseAccMedian\% of
+questions correctly (interquartile range \RqBaseAccQOne\ to \RqBaseAccQThree\%; range \RqBaseAccMin\ to
+\RqBaseAccMax\%; \RqBaseAccRows\ rows); the gains below are increments on these accuracies.
+
+\begin{sidewaystable}[p]
+\caption{Studies contributing to the primary analysis, in descending order of median gain}
+\label{tab:studies}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.4cm}%
+>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{1.7cm}rrrll@{}}
+\toprule
+Study & Report of record & Benchmark(s) & Scale band(s) & Agents & $n$ & $\Delta$Acc & S6 & RoB & $R$ \\
+\midrule
+\inputrows{tables/tab_primary_studies.tex}\\
+\bottomrule
+\end{tabular}
+\footnotetext{Study, review identifier (Supplementary Table~1); Report of record, the report cited for the study; $n$, comparisons after tie
+sets were reduced to their median; $\Delta$Acc, median gain against the matched baseline (percentage
+points, pp); S6, the same against the strongest reported single agent; RoB, overall risk of bias; $R$,
+median ratio of the multi-agent system's LLM calls per question to its baseline's (US\$, ratio of
+monetary cost; tok, ratio of tokens; below 1, the multi-agent system was cheaper); NR, not reported
+(including studies that gave cost for the multi-agent system only). Scale bands by active parameters:
+SB1 $\leq$4B, SB2 $>$4--10B, SB3 $>$10--35B, SB4 $>$35--90B, SB5 $>$90B open-weight (weights publicly released), SB6 closed-source,
+undisclosed, or a system built from models of different bands. Agents: A1 two, A2 three to four, A3 five
+to seven, A4 eight or more, A5 dynamic. MMLU-med, medical subsets of MMLU. The call ratios of ST005 were
+derived by us from the described architecture. \TabStudiesNoteA}
+\end{sidewaystable}
+
+\subsection{Risk of bias}\label{sec:results-rob}
+
+All \StudiesTotal\ included studies were rated: \RobAllHigh\ were at high overall risk of bias,
+\RobAllSome\ had some concerns, and \RobAllLow\ were at low risk. Among the \MainK\ primary studies,
+\RobPrimaryHigh\ were at high risk and \RobPrimaryLow\ at low risk (Table~\ref{tab:robdomains};
+per-study judgments in Supplementary Table~4). Model-version traceability (D3) and randomness and
+uncertainty (D4) were often rated high, because most studies named a model family without a dated
+version and reported a single run. Studies at high risk supplied
+\GradeRiskHighRows\ of the \GradeRiskAllRows\ primary rows (\GradeRiskHighPct\%).
+
+\begin{table}[htbp]
+\caption{Risk of bias by domain in the \MainK\ primary studies (number of studies)}
+\label{tab:robdomains}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Judgment & Overall & D1 & D2 & D3 & D4 & D5 & D6 \\
+\midrule
+Low & \RobPrimaryLow & \RobPrimDOneLow & \RobPrimDTwoLow & \RobPrimDThreeLow & \RobPrimDFourLow & \RobPrimDFiveLow & \RobPrimDSixLow \\
+Some concerns & \RobPrimarySome & \RobPrimDOneSome & \RobPrimDTwoSome & \RobPrimDThreeSome & \RobPrimDFourSome & \RobPrimDFiveSome & \RobPrimDSixSome \\
+High & \RobPrimaryHigh & \RobPrimDOneHigh & \RobPrimDTwoHigh & \RobPrimDThreeHigh & \RobPrimDFourHigh & \RobPrimDFiveHigh & \RobPrimDSixHigh \\
+\bottomrule
+\end{tabular}
+\footnotetext{D1, baseline comparability; D2, evaluation set and sampling; D3, model-version
+traceability; D4, randomness and uncertainty; D5, selective reporting; D6, separability of attribution (whether a
+gain can be ascribed to collaboration rather than to another difference between the arms). D1, D5, and
+D6 are critical domains: a high rating on any of them makes the overall rating high.}
+\end{table}
+
+\subsection{Size of the gain and dependence on the comparator}\label{sec:results-rq1}
+
+Against the matched baseline (RQ1), the median gain over the \MainN\ comparisons was \MainMedian\
+percentage points (pp; 95\% CI \MainCIlo\ to \MainCIhi), and the median of study-level medians was \MainStudyMedian\pp\
+(\MainStudyCIlo\ to \MainStudyCIhi). Of the \MainK\ study medians, \SignPos\ were positive, \SignNeg\
+negative, and \SignZero\ zero (pre-specified exact two-sided sign test, zeros dropped; \SignP). The gain
+was positive in \MainPosRows\ comparisons, zero in \MainZeroRows, and negative in \MainNegRows;
+\MainPctAtMID\% of comparisons reached the minimal important difference (MID) of \MID\pp, and the interquartile range ran from \MainQOne\ to \MainQThree\pp. Fig.~\ref{fig:perstudy}
+shows every comparison and the median of each study under both comparators.
+
+S6 replaced the matched baseline with the strongest reported single agent (\SensSixK\ studies, \SensSixN\ comparisons): the median gain was
+\SensSixMedian\pp\ (95\% CI \SensSixCIlo\ to \SensSixCIhi), below the MID, and the median of
+study-level medians was \SensSixStudyMedian\pp. The interval includes both zero and the MID, and its
+upper limit is below the primary median. Of the \SensSixN\ comparisons, \SensSixPctAtMID\% reached the
+MID and \SensSixNegRows\ were negative; \SensSixNegStudies\ studies had a negative median. The interquartile
+range ran from \SensSixQOne\ to \SensSixQThree\pp. The median gain fell by \DvShiftSixAbs\pp, more than
+the MID, so the primary estimate fails the pre-specified robustness criterion. Before the corrections
+described in Methods (\nameref{sec:methods-extraction}) and Supplementary Table~5, the S6 median was
+\DvSSixPreMedian\pp\ (\DvSSixPreCIlo\ to \DvSSixPreCIhi; \DvSSixPreK\ studies), with the same verdict.
+
+\input{figures/per_study_fig}
+
+The fall in the median gain is a difference between two medians. Paired within each comparison (post
+hoc), the strongest reported single agent exceeded the matched baseline by a median of \RqGapMedian\pp\
+(interquartile range \RqGapQOne\ to \RqGapQThree; 95\% CI \RqGapCIlo\ to \RqGapCIhi; \RqGapN\
+comparisons, \RqGapK\ studies), and by at least the MID in \RqGapAtLeastMID\ comparisons; this gap cannot
+be negative, because the matched baseline is one of the single agents the strongest is chosen from. The
+gap was positive in at least one comparison in \RqStrongDiffStudies\ studies, and its study median was
+zero in \RqGapStudiesZero\ studies and reached the MID in \RqGapStudiesMID. Choosing the best of several
+results inflates it by chance (post hoc): had the single-agent results a study reported for the same items
+and model (median \RqChanceKMedian, up to \RqChanceKMax) been independent, the best would have exceeded
+their mean by a median of \RqChanceExcessMedian\pp\ over the \RqChanceK\ comparisons with a positive gap,
+about as much as the median paired gap. Correlation on shared items lowers this excess; results not
+extracted raise it. The gap exceeded its own expected excess in \RqChanceBelowGap\ of these \RqChanceK\
+comparisons (median positive gap \RqGapPosMedian\pp): chance could explain a gap of the typical size, but
+not most positive gaps. In the \RqStrongDiffStudies\ studies with a positive gap, the configuration of the strongest
+reported single agent was chain-of-thought or few-shot prompting (including a combination of both with
+shuffled answer options and an ensemble of answers) in \RqStrongPrompting, self-consistency in
+\RqStrongSampling, self-refinement in \RqStrongRefine, retrieval in \RqStrongRetrieval, and zero-shot
+direct prompting or an unspecified or other configuration in \RqStrongOther; a study can count under
+several, and \RqStrongPromptOrSampling\ studies had a prompting or self-consistency configuration as the
+strongest. This classification records the strongest agent's configuration, not how it differed from the
+matched baseline, and in systems built from different models the strongest could be another member model. The two benchmarking studies that compared many frameworks gave \StudyMedagentboardMedian\pp\
+against the matched baseline and \StudyMedagentboardSSixMedian\pp\ against the strongest reported single
+agent (MedAgentBoard~\cite{st063}), and \StudyMedicalagentsbenchMedian\ and
+\StudyMedicalagentsbenchSSixMedian\pp\ (MedicalAgentsBench~\cite{st065}).
+
+Single-agent baselines without tools or retrieval for the same benchmark family and model also differed
+between studies by more than the gain. In the \RqBaseCells\ cells where such baselines (restriction post
+hoc; a value shared by studies of one shared-baseline group counted once) came from at least three
+studies (\RqBaseCellStudies\ studies), $\delta_{\mathrm{base}}$, the highest minus the lowest study's
+baseline accuracy, was \RqBaseRangeMin\ to \RqBaseRangeMax\pp, above the primary median gain in each
+(Supplementary Table~6). Over all baseline types, \RqBaseAllCells\ cells reached three studies, with
+$\delta_{\mathrm{base}}$ from \RqBaseAllRangeMin\ to \RqBaseAllRangeMax\pp; the largest was set by one
+tool-using baseline~\cite{st059} and the second by a retrieval baseline. Cells are benchmark family by
+model, because no cell as the protocol defined it (one benchmark version, split, item sampling, and
+model) held more than \RqBaseProtoCellMax\ studies (Methods, \nameref{sec:methods-synthesis}). Within
+cells, studies still differed in prompting (zero-shot, few-shot, or self-consistency), number of answer
+options, and item set, which so few cells cannot separate.
+
+\begin{table}[htbp]
+\caption{Sensitivity analyses of the median gain (pp)}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}rrrcrrc@{}}
+\toprule
+ & Analysis & $k$ & $n$ & Median & 95\% CI & St.\ med. & Shift & Robust \\
+\midrule
+-- & Primary analysis & \MainK & \MainN & \MainMedian & \MainCIlo, \MainCIhi & \MainStudyMedian & -- & -- \\
+S1 & Exclude high risk for baseline comparability & \SensOneK & \SensOneN & \SensOneMedian & \SensOneCIlo, \SensOneCIhi & \SensOneStudyMedian & \DvShiftOne & \SensOneRobust \\
+S2 & Strictly matched comparisons only & \SensTwoK & \SensTwoN & -- & -- & -- & -- & n/a \\
+S3 & Exclude high risk for selective reporting & \SensThreeK & \SensThreeN & \SensThreeMedian & \SensThreeCIlo, \SensThreeCIhi & \SensThreeStudyMedian & \DvShiftThree & \SensThreeRobust \\
+S4$^{a}$ & Exclude retrieval or tool use & \SensFourCorrK & \SensFourCorrN & \SensFourCorrMedian & \SensFourCorrCIlo, \SensFourCorrCIhi & \SensFourCorrStudyMedian & \DvShiftFourCorr & \SensFourCorrRobust \\
+S5 & One comparison per study & \SensFiveK & \SensFiveN & \SensFiveMedian & \SensFiveCIlo, \SensFiveCIhi & \SensFiveStudyMedian & \DvShiftFive & no$^{b}$ \\
+S6 & Strongest reported single agent as comparator & \SensSixK & \SensSixN & \SensSixMedian & \SensSixCIlo, \SensSixCIhi & \SensSixStudyMedian & \DvShiftSix & \SensSixRobust \\
+S7 & Exclude the study co-authored by a review-team member & \SensSevenK & \SensSevenN & \SensSevenMedian & \SensSevenCIlo, \SensSevenCIhi & \SensSevenStudyMedian & \DvShiftSeven & \SensSevenRobust \\
+S8 & Admit preprint-only studies & \SensEightK & \SensEightN & \SensEightMedian & \SensEightCIlo, \SensEightCIhi & \SensEightStudyMedian & \DvShiftEight & (\SensEightRobust)$^{c}$ \\
+S9 & Admit secondary benchmarks and in-house question sets & \SensNineK & \SensNineN & \SensNineMedian & \SensNineCIlo, \SensNineCIhi & \SensNineStudyMedian & \DvShiftNine & (\SensNineRobust)$^{c}$ \\
+\bottomrule
+\end{tabular}
+\footnotetext{$k$, studies; $n$, comparisons; Median and CI over comparisons (bootstrap over studies);
+St.\ med., median of study-level medians; Shift, change in the median over comparisons from the primary
+analysis; Robust, shift below the MID (\MID\pp) at both levels, no change of direction, and at most half
+the comparisons removed. S1--S6 were pre-specified, S7--S9 added by amendment. $^{a}$Corrected filter,
+which removed \RowsRagTool\ rows (\SensFourRemovedN\ comparisons) from \StudRagTool\ studies; applying
+to the primary analysis the equal-retrieval condition that its filter had missed (Methods,
+\nameref{sec:methods-synthesis}) gave \MainRetrMedian\pp\ (\MainRetrCIlo\ to \MainRetrCIhi; \MainRetrK\
+studies).
+$^{b}$Fails only the retention criterion, which one comparison per study necessarily trips.
+$^{c}$Reconciled studies only (Methods, \nameref{sec:methods-synthesis}); robustness to the full
+evidence cannot be judged.}
+\end{table}
+
+Apart from S6, no sensitivity analysis moved the median gain by the MID (Table~\ref{tab:sensitivity}):
+S1, S3, S4, S7 (excluding ST022~\cite{st022}, co-authored by a member of the review team), and S9 moved
+it by at most \DvShiftNineAbs\pp, admitting the reconciled preprint-only studies (S8) lowered it by
+\DvShiftEightAbs\pp, and one comparison per study (S5) by \DvShiftFiveAbs\pp. The analysis restricted to
+strictly matched comparisons (S2) was empty, because the extraction did not record whether prompting and
+call budget were both equal. Two studies with no author in common~\cite{st104,st115}, which followed one
+published evaluation protocol, report identical values in \RqSharedDupRows\ primary rows; who ran them is
+unresolved. Post hoc, counting these values once gave a median of \RqSharedDedupMedian\pp\
+(\RqSharedDedupCIlo\ to \RqSharedDedupCIhi), and excluding both studies \RqSharedDropMedian\pp\
+(\RqSharedDropCIlo\ to \RqSharedDropCIhi; \RqSharedDropK\ studies).
+
+Three post hoc contrasts show how the gain varied. First, systems that a study
+proposed had a higher median gain (\DvArmProposedMedian\pp, 95\% CI \DvArmProposedCIlo\ to
+\DvArmProposedCIhi; \DvArmProposedK\ studies) than re-run competing systems (\DvArmCompetitorMedian\pp,
+\DvArmCompetitorCIlo\ to \DvArmCompetitorCIhi; \DvArmCompetitorK\ studies); within the \DvArmPairK\
+studies that had both, the median difference was \DvArmPairMedian\pp\ (\DvArmPairCIlo\ to
+\DvArmPairCIhi). Second, systems built from different models supplied \DvHeteroRows\ rows from
+\DvHeteroStudies\ studies, in which part of the gain may come from combining models rather than from
+interaction; without these systems, the median was
+\DvNoHeteroMedian\pp\ (\DvNoHeteroCIlo\ to \DvNoHeteroCIhi; \DvNoHeteroK\ studies). Third, within a tie
+set the gain of one multi-agent arm differed across the tied baselines by a median of
+\TieRangeMedian\pp; \DvTieSetsEnsemble\ of the \TieSets\ sets (\DvTieSetsEnsembleStudies\ studies) held
+the results of a system's member models. Reducing every tie set to its least favorable baseline, for
+these sets the best member model, gave a median of \DvTieMinMedian\pp. Model size (H2) can be judged
+only within a study; the \RqScaleStudies\ studies that evaluated one system on models of different sizes
+are the shared-source studies above, and in \RqScaleSmallerBetter\ of them the gain was larger with the
+smaller model, too few for the pre-specified sign test.
+
+\subsection{Inference cost, number of agents, and self-consistency}\label{sec:results-rq2}
+
+Of the \MainK\ primary studies, \RqCostReportedStudies\ reported any inference cost (RQ2), and for
+ST005~\cite{st005}, which reported none, we derived call ratios from the described architecture.
+Counting it, \StudR\ studies had a cost for both arms, as the cost ratio $R$ requires,
+and $R$ could be computed for \RowsR\ of the \RowsPrimary\ primary rows (\RowsRPct\%), in three units that cannot be
+combined (Methods, \nameref{sec:methods-extraction}): LLM calls (\RowsRCalls\ rows), tokens
+(\RowsRTokens), and monetary cost (\RowsRUsd). Study-level median ratios were \DvRCallsRepStudyMin\ to
+\DvRCallsRepStudyMax\ for reported calls (\DvRCallsRepStudies\ studies) and \DvRDerivedStudyMedian\ for
+the derived calls of ST005; \DvRTokensStudyMin\ to \DvRTokensStudyMax\ for tokens (\StudRTokens\
+studies); and \DvRUsdStudyMin\ to \DvRUsdStudyMax\ for monetary cost (\StudRUsd\ studies). The call
+ratios are small because, where costs were reported, the selection rule chose the baseline closest in
+cost, which was often itself a multi-call configuration. In absolute terms, the multi-agent arms made
+\DvCallsAbsStudyMin\ to \DvCallsAbsStudyMax\ calls per question (study medians; \DvCallsAbsStudies\
+studies).
+
+Within-study ablations compare a reported system with the same system with one design element removed or
+changed (every analyzed row in Supplementary Table~7). The number of agents was varied in \RqAgentStudies\ studies (\RqAgentRows\ rows). More agents
+increased accuracy in \RqAgentMoreBetter\ studies and decreased it in \RqAgentMoreWorse, with differences
+from \RqAgentDiffMin\ to \RqAgentDiffMax\pp\ (more minus fewer agents); in one of them~\cite{st008} the
+added agent was a different model. The configuration the authors reported was the more accurate one in
+\RqAgentReportedBetter\ of the \RqAgentStudies\ studies. None of these ablations reported cost. Only \RqLadderThree\ study evaluated one
+system at three or more agent counts (accuracy was lower with more initial agents), so a decline in the
+gain per added agent (H1) could not be tested. Rounds of retrieval exploration were varied in
+\RqRoundStudies\ study (\RqRoundRows\ row): two rounds instead of one changed accuracy by
+\RqRoundDiffMax\pp.
+
+In a post hoc extension of H4,
+\RqSCN\ comparisons with a self-consistency baseline from \RqSCK\ primary studies were analyzed at any
+cost. The median gain was \RqSCMedian\pp\ over comparisons (95\% CI
+\RqSCCIlo\ to \RqSCCIhi) and \RqSCStudyMedian\pp\ over study medians (\RqSCStudyCIlo\ to
+\RqSCStudyCIhi); both intervals include zero. One benchmarking study~\cite{st065} supplied
+\RqSCTopStudyRows\ of the \RqSCRowsAll\ self-consistency rows (before tie sets were reduced), and
+\RqSCStudiesNeg\ studies had a negative median. Only \RqSCWithR\ of these studies gave a cost ratio for a comparison with self-consistency; in
+a near-equal-cost window set post hoc ($R$ 0.8 to 1.25, any unit) there were \RqSCNearRows\ rows from
+\RqSCNearStudies\ studies, with gains from \RqSCNearMin\ to \RqSCNearMax\pp, too few studies for the
+pre-specified sign test of H4.
+
+\subsection{Item difficulty}\label{sec:results-rq3}
+
+RQ3 requires a study that reports the gain on both hard and other items. None of the \MainK\ primary
+studies did so: hard subsets alone were used in \RqDiffHardStudies\ primary studies (\RqDiffHardRows\
+comparisons; median gain \RqDiffHardMedian\pp), and other item sets alone in the other \RqDiffRestK\
+(\RqDiffRestN\ comparisons; median \RqDiffRestMedian\pp). This post hoc contrast between studies cannot
+separate difficulty from the models, systems, and baselines that also differ between them. Moreover, one
+study~\cite{st065} drew its hard items from those that fewer than half of the models it evaluated
+answered correctly, and a second~\cite{st048} described its items only as sampled hard questions. Neither H3
+nor cost-effectiveness by difficulty could be examined; as the protocol provides, the question becomes one
+of data availability: strata can be formed from per-item predictions, which \StudPredPublic\ of the
+\MainK\ studies released.
+
+\subsection{Collaboration mechanisms}\label{sec:results-rq4}
+
+Within-study ablations that removed or changed one component, either a coded mechanism or another design
+element such as topology or context sharing, came from \RqMechStudies\ studies (\RqMechInPrimary\ of
+them primary studies; \RqMechRows\ rows; Supplementary Table~7) and covered \RqMechFactors\
+components. Of the \RqPrespecFactors\ factors the codebook pre-specified, \RqPrespecAnalyzed\ were
+ablated: debate, role specialization, verification, and adaptive routing (sending each question to a
+configuration by its difficulty or type); heterogeneous models and early stopping never were. No
+component was ablated in more than \RqMechMaxK\ studies, and \RqMechFactorsAtMax\ were ablated in
+\RqMechMaxK: answer aggregation, context sharing, debate, expert recruitment, hierarchy, topology, and
+verification. Summarized per study and component, \RqMechPairsPos\ of the \RqMechPairs\
+study-by-component contrasts favored the reported system and none the ablated version (median
+\RqMechPairMedian\pp); the largest row-level losses came from removing or disrupting the context shared
+between agents, in both studies that ablated it~\cite{st104,st115}. No study reported the cost of an
+ablation; for \RqMechRDerived\ rows from \RqMechWithRStudies\ studies we could derive the call ratio from
+the described architecture, and in each the reported system used more inference than its ablated
+version. No ablation compared components at equal cost.
+
+Between studies, the systems often combined several mechanisms. Debate between agents was used in
+\SubgMechDebateK\ primary studies, parallel generation of independent answers in \SubgMechParallelK,
+role specialization in \SubgMechRoleK, hierarchy (a coordinating agent directing the others) in
+\SubgMechHierK, verification or critique in \SubgMechVerifyK, self-refinement in \SubgMechSelfrefineK,
+early stopping (ending the discussion once agents agree) in \SubgMechEarlyStopK, and heterogeneous models
+(agents built on different models) in \SubgMechHeteroK. Median gains
+by mechanism ranged from \SubgMechDebateMedian\pp\ for systems with debate (\SubgMechDebateCIlo\ to
+\SubgMechDebateCIhi), a hierarchy, or self-refinement to \SubgMechHeteroMedian\pp\ for systems built
+from different models (\SubgMechHeteroCIlo\ to \SubgMechHeteroCIhi; Supplementary Table~3), but these
+subgroups share studies, their intervals overlap, and they cannot separate a mechanism from the other
+differences between studies. Table~\ref{tab:rqsummary} summarizes the evidence for each research question.
+
+\begin{table}[htbp]
+\caption{Evidence for each research question}
+\label{tab:rqsummary}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.7cm}%
+>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.2cm}%
+>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+Question & Evidence & $k$; $n$ & Main result & Pre-specified test \\
+\midrule
+RQ1, gain and comparator & Within study: matched baseline; strongest reported single agent (S6) &
+\MainK; \MainN & \MainMedian\pp\ (\MainCIlo\ to \MainCIhi); against the strongest reported single
+agent \SensSixMedian\pp\ (\SensSixCIlo\ to \SensSixCIhi), failing the robustness criterion; paired gap
+\RqGapMedian\pp\ (chance excess under independence \RqChanceExcessMedian\pp), the strongest a prompting or self-consistency configuration in
+\RqStrongPromptOrSampling\ of \RqStrongDiffStudies\ studies & Sign test, \SignP; H2 not run$^{a}$ \\
+RQ1, baseline variation & Between studies: baselines without tools or retrieval run by each study, same
+benchmark family and model & \RqBaseCellStudies; \RqBaseCells\ cells & Range \RqBaseRangeMin\ to
+\RqBaseRangeMax\pp, above the primary median gain in each cell &
+None (descriptive) \\
+RQ2, cost & Within study: cost ratio $R$, by unit & \StudR; \RowsR\ rows & Study medians: calls
+\DvRCallsRepStudyMin\ to \DvRCallsRepStudyMax\ reported (\DvRCallsRepStudies\ studies),
+\DvRDerivedStudyMedian\ derived by us (\StudRDerived); tokens \DvRTokensStudyMin\ to
+\DvRTokensStudyMax; US\$ \DvRUsdStudyMin\ to \DvRUsdStudyMax & None \\
+RQ2, number of agents and rounds & Within-study ablations & \RqAgentStudies; \RqAgentRows\ rows & More
+agents more accurate in \RqAgentMoreBetter\ studies, less accurate in \RqAgentMoreWorse; cost not
+reported; rounds of retrieval varied in \RqRoundStudies\ study & H1 not run$^{a}$ \\
+RQ2, self-consistency & Within study: self-consistency baseline at any cost & \RqSCK; \RqSCN &
+\RqSCMedian\pp\ (\RqSCCIlo\ to \RqSCCIhi) over comparisons, \RqSCStudyMedian\pp\ (\RqSCStudyCIlo\ to
+\RqSCStudyCIhi) over study medians; near-budget$^{b}$ \RqSCNearRows\ rows, \RqSCNearMin\ to
+\RqSCNearMax\pp & H4 not run$^{a}$ \\
+RQ3, item difficulty & Between studies: hard subsets versus other item sets & \RqDiffHardStudies\ vs
+\RqDiffRestK\ studies; \RqDiffHardRows\ vs \RqDiffRestN & \RqDiffHardMedian\ vs
+\RqDiffRestMedian\pp; no primary study reported both & H3 not run$^{a}$ \\
+RQ4, mechanisms & Within-study ablations of one component & \RqMechStudies; \RqMechRows\ rows &
+Reported system more accurate in \RqMechPairsPos\ of \RqMechPairs\ study-by-component contrasts (median
+\RqMechPairMedian\pp); no component in more than \RqMechMaxK\ studies; \RqPrespecAnalyzed\ of \RqPrespecFactors\ pre-specified factors ablated; cost derived for \RqMechRDerived\
+rows, reported for none & None \\
+\bottomrule
+\end{tabular}
+\footnotetext{$k$, studies; $n$, comparisons unless stated. Gains in percentage points (pp), median with
+95\% CI from the bootstrap over studies. $^{a}$The protocol's sign tests of H1--H4 were not run: at most
+\RqLadderThree\ (H1), \RqScaleStudies\ (H2), \RqDiffBothStudies\ (H3), and \RqSCNearStudies\ (H4)
+studies supplied the required within-study contrast, and with five or fewer studies a two-sided sign test
+cannot reach $P<0.05$ (Methods, \nameref{sec:methods-stats}). $^{b}$Post hoc window: $R$ between 0.8 and 1.25 in
+any unit (calls, tokens, or US\$).}
+\end{table}
+
+\subsection{Reporting practice}\label{sec:results-reporting}
+
+Table~\ref{tab:standard} summarizes what the primary studies reported and pairs each gap with an item
+of a minimum standard for benchmark comparisons that would close it. Only \StudMultiRun\ of the \MainK\
+studies reported repeated runs, \StudUncertainty\ reported a standard deviation or confidence interval
+for at least one result, and \StudSeedStated\ stated random seeds; for \RowsRunsNR\ of the
+\RowsPrimary\ rows the number of runs was not stated. For \RowsEgSplitOrSamplingNRPct\% of rows the data
+split or the sampling of items was not stated, so it is unclear which items were compared. No primary
+study stated how unparseable answers were scored, and \RqExtractNRStudies\ stated no rule for extracting
+the answer; \RqContamStudies\ of the \MainK\ reported a check for contamination or memorization of the benchmark items.
+
+\begin{table}[htbp]
+\caption{Reporting practice in the \MainK\ primary studies and a minimum standard for benchmark
+comparisons of multi-agent with single-agent systems}
+\label{tab:standard}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.7cm}%
+>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+Standard item & Why it is needed & Current practice \\
+\midrule
+Strong single-agent baselines on the same model, items, and retrieval access (at least zero-shot
+chain-of-thought, few-shot, and self-consistency), tuned with the same effort as the multi-agent system
+& Separates the gain from the choice of comparator & A single agent stronger than the matched baseline
+in \RqStrongDiffStudies\ of \MainK\ \\
+For every arm, baselines included, configurations chosen on a validation split, not on the test items;
+number tried stated & Prevents selection of the best result on the test items & Not assessed$^{a}$ \\
+Self-consistency control at the same call and token budget, counting a reasoning model's own reasoning
+tokens; for systems of several models, a vote of the same models without exchange & Separates
+interaction from extra inference and from ensembling & Self-consistency in \RqSCK\ of \MainK; near-equal
+cost (any unit) in \RqSCNearStudies\ \\
+Calls, tokens (reasoning tokens included), and cost per question for every arm & Prices the gain &
+\RqCostReportedStudies\ of \MainK\ report any cost; cost for both arms in \StudR\ (ST005 derived by us) \\
+Answer-extraction rule and rate of unparseable outputs, per arm & Separates a reasoning gain from a
+formatting gain & Handling of unparseable outputs not stated in any primary study; extraction rule not
+stated in \RqExtractNRStudies\ \\
+Ablation of every component, including those that did not help, with its cost & Shows which component
+produces the gain and at what price & Ablation of one component in \RqMechInPrimary\ of \MainK; none
+favored the ablated version$^{b}$ \\
+Dated model version; repeated runs with dispersion and seeds; paired test over items; split and item
+sampling; contamination check; code and per-item predictions, with any difficulty strata defined
+independently of the arms compared & Makes results reproducible and shows whether a gain exceeds
+run-to-run and item variation & Undated in \RobPrimDThreeHigh\ (D3 high); repeated runs
+\StudMultiRun; seeds \StudSeedStated; paired tests not assessed$^{a}$; split or sampling missing in
+\RowsEgSplitOrSamplingNRPct\% of rows; contamination check \RqContamStudies; code \StudCodeUrl;
+per-item predictions \StudPredPublic \\
+\bottomrule
+\end{tabular}
+\footnotetext{Counts are numbers of studies unless stated. The standard concerns benchmark evidence:
+meeting it makes a comparison of a multi-agent with a single-agent system fair, but it does not show
+clinical benefit, which still requires evaluation on the clinical task a system is meant for.
+$^{a}$Not extracted in this review; the item is included as general good practice for benchmark
+evaluation. $^{b}$Over the \RqMechPairs\ study-by-component contrasts of all \RqMechStudies\ studies with
+such ablations (Results, \nameref{sec:results-rq4}).}
+\end{table}
+
+\subsection{Reporting bias and certainty of evidence}\label{sec:results-grade}
+
+Two indirect signs of reporting bias were found. Of the \BenchNamedMention\ screened main-search reports
+with full text that named an eligible benchmark, \BenchNamedXTwo\ (\BenchNamedXTwoPct\%) reported no
+examination-style multiple-choice result on it. Such a benchmark may have been run without its result being
+published; the share is an upper bound, because it also counts reports that used the benchmark for
+another purpose. The median gain in the peer-reviewed primary studies
+(\GradePubPublishedMedian\pp) exceeded that in the \PreprintSSixK\ reconciled preprint-only studies
+(\GradePubPreprintMedian\pp) by \GradePubGap\pp.
+
+Certainty was rated with GRADE (Grading of Recommendations, Assessment, Development and Evaluation),
+adapted to benchmark evidence, for the primary estimate of RQ1 only. Starting from \gradestart\
+certainty (Methods, \nameref{sec:methods-grade}), the primary estimate was downgraded on four domains, by
+\GradeDown\ levels in total: one each for risk of bias, inconsistency, and indirectness, and two for
+publication bias (Table~\ref{tab:grade}). Certainty in the accuracy gain is
+therefore \gradelevel, which in GRADE terms means that the true gain is likely to be substantially
+different from the estimate. The publication-bias downgrade is fragile, because it rests on an
+upper-bound measure and on \PreprintSSixK\ preprint-only studies, \DvPreprintContrastCand\ of which may
+have a peer-reviewed version, but certainty would remain \gradelevel\ without it. No downgrade was made for imprecision, although the interval does not reflect the
+uncertainty from the choice of comparator. Neither the estimate against the strongest reported single agent nor the
+evidence for RQ2 to RQ4 was graded.
+
+\begin{table}[htbp]
+\caption{Certainty of evidence (adapted GRADE) for the accuracy gain against the matched baseline}
+\label{tab:grade}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{9.0cm}c@{}}
+\toprule
+Domain & Threshold; observed value & Levels \\
+\midrule
+Risk of bias & $>$50\% of rows from studies at high risk ($-$1; $>$75\%, $-$2); \GradeRiskHighRows\ of \GradeRiskAllRows\ rows (\GradeRiskHighPct\%) & \GradeDownRiskLabel \\
+Inconsistency & $\geq$25\% of studies with a negative median or interquartile range $>$3 MIDs ($-$1; $-$2 if $\geq$40\% negative and IQR $>$3 MIDs); \GradeIncNegStudies\ of \GradeIncStudies\ studies (\GradeIncNegPct\%), IQR \GradeIncIqr\pp & \GradeDownInconsistencyLabel \\
+Indirectness & Fixed $-$1 for a surrogate outcome; $-$1 more if evidence-map comparisons $>$25\% of all extracted comparisons; \GradeEvidenceMapPct\% & \GradeDownIndirectnessLabel \\
+Imprecision & Interval includes zero, is wider than 4 MIDs, or rests on $<$10 studies ($-$1 each); excludes zero, width \MainCIWidth\pp, \MainK\ studies & \GradeDownImprecisionLabel \\
+Publication bias & Benchmark named but no examination multiple-choice result reported in $\geq$10\% of reports ($-$1); peer-reviewed and preprint-only medians differ by $\geq$1 MID ($-$1); selective reporting (D5) high in $\geq$25\% of studies (counted with the first criterion, $-$1 at most for both); \GradePubNamedPct\%$^{a}$, \GradePubGap\pp, and \RobPrimDFiveHigh\ of \MainK\ studies & \GradeDownPublicationLabel \\
+\midrule
+Overall & Start \gradestart; \GradeDown\ levels down, floored at the lowest level & \gradelevel \\
+\bottomrule
+\end{tabular}
+\footnotetext{\MainK\ studies, \MainN\ comparisons; median \MainMedian\pp\ (95\% CI \MainCIlo\ to
+\MainCIhi). MID, minimal important difference (\MID\pp); IQR, interquartile range; evidence-map
+comparisons, those on in-house question sets without validity evidence. $^{a}$Value at grading
+(\GradePubNamedN\ of \GradePubNamedD\ reports); the current value, \BenchNamedXTwoPct\%, also exceeds
+the threshold.}
+\end{table}

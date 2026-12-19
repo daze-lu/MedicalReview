@@ -40,6 +40,61 @@ UA = "reference-metadata-check/1.0 (systematic review manuscript draft)"
 sys.path.insert(0, str(ROOT / "analysis"))
 
 
+
+# Corrections to Crossref/register metadata found in the citation reviews (2026-12-16); applied to the
+# generated text so that a regeneration keeps them. Each (old, new) is applied when old is present.
+BIB_FIXES = [
+    ("SU, Yihang", "Su, Yihang"),
+    ("booktitle={Poster Volume 0007 The 2026 Twenty-Second International Conference on Intelligent Computing July 23-26, 2026 Toronto, Canada}",
+     "booktitle={Proceedings of the 22nd International Conference on Intelligent Computing (ICIC 2026), Poster Volume 7}"),
+]
+
+
+def apply_bib_fixes(text: str) -> str:
+    for old, new in BIB_FIXES:
+        text = text.replace(old, new)
+    return text
+
+
+# Words whose capitals are kept when sn-nature.bst sets a title in sentence case ("t" change.case$):
+# proper nouns that are not recognisable from their spelling. Acronyms and camel-case names (LLM, MedQA,
+# iMAD) are recognised from their capitals and protected in any case.
+PROPER = {"Pareto", "Bayesian", "Markov", "Nash", "Monte", "Carlo", "Shapley", "Socratic", "Delphi",
+          "Chinese", "English", "Gaussian", "Turing", "Bloom", "Elo"}
+
+
+def protect_title(title: str) -> str:
+    """Sentence-case-ready title: no outer braces; acronyms, camel-case names, proper nouns and a capital
+    that opens a sentence after '?', '!' or '.' are braced, so the bst lowercases only ordinary words."""
+    out, prev = [], ""
+    for tok in re.split(r"(\s+)", title):
+        if not tok.strip() or "{" in tok or "\\" in tok:
+            out.append(tok)
+            prev = tok if tok.strip() else prev
+            continue
+        parts = tok.split("-")
+        new = []
+        for i, part in enumerate(parts):
+            m = re.match(r"^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9.']*?)([^A-Za-z0-9]*)$", part)
+            if not m:
+                new.append(part)
+                continue
+            lead, core, tail = m.groups()
+            caps_inside = any(c.isupper() for c in core[1:])
+            single_cap = len(core) == 1 and core.isupper() and len(parts) > 1
+            opens = i == 0 and core[:1].isupper() and re.search(r"[?!.]$", prev or "") is not None
+            if caps_inside or single_cap or core in PROPER or opens:
+                core = "{" + core + "}"
+            new.append(lead + core + tail)
+        out.append("-".join(new))
+        prev = tok
+    return "".join(out)
+
+
+def arxiv_case(text: str) -> str:
+    """'arXiv' keeps its case wherever the bst would capitalise it (a note or a field that opens with it)."""
+    return re.sub(r"(?<!\{)\b[Aa]r[Xx]iv\b(?!\})", "{arXiv}", text)
+
 def norm(title: str) -> str:
     t = unicodedata.normalize("NFKD", title or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
@@ -62,8 +117,8 @@ def crossref(url: str, cache: dict) -> dict | None:
 # held in the project (extraction/text/) or from the screening register, and each entry says whether a
 # peer-reviewed venue could be confirmed. "pub_verified": False marks a study whose peer-reviewed status
 # must be confirmed before submission (amendment A-012).
-def _manual(kind, title, author, container, year, note, verified, why):
-    return ({"type": "proceedings-article" if kind == "inproceedings" else "posted-content",
+def _manual(kind, title, author, container, year, note, verified, why, **extra):
+    return ({**extra, "type": "proceedings-article" if kind == "inproceedings" else "posted-content",
              "group-title": [container] if kind == "misc" else None, "container-title": [container],
              "title": [title], "author": [{"family": a.split(",")[0].strip(), "given": a.split(",")[1].strip()}
                                           for a in author], "issued": {"date-parts": [[year]]},
@@ -86,19 +141,26 @@ MANUAL = {
     "ST129": _manual("inproceedings",
                      "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs",
                      ["Smit, Andries Petrus", "Grinsztajn, Nathan", "Duckworth, Paul", "Barrett, Thomas D.", "Pretorius, Arnu"],
-                     "Proceedings of the 41st International Conference on Machine Learning (PMLR 235)", 2024,
-                     "pp. 45883--45905; arXiv:2311.17371", True,
-                     "proceedings.mlr.press/v235/smit24a (checked 2026-12-16, review round 3); the full text held is the arXiv version"),
+                     "Proceedings of the 41st International Conference on Machine Learning", 2024,
+                     "", True,
+                     "proceedings.mlr.press/v235/smit24a (checked 2026-12-16, review round 3); the full text held is the arXiv version",
+                     series="Proceedings of Machine Learning Research", volume="235", page="45883-45905",
+                     url="https://proceedings.mlr.press/v235/smit24a.html"),
     "ST079": _manual("inproceedings",
                      "Skill-Based Mixture-of-Experts: Adaptive Routing for Heterogeneous Reasoning via Inferred Skills",
                      ["Chen, Justin Chih-Yao", "Yun, Sukwon", "Stengel-Eskin, Elias", "Chen, Tianlong", "Bansal, Mohit"],
-                     "International Conference on Machine Learning (ICML)", 2026, "accepted; arXiv:2503.05641", True,
-                     "arXiv 2503.05641 comments field: ICML 2026 camera-ready (checked 2026-12-16, review round 3); proceedings volume not yet out"),
-    "ST115": _manual("misc",
+                     "Proceedings of the 43rd International Conference on Machine Learning", 2026, "", True,
+                     "proceedings.mlr.press/v306/chen26fy, PMLR 306:18006-18025 (checked 2026-12-16, round1_plan.md section 6)",
+                     series="Proceedings of Machine Learning Research", volume="306", page="18006-18025",
+                     url="https://proceedings.mlr.press/v306/chen26fy.html"),
+    "ST115": _manual("inproceedings",
                      "Agent Primitives: Reusable Latent Building Blocks for Multi-Agent Systems",
                      ["Jin, Haibo", "Kuang, Peng", "Yu, Ye", "Yuan, Xiaopeng", "Wang, Haohan"],
-                     "arXiv", 2026, "arXiv:2602.03695", False,
-                     "screening register status blank, venue arXiv.org; the A-012 title check lists a conference version that is unverified"),
+                     "Proceedings of the 43rd International Conference on Machine Learning", 2026, "", True,
+                     "proceedings.mlr.press/v306/jin26c, PMLR 306:53883-53901 (checked 2026-12-16, round1_plan.md "
+                     "section 6); the screening register still records the arXiv preprint (status blank)",
+                     series="Proceedings of Machine Learning Research", volume="306", page="53883-53901",
+                     url="https://proceedings.mlr.press/v306/jin26c.html"),
 }
 
 
@@ -132,7 +194,8 @@ def entry_for(m: dict) -> dict:
            "note": m.get("note", ""),
            "volume": m.get("volume") or "", "number": m.get("issue") or "",
            "pages": m.get("page") or m.get("article-number") or "",
-           "doi": m.get("DOI") or "", "type": m.get("type") or "", "series": ""}
+           "doi": m.get("DOI") or "", "type": m.get("type") or "", "series": m.get("series") or "",
+           "url": m.get("url") or ""}
     if m.get("type") == "proceedings-article":
         out["kind"], out["container"] = "inproceedings", container
     elif m.get("type") == "book-chapter":
@@ -228,7 +291,7 @@ def main() -> None:
                      "n_authors": len(e["author"]), "year": e["year"], "kind": e["kind"],
                      "container": e["container"], "doi": e["doi"], "title": e["title"], "found": how}
         author = " and ".join(e["author"]) if e["author"] else ""
-        fields = [f"  title={{{{({e['title']})}}}}".replace("{{(", "{{").replace(")}}", "}}")]
+        fields = [f"  title={{{protect_title(e['title'])}}}"]
         if author:
             fields.insert(0, f"  author={{{author}}}")
         if e["kind"] in ("inproceedings", "incollection"):
@@ -240,7 +303,7 @@ def main() -> None:
         elif e["kind"] == "article":
             fields.append(f"  journal={{{e['container']}}}")
         else:
-            fields.append(f"  howpublished={{{e['container']}}}")
+            fields.append(f"  howpublished={{{arxiv_case(e['container'])}}}")
         if e["volume"]:
             fields.append(f"  volume={{{e['volume']}}}")
         if e["number"]:
@@ -252,8 +315,14 @@ def main() -> None:
             fields.append(f"  year={{{e['year']}}}")
         if e["doi"]:
             fields.append(f"  doi={{{e['doi']}}}")
+        # sn-nature.bst does not print the doi field. A locator is printed as a URL only where the entry has
+        # no page range (preprints, proceedings without pages); otherwise venue, volume and pages suffice,
+        # as in the journal's reference style.
+        url = e.get("url") or (f"https://doi.org/{e['doi']}" if e["doi"] else "")
+        if url and not e["pages"]:
+            fields.append(f"  url={{{url}}}")
         if e.get("note"):
-            fields.append(f"  note={{{e['note']}}}")
+            fields.append(f"  note={{{arxiv_case(e['note'])}}}")
         if not e.get("pub_verified", True):
             how += " -- PEER-REVIEWED STATUS TO BE CONFIRMED"
         bib.append(f"% {sid} | {how}\n@{e['kind']}{{{key},\n" + ",\n".join(fields) + "\n}\n")
@@ -261,7 +330,7 @@ def main() -> None:
     (HERE / "refs_included.bib").write_text(
         "% GENERATED by emit_included_refs.py -- do not edit by hand. Source: Crossref metadata for the\n"
         "% report of record of each study in the primary analysis (see refs_included_meta.json).\n\n"
-        + "\n".join(bib), encoding="utf-8")
+        + apply_bib_fixes("\n".join(bib)), encoding="utf-8")
     (HERE / "refs_included_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     print(f"{len(bib)} of {len(studies)} primary-analysis studies have a reference entry -> refs_included.bib")

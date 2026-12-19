@@ -19,18 +19,20 @@ and figures are written for TAI.
 
 ## Build
 ```bash
-python3 build_tai.py                 # copies shared macros, fixes bibliography entries, writes tai_numbers.tex,
+python3 build_tai.py                 # copies shared macros and bibliographies, checks S7 anonymity, writes
                                      # Table I rows, Fig. 2 data; checks word limits and claim assertions; latexmk -pdf
 python3 build_supplementary_tai.py   # writes supplementary.tex (anonymised, leak-checked)
 TZ=UTC latexmk -xelatex supplementary.tex   # XeLaTeX: the CNKI strategy contains Chinese
 ```
-`build_tai.py` stops if (a) a bibliography fix in `BIB_FIXES` no longer matches exactly once, (b) the
-abstract exceeds 250 words or the Impact Statement falls outside 100–150 words, or (c) a sentence that
-compares numbers (e.g., "at most", "wholly above the MID") would become false after the data change.
-It reads the pre-D-042 S6 value from commit `a26bcb8` (`git show`).
+`build_tai.py` stops if the abstract exceeds 250 words or the Impact Statement falls outside 100–150
+words, or if the S7 median would identify a single study. The derived macros (`\Dv*`) and the checks of
+sentences that compare numbers (e.g., "at most", "below the MID") are in
+`../npj-Digital-Medicine/emit_derived_numbers.py`, shared with the npj draft; it reads the pre-D-042 S6
+value from commit `2029bd9` (`git show`; `a26bcb8` before the 2026-12-16 history rewrite). Bibliography
+corrections are made in the npj sources (`refs.bib`, `emit_included_refs.py`).
 Prerequisite: the npj pipeline is current (`analysis/main_analysis.py --source reconciled`,
-`../npj-Digital-Medicine/emit_manuscript_numbers.py`, `emit_included_refs.py`), because `build_tai.py`
-copies `numbers.tex`, `numbers_extra.tex`, `refs*.bib`, `per_study_data.csv` and
+`../npj-Digital-Medicine/emit_manuscript_numbers.py`, `emit_derived_numbers.py`, `emit_included_refs.py`), because `build_tai.py`
+copies `numbers.tex`, `numbers_extra.tex`, `numbers_derived.tex`, `refs*.bib`, `per_study_data.csv` and
 `tab_primary_studies.tex` from there into `shared/`.
 
 ## Files
@@ -43,8 +45,6 @@ copies `numbers.tex`, `numbers_extra.tex`, `refs*.bib`, `per_study_data.csv` and
 | `figures/prisma_flow.tex` | Fig. 1 (PRISMA 2020 flow, full width) |
 | `figures/per_study_fig.tex`, `per_study_tikz.tex` | Fig. 2 (per-study medians, matched baseline vs S6); geometry generated |
 | `tables/tab_studies.tex` | Table I rows (generated) |
-| `tai_numbers.tex`, `tai_numbers_manifest.json` | TAI-only macros (`\Tai*`) and how each was computed |
-| `refs_tai.bib` | references used only here |
 | `shared/` | copied from the npj folder by `build_tai.py`; do not edit |
 | `reviews/` | review brief and role-based review reports, `roundN_<role>.md` |
 

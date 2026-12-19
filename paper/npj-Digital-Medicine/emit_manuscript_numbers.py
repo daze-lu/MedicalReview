@@ -106,7 +106,7 @@ def put(name: str, value, source: str) -> None:
         raise ValueError(f"macro name must be letters only: {name}")
     if name in macros:
         raise ValueError(f"macro defined twice: {name}")
-    macros[name] = str(value)
+    macros[name] = thousands(value)
     sources[name] = source
 
 
@@ -116,20 +116,35 @@ def need(condition, message: str) -> None:
         raise SystemExit(f"emit_manuscript_numbers: {message}")
 
 
-def pp(v, signed: bool = True) -> str:
-    """Percentage points to two decimals with a math-mode minus; '--' when undefined.
+def pp_dec(v) -> Decimal:
+    """Percentage points rounded half-up to one decimal (the precision printed everywhere).
 
     Values in analysis_provisional.json carry binary-float tails (3.5149999999999997 for 3.515), so
-    they are rounded to 10 decimals before the 2-decimal half-up rounding. The minus is written as
-    \\ensuremath{-}: the sn-jnl class does not set up U+2212, and this form renders a true minus in
-    text and in tables under pdflatex whatever the input encoding.
+    they are rounded to 10 decimals before the 1-decimal half-up rounding.
+    """
+    return Decimal(repr(round(float(v), 10))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+
+def pp(v, signed: bool = True) -> str:
+    """Percentage points to one decimal with a math-mode minus; '--' when undefined; zero is '0.0'.
+
+    The minus is written as \\ensuremath{-}: the sn-jnl class does not set up U+2212, and this form
+    renders a true minus in text and in tables under pdflatex whatever the input encoding.
     """
     if v is None or v != v:
         return "--"
-    d = Decimal(repr(round(float(v), 10))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    d = pp_dec(v)
     if d == 0:
-        return "0.00"
-    return (f"{d:+.2f}" if signed else f"{d:.2f}").replace("-", "\\ensuremath{-}")
+        return "0.0"
+    return (f"{d:+.1f}" if signed else f"{d:.1f}").replace("-", "\\ensuremath{-}")
+
+
+def thousands(v) -> str:
+    """Integer counts of 1,000 or more get a thousands separator written {,} (safe in text and math)."""
+    s = str(v)
+    if re.fullmatch(r"\d{4,}", s):
+        return f"{int(s):,}".replace(",", "{,}")
+    return s
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -191,6 +206,17 @@ def main() -> None:
     spec.loader.exec_module(en)
     en.OUT_TEX = HERE / "numbers.tex"
     en.MANIFEST = HERE / "numbers_manifest.json"
+    # Same precision rules as the macros below, applied when emit_numbers.py registers a value (its file
+    # is not modified): signed two-decimal percentage points ("+.2f") become one decimal, and integer
+    # counts of 1,000 or more get the {,} separator.
+    en_put = en.put
+
+    def en_put_precision(name, value, source, fmt=None):
+        if fmt == "+.2f" and isinstance(value, (int, float)):
+            value, fmt = pp(value), None
+        en_put(name, value, source, fmt)
+        en.macros[name] = thousands(en.macros[name])
+    en.put = en_put_precision
     en.main()
     add_xspace_to_numbers_tex(en.OUT_TEX)
     existing = set(json.loads(en.MANIFEST.read_text(encoding="utf-8")))
@@ -403,6 +429,12 @@ def main() -> None:
     s1 = read_csv(BACKLOG / "S1" / "S1_merged.csv")
     adv1 = [r for r in s1 if r["advance"] == "True"]
     put("BacklogCarriedOver", ps["clusters"] - len(s1), "derived: pool clusters minus S1 rows")
+    # The carried-over records keep the decision of the main-search record they duplicate (Fig. 1).
+    carry = [r for r in read_csv(BACKLOG / "near_matches_decisions.csv") if r.get("decision") == "same_report_carry_over"]
+    need(len(carry) == ps["clusters"] - len(s1), "near_matches_decisions.csv carry-overs do not match clusters minus S1 rows")
+    main_included = {r["record_id"] for r in s3_merged if r.get("include") == "True"} | sg_include
+    put("BacklogCarriedOverIncluded", sum(1 for r in carry if r["pool_record_id"] in main_included),
+        src + "near_matches_decisions.csv (carried-over records whose main-search record was included)")
     put("BacklogScreened", len(s1), src + "S1/S1_merged.csv")
     put("BacklogSOneExcluded", len(s1) - len(adv1), src + "S1/S1_merged.csv")
     s2 = read_csv(BACKLOG / "S2" / "S2_merged.csv")
@@ -449,7 +481,8 @@ def main() -> None:
     put("MainNegStudies", m["studies_negative"], src)
     put("MainAtMID", m["n_at_least_mid"], src)
     put("MainPctAtMID", round(100 * m["n_at_least_mid"] / m["n"]), src)
-    put("MainCIWidth", pp(m["ci_hi"] - m["ci_lo"], signed=False), "derived: MainCIhi minus MainCIlo")
+    put("MainCIWidth", pp(pp_dec(m["ci_hi"]) - pp_dec(m["ci_lo"]), signed=False),
+        "derived: MainCIhi minus MainCIlo (difference of the printed bounds)")
     robust_n = not_robust_n = 0
     for s_ in rec.get("sensitivity", []):
         tag = SENS.get(s_["label"].split()[0])
@@ -527,7 +560,12 @@ def main() -> None:
     put("GradeIncNegStudies", m_.group(1), src_g)
     put("GradeIncStudies", m_.group(2), src_g)
     put("GradeIncNegPct", m_.group(3), src_g)
-    put("GradeIncIqr", n2.group(1), src_g)
+    # Printed as the difference of the printed quartiles (MainQThree - MainQOne), so that a reader who
+    # subtracts gets the same figure; the rationale's unrounded width must agree within rounding.
+    iqr_printed = pp_dec(m["q3"]) - pp_dec(m["q1"])
+    need(abs(float(iqr_printed) - float(n2.group(1))) <= 0.1,
+         "GRADE inconsistency IQR differs from MainQThree - MainQOne beyond rounding")
+    put("GradeIncIqr", pp(iqr_printed, signed=False), src_g + " (as MainQThree minus MainQOne, one decimal)")
     m_ = re.search(r"evidence-map 占 (\d+)%", why["间接性"])
     if m_:
         put("GradeEvidenceMapPct", m_.group(1), src_g)
@@ -540,12 +578,11 @@ def main() -> None:
     m_ = re.search(r"已发表 ([+\-−]?[\d.]+) pp 与预印本 ([+\-−]?[\d.]+) pp 相差 ([\d.]+)", why["发表偏倚"])
     need(m_, "published-vs-preprint rationale did not match its pattern")
 
-    def signed(v: str) -> str:  # same sign style as the other macros: "+x" or "\ensuremath{-}x"
-        v = v.replace("−", "-")
-        return r"\ensuremath{-}" + v[1:] if v.startswith("-") else "+" + v.lstrip("+")
+    def signed(v: str) -> str:  # same sign style and precision as the other pp macros
+        return pp(float(v.replace("−", "-")))
     put("GradePubPublishedMedian", signed(m_.group(1)), src_g)
     put("GradePubPreprintMedian", signed(m_.group(2)), src_g)
-    put("GradePubGap", m_.group(3), src_g)
+    put("GradePubGap", pp(float(m_.group(3)), signed=False), src_g)
 
     # The same benchmark-naming gap, measured on the current corpus by the project's own script
     # (read-only: it prints and writes nothing). analysis/grade.py falls back to a hard-coded earlier
@@ -707,8 +744,8 @@ def main() -> None:
     put("TieRows", sum(tie_sizes), src_k + " (primary rows inside tie sets)")
     put("TieMinSize", min(tie_sizes), src_k)
     put("TieMaxSize", max(tie_sizes), src_k)
-    put("TieRangeMedian", f"{statistics.median(tie_ranges):.2f}", src_k + " (range of dAcc within a tie set)")
-    put("TieRangeMax", f"{max(tie_ranges):.2f}", src_k + " (range of dAcc within a tie set)")
+    put("TieRangeMedian", pp(statistics.median(tie_ranges), signed=False), src_k + " (range of dAcc within a tie set)")
+    put("TieRangeMax", pp(max(tie_ranges), signed=False), src_k + " (range of dAcc within a tie set)")
 
     # Sign counts and the interval of the median of study-level medians.
     vals = [v for _, v, _ in collapsed]
@@ -739,7 +776,7 @@ def main() -> None:
     for seed in range(SEED + 1, SEED + 11):
         lo_, hi_ = cluster_bootstrap(by_study_vals, seed=seed)
         spread = max(spread, abs(lo_ - m["ci_lo"]), abs(hi_ - m["ci_hi"]))
-    put("SeedBoundSpread", f"{spread:.2f}", src_k + " (largest movement of either bound over 10 alternative seeds)")
+    put("SeedBoundSpread", pp(spread, signed=False), src_k + " (largest movement of either bound over 10 alternative seeds)")
 
     # S6 in detail.
     put("SensSixPctAtMID", round(100 * s6_s["n_at_least_mid"] / s6_s["n"]), src_k)
@@ -789,6 +826,31 @@ def main() -> None:
     put("SensFourCorrShift", pp(rb4["shift"]), src_k)
     put("SensFourCorrShiftAbs", pp(abs(rb4["shift"]), signed=False), src_k)
     put("SensFourCorrRobust", yesno(rb4["robust"]), src_k)
+    put("SensFourRemovedN", m["n"] - s4_c["n"], src_k + " (MainN minus SensFourCorrN: comparisons removed by S4)")
+    # The primary analysis with its equal-retrieval condition applied (M-09): primary rows minus the rows
+    # that use retrieval or tools while the baseline lacks the same access (RowsRagToolNoAccess).
+    no_access_ids = {id(r) for r in no_access}
+    pack("MainRetr", summarise([r for r in p_rows if id(r) not in no_access_ids], "primary, retrieval condition applied"),
+         src_k + " (primary rows minus RowsRagToolNoAccess)")
+
+    # Pre-specified SWiM sign test (analysis plan section 9.5) on the study-level medians of the primary
+    # analysis: exact two-sided binomial test with p = 1/2, studies whose median is exactly 0 dropped.
+    pos = sum(1 for v in med.values() if v > 0)
+    neg = sum(1 for v in med.values() if v < 0)
+    put("SignPos", pos, src_k + " (study-level primary medians above 0)")
+    put("SignNeg", neg, src_k + " (study-level primary medians below 0)")
+    put("SignZero", sum(1 for v in med.values() if v == 0), src_k + " (study-level primary medians equal to 0; dropped)")
+    from fractions import Fraction                                           # noqa: E402
+    from math import comb                                                    # noqa: E402
+    n_s = pos + neg
+    p_exact = min(Fraction(1), 2 * Fraction(sum(comb(n_s, i) for i in range(min(pos, neg) + 1)), 2 ** n_s))
+    if p_exact < Fraction(1, 1000):
+        p_txt = "$P<0.001$"
+    else:  # two significant digits, never in exponent form
+        pf = float(p_exact)
+        digits = max(1, 2 - 1 - int(f"{pf:e}".split("e")[1]))
+        p_txt = f"$P={pf:.{digits}f}$"
+    put("SignP", p_txt, src_k + f" (exact two-sided binomial sign test, n = {n_s}, P = {float(p_exact):.3g})")
 
     # Preprint-only studies admitted by S8, and the matching levels in the whole reconciled table.
     wide = [r for r in rec_rows if primary_spec_ignoring_pubstatus(r)]
@@ -877,6 +939,27 @@ def main() -> None:
         records_of: dict[str, list] = {}
     for rec_id, sid in study_of_record.items():
         records_of.setdefault(sid, []).append(rec_id)
+    # Table 1 note a: present only while a primary study's peer-reviewed venue is unconfirmed, so that it
+    # disappears with the marker once the metadata confirm the venue (no \xspace: it ends a footnote).
+    n_unver = int(macros.get("StudPubUnverified", "0"))
+    put("TabStudiesNoteA", "" if n_unver == 0 else
+        r"$^{a}$Peer-reviewed venue awaiting confirmation; the preprint is cited.",
+        "refs_included_meta.json (Table 1 note a, empty when StudPubUnverified = 0)")
+    NO_XSPACE.add("TabStudiesNoteA")
+
+    # Data lock: the last commit that changed the reconciled extraction tables.
+    r_ = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=short", "--", "extraction/v2/reconciled"],
+                        capture_output=True, text=True, cwd=ROOT)
+    need(r_.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r_.stdout.strip()),
+         "git log gave no date for extraction/v2/reconciled")
+    import datetime                                                          # noqa: E402
+    d_ = datetime.date.fromisoformat(r_.stdout.strip())
+    put("DataLockDate", f"{d_.day} {d_:%B} {d_.year}",
+        "git log -1 --format=%ad --date=short -- extraction/v2/reconciled (last change to the reconciled tables)")
+    # Within-study ablations (comparison type B) in the reconciled tables: extracted, not yet analysed.
+    type_b = [r for r in rec_rows if r.comparison_type == "B"]
+    put("TypeBRows", len(type_b), "extraction/v2/reconciled/ST*.csv (comparison_type == B)")
+    put("TypeBStudies", len({r.study for r in type_b}), "extraction/v2/reconciled/ST*.csv (studies with Type B rows)")
     put("StudStatusBlank", sum(1 for k in studies if all(status.get(rec, "") == "" for rec in records_of.get(k, []))),
         "screening/S3/S3_final.csv (primary studies all of whose reports have a blank publication status)")
 
@@ -962,13 +1045,14 @@ def main() -> None:
     pitch, y0 = 0.42, 0.70
     yc = {st_: y0 + (len(order) - 1 - i) * pitch for i, st_ in enumerate(order)}
     top = yc[order[0]] + 0.34
-    def fmt(v: float) -> str:
-        return ("+" if v >= 0 else "$-$") + f"{abs(v):.2f}"
+    def fmt(v: float) -> str:  # same rounding as the macros; signed, one decimal
+        return pp(v)
 
     tk = ["% GENERATED by emit_manuscript_numbers.py -- do not edit by hand.",
           "% Dumbbell display of the per-study medians (data: per_study_data.csv).",
           f"% Geometry: x(dAcc) = 3.30 + (dAcc - ({LO})) * {PPM:.3f} cm; rows {pitch} cm apart, top row y = {yc[order[0]]:.3f}.",
           ""]
+    n_ticks = 0
     for tick in (-10, -5, 0, 5, 10, 15, 20):
         tk.append(f"\\draw[psgrid] ({xc(tick):.3f},0.34) -- ({xc(tick):.3f},{top:.3f});")
     tk.append(f"\\draw[pszero] ({xc(0):.3f},0.34) -- ({xc(0):.3f},{top:.3f});")
@@ -978,6 +1062,22 @@ def main() -> None:
         ref = refs.get(st_, {})
         name = f"{st_} {tex(ref['first'])} {ref['year']}" if ref.get("first") else st_
         tk.append(f"\\node[psrow] at (3.15,{y:.3f}) {{{name}}};")
+        # Every comparison of the study against the matched baseline (tie sets reduced to their median,
+        # as in the primary analysis): a light-grey tick drawn first, so that the markers lie on top.
+        # Comparisons beyond the axis are counted at its end ("3 >" right of +20) instead of drawn.
+        beyond = {"lo": 0, "hi": 0}
+        for v_ in sorted(by_study_vals[st_]):
+            if v_ > HI:
+                beyond["hi"] += 1
+            elif v_ < LO:
+                beyond["lo"] += 1
+            else:
+                tk.append(f"\\draw[pstick] ({xc(v_):.3f},{y - 0.12:.3f}) -- ({xc(v_):.3f},{y + 0.12:.3f});")
+        n_ticks += len(by_study_vals[st_])
+        if beyond["hi"]:
+            tk.append(f"\\node[psbeyond, anchor=west] at ({xc(HI) + 0.10:.3f},{y:.3f}) {{{beyond['hi']}$\\rightarrow$}};")
+        if beyond["lo"]:
+            tk.append(f"\\node[psbeyond, anchor=east] at ({xc(LO) - 0.10:.3f},{y:.3f}) {{$\\leftarrow${beyond['lo']}}};")
         xa = med[st_]
         xb = s6_med.get(st_)
         s6style = "psdotX" if st_ in copied else "psdotS"
@@ -1003,18 +1103,29 @@ def main() -> None:
     m_main, m_s6 = float(m["study_median"]), float(j6["study_median"])
     for style, val in (("psmedP", m_main), ("psmedS", m_s6)):
         tk.append(f"\\draw[{style}] ({xc(val):.3f},{top:.3f}) -- ({xc(val):.3f},{top + 0.22:.3f});")
-    tk.append(f"\\node[psmedlabP, anchor=south] at ({xc(m_main):.3f},{top + 0.24:.3f}) {{{m_main:.2f}}};")
-    tk.append(f"\\node[psmedlabS, anchor=south east] at ({xc(m_s6) - 0.04:.3f},{top + 0.24:.3f}) {{{m_s6:.2f}}};")
+    need(n_ticks == m["n"], "Fig. 2: the comparison ticks do not add up to MainN")
+    tk.append(f"\\node[psmedlabP, anchor=south] at ({xc(m_main):.3f},{top + 0.24:.3f}) {{{pp(m_main)}}};")
+    tk.append(f"\\node[psmedlabS, anchor=south east] at ({xc(m_s6) - 0.04:.3f},{top + 0.24:.3f}) {{{pp(m_s6)}}};")
+    # "MID" at the top of the dashed line, set to the right of it so that it clears the S6 median label.
+    tk.append(f"\\node[psmidlab, anchor=south west] at ({xc(float(MID_VALUE)) - 0.02:.3f},{top - 0.02:.3f}) {{MID}};")
     for tick in (-10, -5, 0, 5, 10, 15, 20):
         lab = f"${tick}$" if tick < 0 else str(tick)
         tk.append(f"\\node[psaxis, anchor=north] at ({xc(tick):.3f},0.26) {{{lab}}};")
-    tk.append(f"\\node[psaxis, anchor=north] at ({(xc(LO) + xc(HI)) / 2:.3f},{-0.20:.3f}) {{Median accuracy gain over the baseline (percentage points)}};")
+    tk.append(f"\\node[psaxis, anchor=north] at ({(xc(LO) + xc(HI)) / 2:.3f},{-0.20:.3f}) {{Accuracy gain over the baseline (percentage points)}};")
     ly, lx = top + 1.90, xc(LO)
-    for k, (style, text) in enumerate((("psdotP", "Protocol-matched single-agent baseline (primary analysis)"),
-                                       ("psdotS", "Most accurate single agent in the same study (S6)"),
-                                       ("psdotX", "S6 point from an inconsistently recorded comparator (two studies)"),
-                                       ("psnossix", "No most accurate single agent reported (not in S6)"))):
-        tk.append(f"\\node[{style}] at ({lx + 0.12:.3f},{ly - 0.40 * k:.3f}) {{}};")
+    # Legend: only marker types that occur in the plot (a style name appears in a drawn node).
+    drawn = "\n".join(tk)
+    entries = [(st, tx) for st, tx in (("psdotP", "Matched baseline (primary analysis)"),
+                                       ("psdotS", "Strongest reported single agent (S6)"),
+                                       ("psdotX", "S6 point from an inconsistently recorded comparator"),
+                                       ("psnossix", "No strongest single agent reported (not in S6)"))
+               if f"[{st}]" in drawn]
+    entries.append(("pstick", "Single comparison against the matched baseline"))
+    for k, (style, text) in enumerate(entries):
+        if style == "pstick":
+            tk.append(f"\\draw[pstick] ({lx + 0.12:.3f},{ly - 0.40 * k - 0.12:.3f}) -- ({lx + 0.12:.3f},{ly - 0.40 * k + 0.12:.3f});")
+        else:
+            tk.append(f"\\node[{style}] at ({lx + 0.12:.3f},{ly - 0.40 * k:.3f}) {{}};")
         tk.append(f"\\node[psleg, anchor=west] at ({lx + 0.40:.3f},{ly - 0.40 * k:.3f}) {{{text}}};")
     (HERE / "figures" / "per_study_tikz.tex").write_text("\n".join(tk) + "\n", encoding="utf-8")
 

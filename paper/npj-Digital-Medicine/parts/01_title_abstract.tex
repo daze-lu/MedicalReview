@@ -1,0 +1,96 @@
+%% parts/01_title_abstract.tex — title, short title, keywords and abstract (macros only; \input in
+%% the preamble of main.tex because sn-jnl needs \title and \abstract before \maketitle).
+%% npj Digital Medicine, Article: title up to 15 words without punctuation; abstract up to 150
+%% words, unstructured, no subheadings (content-types page, read 2026-12-16). The title names the
+%% study design (PRISMA 2020 item 1). Every number is a generated macro (numbers.tex,
+%% numbers_extra.tex, numbers_derived.tex); "seven databases" and the date range are design constants.
+%% v3 round 1 (C-1): text of ED-02 Fix 1 ("interim" stated; plain words for self-consistency and the
+%% accuracy-blind rule; the surrogate caveat), with R-03 ("under a human review lead's rules", since
+%% arbitration was by an AI agent under the lead's authorization) and G-02 ("a point estimate below"
+%% the MID, because the S6 interval includes the MID; asserted in emit_derived_numbers.py). The
+%% benchmark count is \CitBenchmarks. The data-lock date is left to Results and Methods for length.
+
+\newcommand{\paperTitle}{A systematic review of multi-agent versus single-agent large language models on medical examination questions}
+\newcommand{\paperShortTitle}{Multi-agent versus single-agent LLMs on medical examinations}
+\newcommand{\paperKeywords}{large language model, multi-agent system, medical question answering, benchmark evaluation, inference cost, systematic review}
+
+%% ROUND v4 (2026-12-17, WRITING_BRIEF_v4.md): abstract restructured around RQ1-RQ4 (title unchanged; it
+%% still names the design and comparison). Order: why (reported superiority, author-chosen comparators);
+%% design (checked v3 phrases kept: interim, seven databases, citation search, dates, "under a human review
+%% lead's rules", accuracy-blind pre-specified rule); RQ1 (\MainMedian with CI and \gradelevel certainty,
+%% which rates this estimate only; S6 with the guarded "a point estimate below the minimal important
+%% difference"; baseline variation "up to \RqBaseRangeMax", the largest within-cell range); RQ2 (gain over
+%% self-consistency, in plain words, with its CI and \RqSCNearStudies near-equal-cost studies; replaces
+%% \DvNearBudgetSCStudies per brief v4 §1); RQ3 ("No study", i.e. none of the \MainK primary studies the
+%% abstract reports on, compared hard with other items: \RqDiffBothStudies = 0); RQ4 (all \RqMechPairs
+%% study-by-component ablation contrasts favored the reported system, \RqMechPairsNeg = 0); message. Dropped for length (150-word limit): "which could
+%% justify costlier clinical tools", "costs rarely reported", the late-included reports awaiting extraction
+%% (stated in Results), the agent-number ablations, "none at equal cost" for mechanisms, and the MID value.
+%% The "reportedly outperform" premise is supported by the prior review cited in the Introduction.
+
+%% ROUND v4 round 1 (2026-12-17, reviews/v4/round1_decisions.md). Changes: (C-18) "on medical questions"
+%% instead of "on medical examinations", because the prior review that supports "reportedly outperform"
+%% pooled medical question answering in general; the comparator clause folded into sentence 1
+%% ("author-chosen single-model comparators") for length. (E-19, length) "AI-agent pairs" for "Paired AI
+%% agents" and "text-based multiple-choice examinations" for "text-based examination multiple-choice
+%% questions"; "under a human review lead's rules" and "pre-specified accuracy-blind rule" kept (R-03).
+%% (Item 1; F-02, M-03, C-05) baseline variation is now the like-for-like range \RqBaseRangeMin to
+%% \RqBaseRangeMax ("baselines without tools or retrieval"; an identical value shared by one
+%% shared-baseline group counted once is a detail left to Results), replacing "up to" the all-types
+%% maximum. (Item 3; M-01, E-19) self-consistency named and explained in plain words ("single-model
+%% repeated sampling"); the comparison-level summary \RqSCMedian is kept, as for the primary analysis
+%% (study-level \RqSCStudyMedian is in Results and Table 4; both intervals include zero, guarded in
+%% emit_rq_numbers.py); "3 at similar cost" made parseable as "\RqSCNearStudies studies compared at
+%% similar cost" (the near-budget window, any unit). (F-12) "No primary study" (\RqDiffBothStudies counts
+%% primary studies; guarded); (E-24) "hard with other items", because the non-hard sets were not
+%% selected as easy. (C-11, F-18, E-18) "all \RqMechPairs single-component ablation contrasts favored the
+%% reported system": contrasts are study x component, not study-level; "reported system" as in Results
+%% (guard: \RqMechPairsNeg = 0). The study count of these contrasts (\RqMechStudies) was dropped for the
+%% 150-word limit; "equal-budget controls" kept. Comparative phrases and their guards: "below the minimal
+%% important difference" (emit_derived_numbers.py, SensSixMedian < MID); "favored the reported system"
+%% (RqMechPairsNeg == 0); "No primary study" (RqDiffBothStudies == 0).
+
+%% ROUND v4 round 2 (2026-12-18, reviews/v4/round2_decisions.md item 3; K-01, C-02). Changes: (C-02)
+%% "author-chosen single-agent comparators" and "the strongest reported single agent" (the paper's terms);
+%% (K-01) the MID value given once ("below the \MID-point minimal important difference"; the guarded phrase
+%% "a point estimate below" kept, emit_derived_numbers.py SensSixMedian < MID); the like-for-like spread
+%% "more than the median gain" (guard RqBaseCellsAboveGain == RqBaseCells; every estimable cell's range
+%% exceeds \MainMedian); one cost fact, a count only ("Only \StudCostAny studies reported inference cost",
+%% of \MainK; no sentence starts with a numeral; \StudR is not used because one of its studies had derived, not reported, costs); "near-equal
+%% cost" (C-11) for "similar cost"; "component-ablation contrasts" for length (C-02). Last sentence says
+%% what a reader should conclude: the gains "shrink" against the strongest reported single agent (guard:
+%% |SensSixShift| > MID, emit_derived_numbers.py "fell by more than the MID") and are not evidence of
+%% clinical benefit; then a short clause on evaluation. K-01's "compatible with no gain" (SensSixCIlo < 0,
+%% guarded) not used: the decision keeps the MID wording, and the words are needed for the conclusion.
+%% Dropped for length: "(\MainN comparisons)", "text-based" (Methods and Results give the task), and the
+%% citation search of \CitBenchmarks benchmark papers (Methods; the databases and dates are kept).
+
+%% ROUND v4 round 3 (2026-12-18, reviews/v4/round3_decisions.md "Abstract" and wording decisions; E-04,
+%% F3-02, M3-03, M3-04, F3-05). Changes: (M3-04, F3-02, E-04) "all \RqMechPairs study-by-component ablation
+%% contrasts favored the reported system" (study medians, not rows; guard RqMechPairsNeg == 0); (E-04)
+%% "\RqSCNearStudies studies at near-equal cost" (noun added); (M3-03, F3-05) "Same-model, same-benchmark"
+%% replaced by "Baselines without tools or retrieval ... (\RqBaseCells model and benchmark-family cells,
+%% \RqBaseCellStudies studies)": cells are coarsened to benchmark family, and the n shows the claim rests on
+%% two post hoc cells (guard RqBaseCellsAboveGain == RqBaseCells for "exceeding the median gain"). Offsetting
+%% cuts (150-word limit): "under a human review lead's rules" -> "under human-set rules" (E-04's offset,
+%% since "a point estimate below" is the guarded G-02 phrase and is kept); the self-consistency study count
+%% \RqSCK (Results and Table 4; the plain-words explanation kept, M-01); "Examination" and "controls" in the
+%% last sentence ("Gains shrink against strong single agents", guard |SensSixShift| > MID). The cost count is
+%% \RqCostReportedStudies (studies with cost_source "reported", emit_rq_numbers.py), not \StudCostAny.
+
+% 150-word limit; each macro counts as one word.
+\newcommand{\paperAbstract}{%
+Multi-agent large language model systems reportedly outperform author-chosen single-agent comparators on
+medical questions. This interim systematic review searched seven databases
+(2022--September 2026) for within-study comparisons on multiple-choice
+examinations. AI-agent pairs screened and extracted under human-set rules; a pre-specified
+accuracy-blind rule chose baselines. Across \MainK\ peer-reviewed studies, the median gain was
+\MainMedian\ percentage points (95\% CI \MainCIlo\ to \MainCIhi; \gradelevel\ certainty); against the
+strongest reported single agent, \SensSixMedian\ (\SensSixCIlo\ to \SensSixCIhi), a point estimate below
+the \MID-point minimal important difference. Baselines without tools or retrieval varied across studies
+by \RqBaseRangeMin--\RqBaseRangeMax\ points (\RqBaseCells\ model and benchmark-family cells,
+\RqBaseCellStudies\ studies), exceeding the median gain. Only \RqCostReportedStudies\ studies reported
+inference cost. Against self-consistency (repeated single-model sampling): \RqSCMedian\
+(\RqSCCIlo\ to \RqSCCIhi); \RqSCNearStudies\ studies at near-equal cost. No primary study compared hard
+with other items; all \RqMechPairs\ study-by-component ablation contrasts favored the reported system.
+Gains shrink against strong single agents and do not show clinical benefit.}

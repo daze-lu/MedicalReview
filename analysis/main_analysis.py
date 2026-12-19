@@ -1,4 +1,4 @@
-"""Primary synthesis for the balance-thesis review. Every number in the paper comes from this script.
+"""Primary synthesis for the balance-thesis review. The paper generators (paper/npj-Digital-Medicine/emit_*.py) read its outputs and the reconciled tables.
 
 Run:  python3 analysis/main_analysis.py [--arm EA|EB|both]
 
