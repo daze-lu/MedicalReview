@@ -35,7 +35,18 @@ CODE_MEANING = {
     "X6": "既无基线也无内部消融，无法分离多代理贡献",
     "X7": "非原创实验（综述、观点、方案、来信）",
     "X8": "时间范围外", "X9": "语言不符", "X10": "全文无法获取",
+    "X11": "仅预印本，未找到同行评审版本（D-040/A-012；已提取数据保留，只进敏感性分析 S8）",
 }
+
+# D-040 (A-012, 2026-12-13): preprint-only studies are NOT counted in the formal included set;
+# their extracted data is kept for sensitivity analysis S8 ("include preprints"). A preprint that
+# already has a peer-reviewed version is included with the published version as the report of record.
+# Verification is a per-record human/ARB step (D-040: "须逐条核实后才改 S3_final.csv"): record
+# confirmed statuses in S3/d040_verifications.csv with columns
+#   record_id,status,published_doi,notes   (status: published_version_found | preprint_only_confirmed)
+# This script applies them on EVERY run, so hand-edits to S3_final.csv are never lost; unverified
+# included preprints stay as decided and are listed in S3/d040_queue.csv for the ARB.
+D040_STATUSES = {"published_version_found", "preprint_only_confirmed"}
 
 
 def main() -> None:
@@ -70,12 +81,63 @@ def main() -> None:
         else:
             inc = m["include"] == "True"
             code = "" if inc else (fixes[rid]["resolved_code"] if rid in fixes else m["reason_code"])
+            if rid in fixes:
+                settled = "A-R5 code fix"
+                if m["include"] not in ("True", "False"):
+                    settled += " (include blank; defaulted to exclude, ARB pending)"
+            else:
+                settled = "both reviewers agreed"
             rows.append({"record_id": rid, "include": str(inc), "reason_code": code,
-                         "settled_by": "A-R5 code fix" if rid in fixes else "both reviewers agreed",
+                         "settled_by": settled,
                          "rule": "A-R5" if rid in fixes else "",
                          "basis": m["RA_just"][:200],
                          "pub_status": m["pub_status"],
                          "background_candidate": m["background_candidate"]})
+
+    # ---- D-040: apply verified preprint statuses; queue the unverified ones ----
+    ver_path = S3 / "d040_verifications.csv"
+    verif = {}
+    if ver_path.exists():
+        with ver_path.open(encoding="utf-8") as fh:
+            for v in csv.DictReader(fh):
+                verif[v["record_id"].strip()] = v
+    checks = {}
+    check_path = S3 / "preprint_published_check.csv"
+    if check_path.exists():
+        with check_path.open(encoding="utf-8") as fh:
+            for c in csv.DictReader(fh):
+                checks[c["record_id"].strip()] = c
+
+    d040_applied, d040_pending = [], []
+    for r in rows:
+        if r["include"] != "True" or r["pub_status"].strip().lower() != "preprint":
+            continue
+        rid = r["record_id"]
+        v = verif.get(rid)
+        status = (v.get("status") or "").strip() if v else ""
+        if status.lower() not in D040_STATUSES:
+            d040_pending.append({"record_id": rid,
+                                 "check_hit": checks.get(rid, {}).get("hit", "not in check file"),
+                                 "verification_status": status or "pending",
+                                 "action_when_confirmed":
+                                     "published_version_found -> include stays, pub report = published version; "
+                                     "preprint_only_confirmed -> include=False, code X11, data kept for S8"})
+            continue
+        if status.lower() == "preprint_only_confirmed":
+            r["include"] = "False"
+            r["reason_code"] = "X11"
+            r["settled_by"] = "D-040 preprint-only (A-012); extracted data kept for S8"
+            r["rule"] = (v.get("notes") or "").strip()
+        else:  # published_version_found
+            r["rule"] = ((r.get("rule") or "") + " D-040: published version found"
+                         + (f" ({v['published_doi'].strip()})" if (v.get("published_doi") or "").strip() else ""))
+        d040_applied.append(rid)
+
+    with (S3 / "d040_queue.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["record_id", "check_hit", "verification_status",
+                                           "action_when_confirmed"])
+        w.writeheader()
+        w.writerows(d040_pending)
 
     # every excluded record must carry exactly one code
     bad = [r["record_id"] for r in rows if r["include"] == "False" and not r["reason_code"]]
@@ -102,6 +164,12 @@ def main() -> None:
         print(f"  {c:<4} {CODE_MEANING.get(c,''):<34} {codes[c]:>4}")
     pub = Counter(r["pub_status"] for r in inc)
     print(f"\n纳入 report 的发表状态: {dict(pub)}")
+    n_x11 = sum(1 for r in rows if r["reason_code"] == "X11")
+    print(f"D-040 (A-012): 已按核实结果应用 {len(d040_applied)} 条 (X11 共 {n_x11} 条), "
+          f"待核 {len(d040_pending)} 条 -> S3/d040_queue.csv")
+    if d040_pending:
+        print("  核实后把结果写入 S3/d040_verifications.csv (record_id,status,published_doi,notes) "
+              "再重跑本脚本; 手改 S3_final.csv 会在重跑时丢失")
     print(f"background_candidate = yes（通用领域但方法学相关）: "
           f"{sum(1 for r in rows if r['background_candidate']=='yes')}")
 

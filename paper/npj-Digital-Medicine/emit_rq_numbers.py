@@ -150,6 +150,13 @@ AGENT_LEVELS = {
     ("ST048", "mad2"): (3, 2),              # MAD-3 versus MAD-2
     ("ST074", "3_initial_experts"): (1, 3),  # KAMAC starts from one expert; variants start from 3 or 5
     ("ST074", "5_initial_experts"): (1, 5),
+    # ST129 Society of Mind PubMedQA sweep (Appendix A.2 Table 3): 4 configurations (2/3 rounds x
+    # summarization on/off) x 3 pairwise contrasts; levels identical across configurations, so the
+    # baseline_arm_id tag carries the contrast and condition_id carries the configuration.
+    # Added 2026-12-19 from the reviewable comparison table + independent re-transcription (24/24).
+    ("ST129", "a3vs2"): (3, 2),
+    ("ST129", "a4vs2"): (4, 2),
+    ("ST129", "a4vs3"): (4, 3),
 }
 # Rounds ablations: variants known to run fewer rounds than the reported system (checked 2026-12-17 against
 # the rows' acc_note: ST062 runs Tmax = 2 exploration rounds; "tmax1" runs one, and "w/o E-Agent" was
@@ -609,8 +616,15 @@ def compute() -> None:
     assert int(macros["RqBaseCells"]) < 10, "RQ1: 'only a few benchmark-model cells' no longer true"
     assert min(r.delta_acc for r in gap_rows) >= 0, "RQ1: 'this gap cannot be negative' no longer true"
     st074 = [d for d in more_minus_fewer.get("ST074", [])]
-    assert st074 and all(d < 0 for d in st074) and macros["RqLadderThree"] == "1", \
-        "RQ2: 'in the one study with three agent counts, accuracy was lower with more agents' no longer true"
+    assert st074 and all(d < 0 for d in st074), \
+        "RQ2: 'KAMAC's accuracy fell as initial experts grew from one to five' no longer true"
+    # 2026-12-19: ST129 Society-of-Mind sweep (2/3/4 agents x four round/summarization configs) joined
+    # the ladder; directions are mixed across configurations (two configs peak at three agents, one
+    # peaks at two, one keeps rising to four), so the median pairwise difference is 0 pp and the study
+    # counts as neither more-better nor more-worse.
+    st129 = [d for d in more_minus_fewer.get("ST129", [])]
+    assert st129 and min(st129) < 0 < max(st129) and macros["RqLadderThree"] == "2", \
+        "RQ2: 'the SoM sweep was mixed across configurations (gains and losses); two studies spanned three agent counts' no longer true"
     mech_R = [r.R for r in mech_rows if r.R is not None]
     assert all(x > 1 for x in mech_R), "RQ4: 'each costed reported system used more inference than its ablation' no longer true"
     assert not any(0.8 <= x <= 1.25 for x in mech_R), "RQ4: 'none compared mechanisms at equal cost' no longer true"
@@ -665,7 +679,11 @@ def compute() -> None:
         assert k <= 4 and (k == 0 or 2 ** (1 - k) > 0.05), f"{h}: Methods says k <= 4 (one-sided 2^-k > 0.05 too); now k={k}"
     assert int(macros["RqAgentMoreBetter"]) > 0 and int(macros["RqAgentMoreWorse"]) > 0, \
         "RQ2: 'adding agents helped in some studies and hurt in others' no longer true"
-    assert int(macros["RqAgentWithR"]) == 0, "RQ2: 'no agent-number ablation reported its cost' no longer true"
+    # 2026-12-19: ST129's sweep printed USD cost per configuration point; within-table ratios are
+    # unit-independent (the paper does not assert a per-question vs per-run basis).
+    agent_R = [r.R for r in agent_rows if r.R is not None]
+    assert agent_R and all(x > 1 for x in agent_R) and max(agent_R) < 2.1, \
+        "RQ2: 'the costed agent sweep rose with agent count, at most roughly doubling cost from 2 to 4 agents' no longer true"
     assert int(macros["RqDiffBothStudies"]) == 0, "RQ3: 'no study reported both hard and other items' no longer true"
     assert int(macros["RqMechMaxK"]) <= 2, "RQ4: 'no mechanism was ablated in more than two studies' no longer true"
     assert int(macros["RqMechPairsNeg"]) == 0, "RQ4: 'every ablation favoured the reported system' no longer true"
