@@ -88,6 +88,36 @@
 %% NUMBER RULE: no literal result; every number is a macro (numbers.tex, numbers_extra.tex,
 %% numbers_derived.tex, numbers_rq.tex). \ArmA*/\ArmB* not used. R never pooled across units.
 %% Review is single-anonymized: the S7 row is shown in full and ST022 is named.
+%% ROUND v4.4 (2026-12-20, revision instruction; amendment A-013, decision D-044): Results reorganized
+%%   under the re-expressed questions of the Introduction in the same order, with no new numbers beyond
+%%   the regenerated macros (ST129's 12 Type-B agent-number rows joined the ablation pool since v4.3:
+%%   RqAgentStudies 4->5, RqAgentRows 9->21, RqAgentWithR 0->12, RqLadderThree 1->2, RqAgentDiffMax
+%%   +2.0->+5.0; emit_rq_numbers.py guards updated 2026-12-19). RQ2 agent paragraph: "None of these
+%%   ablations reported cost" replaced (one study reported monetary cost on 12 of 21 agent-number rows,
+%%   ratios above one, at most roughly doubling from two to four agents -- guard: agent_R all > 1 and
+%%   max < 2.1); the KAMAC-only parenthetical replaced by the two-ladder-study sentence (ST074 fell with
+%%   every added initial expert -- guard all d < 0; ST129 varied by configuration -- guard min < 0 < max);
+%%   "in the remaining study" = the fifth study whose median difference is zero (2 more-better + 2
+%%   more-worse of 5). RQ2 subsection title names rounds (PRISMA/SWiM location strings updated in
+%%   build_supplementary.py). RQ3: one sentence on the exploratory external item-response-theory +
+%%   per-item re-analysis (Methods RQ3; verification status stated; no numbers). RQ4: "No study reported
+%%   the cost of an ablation" scoped to mechanism ablations (RqMechRReported == 0 covers the mechanism
+%%   rows; the agent-number rows of one study reported cost, RQ2). Table 4 RQ2 agent row: "cost not
+%%   reported" replaced by the reported-ratio count; "direction mixed in the rest" = the zero-median
+%%   study (no macro; RqAgentStudies = RqAgentMoreBetter + RqAgentMoreWorse + 1, checked in
+%%   numbers_rq_manifest.json). No guard depends on the removed wording.
+%% ROUND v4.4 cascade (2026-12-20): re-running emit_manuscript_numbers.py after the re-screening
+%%   incorporation (commit 625ecfe) aligned the screening-cascade macros with screening/S3/S3_final.csv:
+%%   \StudiesTotal\ 134->144, \FlowIncludedReports\ 136->156, \FlowDecided\ 548->669, \FlowExcludedReports\
+%%   412->513 (X1 250->301, X2 153->194), \DvLate*\ to 0 (all late-screened reports settled), \DataLockDate\
+%%   to 20 December 2026. Two new macros (emit_manuscript_numbers.py) make the interim state explicit:
+%%   \RobRatedTotal\ (134 rated; the existing \RoBUnratedStudies\ = 10 await assessment) in the Risk-of-bias
+%%   subsection, which no longer claims that all included studies were rated; and \ExdecPending\ (10 studies
+%%   without extraction tables; study_groups.csv minus exclusion_decomposition.csv) appended to the study-
+%%   selection paragraph. build_supplementary.py table_included() now lists every included study: studies
+%%   without a decomposition row get the status "Awaiting extraction" (Supplementary Table 1).
+%%   The 10 late inclusions (ST138-ST147) have no extraction rows yet, so MainK, the primary estimate and
+%%   the GRADE table are unchanged.
 
 \section{Results}\label{sec:results}
 
@@ -105,15 +135,16 @@ records already screened were removed; a Cochrane CENTRAL search could not be ex
 
 Of the \FlowIncludedReports\ included main-search reports, \IncPublished\ were peer-reviewed
 publications, \IncPreprint\ were preprints, and \IncPubUnknown\ had no recorded status. Of the
-\ExdecStudies\ included studies, \ExdecInPrimary\ contributed to the primary analysis and
-\ExdecNoPairedValue\ reported no paired comparison. The other \ExdecExcludedWithComparator\ were not
-admitted (Supplementary Table~1): \GatePreprint\ were available only as preprints, \GateTierNotPrimary\
+\ExdecStudies\ included studies with extraction tables, \ExdecInPrimary\ contributed to the primary
+analysis and \ExdecNoPairedValue\ reported no paired comparison. The other
+\ExdecExcludedWithComparator\ were not admitted (Supplementary Table~1): \GatePreprint\ were available only as preprints, \GateTierNotPrimary\
 used none of the primary benchmarks (MedQA, MedMCQA, and six medical subsets of MMLU), \GateNoTypeA\ had
 no within-study comparison with a single-agent baseline, \GateMatchLevel\ had none on the same model and
 items, \GateAttribution\ carried on every comparison a flag that prevents attributing the gain to the
 multi-agent system (for example, retrieval available only to it), \GateBaselineOnOutcome\ chose the
 baseline on accuracy, and \GateRowCombination\ had no comparison that met all criteria at once.
-Preprint-only studies enter only sensitivity analysis S8 (Methods, \nameref{sec:methods-eligibility}).
+Preprint-only studies enter only sensitivity analysis S8 (Methods, \nameref{sec:methods-eligibility}). The
+remaining \ExdecPending\ included studies await extraction.
 
 This report is interim. The analysis data were fixed on \DataLockDate. Not yet analyzed are the
 \DvLateIncluded\ late-screened main-search reports that both reviewers included, the \DvLatePending\
@@ -177,8 +208,10 @@ derived by us from the described architecture. \TabStudiesNoteA}
 
 \subsection{Risk of bias}\label{sec:results-rob}
 
-All \StudiesTotal\ included studies were rated: \RobAllHigh\ were at high overall risk of bias,
-\RobAllSome\ had some concerns, and \RobAllLow\ were at low risk. Among the \MainK\ primary studies,
+\RobRatedTotal\ of the \StudiesTotal\ included studies were rated for risk of bias: \RobAllHigh\ were at
+high overall risk of bias, \RobAllSome\ had some concerns, and \RobAllLow\ were at low risk; the
+remaining \RoBUnratedStudies\ included studies, incorporated after the first analysis rounds, await
+assessment. Among the \MainK\ primary studies,
 \RobPrimaryHigh\ were at high risk and \RobPrimaryLow\ at low risk (Table~\ref{tab:robdomains};
 per-study judgments in Supplementary Table~4). Model-version traceability (D3) and randomness and
 uncertainty (D4) were often rated high, because most studies named a model family without a dated
@@ -324,7 +357,7 @@ only within a study; the \RqScaleStudies\ studies that evaluated one system on m
 are the shared-source studies above, and in \RqScaleSmallerBetter\ of them the gain was larger with the
 smaller model, too few for the pre-specified sign test.
 
-\subsection{Inference cost, number of agents, and self-consistency}\label{sec:results-rq2}
+\subsection{Inference cost, number of agents and rounds, and self-consistency}\label{sec:results-rq2}
 
 Of the \MainK\ primary studies, \RqCostReportedStudies\ reported any inference cost (RQ2), and for
 ST005~\cite{st005}, which reported none, we derived call ratios from the described architecture.
@@ -342,11 +375,15 @@ studies).
 
 Within-study ablations compare a reported system with the same system with one design element removed or
 changed (every analyzed row in Supplementary Table~7). The number of agents was varied in \RqAgentStudies\ studies (\RqAgentRows\ rows). More agents
-increased accuracy in \RqAgentMoreBetter\ studies and decreased it in \RqAgentMoreWorse, with differences
-from \RqAgentDiffMin\ to \RqAgentDiffMax\pp\ (more minus fewer agents); in one of them~\cite{st008} the
+increased the study median in \RqAgentMoreBetter\ studies and decreased it in \RqAgentMoreWorse; in the
+remaining study~\cite{st129} the direction varied across configurations. Differences ran from
+\RqAgentDiffMin\ to \RqAgentDiffMax\pp\ (more minus fewer agents), and in one study~\cite{st008} the
 added agent was a different model. The configuration the authors reported was the more accurate one in
-\RqAgentReportedBetter\ of the \RqAgentStudies\ studies. None of these ablations reported cost. Only \RqLadderThree\ study evaluated one
-system at three or more agent counts (accuracy was lower with more initial agents), so a decline in the
+\RqAgentReportedBetter\ of the \RqAgentStudies\ studies. A cost ratio was reported for \RqAgentWithR\ of the \RqAgentRows\ rows
+(one study, monetary cost); it rose with the number of agents added, at most roughly doubling the cost
+from two to four agents~\cite{st129}. Only \RqLadderThree\ studies evaluated one
+system at three or more agent counts: in one, accuracy fell as the initial experts grew from one to five~\cite{st074}; in the other it varied with the
+configuration~\cite{st129}, so a decline in the
 gain per added agent (H1) could not be tested. Rounds of retrieval exploration were varied in
 \RqRoundStudies\ study (\RqRoundRows\ row): two rounds instead of one changed accuracy by
 \RqRoundDiffMax\pp.
@@ -373,7 +410,10 @@ study~\cite{st065} drew its hard items from those that fewer than half of the mo
 answered correctly, and a second~\cite{st048} described its items only as sampled hard questions. Neither H3
 nor cost-effectiveness by difficulty could be examined; as the protocol provides, the question becomes one
 of data availability: strata can be formed from per-item predictions, which \StudPredPublic\ of the
-\MainK\ studies released.
+\MainK\ studies released. As an exploratory re-analysis (post hoc), difficulty was also anchored with an
+external item-response-theory estimate, joined to the released per-item results by item text (Methods,
+\nameref{sec:methods-synthesis}); the scores are external candidates, not validated against each study's
+own item statistics, and the re-analysis feeds no primary estimate.
 
 \subsection{Collaboration mechanisms}\label{sec:results-rq4}
 
@@ -388,8 +428,8 @@ component was ablated in more than \RqMechMaxK\ studies, and \RqMechFactorsAtMax
 verification. Summarized per study and component, \RqMechPairsPos\ of the \RqMechPairs\
 study-by-component contrasts favored the reported system and none the ablated version (median
 \RqMechPairMedian\pp); the largest row-level losses came from removing or disrupting the context shared
-between agents, in both studies that ablated it~\cite{st104,st115}. No study reported the cost of an
-ablation; for \RqMechRDerived\ rows from \RqMechWithRStudies\ studies we could derive the call ratio from
+between agents, in both studies that ablated it~\cite{st104,st115}. No study reported the cost of a
+mechanism ablation; for \RqMechRDerived\ rows from \RqMechWithRStudies\ studies we could derive the call ratio from
 the described architecture, and in each the reported system used more inference than its ablated
 version. No ablation compared components at equal cost.
 
@@ -429,8 +469,9 @@ RQ2, cost & Within study: cost ratio $R$, by unit & \StudR; \RowsR\ rows & Study
 \DvRDerivedStudyMedian\ derived by us (\StudRDerived); tokens \DvRTokensStudyMin\ to
 \DvRTokensStudyMax; US\$ \DvRUsdStudyMin\ to \DvRUsdStudyMax & None \\
 RQ2, number of agents and rounds & Within-study ablations & \RqAgentStudies; \RqAgentRows\ rows & More
-agents more accurate in \RqAgentMoreBetter\ studies, less accurate in \RqAgentMoreWorse; cost not
-reported; rounds of retrieval varied in \RqRoundStudies\ study & H1 not run$^{a}$ \\
+agents more accurate in \RqAgentMoreBetter\ studies, less accurate in \RqAgentMoreWorse, direction mixed
+in the rest; cost ratio reported for \RqAgentWithR\ rows of one study; rounds of retrieval varied in
+\RqRoundStudies\ study & H1 not run$^{a}$ \\
 RQ2, self-consistency & Within study: self-consistency baseline at any cost & \RqSCK; \RqSCN &
 \RqSCMedian\pp\ (\RqSCCIlo\ to \RqSCCIhi) over comparisons, \RqSCStudyMedian\pp\ (\RqSCStudyCIlo\ to
 \RqSCStudyCIhi) over study medians; near-budget$^{b}$ \RqSCNearRows\ rows, \RqSCNearMin\ to

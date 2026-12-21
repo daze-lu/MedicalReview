@@ -517,6 +517,10 @@ def main() -> None:
     g = Counter(r["binding_gate"] for r in exd if r["binding_gate"])
     for gate, name in GATES.items():
         put(f"Gate{name}", g[gate], src + " (binding_gate)")
+    put("ExdecPending", len(all_studies - {r["study_id"] for r in exd}),
+        "derived: included studies (study_groups.csv) without a decomposition row; they await extraction")
+    put("RobRatedTotal", len(rated_all),
+        "derived: included studies with a settled risk-of-bias rating (protocol/rob_final_batch*.csv)")
 
     # ---- 9. descriptive subgroups; a level with no comparisons is emitted as zero -------------
     seen = set()

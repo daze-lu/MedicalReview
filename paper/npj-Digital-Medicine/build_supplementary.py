@@ -92,8 +92,8 @@ PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsecti
     ("18", "Risk of bias in studies", "Results: Risk of bias; Table 2; Supplementary Table 3"),
     ("19", "Results of individual studies", "Table 1; Fig. 2; Supplementary Tables 5, 7 and 8"),
     ("20a", "Results of syntheses: characteristics", "Results: Characteristics of the primary studies; Risk of bias; Reporting practice; Tables 2 and 5"),
-    ("20b", "Results of syntheses: statistical results", "Results: Size of the gain and dependence on the comparator (median, CI, sign test); Inference cost, number of agents, and self-consistency; Item difficulty; Collaboration mechanisms; Table 4"),
-    ("20c", "Results of syntheses: heterogeneity", "Results: Size of the gain and dependence on the comparator; Inference cost, number of agents, and self-consistency; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
+    ("20b", "Results of syntheses: statistical results", "Results: Size of the gain and dependence on the comparator (median, CI, sign test); Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Table 4"),
+    ("20c", "Results of syntheses: heterogeneity", "Results: Size of the gain and dependence on the comparator; Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
     ("20d", "Results of syntheses: sensitivity analyses", "Results: Size of the gain and dependence on the comparator; Table 3"),
     ("21", "Reporting biases", "Results: Reporting bias and certainty of evidence"),
     ("22", "Certainty of evidence", "Results: Reporting bias and certainty of evidence; Table 6"),
@@ -137,10 +137,10 @@ SWIM = [  # (item, topic, location); SWiM reporting guideline (Campbell et al., 
     ("2", "Standardized metric and transformation methods", "Methods: Data collection and data items (accuracy gain in percentage points; cost ratio per metric, never pooled)"),
     ("3", "Synthesis methods", "Methods: Synthesis (no meta-analysis, with reasons; medians); Statistics and reproducibility (cluster bootstrap intervals; sign test)"),
     ("4", "Criteria used to prioritize results for summary and synthesis", "Methods: Data collection and data items (matched-baseline hierarchy; tie sets); Synthesis (admission criteria; headline summary)"),
-    ("5", "Investigation of heterogeneity in reported effects", "Methods: Synthesis (subgroups; sensitivity analyses; within-study ablations); Results: Size of the gain and dependence on the comparator (sensitivity analyses; baseline variation across studies); Inference cost, number of agents, and self-consistency; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
+    ("5", "Investigation of heterogeneity in reported effects", "Methods: Synthesis (subgroups; sensitivity analyses; within-study ablations); Results: Size of the gain and dependence on the comparator (sensitivity analyses; baseline variation across studies); Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
     ("6", "Certainty of evidence", "Methods: Reporting bias and certainty of evidence; Results: Reporting bias and certainty of evidence; Table 6"),
     ("7", "Data presentation methods", "Methods: Statistics and reproducibility; Tables 1 and 4; Fig. 2; Supplementary Tables 5, 7 and 8"),
-    ("8", "Reporting results", "Results: Size of the gain and dependence on the comparator; Inference cost, number of agents, and self-consistency; Item difficulty; Collaboration mechanisms; Tables 3 and 4"),
+    ("8", "Reporting results", "Results: Size of the gain and dependence on the comparator; Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Tables 3 and 4"),
     ("9", "Limitations of the synthesis", "Discussion"),
 ]
 _NPJ_SWIM = SWIM
@@ -406,6 +406,33 @@ def note_citation_search() -> list[str]:
             r"\texttt{*} marks truncation): " + terms + r". Records kept: \SrcCitations.\end{sloppypar}", ""]
 
 
+# Analysis-to-research-question correspondence panel of Supplementary Table 5 (2026-12-20, amendment
+# A-013, decision D-044): each analysis family of the review, the re-expressed research question it
+# answers (Introduction), and whether it is pre-specified, post hoc, or exploratory. Hypothesis mapping
+# (Methods, Protocol paragraph): H1 and H4 to RQ2, H2 to RQ1, H3 to RQ3.
+RQ_CORRESPONDENCE = [
+    ("Matched-baseline gain (primary analysis)", "RQ1",
+     "Pre-specified primary analysis"),
+    ("Strongest reported single agent (S6); single-agent baseline variation across studies", "RQ1",
+     "Pre-specified S6; the earlier post hoc adjustments (coarsened baseline cells; restriction to "
+     "baselines without tools or retrieval) are retained and listed above"),
+    ("Number of agents, discussion rounds, inference cost", "RQ2 (H1)",
+     "Pre-specified contrasts; the agent-count curve rules (more-minus-fewer orientation, ladder "
+     "detection at three or more counts) were fixed later and are labeled post hoc clarification"),
+    ("Self-consistency at equal budget", "RQ2 (H4)",
+     "Pre-specified; the near-equal-cost window (R between 0.8 and 1.25, any unit) is a previous post "
+     "hoc extension, fixed at these bounds and not widened afterwards"),
+    ("Difficulty stratification as reported by each study", "RQ3 (H3)",
+     "Pre-specified"),
+    ("External item-response-theory + per-item re-analysis", "RQ3",
+     "Exploratory; verification status in Methods: candidate scores; stratification complete for the "
+     "studies with released per-item results; validation not complete; feeds no primary estimate"),
+    ("Collaboration-mechanism ablations", "RQ4",
+     "Pre-specified taxonomy (six codebook factors) and the post hoc extension to every "
+     "single-component ablation, labeled apart"),
+]
+
+
 def table_amendments() -> list[str]:
     rows = read("paper/npj-Digital-Medicine/si_amendments_en.csv")
     out = [r"\section*{Supplementary Table 1. Amendments and deviations}",
@@ -472,6 +499,13 @@ def table_amendments() -> list[str]:
 
     for i, d, c, sn in amend + sorted(devs, key=order):
         out.append(f"{i} & {d} & {c} & {sn} \\\\")
+    out += [r"\bottomrule", r"\end{longtable}", "",
+            "Analyses and the research questions they answer (the research questions of the "
+            "Introduction; hypotheses map as H1 and H4 to RQ2, H2 to RQ1, and H3 to RQ3):",
+            r"\begin{longtable}{@{}p{5.6cm}p{2.3cm}p{6.7cm}@{}}", r"\toprule",
+            r"Analysis & Research question & Provenance \\", r"\midrule", r"\endhead"]
+    for analysis, rq, prov in RQ_CORRESPONDENCE:
+        out.append(f"{tex(analysis)} & {tex(rq)} & {tex(prov)} \\\\")
     out += [r"\bottomrule", r"\end{longtable}", ""]
     return out
 
@@ -537,7 +571,9 @@ def table_included() -> list[str]:
               "All studies included from the main search at the time of writing, with the first report of each "
               "study (title as recorded in the study grouping, and its DOI or arXiv identifier from the "
               "screening records) and the first admission criterion of the primary analysis that the study "
-              "fails (deposited data; files \\texttt{screening/}\\allowbreak\\texttt{S3/}\\allowbreak\\texttt{study\\_groups.csv} and "
+              "fails, or ``Awaiting extraction'' for the studies included after the first extraction rounds "
+              "whose comparison tables are not yet built (deposited data; files "
+              "\\texttt{screening/}\\allowbreak\\texttt{S3/}\\allowbreak\\texttt{study\\_groups.csv} and "
               "\\texttt{analysis/}\\allowbreak\\texttt{outputs/}\\allowbreak\\texttt{exclusion\\_}\\allowbreak\\texttt{decomposition.csv}). "
               "Year, publication year of the earliest report of the study. Studies in the primary analysis "
               "are cited in the main text (Table 1)")
@@ -549,19 +585,25 @@ def table_included() -> list[str]:
            legend,
            r"\begin{longtable}{@{}p{1.3cm}p{8.4cm}p{0.8cm}p{4.3cm}@{}}", r"\toprule",
            r"Study & First report (identifier) & Year & Status \\", r"\midrule", r"\endhead"]
-    for r in sorted(exd, key=lambda x: x["study_id"]):
-        g = (reports.get(r["study_id"]) or [{}])[0]
-        ident = study_identifier(reports.get(r["study_id"], []), pool)
+    exd_by_id = {r["study_id"]: r for r in exd}
+    # 2026-12-20 (A-013 cascade): every included study is listed, including the late inclusions
+    # without extraction tables yet, which get the status "Awaiting extraction".
+    for sid in sorted(set(reports) | set(exd_by_id)):
+        r = exd_by_id.get(sid)
+        g = (reports.get(sid) or [{}])[0]
+        ident = study_identifier(reports.get(sid, []), pool)
         title = tex(g.get("title", "")) + (f" (\\texttt{{{tex(ident)}}})" if ident else "")
-        if r["status"] == "in_primary_analysis":
+        if r is None:
+            status = "Awaiting extraction"
+        elif r["status"] == "in_primary_analysis":
             status = "Primary analysis"
         elif r["status"] == "no_paired_comparator_value":
             status = "No paired comparison"
         else:
             status = GATES.get(r["binding_gate"], r["binding_gate"])
-        n = refs.get(r["study_id"].lower()) if r["status"] == "in_primary_analysis" else None
-        sid = r["study_id"] + (f" [{n}]" if n else "")
-        out.append(f"{sid} & {title} & {tex(g.get('year', ''))} & {status} \\\\")
+        n = refs.get(sid.lower()) if r is not None and r["status"] == "in_primary_analysis" else None
+        tag = f"{sid} [{n}]" if n else sid
+        out.append(f"{tag} & {title} & {tex(g.get('year', ''))} & {status} \\\\")
     out += [r"\bottomrule", r"\end{longtable}", ""]
     return out
 
@@ -677,11 +719,14 @@ FACTOR = {  # ablated_factor codes of the extraction schema (codebook) -> names 
     "m_debate": "debate", "m_hier": "hierarchy", "m_memory": "memory", "m_recruit": "expert recruitment",
     "m_role": "role division", "m_selfrefine": "self-refinement", "m_topology": "topology",
     "m_verify": "verification", "recruitment_scoring": "recruitment scoring", "ctl_adaptive": "adaptive routing"}
-# Unit of R in the ablation table, used if the cost_metric column is empty. Every R in si_rq_ablations.csv on
-# 2026-12-17 was in calls per question and derived by the reviewers from the described architecture (cost_source
-# = derived-from-architecture in extraction/v2/reconciled/ST005.csv and ST022.csv; \RqMechRDerived, none
-# reported: \RqMechRReported; review round 1 C-01). The CSV has no cost_source column, so table_ablations()
-# labels every R as derived and stops if numbers_rq.tex counts any reported R or a different number of R values.
+# Unit of R in the ablation table, used if the cost_metric column is empty. The RQ4 (mechanism) rows' R
+# values were all derived by the reviewers from the described architecture (cost_source =
+# derived-from-architecture in extraction/v2/reconciled/ST005.csv and ST022.csv; \RqMechRDerived, none
+# reported: \RqMechRReported; review round 1 C-01). Since 2026-12-19 the RQ2 (agent-number) rows of ST129
+# carry reported monetary cost ratios (cost_source = reported, cost_metric_used = usd in
+# extraction/v2/reconciled/ST129.csv; \RqAgentWithR rows), so panel a can have an R column; the CSV has
+# no cost_source column, so table_ablations() labels every RQ4 R as derived and cross-checks both panels'
+# R counts against numbers_rq.tex, stopping on a mismatch.
 ABLATION_R_METRIC = "calls"
 # Plain-language contrast of the rounds ablation (the CSV says "more vs fewer rounds"). ST062: two rounds of
 # retrieval exploration (Tmax = 2, extraction/v2/reconciled/ST062.csv n_rounds) vs one; round-1 decision 4 (F-05).
@@ -817,12 +862,16 @@ def table_ablations() -> list[str]:
     b = sorted((r for r in rows if r["rq"] == "RQ4"), key=lambda r: FACTOR[r["factor"]])  # stable: study order kept
     a_cost = any(r.get("R") for r in a)
     mac = rq_macros()
-    n_r = sum(1 for r in rows if r.get("R"))
-    if mac.get("RqMechRReported") != "0" or a_cost or str(n_r) != mac.get("RqMechRDerived"):
-        raise SystemExit(f"Supplementary Table 7: {n_r} cost ratios in si_rq_ablations.csv (panel a: {a_cost}); "
-                         f"\\RqMechRDerived = {mac.get('RqMechRDerived')}, \\RqMechRReported = "
-                         f"{mac.get('RqMechRReported')}. Every R is labeled as derived; add a cost_source column "
-                         "to the CSV and mark reported values before changing this check")
+    n_r = sum(1 for r in rows if r["rq"] == "RQ4" and r.get("R"))
+    n_a_r = sum(1 for r in a if r.get("R"))
+    if (mac.get("RqMechRReported") != "0" or str(n_r) != mac.get("RqMechRDerived")
+            or str(n_a_r) != mac.get("RqAgentWithR")):
+        raise SystemExit(f"Supplementary Table 7: {n_r} cost ratios in the RQ4 rows and {n_a_r} in the "
+                         f"RQ2 rows of si_rq_ablations.csv; \\RqMechRDerived = {mac.get('RqMechRDerived')}, "
+                         f"\\RqAgentWithR = {mac.get('RqAgentWithR')}, \\RqMechRReported = "
+                         f"{mac.get('RqMechRReported')}. Every RQ4 ratio is labeled as derived; the RQ2 "
+                         "ratios are reported monetary costs of one study; add a cost_source column to the "
+                         "CSV and mark reported values before changing this check")
 
     def num(key: str, one: str, many: str) -> str:  # macro with a noun that agrees with its value
         return rf"\{key}\ " + (one if mac.get(key) == "1" else many)
@@ -859,10 +908,12 @@ def table_ablations() -> list[str]:
            "division, explicit division of roles; self-refinement, an agent revises its own output after "
            "feedback; topology, which agents exchange messages with which; verification, a dedicated verifying "
            "or critiquing agent or step. "
-           + r"$R$ (derived), ratio of the inference calls per question of the reported system to those of its "
-           r"ablated version, derived by us from the architecture that the study describes (\RqMechRDerived\ rows "
-           r"of \RqMechWithRStudies\ studies); no study reported the cost of an ablation (reported ratios: "
-           r"\RqMechRReported); blank, no ratio could be derived. No row of panel a has a cost ratio. "
+           + r"$R$, ratio of the inference cost per question of the reported system to that of its ablated "
+           r"version. Panel b: derived by us from the architecture that the study describes "
+           r"(\RqMechRDerived\ rows of \RqMechWithRStudies\ studies); no study reported the cost of a "
+           r"mechanism ablation (reported ratios: \RqMechRReported); blank, no ratio could be derived. "
+           r"Panel a: \RqAgentWithR\ of the \RqAgentRows\ agent-number rows carry a reported monetary cost "
+           r"ratio from one study; in every such row the multi-agent system was the more expensive arm. "
            + "Study, identifier as in Supplementary Table 1, with the reference number of the main text where it "
            "is cited there. Evaluation group as in Supplementary Table 2 (benchmark | version | split | "
            "sampling). Model, the backbone identifier as extracted; identifiers joined by + or \\_\\_ give the "

@@ -122,6 +122,23 @@
 %%     are labelled with their round (replaces the list of three).
 %%   Not done: E-18 (moving audit detail to Supplementary Table 5) needs the supplement writer; M3-07, M3-08
 %%     per decisions; M3-10 (secondary gate also admits non-main conditions) not applied.
+%% ROUND v4.4 (2026-12-20, revision instruction; amendment A-013, decision D-044): the hypotheses H1-H4
+%%   are kept as posed and the mapping made explicit (H1 and H4 to RQ2, H2 to RQ1, H3 to RQ3); the
+%%   regrouping paragraph now records that the questions were re-expressed after the results were known
+%%   and, later, after an inventory of the available evidence had been made (analysis/difficulty_feasibility/
+%%   rq_evidence_review), with no eligibility criterion and no hypothesis changed and the frozen protocol
+%%   not rewritten. Synthesis: RQ1 heading names comparator choice and evaluation conditions; RQ2 heading
+%%   names rounds, and two budgets are distinguished -- H4's strict equal call budget (pre-specified) and
+%%   the post hoc near-equal-cost window, fixed at R 0.8-1.25 and not widened afterwards; RQ3 keeps the
+%%   study-reported difficulty stratification (pre-specified) and adds the exploratory re-analysis: an
+%%   external item-response-theory difficulty estimate for MedQA items (ASTRAL-Group
+%%   benchmark-difficulty-measure; provenance analysis/difficulty_feasibility/medqa_external_irt_provenance.json)
+%%   joined to per-item results by item text; stratification is complete for the studies whose per-item
+%%   results were available, identity alignment, calibration-panel independence and validation against each
+%%   study's own item statistics are NOT complete, and the re-analysis feeds no primary estimate (RQ234
+%%   analysis report, analysis/difficulty_feasibility/rq_analysis/RQ234_analysis_report.md); RQ4 names the
+%%   multi-factor configuration changes that were recorded but not analyzed. Supplementary Table 5 gains
+%%   an analysis-to-question correspondence panel (build_supplementary.py, RQ_CORRESPONDENCE).
 
 \section{Methods}\label{sec:methods}
 
@@ -149,12 +166,17 @@ results in at least 20\% of reports) passed (\GatePFour) only after the AI execu
 
 The protocol posed a main question (accuracy gain versus cost of multi-agent systems against a matched
 single-agent baseline), four sub-questions, and four hypotheses for within-study evidence: diminishing returns with more agents or calls (H1), larger gains with smaller models
-(H2) and on hard items (H3), and no gain over self-consistency at an equal call budget (H4). After the
-results were known, these were regrouped into the four research questions of the Introduction, without
-adding a question (Supplementary Table~5). RQ1 combines the main question, the protocol's first
-sub-question (dispersion of baselines across studies), and the dependence on the comparator, which the
-protocol examined only as sensitivity analysis S6 and which became part of RQ1 after its result was known.
-RQ2 is the protocol's second sub-question (number of agents, with H1) together with the cost outcome; RQ3
+(H2) and on hard items (H3), and no gain over self-consistency at an equal call budget (H4). The
+hypotheses are kept as posed. The regrouping into the four research questions of the Introduction was done
+after the results were known, without adding a question; their wording was revised once more, after an
+inventory of the available evidence had been made, with no eligibility criterion and no hypothesis changed
+and the frozen protocol not rewritten (amendment A-013; Supplementary Table~5). The mapping is H1 to RQ2,
+H2 to RQ1, H3 to RQ3, and H4 to RQ2. RQ1 combines the main question, the protocol's first
+sub-question (dispersion of baselines across studies), and the dependence on the comparator and on
+evaluation conditions, which the protocol examined only as sensitivity analysis S6 and which became part
+of RQ1 after its result was known.
+RQ2 is the protocol's second sub-question (number of agents and rounds, with H1) together with the cost
+outcome and the comparison with self-consistency; RQ3
 is its fourth (difficulty, with H3); and RQ4 is its third (mechanisms). Two hypotheses moved: H2, posed
 under the second sub-question, is reported under RQ1, and H4, a contrast of the third sub-question, under
 RQ2.
@@ -361,7 +383,7 @@ self-consistency and within-study ablations admitted rows by the primary rules, 
 equal-retrieval condition applied in full, except that the comparator, run on the same model and items,
 need not be the matched baseline.
 
-\emph{RQ1: size of the gain, dependence on the comparator, and baseline variation.} Post hoc analyses of
+\emph{RQ1: size of the gain and its sensitivity to comparator choice and evaluation conditions.} Post hoc analyses of
 the size of the gain compared proposed with re-run competing systems (overall and within studies that had
 both), excluded systems built from different models, and reduced tie sets to their least favorable
 baseline. Dependence on the comparator was examined with the pre-specified S6 and three post hoc
@@ -416,7 +438,7 @@ peer-reviewed versus preprint-only comparison use reconciled studies only; in th
 (range across the two extraction agents), \DvSEightUnrecLo\ to \DvSEightUnrecHi\ further studies met
 the criteria of S8 and of the preprint comparison, and \DvSNineUnrecLo\ to \DvSNineUnrecHi\ those of S9.
 
-\emph{RQ2: inference cost, number of agents, and self-consistency.} $R$ was summarized within each unit
+\emph{RQ2: inference cost, number of agents and rounds, and self-consistency.} $R$ was summarized within each unit
 (calls, tokens, US dollars) by the median and range of study medians, derived ratios apart from reported
 ones. Ablations that changed only the number of agents or of rounds (pre-specified contrasts) were
 oriented as more minus fewer, summarized per study by the median difference, and counted by sign, and
@@ -426,9 +448,11 @@ or more agent counts on one benchmark and model were sought among all arms of pe
 primary-tier benchmarks and both sides of every agent-number ablation. Post hoc, H4 was extended to every
 comparison with a self-consistency baseline, at any cost, summarized by the median over comparisons and
 the median of study medians, each with a 95\% CI (the second added post hoc, review round 1), and by the
-number of studies with a negative median. Near-equal cost was defined post hoc as $R$ between 0.8 and
-1.25 in whichever unit was reported (calls, tokens, or US dollars), broader than H4's equal call budget;
-self-consistency rows in this window were counted, with the range of their gains.
+number of studies with a negative median. Two budgets are distinguished: the strict equal call budget that
+H4 pre-specified, and the near-equal-cost window defined next, which was fixed at its bounds and not
+widened afterwards. Near-equal cost was defined post hoc as $R$ between 0.8 and
+1.25 in whichever unit was reported (calls, tokens, or US dollars), broader than H4's strict equal call
+budget; self-consistency rows inside the window were counted, with the range of their gains.
 
 \emph{RQ3: item difficulty.} H3 and the pre-specified contrasts by difficulty need studies that report
 the gain on hard and on other items of the same evaluation (a hard subset was an evaluation group labeled
@@ -436,6 +460,12 @@ hard or selected by difficulty). With fewer than three such studies, RQ3 became 
 availability (analysis plan): how many primary studies released per-item predictions, from which strata
 could be built. Post hoc, the median gain on hard subsets was compared descriptively with that on other
 item sets, a between-study contrast that cannot separate difficulty from other study differences.
+An exploratory re-analysis, post hoc, anchors difficulty with an external item-response-theory estimate:
+candidate difficulty scores for MedQA items were retrieved from a public benchmark-difficulty repository
+(provenance recorded in the deposited data) and joined to per-item results by item text. Stratification by
+these scores is complete for the studies whose per-item results were available; identity alignment,
+calibration-panel independence, and validation of the strata against each study's own item statistics are
+not complete, and the re-analysis feeds no primary estimate.
 
 \emph{RQ4: collaboration mechanisms.} The use of the eight mechanisms was counted by study. The
 within-study evidence, pre-specified, was ablations that removed or changed one collaboration
@@ -443,7 +473,9 @@ component; the codebook fixed six factors for them: debate, role division,
 heterogeneous models, verification, early stopping, and adaptive routing (routing each question to a
 configuration by difficulty or type). Post hoc, the analysis was extended to every single-component
 ablation except changes of model, prompting style or chain-of-thought, or batch size; agent number and
-rounds belong to RQ2. Adaptive routing, first excluded as a cost-control strategy, was restored after
+rounds belong to RQ2. Changes of configuration that alter several factors at once were recorded but not
+analyzed (Data collection, \nameref{sec:methods-extraction}); the pre-specified factors, this extension,
+and those multi-factor changes are recorded under separate codes. Adaptive routing, first excluded as a cost-control strategy, was restored after
 review round 3. Components were taken as coded at
 extraction, so recruitment of agents and recruitment scoring are different components. Each
 study-by-component contrast was summarized by the median difference, reported system minus ablated
