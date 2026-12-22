@@ -122,6 +122,16 @@
 %%     are labelled with their round (replaces the list of three).
 %%   Not done: E-18 (moving audit detail to Supplementary Table 5) needs the supplement writer; M3-07, M3-08
 %%     per decisions; M3-10 (secondary gate also admits non-main conditions) not applied.
+%% ROUND v5 (2026-12-21, author revision instruction): the difficulty level of the medical samples is
+%%   defined at two levels, in the RQ3 synthesis paragraph and in the Data collection item list:
+%%   (1) sample level -- within one dataset (e.g., MedQA), items carry difficulty signs (dataset
+%%   labels, item-response-theory difficulty or ability estimates, examinee-performance statistics, or
+%%   quantiles of independent baseline accuracy) and strata are built item by item; (2) dataset level
+%%   -- where a dataset's items carry no such signs, the entire dataset is the unit and difficulty is
+%%   compared across datasets, with item difficulty confounded with topic, format, and population, so
+%%   the contrast is descriptive. The existing evidence is tied to the levels: hard-subset versus
+%%   other-item-set contrasts are dataset level; per-item strata and the exploratory external IRT
+%%   re-analysis are sample level. No new macros and no new numbers.
 %% ROUND v4.4 (2026-12-20, revision instruction; amendment A-013, decision D-044): the hypotheses H1-H4
 %%   are kept as posed and the mapping made explicit (H1 and H4 to RQ2, H2 to RQ1, H3 to RQ3); the
 %%   regrouping paragraph now records that the questions were re-expressed after the results were known
@@ -167,19 +177,14 @@ results in at least 20\% of reports) passed (\GatePFour) only after the AI execu
 The protocol posed a main question (accuracy gain versus cost of multi-agent systems against a matched
 single-agent baseline), four sub-questions, and four hypotheses for within-study evidence: diminishing returns with more agents or calls (H1), larger gains with smaller models
 (H2) and on hard items (H3), and no gain over self-consistency at an equal call budget (H4). The
-hypotheses are kept as posed. The regrouping into the four research questions of the Introduction was done
-after the results were known, without adding a question; their wording was revised once more, after an
-inventory of the available evidence had been made, with no eligibility criterion and no hypothesis changed
-and the frozen protocol not rewritten (amendment A-013; Supplementary Table~5). The mapping is H1 to RQ2,
-H2 to RQ1, H3 to RQ3, and H4 to RQ2. RQ1 combines the main question, the protocol's first
-sub-question (dispersion of baselines across studies), and the dependence on the comparator and on
-evaluation conditions, which the protocol examined only as sensitivity analysis S6 and which became part
-of RQ1 after its result was known.
-RQ2 is the protocol's second sub-question (number of agents and rounds, with H1) together with the cost
-outcome and the comparison with self-consistency; RQ3
-is its fourth (difficulty, with H3); and RQ4 is its third (mechanisms). Two hypotheses moved: H2, posed
-under the second sub-question, is reported under RQ1, and H4, a contrast of the third sub-question, under
-RQ2.
+hypotheses are kept as posed. The research questions of the Introduction were worded after the results were
+known: a first regrouping, a rewording on 20 December 2026 (amendment A-013), and the present wording of
+21 December 2026, which restores the emphasis of the protocol on marginal gains, cost-effectiveness by
+difficulty, and cost by mechanism. No eligibility criterion and no hypothesis was changed, and where the
+data cannot answer part of a question, the Results say so. RQ1 combines the protocol's main question, its
+first sub-question (variation of baselines across studies), the comparator analyses, H2, and H4, because
+self-consistency is a strong single-agent comparator. RQ2 is its second sub-question, with H1 and the
+cost outcome; RQ3 is its fourth, with H3; and RQ4 is its third (Supplementary Table~5).
 
 A cost ratio could be obtained for only \RowsRPct\% of primary rows, so the protocol's cost-efficiency
 outputs (accuracy--cost Pareto fronts, cost-per-point rankings, and a recommendation matrix) were not
@@ -244,8 +249,8 @@ check \citep{mcgowan2016press} by an AI agent independent of the search builders
 specialist was available. They had to retrieve \DvSentinelN\ known eligible papers (sentinels), proposed
 by AI agents and confirmed by the review lead (a human author). The main search retrieved
 \DvSentinelMain\ and OpenAlex, screened with the supplementary search, the remaining one. The main-search
-runs were adopted unchanged when this check passed on 1 October, after screening had begun. Supplementary Note~1 gives every strategy as run, with
-platform and date limits, and the seeds and filter of the citation search. A script removed duplicates
+runs were adopted unchanged when this check passed on 1 October, after screening had begun. Supplementary Note~1 gives the search terms, the
+platforms, the date limits, and the citation search; Supplementary Data~1 gives every query exactly as run. A script removed duplicates
 (identical DOI, PubMed or arXiv identifier, or normalized title within one year); pairs with similar
 titles were listed but not merged.
 
@@ -269,7 +274,9 @@ practice the execution agent took these decisions under the lead's written autho
 and referred unresolved cases to the lead. Of
 \DisagreementsSThree\ full-text disagreements in the main search, \DisagreementsSettled\ had been settled
 at the time of writing. The review lead's spot check of about 10\% of each stage's exclusions was not
-completed. Full texts came from open-access sources and institutional subscriptions, without
+completed. On 19 December 2026 AI agents re-screened excluded records and added \DvRescreenReports\ reports
+(\DvRescreenStudies\ studies); each was judged by one agent rather than two, awaits the review lead's
+confirmation, and enters no analysis yet. Full texts came from open-access sources and institutional subscriptions, without
 interlibrary loan or author requests.
 
 \subsection{Data collection and data items}\label{sec:methods-extraction}
@@ -328,13 +335,31 @@ version's agent count and the direction of each rounds ablation, which rows do n
 its label, checked against the extraction notes, and fixed in the analysis code.
 
 Other items were model and scale band, whether the model was a reasoning model, number of agents, call
-budget, item difficulty (from dataset labels, examinee statistics, or quantiles of independent baseline
-accuracy), baseline type, match level (``strict'' if prompting and call budget were also equal, a level not
-coded in practice), the answer-extraction rule, the handling of unparseable outputs, any contamination
+budget, item difficulty (defined below), baseline type, match level (``strict'' if prompting and call budget were also equal, a level
+coded for no primary comparison), the answer-extraction rule, the handling of unparseable outputs, any contamination
 check, funding, conflicts of interest, and eight collaboration mechanisms: debate, verification or
 critique, role specialization, hierarchy, parallel generation, self-refinement, heterogeneous models
 (agents built on different LLMs), and early stopping (ending the discussion once agents agree). The
 number of self-consistency samples was not recorded.
+
+\subsection{Definition of item difficulty}\label{sec:methods-difficulty}
+
+The difficulty level of the medical samples was defined in two ways, depending on what a dataset provides.
+
+\emph{Case 1: difficulty within a dataset.} Where the items of a dataset such as MedQA carry a sign of
+difficulty, each item is assigned to a level from that sign: a difficulty label supplied with the dataset,
+an item-response-theory (IRT) score, the performance of examinees, or the accuracy of models that are
+independent of the systems compared. IRT estimates the difficulty of an item from the pattern of correct
+and incorrect answers over many respondents. Here, candidate IRT scores for the 1,273 MedQA test items
+came from a public benchmark-difficulty repository (provenance in the deposited data), and terciles over
+the whole test set defined easy, medium, and hard items.
+
+\emph{Case 2: difficulty of a whole dataset.} Where items carry no such sign, the entire dataset is the
+unit, and its average accuracy is the criterion: a dataset with lower average accuracy is harder, and one
+with higher average accuracy is easier. Because the accuracy of the baseline also enters the gain, using the same value for
+both would create an association by construction. Difficulty was therefore taken from the zero-shot
+accuracy of a different model than the one whose gain was analyzed. Dataset difficulty also differs in
+topic, format, and number of options, so it supports description only.
 
 \subsection{Risk of bias}\label{sec:methods-rob}
 
@@ -383,7 +408,7 @@ self-consistency and within-study ablations admitted rows by the primary rules, 
 equal-retrieval condition applied in full, except that the comparator, run on the same model and items,
 need not be the matched baseline.
 
-\emph{RQ1: size of the gain and its sensitivity to comparator choice and evaluation conditions.} Post hoc analyses of
+\emph{RQ1: accuracy gain and choice of single-agent baseline.} Post hoc analyses of
 the size of the gain compared proposed with re-run competing systems (overall and within studies that had
 both), excluded systems built from different models, and reduced tie sets to their least favorable
 baseline. Dependence on the comparator was examined with the pre-specified S6 and three post hoc
@@ -399,6 +424,16 @@ the expected maximum of $k$ standard normal variables times the binomial standar
 $\sqrt{p(1-p)/n}$ of the comparison's baseline accuracy, where $k$ (at least 2) is the number of
 single-agent results the study reported on that evaluation group and model. Correlation on shared items
 lowers this excess; unextracted results raise it.
+
+Two further comparisons describe how the gain depends on the strength of the baseline. First, comparisons
+with a self-consistency baseline were summarized at any cost, a post hoc extension of H4, by the median
+over comparisons and the median of study medians. H4 itself requires an equal call budget; rows with $R$
+between 0.8 and 1.25 in the reported unit, a window set post hoc and not widened afterwards, were counted
+as near-equal cost. Second, the primary comparisons were grouped post hoc by the accuracy of the matched
+baseline (below 50\%, 50 to below 70\%, 70 to below 85\%, and 85\% or above), a tie set entering with its
+median baseline and median gain. Because a high baseline leaves less room for improvement, the relative
+error reduction, $\Delta\mathrm{Acc}/(100-\mathrm{Acc}_{\mathrm{baseline}})$, an outcome of the protocol,
+is reported beside the gain.
 
 Baseline variation is the protocol's $\delta_{\mathrm{base}}$: the range of single-agent baseline accuracy
 for one benchmark and model across studies, computed where at least three studies contribute. The
@@ -427,45 +462,50 @@ study across models of different size (recorded active parameters): the median g
 model minus that with the largest, summarized per study by the median of these differences and counted by
 sign.
 
-Nine sensitivity analyses were run (Table~\ref{tab:sensitivity}): S1--S6 were pre-specified (S4's filter
+Nine sensitivity analyses were run (Supplementary Note~2): S1--S6 were pre-specified (S4's filter
 was corrected after its first run; S5 chose one comparison per study blind to outcome), and S7 (excluding
 ST022), S8 (admitting preprint-only studies), and S9 (admitting secondary-tier benchmarks and evidence-map
 sets) were added by amendment. As pre-specified, a conclusion changed if the median gain moved by at least
 the MID or reversed direction, or if more than half the comparisons were lost. The protocol does not name
 the summary level; the analysis code applied the criterion to the median of study-level medians, and the
 median over comparisons gives the same verdict for every analysis. S8, S9, and the
-peer-reviewed versus preprint-only comparison use reconciled studies only; in the unreconciled tables
-(range across the two extraction agents), \DvSEightUnrecLo\ to \DvSEightUnrecHi\ further studies met
-the criteria of S8 and of the preprint comparison, and \DvSNineUnrecLo\ to \DvSNineUnrecHi\ those of S9.
+peer-reviewed versus preprint-only comparison use reconciled studies only. Every study that met the criteria of S8
+in either extraction agent's table has been reconciled; most preprint-only studies were reconciled after the main
+results were known, but which of them entered S8 followed from the eligibility rules, not from their results. For S9,
+\DvSNineUnrecLo\ to \DvSNineUnrecHi\ further studies (range across the two agents) met the criteria in the
+unreconciled tables.
 
-\emph{RQ2: inference cost, number of agents and rounds, and self-consistency.} $R$ was summarized within each unit
-(calls, tokens, US dollars) by the median and range of study medians, derived ratios apart from reported
-ones. Ablations that changed only the number of agents or of rounds (pre-specified contrasts) were
-oriented as more minus fewer, summarized per study by the median difference, and counted by sign, and
-rows with a reported or derived $R$ were counted; a row coded as fewer rounds that also removed an agent
-changes two factors and was excluded (post hoc, review round 1). For H1, series of one system at three
-or more agent counts on one benchmark and model were sought among all arms of peer-reviewed studies on
-primary-tier benchmarks and both sides of every agent-number ablation. Post hoc, H4 was extended to every
-comparison with a self-consistency baseline, at any cost, summarized by the median over comparisons and
-the median of study medians, each with a 95\% CI (the second added post hoc, review round 1), and by the
-number of studies with a negative median. Two budgets are distinguished: the strict equal call budget that
-H4 pre-specified, and the near-equal-cost window defined next, which was fixed at its bounds and not
-widened afterwards. Near-equal cost was defined post hoc as $R$ between 0.8 and
-1.25 in whichever unit was reported (calls, tokens, or US dollars), broader than H4's strict equal call
-budget; self-consistency rows inside the window were counted, with the range of their gains.
+\emph{RQ2: number of agents and inference cost.} Ablations that changed only the number of agents or of
+rounds (pre-specified contrasts) were oriented as more minus fewer, summarized per study by the median
+difference, and counted by sign; one row coded as fewer rounds that also removed an agent changes two
+factors and was excluded (post hoc). For the marginal gain (H1), the accuracy of one system on one benchmark
+and model was listed at every agent count, and the change from each count to the next was calculated; only
+systems tested at three or more counts can show whether it diminishes. The agent-number contrasts of ST129
+were run on PubMedQA, a secondary-tier benchmark, but their rows carry the primary-tier code, so they
+passed the admission filter; they are kept and labeled, because they include the only reported costs by
+agent number, and without them \RqAgentPrimaryTierRows\ rows from four studies remain (Supplementary Table~5). $R$ was
+summarized within each unit (calls, tokens, US dollars) by the median and range of study medians, derived
+ratios apart from reported ones.
 
-\emph{RQ3: item difficulty.} H3 and the pre-specified contrasts by difficulty need studies that report
+\emph{RQ3: item difficulty.} Difficulty is defined above (\nameref{sec:methods-difficulty}).
+H3 and the pre-specified contrasts by difficulty need studies that report
 the gain on hard and on other items of the same evaluation (a hard subset was an evaluation group labeled
 hard or selected by difficulty). With fewer than three such studies, RQ3 became a question of data
 availability (analysis plan): how many primary studies released per-item predictions, from which strata
 could be built. Post hoc, the median gain on hard subsets was compared descriptively with that on other
-item sets, a between-study contrast that cannot separate difficulty from other study differences.
-An exploratory re-analysis, post hoc, anchors difficulty with an external item-response-theory estimate:
-candidate difficulty scores for MedQA items were retrieved from a public benchmark-difficulty repository
-(provenance recorded in the deposited data) and joined to per-item results by item text. Stratification by
-these scores is complete for the studies whose per-item results were available; identity alignment,
-calibration-panel independence, and validation of the strata against each study's own item statistics are
-not complete, and the re-analysis feeds no primary estimate.
+item sets, a dataset-level, between-study contrast that cannot separate difficulty from other study
+differences. An exploratory re-analysis, post hoc, applied the IRT terciles (case 1) to released per-item results.
+Two primary studies had per-item results that could be joined to them by exact match of question, options, and
+answer: ST063~\cite{st063}, for three systems that used one model, against zero-shot prompting and against
+chain-of-thought with self-consistency; and ST065~\cite{st065}, for two systems and five models in the first
+released run, against zero-shot prompting. ST065 used four answer options and the scores five, so its strata are
+transferred. Unparseable answers counted as wrong. For ST063, the gain was averaged over the three systems for each item,
+because they share items and baseline, and 95\% CIs came from 10,000 paired bootstrap resamples of items within
+strata. For whole datasets (case 2), the \RqDsetN\ datasets of ST041~\cite{st041} were ranked by the zero-shot accuracy of
+its two models; to avoid a baseline that enters both difficulty and gain, each model's gains were correlated
+with difficulty defined by the other model. The independence of the calibration panel and the validity of the
+strata against each study's own item statistics were not established. The decision to present these results was
+made after they were known, and they feed no primary estimate.
 
 \emph{RQ4: collaboration mechanisms.} The use of the eight mechanisms was counted by study. The
 within-study evidence, pre-specified, was ablations that removed or changed one collaboration
@@ -480,7 +520,18 @@ review round 3. Components were taken as coded at
 extraction, so recruitment of agents and recruitment scoring are different components. Each
 study-by-component contrast was summarized by the median difference, reported system minus ablated
 version; these contrasts were counted by sign and summarized by their median, and rows with a reported or
-derived $R$ were counted (Supplementary Table~7).
+derived $R$ were counted (Supplementary Table~7). Costs that studies reported for a mechanism outside these rows
+were collected post hoc from the included reports, without a systematic search, and are described singly;
+two of these reports are preprint-only and enter no estimate.
+
+\emph{Conditions and design features.} To look for conditions under which particular designs did better,
+the primary comparisons were grouped by \RqCondSplits\ conditions and design features as coded at extraction, and the
+median gain over the strongest single agent was calculated for each group, with and without ST104 and ST115 and
+separately for systems re-run by others. Within studies that ran one system on one benchmark with several
+models whose matched baselines differed by at least 3\pp, the gains of the models with the lowest and
+highest baseline were compared. This analysis was exploratory, chosen after the results were known, and
+not adjusted for multiple testing; every group examined is reported in Supplementary Note~2.5. The
+designs in Table~\ref{tab:design} were proposed by the authors from these patterns.
 
 \subsection{Reporting bias and certainty of evidence}\label{sec:methods-grade}
 
@@ -511,7 +562,7 @@ frozen and is not named in the protocol; across ten other seeds the interval bou
 
 The primary analysis comprises \MainN\ comparisons (\RowsPrimary\ rows) from \MainK\ studies; $R$ was
 reported or derived for \RowsR\ of these rows from \StudR\ studies (derived for \RowsRDerived\ rows from
-\StudRDerived\ study). Table~\ref{tab:sensitivity}, Supplementary Table~3, and the Results give the $n$ of every
+\StudRDerived\ study). Supplementary Note~2, Supplementary Table~3, and the Results give the $n$ of every
 other analysis; Supplementary Table~2 lists every primary comparison row.
 
 One hypothesis test was run: the sign test that the analysis plan pre-specified for the SWiM summary,

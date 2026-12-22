@@ -21,6 +21,15 @@ python3 build_supplementary.py       # 生成 supplementary.tex
 TZ=UTC latexmk -xelatex -interaction=nonstopmode supplementary.tex   # 含中文检索式，须用 XeLaTeX
 ```
 
+中文（CNKI）检索式所需 CJK 字体默认 macOS 的 "Songti SC"；其他机器在运行 `build_supplementary.py` 前设置环境变量
+`NPJ_CJK_FONT`（如 Windows 用 `NPJ_CJK_FONT=SimSun`）；IEEE TAI 的包装脚本
+`../ieee-tai/build_supplementary_tai.py` 使用同一变量。
+
+生成的补充材料以 "About this Supplementary Information" 开头：说明 Note 与八张表如何组织（按正文首次引用顺序编号）、
+pp / $\Delta$ / $R$ / NR / S1--S9 / RQ1--RQ4 的约定，以及一行一条的 Contents 列表；每张表另起一页，图例改为加粗
+引导段（"What this table lists/shows"、"Columns"、"Codes"/"Sampling"/"Values"、"Source"）；PDF 带 hyperref 书签便于
+导航；表 7 的十三个协作组件改为项目符号列表。
+
 需要 TeX Live 2026（`build_npj.py` 里写死了本机路径 `/Volumes/samsung/texlive/2026/bin/universal-darwin`，
 换机器时设环境变量 `TEX_BIN`）和 Python 3.11+（只用标准库）。
 
@@ -38,12 +47,17 @@ TZ=UTC latexmk -xelatex -interaction=nonstopmode supplementary.tex   # 含中文
 ```
 main.tex                    合并稿（草稿状态框可用 \draftfalse 关闭）
 parts/01_title_abstract     标题、关键词、摘要（≤150 词）
-parts/02_introduction       引言（末段列 RQ1–RQ4）
-parts/03_results            结果：筛选（Fig. 1）、研究特征（Table 1）、偏倚（Table 2）、RQ1（Fig. 2、Table 3）、
-                            RQ2、RQ3、RQ4（Table 4 各问题证据汇总）、报告实践（Table 5 评价标准）、GRADE（Table 6）
-parts/04_discussion         讨论（按 RQ1→RQ4，含局限）
-parts/05_methods            方法（含 Statistics and reproducibility）
-parts/06_declarations       数据与代码可用性、资助、作者贡献、利益冲突
+parts/02_introduction       引言（6 段：背景与意义 → RQ1–RQ4 各一段 gap → 末段列 RQ 与文章结构）
+parts/03_results            结果：开篇导览段（重述 RQ1–RQ4、说明各小节结构）、筛选（Fig. 1）、研究特征（Table 1）、
+                            偏倚（Table 2）、RQ1（Fig. 2、Table 3）、RQ2、RQ3、RQ4（Table 4 各问题证据汇总）、
+                            报告实践（Table 5 评价标准）、GRADE（Table 6）、Summary（末段回应研究目标）
+parts/04_discussion         讨论（按 RQ1→RQ4，含"有效多代理框架的关键属性与场景匹配"段；局限移至 Conclusion）
+parts/07_conclusion         结论（3 段：总结与贡献；局限、风险与偏倚；未来工作）（2026-12-21 ROUND v5 新增）
+parts/05_methods            方法（含 Statistics and reproducibility；RQ3 定义样本级与数据集级两层难度）
+parts/06_declarations       数据与代码可用性（GitHub 占位链接）、资助（无）、作者贡献（三作者方案）、利益冲突（无）
+parts/08_si_note2           补充材料 Note 2（RQ1–RQ4 的补充结果，含敏感性分析表；由 build_supplementary.py 引入）（2026-12-21 新增）
+si_readable.py              补充材料 Note 1（检索词表，自动核对可逐字还原 12 个库的检索式）与 Table 2、7 的可读标签（2026-12-21 新增）
+supplementary_search_queries.txt  Supplementary Data 1：各库原始检索式（由 build_supplementary.py 生成）
 figures/                    流程图（宏驱动）、逐研究图（生成）
 tables/                     Table 1 表体与补充表数据（生成）
 si_amendments_en.csv        补充表 5（修订与偏离，英文摘要）

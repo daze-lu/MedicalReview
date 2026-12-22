@@ -62,12 +62,11 @@ GATES = {
 PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsection titles of main.tex)
     # Supplementary Tables are cited here by the builders' historical numbers, which renumber_npj() maps to
     # npj numbers (NPJ_NUMBER: historical 1 -> npj 5, 2 -> 1, 3 -> 4, 4 -> 3, 5 -> 2, 6 -> 8, 7 -> 6, 8 -> 7).
-    # Main-text tables (aux, 2026-12-18): 1 studies, 2 risk-of-bias domains, 3 sensitivity analyses, 4 RQ
-    # summary, 5 evaluation standard (Results: Reporting practice), 6 GRADE; Fig. 1 PRISMA flow, Fig. 2 per study.
-    # Results section titles as fixed in WRITING_BRIEF_v4.md section 3 (2026-12-17).
+    # Main-text tables (2026-12-21): 1 studies, 2 risk of bias, 3 RQ1, 4 RQ2, 5 RQ3 difficulty, 6 RQ4,
+    # 7 GRADE, 8 evaluation standard, 9 RQ summary; Fig. 1 PRISMA flow, Fig. 2 per study.
     ("1", "Title", "Title"),
     ("2", "Abstract", "Abstract"),
-    ("3", "Rationale", "Introduction, paragraphs before the last"),
+    ("3", "Rationale", "Introduction, paragraphs 1 to 5"),
     ("4", "Objectives", "Introduction, last paragraph (research questions RQ1--RQ4)"),
     ("5", "Eligibility criteria", "Methods: Eligibility criteria"),
     ("6", "Information sources", "Methods: Information sources and search"),
@@ -75,12 +74,12 @@ PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsecti
     ("8", "Selection process", "Methods: Selection process"),
     ("9", "Data collection process", "Methods: Data collection and data items; Use of AI agents and large language models"),
     ("10a", "Data items: outcomes", "Methods: Data collection and data items"),
-    ("10b", "Data items: other variables", "Methods: Data collection and data items"),
+    ("10b", "Data items: other variables", "Methods: Data collection and data items; Definition of item difficulty"),
     ("11", "Study risk of bias assessment", "Methods: Risk of bias"),
     ("12", "Effect measures", "Methods: Data collection and data items; Synthesis"),
     ("13a", "Synthesis: eligibility for each synthesis", "Methods: Synthesis"),
     ("13b", "Synthesis: data preparation", "Methods: Data collection and data items (matched baseline, tie sets); Synthesis"),
-    ("13c", "Synthesis: tabulation and display", "Results: Tables 1, 3 and 4, Fig. 2; Supplementary Tables 5, 7 and 8"),
+    ("13c", "Synthesis: tabulation and display", "Results: Tables 1 and 3 to 6, Fig. 2; Supplementary Note 2; Supplementary Tables 5, 7 and 8"),
     ("13d", "Synthesis: methods", "Methods: Synthesis; Statistics and reproducibility"),
     ("13e", "Synthesis: heterogeneity", "Methods: Synthesis"),
     ("13f", "Synthesis: sensitivity analyses", "Methods: Synthesis"),
@@ -91,16 +90,16 @@ PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsecti
     ("17", "Study characteristics", "Results: Characteristics of the primary studies; Table 1; Supplementary Table 2 (all included studies)"),
     ("18", "Risk of bias in studies", "Results: Risk of bias; Table 2; Supplementary Table 3"),
     ("19", "Results of individual studies", "Table 1; Fig. 2; Supplementary Tables 5, 7 and 8"),
-    ("20a", "Results of syntheses: characteristics", "Results: Characteristics of the primary studies; Risk of bias; Reporting practice; Tables 2 and 5"),
-    ("20b", "Results of syntheses: statistical results", "Results: Size of the gain and dependence on the comparator (median, CI, sign test); Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Table 4"),
-    ("20c", "Results of syntheses: heterogeneity", "Results: Size of the gain and dependence on the comparator; Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
-    ("20d", "Results of syntheses: sensitivity analyses", "Results: Size of the gain and dependence on the comparator; Table 3"),
-    ("21", "Reporting biases", "Results: Reporting bias and certainty of evidence"),
-    ("22", "Certainty of evidence", "Results: Reporting bias and certainty of evidence; Table 6"),
-    ("23a", "Discussion: interpretation", "Discussion"),
-    ("23b", "Discussion: limitations of the evidence", "Discussion"),
-    ("23c", "Discussion: limitations of the review process", "Discussion"),
-    ("23d", "Discussion: implications", "Discussion; Table 5"),
+    ("20a", "Results of syntheses: characteristics", "Results: Characteristics of the primary studies; Risk of bias; Certainty of evidence and reporting practice; Tables 2 and 8"),
+    ("20b", "Results of syntheses: statistical results", "Results: Accuracy gain and choice of single-agent baseline (median, CI, sign test); Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Tables 3 to 6 and 9; Supplementary Note 2"),
+    ("20c", "Results of syntheses: heterogeneity", "Results: Accuracy gain and choice of single-agent baseline; Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
+    ("20d", "Results of syntheses: sensitivity analyses", "Results: Accuracy gain and choice of single-agent baseline (summary); Supplementary Note 2 (table of sensitivity analyses)"),
+    ("21", "Reporting biases", "Results: Certainty of evidence and reporting practice"),
+    ("22", "Certainty of evidence", "Results: Certainty of evidence and reporting practice; Table 7"),
+    ("23a", "Discussion: interpretation", "Discussion, paragraphs 1 to 4"),
+    ("23b", "Discussion: limitations of the evidence", "Conclusion, paragraph 2; Discussion, paragraphs 1 to 4"),
+    ("23c", "Discussion: limitations of the review process", "Conclusion, paragraph 2"),
+    ("23d", "Discussion: implications", "Discussion, last paragraph; Conclusion, paragraph 3; Table 8"),
     ("24a", "Registration", "Methods: Protocol, registration, and deviations"),
     ("24b", "Protocol", "Methods: Protocol, registration, and deviations (protocol, analysis plan and amendment log in the repository; Data availability)"),
     ("24c", "Amendments", "Methods: Protocol, registration, and deviations; Supplementary Table 1"),
@@ -118,9 +117,9 @@ PRISMA_S = [  # (item, topic, location in main.tex or the SI)
     ("5", "Citation searching", "Methods: Information sources and search; Supplementary Note 1 (citation search of benchmark papers); forward and backward citation tracking of included studies not done (Supplementary Table 1)"),
     ("6", "Contacts", "Methods: Information sources and search; Selection process; Data collection and data items (authors and experts not contacted)"),
     ("7", "Other methods", "Methods: Information sources and search (sentinel papers used to test the strategies)"),
-    ("8", "Full search strategies", "Supplementary Note 1"),
+    ("8", "Full search strategies", "Supplementary Note 1; Supplementary Data 1 (queries exactly as run)"),
     ("9", "Limits and restrictions", "Methods: Information sources and search (date limits; no language or document-type limits)"),
-    ("10", "Search filters", "Supplementary Note 1 (no published filter used; strategies as run)"),
+    ("10", "Search filters", "Supplementary Note 1 (no published filter used)"),
     ("11", "Prior work", "Methods: Information sources and search (strategies written for this review)"),
     ("12", "Updates", "Methods: Information sources and search (the main search was not updated; supplementary searches of further sources on 1 October and 6 December 2026)"),
     ("13", "Dates of searches", "Methods: Information sources and search; Supplementary Note 1"),
@@ -137,11 +136,11 @@ SWIM = [  # (item, topic, location); SWiM reporting guideline (Campbell et al., 
     ("2", "Standardized metric and transformation methods", "Methods: Data collection and data items (accuracy gain in percentage points; cost ratio per metric, never pooled)"),
     ("3", "Synthesis methods", "Methods: Synthesis (no meta-analysis, with reasons; medians); Statistics and reproducibility (cluster bootstrap intervals; sign test)"),
     ("4", "Criteria used to prioritize results for summary and synthesis", "Methods: Data collection and data items (matched-baseline hierarchy; tie sets); Synthesis (admission criteria; headline summary)"),
-    ("5", "Investigation of heterogeneity in reported effects", "Methods: Synthesis (subgroups; sensitivity analyses; within-study ablations); Results: Size of the gain and dependence on the comparator (sensitivity analyses; baseline variation across studies); Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
-    ("6", "Certainty of evidence", "Methods: Reporting bias and certainty of evidence; Results: Reporting bias and certainty of evidence; Table 6"),
-    ("7", "Data presentation methods", "Methods: Statistics and reproducibility; Tables 1 and 4; Fig. 2; Supplementary Tables 5, 7 and 8"),
-    ("8", "Reporting results", "Results: Size of the gain and dependence on the comparator; Inference cost, number of agents and rounds, and self-consistency; Item difficulty; Collaboration mechanisms; Tables 3 and 4"),
-    ("9", "Limitations of the synthesis", "Discussion"),
+    ("5", "Investigation of heterogeneity in reported effects", "Methods: Synthesis (subgroups; sensitivity analyses; within-study ablations); Results: Accuracy gain and choice of single-agent baseline (sensitivity analyses; baseline variation across studies); Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
+    ("6", "Certainty of evidence", "Methods: Reporting bias and certainty of evidence; Results: Certainty of evidence and reporting practice; Table 7"),
+    ("7", "Data presentation methods", "Methods: Statistics and reproducibility; Tables 1 and 3 to 6; Fig. 2; Supplementary Tables 5, 7 and 8"),
+    ("8", "Reporting results", "Results: Accuracy gain and choice of single-agent baseline; Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Tables 3 to 6 and 9; Supplementary Note 2"),
+    ("9", "Limitations of the synthesis", "Conclusion, paragraph 2; Discussion"),
 ]
 _NPJ_SWIM = SWIM
 
@@ -277,8 +276,9 @@ PRE_RQ_DEVIATIONS = [
 ]
 NPJ_RQ_DEVIATIONS = [
     ("Deviation", "analysis",
-     "Relative error reduction ($\\Delta$Acc$/(100-$baseline accuracy$)$), a pre-specified output that "
-     "needs no cost data, not computed.", "--"),
+     "Relative error reduction ($\\Delta$Acc$/(100-$baseline accuracy$)$), a pre-specified output, computed "
+     "only on 21 December 2026, after the gains were known, and reported by accuracy of the matched "
+     "baseline (bands set post hoc).", "Yes"),
     ("Deviation", "analysis",
      "Subgroup interaction tests not run in this interim analysis; subgroup medians reported descriptively. "
      "The sign test that the analysis plan lists for the SWiM summary was run, on study-level medians "
@@ -287,7 +287,9 @@ NPJ_RQ_DEVIATIONS = [
 RQ_ROW_PREFIXES = ("Research questions regrouped", "Cells for the spread of single-agent baseline",
                    "Post hoc analyses added when the research", "Exact sign tests of H1--H4",
                    "Within-study ablations that change", "Spread of single-agent baseline accuracy",
-                   "Collaboration-component ablations (RQ4)", "Expected chance excess of the strongest")
+                   "Collaboration-component ablations (RQ4)", "Expected chance excess of the strongest",
+                   "Research questions reworded", "Agent-number contrasts of ST129",
+                   "Exploratory comparison of conditions")
 # Ablated components among the codebook's six main contrast factors, as the 2026-12-18 RQ4 row of
 # si_amendments_en.csv names them; table_amendments() checks them against tables/si_rq_ablations.csv.
 PRESPEC_NAMED = {"m_debate", "m_role", "m_verify", "ctl_adaptive"}
@@ -374,6 +376,11 @@ def strategy_text(text: str) -> str:
 
 def note_strategies() -> list[str]:
     out = [r"\section*{Supplementary Note 1. Search strategies}",
+           "The strategies are given in the order they were run: the seven main-search databases "
+           "(25 September 2026), the OpenAlex supplementary search (1 October 2026), the four further "
+           "sources (6 December 2026), and, at the end, the citation search of the benchmark papers. "
+           "Each entry states the platform, the run date, and the repository path of the strategy file.",
+           "",
            "The strategy files are reproduced from the project repository (path given for each). Query "
            "lines are verbatim; in comment lines (beginning with \\#), references to internal planning "
            "documents and to numbered PRESS recommendations are replaced by their meaning, and the platform "
@@ -409,24 +416,26 @@ def note_citation_search() -> list[str]:
 # Analysis-to-research-question correspondence panel of Supplementary Table 5 (2026-12-20, amendment
 # A-013, decision D-044): each analysis family of the review, the re-expressed research question it
 # answers (Introduction), and whether it is pre-specified, post hoc, or exploratory. Hypothesis mapping
-# (Methods, Protocol paragraph): H1 and H4 to RQ2, H2 to RQ1, H3 to RQ3.
+# (Methods, Protocol paragraph): H1 to RQ2, H2 and H4 to RQ1, H3 to RQ3.
 RQ_CORRESPONDENCE = [
     ("Matched-baseline gain (primary analysis)", "RQ1",
      "Pre-specified primary analysis"),
     ("Strongest reported single agent (S6); single-agent baseline variation across studies", "RQ1",
      "Pre-specified S6; the earlier post hoc adjustments (coarsened baseline cells; restriction to "
      "baselines without tools or retrieval) are retained and listed above"),
-    ("Number of agents, discussion rounds, inference cost", "RQ2 (H1)",
+    ("Gain and relative error reduction by accuracy of the matched baseline", "RQ1",
+     "Relative error reduction pre-specified; the grouping by baseline accuracy is post hoc"),
+    ("Number of agents, accuracy at each agent count, rounds, inference cost", "RQ2 (H1)",
      "Pre-specified contrasts; the agent-count curve rules (more-minus-fewer orientation, ladder "
      "detection at three or more counts) were fixed later and are labeled post hoc clarification"),
-    ("Self-consistency at equal budget", "RQ2 (H4)",
+    ("Self-consistency (any cost; near-equal cost)", "RQ1 (H4)",
      "Pre-specified; the near-equal-cost window (R between 0.8 and 1.25, any unit) is a previous post "
      "hoc extension, fixed at these bounds and not widened afterwards"),
     ("Difficulty stratification as reported by each study", "RQ3 (H3)",
      "Pre-specified"),
     ("External item-response-theory + per-item re-analysis", "RQ3",
-     "Exploratory; verification status in Methods: candidate scores; stratification complete for the "
-     "studies with released per-item results; validation not complete; feeds no primary estimate"),
+     "Exploratory and post hoc; candidate scores joined to two studies' released per-item results by exact "
+     "item match (main text, Table 5); validation not complete; feeds no primary estimate"),
     ("Collaboration-mechanism ablations", "RQ4",
      "Pre-specified taxonomy (six codebook factors) and the post hoc extension to every "
      "single-component ablation, labeled apart"),
@@ -436,16 +445,24 @@ RQ_CORRESPONDENCE = [
 def table_amendments() -> list[str]:
     rows = read("paper/npj-Digital-Medicine/si_amendments_en.csv")
     out = [r"\section*{Supplementary Table 1. Amendments and deviations}",
-           r"\emergencystretch=3em "  # file names in legends (global from here; also set in Supplementary Table 1)
-           "Amendments are those of the amendment log, summarized in English (deposited data; file "
-           "\\texttt{protocol/}\\allowbreak\\texttt{amendments.csv}). A-series, "
-           "amendments to protocol sections, each with an entry in the decision log; AM-series, amendments "
-           "to the risk-of-bias instrument, the extraction schema and the sensitivity analyses, raised in the "
-           "assessment and extraction agents' reports and logged without a decision-log entry. Deviations "
-           "were not entered in that log when they occurred and are recorded in the decision log, the "
-           "execution log or the analysis code; they are listed by date, then by stage. ``Outcome data "
-           "seen'' states whether any outcome data had been seen when the change was made; for the A-series "
-           "of 25 September 2026 these were pilot data.",
+           r"\emergencystretch=3em \textbf{What this table lists.} Three groups of rows: the amendments to the "
+           "protocol and to the review instrument; the deviations from the protocol that the main text discloses "
+           "but the amendment log does not contain; and, after the table, the analyses of the review mapped to "
+           "the four research questions.\n",  # trailing newline: paragraph break before the inserted note
+           r"\textbf{Series.} A-series, amendments to protocol sections, each with an entry in the decision log; "
+           "AM-series, amendments to the risk-of-bias instrument, the extraction schema and the sensitivity "
+           "analyses, raised in the assessment and extraction agents' reports and logged without a decision-log "
+           "entry; Deviation rows, changes not entered in the amendment log when they occurred, recorded in the "
+           "decision log, the execution log or the analysis code, listed by date, then by stage.",
+           "",
+           r"\textbf{Outcome data seen.} States whether any outcome data had been seen when the change was made; "
+           "for the A-series of 25 September 2026 these were pilot data.",
+           "",
+           r"\textbf{Source.} Amendment log, deposited; file \texttt{protocol/}\allowbreak\texttt{amendments.csv}, "
+           r"summarized in English in \texttt{si\_amendments\_en.csv}; the deviation rows are transcribed from the "
+           r"decision log, the execution log, the protocol, and the analysis code (comments in "
+           r"\texttt{build\_supplementary.py} name the records).",
+           "",
            r"\begin{longtable}{@{}p{1.5cm}p{1.8cm}p{9.4cm}p{2.2cm}@{}}", r"\toprule",
            r"ID & Date & Change & Outcome data seen \\", r"\midrule", r"\endhead"]
     # out[2] is the header note (the TAI wrapper edits it in place)
@@ -458,6 +475,7 @@ def table_amendments() -> list[str]:
                   f"publication-status correction, \\{DV}SSixPreMainK\\ primary studies) before, "
                   f"\\SensSixMedian\\ pp (\\SensSixK\\ studies) after; effect of the publication-status "
                   f"correction on the primary analysis: \\{DV}SSixPreMainK\\ to \\MainK\\ studies.")
+    out.insert(3, "")  # paragraph break after the note (the note stays at index 2 for the TAI wrapper)
 
     def csv_cell(text: str) -> str:
         t = tex(text).replace("the investigator's", "the review lead's").replace("the investigator", "the review lead")
@@ -501,7 +519,7 @@ def table_amendments() -> list[str]:
         out.append(f"{i} & {d} & {c} & {sn} \\\\")
     out += [r"\bottomrule", r"\end{longtable}", "",
             "Analyses and the research questions they answer (the research questions of the "
-            "Introduction; hypotheses map as H1 and H4 to RQ2, H2 to RQ1, and H3 to RQ3):",
+            "Introduction; hypotheses map as H1 to RQ2, H2 and H4 to RQ1, and H3 to RQ3):",
             r"\begin{longtable}{@{}p{5.6cm}p{2.3cm}p{6.7cm}@{}}", r"\toprule",
             r"Analysis & Research question & Provenance \\", r"\midrule", r"\endhead"]
     for analysis, rq, prov in RQ_CORRESPONDENCE:
@@ -567,22 +585,29 @@ def table_included() -> list[str]:
         reports.setdefault(r["study_id"], []).append(r)
     refs = reference_numbers()
     exd = read("analysis/outputs/exclusion_decomposition.csv")
-    legend = (r"\emergencystretch=3em "  # long file names in the legend; global from here
-              "All studies included from the main search at the time of writing, with the first report of each "
-              "study (title as recorded in the study grouping, and its DOI or arXiv identifier from the "
-              "screening records) and the first admission criterion of the primary analysis that the study "
-              "fails, or ``Awaiting extraction'' for the studies included after the first extraction rounds "
-              "whose comparison tables are not yet built (deposited data; files "
-              "\\texttt{screening/}\\allowbreak\\texttt{S3/}\\allowbreak\\texttt{study\\_groups.csv} and "
-              "\\texttt{analysis/}\\allowbreak\\texttt{outputs/}\\allowbreak\\texttt{exclusion\\_}\\allowbreak\\texttt{decomposition.csv}). "
-              "Year, publication year of the earliest report of the study. Studies in the primary analysis "
-              "are cited in the main text (Table 1)")
-    legend += (", with their reference number in brackets; for these studies the report of record is the "
-               "reference cited there, whose title and year can differ from the first report." if refs else
-               "; for these studies the report of record is the reference cited there, whose title and year "
-               "can differ from the first report.")
     out = [r"\section*{Supplementary Table 2. Included main-search studies and their status in the primary analysis}",
-           legend,
+           "",
+           r"\emergencystretch=3em \textbf{What this table lists.} Every study included from the main search at "
+           r"the time of writing, with its first report and the status of the study in the primary analysis. The "
+           r"status is the first admission criterion of the primary analysis that the study fails, or ``Awaiting "
+           r"extraction'' for the studies included after the first extraction rounds whose comparison tables are "
+           r"not yet built.",
+           "",
+           (r"\textbf{Columns.} Study, the identifier used throughout this document, with the reference number "
+            r"of the main text in brackets for the studies in the primary analysis, whose report of record is "
+            r"the reference cited there and whose title and year can differ from the first report below."
+            if refs else
+            r"\textbf{Columns.} Study, the identifier used throughout this document. Studies in the primary "
+            r"analysis are cited in the main text (Table 1), with their reference number in brackets; for these "
+            r"studies the report of record is the reference cited there, whose title and year can differ from "
+            r"the first report below.")
+           + r" First report, the title as recorded in the study grouping, with the DOI or arXiv identifier "
+           r"from the screening records. Year, publication year of the earliest report of the study.",
+           "",
+           r"\textbf{Source.} Deposited data; files \texttt{screening/}\allowbreak\texttt{S3/}\allowbreak"
+           r"\texttt{study\_groups.csv} and \texttt{analysis/}\allowbreak\texttt{outputs/}\allowbreak"
+           r"\texttt{exclusion\_}\allowbreak\texttt{decomposition.csv}.",
+           "",
            r"\begin{longtable}{@{}p{1.3cm}p{8.4cm}p{0.8cm}p{4.3cm}@{}}", r"\toprule",
            r"Study & First report (identifier) & Year & Status \\", r"\midrule", r"\endhead"]
     exd_by_id = {r["study_id"]: r for r in exd}
@@ -615,11 +640,18 @@ def table_rob(primary: list[str]) -> list[str]:
             rob[r["study_id"]] = r
     cap = {"low": "Low", "some concerns": "Some", "high": "High"}
     out = [r"\section*{Supplementary Table 3. Risk of bias of the primary studies by domain}",
-           "Final judgments; the cited text location and reason for every judgment are in the deposited "
-           "data (files \\texttt{protocol/}\\allowbreak\\texttt{rob\\_final\\_batch01--03.csv}). D1, baseline comparability; D2, evaluation "
-           "set and sampling; D3, model-version traceability; D4, randomness and uncertainty; D5, selective "
-           "reporting; D6, separability of attribution; Some, some concerns. Studies are in the order of Table 1 of "
-           "the main text (descending median gain).",
+           "",
+           r"\textbf{What this table shows.} The final risk-of-bias judgment of every primary study, by domain, "
+           "in the order of Table 1 of the main text (descending median gain).",
+           "",
+           r"\textbf{Domains.} D1, baseline comparability; D2, evaluation set and sampling; D3, model-version "
+           "traceability; D4, randomness and uncertainty; D5, selective reporting; D6, separability of "
+           "attribution. Judgment levels: Low, Some (some concerns), High; the definitions and the critical "
+           "domains (D1, D5, D6) are in the main text (Methods: Risk of bias).",
+           "",
+           r"\textbf{Source.} Deposited data; files \texttt{protocol/}\allowbreak\texttt{rob\_final\_batch01--03.csv}, "
+           "which give the cited text location and reason for every judgment.",
+           "",
            r"\begin{longtable}{@{}lccccccc@{}}", r"\toprule",
            r"Study & D1 & D2 & D3 & D4 & D5 & D6 & Overall \\", r"\midrule", r"\endhead"]
     for s in primary:
@@ -638,6 +670,13 @@ def table_subgroups() -> list[str]:
     for a, b in (("SB6 closed-source or undisclosed.", "SB6 closed-source, undisclosed, or a system built from models of different bands."),
                  ("SB6 (closed-source or undisclosed)", "SB6 (closed-source, undisclosed or mixed bands)")):
         text = text.replace(a, b)
+    # Bold lead-ins so the legend reads as labeled paragraphs (ROUND v5, 2026-12-21).
+    for a, b in ((r"Median $\Delta$Acc (pp) over comparisons",
+                  r"\textbf{What this table shows.} Median $\Delta$Acc (pp) over comparisons"),
+                 ("Scale bands:", r"\textbf{Scale bands.}"),
+                 ("Agent bins:", r"\textbf{Agent bins.}"),
+                 ("Item difficulty:", r"\textbf{Item difficulty.}")):
+        text = text.replace(a, b, 1)
     text = re.sub(r"(CIhi)\]", r"\1{}]", text)  # \xspace would put a space before the closing bracket
     return [text]
 
@@ -645,22 +684,36 @@ def table_subgroups() -> list[str]:
 def table_comparisons() -> list[str]:
     rows = read("paper/npj-Digital-Medicine/tables/si_primary_comparisons.csv")
     out = [r"\begin{landscape}", r"\section*{Supplementary Table 5. Primary comparison rows}",
-           "Every row of the primary analysis before tie sets were reduced "
-           "(deposited data; file \\texttt{tables/si\\_primary\\_comparisons.csv}). "
-           "Arm and backbone are taken from the condition key; evaluation group is benchmark | version | split | "
-           "sampling. Acc, accuracy (\\%); $\\Delta$, gain (pp); Tie, tie set (numbered within the study); $R$, cost ratio with "
-           "its metric; Best, accuracy of the strongest reported single agent (S6). "
-           "Codes: \\texttt{nr}, not reported (e.g., \\texttt{opt\\_nr}, number of options not reported; "
-           "\\texttt{split\\_nr}, split not reported). Sampling: \\texttt{full}, the whole split; "
-           "\\texttt{topical\\_subset}, a clinical-topic subset; \\texttt{difficulty\\_subset} (written "
-           "\\texttt{hard\\_subset} in the first extraction batch), a subset selected by difficulty; "
-           "\\texttt{unspecified\\_subsample}, a subsample whose construction is not stated; "
-           "\\texttt{custom\\_test}, a test set assembled by the study's authors. Version codes give region, "
-           "language and number of options (e.g., \\texttt{us\\_en\\_4opt}). Baselines are named by "
-           "prompting and shot setting (e.g., \\texttt{zero-shot-direct}) or by what the single agent used "
-           "(e.g., \\texttt{single-agent-RAG}). Backbone identifiers such as \\texttt{pool6\\_7to8b\\_hetero} "
-           "or \\texttt{combo\\_125} name systems built from several models, whose members are given in the "
-           "study's reconciled extraction table.",
+           "",
+           r"\emergencystretch=3em \textbf{What this table lists.} Every row of the primary analysis before tie "
+           "sets were reduced: one row per comparison of a multi-agent system with its matched single-agent "
+           "baseline. Rows of one study are not independent.",
+           "",
+           r"\textbf{Columns.} Study, the identifier used throughout this document. Evaluation group, benchmark | "
+           "version | split | sampling. Arm / backbone, the multi-agent configuration and the underlying model, "
+           "taken from the condition key. MAS and Base, accuracy (\\%) of the multi-agent system and of the "
+           "matched baseline. $\\Delta$, gain (pp). Baseline, configuration of the matched baseline. Tie, tie set "
+           "(T1, T2, ... numbered within the study). $R$, cost ratio with its metric (calls, tokens, or US\\$; "
+           "never pooled across units). Best, accuracy of the strongest reported single agent (sensitivity "
+           "analysis S6 of the main text); ``--'', no other single-agent result was reported.",
+           "",
+           r"\textbf{Codes.} \texttt{nr}, not reported (e.g., \texttt{opt\_nr}, number of options not "
+           r"reported; \texttt{split\_nr}, split not reported). Version codes give region, language and number "
+           r"of options (e.g., \texttt{us\_en\_4opt}). Backbone identifiers such as "
+           r"\texttt{pool6\_7to8b\_hetero} or \texttt{combo\_125} name systems built from several models, "
+           r"whose members are given in the study's reconciled extraction table.",
+           "",
+           r"\textbf{Sampling.} \texttt{full}, the whole split; \texttt{topical\_subset}, a clinical-topic "
+           r"subset; \texttt{difficulty\_subset} (written \texttt{hard\_subset} in the first extraction "
+           r"batch), a subset selected by difficulty; \texttt{unspecified\_subsample}, a subsample whose "
+           r"construction is not stated; \texttt{custom\_test}, a test set assembled by the study's authors.",
+           "",
+           r"\textbf{Baselines.} Named by prompting and shot setting (e.g., \texttt{zero-shot-direct}) or by "
+           r"what the single agent used (e.g., \texttt{single-agent-RAG}); the matched-baseline hierarchy is in "
+           r"the main text (Methods: Data collection and data items).",
+           "",
+           r"\textbf{Source.} Deposited data; file \texttt{tables/si\_primary\_comparisons.csv}.",
+           "",
            r"\scriptsize\setlength{\tabcolsep}{2.5pt}",
            r"\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.4cm}rrr>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.6cm}l@{}}",
            r"\toprule", r"Study & Evaluation group & Arm / backbone & MAS & Base & $\Delta$ & Baseline & Tie & $R$ & Best \\",
@@ -690,8 +743,14 @@ def table_prisma() -> list[str]:
     head = [r"\begin{longtable}{@{}lp{5.2cm}p{8.6cm}@{}}", r"\toprule", r"Item & Topic & Location \\",
             r"\midrule", r"\endhead"]
     out = [rf"\section*{{Supplementary Table 6. {names} checklists}}",
-           f"Location of each {names} item in the manuscript (section titles of the main text)."
-           + (" SWiM, Synthesis Without Meta-analysis reporting guideline (Campbell et al., BMJ 2020)." if swim else ""),
+           "",
+           rf"\textbf{{What this table shows.}} The location of each {names} checklist item, so that a reader can "
+           "trace every reporting item to the part of the manuscript that covers it."
+           + (r" SWiM is the Synthesis Without Meta-analysis reporting guideline (Campbell et al., BMJ 2020)."
+              if swim else ""),
+           "",
+           r"\textbf{Columns.} Item, the checklist item number; Topic, the item's subject; Location, where the "
+           "item is addressed (section titles of the main text; Supplementary Notes and Tables by number).",
            r"\subsection*{PRISMA 2020}" if swim else ""] + head
     for i, t, loc in PRISMA:
         out.append(f"{i} & {tex(t)} & {tex(loc)} \\\\")
@@ -709,6 +768,7 @@ def table_prisma() -> list[str]:
 # Their text cites Supplementary Tables by npj number, so main() does not pass them through renumber_npj().
 BENCHMARK = {"medqa": "MedQA", "medmcqa": "MedMCQA", "mmlu": "MMLU", "mmlu_pro": "MMLU-Pro", "pubmedqa": "PubMedQA",
              "medbullets": "MedBullets", "medxpertqa": "MedXpertQA"}
+import si_readable as rd  # noqa: E402  (npj layout of Note 1 and Table 2; plain-language labels)
 ITEM_SET = {"full": "whole split", "topical_subset": "topical subset", "unspecified_subsample": "subsample",
             "custom_test": "authors' test set", "nr": "NR", "": "NR"}
 BASELINE_CONFIG = {"zero-shot-direct": "zero-shot", "few-shot-direct": "few-shot",
@@ -730,6 +790,20 @@ FACTOR = {  # ablated_factor codes of the extraction schema (codebook) -> names 
 ABLATION_R_METRIC = "calls"
 # Plain-language contrast of the rounds ablation (the CSV says "more vs fewer rounds"). ST062: two rounds of
 # retrieval exploration (Tmax = 2, extraction/v2/reconciled/ST062.csv n_rounds) vs one; round-1 decision 4 (F-05).
+COMPONENT = {  # definitions printed with each block of Supplementary Table 7b
+    "adaptive routing": "each question goes to a configuration chosen by its estimated difficulty or type",
+    "answer aggregation": "how the final answer is formed (vote, judge or synthesis)",
+    "confidence weighting": "agents' stated confidence is used in the answer",
+    "context sharing": "what agents pass to one another",
+    "debate": "agents criticize and revise one another's answers",
+    "expert recruitment": "expert roles are chosen for each question",
+    "hierarchy": "a higher-level agent combines the outputs of other agents",
+    "memory": "experience is kept across questions",
+    "recruitment scoring": "the scores by which agents are selected",
+    "role division": "agents have explicit, different roles",
+    "self-refinement": "an agent revises its own output after feedback",
+    "topology": "which agents exchange messages with which",
+    "verification": "a dedicated agent or step checks the answer"}
 ROUND_CONTRAST = {"ST062": "2 vs 1 rounds of retrieval exploration"}
 
 
@@ -795,43 +869,31 @@ def table_baselines() -> list[str]:
             raise SystemExit(f"Supplementary Table 6: {n_st} studies in cells without tools or retrieval, "
                              f"\\RqBaseCellStudies = {mac.get('RqBaseCellStudies')}")
     out = [r"\section*{Supplementary Table 6. Single-agent baselines of the same model and benchmark across studies}",
-           "Each block is one cell: a benchmark (all its versions, splits and item sets) and a model. A study's "
-           "value is the median accuracy of the matched single-agent baselines that the study ran itself in "
-           "that cell (baselines quoted from other papers excluded); peer-reviewed studies and primary-tier "
-           "benchmarks only; item sets selected by difficulty (hard subsets) excluded, as they belong to item "
-           "difficulty (RQ3). The protocol estimates the range of baseline accuracy across studies, "
-           r"$\delta_{\mathrm{base}}$ (highest minus lowest study value; last line of each block), only where "
-           "at least three studies contribute. It specified cells of one evaluation group and one model, none of "
-           "which reached three studies, so cells were coarsened to benchmark and model (Supplementary Table 5); "
-           r"\RqBaseCellsTwo\ cells had two or more studies, and the \RqBaseAllCells\ with three or more are "
-           "shown. Column without tools or retrieval: the main text reports $\\delta_{\\mathrm{base}}$ over "
-           "single-agent baselines without tools or retrieval only, with an identical value that studies "
-           "of one shared-baseline group report counted once (Supplementary Table 5); these baselines still differ "
-           "in prompting, number of options and item set. Values: yes, the value enters the "
-           r"$\delta_{\mathrm{base}}$ without tools or retrieval of its cell; shared value, identical to the value "
-           "of another study of the same shared-baseline group and counted once with it; no, a baseline with tools "
-           "or retrieval, or a value whose cell keeps fewer than three studies without tools or retrieval. "
-           r"$\delta_{\mathrm{base}}$ without tools or retrieval could be estimated in \RqBaseCells\ cells (\RqBaseCellStudies\ studies; "
-           r"\RqBaseRangeMin\ to \RqBaseRangeMax\ pp); with all baseline types kept, the \RqBaseAllCells\ cells "
-           r"range from \RqBaseAllRangeMin\ to \RqBaseAllRangeMax\ pp. "
-           "Study, identifier as in Supplementary Table 1, with the reference number of the main text where it "
-           "is cited there. Acc, baseline accuracy (\\%); Items, number of items evaluated; Options, answer "
-           "options per item; NR, not reported. Item set: whole split, every item of the split; topical subset, "
-           "items on selected clinical topics; subsample, a subsample whose construction is not stated. "
-           "Baseline: zero-shot and few-shot, a direct answer without chain of thought; CoT self-consistency, "
-           "chain-of-thought answers sampled several times and the majority answer taken; with tools and with "
-           "retrieval, a single agent that could call tools or retrieve documents. Within a cell, studies differ "
-           "in item set (whole splits, subsamples and topical subsets are all kept), number of options and "
-           "baseline configuration, as the columns show. Deposited data; file "
-           r"\texttt{tables/si\_rq\_baselines.csv}.",
-           r"\begin{center}\small\setlength{\tabcolsep}{4pt}",
-           r"\begin{longtable}{@{}llp{1.5cm}rrrlll@{}}", r"\toprule",
-           r"Benchmark & Model & Study & Acc & Items & Options & Item set & Baseline & \shortstack[l]{Without tools\\or retrieval} \\", r"\midrule", r"\endhead"]
+           r"\emergencystretch=3em How accurate the same model was, on the same benchmark, as the single-agent baseline "
+           r"of different studies (RQ1). Accuracy is the median of the matched baselines that a study ran itself; "
+           r"values quoted from other papers and question sets selected for difficulty are excluded. Items, number of "
+           r"questions; Options, answer options per question; NR, not reported; CoT, chain of thought.",
+           "",
+           r"The spread, $\delta_{\mathrm{base}}$, is the highest minus the lowest value, and is given only where at "
+           r"least three studies contribute. No single version and split of a benchmark reached three studies, so "
+           r"versions and splits were combined (Supplementary Table 5): \RqBaseCellsTwo\ model--benchmark pairs had two "
+           r"or more studies, and the \RqBaseAllCells\ with three or more are shown. The last column marks the values "
+           r"that enter the main-text estimate, which leaves out baselines with tools or retrieval: "
+           r"\RqBaseCells\ pairs, \RqBaseCellStudies\ studies, \RqBaseRangeMin\ to \RqBaseRangeMax\ pp "
+           r"(\RqBaseAllRangeMin\ to \RqBaseAllRangeMax\ pp with all baselines). Shared value, identical to the value of "
+           r"another study that used the same baseline, and counted once; no, a baseline with tools or retrieval, or a "
+           r"pair left with fewer than three studies.",
+           "",
+           r"\textbf{Source.} Deposited data; file \texttt{tables/si\_rq\_baselines.csv}.",
+           "",
+           r"\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}",
+           r"\begin{longtable}{@{}lllrrrlll@{}}", r"\toprule",
+           r"Benchmark & Model & Study & Acc & Items & Options & Item set & Baseline & \shortstack[l]{In main\\estimate} \\", r"\midrule", r"\endhead"]
     for i, (key, rs) in enumerate(sorted(cells.items())):
         if i:
             out.append(r"\midrule")
         for j, r in enumerate(sorted(rs, key=lambda x: float(x["baseline_acc"]))):
-            head = (tex(BENCHMARK.get(key[0], key[0])), tex(key[1])) if j == 0 else ("", "")
+            head = (tex(BENCHMARK.get(key[0], key[0])), rd.model(key[1])) if j == 0 else ("", "")
             na = lambda x: tex(x) if x and x != "NR" else "NR"  # noqa: E731
             out.append(" & ".join([*head, study_ref(r["study"], refs), fmt(r["baseline_acc"]), na(r["n_items"]),
                                    na(r["n_options"]), tex(ITEM_SET.get(r["item_set"], r["item_set"])),
@@ -853,10 +915,10 @@ def table_ablations() -> list[str]:
         raise SystemExit(f"Supplementary Table 7: no name for ablated component(s) {unknown}; add them to FACTOR")
 
     def cost(r: dict) -> str:
-        return f"{fmt(r['R'], 2)} {tex(r.get('cost_metric') or ABLATION_R_METRIC)}" if r.get("R") else ""
+        return f"{fmt(r['R'], 2)} {rd.UNIT[r.get('cost_metric') or ABLATION_R_METRIC]}" if r.get("R") else ""
 
     def group(r: dict) -> str:
-        return tex(r["benchmark"].replace("|", " | "))
+        return tex(rd.item_set(r["benchmark"]))
 
     a = [r for r in rows if r["rq"] == "RQ2"]
     b = sorted((r for r in rows if r["rq"] == "RQ4"), key=lambda r: FACTOR[r["factor"]])  # stable: study order kept
@@ -882,65 +944,51 @@ def table_ablations() -> list[str]:
         return re.sub(r"^(\d+) vs (\d+) agents$", r"\1 agents vs \2", r["contrast"])
 
     out = [r"\begin{landscape}",
-           r"\section*{Supplementary Table 7. Within-study ablations of the number of agents, rounds and "
-           r"collaboration components}",
-           "Each row compares a multi-agent system with a version of the same system, in the same study and on "
-           "the same items and model, that differs in one respect: the number of agents, the number of rounds, "
-           "or one collaboration component. Rows meet the admission criteria of the primary "
-           "analysis (peer-reviewed study, primary-tier benchmark, comparison matched on model and items, no "
-           "attribution flag; Methods), with its equal-retrieval condition applied, except that they need not "
-           "carry the matched baseline. $\\Delta$, difference in accuracy (pp). "
-           r"\textbf{a}, number of agents (\RqAgentRows\ rows, \RqAgentStudies\ studies) and of rounds "
-           rf"({num('RqRoundRows', 'row', 'rows')}, {num('RqRoundStudies', 'study', 'studies')}: rounds "
-           "of retrieval exploration; RQ2): $\\Delta$ is the version with more agents or rounds minus the version "
-           "with fewer, whichever of the two the study reported as its system. "
-           r"\textbf{b}, collaboration components (\RqMechRows\ rows, \RqMechStudies\ studies, \RqMechFactors\ "
-           r"components; RQ4): $\Delta$ is the reported system minus the same system with the component removed "
-           "or changed (the ablated version), so a positive value favors the reported system. Components: "
-           "adaptive routing, each question sent to one of several configurations according to its estimated "
-           "difficulty, complexity or type (one of the six factors that the codebook designated; Supplementary "
-           "Table 5); answer aggregation, how the final "
-           "answer is formed (vote, judge or synthesis); confidence weighting, agents' stated confidence used in "
-           "the answer; context sharing, what agents pass to one another; debate, agents criticize and revise "
-           "one another's answers; expert recruitment, expert roles chosen for each question; hierarchy, a "
-           "higher-level agent that combines the outputs of other agents; memory, experience kept across "
-           "questions; recruitment scoring, the scoring by which agents are selected to take part; role "
-           "division, explicit division of roles; self-refinement, an agent revises its own output after "
-           "feedback; topology, which agents exchange messages with which; verification, a dedicated verifying "
-           "or critiquing agent or step. "
-           + r"$R$, ratio of the inference cost per question of the reported system to that of its ablated "
-           r"version. Panel b: derived by us from the architecture that the study describes "
-           r"(\RqMechRDerived\ rows of \RqMechWithRStudies\ studies); no study reported the cost of a "
-           r"mechanism ablation (reported ratios: \RqMechRReported); blank, no ratio could be derived. "
-           r"Panel a: \RqAgentWithR\ of the \RqAgentRows\ agent-number rows carry a reported monetary cost "
-           r"ratio from one study; in every such row the multi-agent system was the more expensive arm. "
-           + "Study, identifier as in Supplementary Table 1, with the reference number of the main text where it "
-           "is cited there. Evaluation group as in Supplementary Table 2 (benchmark | version | split | "
-           "sampling). Model, the backbone identifier as extracted; identifiers joined by + or \\_\\_ give the "
-           "model of each role (for example classification and debate models, or agent and evaluator models), "
-           "and identifiers such as \\texttt{combo\\_125} or \\texttt{pool6\\_7to8b\\_hetero} name systems built "
-           "from several models. Rows of one study are not independent. Deposited data; file "
-           r"\texttt{tables/si\_rq\_ablations.csv}.",
-           r"\scriptsize\setlength{\tabcolsep}{3pt}",
+           r"\section*{Supplementary Table 7. Effect of changing one part of a multi-agent system}",
+           r"\emergencystretch=3em Each row compares two versions of one multi-agent system that differ in a single "
+           "respect, tested in the same study on the same questions and model. Rows meet the admission criteria of the "
+           "primary analysis with two exceptions: they need not include the matched single-agent baseline, and the "
+           "ST129 rows use PubMedQA, a secondary benchmark (Methods). Rows of one study are not independent. Properties "
+           "of a question set that the study did not report are left out. Gain, difference in accuracy (pp); cost "
+           "ratio, cost per question of the first version divided by that of the second; blank, not available. "
+           + rd.POOL_NOTE,
+           "",
+           r"\small\setlength{\tabcolsep}{4pt}",
            r"\subsection*{a. Number of agents and rounds (RQ2)}",
-           r"\begin{longtable}{@{}lp{2.6cm}p{6.6cm}p{5.4cm}r" + ("l" if a_cost else "") + "@{}}", r"\toprule",
-           r"Study & Contrast & Evaluation group & Model & $\Delta$" + (r" & $R$" if a_cost else "") + r" \\",
+           r"Gain is the version with more agents or rounds minus the version with fewer (\RqAgentRows\ agent-number rows "
+           rf"from \RqAgentStudies\ studies; {num('RqRoundRows', 'row', 'rows')} on rounds of retrieval from "
+           rf"{num('RqRoundStudies', 'study', 'studies')}). Cost ratios are monetary costs reported by ST129.",
+           r"\begin{longtable}{@{}lp{5.4cm}p{6.2cm}p{5.2cm}r" + ("r" if a_cost else "") + "@{}}", r"\toprule",
+           r"Study & Comparison & Questions & Model & Gain (pp)" + (r" & Cost ratio" if a_cost else "") + r" \\",
            r"\midrule", r"\endhead"]
+    prev = None
     for r in a:
-        out.append(" & ".join([study_ref(r["study"], refs), tex(contrast(r)), group(r), tex(r["model"]),
-                               signed(r["delta_pp"])] + ([cost(r)] if a_cost else [])) + r" \\")
+        if prev is not None and r["study"] != prev:
+            out.append(r"\addlinespace")
+        out.append(" & ".join([study_ref(r["study"], refs) if r["study"] != prev else "", tex(contrast(r)), group(r),
+                               rd.model(r["model"]), signed(r["delta_pp"])] + ([cost(r)] if a_cost else [])) + r" \\")
+        prev = r["study"]
     out += [r"\bottomrule", r"\end{longtable}",
             r"\subsection*{b. Collaboration components (RQ4)}",
-            r"\begin{longtable}{@{}p{2.6cm}lp{6.6cm}p{5.4cm}rl@{}}", r"\toprule",
-            r"Component & Study & Evaluation group & Model & $\Delta$ & $R$ (derived) \\", r"\midrule", r"\endhead"]
-    prev = None
+            r"Gain is the reported system minus the same system with the component removed or changed, so a positive "
+            r"value favors the reported system (\RqMechRows\ rows, \RqMechStudies\ studies, \RqMechFactors\ components). "
+            r"No study reported the cost of such a change; the \RqMechRDerived\ cost ratios, from \RqMechWithRStudies\ "
+            r"studies, are ours, counted from the described design.",
+            r"\begin{longtable}{@{}lp{7.4cm}p{8.2cm}rr@{}}", r"\toprule",
+            r"Study & Questions & Model & Gain (pp) & Cost ratio \\", r"\midrule", r"\endhead"]
+    missing = {FACTOR[r["factor"]] for r in b} ^ set(COMPONENT)
+    if missing:
+        raise SystemExit(f"Supplementary Table 7: definitions and components differ: {sorted(missing)}")
+    prev = prev_study = None
     for r in b:
         name = FACTOR[r["factor"]]
-        if prev is not None and name != prev:
-            out.append(r"\addlinespace")
-        out.append(" & ".join([tex(name) if name != prev else "", study_ref(r["study"], refs), group(r),
-                               tex(r["model"]), signed(r["delta_pp"]), cost(r)]) + r" \\")
-        prev = name
+        if name != prev:
+            out.append((r"\addlinespace " if prev else "") + rf"\multicolumn{{5}}{{@{{}}l}}{{\textbf{{{name[0].upper() + name[1:]}}}: "
+                       rf"{COMPONENT[name]}}} \\*")
+            prev_study = None
+        out.append(" & ".join([study_ref(r["study"], refs) if r["study"] != prev_study else "", group(r),
+                               rd.model(r["model"]), signed(r["delta_pp"]), cost(r)]) + r" \\")
+        prev, prev_study = name, r["study"]
     out += [r"\bottomrule", r"\end{longtable}", r"\normalsize", r"\end{landscape}", ""]
     return out
 
@@ -957,32 +1005,101 @@ def renumber_npj(text: str) -> str:
     return re.sub(r"(Supplementary[ ~]+Tables?[ ~]*)((?:\d(?:--|, | and | or )?)+)", one, text).replace("\0", "")
 
 
+def data_files() -> list[str]:
+    """Repository file behind each part, listed once instead of under every table."""
+    files = [("Note 1", "search/strategies/; search/supplement/"), ("Table 1", "screening/S3/study_groups.csv; "
+             "analysis/outputs/exclusion_decomposition.csv"), ("Table 2", "tables/si_primary_comparisons.csv"),
+             ("Table 3", "tables/si_subgroups.tex"), ("Table 4", "protocol/rob_final_batch01.csv to batch03.csv"),
+             ("Table 5", "protocol/amendments.csv; si_amendments_en.csv"), ("Table 6", "tables/si_rq_baselines.csv"),
+             ("Table 7", "tables/si_rq_ablations.csv")]
+    return [r"\textbf{Data files.} Every table is generated from these files of the repository (Data availability).", "",
+            r"\begin{center}\small\begin{tabular}{@{}ll@{}}", r"\toprule", r"Part & File \\", r"\midrule",
+            *[f"{a} & {tex(b)} \\\\" for a, b in files], r"\bottomrule", r"\end{tabular}\end{center}", ""]
+
+
 def main() -> None:
+    import os
     primary = [r["study"] for r in read("paper/npj-Digital-Medicine/figures/per_study_data.csv")]
     title = re.search(r"\\newcommand\{\\paperTitle\}\{(.+)\}", (HERE / "parts" / "01_title_abstract.tex")
                       .read_text(encoding="utf-8")).group(1)
+    # CJK font for the Chinese search strategies (CNKI): the macOS default, overridable per machine
+    # (e.g., NPJ_CJK_FONT=SimSun on Windows) without editing this file.
+    cjk = os.environ.get("NPJ_CJK_FONT", "Songti SC")
     doc = [r"% GENERATED by build_supplementary.py -- do not edit by hand. Compile with XeLaTeX.",
            r"\documentclass[10pt]{article}",
            r"\usepackage[a4paper,margin=2.2cm]{geometry}",
            r"\usepackage{booktabs,longtable,array,xspace,amsmath,fvextra,xcolor,pdflscape}",
-           r"\usepackage{xeCJK}\setCJKmainfont{Songti SC}\setCJKmonofont{Songti SC}",
+           rf"\usepackage{{xeCJK}}\setCJKmainfont[AutoFakeBold=2.5]{{{cjk}}}\setCJKmonofont{{{cjk}}}",
            r"\xspaceaddexceptions{\% \ensuremath \_ \$ \{ \} \/}",
+           r"\usepackage[hidelinks]{hyperref}",  # PDF bookmarks from the headings (navigation)
+           r"\setlength{\extrarowheight}{2pt}",  # breathing room between table rows
            r"\input{numbers}", r"\input{numbers_extra}", r"\input{numbers_derived}", r"\input{numbers_rq}",
            r"\begin{document}",
            rf"\begin{{center}}{{\Large Supplementary Information}}\\[4pt]{title}\end{{center}}",
-           r"\noindent\textbf{Draft.} Interim results (data lock \DataLockDate); numbers are regenerated from the "
-           r"analysis outputs by \texttt{emit\_manuscript\_numbers.py}, \texttt{emit\_derived\_numbers.py} and "
-           r"\texttt{emit\_rq\_numbers.py}, as in the main text. File names and decision identifiers refer to the deposited "
-           r"repository (Data availability).",
-           ""]
+           r"\noindent\textbf{Draft.} Interim results (data lock \DataLockDate).",
+           "",
+           r"\section*{About this Supplementary Information}",
+           r"This document collects the two Supplementary Notes and the eight Supplementary Tables of the article. They are "
+           r"numbered in the order the main text first cites them; every value printed here is generated from the "
+           r"deposited analysis data, and every study identifier keeps the meaning it has in Supplementary Table 1 "
+           r"throughout this document.",
+           "",
+           r"\textbf{Structure.} Note 1 gives the search strategy: databases, terms, and how each database received them. Note 2 gives the results behind the one-paragraph answers of the main text, including the sensitivity analyses. Supplementary Tables 1 to 5 describe the "
+           r"review's data and process: the included studies and their status (Table 1), every primary comparison row "
+           r"(Table 2), the descriptive subgroups (Table 3), the risk-of-bias judgments by domain (Table 4), and the "
+           r"amendments, deviations, and the correspondence of the analyses to the research questions (Table 5). "
+           r"Supplementary Tables 6 and 7 carry the evidence behind the research questions: the single-agent baselines "
+           r"of the same model and benchmark across studies (Table 6, RQ1) and the within-study ablations of agent "
+           r"number, rounds, and collaboration components (Table 7, RQ2 and RQ4). Table 8 maps the PRISMA 2020, "
+           r"PRISMA-S, and SWiM checklist items to their location in the manuscript.",
+           "",
+           r"\textbf{Conventions.} pp, percentage points; $\Delta$, difference in accuracy (pp) unless stated; $R$, "
+           r"ratio of the inference cost per question of the multi-agent system to that of its baseline, in the unit "
+           r"given with the value (calls, tokens, or US\$), never pooled across units; NR, not reported; S1--S9, the "
+           r"sensitivity analyses (table in Note 2); RQ1--RQ4, the research questions of the main "
+           r"text Introduction.",
+           "",
+           r"\textbf{Contents.}",
+           "",
+           r"\begin{description}",
+           r"\item[Note 1] Search strategies: databases, search terms, rules for each database, and the citation search.",
+           r"\item[Note 2] Additional results for the four research questions, with the sensitivity analyses.",
+           r"\item[Table 1] Included main-search studies and their status in the primary analysis.",
+           r"\item[Table 2] All comparisons in the primary analysis.",
+           r"\item[Table 3] Descriptive subgroups of the primary comparisons (model scale, agent number, "
+           r"collaboration mechanisms, item difficulty).",
+           r"\item[Table 4] Risk of bias of the primary studies by domain.",
+           r"\item[Table 5] Amendments and deviations, and the analyses mapped to the research questions.",
+           r"\item[Table 6] Single-agent baselines of the same model and benchmark across studies (RQ1).",
+           r"\item[Table 7] Effect of changing one part of a multi-agent system: number of agents and rounds (RQ2) and "
+           r"collaboration components (RQ4).",
+           r"\item[Table 8] PRISMA 2020, PRISMA-S, and SWiM checklists.",
+           r"\item[Data 1] Search queries exactly as run (separate text file).",
+           r"\end{description}",
+           ""] + data_files()
     # Supplementary Tables are numbered in the order the main text first cites them (Nature style). The
     # builders keep their historical numbers (the TAI wrapper relies on them); NPJ_NUMBER maps them here.
-    for part in (note_strategies() + note_citation_search(), table_included(), table_comparisons(),
-                 table_subgroups(), table_rob(primary), table_amendments()):
-        doc += [renumber_npj(x) for x in part] + [r"\clearpage"]
+    macros = set()
+    for f in ("numbers", "numbers_extra", "numbers_derived", "numbers_rq"):
+        macros |= set(re.findall(r"\\newcommand\{\\(\w+)\}", (HERE / f"{f}.tex").read_text(encoding="utf-8")))
+    doc += rd.note_search(STRATEGIES, macros) + rd.note_citations(r"\SrcCitations") + [r"\clearpage"]
+    doc += [r"\input{parts/08_si_note2}", r"\clearpage"]
+    # rd.table_comparisons() already carries its npj number; the others go through renumber_npj().
+    comparisons = rd.table_comparisons(read("paper/npj-Digital-Medicine/tables/si_primary_comparisons.csv"), fmt, signed)
+    included = table_included()
+    at = next(i for i, x in enumerate(included) if x.startswith(r"\begin{longtable}"))
+    included[at:at] = [r"\textbf{Not listed.} \DvUngroupedReports\ further included reports have not yet been assigned to a "
+                       r"study.", ""]
+    for part, renumber in ((included, True), (comparisons, False), (table_subgroups(), True),
+                           (table_rob(primary), True), (table_amendments(), True)):
+        doc += [renumber_npj(x) if renumber else x for x in part] + [r"\clearpage"]
     for part in (table_baselines(), table_ablations()):  # npj numbers already (no renumbering)
         doc += part + [r"\clearpage"]
     doc += [renumber_npj(x) for x in table_prisma()] + [r"\clearpage"]  # checklists last (npj 8)
+    # npj typography: left-aligned table text (no stretched gaps) and identifiers in the text font
+    doc = [re.sub(r"(?<!arraybackslash\})p\{", r">{\\raggedright\\arraybackslash}p{", x) if x.startswith(r"\begin{longtable}")
+           else re.sub(r"\(\\texttt\{([^{}]*)\}\)", r"(\1)", x) for x in doc]
+    doc = [x for x in doc if not x.startswith(r"\textbf{Source.}")]  # files are listed once, in data_files()
     first = doc.index(r"\clearpage")  # US spelling except in Note 1 (strategies are quoted as run)
     doc = doc[:first] + american(doc[first:])
     doc.append(r"\end{document}")

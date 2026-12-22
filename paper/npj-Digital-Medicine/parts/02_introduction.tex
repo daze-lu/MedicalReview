@@ -1,233 +1,73 @@
-%% parts/02_introduction.tex — Introduction (npj Article: no subheadings). PRISMA 2020 items 3-4.
-%% Ported 2026-12-16 (brief v3) from paper/ieee-tai/sections/01_introduction.tex and
-%% 02_background.tex after their three review rounds; the previous npj text is in
-%% archive/draft_2026-12-16_20p/. Statements about cited works keep the TAI wording, which was checked
-%% against full texts or abstract pages (TAI rounds 1-2; arXiv abstract pages read 2026-12-16): Brown,
-%% voting without a verifier plateaus; Snell, compute-matched and dependent on question difficulty;
-%% Choi, vote over the agents' initial answers; Huang, equal number of responses; st063 "best single
-%% LLM"; st129 medical benchmarks, budget not held equal; zhu2026landscape, 30 comparisons from eight
-%% studies of medical question answering in general.
-%% v3 round 1 (C-1), statements checked in reviews/v3/round1_plan.md §6: bedi2025testing (medical
-%% knowledge such as licensing-examination questions the most common task, accuracy evaluated in
-%% nearly all, few used real patient data), hager2024clinical (MIMIC-IV cases: worse than physicians,
-%% guidelines not followed), nori2026sequential (an orchestrated system simulating a panel of
-%% physicians, evaluated on diagnostic accuracy and test cost; not called "multi-agent" there, and no
-%% numbers quoted), wunderlich2605 (1.3 and 2.7 points at equal compute, MMLU-Pro and BBH; advantage
-%% persisting on harder tasks; finding C1), zhu2026landscape (cost summarized for two studies; pooled
-%% result "collaboration improves accuracy"; finding F3). The multi-agent definition cites the two
-%% surveys only (C5). The eight mechanisms are those analyzed as subgroups (Supplementary Table 3).
-%% ROUND v4 (2026-12-17, WRITING_BRIEF_v4.md §0): restructured around four research questions of
-%% increasing depth and equal standing. Paragraph jobs: (1) examination accuracy and its surrogate
-%% status; (2) what multi-agent systems are, the prior review's conclusion, why cost matters to digital
-%% medicine, and the framing (test how much of the reported advantage survives a fair comparison, what
-%% it costs, where it holds, what produces it); (3) comparator and baseline variation -> RQ1;
-%% (4) extra inference, number of agents, self-consistency -> RQ2; (5) item difficulty -> RQ3;
-%% (6) mechanisms -> RQ4; (7) design, RQ1-RQ4 (brief §0 wording, lightly adapted), contribution.
-%% Moved, wording unchanged: the eight mechanisms (from paragraph 2 to 6); Choi (to 6); st063/st065 (to 3);
-%% st129 (to 4); Snell's difficulty clause and Wunderlich's "persisting on harder tasks" (to 5, each now
-%% attributed separately; previously the sentence cited Brown and Snell jointly for both clauses, but
-%% the header assigns the plateau to Brown and difficulty to Snell). Prior review's limitations split by
-%% question (comparator as reported -> 3; cost for two studies -> 4; certainty not rated -> 7).
-%% Not added: a citation for "the field believes multi-agent systems are more accurate". The arXiv
-%% abstract pages of guo2024survey (2402.01680) and tran2025survey (2501.06322), read 2026-12-17, describe
-%% progress and collaboration but make no claim that multi-agent systems are more accurate than single
-%% models, so they are not cited for it; the belief is supported only by the prior review's conclusion.
-%% New reasoning, no citation needed: baselines run by each study differ in prompts and item subsets
-%% (motivates RQ1 baseline variation); averages hide where extra cost pays (RQ3); systems of different
-%% models can gain by pooling answers as an ensemble does (RQ4; same reasoning as Results, RQ1).
-%% Removed: "Moderators, such as the number of agents and item difficulty, are examined where the evidence
-%% allows" (replaced by RQ2 and RQ3); the katz2024gpt sentence on passing board examinations (motivates no
-%% question; katz2024gpt is now uncited); the zhu2026landscape parenthesis on its use of "MedQA" (the kept
-%% words "medical question answering in general" carry the point); the full list of eight mechanisms
-%% (Methods, eligibility and extraction, lists them; the Introduction names four examples); "Neither
-%% choice is neutral" (the next sentence says it). Kept unchanged: the kapoor2024agents wording.
-%% Contribution sentence: what the review adds beyond zhu2026landscape (comparator test, baseline variation,
-%% within-study evidence map, certainty rating, evaluation standard); "certainty not rated" by the prior
-%% review is the checked v3 statement. No results are stated here, so no macros are used.
-%% ROUND v4 round 1 (2026-12-17, reviews/v4/round1_decisions.md). Statements checked:
-%% - Du et al. (C-06): du2024debate (refs.bib, ICML 2024, PMLR 235) proposed debate on general reasoning and
-%%   factuality tasks (abstract in screening/records.json: "mathematical and strategic reasoning", factual
-%%   validity), not on medical examinations. It is now cited for introducing debate, and the medical use is
-%%   cited to two included studies that apply debate to medical examinations: st008 (Cell Rep Med 2026,
-%%   "debate intelligence framework ... medical reasoning") and st129 (Smit et al., ICML 2024, debate
-%%   strategies evaluated on medical benchmarks, already cited in paragraph 5).
-%% - Choi et al. (C-02): choi2025debatevote (refs.bib, NeurIPS 2025, arXiv 2508.17536). Abstract in
-%%   screening/records.json: seven NLP benchmarks; "Majority Voting alone accounts for most of the
-%%   performance gains typically attributed to MAD". No full text in the repository; the arXiv HTML (v2,
-%%   read 2026-12-17) lists MMLU Professional Medicine among the benchmarks (Section 3.1, Table 1) and
-%%   defines the Majority Voting baseline as a vote over the N = 5 agents' initial answers (T = 0), so debate
-%%   used more calls than the vote. Hence not "outside medicine" and no claim that calls were controlled:
-%%   "In general reasoning benchmarks, one of them a medical MMLU subset, majority voting over the agents'
-%%   first answers accounted for most of the gains attributed to debate".
-%% - Wunderlich et al. (C-07, Introduction occurrences): local full text extraction/text/arXiv_2605.01566.txt.
-%%   The +1.3 and +2.7 points over self-consistency at comparable compute are MMLU-Pro values (Sec. 4.1;
-%%   BBH only for robustness, Appendix D), so "on MMLU-Pro" only. The difficulty analysis (Sec. 4.2,
-%%   Table 1) compares additional test-time compute with CoT by difficulty bin (largest absolute gain on hard
-%%   tasks, +9.0 points), not multi-agent systems with self-consistency; now "gains from additional
-%%   test-time compute were largest on hard items".
-%% - Huang et al.: equal number of responses on general reasoning benchmarks (GSM8K; bib comment), so "On
-%%   general reasoning benchmarks" covers Huang and Wunderlich (MMLU-Pro) together.
-%% Other changes: (C-04) the checklists are mentioned at the first PRISMA mention without a table number;
-%% the supplement was renumbered (lead author, 2026-12-17) so the checklists are Supplementary Table 8 and
-%% the RQ tables 6 and 7, giving first citations in numerical order. (M-04) RQ2 says "at
-%% the same inference budget" (the near-budget window is in any unit). (E-02) paragraph 4 now follows the
-%% RQ2 order: cost, number of agents, self-consistency. (E-13) "with how many agents" instead of "scale",
-%% which elsewhere means model size. (E-14) the Nori sentence joined to the developer sentence, and the
-%% paragraph split after the prior review's conclusion (what these systems are; cost and the framing).
-%% (E-24) RQ3 "hard and other items", as in the abstract, Results and Discussion. (E-15) contribution
-%% sentence: the prior review did not rate certainty (checked v3 statement), and the standard "would let"
-%% readers separate a benefit of collaboration from a weak comparator or more computation (the review does
-%% not claim the published evidence already allows this).
-
-%% ROUND v4 round 2 (2026-12-18, reviews/v4/round2_decisions.md item 4; A-04, A-05, A-06, A-07, A-08, K-08,
-%% C-20, C-26, C-27). Statements checked:
-%% - Snell et al. (A-05): arXiv 2408.03314 HTML v1, read 2026-12-18 (Sec. 1: "with the most challenging
-%%   questions, we observe very little benefits from scaling up test-time compute"; on "easy and
-%%   intermediate questions" test-time compute often preferable to more pretraining; Sec. 3.2 difficulty =
-%%   base model's pass@1 quintiles on MATH). Now "On mathematics problems, additional test-time computation
-%%   helped on easy and intermediate questions but very little on the hardest". "Helped most on
-%%   intermediate" (decision 4) is supported only for beam search (Fig. 3), so not written. Chen et al. 2024
-%%   (A-05) is not in refs.bib and is not cited.
-%% - Wunderlich et al.: local text extraction/text/arXiv_2605.01566.txt Sec. 4.2, Table 1: MMLU-Pro, bins by
-%%   the CoT solve rate, gains +2.2/+8.5/+9.0 (easy/medium/hard); kept "largest on hard items", now "on
-%%   MMLU-Pro". The paragraph says the direction differs ("not in one direction"); "mainly" removed.
-%% - Huang et al. (A-06): bib comment, Sec. 4, GSM8K only -> "On a mathematics benchmark (GSM8K)".
-%% - Wang et al. 2024 (A-07): local text extraction/text/arXiv_2402.18272.txt, abstract: multi-agent
-%%   discussion "performs better than a single agent only when there is no demonstration in the prompt";
-%%   written "only when the prompt contained no worked examples".
-%% - st065 (A-04): local text extraction/text/arXiv_2503.07459.txt, summary: internalized reasoning models
-%%   and externalized agent frameworks "each independently improve performance, and ... their benefits
-%%   compound". Cited for the reasoning-token sentence in paragraph 4 (RQ2 framing: extra inference includes
-%%   a reasoning model's own reasoning tokens; equal calls need not be equal compute).
-%% - Choi et al. (C-27): "seven NLP benchmarks" (round-1 check above) -> "On seven benchmarks".
-%% - A-08: contribution set against the benchmarking studies st063 and st065 (both compare several systems
-%%   under common conditions; checked wording of paragraph 3).
-%% Other: K-08/C-26 developer sentence split and softened ("may have little beyond benchmark evidence to
-%% justify its extra cost"); C-20 "a system built from different models"; decision 2 title wording "a
-%% minimum standard for benchmark comparisons". Checklists stay unnumbered (decision 4; C-01 not applied
-%% here, citation order). No numbers, so no macros and no new guarded comparisons.
-
-%% ROUND v4 round 3 (2026-12-18, reviews/v4/round3_decisions.md "any Introduction should-fix"; E-06).
-%% The sentence restating the four-question triad ("Its four research questions go from whether and how
-%% much ...") replaced by "It asked four questions" (the triad stays in the "open question" sentence and in
-%% the RQs). The closing benchmarking-studies sentence, which repeated the comparator clause, folded into the
-%% contribution sentence ("whereas benchmarking studies test selected frameworks under common conditions",
-%% st063/st065, wording checked in round 2, A-08). The audience list ("developers, reviewers, purchasers,
-%% and regulators") dropped for "readers", since the Discussion names audiences differently. RQ wording
-%% unchanged (matches Methods 4.1; E-checked). No numbers, so no macros.
-
-%% ROUND v4.4 (2026-12-20, revision instruction after the 144-study evidence inventory
-%% analysis/difficulty_feasibility/rq_evidence_review/rq_evidence_landscape.md): the four research questions
-%% were re-expressed to name what each analysis answers, in the same order and without adding or dropping a
-%% question: RQ1 size of the gains and their sensitivity to comparator choice and evaluation conditions
-%% (the matched baseline, S6 and the baseline-variation paragraph of this Introduction and Results carry
-%% comparator and conditions); RQ2 agent number and discussion rounds with accuracy and inference cost,
-%% and the comparison with self-consistency under comparable inference budgets (paragraph 4 now also names
-%% discussion rounds; Results RQ2 covers rounds via the retrieval-exploration ablation); RQ3 variation of
-%% the gain with item difficulty and the support of the available evidence (paragraph 5 and Results RQ3;
-%% the evidence-support clause is answered by the data-availability findings and the exploratory
-%% re-analysis in Methods RQ3); RQ4 mechanisms supported by within-study ablations and the separation of
-%% their accuracy contributions from inference cost (paragraph 6 and Results RQ4). The hypotheses H1-H4
-%% are unchanged and mapped to the questions in Methods (H1, H4 to RQ2; H2 to RQ1; H3 to RQ3); the
-%% mapping and the analysis-to-question correspondence are recorded in Supplementary Table 5 (amendment
-%% A-013, decision D-044). No results are stated here, so no macros are used.
-
+% Introduction: six paragraphs (background; gaps of RQ1, RQ2, RQ3, RQ4; questions and structure).
 \section{Introduction}\label{sec:introduction}
 
-Multiple-choice questions from medical licensing and entrance examinations, such as MedQA, MedMCQA, and
-the medical subsets of MMLU, are widely used benchmarks of large language models (LLMs)
-\citep{jin2021medqa,pal2022medmcqa,hendrycks2021mmlu}. In evaluations of LLMs in health care,
-medical-knowledge questions such as licensing-examination items were the most common task, nearly all
-studies measured accuracy, and few used real patient data \citep{bedi2025testing}. Examination accuracy
-is only a surrogate for clinical benefit: an examination question supplies the facts and the options,
-whereas clinical work requires gathering information and acting under uncertainty, and on real patient
-cases LLMs diagnosed less accurately than physicians and did not follow clinical guidelines
-\citep{hager2024clinical}. Because examination accuracy is nonetheless the evidence most often offered
-for a new system, how its gains are measured matters.
+Large language models (LLMs) are most often evaluated in medicine by their accuracy on knowledge
+questions \citep{bedi2025testing}, in particular the multiple-choice questions of licensing and entrance
+examinations collected in MedQA, MedMCQA, and the medical subsets of MMLU
+\citep{jin2021medqa,pal2022medmcqa,hendrycks2021mmlu}. Many recent proposals for raising this accuracy
+are multi-agent systems, in which several LLM agents, each with its own role or context, plan, critique,
+revise, or adjudicate one another's answers \citep{guo2024survey,tran2025survey}. Medical examples
+include debate \citep{st008,st129}, simulated panels of experts \citep{st041}, mutual review of
+reasoning \citep{st005}, and coordinators that recruit specialists \citep{st057,st056}, and orchestrated
+designs are now being built for diagnosis itself \citep{nori2026sequential}. Two facts make it important
+to know which designs are effective. A multi-agent answer usually takes several model calls, each paid
+for in computation, time, or money. Examination accuracy is also only a surrogate for clinical benefit,
+because an examination question supplies the facts and the options; on real patient cases, LLMs diagnosed
+less accurately than physicians and did not follow clinical guidelines \citep{hager2024clinical}. A
+developer who adds agents to a medical tool therefore needs to know how much of a reported gain is real,
+what it costs, for which questions it holds, and what produces it.
 
-Many recent proposals are multi-agent systems, in which several LLM agents, each with its own role or
-context, plan, critique, revise, or adjudicate one another's answers
-\citep{guo2024survey,tran2025survey}. Debate, introduced for general reasoning tasks
-\citep{du2024debate}, has been applied to medical examinations \citep{st008,st129}, as have simulated
-panels of clinical experts \citep{st041}, mutual review of reasoning \citep{st005}, and coordinators that
-recruit specialists \citep{st057,st056}. One systematic review with
-meta-analysis, available as a preprint, pooled 30 comparisons from eight studies of medical question
-answering in general and concluded that multi-agent collaboration improves accuracy on such tasks
-\citep{zhu2026landscape}.
+The first gap concerns the comparison itself. The single-agent baseline is chosen by the authors of the
+multi-agent system, often as one zero-shot prompt (a prompt without worked examples), while the proposed
+system receives its own tuned prompts. The two arms can also differ in model size and in input and output
+format, so the measured difference contains more than collaboration. In general reasoning tasks, a single
+agent with a strong prompt nearly matched the best multi-agent discussion \citep{wang2024rethinking}, and
+two medical benchmarking studies disagree on whether multi-agent frameworks improve on strong single
+models \citep{st063,st065}. The one previous systematic review with meta-analysis, a preprint, pooled 30
+comparisons from eight studies of medical question answering and concluded that multi-agent collaboration
+improves accuracy, but it took each study's comparator as reported \citep{zhu2026landscape}. How far the
+gain depends on that choice has not been tested. Nor is it known how much single-agent baselines for the
+same model and benchmark differ between studies; if they differ by more than the gain, a baseline taken
+from another paper cannot support a claim of improvement.
 
-A multi-agent answer, however, usually takes several model calls, each paid for in computation and, for
-commercial models, in money. Orchestrated designs are also being built for clinical work, among them one
-that simulates a panel of physicians and was evaluated on diagnostic accuracy and on the cost of tests
-\citep{nori2026sequential}. A developer who builds such a system into a clinical tool may have little beyond
-benchmark evidence to justify its extra cost. The open question is therefore not whether multi-agent systems are reported to be more
-accurate, but how much of the reported advantage survives a fair comparison, what it costs, for which
-questions it holds, and what produces it.
+The second gap concerns scale and cost. To our knowledge, no review has synthesized how many agents are
+best for different multi-agent frameworks, or how much accuracy each added agent contributes; the
+previous review summarized cost for two studies only \citep{zhu2026landscape}, although guidance on
+evaluating AI agents asks for cost-controlled comparisons \citep{kapoor2024agents}. Diminishing returns
+are plausible: when repeated samples of one model are combined by majority vote, the gain levels off
+\citep{brown2024monkeys}. This sampling strategy, self-consistency \citep{wang2023selfconsistency}, uses
+step-by-step (chain-of-thought) reasoning \citep{wei2022cot} and spends additional calls without any
+interaction between agents, which makes it a natural strong comparator. Studies outside medicine disagree
+on whether debate exceeds it at a comparable budget \citep{huang2024selfcorrect,wunderlich2605}, and on
+medical benchmarks debate did not reliably do so \citep{st129}.
 
-How large the advantage is depends first on the comparator. The single-agent baseline is chosen by the
-authors, often as a single zero-shot prompt (one prompt without worked examples). A baseline chosen
-after the results are known, or prompted less carefully than the multi-agent system, credits the system
-with the difference; in general reasoning tasks, a single agent with a strong prompt nearly matched the
-best multi-agent discussion, which outperformed a single agent only when the prompt contained no worked
-examples \citep{wang2024rethinking}, and medical benchmarking studies that compared
-several systems under common conditions disagree on whether multi-agent frameworks add accuracy over
-strong single models \citep{st063,st065}. Choosing the strongest of several single-agent results instead
-selects on the outcome and favors the comparator. This review therefore uses a \emph{matched
-baseline}, chosen within each study by a pre-specified rule that does not use accuracy (matched on model
-and items, not on compute), and contrasts it with the \emph{strongest reported single agent}, the most
-accurate single-agent result the study reported for the same model and benchmark. The prior review took
-each study's comparator as reported and did not test how far the gain depends on that choice \citep{zhu2026landscape}. Baselines also differ between studies, each run
-with its own prompts and item sets; if they differ by more than the gain, a single-agent result from
-another study cannot serve as a comparator.
+The third gap concerns the questions. To our knowledge, no review has synthesized how the difficulty of
+individual questions, or of whole datasets, changes the effect of multi-agent frameworks. The answer
+cannot be assumed. On mathematics problems, additional computation at inference helped on easy and
+intermediate questions but little on the hardest \citep{snell2024testtime}, whereas on a general
+knowledge benchmark the gains were largest on hard questions \citep{wunderlich2605}. If collaboration
+helps on some questions only, an average over a benchmark hides where its cost is worth paying.
 
-A gain may also come from additional inference rather than from interaction between agents. General
-guidance on evaluating AI agents asks for cost-controlled comparisons \citep{kapoor2024agents}, but the
-prior review summarized cost for two studies and did not relate the gain to inference cost across
-comparisons \citep{zhu2026landscape}. Additional inference alone can raise accuracy, although when
-repeated samples are combined by majority vote without a verifier the gain levels off
-\citep{brown2024monkeys}; whether added agents show such diminishing returns can be judged only where the
-number of agents or the number of discussion rounds alone varies. Inference can also be added within a single call: a reasoning model
-generates its own reasoning tokens before it answers, so equal numbers of calls need not mean equal
-compute, and on a medical benchmark such internalized reasoning and multi-agent frameworks each improved
-accuracy, with benefits that compounded \citep{st065}. Self-consistency \citep{wang2023selfconsistency} samples the same model
-several times, each time with step-by-step (chain-of-thought) reasoning \citep{wei2022cot}, and returns
-the majority answer; it spends additional calls without interaction and is therefore the natural control
-for a multi-agent system. On a mathematics benchmark (GSM8K), debate did not outperform self-consistency
-with the same number of responses \citep{huang2024selfcorrect}, whereas at equal compute on MMLU-Pro,
-debate and mixture-of-agents (answers of several models combined by another) exceeded self-consistency by
-1.3 and 2.7 percentage points \citep{wunderlich2605}. On medical benchmarks, debate protocols did not
-reliably outperform self-consistency or other ensembling strategies, without holding the budget equal
-\citep{st129}.
+The fourth gap concerns the source of the gain. Multi-agent systems combine several mechanisms, such as
+debate, role division, verification, retrieval, and agents built on different LLMs, and the gain of a
+whole system does not show which of them produced it. On seven benchmarks, one of them medical, most of
+the gain credited to debate came from voting over the agents' first answers \citep{choi2025debatevote}.
+Comparing mechanisms between studies confounds them with every other difference between the studies; only
+a comparison that changes one mechanism within a study can attribute a gain to it. To our knowledge, no
+review compares collaboration mechanisms within studies, or reports what each of them costs.
 
-Where additional inference pays may depend on the item, and not in one direction. On mathematics
-problems, additional test-time computation helped on easy and intermediate questions but very little on
-the hardest \citep{snell2024testtime}, whereas on MMLU-Pro, gains from additional test-time compute were
-largest on hard items \citep{wunderlich2605}. If collaboration
-helps more on some items than on others, an average over a benchmark hides where its extra cost is worth
-paying; showing this requires the gain on hard and on other items of the same evaluation.
-
-Finally, a multi-agent system combines several collaboration mechanisms, such as debate, verification,
-role specialization, or agents built on different LLMs, and the gain of the whole system does not show
-which of them produces it. On seven benchmarks, one of them a medical MMLU subset, majority voting over the
-agents' first answers accounted for most of the gains attributed to debate \citep{choi2025debatevote},
-and a system built from different models may
-gain by pooling their answers, as an ensemble does, rather than by interaction. Mechanisms compared
-across studies are confounded with every other difference between the studies; only a comparison within
-a study that changes one mechanism can attribute a gain to it, and only one that reports cost can show
-whether the mechanism is worth it.
-
-We therefore conducted a systematic review, under a frozen protocol and reported according to PRISMA
-2020 \citep{page2021prisma} (checklists in the Supplementary Information), of studies that compared LLM multi-agent systems with single agents within
-the same study on text-based medical examination multiple-choice questions. It asked four questions. RQ1:
-How large are the accuracy gains of multi-agent systems over matched single-agent baselines, and how
-sensitive are these gains to comparator choice and evaluation conditions? RQ2: How do increases in agent
-number or discussion rounds affect accuracy and inference cost, and how do multi-agent systems compare
-with self-consistency under comparable inference budgets? RQ3: How do the accuracy gains from collaboration vary with
-item difficulty, and how far does the available evidence support these differences? RQ4: Which
-collaboration mechanisms are supported by within-study ablations, and to what extent can their accuracy
-contributions be distinguished from additional inference cost? Beyond the prior review, which did not rate the certainty
-of its evidence, this review tests how far the gains that published studies report for their own systems
-depend on their comparators, whereas benchmarking studies test selected frameworks under common conditions
-\citep{st063,st065}. It also measures how much baselines vary across studies, maps the within-study
-evidence on cost, number of agents and rounds, item difficulty, and mechanism, rates the certainty of the evidence,
-and proposes a minimum standard for benchmark comparisons that would let readers separate a benefit of
-collaboration from a weak comparator or more computation.
+We therefore conducted a systematic review to explore the effective design of multi-agent frameworks for
+text-based medical examination questions, and asked four research questions. RQ1: How large is the
+reported accuracy gain of multi-agent systems over a single-agent baseline, how much of it remains
+against the strongest single-agent result for the same model and benchmark, and how much, and why, do
+single-agent baselines for the same model and benchmark vary across studies? RQ2: How does increasing the
+number of agents affect the accuracy and inference cost of medical multi-agent frameworks, and do the
+marginal accuracy gains diminish or become negative as more agents are added? RQ3: Within studies that
+report accuracy by item difficulty, how do the accuracy gain and cost-effectiveness of multi-agent
+systems differ between hard and easy items? RQ4: In within-study comparisons that change only the
+collaboration mechanism (for example debate, role division, retrieval, or heterogeneous models), how do
+mechanisms differ in accuracy gain and in inference cost? The Results describe the included studies and
+then answer the four questions in turn; the Discussion interprets each answer and derives what an
+effective framework needs; the Conclusion states the contribution, the limitations, and future work; and
+the Methods give the protocol, the definition of item difficulty, and every deviation. Reporting follows
+PRISMA 2020 \citep{page2021prisma}.
