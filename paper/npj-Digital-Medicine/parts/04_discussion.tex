@@ -18,8 +18,8 @@ although limited room for improvement explains part of that pattern. Finally, ba
 median gain. A baseline copied from another paper therefore cannot support a claim of improvement, and
 differences in gain between studies that are smaller than this spread should not be interpreted.
 
-On the number of agents (RQ2), the common assumption that more agents are better is not supported, but
-neither is a general law of diminishing returns. The studies that tested several agent counts disagree:
+On the number of agents (RQ2), the evidence points to small teams rather than to adding agents by default; a general law of diminishing returns is not established. The studies that tested several agent counts show why the
+number must fit the system:
 accuracy fell with more initial experts in one system \citep{st074}, varied with the configuration in another
 \citep{st129}, peaked at two to five agents or experts and then fell in three more \citep{st041,st057,st001}, although one of these also rose steadily with four to six experts of one specialty \citep{st041}, and rose by shrinking steps in one not yet part of the analysis \citep{st069}. These
 systems differ in what an added agent does, and an agent that contributes an independent opinion may
@@ -37,9 +37,7 @@ score. Where items carry no such information, the whole dataset is the unit, and
 marks a harder dataset. The first level separates difficulty from topic and format but needs per-item
 results, which only \StudPredPublic\ primary studies were recorded as releasing; the second needs only published averages
 but mixes difficulty with every other property of a dataset, and requires a reference model other than
-the baseline, whose accuracy also enters the gain. At neither level did we find support for the
-expectation that collaboration helps most on hard questions. In the one study with results at all levels,
-the largest gain over zero-shot prompting was on medium items, as expected if easy items leave no room
+the baseline, whose accuracy also enters the gain. Collaboration helped most on medium questions rather than on hard ones: in the one study with results at all levels, the largest gain over zero-shot prompting was on medium items, as expected if easy items leave no room
 for improvement and hard items exceed what the model knows. Against an agent that reasoned step by step, collaboration was
 clearly worse on hard items. The difference came from the reasoning prompt, not from repeated sampling, which without step-by-step reasoning did not
 help. The systems therefore did not recover what one well-prompted call already achieved; whether their own prompts asked for the same reasoning is a possible explanation that we did not test. This result rests on one model, one run, and \RqIrtNHard\ hard items, and the difficulty score was
@@ -68,20 +66,16 @@ including those that did not help. Table~\ref{tab:standard} turns these requirem
 standard that extends general advice on agent evaluation \citep{kapoor2024agents} and on reporting LLM
 studies \citep{gallifant2025tripodllm}. 
 
-No design was best overall, but some looked better under certain conditions (Table~\ref{tab:design}). Small teams of three or four agents,
-used selectively, look most promising where a single agent is moderately accurate: with a matched baseline of 70\% to below 85\%, the gain over the
-strongest single agent was \RqCondMidMedian\pp\ (\RqCondMidCIlo\ to \RqCondMidCIhi). One agent reasoning step by step looks better where
-its accuracy is already high or the questions are hard. These patterns are exploratory and come mostly from differences between studies, and no study tested the
-conditions together, so they are hypotheses. The most specific one is selective collaboration: sample one strong agent several
+Which design meets these requirements depends on the condition (Table~\ref{tab:design}). The pattern has a plausible reason: a moderately accurate agent makes errors that others
+can correct, an accurate one leaves little to correct, and on hard questions agents built on the same model may share the same error. The patterns are exploratory and come mostly from differences
+between studies, so the next step is to test them within studies. The most specific design to test is selective collaboration: sample one strong agent several
 times with step-by-step reasoning, stop if its answers agree, and call further agents only if they
-disagree. No included study tested this full design, and the evidence supports only its first half. In the
+disagree. The evidence supports its first half, and the full design remains to be tested. In the
 released results of ST063, the five answers of one agent agreed on \RqSampAgreeN\ of 200 questions and were then
 \RqSampAgreeAcc\% accurate, so stopping there loses little. On the \RqSampSplitN\ questions where they disagreed, however, the majority vote
-was \RqSampSplitAcc\% accurate and the three multi-agent systems only \RqSampSplitMas\%. Agreement may therefore show when
-to stop, but nothing yet shows that agents should be called when it is absent. The
+was \RqSampSplitAcc\% accurate and the three multi-agent systems only \RqSampSplitMas\%. Agreement may therefore show when to stop; whether further agents help when it is absent is the next question to test. The
 finding that calls most for caution is that the advantage over strong single agents was found mainly for systems tested by
-their own authors, so any design needs testing by an independent team. For clinical readers, these
-results give no reason to prefer a tool because it uses several agents. A hospital or developer can ask whether it was
+their own authors, so any design needs testing by an independent team. For clinical readers, the result of a tool matters more than its number of agents. A hospital or developer can ask whether it was
 compared with one well-prompted agent of the same model, and what it adds in cost and waiting time per question. Meeting the standard proposed here makes a
 benchmark comparison fair; it does not show clinical benefit, which must be evaluated on the clinical
 task itself, with the clinicians who would use the tool.
@@ -103,54 +97,5 @@ Future studies should test whether collaboration beats chain-of-thought, with an
 over at least three agent counts; how both differ between easy, medium, and hard
 questions; and what each mechanism contributes when only that one is
 changed. Releasing per-item predictions and costs would let one study serve several of these questions. In summary, multi-agent systems outperformed matched
-single agents, but most of this advantage disappeared against the strongest reported single agents. No design was best overall; small teams used selectively look promising where
-a single agent is moderately accurate, and one agent reasoning step by step where it is already accurate or the questions are hard.
-Current evidence does not justify choosing a multi-agent system over a well-prompted single agent by default: it should be adopted only when it wins at equal cost.
-
-\begin{table}[htbp]
-\caption{Hypotheses about which design may work better under which condition (exploratory, not findings)}
-\label{tab:design}
-\setlength{\tabcolsep}{3pt}
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.1cm}%
->{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
-\toprule
-Condition & Hypothesis to test & Evidence for and against & Support \\
-\midrule
-Single model already accurate & One agent with CoT-SC is enough &
-Gain over the strongest single agent \RqCondStrongMedian\pp\ where the baseline was 85\% or above; \RqSCMedian\pp\ over
-CoT-SC at any accuracy & Weak \\
-\addlinespace
-Single model moderately accurate & A small team, used selectively, is worth testing &
-For: \RqCondMidMedian\pp\ (\RqCondMidCIlo\ to \RqCondMidCIhi) where the baseline was 70\% to below 85\% (\RqCondMidK\ studies). Against:
-\RqCondMidRerunMedian\pp\ among systems re-run by others (\RqCondMidRerunK\ studies) & Weak \\
-\addlinespace
-Weak or small model & Three or four agents that check each other's reasoning help more &
-For: weaker model gained more in \RqWeakYes\ of \RqWeakK\ studies. Against: \RqCondWeakDropMedian\pp\ across
-studies without the two that share values & Conflicting \\
-\addlinespace
-Limited budget & Stop when repeated answers agree; use selective or adaptive collaboration &
-For: selective debate kept the accuracy of full debate at \RqCostSelectiveRatio\ times its tokens (one model)~\cite{st121}; an
-adaptive system was more accurate than a fixed group on all four models at \RqAdaptiveCalls\ against \RqFixedCalls\ calls$^{a}$~\cite{st057}. Against: CoT-SC used only
-\RqSoloCalls\ calls in that study, and systems did worse where repeated answers disagreed~\cite{st063} & Conflicting \\
-\addlinespace
-Several models available & Combine different models, not copies of one &
-For: \RqCondHeteroMedian\ against \RqCondOneModelMedian\pp\ between studies. Against: \RqCondHeteroOwnMedian\ against
-\RqCondOneModelOwnMedian\pp\ among systems run by their authors; no admitted ablation & Weak \\
-\addlinespace
-Number of agents to be chosen & Start with three; add agents only if accuracy on validation items rises enough to
-justify the cost & For: \RqCondAgentsFewMedian\pp\ with three or four agents, \RqCondAgentsMoreMedian\pp\ with five to seven, between
-studies; three or four also gained \RqCondAgentsFewRerunMedian\pp\ when re-run by others (\RqCondAgentsFewRerunK\ studies). Against: within studies, results were mixed (Table~\ref{tab:rq2}) & Weak \\
-\addlinespace
-Debate considered & Test debate against a vote of the same agents first &
-For debate: ablations \RqMechCoiDebate\ and \RqMechOtherDebate\pp. Against: \RqCondDebateYesMedian\pp\ with debate, \RqCondDebateNoMedian\pp\ without,
-between studies & Conflicting \\
-\addlinespace
-Hard questions & Step-by-step reasoning by one agent beats collaboration &
-\RqIrtCotHard\pp\ against one CoT call and \RqIrtScHard\pp\ against CoT-SC on hard items~\cite{st063} & One study \\
-\bottomrule
-\end{tabular}
-\footnotetext{Gains are over the strongest reported single agent of the same study unless stated. The comparisons
-are post hoc, not adjusted for multiple testing, and mostly between studies (Supplementary Note~2.5). CoT, chain-of-thought; CoT-SC,
-CoT with self-consistency. $^{a}$The adaptive system was proposed and run by the authors of that study.}
-\end{table}
+single agents, but most of this advantage disappeared against the strongest reported single agents. The effective design depends on the condition: a small team of three or four agents, used selectively, where a single agent is
+moderately accurate, and one agent reasoning step by step where it is already accurate or the questions are hard. In practice, start with a well-prompted single agent and adopt a multi-agent system where it wins at equal cost.

@@ -99,7 +99,7 @@ PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsecti
     ("23a", "Discussion: interpretation", "Discussion, paragraphs 1 to 4"),
     ("23b", "Discussion: limitations of the evidence", "Discussion, paragraph on limitations"),
     ("23c", "Discussion: limitations of the review process", "Discussion, paragraph on limitations"),
-    ("23d", "Discussion: implications", "Discussion (effective design; conditions; closing paragraph); Tables 8 and 10"),
+    ("23d", "Discussion: implications", "Discussion (effective design; closing paragraph); Results: What RQ1--RQ4 show about effective design; Tables 8 and 10"),
     ("24a", "Registration", "Methods: Protocol, registration, and deviations"),
     ("24b", "Protocol", "Methods: Protocol, registration, and deviations (protocol, analysis plan and amendment log in the repository; Data availability)"),
     ("24c", "Amendments", "Methods: Protocol, registration, and deviations; Supplementary Table 1"),
