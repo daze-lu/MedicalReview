@@ -69,7 +69,9 @@ def fix_study(study: str, rows: list[dict]) -> int:
     best_base: dict[tuple, float] = {}
     for r in rows:
         b = fnum(r["acc_baseline"])
-        if b is not None:
+        # filter added 2026-12-21 (s6_comparator_fix_2.py): cited results and models outside the arm are not eligible
+        if b is not None and r["baseline_config"].strip().lower() not in {
+                "cited-from-other-paper", "stronger-model-than-any-mas-member"}:
             k = (r["backbone_id"], r["eg_id"])
             best_base[k] = max(best_base.get(k, b), b)
     for r in rows:

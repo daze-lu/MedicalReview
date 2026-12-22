@@ -145,7 +145,7 @@ def model_name(r) -> str:
 # baseline_arm_id, which names it. Values checked against the rows' acc_note on 2026-12-17.
 #   (study, substring of baseline_arm_id): (agents in the reported system, agents in the variant)
 AGENT_LEVELS = {
-    ("ST002", "topk6"): (4, 6),             # GoA selects 4 of the pool; variant selects 6
+    ("ST002", "topk6"): (3, 6),             # GoA selects 3 of its pool of 6; variant uses all 6 (corrected 2026-12-21, was 4)
     ("ST008", "mcc4"): (3, 4),              # MCC with three models; variant adds a fourth
     ("ST048", "mad2"): (3, 2),              # MAD-3 versus MAD-2
     ("ST074", "3_initial_experts"): (1, 3),  # KAMAC starts from one expert; variants start from 3 or 5
@@ -253,23 +253,27 @@ def compute() -> None:
             p_ = r.acc_baseline / 100
             ses_all.append(100 * math.sqrt(p_ * (1 - p_) / n_i))
     se_med = st.median(ses_all)
-    excess, ks = [], []
+    # One value per comparison: a tie set enters once, with the median gap and median excess of its rows
+    # (2026-12-21; before that, extraction rows were counted and called comparisons).
+    ex_sets: dict[tuple, list] = defaultdict(list)
     for r in gap_rows:
-        if r.delta_acc <= 0:
-            continue
         k = max(2, len(arms[(r.study, r.eg_id, r.raw.get("backbone_id"))]))
         n_i = num((r.raw.get("n_items") or "").split(" ")[0])
         p_ = (r.acc_baseline or 50) / 100
         se = 100 * math.sqrt(p_ * (1 - p_) / n_i) if n_i and 0 < p_ < 1 else se_med
-        excess.append(e_max(k) * se)
-        ks.append(k)
+        t_ = (r.tie_group_id or "").strip()
+        ex_sets[(r.study, t_) if t_.upper() not in {"NA", "NR", ""} else (r.study, id(r))].append((r.delta_acc, e_max(k) * se, k))
+    assert len(ex_sets) == gap["n"]
+    pos = [tuple(st.median(x[i] for x in v) for i in range(3)) for v in ex_sets.values()]
+    pos = [x for x in pos if x[0] > 0]
+    excess, ks = [x[1] for x in pos], [x[2] for x in pos]
     put("RqChanceK", len(excess), SRC + " (comparisons with a positive gap used for the chance excess)")
     put("RqChanceKMedian", f"{st.median(ks):g}", SRC + " (median number of single-agent results per comparison)")
-    put("RqChanceKMax", max(ks), SRC + " (largest number of single-agent results per comparison)")
+    put("RqChanceKMax", f"{max(ks):g}", SRC + " (largest number of single-agent results per comparison)")
     put("RqChanceExcessMedian", ppu(st.median(excess)), SRC + " (median expected chance excess of the best single agent, pp, under independence)")
-    put("RqChanceExcessOverGap", sum(1 for r, e in zip([g for g in gap_rows if g.delta_acc > 0], excess) if e >= r.delta_acc),
+    put("RqChanceExcessOverGap", sum(1 for g_, e, _k in pos if e >= g_),
         SRC + " (comparisons whose own gap is no larger than their expected chance excess)")
-    pos_gaps = [g.delta_acc for g in gap_rows if g.delta_acc > 0]
+    pos_gaps = [x[0] for x in pos]
     put("RqGapPosMedian", ppu(st.median(pos_gaps)), SRC + " (median gap among comparisons with a positive gap, pp)")
     put("RqChanceBelowGap", len(excess) - int(macros["RqChanceExcessOverGap"]),
         SRC + " (positive-gap comparisons whose gap exceeds their expected chance excess)")
@@ -704,7 +708,10 @@ def compute_rq3_rq4_sources() -> None:
     U = {(r["baseline"], r["contrast"]): r for r in unc}
     S63, S65, S41 = ("tables/rq3_st063_uncertainty.csv", "tables/rq3_detailed_results.csv (ST065)",
                      "tables/rq3_detailed_results.csv (ST041)")
-    for b, B in (("zero_shot", "Zs"), ("cot_sc", "Sc")):
+    BASES = (("zero_shot", "Zs", "Zero-shot"), ("few_shot", "Few", "Few-shot"), ("sc", "Samp", "Sampling without CoT"),
+             ("cot", "Cot", "CoT, one call"), ("cot_sc", "Sc", "CoT with self-consistency"))
+    for b, B, _ in BASES:
+        put(f"RqIrtBase{B}Hard", f"{r1(float(U[(b, 'hard')]['baseline_acc']))}", S63 + f" ({b}, accuracy of the single agent on hard items, %)")
         for c, C in (("easy", "Easy"), ("medium", "Medium"), ("hard", "Hard"), ("hard_minus_easy", "HardEasy")):
             r = U[(b, c)]
             put(f"RqIrt{B}{C}", sgn(round(float(r["mean_gain_pp"]), 6)), S63 + f" ({b}, {c}, mean of three frameworks, pp)")
@@ -712,6 +719,29 @@ def compute_rq3_rq4_sources() -> None:
             put(f"RqIrt{B}{C}Hi", sgn(float(r["ci_hi"])), S63 + " (item bootstrap 95% CI, upper)")
     for c, C in (("easy", "Easy"), ("medium", "Medium"), ("hard", "Hard")):
         put(f"RqIrtN{C}", U[("zero_shot", c)]["items"], S63 + f" (items, {c} tercile)")
+    # cost of the three systems relative to each single-agent baseline on MedQA (whole benchmark, US$)
+    cfg63 = {"zero-shot-direct": "Zs", "zero-shot-cot": "Cot", "cot-self-consistency": "Sc"}
+    R63 = defaultdict(list)
+    for r in load_reconciled()[0]:
+        if r.study == "ST063" and r.comparison_type == "A" and r.eg_id.startswith("medqa") and r.R is not None \
+                and r.raw["arm_id"] in ("colacare", "mdagents", "medagents") and r.raw["backbone_id"].startswith("deepseek-v3"):
+            c_ = (r.raw["baseline_config"] or "").strip().lower()
+            if c_ in cfg63:
+                R63[cfg63[c_]].append(r.R)
+    assert {k: len(v) for k, v in R63.items()} == {"Zs": 3, "Cot": 3, "Sc": 3}, R63
+    for k, v in R63.items():
+        d2 = 2 if max(v) < 1 else 1
+        put(f"RqIrtR{k}Lo", f"{min(v):.{d2}f}", SRC + f" (ST063, MedQA, cost of the systems over baseline {k}, smallest)")
+        put(f"RqIrtR{k}Hi", f"{max(v):.{d2}f}", SRC + f" (ST063, MedQA, cost of the systems over baseline {k}, largest)")
+    assert max(R63["Sc"]) < 0.35 and min(R63["Sc"]) > 0.25, "RQ3: 'self-consistency cost about three to four times as much' no longer true"
+    AG = {r["samples"]: r for r in read("rq3_st063_sample_agreement.csv")}
+    S63a = "tables/rq3_st063_sample_agreement.csv"
+    put("RqSampAgreeN", AG["agree"]["items"], S63a + " (items on which five chain-of-thought samples agree)")
+    put("RqSampSplitN", AG["split"]["items"], S63a + " (items on which they split)")
+    put("RqSampAgreeAcc", f"{float(AG['agree']['cot_sc_acc']):.0f}", S63a + " (accuracy of the vote when they agree, %)")
+    put("RqSampSplitAcc", f"{float(AG['split']['cot_sc_acc']):.0f}", S63a + " (accuracy of the vote when they split, %)")
+    put("RqSampSplitMas", f"{float(AG['split']['mean_of_three_systems_acc']):.0f}", S63a + " (mean accuracy of the three systems on the split items, %)")
+    assert float(AG["split"]["cot_sc_acc"]) > float(AG["split"]["mean_of_three_systems_acc"]), "design check (ST063) no longer true"
     f = lambda r: float(r["gain_pp"])  # noqa: E731
     r63 = [r for r in det if r["work_id"] == "ST063" and r["framework"] != "ReConcile"]
     easy_zs = {round(float(r["single_model_baseline_acc_percent"]), 1) for r in r63
@@ -757,10 +787,15 @@ def compute_rq3_rq4_sources() -> None:
     deb = cost("ST008", "Debate vs", "Debate"); sel = cost("ST121", "Debate only", "Selective")
     gate = cost("ST042", "With vs without Verify gate, fixed", "Gate")
     mix = cost("ST117", "Mixed model", "Mixed"); conf = cost("ST117", "With vs without conf", "Conf")
+    put("RqIrtCotHardAbs", ppu(abs(float(U[("cot", "hard")]["mean_gain_pp"]))), S63 + " (absolute value)")
     put("RqIrtScHardAbs", ppu(abs(float(U[("cot_sc", "hard")]["mean_gain_pp"]))), S63 + " (absolute value)")
     put("RqIrtScHardEasyAbs", ppu(abs(float(U[("cot_sc", "hard_minus_easy")]["mean_gain_pp"]))), S63 + " (absolute value)")
     # --- guards ---
     m = lambda k: float(macros[k].replace(r"\ensuremath{-}", "-"))  # noqa: E731
+    assert min(m("RqIrtZsHard"), m("RqIrtFewHard"), m("RqIrtSampHard")) > 0 and m("RqIrtCotHardHi") < 0 \
+        and max(m("RqIrtZsHardLo"), m("RqIrtFewHardLo"), m("RqIrtSampHardLo")) < 0, "RQ3: 'the sign depended on chain-of-thought' no longer true"
+    assert float(U[("cot_sc", "hard")]["baseline_acc"]) - float(U[("cot", "hard")]["baseline_acc"]) < 5 \
+        and float(U[("sc", "hard")]["baseline_acc"]) < float(U[("zero_shot", "hard")]["baseline_acc"]), "RQ3: 'repeated sampling added little' no longer true"
     assert m("RqIrtZsHard") > 0 > m("RqIrtScHard") and m("RqIrtScHardHi") < 0, "RQ3: 'the sign on hard items depended on the baseline' no longer true"
     assert m("RqIrtZsHardLo") < 0 and m("RqIrtZsHardEasyLo") < 0 < m("RqIrtZsHardEasyHi"), "RQ3: zero-shot hard gain interval no longer includes zero"
     assert m("RqIrtScHardEasyHi") < 0 and m("RqIrtZsMediumLo") > 0 and m("RqIrtScMediumLo") < 0 < m("RqIrtScMediumHi"), "RQ3 interval wording"
@@ -771,19 +806,20 @@ def compute_rq3_rq4_sources() -> None:
     # --- table rows ---
     s1 = lambda x: sgn(x).replace("-", r"\ensuremath{-}", 1) if sgn(x).startswith("-") else sgn(x)  # noqa: E731
     lines = ["% GENERATED by emit_rq_numbers.py -- do not edit by hand."]
-    items = "/".join(U[("zero_shot", c)]["items"] for c in ("easy", "medium", "hard"))
-    for b, lab, pre in (("zero_shot", "Zero-shot", "zero"), ("cot_sc", "Self-consistency", "CoT")):
+    for b, B, lab in BASES:
         cells = [f"{s1(round(float(U[(b, c)]['mean_gain_pp']), 6))} ({s1(float(U[(b, c)]['ci_lo']))} to {s1(float(U[(b, c)]['ci_hi']))})"
                  for c in ("easy", "medium", "hard")]
-        lines.append(f"{'ST063' if b == 'zero_shot' else ''} & Mean of the three systems below & {lab} & {items} & " + " & ".join(cells) + r" \\")
-        for fw in ("ColaCare", "MDAgents", "MedAgent"):
-            g = {r["difficulty_level"]: f(r) for r in r63 if r["framework"] == fw and r["baseline_prompt"].startswith(pre)}
-            lines.append(f" & \\quad {fw} & & & " + " & ".join(s1(g[c]) for c in ("easy", "medium", "hard")) + r" \\")
-    for model in ("GPT-4o", "GPT-4o-mini", "o1-mini", "o3-mini", "DeepSeek-V3"):
-        g = {c: st.mean(f(r) for r in r65 if r["model_name"] == model and r["difficulty_level"] == c) for c in ("medium", "hard")}
-        n = f"0/{med65[0]['paired_items']}/{hard65[0]['paired_items']}"
-        lines.append(f"{'ST065' if model == 'GPT-4o' else ''} & {model}, mean of two systems & Zero-shot & {n} & NA & {s1(g['medium'])} & {s1(g['hard'])}" + r" \\")
-    lines.insert(9, r"\midrule")
+        d2 = 2 if B in R63 and max(R63[B]) < 1 else 1
+        cost_ = f"{min(R63[B]):.{d2}f} to {max(R63[B]):.{d2}f}" if B in R63 else "NR"
+        lines.append(f"{'ST063' if b == 'zero_shot' else ''} & {lab} & {cost_} & {r1(float(U[(b, 'hard')]['baseline_acc']))} & " + " & ".join(cells) + r" \\")
+    lines.append(r"\midrule")
+    r65 = read("rq3_st065_uncertainty.csv")
+    assert [r["model"] for r in r65 if float(r["ci_lo"]) > 0.05 or float(r["ci_hi"]) < -0.05] == ["DeepSeek-V3"], \
+        "RQ3: 'an interval that excluded zero for one of the five models' no longer true"
+    for i_, r in enumerate(r65):
+        lines.append(f"{'ST065' if not i_ else ''} & Zero-shot; {r['model'].replace('gpt-4o', 'GPT-4o')} & NR & {r1(float(r['baseline_acc']))} & NA & -- & "
+                     f"{s1(round(float(r['mean_gain_pp']), 6))} ({s1(float(r['ci_lo']))} to {s1(float(r['ci_hi']))})" + r" \\")
+        assert r["items"] == hard65[0]["paired_items"]
     lines[-1] = lines[-1].rstrip("\\").rstrip()
     (HERE / "tables" / "tab_rq3_difficulty.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -833,7 +869,13 @@ def compute_outline_tables() -> None:
         for q, v in (("", G), ("Six", S6)):
             put(f"RqBand{tag}{q}Median", sgn(round(v[0], 6)), src + " pp"); put(f"RqBand{tag}{q}CIlo", sgn(v[1]), src); put(f"RqBand{tag}{q}CIhi", sgn(v[2]), src)
         put(f"RqBand{tag}Rer", f"{r1(E[0])}", src + " relative error reduction, %")
-        lines.append(f"\\quad {lab} & {G[3]} & {G[4]} & {g(G[0])} ({g(G[1])} to {g(G[2])}) & {g(S6[0])} ({g(S6[1])} to {g(S6[2])}) & {r1(E[0])} \\\\")
+        by_ = defaultdict(list)
+        for c in cs:
+            by_[c["study"]].append(c)
+        sm = {f_: st.median(st.median(c[f_] for c in v) for v in by_.values()) for f_ in ("gain", "s6")}
+        put(f"RqBand{tag}SixStudyMedian", sgn(round(sm["s6"], 6)), src + " median of study medians, pp")
+        iv = lambda v: f" ({g(v[1])} to {g(v[2])})" if G[3] >= 10 else ""  # noqa: E731
+        lines.append(f"\\quad {lab} & {G[3]} & {G[4]} & {g(G[0])}{iv(G)} & {g(sm['gain'])} & {g(S6[0])}{iv(S6)} & {g(sm['s6'])} & {r1(E[0])} \\\\")
     assert sum(b[0][4] for b in band.values()) == ref["n"]
     out("tab_rq1_strength.tex", lines)
     top = band["Top"][0]
@@ -865,9 +907,13 @@ def compute_outline_tables() -> None:
         return ("/".join(map(str, ns)), " / ".join(f"{r1(d[n])}" for n in ns),
                 " / ".join(g(d[b_] - d[a_]) for a_, b_ in zip(ns, ns[1:])))
     lines = []
-    def add(study, sett, cfgs, cost="NR"):
+    items = {}
+    for r in ag:
+        v_ = (r.raw["n_items"] or "").split(" ")[0]
+        assert items.setdefault(r.study, v_) == v_, (r.study, v_)
+    def add(study, sett, cfgs, cost="NR", n_items=None):
         n, acc, step = path(cfgs)
-        lines.append(f"{study} & {sett} & {n} & {acc} & {step} & {cost} \\\\")
+        lines.append(f"{study} & {sett} & {n_items or items.get(study, '')} & {n} & {acc} & {step} & {cost} \\\\")
     add("ST002", "MedMCQA; GPT-4o", A["ST002"]["gpt-4o"])
     add("ST008", "MedQA; three or four different models", next(iter(A["ST008"].values())))
     names48 = {"claude-3-haiku": "Claude 3 Haiku", "claude-3.5-haiku": "Claude 3.5 Haiku", "claude-sonnet-3": "Claude 3 Sonnet",
@@ -880,7 +926,21 @@ def compute_outline_tables() -> None:
         lab = f"{rd[0]} rounds, {'with' if sm == 'summary' else 'no'} summary"
         add("ST129" if not i else "", ("PubMedQA$^{a}$; GPT-3.5 Turbo, " if not i else "\\quad ") + lab, A["ST129"][c],
             " / ".join(f"{C[c][n]:.2f}" for n in (3, 4)))
+    # ST041, Table 7 of the paper (Findings of ACL 2024, p. 607): experts of one specialty, GPT-3.5, 300 sampled
+    # items per benchmark. Read from the source table on 2026-12-21; not in the reconciled rows, so it feeds no count of
+    # admitted contrasts. Order of the printed columns checked in the PDF: 6, 5 and 4 agents.
+    MA = {"MedQA": {4: 55.9, 5: 57.5, 6: 59.2}, "MedMCQA": {4: 57.0, 5: 57.3, 6: 58.1}}
+    lines.append(r"\midrule")
+    for i, (b_, d_) in enumerate(MA.items()):
+        add("ST041$^{d}$" if not i else "", f"{b_}; GPT-3.5, experts of one specialty", d_, n_items="300")
+    ma_steps = [d_[y] - d_[x] for d_ in MA.values() for x, y in ((4, 5), (5, 6))]
+    put("RqStepMedAgentsMin", sgn(round(min(ma_steps), 6)), "ST041, Table 7 (smallest step gain, pp)")
+    put("RqStepMedAgentsMax", sgn(round(max(ma_steps), 6)), "ST041, Table 7 (largest step gain, pp)")
+    assert min(ma_steps) > 0 and all(d_[6] - d_[5] >= d_[5] - d_[4] for d_ in MA.values()), "RQ2: ST041 'rose without diminishing'"
     out("tab_rq2_agents.tex", lines)
+    one = {s_: abs(st.median(r.delta_acc for r in ag if r.study == s_)) * float(items[s_]) / 100 for s_ in ("ST002", "ST048")}
+    assert all(abs(v - 1) < 0.05 for v in one.values()), f"RQ2: 'one question in the two studies where more was better': {one}"
+    put("RqAgentItemsMin", min(int(x) for x in items.values()), SRC + " (agent-number rows, fewest items)")
     d = A["ST074"]["gpt-4.1-mini"]
     put("RqStepKamacFirst", sgn(d[3] - d[1]), SRC + " (ST074, 1 to 3 initial experts, pp)")
     put("RqStepKamacSecond", sgn(d[5] - d[3]), SRC + " (ST074, 3 to 5 initial experts, pp; both against the 1-expert row)")
@@ -932,6 +992,26 @@ def compute_outline_tables() -> None:
     put("RqMechNoCoiPairs", len(p), SRC + " (study x component contrasts without ST022)")
     put("RqMechNoCoiMedian", sgn(st.median(st.median(v) for v in p.values())), SRC + " (their median, pp)")
 
+    # --- RQ4: component ablations outside the admission rules, by reason and sign (added after review, 2026-12-21)
+    skip = MECH_FACTORS_EXCLUDED | {"m_finetuned", "training_objective"}
+    nadm = defaultdict(list)
+    for r in rows:
+        if r.comparison_type == "B" and r.ablated_factor and r.ablated_factor not in skip and r.delta_acc is not None and not secondary_gate(r):
+            why = "Preprint only" if not r.peer_reviewed else "Other benchmark" if r.eg_tier != "primary" else "Arms not comparable"
+            nadm[(why, r.study, r.ablated_factor)].append(r.delta_acc)
+    lab4 = {k: v.replace("$^{a}$", "") for k, v in name.items()} | {"m_hetero": "Heterogeneous models", "m_rag": "Retrieval"}
+    med4 = {k: st.median(v) for k, v in nadm.items()}
+    put("RqMechOutPairs", len(med4), SRC + " (study-by-component contrasts not admitted)")
+    put("RqMechOutStudies", len({k[1] for k in med4}), SRC + " (their studies)")
+    put("RqMechOutNeg", sum(v < 0 for v in med4.values()), SRC + " (of them, negative median)")
+    put("RqMechOutZero", sum(v == 0 for v in med4.values()), SRC + " (of them, zero median)")
+    lines = []
+    for why in ("Other benchmark", "Arms not comparable", "Preprint only"):
+        for i, (k, v) in enumerate(sorted((k, v) for k, v in nadm.items() if k[0] == why)):
+            rng_ = f"{g(min(v))} to {g(max(v))}" if len(v) > 1 else "--"
+            lines.append(f"{why if not i else ''} & {k[1]} & {lab4[k[2]]} & {len(v)} & {g(med4[k])} & {rng_} \\\\")
+    (HERE / "tables" / "si_excluded_ablations.tex").write_text("\n".join(["% GENERATED by emit_rq_numbers.py -- do not edit by hand."] + lines) + "\n", encoding="utf-8")
+
     # --- guards for sentences of the outline revision that carry no macro
     extra = (HERE / "numbers_extra.tex").read_text(encoding="utf-8")
     val = lambda k: re.search(r"\\newcommand\{\\%s\}\{([^}\\]*)" % k, extra).group(1)  # noqa: E731
@@ -973,7 +1053,89 @@ def compute_conditions() -> None:
     rerun = [c for c in comp if c["r"].raw["arm_class"] == "mas_comparator_run"]
     own = [c for c in comp if c["r"].raw["arm_class"] == "mas_proposed"]
     assert len(rerun) + len(own) == len(comp)
+    # Values added after review (2026-12-21): study-level medians, the paired contrast, independent benchmarking
+    # studies apart from studies that re-ran rivals of their own system, and leave-one-study-out results.
+    def smeds(cs, f):
+        by = defaultdict(list)
+        for c in cs:
+            by[c["study"]].append(c[f])
+        return {s_: st.median(v) for s_, v in by.items()}
+    def slevel(cs, f="s6"):
+        d_ = smeds(cs, f); lo_, hi_ = cluster_bootstrap({k_: [v_] for k_, v_ in d_.items()})
+        return st.median(d_.values()), lo_, hi_
+    BENCH = {"ST063", "ST065", "ST129"}  # benchmarking studies: they propose no system of their own
+    assert not BENCH & {c["study"] for c in own}
+    for tag, cs in (("RerunBench", [c for c in rerun if c["study"] in BENCH]), ("RerunRival", [c for c in rerun if c["study"] not in BENCH])):
+        put(f"RqCond{tag}K", K(cs), src); put(f"RqCond{tag}N", len(cs), src)
+        put(f"RqCond{tag}Median", sgn(round(med(cs, "s6"), 6)), src + " pp over the strongest single agent")
+    o_, r__ = smeds(own, "s6"), smeds(rerun, "s6")
+    diff = {s_: o_[s_] - r__[s_] for s_ in o_.keys() & r__.keys()}
+    lo, hi = cluster_bootstrap({k_: [diff[k_]] for k_ in sorted(diff)})
+    put("RqCondPairK", len(diff), src + " (studies with their own and a re-run system)")
+    put("RqCondPairPos", sum(v > 0 for v in diff.values()), src + " (of them, own system ahead)")
+    put("RqCondPairMedian", sgn(round(st.median(diff.values()), 6)), src + " (own minus re-run, median of within-study differences, pp)")
+    put("RqCondPairCIlo", sgn(lo), src); put("RqCondPairCIhi", sgn(hi), src)
+    assert lo > 0
+    loo = {s_: med([c for c in comp if c["study"] != s_], "s6") for s_ in {c["study"] for c in comp}}
+    put("RqSixLooMin", sgn(round(min(loo.values()), 6)), src + " (S6 median leaving one study out, smallest)")
+    put("RqSixLooMax", sgn(round(max(loo.values()), 6)), src + " (S6 median leaving one study out, largest)")
+    noh = [c for c in comp if c["study"] != "ST065"]
+    lo, hi = ci(noh, "s6")
+    put("RqSixNoHardMedian", sgn(round(med(noh, "s6"), 6)), src + " (S6 without ST065, whose items were selected on model failure)")
+    put("RqSixNoHardCIlo", sgn(lo), src); put("RqSixNoHardCIhi", sgn(hi), src)
+    put("RqHardSelN", len(comp) - len(noh), src + " (comparisons of ST065)")
+    lo, hi = ci(noh, "gain")
+    put("RqMainNoHardMedian", sgn(round(med(noh, "gain"), 6)), src + " (matched baseline, without ST065)")
+    put("RqMainNoHardCIlo", sgn(lo), src); put("RqMainNoHardCIhi", sgn(hi), src)
+    mainm = smeds(comp, "gain").values()  # actual P value of the pre-specified test (npj: not merely "P < 0.05")
+    p_main = sign_test_two_sided(sum(v > 0 for v in mainm), sum(v < 0 for v in mainm))
+    assert 0.00005 < p_main < 0.001, p_main
+    put("RqMainSignP", f"{p_main:.4f}", src + " (exact two-sided sign test, pre-specified; study medians, matched baseline)")
+    sixm = smeds(comp, "s6").values()
+    put("RqSixPos", sum(v > 0 for v in sixm), src + " (study medians above zero, strongest single agent)")
+    put("RqSixNeg", sum(v < 0 for v in sixm), src + " (study medians below zero)")
+    put("RqSixSignP", f"{sign_test_two_sided(sum(v > 0 for v in sixm), sum(v < 0 for v in sixm)):.2f}", src + " (exact two-sided sign test, post hoc)")
+    same = [c for c in comp if abs(c["gain"] - c["s6"]) < 1e-9]
+    put("RqSixSameN", len(same), src + " (comparisons without a stronger single agent than the matched baseline)")
+    plain = [c for c in same if (c["r"].raw["baseline_config"] or "").strip().lower() == "zero-shot-direct"]
+    put("RqSixPlainN", len(plain), src + " (of them, matched baseline a direct zero-shot prompt)")
+    vote = [c for c in comp if (c["r"].raw["baseline_config"] or "").lower().startswith("multi-model-vote")]
+    nov = [c for c in comp if c not in vote]; lo, hi = ci(nov, "gain")
+    put("RqVoteN", len(vote), src + " (comparisons whose matched baseline combines several models without interaction)")
+    put("RqVoteK", K(vote), src); put("RqNoVoteMedian", sgn(round(med(nov, "gain"), 6)), src + " (matched baseline, without them)")
+    put("RqNoVoteCIlo", sgn(lo), src); put("RqNoVoteCIhi", sgn(hi), src)
+    # certainty of the S6 result under the thresholds of the matched-baseline rating (post hoc)
+    v_ = sorted(c["s6"] for c in comp); q_ = st.quantiles(v_, n=4, method="inclusive"); lo, hi = ci(comp, "s6")
+    put("RqSixIqr", f"{r1(q_[2] - q_[0])}", src + " (interquartile range of S6, pp)")
+    import grade  # analysis/grade.py: the same rules as for the matched baseline
+    six_sum = {"k": K(comp), "studies_negative": sum(v < 0 for v in sixm), "q1": q_[0], "q3": q_[2], "ci_lo": lo, "ci_hi": hi}
+    d_inc, d_imp = grade.dim_inconsistency(six_sum)["down"], grade.dim_imprecision(six_sum)["down"]
+    put("RqSixNegPct", f"{100 * six_sum['studies_negative'] / six_sum['k']:.0f}", src + " (studies with a negative median, %)")
+    put("RqSixGradeInc", d_inc, "analysis/grade.py applied to S6 (levels down, inconsistency)")
+    put("RqSixGradeImp", d_imp, "analysis/grade.py applied to S6 (levels down, imprecision)")
+    assert d_inc == 1 and d_imp == 1 and lo < 0 < hi, f"certainty of S6: 'one level each for inconsistency and imprecision' no longer true ({d_inc}, {d_imp})"
+    # S6 with preprint-only studies admitted
+    p8 = defaultdict(list)
+    for r in rows:
+        if S.primary_spec_ignoring_pubstatus(r) and r.acc_strongest is not None:
+            t = (r.tie_group_id or "").strip()
+            p8[(r.study, t) if t.upper() not in {"NA", "NR", ""} else (r.study, id(r))].append(float(r.raw["acc_mas"]) - r.acc_strongest)
+    c8 = [{"study": k_[0], "s6": st.median(v)} for k_, v in p8.items()]; lo, hi = ci(c8, "s6")
+    put("RqPreSixK", K(c8), src + " (S6 with preprint-only studies)"); put("RqPreSixN", len(c8), src)
+    put("RqPreSixStudyMedian", sgn(round(st.median(smeds(c8, "s6").values()), 6)), src)
+    put("RqPreSixPctAtMID", f"{100 * sum(c['s6'] >= MID for c in c8) / len(c8):.0f}", src)
+    m8 = defaultdict(list)
+    for r in rows:
+        if S.primary_spec_ignoring_pubstatus(r) and r.delta_acc is not None:
+            t = (r.tie_group_id or "").strip()
+            m8[(r.study, t) if t.upper() not in {"NA", "NR", ""} else (r.study, id(r))].append(r.delta_acc)
+    v8 = [st.median(v) for v in m8.values()]
+    put("RqPreMainPctAtMID", f"{100 * sum(x >= MID for x in v8) / len(v8):.0f}", src + " (S8, share at or above the MID)")
+    put("RqPreMainN", len(v8), src + " (S8 comparisons, to check against the main pipeline)")
+    put("RqPreSixMedian", sgn(round(med(c8, "s6"), 6)), src); put("RqPreSixCIlo", sgn(lo), src); put("RqPreSixCIhi", sgn(hi), src)
     for tag, cs in (("Own", own), ("Rerun", rerun)):
+        v3 = slevel(cs)
+        put(f"RqCond{tag}StudyMedian", sgn(round(v3[0], 6)), src + " median of study medians"); put(f"RqCond{tag}StudyCIlo", sgn(v3[1]), src); put(f"RqCond{tag}StudyCIhi", sgn(v3[2]), src)
         for t2, c2 in (("", cs), ("Drop", [c for c in cs if c["study"] not in shared])):
             lo, hi = ci(c2, "s6")
             put(f"RqCond{tag}{t2}K", K(c2), src); put(f"RqCond{tag}{t2}N", len(c2), src)
@@ -1013,13 +1175,13 @@ def compute_conditions() -> None:
         by = defaultdict(list)
         for c in comp:
             by[f(c)].append(c)
-        lines.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\textbf{{{lab}}}}} \\\\")
+        lines.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\textbf{{{lab}}}}} \\\\")
         for lev in sorted((x for x in by if x), key=lambda x: (LAST.get(x, 0), x)) + ([None] if None in by else []):
             cs = by[lev]; res[(lab, lev)] = cs
             cells += lev is not None
-            iv = f" ({g(ci(cs, 's6')[0])} to {g(ci(cs, 's6')[1])})" if K(cs) >= 5 else ""
+            iv = f" ({g(ci(cs, 's6')[0])} to {g(ci(cs, 's6')[1])})" if K(cs) >= 10 else ""
             d_ = [c for c in cs if c["study"] not in shared]; o_ = [c for c in cs if c["r"].raw["arm_class"] == "mas_comparator_run"]
-            lines.append(f"\\quad {lev or 'Not reported or unclear'} & {K(cs)} / {len(cs)} & {g(med(cs, 'gain'))} & {g(med(cs, 's6'))}{iv} & "
+            lines.append(f"\\quad {lev or 'Not reported or unclear'} & {K(cs)} / {len(cs)} & {g(med(cs, 'gain'))} & {g(med(cs, 's6'))}{iv} & {g(st.median(smeds(cs, 's6').values()))} & "
                          f"{g(med(d_, 's6')) if d_ else '--'} & {g(med(o_, 's6')) + f' ({K(o_)})' if o_ else '--'} \\\\")
     put("RqCondSplits", len(splits), src + " (conditions and design features examined)")
     put("RqCondCells", cells, src + " (groups examined)")
@@ -1030,9 +1192,28 @@ def compute_conditions() -> None:
     weak = res[("Accuracy of the matched baseline", "Below 70\\%")]
     strong = res[("Accuracy of the matched baseline", "85\\% or above")]
     wd = [c for c in weak if c["study"] not in shared]
+    mid = res[("Accuracy of the matched baseline", "70 to below 85\\%")]; lo, hi = ci(mid, "s6")
+    midr = [c for c in mid if c["r"].raw["arm_class"] == "mas_comparator_run"]
+    put("RqCondMidK", K(mid), src); put("RqCondMidMedian", sgn(round(med(mid, "s6"), 6)), src + " pp over the strongest single agent, baseline 70 to below 85%")
+    put("RqCondMidCIlo", sgn(lo), src); put("RqCondMidCIhi", sgn(hi), src)
+    put("RqCondMidRerunK", K(midr), src); put("RqCondMidRerunMedian", sgn(round(med(midr, "s6"), 6)), src + " same, systems re-run by others")
+    fewr = [c for c in res[("Number of agents", "3 or 4")] if c["r"].raw["arm_class"] == "mas_comparator_run"]
+    put("RqCondAgentsFewRerunK", K(fewr), src); put("RqCondAgentsFewRerunMedian", sgn(round(med(fewr, "s6"), 6)), src + " same, systems re-run by others")
+    assert lo > 0 and med(fewr, "s6") > 0, "design by condition: moderate baseline and small teams no longer favorable"
     put("RqCondWeakMedian", sgn(round(med(weak, "s6"), 6)), src + " pp over the strongest single agent, baseline below 70%")
     put("RqCondWeakDropMedian", sgn(round(med(wd, "s6"), 6)), src + " same, without ST104 and ST115")
     lo, hi = ci(wd, "s6"); put("RqCondWeakDropCIlo", sgn(lo), src); put("RqCondWeakDropCIhi", sgn(hi), src)
+    put("RqCondWeakStudyMedian", sgn(round(st.median(smeds(weak, "s6").values()), 6)), src + " same, median of study medians")
+    wh = [c for c in wd if c["study"] != "ST065"]
+    put("RqCondWeakDropHardMedian", sgn(round(med(wh, "s6"), 6)), src + " same, without ST104, ST115 and ST065")
+    for tag, key in (("DebateYes", ("Debate", "Yes")), ("DebateNo", ("Debate", "No")), ("AdaptYes", ("Adaptive routing", "Yes")),
+                     ("AdaptNo", ("Adaptive routing", "No"))):
+        cs = res[key]; rr = [c for c in cs if c["r"].raw["arm_class"] == "mas_comparator_run"]
+        put(f"RqCond{tag}K", K(cs), src); put(f"RqCond{tag}Median", sgn(round(med(cs, "s6"), 6)), src + " pp over the strongest single agent")
+        put(f"RqCond{tag}RerunMedian", sgn(round(med(rr, "s6"), 6)), src + " same, systems re-run by others"); put(f"RqCond{tag}RerunK", K(rr), src)
+    for tag, lev in (("Hetero", "Yes"), ("OneModel", "No")):
+        cs = [c for c in res[("Different models combined", lev)] if c["r"].raw["arm_class"] == "mas_proposed"]
+        put(f"RqCond{tag}OwnMedian", sgn(round(med(cs, "s6"), 6)), src + " same, systems run by their authors"); put(f"RqCond{tag}OwnK", K(cs), src)
     put("RqCondStrongMedian", sgn(round(med(strong, "s6"), 6)), src + " pp over the strongest single agent, baseline 85% or above")
     r_ = [c for c in res[("Different models combined", "Yes")] if c["r"].raw["arm_class"] == "mas_comparator_run"]
     put("RqCondHeteroRerunMedian", sgn(round(med(r_, "s6"), 6)), src); put("RqCondHeteroRerunK", K(r_), src)
@@ -1046,6 +1227,10 @@ def compute_conditions() -> None:
         ser[(c["study"], c["sys"], c["r"].eg_id)].append(c)
     out_ = defaultdict(list)
     for (s_, sy, eg), cs in ser.items():
+        # A system built from several models has no single "weaker model": its baselines differ by team, not by model
+        # (ST005, ST087, one system of ST115; restriction added after review, 2026-12-21).
+        if any((c["r"].raw["m_hetero"] or "").strip().upper() == "TRUE" for c in cs):
+            continue
         a, b = min(cs, key=lambda c: c["base"]), max(cs, key=lambda c: c["base"])
         if b["base"] - a["base"] >= 3:
             d_ = round(a["s6"] - b["s6"], 6)
@@ -1062,11 +1247,8 @@ def compute_conditions() -> None:
     put("RqWeakK", len(verdict), src + " (studies with one system on one benchmark and baselines at least 3 pp apart)")
     put("RqWeakYes", cnt["weaker"], src); put("RqWeakNo", cnt["stronger"], src); put("RqWeakMixed", cnt["mixed"], src)
     put("RqWeakDropK", sum(dropped.values()), src + " without ST104 and ST115"); put("RqWeakDropYes", dropped["weaker"], src + " without ST104 and ST115")
-    assert (cnt["weaker"], cnt["stronger"], cnt["mixed"]) == (7, 2, 3), "'seven, two and three studies' no longer true"
-
-    h56 = [c["s6"] for c in res[("Different models combined", "Yes")] if c["study"] == "ST056"]
-    o56 = [c["s6"] for c in res[("Different models combined", "No")] if c["study"] == "ST056"]
-    assert max(h56) < 0 < min(o56), "ST056: one-model system ahead of systems of different models"
+    put("RqWeakSingle", sum(len(v) == 1 for v in out_.values()), src + " (studies with one series only)")
+    put("RqWeakSignP", f"{sign_test_two_sided(cnt['weaker'], cnt['stronger']):.2f}", src + " (exact two-sided sign test, mixed studies left out)")
 
     # --- guards for the design table: adaptive against fixed collaboration in ST057 on MedQA
     arms = defaultdict(set); ratio = defaultdict(set)
@@ -1077,8 +1259,61 @@ def compute_conditions() -> None:
     pairs = [dict(v) for v in arms.values() if len(v) == 2]
     assert len(pairs) == 4 and all(p["mdagents"] > p["medagents"] for p in pairs), "ST057: adaptive ahead of fixed on all four models"
     assert all(len(v) == 1 for v in ratio.values())
+    # Calls per question printed in the report (section 4.4): 5-shot CoT-SC 6.0, MDAgents 9.3, MedAgents with five agents 20.3
+    calls = {"RqSoloCalls": 6.0, "RqAdaptiveCalls": 9.3, "RqFixedCalls": 20.3}
+    assert calls["RqAdaptiveCalls"] < 0.5 * calls["RqFixedCalls"], "abstract: under half the cost (ST057)"
+    assert abs(9.3 / 6.0 - next(iter(ratio["mdagents"]))) < 0.01 and abs(20.3 / 6.0 - next(iter(ratio["medagents"]))) < 0.01
+    for k_, v_ in calls.items():
+        put(k_, f"{v_:.1f}", "ST057, section 4.4 of the report (calls per question)")
     put("RqAdaptiveRatio", f"{next(iter(ratio['mdagents'])):.2f}", src + " (ST057, adaptive system, calls)")
     put("RqFixedRatio", f"{next(iter(ratio['medagents'])):.2f}", src + " (ST057, fixed five-agent system, calls)")
+
+
+def compute_corpus() -> None:
+    """Description of every included study with extraction tables (added after review, 2026-12-21): risk of bias and
+    benchmark, and how full-text disagreements of the main search ended. Feeds no estimate. Benchmarks come from the
+    reconciled table where there is one and otherwise from the table of the first extraction agent."""
+    def rd_(path):
+        with (ROOT / path).open(newline="", encoding="utf-8-sig") as fh:
+            return list(csv.DictReader(fh))
+    ids = {r["study_id"] for r in rd_("analysis/outputs/exclusion_decomposition.csv")}
+    rob = {r["study_id"]: r["overall"].strip() for b in ("01", "02", "03") for r in rd_(f"protocol/rob_final_batch{b}.csv")}
+    assert set(rob) == ids, "every extracted study has a risk-of-bias rating"
+    c = Counter(rob.values())
+    src = "protocol/rob_final_batch01-03.csv (every included study with extraction tables)"
+    put("RqAllRobHigh", c["high"], src); put("RqAllRobSome", c["some concerns"], src); put("RqAllRobLow", c["low"], src)
+    cov = {r["studies"]: float(r["coverage_pct"]) for r in rd_("analysis/outputs/bootstrap_coverage.csv")}
+    put("RqCoverFive", f"{cov['5']:.0f}", "analysis/outputs/bootstrap_coverage.csv (coverage of the 95% interval, 5 studies, %)")
+    put("RqCoverTen", f"{cov['10']:.0f}", "analysis/outputs/bootstrap_coverage.csv (10 studies, %)")
+    fam = study_benchmarks()
+    src = "extraction/v2/reconciled, else extraction/v2/EA (benchmark families by study)"
+    for tag, lab in (("MedQA", "MedQA"), ("PubMedQA", "PubMedQA"), ("MedMCQA", "MedMCQA"), ("MMLU", "MMLU-med")):
+        put(f"RqAll{tag}", sum(lab in fam[s_] for s_ in ids), src)
+    dis = [r for r in rd_("screening/S3/S3_final.csv") if "defaulted to exclude" in r["settled_by"]]
+    assert all(r["include"] == "False" for r in dis)
+    merged = int(re.search(r"DisagreementsSThree\}\{(\d+)", (HERE / "numbers_extra.tex").read_text(encoding="utf-8")).group(1))
+    put("RqDisagreeSettled", merged - len(dis), "screening/S3/S3_final.csv (full-text disagreements settled by the written rules)")
+    g_ = Counter(r["binding_gate"] for r in rd_("analysis/outputs/exclusion_decomposition.csv") if r["status"] != "in_primary_analysis")
+    put("RqGateOther", sum(v for k, v in g_.items() if "preprint" not in k and k != "eg_tier not primary"),
+        "analysis/outputs/exclusion_decomposition.csv (extracted studies outside the primary analysis for other reasons)")
+    put("RqDisagreeDefaulted", len(dis), "screening/S3/S3_final.csv (full-text disagreements excluded by default, awaiting the review lead)")
+
+
+def study_benchmarks() -> dict:
+    """study -> set of benchmark labels, for the overview of all included studies."""
+    out = defaultdict(set)
+    done = {p.stem for p in (ROOT / "extraction/v2/reconciled").glob("ST*.csv")}
+    files = [*(ROOT / "extraction/v2/reconciled").glob("ST*.csv"), *(ROOT / "extraction/v2/EA").glob("*.csv")]
+    for p in files:
+        with p.open(newline="", encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                if p.stem not in done and r["study_id"] in done:
+                    continue
+                f = r["eg_id"].split("|")[0].strip().lower()
+                gen = f in {"mmlu", "mmlu_general", "mmlu_pro_general"} or f.startswith(("mmlupro", "mmlu_pro_"))
+                out[r["study_id"]].add({"medqa": "MedQA", "medmcqa": "MedMCQA", "pubmedqa": "PubMedQA"}.get(f)
+                                       or ("MMLU-med" if f.startswith("mmlu") and not gen else "other"))
+    return out
 
 
 def r_sys(r) -> str:
@@ -1091,6 +1326,7 @@ def main() -> None:
     compute_rq3_rq4_sources()
     compute_outline_tables()
     compute_conditions()
+    compute_corpus()
     lines = ["% GENERATED by emit_rq_numbers.py -- do not edit by hand. Sources: numbers_rq_manifest.json."]
     for k in sorted(macros):
         lines.append(f"\\newcommand{{\\{k}}}{{{macros[k]}\\xspace}}")

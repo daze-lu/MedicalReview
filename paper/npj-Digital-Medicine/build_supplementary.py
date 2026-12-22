@@ -63,7 +63,7 @@ PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsecti
     # Supplementary Tables are cited here by the builders' historical numbers, which renumber_npj() maps to
     # npj numbers (NPJ_NUMBER: historical 1 -> npj 5, 2 -> 1, 3 -> 4, 4 -> 3, 5 -> 2, 6 -> 8, 7 -> 6, 8 -> 7).
     # Main-text tables (2026-12-21): 1 studies, 2 risk of bias, 3 RQ1, 4 RQ2, 5 RQ3 difficulty, 6 RQ4,
-    # 7 GRADE, 8 evaluation standard, 9 RQ summary; Fig. 1 PRISMA flow, Fig. 2 per study.
+    # 7 GRADE, 8 evaluation standard, 9 RQ summary; Fig. 1 PRISMA flow, Fig. 2 per study, Fig. 3 agents (RQ2), Fig. 4 difficulty (RQ3).
     ("1", "Title", "Title"),
     ("2", "Abstract", "Abstract"),
     ("3", "Rationale", "Introduction, paragraphs 1 to 5"),
@@ -79,27 +79,27 @@ PRISMA = [  # (item, topic, location in main.tex or the SI; section and subsecti
     ("12", "Effect measures", "Methods: Data collection and data items; Synthesis"),
     ("13a", "Synthesis: eligibility for each synthesis", "Methods: Synthesis"),
     ("13b", "Synthesis: data preparation", "Methods: Data collection and data items (matched baseline, tie sets); Synthesis"),
-    ("13c", "Synthesis: tabulation and display", "Results: Tables 1 and 3 to 6, Fig. 2; Supplementary Note 2; Supplementary Tables 5, 7 and 8"),
-    ("13d", "Synthesis: methods", "Methods: Synthesis; Statistics and reproducibility"),
-    ("13e", "Synthesis: heterogeneity", "Methods: Synthesis"),
-    ("13f", "Synthesis: sensitivity analyses", "Methods: Synthesis"),
+    ("13c", "Synthesis: tabulation and display", "Results: Tables 1 and 3 to 6, Figs. 2 to 4; Supplementary Note 2; Supplementary Tables 5, 7 and 8"),
+    ("13d", "Synthesis: methods", "Methods: Synthesis; Analysis for each research question; Statistics and reproducibility"),
+    ("13e", "Synthesis: heterogeneity", "Methods: Analysis for each research question"),
+    ("13f", "Synthesis: sensitivity analyses", "Methods: Analysis for each research question (RQ1)"),
     ("14", "Reporting bias assessment", "Methods: Reporting bias and certainty of evidence"),
     ("15", "Certainty assessment", "Methods: Reporting bias and certainty of evidence"),
     ("16a", "Study selection", "Results: Study selection; Fig. 1"),
     ("16b", "Excluded studies that might appear to meet the criteria", "Not compiled separately (deviation, Supplementary Table 1); included studies not admitted to synthesis, with reasons: Results: Study selection; Supplementary Table 2; reason codes of every full-text exclusion: screening records (Data availability)"),
     ("17", "Study characteristics", "Results: Characteristics of the primary studies; Table 1; Supplementary Table 2 (all included studies)"),
     ("18", "Risk of bias in studies", "Results: Risk of bias; Table 2; Supplementary Table 3"),
-    ("19", "Results of individual studies", "Table 1; Fig. 2; Supplementary Tables 5, 7 and 8"),
+    ("19", "Results of individual studies", "Table 1; Figs. 2 to 4; Supplementary Tables 5, 7 and 8"),
     ("20a", "Results of syntheses: characteristics", "Results: Characteristics of the primary studies; Risk of bias; Certainty of evidence and reporting practice; Tables 2 and 8"),
-    ("20b", "Results of syntheses: statistical results", "Results: Accuracy gain and choice of single-agent baseline (median, CI, sign test); Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Tables 3 to 6 and 9; Supplementary Note 2"),
-    ("20c", "Results of syntheses: heterogeneity", "Results: Accuracy gain and choice of single-agent baseline; Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
-    ("20d", "Results of syntheses: sensitivity analyses", "Results: Accuracy gain and choice of single-agent baseline (summary); Supplementary Note 2 (table of sensitivity analyses)"),
+    ("20b", "Results of syntheses: statistical results", "Results: RQ1: Accuracy gain over single-agent baselines (median, CI, sign test); RQ2: Effect of the number of agents on accuracy and cost; RQ3: Accuracy gain on hard and easy questions; RQ4: Accuracy and cost of collaboration mechanisms; Conditions under which collaboration helped; Tables 3 to 6 and 9; Supplementary Note 2"),
+    ("20c", "Results of syntheses: heterogeneity", "Results: RQ1: Accuracy gain over single-agent baselines; RQ2: Effect of the number of agents on accuracy and cost; RQ3: Accuracy gain on hard and easy questions; RQ4: Accuracy and cost of collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
+    ("20d", "Results of syntheses: sensitivity analyses", "Results: RQ1: Accuracy gain over single-agent baselines; Table 3; Supplementary Note 2.1 (S1 to S9; S2 could not be estimated and S5 failed the retention criterion)"),
     ("21", "Reporting biases", "Results: Certainty of evidence and reporting practice"),
     ("22", "Certainty of evidence", "Results: Certainty of evidence and reporting practice; Table 7"),
     ("23a", "Discussion: interpretation", "Discussion, paragraphs 1 to 4"),
-    ("23b", "Discussion: limitations of the evidence", "Conclusion, paragraph 2; Discussion, paragraphs 1 to 4"),
-    ("23c", "Discussion: limitations of the review process", "Conclusion, paragraph 2"),
-    ("23d", "Discussion: implications", "Discussion, last paragraph; Conclusion, paragraph 3; Table 8"),
+    ("23b", "Discussion: limitations of the evidence", "Discussion, paragraph on limitations"),
+    ("23c", "Discussion: limitations of the review process", "Discussion, paragraph on limitations"),
+    ("23d", "Discussion: implications", "Discussion (effective design; conditions; closing paragraph); Tables 8 and 10"),
     ("24a", "Registration", "Methods: Protocol, registration, and deviations"),
     ("24b", "Protocol", "Methods: Protocol, registration, and deviations (protocol, analysis plan and amendment log in the repository; Data availability)"),
     ("24c", "Amendments", "Methods: Protocol, registration, and deviations; Supplementary Table 1"),
@@ -131,16 +131,16 @@ PRISMA_S = [  # (item, topic, location in main.tex or the SI)
 _NPJ_PRISMA, _NPJ_PRISMA_S = PRISMA, PRISMA_S
 
 SWIM = [  # (item, topic, location); SWiM reporting guideline (Campbell et al., BMJ 2020), items 1a-9
-    ("1a", "Grouping studies for synthesis: groups and rationale", "Methods: Eligibility criteria (benchmark tiers; evaluation groups by version, split and sampling); Synthesis (admission to the primary analysis; analyses by research question; subgroups)"),
+    ("1a", "Grouping studies for synthesis: groups and rationale", "Methods: Eligibility criteria (benchmark tiers; evaluation groups by version, split and sampling); Synthesis (admission to the primary analysis); Analysis for each research question"),
     ("1b", "Grouping studies for synthesis: changes after the protocol", "Methods: Protocol, registration, and deviations; Synthesis; Supplementary Table 1"),
     ("2", "Standardized metric and transformation methods", "Methods: Data collection and data items (accuracy gain in percentage points; cost ratio per metric, never pooled)"),
     ("3", "Synthesis methods", "Methods: Synthesis (no meta-analysis, with reasons; medians); Statistics and reproducibility (cluster bootstrap intervals; sign test)"),
     ("4", "Criteria used to prioritize results for summary and synthesis", "Methods: Data collection and data items (matched-baseline hierarchy; tie sets); Synthesis (admission criteria; headline summary)"),
-    ("5", "Investigation of heterogeneity in reported effects", "Methods: Synthesis (subgroups; sensitivity analyses; within-study ablations); Results: Accuracy gain and choice of single-agent baseline (sensitivity analyses; baseline variation across studies); Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
+    ("5", "Investigation of heterogeneity in reported effects", "Methods: Analysis for each research question (conditions; sensitivity analyses; within-study ablations); Results: RQ1: Accuracy gain over single-agent baselines (sensitivity analyses; baseline variation across studies); RQ2: Effect of the number of agents on accuracy and cost; RQ3: Accuracy gain on hard and easy questions; RQ4: Accuracy and cost of collaboration mechanisms; Supplementary Tables 4, 7 and 8"),
     ("6", "Certainty of evidence", "Methods: Reporting bias and certainty of evidence; Results: Certainty of evidence and reporting practice; Table 7"),
-    ("7", "Data presentation methods", "Methods: Statistics and reproducibility; Tables 1 and 3 to 6; Fig. 2; Supplementary Tables 5, 7 and 8"),
-    ("8", "Reporting results", "Results: Accuracy gain and choice of single-agent baseline; Number of agents and inference cost; Item difficulty; Collaboration mechanisms; Tables 3 to 6 and 9; Supplementary Note 2"),
-    ("9", "Limitations of the synthesis", "Conclusion, paragraph 2; Discussion"),
+    ("7", "Data presentation methods", "Methods: Statistics and reproducibility; Tables 1 and 3 to 6; Figs. 2 to 4; Supplementary Tables 5, 7 and 8"),
+    ("8", "Reporting results", "Results: RQ1: Accuracy gain over single-agent baselines; RQ2: Effect of the number of agents on accuracy and cost; RQ3: Accuracy gain on hard and easy questions; RQ4: Accuracy and cost of collaboration mechanisms; Conditions under which collaboration helped; Tables 3 to 6 and 9; Supplementary Note 2"),
+    ("9", "Limitations of the synthesis", "Discussion, paragraph on limitations"),
 ]
 _NPJ_SWIM = SWIM
 
@@ -289,7 +289,9 @@ RQ_ROW_PREFIXES = ("Research questions regrouped", "Cells for the spread of sing
                    "Within-study ablations that change", "Spread of single-agent baseline accuracy",
                    "Collaboration-component ablations (RQ4)", "Expected chance excess of the strongest",
                    "Research questions reworded", "Agent-number contrasts of ST129",
-                   "Exploratory comparison of conditions")
+                   "Exploratory comparison of conditions", "Re-analysis of ST063 by item difficulty",
+                   "Agent-number results printed in ST041", "Post hoc checks added after a review",
+                   "Second correction of the S6 comparator", "The protocol would have admitted a preprint")
 # Ablated components among the codebook's six main contrast factors, as the 2026-12-18 RQ4 row of
 # si_amendments_en.csv names them; table_amendments() checks them against tables/si_rq_ablations.csv.
 PRESPEC_NAMED = {"m_debate", "m_role", "m_verify", "ctl_adaptive"}
@@ -428,7 +430,7 @@ RQ_CORRESPONDENCE = [
     ("Number of agents, accuracy at each agent count, rounds, inference cost", "RQ2 (H1)",
      "Pre-specified contrasts; the agent-count curve rules (more-minus-fewer orientation, ladder "
      "detection at three or more counts) were fixed later and are labeled post hoc clarification"),
-    ("Self-consistency (any cost; near-equal cost)", "RQ1 (H4)",
+    ("Chain-of-thought with self-consistency (any cost; near-equal cost)", "RQ1 (H4)",
      "Pre-specified; the near-equal-cost window (R between 0.8 and 1.25, any unit) is a previous post "
      "hoc extension, fixed at these bounds and not widened afterwards"),
     ("Difficulty stratification as reported by each study", "RQ3 (H3)",
@@ -611,6 +613,22 @@ def table_included() -> list[str]:
            r"\begin{longtable}{@{}p{1.3cm}p{8.4cm}p{0.8cm}p{4.3cm}@{}}", r"\toprule",
            r"Study & First report (identifier) & Year & Status \\", r"\midrule", r"\endhead"]
     exd_by_id = {r["study_id"]: r for r in exd}
+    overview = npj_locations()  # benchmarks and overall risk of bias of every study (added after review, 2026-12-21)
+    if overview:
+        import emit_rq_numbers as erq
+        fam = erq.study_benchmarks()
+        rob = {r["study_id"]: r["overall"].strip() for b in ("01", "02", "03")
+               for r in read(f"protocol/rob_final_batch{b}.csv")}
+        done = {p.stem for p in (ROOT / "extraction/v2/reconciled").glob("ST*.csv")}
+        order = ["MedQA", "MedMCQA", "MMLU-med", "PubMedQA", "other"]
+        i = out.index(r"\begin{longtable}{@{}p{1.3cm}p{8.4cm}p{0.8cm}p{4.3cm}@{}}")
+        out[i] = r"\begin{longtable}{@{}p{1.3cm}p{6.1cm}p{0.8cm}>{\raggedright\arraybackslash}p{2.6cm}p{1.0cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}"
+        out[out.index(r"Study & First report (identifier) & Year & Status \\")] = \
+            r"Study & First report (identifier) & Year & Benchmarks & Risk of bias & Status \\"
+        k = next(j for j, x in enumerate(out) if x.startswith(r"\textbf{Source.}"))
+        out[k:k] = [r"Benchmarks, those with extracted rows (MMLU-med, medical subsets of MMLU; other, any other set). Risk of bias, "
+                    r"overall judgment. $^{*}$Values read by two AI agents but not reconciled; the benchmarks are those of the first agent. "
+                    r"--, not extracted yet.", ""]
     # 2026-12-20 (A-013 cascade): every included study is listed, including the late inclusions
     # without extraction tables yet, which get the status "Awaiting extraction".
     for sid in sorted(set(reports) | set(exd_by_id)):
@@ -628,6 +646,12 @@ def table_included() -> list[str]:
             status = GATES.get(r["binding_gate"], r["binding_gate"])
         n = refs.get(sid.lower()) if r is not None and r["status"] == "in_primary_analysis" else None
         tag = f"{sid} [{n}]" if n else sid
+        if overview:
+            bm = ", ".join(x for x in order if x in fam.get(sid, ())) if r is not None else "--"
+            star = "" if r is None or sid in done else "$^{*}$"
+            rb = {"low": "Low", "some concerns": "Some", "high": "High"}.get(rob.get(sid, ""), "--")
+            out.append(f"{tag}{star} & {title} & {tex(g.get('year', ''))} & {bm} & {rb} & {status} \\\\")
+            continue
         out.append(f"{tag} & {title} & {tex(g.get('year', ''))} & {status} \\\\")
     out += [r"\bottomrule", r"\end{longtable}", ""]
     return out
@@ -647,7 +671,7 @@ def table_rob(primary: list[str]) -> list[str]:
            r"\textbf{Domains.} D1, baseline comparability; D2, evaluation set and sampling; D3, model-version "
            "traceability; D4, randomness and uncertainty; D5, selective reporting; D6, separability of "
            "attribution. Judgment levels: Low, Some (some concerns), High; the definitions and the critical "
-           "domains (D1, D5, D6) are in the main text (Methods: Risk of bias).",
+           "domains (D1, D5, D6) are in Methods (Risk of bias).",
            "",
            r"\textbf{Source.} Deposited data; files \texttt{protocol/}\allowbreak\texttt{rob\_final\_batch01--03.csv}, "
            "which give the cited text location and reason for every judgment.",
@@ -1028,7 +1052,7 @@ def main() -> None:
     doc = [r"% GENERATED by build_supplementary.py -- do not edit by hand. Compile with XeLaTeX.",
            r"\documentclass[10pt]{article}",
            r"\usepackage[a4paper,margin=2.2cm]{geometry}",
-           r"\usepackage{booktabs,longtable,array,xspace,amsmath,fvextra,xcolor,pdflscape}",
+           r"\usepackage{graphicx,booktabs,longtable,array,xspace,amsmath,fvextra,xcolor,pdflscape}",
            rf"\usepackage{{xeCJK}}\setCJKmainfont[AutoFakeBold=2.5]{{{cjk}}}\setCJKmonofont{{{cjk}}}",
            r"\xspaceaddexceptions{\% \ensuremath \_ \$ \{ \} \/}",
            r"\usepackage[hidelinks]{hyperref}",  # PDF bookmarks from the headings (navigation)
@@ -1063,7 +1087,7 @@ def main() -> None:
            "",
            r"\begin{description}",
            r"\item[Note 1] Search strategies: databases, search terms, rules for each database, and the citation search.",
-           r"\item[Note 2] Additional results for the four research questions, with the sensitivity analyses.",
+           r"\item[Note 2] Additional results for the four research questions, with the sensitivity analyses and Supplementary Figures 1 to 3.",
            r"\item[Table 1] Included main-search studies and their status in the primary analysis.",
            r"\item[Table 2] All comparisons in the primary analysis.",
            r"\item[Table 3] Descriptive subgroups of the primary comparisons (model scale, agent number, "

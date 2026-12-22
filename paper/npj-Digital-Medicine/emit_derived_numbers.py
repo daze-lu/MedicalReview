@@ -297,6 +297,15 @@ def compute() -> None:
     put("DvSSixPreK", s6["k"], src_old)
     put("DvSSixPreMainK", old["arms"]["reconciled"]["main"]["k"], src_old.replace("sensitivity S6", "main k"))
 
+    # --- S6 before the second correction of its comparator (ST008 and ST056, 2026-12-21)
+    old2 = json.loads(subprocess.run(["git", "show", "b27d64d:analysis/outputs/analysis_provisional.json"],
+                                     capture_output=True, text=True, cwd=ROOT, check=True, encoding="utf-8").stdout)
+    s6b = next(v for v in old2["arms"]["reconciled"]["sensitivity"] if str(v.get("label", "")).startswith("S6"))
+    src_b = "git show b27d64d:analysis/outputs/analysis_provisional.json (arms.reconciled.sensitivity S6)"
+    put("DvSSixMidMedian", sgn(s6b["median"]), src_b)
+    put("DvSSixMidCIlo", sgn(s6b["ci_lo"]), src_b)
+    put("DvSSixMidCIhi", sgn(s6b["ci_hi"]), src_b)
+
     # --- robustness (plan section 9.4): the analysis code judges the shift of the median of study-level
     # medians; the text also shows the shift of the median over comparisons. Both are computed here from
     # the shared macros, and the build stops if the two levels would give different verdicts.

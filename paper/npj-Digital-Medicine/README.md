@@ -51,14 +51,13 @@ parts/02_introduction       引言（6 段：背景与意义 → RQ1–RQ4 各�
 parts/03_results            结果：开篇导览段（重述 RQ1–RQ4、说明各小节结构）、筛选（Fig. 1）、研究特征（Table 1）、
                             偏倚（Table 2）、RQ1（Fig. 2、Table 3）、RQ2、RQ3、RQ4（Table 4 各问题证据汇总）、
                             报告实践（Table 5 评价标准）、GRADE（Table 6）、Summary（末段回应研究目标）
-parts/04_discussion         讨论（按 RQ1→RQ4，含"有效多代理框架的关键属性与场景匹配"段；局限移至 Conclusion）
-parts/07_conclusion         结论（3 段：总结与贡献；局限、风险与偏倚；未来工作）（2026-12-21 ROUND v5 新增）
+parts/04_discussion         讨论（RQ1→RQ4、有效设计、适用条件、局限段、结语段；npj 不允许 Limitations/Conclusion 小节）
 parts/05_methods            方法（含 Statistics and reproducibility；RQ3 定义样本级与数据集级两层难度）
 parts/06_declarations       数据与代码可用性（GitHub 占位链接）、资助（无）、作者贡献（三作者方案）、利益冲突（无）
 parts/08_si_note2           补充材料 Note 2（RQ1–RQ4 的补充结果，含敏感性分析表；由 build_supplementary.py 引入）（2026-12-21 新增）
 si_readable.py              补充材料 Note 1（检索词表，自动核对可逐字还原 12 个库的检索式）与 Table 2、7 的可读标签（2026-12-21 新增）
 supplementary_search_queries.txt  Supplementary Data 1：各库原始检索式（由 build_supplementary.py 生成）
-figures/                    流程图（宏驱动）、逐研究图（生成）
+figures/                    流程图（宏驱动）、逐研究图（生成）、RQ2/RQ3 图（rq2_*.pdf、rq3_*.pdf，由仓库根目录 figures/make_rq_plots.py 生成并复制）
 tables/                     Table 1 表体与补充表数据（生成）
 si_amendments_en.csv        补充表 5（修订与偏离，英文摘要）
 build_supplementary.py      生成 supplementary.tex：补充说明 1；补充表 1 纳入研究、2 比较行、3 亚组、4 偏倚、
@@ -69,6 +68,19 @@ WRITING_BRIEF_v4.md         本版写作说明（研究问题、结构、术语�
 reviews/v4/                 本版评审：REVIEW_BRIEF.md、各轮报告 roundN_<角色>.md、roundN_decisions.md
 archive/                    旧稿（draft_2026-12-17_pre-RQ/ 为改 RQ 前的版本）
 ```
+
+## 存档内容（正文 Data availability 的文件清单，2026-12-22 移至此处；路径相对仓库根目录）
+
+- 方案与分析计划：`protocol/protocol_v1.0.md`、`design/plan.md`
+- 修订、决策、执行日志：`protocol/amendments.csv`、`protocol/decision-log.md`、`protocol/execution-log.md`
+- 可行性门禁编码：`gate/`；检索式与日志：`search/`
+- 各 AI 代理的指令、裁定规则、两名评审代理的全部筛选决定与理由码：`screening/`
+- 提取模式 `extraction/schema_v1.6.json`、比较行定义 `extraction/row_grain_ruling_v1.md`、调和后数据 `extraction/v2/reconciled/`
+- 研究分组与共享基线：`screening/S3/study_groups.csv`、`screening/S3/shared_baseline_sources.csv`
+- 偏倚风险工具与判断：`protocol/rob_instrument_v3_4.md`、`protocol/rob_final_batch0*.csv`
+- 证据确定性框架与评级：`protocol/grade_framework_v1.md`、`analysis/outputs/grade_reconciled.json`
+- 生成的补充数据表：`paper/npj-Digital-Medicine/tables/si_*.csv`；数字溯源清单：`numbers*_manifest.json`
+- 纳入文献全文受版权保护，不随仓库分发
 
 **注意**：`analysis/lib/`、`parts/`、`emit_derived_numbers.py`、`emit_rq_numbers.py`、`build_npj.py` 目前未纳入
 git（`.gitignore` 排除了 `lib/` 与 `parts/`），克隆仓库无法复现，提交前须由作者处理。
@@ -128,3 +140,11 @@ git（`.gitignore` 排除了 `lib/` 与 `parts/`），克隆仓库无法复现�
   `format.in.ed.booktitle` 漏了开头的 `booktitle`，导致所有无编者的会议论文条目 BibTeX 报
   "can't pop an empty literal stack"，且印出的参考文献缺会议名。模板目录里的原件未改动。
 - 该类选项下版心只有 372pt 宽，表格都按此宽度重排；逐研究特征表用横排表（`sidewaystable`）。
+
+## 2026-12-21 五位 AI 评审后的修订（v5）
+
+- 合并后的问题清单与处理状态：`reviews/v5/combined_review_2026-12-21.md`。
+- 新脚本（仓库根目录运行）：`extraction/v2/s6_comparator_fix_2.py`（ST008、ST056 的 S6 对照）、
+  `extraction/v2/st002_agent_count_fix.py`、`tables/rq3_st063_uncertainty.py`（现含 ST063 全部五个基线与 ST065）、
+  `analysis/bootstrap_coverage_simulation.py`。两项数据更正都待研究者确认。
+- 重建顺序：上述脚本 → `analysis/main_analysis.py`、`grade.py`、`exclusion_decomposition.py` → `emit_*` → `build_npj.py`、`build_supplementary.py` → LaTeX。

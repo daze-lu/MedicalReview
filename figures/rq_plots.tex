@@ -1,0 +1,50 @@
+% Plots for RQ2 and RQ3, collected in one PDF. The five plots are drawn from the data by figures/make_rq_plots.py.
+% Compile from the repository root: python figures/make_rq_plots.py; latexmk -pdf -cd figures/rq_plots.tex
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,caption,xcolor}\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=9pt}
+\newcommand{\pp}{\,pp}\pagestyle{plain}\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries Plots for the research questions}\\[3pt]
+{\color{gray}Working document of the review, not part of the manuscript. Lines join tested values only; nothing is pooled or fitted.}
+
+\bigskip
+{\large\bfseries RQ2: number of agents}
+
+\begin{figure}[!h]
+\includegraphics[width=\textwidth]{rq2_medagents_curves.pdf}
+\caption{\textbf{In MedAgents, accuracy rose with the first added experts and then fell.} ST041, values read from Figure~3 of the study, which does not name the
+model. The count is of one group of experts, not of the whole team. The dotted line marks the number with the highest accuracy.}
+\end{figure}
+
+\begin{figure}[!h]
+\includegraphics[width=\textwidth]{rq2_other_curves.pdf}
+\caption{\textbf{In the other studies, the pattern differed.} Every panel spans 14\pp\ (gridlines every 5\pp), so changes can be compared
+between panels but levels cannot. ST041: experts of one specialty, from its Table~7. ST048: one agent is a chain-of-thought baseline.
+ST074 (KAMAC): initial experts; the team can grow. ST083: the size of the experience library changes with the number of experts. ST001: from the author preprint.}
+\end{figure}
+
+\begin{figure}[p]
+\includegraphics[width=\textwidth]{rq2_gain_per_agent.pdf}
+\caption{\textbf{What each added agent changed (pp per agent), for all 24 curves.} Blue, accuracy rose; red, it fell. A wide cell is a step of
+two agents and shows the average per agent. Curves of one study are not independent. $^{*}$The step from one to two agents also introduces the debate.}
+\end{figure}
+
+\clearpage
+{\large\bfseries RQ3: question difficulty}
+
+\begin{figure}[!h]
+\includegraphics[width=\textwidth]{rq3_st063_gain.pdf}
+\caption{\textbf{Multi-agent systems did not help on easy questions, helped on medium ones only over prompts without chain-of-thought (CoT), and lost to CoT on hard ones.}
+ST063 (MedAgentBoard), 200 MedQA questions, DeepSeek-V3; mean of ColaCare, MDAgents, and MedAgent. On easy questions every baseline was already at least 98.5\% accurate, so
+there was almost no room for a gain. Color shows whether the interval excludes zero. CoT-SC, CoT with self-consistency.}
+\end{figure}
+
+\begin{figure}[!h]
+\includegraphics[width=\textwidth]{rq3_st065_gain.pdf}
+\caption{\textbf{On hard questions, the gain over zero-shot prompting depended on the model.} ST065 (MedicalAgentsBench), first released run. With seven medium questions, one question changes a
+value by 14\pp, so panel b is only indicative. The set has no easy questions, because it kept only questions that fewer than half of the models of the study answered correctly. Difficulty levels come from the external scores defined in the Methods. The two scales differ.}
+\end{figure}
+\end{document}

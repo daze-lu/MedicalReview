@@ -1,0 +1,615 @@
+%% Supplementary Note 3: the complete Methods (moved from parts/05_methods.tex on 2026-12-22). No \cite here.
+%% parts/05_methods.tex -- Methods (npj Article: last main section, with subheadings; all methods in the
+%% main text). PRISMA 2020 items 5-15 and 24a-c; SWiM items 1-6. Ported 2026-12-16 from
+%% paper/ieee-tai/sections/03_methods.tex; revised in v3 round 1 (work order C-3, reviews/v3/round1_plan.md;
+%% changes listed in reviews/v3/round1_changes_C3.md). Single-anonymized review: ST022 / A-007 named.
+%% NUMBER RULE: values computed from the review data are macros. Dates, identifiers, rule counts and
+%% pre-specified thresholds are quoted from dated project records:
+%%  - freeze: protocol/protocol_v1.0.md header (A-001..A-005 incorporated); freeze commit 1adc8fe; SHA-256
+%%    in protocol/execution-log.md E-004 (the tag protocol-v1.0 no longer exists, so it is not cited);
+%%    A-006 (strategies v3 + citation search) after the freeze, before the v3 runs (search/search-log.csv).
+%%  - pilot 20-23 Sep: protocol/gap-audit_2026-09-25.md s1 (PubMed, arXiv, Google Scholar/ACL Anthology,
+%%    citation tracking; 294 rows / 68 studies; 13-study analysis with the strongest single agent as
+%%    baseline, item 13; analysis/pilot/README.md); D-006. Comparator history: design/frozen/
+%%    plan_v1.0_2026-09-20.md ("一律取准确率最高者") and plan_v1.1_2026-09-21.md (rule withdrawn, kept as
+%%    S-strongest = S6).
+%%  - search: D-011 (dev runs adopted), D-013 (sentinel gate passed 2026-10-01, SN12 via OpenAlex only),
+%%    E-008/E-010/E-014/E-018/E-029 (browser-run sources), search/dedup/*/near_duplicates.csv (listed, not
+%%    merged); date-limit details and the nine citation-search seeds are in Supplementary Note 1.
+%%  - extraction: extractor_brief.md l.46 (batch 01: 34/100 rows at the cond_id level), l.71 (pdftotext
+%%    -layout); reconciliation_brief.md (45.9%, 97%); \ArmAMedian/\ArmBMedian = each agent's own primary
+%%    analysis, median of study-level medians (moved here from the Discussion, ED-06d).
+%%  - risk of bias: AM-11 (64%); rob_instrument_v3_2/v3_3/v3_4 (D1 axes: baseline, arms, items; D-024,
+%%    D-028, D-033); D-032 (three unchecked factual premises by the execution agent, corrected).
+%%  - same underlying model: recorded for the reviewer pair (A-001, D-015); authors to confirm for the
+%%    other pairs (\authortodo).
+%%  - post hoc: near-budget window and best-of-k calculation in emit_derived_numbers.py (SE of one
+%%    accuracy sqrt(p(1-p)/n), times the expected maximum of k = 2..5 standard normals); OpenAlex title
+%%    search for published versions (D-040).
+%%  - statistics: analysis/lib/estimators.py (SEED 20260923, ITERATIONS 4000, statistics.quantiles default
+%%    'exclusive'); median_of_medians_ci in emit_manuscript_numbers.py; sign test (plan s9.5) computed by
+%%    the generator over study-level medians (\SignPos/\SignNeg/\SignZero/\SignP, reported in Results).
+%%  - data lock: \DataLockDate = last change to extraction/v2/reconciled (commit 35478ea).
+%% ROUND v4 (2026-12-17, WRITING_BRIEF_v4.md: four research questions): RQ1-RQ4 mapped to the protocol,
+%%   synthesis organized by RQ, Type B ablations and strongest-agent configuration added to extraction.
+%% ROUND v4.1 (2026-12-17, reviews/v4/round1_decisions.md; reports round1_{editor,methods,factcheck,
+%%   citations}.md). Applied here:
+%%   - item 1 / F-02, M-03, M-13: delta_base like-for-like rule as implemented (baseline_config containing
+%%     tool/rag/retriev dropped; identical study-median value of two studies of one group in
+%%     screening/S3/shared_baseline_sources.csv counted once, lower study ID kept); labelled post hoc,
+%%     decided after internal review with results seen; upper-bound clause; non-primary studies may
+%%     contribute; \RqBaseProtoCellMax replaces "never reached three".
+%%   - item 2 / F-01: shared-baseline sensitivity = planned at study grouping (SB groups, "leave one out");
+%%     implemented narrower: primary rows repeating (bench_family, model, acc_baseline, acc_mas) of another
+%%     study of the same group counted once; primary rows not reclassified.
+%%   - item 3 / M-01: H4 extension summarized by both medians, each with CI (study-level CI =
+%%     study_median_ci, bootstrap over studies of the median of study medians); "added after internal review".
+%%   - item 4 / F-05, M-07: rounds row that also removes an agent excluded (ROUND_NOT_SINGLE); agent counts
+%%     and round directions from the hand-checked lookup (AGENT_LEVELS, ROUND_FEWER).
+%%   - item 5 / F-03: R "reported or derived" (\RowsRDerived, \StudRDerived); derived kept apart; ablation
+%%     rows counted by source.
+%%   - M-04 (equal budget in whichever unit, broader than H4's call budget); M-05 (classification is of the
+%%     strongest agent's configuration); M-06 (S6 joined RQ1 after its result; H2 and H4 moved); M-08/E-18
+%%     ("component" defined; recruitment vs recruitment scoring coded apart); M-11 (one-sided clause; true
+%%     only while every H1-H4 k <= 4 -- the generator asserts k <= 5 only); M-18 (reason interaction tests
+%%     not run); C-15 kept Medprompt (it is in strongest_kind); C-17 ("written for this review");
+%%     E-08 (equal-retrieval number left to Results; RQ3 fallback shortened); E-11 (one interim clause);
+%%     E-12 (Statistics RQ list, Fig. sentence and Python sentence cut; governing principle moved first;
+%%     evaluation-standard sentence moved to certainty). F-11: "nine" -> \CitBenchmarks.
+%%   Not changed: the remaining typed process numbers have no macro (see sources above, plus: 13 + 3
+%%     adjudication rules, screening/S3/adjudication_rules_v1.md; seven studies corrected, D-042; last four
+%%     full-text batches = batches 17-20, si_amendments_en.csv row 20); SI row 22 (H2/H4 move) is the
+%%     supplement writer's.
+%%   Checked against emit_rq_numbers.py: secondary_gate = primary gates without the matched-baseline row;
+%%   it applies the baseline-chosen-on-accuracy check (r.baseline_selected_on_outcome) and reads retrieval
+%%   access under both codings (yes()), so "equal-access condition under both codings" holds by construction;
+%%   strongest_kind keyword order; delta_base cell = bench_family x model_name, own-run rows marked primary,
+%%   hard subsets excluded, study median, >= 3 studies; ladder rule; MECH_FACTORS_EXCLUDED; hard subset =
+%%   eg_id contains hard/difficulty; scale = smallest minus largest active_params_b within study x arm x eg;
+%%   asserts guard "five or fewer". design/plan.md s1.3-1.4 (H2 under protocol RQ2, s9.2), s4.3 (H4 =
+%%   C3.3 in the RQ3 block), s9.1, s9.3; protocol_v1.0.md items 7, 13, 15c.
+%% ROUND v4.2 (2026-12-18, reviews/v4/round2_decisions.md item 7; reports round2_{clinical,ai,copyedit,
+%%   reproducibility}.md). Applied here:
+%%   - R-07 feasibility gate G1: protocol_v1.0.md item 15 ("门禁 G1": P1-P5 on the G0 sample); gate/G1_summary.md
+%%     (25 papers, structure fields only, no outcome values; P4 threshold < 0.20 -> difficulty question
+%%     becomes data availability; P4 0.16 -> 0.24 after the execution agent verified MARC's repository and
+%%     MedAgentBoard's Zenodo archive listing, s5, 2026-10-02; P1-P3, P5 far from thresholds);
+%%     execution-log.md E-012/E-017 (G0 sample drawn from the pilot extraction, seed 20260925; R-A/R-B
+%%     coding agents, three adjudicating agents); decision-log.md D-016 (P4 closed by the execution agent
+%%     under the guarantor's authorization). "first coded as failing" = scenario A. Values: \GatePapers,
+%%     \GatePFour (numbers_extra.tex); "20%" is the pre-specified threshold, "2 October" the dated record.
+%%     Supplementary Table 5 row for the reclassification is the supplement writer's call.
+%%   - R-06 AI roles: gate coding/adjudication (above); certainty rating (protocol/grade_framework_v1.md,
+%%     analysis/grade.py, run by agents under D-016); AI reviewer agents (reviews/REVIEW_BRIEF.md "所有评审
+%%     agent", reviews/v4/REVIEW_BRIEF.md); the three post hoc changes they prompted: like-for-like cells
+%%     (round1_decisions item 1, F-02/M-03), study-level SC CI (item 3, M-01), rounds-row exclusion (item 4,
+%%     F-05/M-07). "execution agent" used throughout (C-07; Discussion writer to match).
+%%   - C-07 three factual premises: decision-log.md D-032; rob_instrument_v3_2.md s4 (ST043),
+%%     rob_instrument_v3_4.md s0-s2 (ST054, ST071). Who found each is not recorded uniformly (ST054 by both
+%%     assessors), so the text says "proved wrong ... and were corrected", not "the assessment agents found".
+%%   - A-03/A-09/A-04 data items: answer_extraction, parse_failure_handling, contamination_check (schema
+%%     v1.6, group F/J); number of self-consistency samples not a schema field (A-09). Counts are Results'
+%%     (\RqParseNRStudies, \RqExtractNRStudies, \RqContamStudies).
+%%   - A-01: best-of-k is an upper bound (positively correlated results on the same items).
+%%   - R-08: "every number" narrowed to synthesis results; process statistics from dated records (above).
+%%   - C-04 "ablated version"; C-09 "primary row"; C-11 "near-equal cost"; C-15 ("internal review" wording
+%%     -> post hoc; the AI reviews are disclosed once, in the AI subsection); C-16 (equal-retrieval
+%%     condition "applied in full" = secondary_gate reads both codings; "median gain"; "summary level";
+%%     S8/S9 counts split; "within-study ablation"); C-20 heterogeneous-models gloss; C-22 labeled; C-30
+%%     domain names as in Table 2. Cut for length: list of cost-efficiency outputs; n-location sentence.
+%%   Not changed: Medprompt is glossed and cited in Results (decision 5), not here.
+%% ROUND v4.3 (2026-12-18, last round; reviews/v4/round3_decisions.md items 2-4 and wording decisions;
+%%   reports round3_{methods,factcheck,editor}.md). Net growth held to about 80 words. Applied here:
+%%   - item 2 / M3-01, F3-06, A-01: chance excess as now computed in emit_rq_numbers.py (per positive-gap
+%%     comparison; k = distinct Type A single-agent arms of the study on that eg_id x backbone, multi-model
+%%     votes and human comparators excluded, at least 2; SE from the row's n_items and baseline accuracy,
+%%     median SE where n_items is missing; E[max of k standard normals] by numerical integration). "Upper
+%%     bound" and the assumed k = 2..5 dropped; both bias directions in one clause. Labelled post hoc,
+%%     review round 3. Values (\RqChance*) are Results'. The A-01 note of v4.2 above is superseded.
+%%   - item 3 / M3-02: codebook_v1.0.md s2 decision 2 (F1-F6, F6 = ctl_adaptive, "按难度、复杂度或题型路由
+%%     到不同配置") named; extension to every single-component ablation labelled post hoc; MECH_FACTORS_
+%%     EXCLUDED = backbone, prompt_strategy, cot_used, batch_size (n_agents/n_rounds = RQ2); adaptive
+%%     routing restored after round 3. \RqPrespecAnalyzed etc. are Results'.
+%%   - item 4 / M3-05: planned leave-one-out reported as two analyses (dedup = round 1; dropping both
+%%     shared-source studies = post hoc, round 3; \RqSharedDrop* in Results). "narrower form" removed.
+%%   - M3-06: study is the unit of the H1-H4 sign tests (protocol item 15c names none).
+%%   - M3-03 / F3-05: "like-for-like" -> "single-agent baselines without tools or retrieval", with the
+%%     remaining differences (prompting, answer options, item set) in one clause.
+%%   - F3-03 / E-08: Medprompt name dropped here too ("chain-of-thought or few-shot prompting, alone or
+%%     combined"); supersedes the C-15 and decision-5 notes above.
+%%   - F3-09: near-budget primary-row count dropped (no longer reported in Results).
+%%   - Round labels: round-1 post hoc changes (baseline-cell restriction, dedup, SC study-level CI, rounds
+%%     row) now carry "review round 1"; the AI subsection says post hoc changes prompted by the AI reviewers
+%%     are labelled with their round (replaces the list of three).
+%%   Not done: E-18 (moving audit detail to Supplementary Table 5) needs the supplement writer; M3-07, M3-08
+%%     per decisions; M3-10 (secondary gate also admits non-main conditions) not applied.
+%% ROUND v5 (2026-12-21, author revision instruction): the difficulty level of the medical samples is
+%%   defined at two levels, in the RQ3 synthesis paragraph and in the Data collection item list:
+%%   (1) sample level -- within one dataset (e.g., MedQA), items carry difficulty signs (dataset
+%%   labels, item-response-theory difficulty or ability estimates, examinee-performance statistics, or
+%%   quantiles of independent baseline accuracy) and strata are built item by item; (2) dataset level
+%%   -- where a dataset's items carry no such signs, the entire dataset is the unit and difficulty is
+%%   compared across datasets, with item difficulty confounded with topic, format, and population, so
+%%   the contrast is descriptive. The existing evidence is tied to the levels: hard-subset versus
+%%   other-item-set contrasts are dataset level; per-item strata and the exploratory external IRT
+%%   re-analysis are sample level. No new macros and no new numbers.
+%% ROUND v4.4 (2026-12-20, revision instruction; amendment A-013, decision D-044): the hypotheses H1-H4
+%%   are kept as posed and the mapping made explicit (H1 and H4 to RQ2, H2 to RQ1, H3 to RQ3); the
+%%   regrouping paragraph now records that the questions were re-expressed after the results were known
+%%   and, later, after an inventory of the available evidence had been made (analysis/difficulty_feasibility/
+%%   rq_evidence_review), with no eligibility criterion and no hypothesis changed and the frozen protocol
+%%   not rewritten. Synthesis: RQ1 heading names comparator choice and evaluation conditions; RQ2 heading
+%%   names rounds, and two budgets are distinguished -- H4's strict equal call budget (pre-specified) and
+%%   the post hoc near-equal-cost window, fixed at R 0.8-1.25 and not widened afterwards; RQ3 keeps the
+%%   study-reported difficulty stratification (pre-specified) and adds the exploratory re-analysis: an
+%%   external item-response-theory difficulty estimate for MedQA items (ASTRAL-Group
+%%   benchmark-difficulty-measure; provenance analysis/difficulty_feasibility/medqa_external_irt_provenance.json)
+%%   joined to per-item results by item text; stratification is complete for the studies whose per-item
+%%   results were available, identity alignment, calibration-panel independence and validation against each
+%%   study's own item statistics are NOT complete, and the re-analysis feeds no primary estimate (RQ234
+%%   analysis report, analysis/difficulty_feasibility/rq_analysis/RQ234_analysis_report.md); RQ4 names the
+%%   multi-factor configuration changes that were recorded but not analyzed. Supplementary Table 5 gains
+%%   an analysis-to-question correspondence panel (build_supplementary.py, RQ_CORRESPONDENCE).
+
+\section*{Supplementary Note 3. Detailed methods}
+The Methods of the main text summarize this note. It keeps the same headings and gives every rule, exception, and
+deviation in full; references are in the main text.
+
+\subsection*{3.1 Protocol, registration, and deviations}
+
+The review follows the Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) 2020
+statement, its extension for searches, PRISMA-S, and the Synthesis Without Meta-analysis (SWiM) guideline (PRISMA 2020, PRISMA-S and SWiM checklists in Supplementary Table~8); the
+protocol followed PRISMA-P. Protocol version 1.0 was frozen on 25 September
+2026, before the searches, and time-stamped by a commit and a SHA-256 digest; the protocol, analysis plan,
+and amendment log are deposited (Data availability). Registration on the Open Science Framework (OSF) Registries is
+retrospective. Ethical approval was not required because no
+human participants or personal data were involved.
+
+A pilot on 20--23 September 2026 preceded the freeze (searches of PubMed and arXiv, with additions from
+Google Scholar, the ACL Anthology, and citation tracking; 294 rows extracted from 68 studies; a provisional
+analysis of 13 studies against the most accurate single agent), so the protocol was written after outcome
+data had been seen. The analysis plan of 20 September used the most accurate matched single agent as the
+comparator; its revision of 21 September replaced it with an accuracy-blind hierarchy and moved it to
+sensitivity analysis S6. The protocol's feasibility gate, run on \GatePapers\ pilot reports coded for
+study structure only, kept every planned analysis; its difficulty criterion (stratified or per-item
+results in at least 20\% of reports) passed (\GatePFour) only after the AI execution agent confirmed, on
+2 October 2026, that two reports had released per-item results.
+
+The protocol posed a main question (accuracy gain versus cost of multi-agent systems against a matched
+single-agent baseline), four sub-questions, and four hypotheses for within-study evidence: diminishing returns with more agents or calls (H1), larger gains with smaller models
+(H2) and on hard items (H3), and no gain over self-consistency at an equal call budget (H4). The
+hypotheses are kept as posed. The research questions of the Introduction were worded after the results were
+known: a first regrouping, a rewording on 20 December 2026 (amendment A-013), and the present wording of
+21 December 2026, which restores the emphasis of the protocol on marginal gains, cost-effectiveness by
+difficulty, and cost by mechanism. No hypothesis was changed, and rewording the questions changed no eligibility criterion; the restriction to
+peer-reviewed reports is a separate amendment (below). Where the
+data cannot answer part of a question, the Results say so. RQ1 combines the protocol's main question, its
+first sub-question (variation of baselines across studies), the comparator analyses, H2, and H4, because
+self-consistency is a strong single-agent comparator. RQ2 is its second sub-question, with H1 and the
+cost outcome; RQ3 is its fourth, with H3; and RQ4 is its third (Supplementary Table~5).
+
+A cost ratio could be obtained for only \RowsRPct\% of primary rows, so the protocol's cost-efficiency
+outputs (accuracy--cost Pareto fronts, cost-per-point rankings, and a recommendation matrix) were not
+computed.
+Supplementary Table~5 lists the \AmendmentsTotal\ amendments and every known deviation, with dates and
+whether outcome data had been seen; A-006 (strategies revised after the PRESS check, citation search
+added) was made on the day of the freeze, before the searches. This
+interim analysis uses the extraction tables as of \DataLockDate\ (data lock; Results,
+study selection).
+
+\subsection*{3.2 Eligibility criteria}
+
+Studies were included if they (1) evaluated a multi-agent system built from large language models
+(LLMs), (2) reported accuracy on a text-based medical examination-style multiple-choice benchmark,
+(3) reported an extractable numeric result on an identifiable item set, (4) compared the system with a
+single-agent baseline or a within-study ablation, (5) were first released on or after 1 January 2022, and
+(6) had full text in English or Chinese. A system counted as multi-agent when at least two LLM agents,
+each with its own role or context, took part and a second agent
+evaluated, critiqued, adjudicated, or aggregated the content of another agent's output before the final
+answer. Systems did not qualify if the second model only supplied retrieved documents or tool output, if
+one model aggregated its own samples (self-consistency: the majority answer over several samples of one
+model), if a non-LLM scorer aggregated, if one LLM role-played several personas in one context, or if agents interacted only
+during training. Excluded reports received the first applicable reason: not a multi-agent system (X1),
+not a medical examination multiple-choice task (X2), mainly multimodal (X3), open-ended outcome only (X4),
+no extractable result (X5), no baseline or ablation (X6), not original research (X7), before 2022 (X8),
+or other language (X9).
+
+The primary analysis admits only peer-reviewed reports, a restriction that the analysis code applied from
+the outset and that the protocol adopted by amendment after provisional results were known (A-012). The original protocol would
+have admitted a preprint whose evidence no published report could replace; that judgment, to be made report by report, was
+never made, so S8, which admits preprint-only studies, shows how much the restriction matters. Where
+a preprint had a peer-reviewed version, that version became the report of record; such versions were also
+sought by an OpenAlex title search, whose candidate matches (\DvPreprintCandStudies\ studies outside the primary analysis) await verification. Preprint-only studies are counted as
+included but enter only sensitivity analysis S8 (Supplementary Table~1).
+
+Results on one benchmark were kept apart when they differed in version, split, or sampling method.
+Primary-tier benchmarks were MedQA, MedMCQA, and six medical subsets of MMLU (anatomy, clinical
+knowledge, college biology, college medicine, medical genetics, and professional medicine).
+Secondary-tier benchmarks (for example PubMedQA in multiple-choice form, MedBullets, MedXpertQA, and
+Chinese licensing examinations) and in-house question sets without validity evidence (evidence-map sets)
+entered only sensitivity analysis S9.
+
+\subsection*{3.3 Information sources and search}
+
+The main search ran on 25 September 2026 in PubMed (\SrcPubMed\ records), Europe PMC (\SrcEuropePmc),
+arXiv (\SrcArxiv), Semantic Scholar (\SrcSemanticScholar), IEEE Xplore (\SrcIeee), the ACM Digital
+Library (\SrcAcm), and the China National Knowledge Infrastructure (CNKI; \SrcCnki). A citation search on
+the same date kept the \SrcCitations\ publications citing the source papers of \CitBenchmarks\ medical
+question-answering benchmarks (not MMLU) in Semantic Scholar whose title or abstract matched the
+multi-agent concept. A supplementary search ran in OpenAlex on 1 October 2026
+(\SrcOpenAlex) and, once institutional access was available (amendment A-011), in Embase
+(\SuppEmbaseExported), Scopus (\SuppScopusExported\ of \SuppScopusReported\ records exported), and Web of
+Science Core Collection (\SuppWosExported) on 6 December 2026; a Cochrane CENTRAL search returned
+\SuppCochraneHits\ records that could not be exported. Other sources named in the protocol (DBLP, the first 200
+Google Scholar results, forward and backward citation tracking of included studies, and author searches)
+were not searched. The main search was not updated, and no authors or experts were
+contacted to identify studies. Searches were limited to records from 2022 onwards where the interface
+allowed, without language or document-type limits.
+
+Each strategy, written for this review, combined three concepts (multi-agent collaboration, LLMs, and medical examination question
+answering), with a supplementary line of the first and third concepts alone; no trial or study registry
+was searched. The strategies were revised once after a Peer Review of Electronic Search Strategies (PRESS)
+check by an AI agent independent of the search builders, because no information
+specialist was available. They had to retrieve \DvSentinelN\ known eligible papers (sentinels), proposed
+by AI agents and confirmed by the review lead (a human author). The main search retrieved
+\DvSentinelMain\ and OpenAlex, screened with the supplementary search, the remaining one. The main-search
+runs were adopted unchanged when this check passed on 1 October, after screening had begun. Supplementary Note~1 gives the search terms, the
+platforms, the date limits, and the citation search; Supplementary Data~1 gives every query exactly as run. A script removed duplicates
+(identical DOI, PubMed or arXiv identifier, or normalized title within one year); pairs with similar
+titles were listed but not merged.
+
+\subsection*{3.4 Selection process}
+
+Two AI reviewer agents screened every record independently (separate instances, blind to each other's
+decisions) under written instructions frozen before each stage: titles, then titles with
+abstracts, then full texts. A record advanced if either reviewer judged it relevant or uncertain. Each
+stage began only when both reviewers reached Cohen's $\kappa\geq0.70$ on a calibration set ($\kappa$
+\CalibSOneKappa, \CalibSTwoKappa, and \CalibSThreeKappa\ on \CalibSOneN, \CalibSTwoN, and \CalibSThreeN\
+records; the protocol planned at least 60 for full texts). In the main search, $\kappa$ was
+\KappaSOneMain\ for titles and \KappaSTwo\ for abstracts (decisions to advance), and \KappaSThreeMain\ for full-text decisions
+(batches \KappaSThreeBatchMin\ to \KappaSThreeBatchMax). The reviewers' underlying model was changed for the last four full-text batches
+without registration or recalibration; the lowest batch $\kappa$ was in one of these. The supplementary
+search was screened under the same instructions without a new calibration.
+
+Full-text disagreements were resolved against the full text under written adjudication rules, without
+consulting outcome values; 13 rules were written before the disagreements were seen and three after, and
+all were applied to every record. The protocol assigns arbitration and calibration to the review lead; in
+practice the execution agent took these decisions under the lead's written authorization, logged each,
+and referred unresolved cases to the lead. Of
+\DisagreementsSThree\ full-text disagreements in the main search, \RqDisagreeSettled\ were settled by these rules and
+\RqDisagreeDefaulted\ were excluded by default and await the review lead. The review lead's spot check of about 10\% of each stage's exclusions was not
+completed. On 19 December 2026 AI agents re-screened excluded records, giving 1,109 verdicts: 948 exclusions, 18 inclusions, 30
+preprint-only studies, and 113 uncertain verdicts on 103 records, which await the review lead. Seven of the 18 inclusions were reports of studies already included; the others added \DvRescreenReports\ reports
+(\DvRescreenStudies\ studies); each was judged by one agent rather than two, awaits the review lead's
+confirmation, and enters no analysis yet. Full texts came from open-access sources and institutional subscriptions, without
+interlibrary loan or author requests.
+
+\subsection*{3.5 Data collection and data items}
+
+Reports of the same work formed one study. The unit of analysis was a comparison between one multi-agent
+arm and one single-agent baseline of the same study on one backbone (the underlying LLM), benchmark, and
+condition (prompting and shot setting). Two AI extraction agents read every included report separately
+under a frozen schema (version 1.6), each recording one row for every reported comparison of a
+multi-agent arm, proposed or re-run competitor, with a single-agent configuration, and for every
+within-study ablation (below). Full texts were
+converted with \texttt{pdftotext -layout} (Poppler). The agents
+disagreed on which comparisons formed a row for 45.9\% of rows but agreed on the baseline in 97\% of the
+rows both had formed; before reconciliation, their own primary analyses gave medians of study-level
+medians of \ArmAMedian\ and \ArmBMedian\pp. Instead of the protocol's recalibration when disagreement
+exceeds 10\%, a written rule fixing what a row is was applied to all studies and every remaining
+difference was resolved against the source text (reconciliation). Every study that either agent placed in
+the primary analysis was reconciled (\DvArmPrimaryUnion\ studies, \DvArmPrimaryUnionKept\ of which met the
+criteria afterwards); in all, \Reconciled\ of the \StudiesTotal\ included studies were reconciled. Missing
+values were recorded as not reported, not imputed; authors were not contacted, although the protocol
+allowed a 21-day window for requests.
+
+The primary outcome was the accuracy gain $\Delta\mathrm{Acc}=\mathrm{Acc}_{\mathrm{MAS}}-
+\mathrm{Acc}_{\mathrm{baseline}}$ in percentage points (pp), where MAS denotes the multi-agent system,
+computed within a study on the same items. The cost outcome was the ratio $R$ of inference cost per
+question, multi-agent system to baseline. As the protocol was inconsistent about the metric,
+extraction took the first one reported for both arms among monetary cost, tokens, calls with context
+length, and calls. $R$ was summarized per metric, never
+pooled; values we derived from a described architecture were flagged and reported apart from reported
+values.
+
+\emph{Matched baseline.} Each multi-agent arm was compared with one single-agent baseline of the same
+study, on the same backbone and items, selected by a hierarchy that does not use accuracy: (1) where costs
+were reported or derivable, the baseline closest in cost; (2) the baseline the authors designated as main;
+(3) equal prompting and shot settings; (4) the more standard configuration, in the order zero-shot direct
+prompting, chain-of-thought, self-consistency (an order fixed in the protocol that favors the multi-agent
+system when it decides). For a system built from different models, each member model's single-agent
+result on the same items was a candidate. Baselines still tied formed a tie set that contributed its
+median. The tie set replaced the protocol's final tie-break (the lowest condition identifier, an arbitrary
+label) after the first extraction batch showed that this label decided 34 of 100 primary rows.
+\emph{Rows} are extracted comparisons before tie sets were reduced; \emph{comparisons} are the analyzed
+units after reduction.
+
+\emph{Strongest reported single agent.} For sensitivity analysis S6, the most accurate single-agent result
+the study reported on the same benchmark and on the model or models of the multi-agent arm was recorded,
+with its configuration;
+where no other single-agent result was reported, it was the best matched-baseline candidate, so it is
+never below the matched baseline. This rule was made explicit, and values in seven studies were corrected
+against their source tables, after S6 had first been computed; a second correction, after review of this manuscript, removed
+ineligible values from two of these studies (ST008 and ST056; Supplementary Table~5). ``Strongest reported'' is meant literally: a study that
+reported one baseline supplies that baseline.
+
+\emph{Within-study ablations.} A second kind of row (Type B in the protocol) compared the reported
+multi-agent system with the same system with exactly one factor removed or changed, and recorded that
+factor: the number of agents, the number of rounds, or a collaboration component, that is, one of the
+eight coded mechanisms (below) or another design element such as network topology or context sharing.
+Rows that changed several factors, or an unclear one, were recorded but not analyzed. The ablated
+version's agent count and the direction of each rounds ablation, which rows do not record, were read from
+its label, checked against the extraction notes, and fixed in the analysis code.
+
+Other items were model and scale band, whether the model was a reasoning model, number of agents, call
+budget, item difficulty (defined below), baseline type, match level (``strict'' if prompting and call budget were also equal, a level
+coded for no primary comparison), the answer-extraction rule, the handling of unparseable outputs, any contamination
+check, funding, conflicts of interest, and eight collaboration mechanisms: debate, verification or
+critique, role specialization, hierarchy, parallel generation, self-refinement, heterogeneous models
+(agents built on different LLMs), and early stopping (ending the discussion once agents agree). The
+number of self-consistency samples was not recorded. Every self-consistency baseline in the analyses for RQ1 sampled
+chain-of-thought answers, so it is called chain-of-thought with self-consistency (CoT-SC).
+
+\subsection*{3.6 Definition of item difficulty}
+
+The two levels of difficulty are defined in Methods of the main text. This note gives the technical settings.
+
+\emph{Source of the scores.} The IRT scores for the 1,273 MedQA test items are the file released with Sun et al.\ (arXiv:2610.29927), at a fixed version of their public
+repository (commit \texttt{e1e5327}, retrieved on 19 December 2026; provenance in the deposited data).
+
+\emph{Estimation by the source.} The respondents were Qwen3.5-397B-A17B, GLM-4.6, GLM-4.5-Air,
+Qwen3-Next-80B-A3B-Instruct, QwQ-32B, Olmo-3.1-32B-Think, gpt-oss-20b, phi-4, Llama-3.1-8B-Instruct, vicuna-7b-v1.5,
+Llama-3.2-3B-Instruct, and SmolLM2-1.7B-Instruct. The source fitted a one-parameter logistic model with a guessing term by Bayesian inference, with
+standard normal priors on ability and difficulty. For MedQA it reports convergence (maximum $\hat{R}$ 1.01, no divergent
+transitions) and stable scores when one respondent is left out (Spearman correlation with the full fit: mean 0.986, minimum 0.972).
+
+\emph{Levels.} The 1,273 items do not divide evenly by three, so the easy group has one item more. The highest easy score is $-0.5325$ and the lowest medium score $-0.5323$; the highest medium score is $0.2110$ and the lowest
+hard score $0.2111$. Items next to a cut-off are therefore almost equally difficult.
+
+\emph{Models re-analyzed.} DeepSeek-V3 in ST063, and GPT-4o, GPT-4o-mini, o1-mini, o3-mini, and DeepSeek-V3 in ST065. None is among the respondents.
+
+\subsection*{3.7 Risk of bias}
+
+The Cochrane tools RoB~2 and ROBINS-I assume human
+participants, so we used a six-domain instrument specified in the protocol: D1, baseline comparability
+(same backbone and items, run by the authors); D2, evaluation set and sampling (transparency); D3,
+model-version traceability; D4, randomness and uncertainty (at least two runs with dispersion);
+D5, selective reporting; and D6, separability of attribution (from retrieval, tools, or extra budget). Each domain was rated low, some concerns, or high, with a cited location, for the whole
+study or some arms or benchmarks. A high rating on a critical domain (D1, D5, or D6) made the overall
+judgment high, and all critical domains low with no high elsewhere made it low. Two AI assessment agents
+rated each study after calibration on five papers. After 64\% agreement across domains on the first 45
+studies, definitions of a low rating were added, all studies were re-rated, and disagreements were
+resolved against the source text. Rules added during rating (instrument versions 3.2
+to 3.4) applied to all studies; one rates D1 high when the arms or items compared had been chosen on
+test-set accuracy (Supplementary Table~5). Three factual premises that the execution agent had written
+into these rules unchecked proved wrong against the source texts and were corrected. One study (ST022) was co-authored by a member of
+the review team (amendment A-007); it could not be rated low on D1, D5, or D6, and disagreements about it
+were not adjudicated independently of that member. A second screened report, from the same
+research group (it shares a co-author with ST022), was excluded at full-text screening by both reviewer agents. Supplementary Table~4 gives the ratings by study.
+
+\subsection*{3.8 Synthesis}
+
+Comparisons entered the primary analysis if they came from a peer-reviewed study, used a primary-tier
+benchmark, compared the multi-agent system with a matched baseline, and carried no flag preventing
+attribution to the multi-agent system (for example retrieval or tools available only to the multi-agent
+arm, a baseline cited from another paper, fine-tuning on the benchmark, or a baseline chosen on accuracy).
+Because of a coding mismatch, the analysis code did not apply the equal-retrieval condition where unequal
+access was recorded only in the retrieval fields (\RowsRagToolNoAccess\ rows from \StudRagToolNoAccess\
+study); the analysis with the condition applied is reported in Supplementary Note~2.1.
+
+Within-study variances were available for \VarRowsAny\ of the \RowsPrimary\ primary rows, no benchmark
+(by version, split, and sampling) had the five comparisons with variances from three studies required for
+pooling, and comparisons within a study are not independent, so no meta-analysis was done. The
+headline summary is the median $\Delta$Acc over comparisons, with a 95\% confidence interval (CI); the
+protocol required a study-level summary or an interval that allows for clustering but named no headline,
+and this one was chosen when the results were written up. We also report the median of study-level
+medians, which gives each study equal weight, the interquartile range, and the share of comparisons at or
+above the minimal important difference (MID) of \MID\pp, a threshold set in the protocol without an
+empirical anchor.
+
+As the analysis plan requires, only a within-study contrast in which one factor varies can support a
+claim that this factor changes the gain. The pre-specified subgroups (model scale, number of agents,
+mechanism, and item difficulty) are between-study contrasts and are reported descriptively
+(Supplementary Table~3); the protocol treats a difference between studies that is smaller than the spread
+of single-agent baselines across studies ($\delta_{\mathrm{base}}$, below) as no evidence. Comparisons with
+self-consistency and within-study ablations admitted rows by the primary rules, with the
+equal-retrieval condition applied in full, except that the comparator, run on the same model and items,
+need not be the matched baseline.
+
+\emph{RQ1: accuracy gain and choice of single-agent baseline.} After review of the manuscript, we added, post hoc, the sign test on study medians, the
+leave-one-study-out range, and the preprint-inclusive version of S6; the result without ST065, whose items were selected on model failure; and the matched-baseline
+result without comparisons whose baseline combined several models without interaction. Post hoc analyses of
+the size of the gain compared proposed with re-run competing systems (overall and within studies that had
+both), excluded systems built from different models, and reduced tie sets to their least favorable
+baseline. Dependence on the comparator was examined with the pre-specified S6 and three post hoc
+analyses: (1) the paired gap, strongest reported single agent minus matched baseline within each primary
+comparison (zero where they coincide), summarized like the gain, with the numbers of comparisons reaching
+the MID and of studies whose median gap was zero or reached it; (2) where the gap was positive, a keyword
+classification of the strongest agent's recorded configuration (not of how it differed from the matched
+baseline), in this order of precedence: self-consistency, retrieval, self-refinement, another prompting
+style (chain-of-thought or few-shot prompting, alone or combined), or other, a study counting in every
+kind that one of its rows took; and (3) for each comparison with a positive gap, the expected chance
+excess of the best of $k$ independent single-agent results over their mean, compared with that comparison's gap (post hoc, review round 3):
+the expected maximum of $k$ standard normal variables times the binomial standard error
+$\sqrt{p(1-p)/n}$ of the comparison's baseline accuracy, where $k$ (at least 2) is the number of
+single-agent results the study reported on that evaluation group and model; a tie set enters with its median. Correlation on shared items
+lowers this excess; unextracted results raise it.
+
+Two further comparisons describe how the gain depends on the strength of the baseline. First, comparisons
+with a self-consistency baseline were summarized at any cost, a post hoc extension of H4, by the median
+over comparisons and the median of study medians. H4 itself requires an equal call budget; rows with $R$
+between 0.8 and 1.25 in the reported unit, a window set post hoc and not widened afterwards, were counted
+as near-equal cost. Second, the primary comparisons were grouped post hoc by the accuracy of the matched
+baseline (below 50\%, 50 to below 70\%, 70 to below 85\%, and 85\% or above), a tie set entering with its
+median baseline and median gain. Because a high baseline leaves less room for improvement, the relative
+error reduction, $\Delta\mathrm{Acc}/(100-\mathrm{Acc}_{\mathrm{baseline}})$, an outcome of the protocol,
+is reported beside the gain.
+
+Baseline variation is the protocol's $\delta_{\mathrm{base}}$: the range of single-agent baseline accuracy
+for one benchmark and model across studies, computed where at least three studies contribute. The
+protocol's cell, one evaluation group (benchmark version, split, and sampling) on one model, never held
+more than \RqBaseProtoCellMax\ studies, so cells were coarsened to benchmark family (for example, every
+version and subset of MedQA, or the medical MMLU subsets together) and model, merging snapshots that
+differ only in release date (a deviation; Supplementary Table~5). Coarsening adds item-set differences, so
+the result bounds the protocol's quantity from above. Each peer-reviewed study on a primary-tier
+benchmark, in the primary analysis or not, contributed the median of the matched-baseline accuracies it
+had run itself (not cited), excluding hard subsets. Cells were restricted post hoc (review round 1) to
+single-agent baselines without tools or retrieval, which still differed in prompting, number of answer
+options, and item set, and a study value identical to that of another study of the same shared-baseline
+group (below) was counted once (lower study identifier kept); the range over all baseline types is also
+given. Each $\delta_{\mathrm{base}}$ was compared with the primary median gain;
+Supplementary Table~6 gives the items, answer options, item set, and configuration of every baseline.
+
+During study grouping, studies that reported identical baseline values were recorded as shared-baseline
+groups, with the plan to treat them as non-independent and to check sensitivity by leaving one study out.
+This check is reported as two repeats of the primary analysis: with each primary row that repeats
+another study of the same group (same benchmark family and model, identical baseline and multi-agent
+accuracies) counted once (review round 1), and without both studies that shared such rows (post hoc,
+review round 3). The primary rows were not reclassified.
+
+For H2, the primary comparisons of one multi-agent arm on one evaluation group were compared within a
+study across models of different size (recorded active parameters): the median gain with the smallest
+model minus that with the largest, summarized per study by the median of these differences and counted by
+sign.
+
+Nine sensitivity analyses were run (Supplementary Note~2): S1--S6 were pre-specified (S4's filter
+was corrected after its first run; S5 chose one comparison per study blind to outcome), and S7 (excluding
+ST022), S8 (admitting preprint-only studies), and S9 (admitting secondary-tier benchmarks and evidence-map
+sets) were added by amendment. As pre-specified, a conclusion changed if the median gain moved by at least
+the MID or reversed direction, or if more than half the comparisons were lost. The protocol does not name
+the summary level; the analysis code applied the criterion to the median of study-level medians, and the
+median over comparisons gives the same verdict for every analysis. S8, S9, and the
+peer-reviewed versus preprint-only comparison use reconciled studies only. Every study that met the criteria of S8
+in either extraction agent's table has been reconciled; most preprint-only studies were reconciled after the main
+results were known, but which of them entered S8 followed from the eligibility rules, not from their results. For S9,
+\DvSNineUnrecLo\ to \DvSNineUnrecHi\ further studies (range across the two agents) met the criteria in the
+unreconciled tables.
+
+\emph{RQ2: number of agents and inference cost.} Ablations that changed only the number of agents or of
+rounds (pre-specified contrasts) were oriented as more minus fewer, summarized per study by the median
+difference, and counted by sign; one row coded as fewer rounds that also removed an agent changes two
+factors and was excluded (post hoc). For the marginal gain (H1), the accuracy of one system on one benchmark
+and model was listed at every agent count, and the change from each count to the next was calculated; only
+systems tested at three or more counts can show whether it diminishes. The agent-number contrasts of ST129
+were run on PubMedQA, a secondary-tier benchmark, but their rows carry the primary-tier code, so they
+passed the admission filter; they are kept and labeled, because they include the only admitted costs by
+agent number. Agent-number results that studies printed without a contrast row (ST041, ST001, ST057) were found during review; the table of ST041
+was read by one AI agent and is shown without entering the counts, and the figures of the other two are described in words. For the figures of this review, curves that studies only plotted were read from
+the published graphics by AI agents, post hoc: ST041 from the coordinates of its vector figure, and ST001 (author preprint) and ST083 (a preprint-only study) from images. These values are approximate,
+were not checked by a human, and enter no count or estimate. Without the ST129 contrasts, \RqAgentPrimaryTierRows\ rows from four studies remain (Supplementary Table~5). $R$ was
+summarized within each unit (calls, tokens, US dollars) by the median and range of study medians, derived
+ratios apart from reported ones.
+
+\emph{RQ3: item difficulty.} Difficulty is defined above (Definition of item difficulty).
+H3 and the pre-specified contrasts by difficulty need studies that report
+the gain on hard and on other items of the same evaluation (a hard subset was an evaluation group labeled
+hard or selected by difficulty). With fewer than three such studies, RQ3 became a question of data
+availability (analysis plan): how many primary studies released per-item predictions, from which strata
+could be built. Post hoc, the median gain on hard subsets was compared descriptively with that on other
+item sets, a dataset-level, between-study contrast that cannot separate difficulty from other study
+differences. An exploratory re-analysis, post hoc, applied the IRT levels (level 1) to released per-item results.
+Two primary studies had per-item results that could be joined to them by exact match of question, options, and
+answer: ST063, for three systems that used one model, against all five single-agent configurations it released (zero-shot, few-shot, one
+chain-of-thought call, self-consistency without chain-of-thought, and CoT-SC; the first version of this analysis used only zero-shot and CoT-SC); and ST065, for two systems and five models in the first
+released run, against zero-shot prompting. ST065 used four answer options and the scores five, so its strata are
+transferred. Unparseable answers counted as wrong. For ST063, the gain was averaged over the three systems for each item,
+because they share items and baseline; the same was done for the two systems of ST065. As a check of selective collaboration, the ST063 items were split by whether
+the five CoT-SC answers agreed. The 95\% CIs came from 10,000 paired bootstrap resamples of items within
+strata. For whole datasets (level 2), the \RqDsetN\ datasets of ST041 were ranked by the zero-shot accuracy of
+its two models; to avoid a baseline that enters both difficulty and gain, each model's gains were correlated
+with difficulty defined by the other model. The levels were not validated against each study's own item statistics. The decision to present these results was
+made after they were known, and they feed no primary estimate.
+
+\emph{RQ4: collaboration mechanisms.} The use of the eight mechanisms was counted by study. The
+within-study evidence, pre-specified, was ablations that removed or changed one collaboration
+component; the codebook fixed six factors for them: debate, role division,
+heterogeneous models, verification, early stopping, and adaptive routing (routing each question to a
+configuration by difficulty or type). Post hoc, the analysis was extended to every single-component
+ablation except changes of model, prompting style or chain-of-thought, or batch size; agent number and
+rounds belong to RQ2. Changes of configuration that alter several factors at once were recorded but not
+analyzed (Data collection, Data collection and data items); the pre-specified factors, this extension,
+and those multi-factor changes are recorded under separate codes. Single-component ablations that failed an admission criterion are listed with the reason and their sign in
+Supplementary Note~2.4 and enter no summary. Adaptive routing, first excluded as a cost-control strategy, was restored after
+review round 3. Components were taken as coded at
+extraction, so recruitment of agents and recruitment scoring are different components. Each
+study-by-component contrast was summarized by the median difference, reported system minus ablated
+version; these contrasts were counted by sign and summarized by their median, and rows with a reported or
+derived $R$ were counted (Supplementary Table~7). Costs that studies reported for a mechanism outside these rows
+were collected post hoc from the included reports, without a systematic search, and are described singly;
+two of these reports are preprint-only and enter no estimate.
+
+\emph{Conditions and design features.} To look for conditions under which particular designs did better,
+the primary comparisons were grouped by \RqCondSplits\ conditions and design features as coded at extraction, and the
+median gain over the strongest single agent was calculated for each group, with and without ST104 and ST115 and
+separately for systems re-run by others. In studies with both an author's own and a re-run system, the difference between their medians was taken within the study.
+Within studies that ran one system on one benchmark with several
+models whose matched baselines differed by at least 3\pp, the gains of the models with the lowest and
+highest baseline were compared; systems that combine several models were left out, because they have no single weaker model. This analysis was exploratory, chosen after the results were known, and
+not adjusted for multiple testing; every group examined is reported in Supplementary Note~2.5. The
+designs in Table~10 of the main text were proposed by the authors from these patterns.
+
+\subsection*{3.9 Reporting bias and certainty of evidence}
+
+Funnel plots were not used because few comparisons had a variance. Reporting bias was assessed with two
+measures: the share of screened full-text reports that named an eligible benchmark but reported no
+examination-style multiple-choice result on it, an upper bound because it also counts other uses of the
+benchmark; and the difference in median gain between peer-reviewed and preprint-only studies. Certainty
+of evidence was rated with an adaptation of GRADE. It started at moderate because
+the comparisons are within-study and paired but unblinded and unregistered, and indirectness was always
+downgraded by one level because examination accuracy is a surrogate for clinical performance. Thresholds
+for the other domains (Table~7 of the main text) were written into a framework document after the extraction
+agents' provisional estimates had been seen and before grading. The cost outcome was not rated because
+cost data were too sparse. After review, the domains that depend on the comparator were also rated for S6 with the same thresholds. GRADE has not been validated for benchmark comparisons; we use it as a
+structured record of concerns. The evaluation standard (Table~8 of the main text) was proposed by the
+authors from the reporting gaps and high-risk domains found here and from guidance on agent evaluation, without a consensus process.
+
+\subsection*{3.10 Statistics and reproducibility}
+
+The synthesis is descriptive, as SWiM provides. Center and spread are medians
+and interquartile ranges (quartiles by the exclusive method of Python's \texttt{statistics.quantiles}).
+Because comparisons are nested in studies, 95\% CIs are percentile intervals (2.5th and 97.5th
+percentiles) from a cluster bootstrap that resamples studies with replacement, 4,000 times with seed
+20260923; the resampled statistic is the median of the pooled comparisons or, for study-level summaries,
+the median of the drawn studies' medians. With few studies such intervals are too narrow (in a simulation made after review, they covered the true value in
+\RqCoverFive\% of samples with five studies and \RqCoverTen\% with ten), so the tables by group show them only for ten or more. The seed was fixed in the analysis code before the protocol was
+frozen and is not named in the protocol; across ten other seeds the interval bounds moved by at most
+\SeedBoundSpread\pp.
+
+The primary analysis comprises \MainN\ comparisons (\RowsPrimary\ rows) from \MainK\ studies; $R$ was
+reported or derived for \RowsR\ of these rows from \StudR\ studies (derived for \RowsRDerived\ rows from
+\StudRDerived\ study). Supplementary Note~2, Supplementary Table~3, and the Results give the $n$ of every
+other analysis; Supplementary Table~2 lists every primary comparison row.
+
+One pre-specified hypothesis test was run: the sign test that the analysis plan pre-specified for the SWiM summary,
+applied to the \MainK\ study-level medians of the primary analysis as an exact two-sided binomial test
+with zero medians dropped; the plan set no significance level, so the exact $P$ value is reported. The
+protocol's exact sign tests of H1--H4 on within-study contrasts, with Holm correction and no stated
+significance level or sidedness, were not run: with the study as the unit, because rows within a study
+are not independent (the protocol names no unit), only five (H1, with the results not extracted as contrasts; \RqLadderThree\ without them), \RqScaleStudies\ (H2),
+\RqDiffBothStudies\ (H3), and \RqSCNearStudies\ (H4) studies supplied the contrast, and with five or fewer
+studies the smallest attainable two-sided $P$, $2^{1-k}$ for $k$ studies, exceeds 0.05 (with four or
+fewer, so does the one-sided $2^{-k}$). The protocol's interaction tests were not run, because
+between-study subgroups cannot support moderator claims under the analysis plan; nor were the mechanism
+ablations, for which the protocol named no test (Supplementary Table~5). Intervals are not adjusted for
+multiplicity and are not used as tests; some will exclude zero by chance.
+
+Every synthesis result is calculated by scripts from the search logs, screening records, and extraction
+tables and inserted with a manifest naming its source; process statistics are quoted from dated project
+records; the build stops if a
+comparative statement that the scripts check no longer holds. Figures are drawn with TikZ from generated
+data (Code availability).
+
+\subsection*{3.11 Use of AI agents and large language models}
+
+The three authors discussed the research questions and selected the search keywords and the academic platforms; what each author did is stated
+under Author contributions. AI agents built on LLMs were the tools of the review. They worked under written, versioned instructions
+and were used to collect records, to screen and summarize papers, to extract and analyze data, and to draft and polish the text; this
+subsection is our disclosure of that use. Agents are not authors, and the authors are responsible for the
+whole work, including the decisions that agents took under the review lead's authorization (Selection process). Pairs of agents screened records, extracted comparison rows,
+and rated risk of bias; both agents of each pair ran on the same underlying model, so
+their agreement measures consistency, not independent judgment. Further agents coded and adjudicated
+the feasibility gate, ran the browser-based database searches, performed the PRESS check, proposed the
+sentinel papers, applied the adjudication rules, reconciled the extraction tables, rated certainty of
+evidence, and drafted the analysis code and the text of this article, with access to the outcome data.
+The execution agent coordinated them. AI reviewer agents reviewed drafts of this article; the post hoc
+changes they prompted are labeled with the review round. The authors checked the text..

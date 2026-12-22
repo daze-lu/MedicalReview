@@ -6,7 +6,7 @@ This note gives the results that the main text summarizes in one paragraph per r
 are named by the identifiers of Supplementary Table 1. MID, minimal important difference (\MID\pp); CI,
 95\% confidence interval from a bootstrap over studies; $R$, cost ratio, multi-agent system to baseline.
 
-\subsection*{2.1 Accuracy gain and choice of single-agent baseline (RQ1)}
+\subsection*{2.1 RQ1: Accuracy gain over single-agent baselines}
 
 \textbf{Distribution of the primary gain.} The median gain was \MainMedian\pp\ over comparisons (CI
 \MainCIlo\ to \MainCIhi; interquartile range \MainQOne\ to \MainQThree) and \MainStudyMedian\pp\ over study
@@ -14,7 +14,17 @@ medians (\MainStudyCIlo\ to \MainStudyCIhi). It was positive in \MainPosRows\ co
 \MainZeroRows, and negative in \MainNegRows. Against the strongest reported single agent the interquartile
 range was \SensSixQOne\ to \SensSixQThree\pp, and \SensSixNegStudies\ studies had a negative median. Before the
 comparator corrections (Supplementary Table 5) that median was \DvSSixPreMedian\pp\ (\DvSSixPreCIlo\ to
-\DvSSixPreCIhi; \DvSSixPreK\ studies).
+\DvSSixPreCIhi; \DvSSixPreK\ studies); after the first correction it was \DvSSixMidMedian\pp\ (\DvSSixMidCIlo\ to \DvSSixMidCIhi).
+
+\textbf{Influence of single studies (post hoc).} Leaving out one study at a time, the median gain over the strongest
+reported single agent ranged from \RqSixLooMin\ to \RqSixLooMax\pp. ST065, whose questions were selected because fewer than half of its models
+answered them correctly, supplied \RqHardSelN\ of the \MainN\ comparisons. Without it the median was \RqSixNoHardMedian\pp\ (\RqSixNoHardCIlo\ to
+\RqSixNoHardCIhi) over the strongest reported single agent and \RqMainNoHardMedian\pp\ (\RqMainNoHardCIlo\ to \RqMainNoHardCIhi) over the matched
+baseline.
+
+\textbf{Baselines that combine several models (post hoc).} In \RqVoteN\ comparisons from \RqVoteK\ studies (ST005 and ST056) the matched baseline
+was a vote or a router over several models without interaction. Without them the median gain was \RqNoVoteMedian\pp\ (\RqNoVoteCIlo\ to
+\RqNoVoteCIhi).
 
 \textbf{Sensitivity analyses.} S1--S6 were pre-specified; S7--S9 were added by amendment.
 
@@ -69,7 +79,7 @@ few for a test.
 agent exceeded the matched baseline by a median of \RqGapMedian\pp\ (\RqGapCIlo\ to \RqGapCIhi;
 interquartile range \RqGapQOne\ to \RqGapQThree) and by at least the MID in \RqGapAtLeastMID\ of \RqGapN\
 comparisons. This gap cannot be negative. Had the single-agent results of a study (median \RqChanceKMedian,
-up to \RqChanceKMax) been independent, the best would have exceeded their mean by a median of
+up to \RqChanceKMax\ per comparison) been independent, the best would have exceeded their mean by a median of
 \RqChanceExcessMedian\pp\ over the \RqChanceK\ comparisons with a positive gap. The gap exceeded its own
 expected excess in \RqChanceBelowGap\ of them (median positive gap \RqGapPosMedian\pp). Chance could thus explain a
 gap of the typical size, but not most positive gaps. Correlation between results on the same items lowers
@@ -86,7 +96,7 @@ models it could be another member model.
 the strongest single agent (ST063, MedAgentBoard), and \StudyMedicalagentsbenchMedian\ and
 \StudyMedicalagentsbenchSSixMedian\pp\ (ST065, MedicalAgentsBench).
 
-\textbf{Self-consistency.} Over study medians, the gain over self-consistency was \RqSCStudyMedian\pp\
+\textbf{Chain-of-thought with self-consistency (CoT-SC).} Over study medians, the gain over CoT-SC was \RqSCStudyMedian\pp\
 (\RqSCStudyCIlo\ to \RqSCStudyCIhi); \RqSCStudiesNeg\ of \RqSCK\ studies had a negative median. ST065
 supplied \RqSCTopStudyRows\ of the \RqSCRowsAll\ rows (before tied baselines were reduced). \RqSCWithR\ studies gave a cost ratio for such a
 comparison. At near-equal cost ($R$ 0.8 to 1.25, any unit) there were \RqSCNearRows\ rows from
@@ -96,7 +106,7 @@ comparison. At near-equal cost ($R$ 0.8 to 1.25, any unit) there were \RqSCNearR
 or more studies, and their baselines differed by \RqBaseAllRangeMin\ to \RqBaseAllRangeMax\pp; the largest
 range was set by a baseline with tools (ST059) (Supplementary Table 6).
 
-\subsection*{2.2 Number of agents and inference cost (RQ2)}
+\subsection*{2.2 RQ2: Effect of the number of agents on accuracy and cost}
 
 \textbf{Cost ratios.} \RqCostReportedStudies\ of the \MainK\ primary studies reported any inference cost,
 and for ST005 we derived call ratios from the described architecture (\DvRDerivedStudyMedian\ calls per
@@ -106,17 +116,43 @@ were known, the selection rule chose the baseline closest in cost, often itself 
 several calls. In absolute terms the multi-agent systems made \DvCallsAbsStudyMin\ to \DvCallsAbsStudyMax\ calls per question
 (study medians; \DvCallsAbsStudies\ studies).
 
+\textbf{Denominators.} The ratios quoted in the main text have different denominators and cannot be compared with each other. Debate in ST008 is
+divided by a vote of the same three models, as an average over the study's benchmarks. Selective debate in ST121 is divided by full debate, on Gemini 2.0
+Flash. The calls of ST057 (\RqAdaptiveCalls\ for the adaptive system, \RqFixedCalls\ for a fixed group of five) are per question, against \RqSoloCalls\ for
+CoT-SC. The costs of ST129 are relative to two agents.
+
 \textbf{Reported configuration.} In \RqAgentReportedBetter\ of the \RqAgentStudies\ studies that varied the number of
 agents, the configuration that the authors reported was the more accurate one.
 
-\subsection*{2.3 Item difficulty (RQ3)}
+\begin{center}\includegraphics[width=.86\textwidth]{figures/rq2_other_curves.pdf}\end{center}
+\noindent\textbf{Supplementary Figure 1. Accuracy by number of agents in further studies.} Every panel spans 14\pp\ (gridlines every 5\pp), so changes can be compared between
+panels but levels cannot. ST041: experts of one specialty, from its Table~7. ST048: one agent is a chain-of-thought baseline. ST074: MedQA; the number is of initial experts and the team can grow. ST083: a preprint-only study; the
+size of its experience library changes with the number of experts. ST001: from the author preprint. ST129: two or three rounds, without or with a summary between them. No curve is pooled or fitted.
+
+\begin{center}\includegraphics[width=.86\textwidth]{figures/rq2_gain_per_agent.pdf}\end{center}
+\noindent\textbf{Supplementary Figure 2. Change in accuracy per added agent (percentage points).} All curves of Fig.~3 of the main text and Supplementary Figure~1. Blue, accuracy rose; red, it fell. A wide cell is a
+step of two agents and shows the average per agent. Curves of one study are not independent. $^{*}$The step from one to two agents also introduces the debate.
+
+
+\subsection*{2.3 RQ3: Accuracy gain on hard and easy questions}
 
 \textbf{ST065.} Its hard test set contained no easy items and \RqIrtBenchNMedium\ medium items, against
-\RqIrtBenchNHard\ hard items, so its medium results change by 14\pp\ with a single item.
+\RqIrtBenchNHard\ hard items, so its medium results change by 14\pp\ with a single item (Supplementary Figure~3).
+
+\begin{center}\includegraphics[width=.86\textwidth]{figures/rq3_st065_gain.pdf}\end{center}
+\noindent\textbf{Supplementary Figure 3. Gain over zero-shot prompting by model and difficulty in ST065.} \textbf{a}, hard questions; \textbf{b}, medium questions, where one question changes a value by 14\pp, so the panel is only
+indicative. The set has no easy questions, because it kept only questions that fewer than half of the study's models answered correctly. First released run; the two scales differ.
+
 
 \textbf{ST063, hard against easy items.} The gain on hard items minus the gain on easy items was
-\RqIrtZsHardEasy\pp\ (\RqIrtZsHardEasyLo\ to \RqIrtZsHardEasyHi) over zero-shot prompting and
-\RqIrtScHardEasy\pp\ (\RqIrtScHardEasyLo\ to \RqIrtScHardEasyHi) against self-consistency.
+\RqIrtZsHardEasy\pp\ (\RqIrtZsHardEasyLo\ to \RqIrtZsHardEasyHi) over zero-shot prompting,
+\RqIrtFewHardEasy\pp\ (\RqIrtFewHardEasyLo\ to \RqIrtFewHardEasyHi) over few-shot prompting,
+\RqIrtSampHardEasy\pp\ (\RqIrtSampHardEasyLo\ to \RqIrtSampHardEasyHi) over repeated sampling without chain-of-thought,
+\RqIrtCotHardEasy\pp\ (\RqIrtCotHardEasyLo\ to \RqIrtCotHardEasyHi) against one chain-of-thought call, and
+\RqIrtScHardEasy\pp\ (\RqIrtScHardEasyLo\ to \RqIrtScHardEasyHi) against CoT-SC.
+
+\textbf{ST063, when repeated answers agree.} The five CoT-SC answers agreed on \RqSampAgreeN\ of the 200 items, where their vote was
+\RqSampAgreeAcc\% accurate, and split on \RqSampSplitN, where the vote was \RqSampSplitAcc\% and the three systems on average \RqSampSplitMas\% accurate.
 
 \textbf{A study outside the primary analysis.} ST009 reported, for one model on neurology board questions,
 gains over a single agent with retrieval of \RqNeuroHardMin\ to \RqNeuroHardMax\pp\ on the items that raters
@@ -130,7 +166,7 @@ difficulty from the models, systems, and baselines that also differ. ST065 drew 
 that fewer than half of its models answered correctly, a selection that favors any method that answers
 again; ST048 described its items only as sampled hard questions.
 
-\subsection*{2.4 Collaboration mechanisms (RQ4)}
+\subsection*{2.4 RQ4: Accuracy and cost of collaboration mechanisms}
 
 \textbf{Use of mechanisms.} Primary studies often combined several: debate (\SubgMechDebateK\ studies), parallel generation
 (\SubgMechParallelK), role specialization (\SubgMechRoleK), hierarchy (\SubgMechHierK), verification or
@@ -144,6 +180,24 @@ ST117, confidence weighting gained \RqCostConfGain\pp\ at \RqCostConfRatio\ time
 mixing model sizes instead of using only the large model changed accuracy by \RqCostMixedGain\pp\ at
 \RqCostMixedRatio\ times the cost. All values are for MedQA.
 
+\textbf{Ablations outside the admission rules.} These \RqMechOutPairs\ contrasts from \RqMechOutStudies\ studies enter no summary. They are listed because
+leaving them out hides the unfavorable ones: \RqMechOutNeg\ have a negative median. The preprint-only list covers reconciled studies only.
+
+\begingroup\footnotesize
+\makeatletter\providecommand{\inputrows}[1]{\@@input #1 }\makeatother
+\begin{longtable}{@{}lllrrl@{}}
+\caption*{\textbf{Ablations of one component that were not admitted.} Median, reported system minus the version without the
+component (pp).}\\
+\toprule
+Why not admitted & Study & Component & Rows & Median & Range \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\inputrows{tables/si_excluded_ablations.tex}
+\end{longtable}
+\endgroup
+
 \subsection*{2.5 Conditions under which collaboration helped (exploratory)}
 
 These comparisons were made after the results were known and are not adjusted for multiple testing. With
@@ -154,11 +208,14 @@ without a pattern.
 \textbf{Who ran the system.} Without ST104 and ST115, which share values, systems tested by their own authors gained
 \RqCondOwnDropMedian\pp\ over the strongest single agent (\RqCondOwnDropCIlo\ to \RqCondOwnDropCIhi;
 \RqCondOwnDropK\ studies) and systems re-run by others \RqCondRerunDropMedian\pp\ (\RqCondRerunDropCIlo\ to
-\RqCondRerunDropCIhi; \RqCondRerunDropK\ studies).
+\RqCondRerunDropCIhi; \RqCondRerunDropK\ studies). With each study counted once, the medians were \RqCondOwnStudyMedian\pp\
+(\RqCondOwnStudyCIlo\ to \RqCondOwnStudyCIhi) and \RqCondRerunStudyMedian\pp\ (\RqCondRerunStudyCIlo\ to \RqCondRerunStudyCIhi).
+The re-run systems come from \RqCondRerunRivalK\ studies that also proposed their own system (\RqCondRerunRivalN\ comparisons, \RqCondRerunRivalMedian\pp) and
+\RqCondRerunBenchK\ benchmarking studies that did not (\RqCondRerunBenchN\ comparisons, \RqCondRerunBenchMedian\pp).
 
 \textbf{Weaker and stronger models within a study.} The weaker model consistently gained more in \RqWeakYes\ of
 \RqWeakK\ studies, and in \RqWeakDropYes\ of \RqWeakDropK\ without ST104 and ST115. A model with a low baseline
-has more room to improve, so part of this pattern may be arithmetic.
+has more room to improve, so part of this pattern may be arithmetic, and \RqWeakSingle\ of the \RqWeakK\ verdicts rest on a single series.
 
 \begingroup\footnotesize
 \makeatletter\providecommand{\inputrows}[1]{\@@input #1 }\makeatother
@@ -177,13 +234,14 @@ Study & Series & gained more & Baseline & Gain & Baseline & Gain & gain in \\
 \inputrows{tables/si_weaker_models.tex}
 \end{longtable}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.5cm}rr>{\raggedright\arraybackslash}p{3.3cm}rr@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.0cm}rr>{\raggedright\arraybackslash}p{3.0cm}rrr@{}}
 \caption*{\textbf{Gain in accuracy by condition and design feature (pp).} Medians over comparisons; intervals are
-shown for groups of five or more studies. A study can contribute to several groups. Column 5 leaves out ST104 and
-ST115; column 6 keeps only systems re-run by others (number of studies). --, no comparison.}\\
+shown for groups of ten or more studies, because with fewer they are too narrow. A study can contribute to several groups. Column 5 gives
+each study equal weight (median of study medians); column 6 leaves out ST104 and
+ST115; column 7 keeps only systems re-run by others (number of studies). --, no comparison.}\\
 \toprule
- & Studies / & Matched & Strongest single & Without & Re-run \\
-Condition or feature & comparisons & baseline & agent (95\% CI) & ST104, ST115 & by others \\
+ & Studies / & Matched & Strongest single & Study & Without & Re-run \\
+Condition or feature & comparisons & baseline & agent (95\% CI) & median & ST104, ST115 & by others \\
 \midrule
 \endhead
 \bottomrule

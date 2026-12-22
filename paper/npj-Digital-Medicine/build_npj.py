@@ -73,7 +73,7 @@ def check_format() -> None:
     order = [main.index(r"\input{parts/%s}" % p) for p in ("02_introduction", "03_results", "04_discussion", "05_methods")]
     if order != sorted(order):
         raise SystemExit("main.tex: sections must run Introduction, Results, Discussion, Methods")
-    for part in ("02_introduction", "03_results", "04_discussion", "05_methods", "07_conclusion"):
+    for part in ("02_introduction", "03_results", "04_discussion", "05_methods"):
         print(f"{part}: {words((HERE / 'parts' / f'{part}.tex').read_text(encoding='utf-8'))} words (incl. tables)")
 
 
