@@ -1,0 +1,74 @@
+% Introduction: six paragraphs (background; gaps of RQ1, RQ2, RQ3, RQ4; questions and structure).
+\section{Introduction}\label{sec:introduction}
+
+Large language models (LLMs) are most often evaluated in medicine by their accuracy on knowledge
+questions \citep{bedi2025testing}, in particular the multiple-choice questions of licensing and entrance
+examinations collected in MedQA, MedMCQA, and the medical subsets of MMLU
+\citep{jin2021medqa,pal2022medmcqa,hendrycks2021mmlu}. Many recent proposals for raising this accuracy
+are multi-agent systems, in which several LLM agents, each with its own role or context, plan, critique,
+revise, or adjudicate one another's answers \citep{guo2024survey,tran2025survey}. Medical examples
+include debate \citep{st008,st129}, simulated panels of experts \citep{st041}, mutual review of
+reasoning \citep{st005}, and coordinators that recruit specialists \citep{st057,st056}, and orchestrated
+designs are now being built for diagnosis itself \citep{nori2026sequential}. Two facts make it important
+to know which designs are effective. A multi-agent answer usually takes several model calls, each paid
+for in computation, time, or money. Examination accuracy is also only a surrogate for clinical benefit,
+because an examination question supplies the facts and the options; on real patient cases, LLMs diagnosed
+less accurately than physicians and did not follow clinical guidelines \citep{hager2024clinical}. A
+developer who adds agents to a medical tool therefore needs to know how much of a reported gain is real,
+what it costs, for which questions it holds, and what produces it.
+
+The first gap concerns the comparison itself. The single-agent baseline is chosen by the authors of the
+multi-agent system, often as one zero-shot prompt (a prompt without worked examples), while the proposed
+system receives its own tuned prompts. The two arms can also differ in model size and in input and output
+format, so the measured difference contains more than collaboration. In general reasoning tasks, a single
+agent with a strong prompt nearly matched the best multi-agent discussion \citep{wang2024rethinking}, and
+two medical benchmarking studies disagree on whether multi-agent frameworks improve on strong single
+models \citep{st063,st065}. The one previous systematic review with meta-analysis, a preprint, pooled 30
+comparisons from eight studies of medical question answering and concluded that multi-agent collaboration
+improves accuracy, but it took each study's comparator as reported \citep{zhu2026landscape}. How far the
+gain depends on that choice has not been tested. Nor is it known how much single-agent baselines for the
+same model and benchmark differ between studies; if they differ by more than the gain, a baseline taken
+from another paper cannot support a claim of improvement.
+
+The second gap concerns scale and cost. One systematic review of clinical AI agents, a preprint, reported the best
+performance at four to five agents, but called this analysis highly limited by differences in tasks and
+baselines \citep{gorenshtein2025agents}. To our knowledge, no review has synthesized studies that vary the number of agents within
+one medical framework, or how much accuracy each added agent contributes; the meta-analysis above
+summarized cost for two studies only \citep{zhu2026landscape}, although guidance on
+evaluating AI agents asks for cost-controlled comparisons \citep{kapoor2024agents}. Diminishing returns
+are plausible: when repeated samples of one model are combined by majority vote, the gain levels off
+\citep{brown2024monkeys}. This sampling strategy, self-consistency \citep{wang2023selfconsistency}, uses
+step-by-step (chain-of-thought) reasoning \citep{wei2022cot} and spends additional calls without any
+interaction between agents, which makes it a natural strong comparator. Studies outside medicine disagree
+on whether debate exceeds it at a comparable budget \citep{huang2024selfcorrect,wunderlich2605}, and on
+medical benchmarks debate did not reliably do so \citep{st129}.
+
+The third gap concerns the questions. To our knowledge, no review has synthesized how the difficulty of
+individual questions, or of whole datasets, changes the effect of multi-agent frameworks. The answer
+cannot be assumed. On mathematics problems, additional computation at inference helped on easy and
+intermediate questions but little on the hardest \citep{snell2024testtime}, whereas on a general
+knowledge benchmark the gains were largest on hard questions \citep{wunderlich2605}. If collaboration
+helps on some questions only, an average over a benchmark hides where its cost is worth paying.
+
+The fourth gap concerns the source of the gain. Multi-agent systems combine several mechanisms, such as
+debate, role division, verification, retrieval, and agents built on different LLMs, and the gain of a
+whole system does not show which of them produced it. On seven benchmarks, one of them medical, most of
+the gain credited to debate came from voting over the agents' first answers \citep{choi2025debatevote}.
+Comparing mechanisms between studies confounds them with every other difference between the studies; only
+a comparison that changes one mechanism within a study can attribute a gain to it. To our knowledge, no
+review compares collaboration mechanisms within studies, or reports what each of them costs.
+
+We therefore conducted a systematic review to explore the effective design of multi-agent frameworks for
+text-based medical examination questions, and asked four research questions. RQ1: How large is the
+reported accuracy gain of multi-agent systems over a single-agent baseline, how much of it remains
+against the strongest single-agent result for the same model and benchmark, and how much, and why, do
+single-agent baselines for the same model and benchmark vary across studies? RQ2: How does increasing the
+number of agents affect the accuracy and inference cost of medical multi-agent frameworks, and do the
+marginal accuracy gains diminish or become negative as more agents are added? RQ3: Within studies that
+report accuracy by item difficulty, how do the accuracy gain and cost-effectiveness of multi-agent
+systems differ between hard and easy items? RQ4: In within-study comparisons that change only the
+collaboration mechanism (for example debate, role division, retrieval, or heterogeneous models), how do
+mechanisms differ in accuracy gain and in inference cost? The Results describe the included studies and
+then answer the four questions in turn; the Discussion interprets each answer, derives what an effective
+framework needs, and states the limitations; and the Methods give the protocol, the definition of item difficulty, and every deviation. Reporting follows
+PRISMA 2020 \citep{page2021prisma}.

@@ -1,0 +1,151 @@
+=== FIRST PAGES (title, authors, abstract) ===
+bioRxiv preprint doi: https://doi.org/10.1101/2025.06.03.657521; this version posted June 6, 2025. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is
+made available under a CC-BY 4.0 International license.
+
+1
+
+HEAL-KGGen: A Hierarchical Multi-Agent LLM
+Framework with Knowledge Graph
+Enhancement for Genetic Biomarker-Based
+Medical Diagnosis
+Kaiwen Zuo 1,∗ , Zixuan Zhong 4 , Peizhou Huang 4 , Shiyan Tang 5 , Yuyan Chen 6
+and Yirui Jiang 2,3,∗
+1 University of Warwick, Department of Computer Science, UK
+2 Cranfield University, Faulty of engineering and applied sceince, UK
+3 University of Oxford, Said Business School, UK
+4 Lappeenranta-Lahti University of Technology, Finland
+5 Harvard University, Boston, Wyss Institute for Biologically Inspired Engineering,
+
+USA
+6 Fudan University, School of Computer Science, Shanghai Key Laboratory of Data
+Science, China
+Correspondence*:
+Yirui Jiang, Kaiwen Zuo
+yirui.jiang@said.oxford.edu, Kaiwen.Zuo@warwick.ac.uk
+
+2 ABSTRACT
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+
+The discovery and validation of genetic biomarkers across diverse diseases demand intelligent
+systems capable of integrating complex multi-omics data with clinical relevance. We introduce
+HEAL-KGGen, an end-to-end framework that enhances Large Language Models (LLMs) through
+a hierarchical multi-agent architecture and an automatically constructed medical knowledge
+graph. The system includes a General Practitioner (GP) agent for initial biomarker triage and
+specialist agents for genomics, transcriptomics, proteomics, and clinical interpretation. The core
+innovation of HEAL-KGGen lies in its dynamic knowledge graph pipeline, which combines entity
+extraction based on patterns and semantics, ontology-aligned normalization (using UMLS, MeSH,
+SNOMED CT) and the construction of multi-source relationships from biomedical databases
+and literature. Retrieved subgraphs are transformed into contextual prompts that guide LLM
+reasoning via structured, explainable pathways. Our experiments show that HEAL-KGGen
+significantly improves question-answering accuracy across multiple mainstream large language
+models, with the highest improvement observed on Claude 3.5 Sonnetachieving a 43.75%
+increase in accuracy., confirming the value of domain-specific graph knowledge in advancing
+LLM performance for genetic and molecular diagnostics.
+
+18
+19
+
+Keywords: Genetic Biomarkers, Knowledge Graphs, Multi-Agent Systems, Large Language Models, Precision Medicine, Multi-Omics
+Integration
+
+1
+
+bioRxiv preprint doi: https://doi.org/10.1101/2025.06.03.657521; this version posted June 6, 2025. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is
+made available under a CC-BY 4.0 International license.
+
+Zuo et al.
+
+Running Title
+
+1 INTRODUCTION
+20
+21
+22
+23
+24
+25
+26
+27
+
+In the era of precision medicine, genetic biomarkers serve as crucial molecular indicators for disease
+diagnosis, prognosis, and treatment responseDuan et al. (2019); Wang and Wang (2023); Strianese et al.
+(2020). The exponential growth in multi-omics data, including genomics, transcriptomics, and proteomics,
+has created unprecedented opportunities for identifying and validating novel genetic biomarkersAhmad
+et al. (2023); Sarhadi and Armengol (2022); Ho et al. (2020).
+
+=== SECTION HEADINGS ===
+Framework with Knowledge Graph | 2 ABSTRACT | 1 INTRODUCTION | 3 METHODOLOGY | 4 EXPERIMENT | Dataset Introduction | Results and Performance Analysis | 5 DISCUSSION | 6 CONCLUSION | DATA AVAILABILITY STATEMENT
+
+=== BENCHMARK (3 sentences) ===
+- Our approach is firmly rooted in insights from established 407 benchmark datasets, specifically Geneturing and MMLU, which inform the design and structure of our 408 questions.
+- 409 410 411 412 413 414 415 We use conceptual frameworks and quality metrics derived from Geneturing and MMLU.
+- Running Title 419 Geneturing and MMLU, ensures that each question not only tests advanced knowledge but also addresses 420 common misconceptions.
+
+=== ARCHITECTURE (first 11 of 44 sentences) ===
+- We introduce HEAL-KGGen, an end-to-end framework that enhances Large Language Models (LLMs) through a hierarchical multi-agent architecture and an automatically constructed medical knowledge graph.
+- The system includes a General Practitioner (GP) agent for initial biomarker triage and specialist agents for genomics, transcriptomics, proteomics, and clinical interpretation.
+- 18 19 Keywords: Genetic Biomarkers, Knowledge Graphs, Multi-Agent Systems, Large Language Models, Precision Medicine, Multi-Omics Integration 1 bioRxiv preprint doi: https://doi.org/10.1101/2025.06.03.657521; this version posted June 6, 2025.
+- Hybrid approaches incorporating Graph Neural Networks (GNNs) attempt to balance molecular pathway analysis with deep learning but remain computationally complex and often fail to capture the hierarchical nature of biological systemsDou et al.
+- Our framework uniquely integrates a hierarchical multi-agent architecture that mirrors real-world medical diagnostic systems: a general practitioner (GP) agent conducts initial assessment and biomarker screening before coordinating with specialized agents for domain-specific genetic analysis.
+- Finally, our hierarchical multi-agent system coordinates analysis through a two-tier architecture: a GP agent performs initial biomarker screening and risk assessment, while specialized agents conduct in-depth analysis in specific molecular domains (genomics, transcriptomics, and proteomics).
+- Propose HEAL-KGGen, a novel hierarchical multi-agent framework that processes multi-omics data for biomarker discovery across 362 common diseases, consisting of a GP agent for initial screening and specialized agents for in-depth genetic analysis.
+- Implement robust mechanisms to address LLM hallucination challenges in genetic analysis through multi-agent verification and biological knowledge graph constraints, validated using comprehensive genomic benchmarks.
+- Section 4 presents our discussion and analysis of the framework’s capabilities in biomarker discovery.
+- 2 LITERATURE REVIEW 81 82 83 84 85 86 The integration of AI into genetic diagnosis has revolutionized the field by leveraging structured knowledge, predictive modeling, and collaborative frameworks.
+- This review examines three pivotal technologies: Knowledge Graphs (KGs), LLMs, and Multi-Agent Systems focusing on their roles in interpreting genetic data, predicting variant effects, and enhancing diagnostic accuracy.
+
+=== BASELINE (first 12 of 16 sentences) ===
+- In this section, we first present our knowledge graph enhancement approach that augments language model capabilities, then detail our hierarchical multi-agent system architecture with specialist routing mechanisms, and finally describe our chain-of-thought medical reasoning methodology that enables structured analysis of complex medical questions.
+- 329 3.3 Chain-of-Thought Medical Reasoning 330 Our approach to medical reasoning builds upon knowledge graph data, systematically evaluating each 331 answer option against these relationships.
+- Unlike traditional Chain-of-Thought (CoT), we explicitly 332 decompose the entire question-answering (QA) process into subprocesses, ensuring the quality of each 333 step.
+- 334 335 336 337 338 While original CoT encourages the model to answer with a step-by-step solution, it does not control or assess the intermediate outputs.
+- Running Title 339 Thus, we distinguish our approach from the original CoT by emphasizing the structured decomposition 340 and quality monitoring throughout the reasoning process.
+- The chain-of-thought 359 mechanism enables the system to handle complex medical reasoning that requires multi-step inference, 360 conditional logic, and integration of diverse knowledge sources.
+- As seen from the visualization of evaluation in Figure 2, the baseline Claude 3.5 Sonnet, GPT-4, Gemini 1.5 Pro and LLaMA 3.1405B model without any knowledge graph enhancement achieved a solid but limited accuracy of 42.50%, 70.00%, 15.00% and 30.00% respectively.
+- In comparison, the HEAL-KGGen-enhanced models significantly surpasses this baseline, reaching an accuracy of 86.25%, 80.00%, 55.00% and 47.50%, where an average improvement of 27.8125% is obtained.
+- Quantitative Comparison Between HEAL-KGGen-Enhanced LLMs and Baseline LLMs 435 436 437 438 439 440 441 442 443 444 445 446 447 448 Through a comprehensive comparative analysis which is visualized in Figure 2, we further dissect these results at the question level using GPT-4 core LLM as an example.
+- Among the 80 biomedical queries, 53 are correctly answered by both models, indicating strong general-domain competency shared by both baseline and KG-enhanced methods.
+- HEAL-KGGen uniquely provided correct answers to 11 additional questions missed entirely by the baseline model, directly illustrating the concrete advantage provided by the enriched domain-specific knowledge and structured reasoning from expert modules.
+- Conversely, the baseline GPT-4 uniquely answers only 3 questions correctly, indicating minimal detrimental impact introduced by additional complexity in our model.
+
+=== ABLATION (first 12 of 19 sentences) ===
+- Our semantic entity extraction system is optimized for genetic and molecular terminology, while our decision-making reconstruction module integrates multiple layers of biological evidence, from genetic variants to clinical outcomes.
+- This review examines three pivotal technologies: Knowledge Graphs (KGs), LLMs, and Multi-Agent Systems focusing on their roles in interpreting genetic data, predicting variant effects, and enhancing diagnostic accuracy.
+- 87 2.1 Knowledge Graphs for Genetic Diagnosis 88 89 90 91 92 93 94 KGs provide structured representations of relationships among genes, variants, diseases, and phenotypes, offering a robust framework for genetic diagnosis.
+- introduced a KG-based method to predict and interpret disease-causing gene interactions, providing interpretable insights into oligogenic diseases where variant combinations drive pathology Lopez et al.
+- (2021), while AIMedGraph, a multi-relational KG, includes 30,340 diseases/phenotypes, 26,140 genes, and 187,541 variants, enabling hidden knowledge inference for rare diseases Lee et al.
+- developed a KG for cancer genomics, improving treatment predictions by linking genetic variants to therapeutic outcomes Chen et al.
+- 108 2.2 Large Language Models for Genetic Diagnosis 109 110 111 112 113 114 115 116 Large Language Models (LLMs), adapted from natural language processing, excel in processing genomic sequences to predict variant effects, a cornerstone of genetic diagnosis.
+- Zhang et al.s Genomic Pre-trained Network (GPN) predicts genome-wide variant effects, achieving top performance in Arabidopsis thaliana and showing broad applicability Zhang et al.
+- Li et al.s ESM1b, a 650-million-parameter model, predicts 450 million missense variant effects in the human genome, surpassing traditional methods for classifying 150,000 ClinVar/HGMD variants Li et al.
+- integrated GPN-MSA, ESM1b, and AlphaMissense to enhance variant classification, particularly for Variants of Uncertain Significance (VUS) Kim et al.
+- combined LLMs with proteomic data to predict variant pathogenicity, suggesting synergy with KG-derived insights Yang et al.
+- used a genetic algorithm-aided ensemble model to improve respiratory disease prediction, suggesting ensemble methods relevance to variant analysis Patel et al.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- Running Title γi = f (C, Ki , relevance) 307 308 309 310 311 Questions that pertain to a single domain are routed to the most relevant specialist.
+- 404 4.2 Dataset Introduction 405 In this study, we present a robust, AI-driven pipeline for constructing a dataset of multiple-choice 406 questions (MCQs) in the field of medical genetics.
+- Our approach is firmly rooted in insights from established 407 benchmark datasets, specifically Geneturing and MMLU, which inform the design and structure of our 408 questions.
+- Both models collectively fail to answer 13 questions, highlighting remaining challenges and opportunities for future knowledge expansion and methodological refinements.
+
+=== COST (4 sentences) ===
+- 124 Challenges include computational cost and bias, as noted by Singh et al.
+- The prioritization is based on computed relevance scores determined by entity category weights (with genes and diseases receiving higher weights), relationship type significance (with causes and biomarker of relationships prioritized), and contextual occurrence patterns.
+- This weight is computed as a function of the agent’s knowledge base Ki and reasoning capability Ri , formally defined as wi = f (Ki , Ri ).
+- This interface implements sophisticated prompt engineering techniques to optimize for medical knowledge extraction, with built-in retry mechanisms and caching optimizations for improved latency and reliability.

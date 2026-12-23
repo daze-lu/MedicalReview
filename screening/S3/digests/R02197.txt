@@ -1,0 +1,120 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Rethinking Mixture-of-Agents: Is Mixing Different
+Large Language Models Beneficial?
+
+arXiv:2502.00674v1 [cs.CL] 2 Feb 2025
+
+Wenzhe Li* 1 , Yong Lin* 1 , Mengzhou Xia1 , and Chi Jin1
+1
+
+Princeton University†
+
+Abstract
+Ensembling outputs from diverse sources is a straightforward yet effective approach to boost performance. Mixture-of-Agents (MoA) is one such popular ensemble method that aggregates outputs from
+multiple different Large Language Models (LLMs). This paper raises the question in the context of language
+models: is mixing different LLMs truly beneficial? We propose Self-MoA — an ensemble method that
+aggregates outputs from only the single top-performing LLM. Our extensive experiments reveal that, surprisingly, Self-MoA outperforms standard MoA that mixes different LLMs in a large number of scenarios:
+Self-MoA achieves 6.6% improvement over MoA on the AlpacaEval 2.0 benchmark, and an average of
+3.8% improvement across various benchmarks, including MMLU, CRUX, and MATH. Applying Self-MoA
+to one of the top-ranking models in AlpacaEval 2.0 directly achieves the new state-of-the-art performance
+on the leaderboard. To understand the effectiveness of Self-MoA, we systematically investigate the trade-off
+between diversity and quality of outputs under various MoA settings. We confirm that the MoA performance
+is rather sensitive to the quality, and mixing different LLMs often lowers the average quality of the models.
+To complement the study, we identify the scenarios where mixing different LLMs could be helpful. This
+paper further introduces a sequential version of Self-MoA, that is capable of aggregating a large number of
+LLM outputs on-the-fly over multiple rounds, and is as effective as aggregating all outputs at once.
+
+1
+
+Introduction
+
+Large language models have made remarkable strides in improving performance across different domains,
+with notable examples such as GPT [Achiam et al., 2023], Gemini [Team et al., 2023], and Claude [Anthropic,
+2023]. Significant efforts have been directed toward increasing model size and training data to boost
+capabilities. However, scaling at training time comes with steep costs, while scaling computation during
+inference remains largely underexplored.
+A straightforward way to utilize test-time compute is ensembling, which aims to combine outputs of
+multiple LLMs [Wang et al., 2024a, Lin et al., 2024, Jiang et al., 2023a, Wang et al., 2024a]. Among various
+ensembling approaches, Mixture-of-Agents (MoA) [Wang et al., 2024a] has garnered significant interest,
+achieving superior performance in challenging tasks such as instruction following [Wang et al., 2024a],
+summarization, data extraction [OpenPipe, 2024], and real-world code issue resolution [Zhang et al., 2024b].
+* Equal contribution.
+† Email: {wenzhe.li,yl7690,mengzhou,chij}@princeton.edu.
+
+1
+
+Specifically, MoA first queries multiple LLMs (proposers) to generate responses, and then uses an LLM
+(aggregator) to synthesize and summarize these responses into a high-quality response.
+Previous research highlights the significance of model diversity within the proposers for optimizing the
+performance of MoA, primarily focusing on strategies for ensembling a diverse set of individual models. We
+consider cross-model diversity as the variation among different models. However, pursuing cross-model
+diversity may inadvertently include low-quality models, resulting in a quality-diversity trade-off. While
+previous studies mainly concentrate on achieving a high
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Experiments on AlpacaEval 2.0 with General Purpose Models | Experiments on Multiple Datasets with Specialized Models | Dataset | data points from Figure 2 to construct the set {q i , di , ti }N | Method | Conclusion | discussions the key? arXiv preprint arXiv:2402.18272, 2024b. | evaluation, allowing for a fairer comparison between the two models.
+
+=== BENCHMARK (first 12 of 25 sentences) ===
+- Our extensive experiments reveal that, surprisingly, Self-MoA outperforms standard MoA that mixes different LLMs in a large number of scenarios: Self-MoA achieves 6.6% improvement over MoA on the AlpacaEval 2.0 benchmark, and an average of 3.8% improvement across various benchmarks, including MMLU, CRUX, and MATH.
+- Specifically, we utilize Qwen2-7B-Instruct [Bai et al., 2023] for common sense QA (MMLU-redux [Gema et al., 2024]), Qwen2-Math-7B-Instruct [Bai et al., 2023] for mathematics (MATH [Hendrycks et al., 2020]), and DeepSeek-Coder-V2-Lite-Instruct [Zhu et al., 2024] for coding (CRUX [Gu et al., 2024]).
+- We conduct evaluations across a diverse set of benchmarks: • MMLU [Hendrycks et al., 2020] is a multiple-choice dataset designed to assess a model’s multitask accuracy.
+- MMLU is widely used to evaluate both the breadth and depth of language understanding capabilities of current LLMs across a diverse array of subjects, including mathematics, history, computer science, logic, and law.
+- We adopt MMLU-redux [Gema et al., 2024] for evaluation, which is a subset of MMLU with 3,000 samples fixing the errors in the dataset through human re-annotating.
+- 6 Table 3: Comparison of Self-MoA and Mixed-MoA in MMLU, CRUX, and MATH.
+- The average performance represents the mean accuracy across MMLU, CRUX, and MATH.
+- As shown in Table 3, Qwen2-7B-Instruct, DeepSeek-Coder-V2-Lite-Instruct, and Qwen2-Math-7B-Instruct excel on MMLU, CRUX, and MATH, respectively.
+- For instance, while MoA with iimmdd surpasses mmmddd on MMLU, it underperforms on CRUX and MATH.
+- with the relative strengths of the individual models—i excels on MMLU but lags behind on CRUX and MATH.
+- Following Section 3, we evaluate MoA’s performance on MMLU, CRUX, and MATH, which cover tasks requiring a wide range of capabilities.
+- Dataset α Coefficient P-value β Coefficient P-value MMLU 2.558 ± 0.176 < 0.001 1.841 ± 0.176 < 0.001 0.771 CRUX 4.548 ± 0.459 < 0.001 1.421 ± 0.459 < 0.001 0.685 MATH 4.719 ± 0.416 < 0.001 2.839 ± 0.416 < 0.001 0.760 R2 Results.
+
+=== ARCHITECTURE (first 12 of 56 sentences) ===
+- Mixture-of-Agents (MoA) is one such popular ensemble method that aggregates outputs from multiple different Large Language Models (LLMs).
+- We propose Self-MoA — an ensemble method that aggregates outputs from only the single top-performing LLM.
+- This paper further introduces a sequential version of Self-MoA, that is capable of aggregating a large number of LLM outputs on-the-fly over multiple rounds, and is as effective as aggregating all outputs at once.
+- 1 Specifically, MoA first queries multiple LLMs (proposers) to generate responses, and then uses an LLM (aggregator) to synthesize and summarize these responses into a high-quality response.
+- In-model diversity enables us to aggregate multiple outputs from an individual model.
+- Thus, we propose Self-MoA as depicted in Figure 1b, which utilizes the same prompting template as MoA but aggregates outputs that are repeatedly sampled from the same model, rather than from a set of different models.
+- Compared with Mixed-MoA which aggregates all six models, Self-MoA on the strongest model achieves 6.6 point improvement over its mixed counterpart on the AlpacaEval 2.0 benchmark, showing a case of when intramodel diversity is more effective.
+- As the number of outputs grows, the scalability of Self-MoA becomes constrained by the context length of the aggregator.
+- • We extend Self-MoA to its sequential version Self-MoA-Seq, which iteratively aggregates a small amount of outputs step by step.
+- [2024a]) first queries multiple LLMs to generate responses, then iteratively aggregates these samples through several rounds of synthesis.
+- Collaborative Agents There is a surge of interest in building agent systems based on verification, critique, discussion, and refinement.
+- (a) In MoA, multiple models respond to a query, followed by an aggregator synthesizing their outputs.
+
+=== BASELINE (first 12 of 14 sentences) ===
+- In more general tasks without verification tools, we can conduct techniques like majority vote, self-consistency, and best-of-n to choose the most promising one from candidate responses [Wang et al., 2022, Chen et al., 2023b, Gui et al., 2024, Li et al., 2024].
+- Unlike majority vote or best-of-N, Self-MoA asks LLMs to synthesize outputs generated from repeated sampling, hence can further improve over each individual output.
+- (b) Self-MoA simplifies this by repeatedly sampling from a single model.
+- [2024b] shows that a single model with carefully designed prompts can sometimes match the performance of agent discussions.
+- Notably, Self-MoA demonstrates remarkable effectiveness in this task, outperforming the Mixed-MoA baseline by 6.6 point.
+- This suggests that, while using multiple models intuitively offers greater diversity, ensembling multiple outputs from a single model is more effective.
+- Given the reported small margin, we argue that Self-MoA is still a very competitive baseline under this setting, not to mention the dominant performance of Self-MoA over Mixed-MoA when focusing on one single task (Self-MoA with TaskBest models achieve an average of 3.8% improvement from Table 6).
+- Intuitively, Self-MoA cannot scale indefinitely by simply increasing the computation budget for at least three reasons: • As more responses are sampled from a single model, the diversity among those samples tends to plateau.
+- Universal self-consistency for large language model generation.
+- Self-consistency improves chain of thought reasoning in language models.
+- Notably, Self-MoA outperforms the 3-Layer Mixed-MoA baseline with only half the forward passes.
+- B.2 Comparison to Universal Self-Consistency We conduct further experiments to compare Self-Consistency [Wang et al., 2022] with MoA and Self-MoA on the AlpacaEval 2.0 benchmark.
+
+=== ABLATION (2 sentences) ===
+- MoA shows promising results on several benchmarks, and its variants achieve superior performance on the AlpacaEval 2.0 leaderboard.
+- While the first limitation is inherent to repeated sampling, we address the latter two by introducing SelfMoA-Seq, a sequential variant designed to manage large numbers of responses without overwhelming the aggregator.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- We adopt MMLU-redux [Gema et al., 2024] for evaluation, which is a subset of MMLU with 3,000 samples fixing the errors in the dataset through human re-annotating.
+- For our analysis, we utilize the testing subset of MATH, which consists of 5,000 samples.
+- Given that Llama-3.1-8B-Instruct performs similarly to Qwen2-7B-Instruct on the MMLU task, we compare the impact of adding Llama-3.1-8B-Instruct and DeepSeek-Coder-V2-Lite-Instruct (which underperforms Qwen2-7B-Instruct by 5%) after aggregating 30 samples from Qwen2-7B-Instruct in Self-MoA-Seq.
+
+=== COST (first 12 of 20 sentences) ===
+- However, scaling at training time comes with steep costs, while scaling computation during inference remains largely underexplored.
+- A straightforward way to utilize test-time compute is ensembling, which aims to combine outputs of multiple LLMs [Wang et al., 2024a, Lin et al., 2024, Jiang et al., 2023a, Wang et al., 2024a].
+- Finally, we evaluate the performance of Self-MoA under increasing computational budgets.
+- Therefore, repeated sampling is recently regarded as one approach of scaling compute during inference time [Brown et al., 2024].
+- MMLU is widely used to evaluate both the breadth and depth of language understanding capabilities of current LLMs across a diverse array of subjects, including mathematics, history, computer science, logic, and law.
+- 3 As Qwen2-Math-7B-Instruct only supports context length of 4096, for these two data points, we sample the proposer with a reduced token length of 1024, and only aggregates three outputs from the proposer.
+- Quality is assessed based on the average performance of each proposer, and diversity is computed with the Vendi Score [Dan Friedman and Dieng, 2023] of outputs generated by proposers on the same prompts.
+- We then compute the overall diversity across the dataset S as: d= 1 X d(x).
+- In this formulation, we first compute the difference between qi and the best model’s q1 .
+- 5 Scaling Inference Compute with Self-MoA In previous sections, we have provided evidence that Self-MoA over one strong model is straightforward but effective.
+- As the community is becoming more aware of scaling inference time computing [Brown et al., 2024, Snell et al., 2024, Wu et al., 2024], one natural question to ask is: Given a strong model, does Self-MoA’s performance scale with the number of repeated samples?
+- Intuitively, Self-MoA cannot scale indefinitely by simply increasing the computation budget for at least three reasons: • As more responses are sampled from a single model, the diversity among those samples tends to plateau.

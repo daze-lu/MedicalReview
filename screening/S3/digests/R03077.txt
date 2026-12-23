@@ -1,0 +1,170 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2604.06925v2 [cs.MM] 9 Apr 2026
+
+LungCURE: Benchmarking Multimodal Real-World Clinical
+Reasoning for Precision Lung Cancer Diagnosis and Treatment
+Fangyu Hao
+
+Jiayu Yang
+
+Yifan Zhu∗
+
+Beijing Univ. Posts & Telecommun.
+China
+haofangyu@bupt.edu.cn
+
+Beijing Univ. Posts & Telecommun.
+China
+jiayuyang@bupt.edu.cn
+
+Beijing Univ. Posts & Telecommun.
+China
+yifan_zhu@bupt.edu.cn
+
+Zijun Yu
+Qicen Wu
+Yunlong Wang
+
+Jiawei Li
+Yulin Liu
+Xu Zeng
+Guanting Chen
+
+Shihao Li
+Zhonghong Ou
+Meina Song
+
+Beijing Univ. Posts & Telecommun.
+China
+flyfish@bupt.edu.cn
+
+Beijing Univ. Posts & Telecommun.
+China
+cgt@bupt.edu.cn
+
+Mengyang Sun
+
+Haoran Luo∗
+
+Tsinghua Univ.
+China
+sunmy19@mails.tsinghua.edu.cn
+
+Nanyang Technol. Univ.
+China
+haoran.luo@ieee.org
+
+Abstract
+Lung cancer clinical decision support demands precise reasoning
+across complex, multi-stage oncological workflows. Existing multimodal large language models (MLLMs) fail to handle guidelineconstrained staging and treatment reasoning. We formalize three
+oncological precision treatment (OPT) tasks for lung cancer, spanning TNM staging, treatment recommendation, and end-to-end clinical decision support. We introduce LungCURE, the first standardized multimodal benchmark built from 1,000 real-world, clinicianlabeled cases across more than 10 hospitals. We further propose
+LCAgent, a multi-agent framework that ensures guideline-compliant
+lung cancer clinical decision-making by suppressing cascading reasoning errors across the clinical pathway. Experiments reveal large
+differences across various large language models (LLMs) in their
+capabilities for complex medical reasoning, when given precise
+treatment requirements. We further verify that LCAgent, as a simple yet effective plugin, enhances the reasoning performance of
+LLMs in real-world medical scenarios. Project resources are available at https://joker-hfy.github.io/LungCURE/.
+
+CCS Concepts
+• Computing methodologies → Artificial intelligence.
+
+Keywords
+Lung Cancer Clinical Decision Support, Benchmark
+
+1
+
+Introduction
+
+Lung cancer is considered one of the cancers with the highest incidence and mortality rates worldwide, and it is a key entry point
+
+Case
+Input
+
+Corresponding authors.
+
+Yu Shi
+Yingyi Wang
+Peking Union Med. Coll. Hosp.
+China
+wangyingyi@pumch.cn
+
+Domain Medical
+Knowledge & Guidelines
+
+MLLM Analysis
+
+Patient Case
+Positive Outcome
+
+Treatment Regimen
+
+Negative Outcome
+
+• Individualized care pathway
+• Optimized drug cocktail
+• Patient-specific dosage
+•••
+Stage Consistency Check
+
+Treatment Suitability Check
+
+Outcome & Safety Verification
+
+Figure 1: Task formulation of clinical treatment strategy
+generation driven by MLLMs
+for shifting from general chemotherapy to personalized oncological precision treatment (OPT) [2]. Such precision treatment requires accurately determining the patient’s current pathological
+stage [15] according to frequently updated medical guidelines (such
+as AJCC1 , NCCN2 and CSCO3 ), and deploying corresponding multiline treatment regimens [36]. The new multimodal large language
+models (MLLMs)-based paradigm [4, 16, 45] utilizing examination
+reports for lung cancer patients to perform staging assessment and
+treatment recommendations would significantly reduce the workload of clinicians, and therefore benefits patients in medically underdeveloped regions (Figure 1) [26]. Unlike other cancer types
+1
+
+https://www.facs.org/
+https://www.nccn.org/
+3
+https://www.csco.org.cn/
+2
+
+∗
+
+Beijing Univ. Posts & Telecommun.
+China
+zhonghong.ou@bupt.edu.
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | 2 Related Work | Evaluation & Feedback | 4.1 Dataset Collection | data, including imaging reports, pathology reports, clinical records, | Evaluation Metrics | Data | Data Collection | Data Anonymization and Cleaning | evaluation prompts). Further details on these evaluation metrics | Evaluation on Clinical Decision Support Tasks. The clinical | 6 Experiments and Analysis | Evaluation Prompts for LungCURE | Evaluation Focus
+
+=== ARCHITECTURE (first 12 of 20 sentences) ===
+- We further propose LCAgent, a multi-agent framework that ensures guideline-compliant lung cancer clinical decision-making by suppressing cascading reasoning errors across the clinical pathway.
+- Therefore, a critical research questions raises: How can MLLMs be guided to generate clinically valid and guideline-compliant decisions for lung cancer, and how to quantitatively assess the capability of them?
+- • LCAgent Framework: We propose LCAgent, a knowledge-guided multi-agent framework that boosts multiple state-of-the-art MLLMs in a plug-in way, and validate its effectiveness across LungCURE.
+- By enforcing strict decision boundaries between stages and injecting expert prior knowledge at critical reasoning nodes, LCAgent ensures logical consistency along the clinical pathway while effectively suppressing the accumulation and propagation of cascading reasoning errors.
+- Critical decision variables are first extracted from the patient’s multimodal records and standardized into a structured feature vector, which is subsequently mapped to the corresponding clinical scenario subspace.
+- The core mechtion of structured textual information, making LCAgent’s strucanism underlying this improvement is that LCAgent decomposes tured decomposition even more critical for compensating this inthe complex clinical decision-making workflow into structured subtegration deficit.
+- we also propose LCAgent, a knowledge-guided multi-agent achieves a +42.91% increase in end-to-end precision and +38.82% in framework to show the further potential of measuring the knowledgedepended reasoning capacity of VLLMs.
+- MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making.
+- MMedAgent-RL: Optimizing Multi-Agent Collaboration for Multimodal Medical Reasoning.
+- UniMRG: Refining Medical Semantic Understanding Across Modalities via LLM-Orchestrated Synergistic Evolution.
+- Guideline discrepancies and missing critical information are explicitly documented.
+- C Methodology C.1 Multi-Agent Architecture 𝒯 (5) Direct generation approaches mapping ℛ to 𝒯 via a single monolithic prompt typically fail to align with stringent clinical guidelines.
+
+=== BASELINE (4 sentences) ===
+- As observed in Table 2, the our proposed LCAgent consistently and substantially outperforms the direct prompting baseline across almost all models, tasks, and input modalities.
+- As further evidenced by the win-rate matrix, LCAgent exhibits clear and consistent superiority over direct prompting baselines across all evaluated models (Figure 5-b), further corroborating its comprehensive performance gains on the lung cancer clinical decision-making task.
+- Each agent acts under rigorous Rule-Constrained Chain-of-Thought (RC-CoT) 𝜋𝑘 .
+- This can be formulated as a conditional probability maximization problem: 𝒯∗ = arg max Pr(𝒯 ∣ ℛ, 𝒢) where 𝜋extract is the prompt enforcing baseline laterality anchoring (e.g., distinguishing ipsilateral from contralateral lesions based on the primary tumor).
+
+=== ABLATION (2 sentences) ===
+-  Treat equivalent expressions of the same drug as matches, including: - Chinese/English variants - abbreviations - brand names vs.
+- It requires the model to extract all recommended medications, normalize them to standard Chinese generic names, and identify matched pairs between the ground-truth and predicted lists, accounting for variants, salt-form differences, and abbreviations.
+
+=== COST (8 sentences) ===
+- In In 28th International Conference on Medical Image Computing and Computer-Assisted Intervention, MICCAI 2025.
+- In International Conference on Medical Image Computing and ComputerAssisted Intervention, MICCAI 2024.
+- In Medical Image Computing and Computer Assisted Intervention, MICCAI 2025.
+- In 28th International Conference on Medical Image Computing and Computer Assisted Intervention, MICCAI 2025.
+- The evaluator compares the model output against the reference across treatment strategy, key medications, and clinical pathway, and computes the overall degree of alignment.
+- This metric effectively reflects the degree to which the model’s clinical decision-making reasoning aligns with expert clinical thinking, and is computed independently for Task 2 and Task 3.
+- Rather than generating the final stage via LLM, this node utilizes a strict logic matrix derived from the AJCC manual to compute the comprehensive stage 𝑆final (e.g., IA1, IIIA): 𝑆final = ΓAJCC (𝑠𝑇 , 𝑠𝑁 , 𝑠𝑀 ) (9) Furthermore, we propose a novel Uncertainty Projection Mechanism Ω(⋅) that calculates potential stage shifts caused by uncertain features 𝒰 = 𝑢𝑇 ∪ 𝑢𝑁 ∪ 𝑢𝑀 .
+- This explicit routing drastically optimizes token usage and ensures the outputs are fully grounded in Evidence-Based Medicine (EBM).

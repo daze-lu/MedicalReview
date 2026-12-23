@@ -1,0 +1,112 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MeDxAgent: Multi-Agent Consultation for Interactive Medical Diagnosis
+
+                                                 Akshat Sanghvi1 , Naren Akash2 , Raza Imam3 , Amit Sharma1 , Mohit Jain1
+                                                                                  1
+                                                                               Microsoft Research India,
+                                                                     2
+                                                                    Institute of AI and Innovation, AIG Hospitals,
+                                                               3
+                                                                 Mohamed bin Zayed University of Artificial Intelligence
+                                                                 Correspondence: t-asanghvi@microsoft.com, mohja@microsoft.com
+
+
+
+                                                              Abstract                              Models are provided complete case descriptions,
+                                            Large language models (LLMs) are increas-               often exam-style questions such as USMLE, and
+
+
+
+
+arXiv:2606.03416v1 [cs.MA] 2 Jun 2026
+                                            ingly used for health-related decision support.         evaluated on their ability to predict the correct
+                                            Yet most evaluations treat diagnosis as a single-       diagnosis (Jin et al., 2021; Singhal et al., 2023).
+                                            shot task with complete information provided            Although LLMs perform strongly on such bench-
+                                            upfront, often as a multiple-choice selection.          marks, in some cases matching or exceeding physi-
+                                            This diverges from clinical practice, where di-         cians (Wang et al., 2025b; Singhal et al., 2025), the
+                                            agnosis is interactive and open-ended, involv-
+                                                                                                    task lacks ecological validity.
+                                            ing sequential hypothesis refinement through
+                                            targeted questioning. We address this gap. We              Recent work (Tu et al., 2025; Chiu et al., 2026;
+                                            build MeDxBench, a large-scale benchmark                Almansoori et al., 2026) has begun exploring multi-
+                                            of 4,421 clinical cases across 20 specialties.          turn doctor-patient interactions using LLM agents
+                                            We further propose MeDxAgent, a multi-agent             for disease diagnosis. However, several limita-
+                                            consultation system for interactive diagnosis,          tions remain. First, there is no standardized di-
+                                            and systematically study its prompt-, flow-             agnostic benchmark that combines diverse clinical
+                                            and agent-level design choices. MeDxAgent
+                                                                                                    cases with reliable diagnoses. Existing datasets are
+
+=== SECTION HEADINGS ===
+dataset will be released upon publication. | 1   Introduction | Method | Dataset (Size)    MedAgentSim           MeDxAgent         ∆ | 7      Discussion | Dataset details are summarized in Table 6, in- | results, imaging findings, exposures, pregnancy,
+
+=== BENCHMARK (9 sentences) ===
+- clinical summary Selector Effective multi-turn conversation (Our goal) Patient Reviewed USMLE / Case Clinical Select Journals NEET-PG Reports Vignettes KG Retrieval (UBKG) When did the pain start?
+- and the model predicts a diagnosis in a single turn, Second, components that hurt performance in isola- as in MultiMedQA (Singhal et al., 2023), Health- 2 Table 1: Comparison of interactive diagnostic systems.
+- Recent work has MedMCQA (Pal et al., 2022) (847), MedQA (Jin begun exploring simulated doctor-patient interac- et al., 2021) (1,498), and PubMed cases curated by tions for diagnosis.
+- Case formats in- ies iterative questioning to identify the correct di- clude exam-style questions (MedQA, MedMCQA), agnosis from multiple choices; DDO (Jia et al., free-text clinical vignettes (CRAFT-MD), and peer- 2025) and MEDDxAgent (Rose et al., 2025) frame reviewed case reports (DiagnosisArena, PubMed).
+- In the baseline, the agent is medical text (e.g., clinical notes, USMLE-style vi- encouraged, but not required, to ask about demo- gnettes) rather than conversational transcripts, mak- graphics.
+- MedAgentSim — GPT-4o backbone Arena, D3: MedMCQA, D4: MedQA, D5: PubMed.
+- Dataset (Size) MedAgentSim MeDxAgent ∆ Model Variant D1 D2 D3 D4 D5 NEJM (120) 27.50 41.67 +14.17 MIMIC (288) 75.30 76.04 +0.74 GPT-4o Baseline 52.5 18.8 57.3 45.9 60.9 MedQA (214) 67.80 71.50 +3.70 Combined Prompt 57.0 22.5 63.9 51.9 63.3 Differential Q 60.5 23.5 64.5 54.2 61.1 Avg.
+- Medmcqa: A large-scale multi- subject multi-choice dataset for medical domain ques- Xiangru Tang, Anni Zou, Zhuosheng Zhang, Ziming tion answering.
+- DiversityMedQA: A benchmark for assessing demographic biases in Tao Tu, Mike Schaekermann, Anil Palepu, Khaled Saab, medical diagnosis using large language models.
+
+=== ARCHITECTURE (first 12 of 24 sentences) ===
+- turn doctor-patient interactions using LLM agents We further propose MeDxAgent, a multi-agent for disease diagnosis.
+- et al., 2024; Liao et al., 2024), whereas the sophis- ticated multi-agent systems are closed-sourced and 1 Introduction cannot be reproduced or compared (Tu et al., 2025; LLMs are increasingly used for real-world deci- Nori et al., 2025).
+- Multi-Agents improve Multi-Turn Diagnosis 3.
+- a multi-agent consultation system for interactive di- • A multi-agent consultation system, MeDxA- agnosis.
+- Further, we reveal tions critically shape performance.
+- Multi-agent ap- unique identifier, case description, source dataset, proaches such as MDAgents (Kim et al., 2024), specialty, and ground-truth diagnosis label(s).
+- We build MeDxBench by aggregating and stan- but still operate on fully observed cases.
+- We keep only descriptions longer et al., 2025) orchestrated a panel of physician- than 200 characters.
+- We by the Patient and aggregate the diseases it re- therefore activate differential questioning only af- turns.
+- representations to more accurate diagnosis (Bowen, Prior multi-agent medical systems typically report 2006).
+- Also, summarization may help because aggregate gains over single-agent baselines without structured clinical summaries more closely resem- isolating individual agent contributions (Nori et al., ble the case-style medical text on which LLMs are 2025; Kim et al., 2024; Tang et al., 2024), leaving predominantly trained.
+- The remain- light this phenomenon empirically, though we do ing three agents lower accuracy individually, each not claim it generalizes to all multi-agent systems.
+
+=== BASELINE (first 12 of 22 sentences) ===
+- reported symptoms Graph (KG), and Specialists Baseline MeDxAgent Does the pain worsen with exertion Question Specialist Ensemble (10 to output final or deep breathing?
+- It recovers 52.3% of the gap between a 10.3% over the baseline on MeDxBench, and recov- baseline agent and a full-information oracle, ers 52.3% of the gap between the baseline and a and the gains transfer across model families.
+- simplest configuration serves as our baseline.
+- The baseline Doctor has two complaints and high-yield screening questions, 4 middle turns (6-15) gather objective evidence and 5.3 Agent-Based Variations differentiate symptoms, and late turns (16-20) pri- Building on the best Flow variant, Differential oritize the most discriminative questions.
+- In the baseline, the agent is medical text (e.g., clinical notes, USMLE-style vi- encouraged, but not required, to ask about demo- gnettes) rather than conversational transcripts, mak- graphics.
+- The baseline ends a consul- tology, and Dermatology) and one general physi- tation once the Diagnosis agent reports ≥ 95% con- cian.
+- In the baseline, the relevance to the current case rather than by major- next question is generated independently of the ity voting.
+- Agent closes 52.3% of the baseline-to-Oracle gap.
+- The agent outputs up to the baseline by 4.6 points through two changes three gaps per type, expressed as short, actionable to the Question agent: collecting demographics statements, ranked by estimated diagnostic utility.
+- The on MeDxBench, 10.3 points above the baseline largest accuracy drop occurs when removing the (47.1%) (Table 2).
+- Dataset (Size) MedAgentSim MeDxAgent ∆ Model Variant D1 D2 D3 D4 D5 NEJM (120) 27.50 41.67 +14.17 MIMIC (288) 75.30 76.04 +0.74 GPT-4o Baseline 52.5 18.8 57.3 45.9 60.9 MedQA (214) 67.80 71.50 +3.70 Combined Prompt 57.0 22.5 63.9 51.9 63.3 Differential Q 60.5 23.5 64.5 54.2 61.1 Avg.
+- 65.5 31.7 76.3 68.6 92.0 Model VivaBench MeDxAgent ∆ Grok-4.1 Baseline 53.5 26.6 60.7 47.4 69.4 Combined Prompt 55.0 26.9 60.6 48.4 70.6 GPT-4o 23.1 43.3 +20.2 Differential Q 58.0 26.8 62.6 50.0 67.3 o4-mini 32.0 37.7 +5.7 MeDxAgent 62.0 28.8 63.8 51.4 63.8 Gemini-2.5-Pro 35.0 43.5 +8.5 Full Info.
+
+=== ABLATION (first 11 of 32 sentences) ===
+- A standard incremen- first construct MeDxBench, a large-scale diagnosis tal ablation study would have incorrectly rejected benchmark of 4,421 clinical cases collected from these components.
+- all variants, ensuring that performance differences Patient Agent.
+- The baseline Doctor has two complaints and high-yield screening questions, 4 middle turns (6-15) gather objective evidence and 5.3 Agent-Based Variations differentiate symptoms, and late turns (16-20) pri- Building on the best Flow variant, Differential oritize the most discriminative questions.
+- We use an ensemble of 5.2 Flow-Based Variations ten physician agents: nine specialists (Cardiology, Building on the best prompt variant (Table 2), Com- Pulmonology, Gastroenterology, Neurology, En- bined Prompt, we study flow-based modifications.
+- tiate current candidate diagnoses, and (ii) general Different variants contribute differently.
+- Leave-one-out ablations further confirm this dependence: removing any agent from Using GPT-4o as the underlying model, MeDxA- MeDxAgent reduces accuracy below the full system gent achieves 57.4% average diagnostic accuracy (Table 5), indicating that no agent is redundant.
+- Absolute The full information Oracle, which receives the gains are smaller on Grok-4.1 (51.5 to 53.8) and complete case upfront, reaches only 66.8%, indi- DeepSeek-V3.2 (51.5 to 54.5) than on GPT-4o cating that the task is far from solved even with (47.1 to 57.4), but each layer consistently improves 6 Table 2: Diagnostic accuracy of MeDxAgent variants using GPT-4o.
+- Dataset (Size) MedAgentSim MeDxAgent ∆ Model Variant D1 D2 D3 D4 D5 NEJM (120) 27.50 41.67 +14.17 MIMIC (288) 75.30 76.04 +0.74 GPT-4o Baseline 52.5 18.8 57.3 45.9 60.9 MedQA (214) 67.80 71.50 +3.70 Combined Prompt 57.0 22.5 63.9 51.9 63.3 Differential Q 60.5 23.5 64.5 54.2 61.1 Avg.
+- 60.5 35.5 74.5 62.2 92.6 DeepSeek Baseline 56.0 26.3 61.6 48.2 65.8 Table 5: Leave-one-out ablations on MeDxAgent.
+- V3.2 Combined Prompt 55.5 25.3 63.2 48.9 64.4 Differential Q 61.5 27.9 67.2 51.0 65.7 MeDxAgent 65.0 26.3 66.6 54.3 60.5 w/o w/o Specialist w/o Evidence MeDxAgent w/o KG Summarizer Ensemble Gap Full Info.
+- Note: Scores remains the strongest variant, which shows the de- on Pubmed differ from Table 2 because Vivabench sign generalizes beyond the model it was developed uses a different evaluation setup.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- MeDxBench is a large-scale benchmark for medi- LLMs now match or exceed expert-level perfor- cal diagnosis containing 4,421 cases spanning 20 mance on several such benchmarks (Wang et al., clinical specialties (Table 6).
+- Most re- (mean 1,785 ± 1,955), and 546 cases have more cently, agentic approaches have been developed for than one ground-truth diagnosis labels.
+- MeDxAgent is the best performing 4,421 cases.
+- Percentage values are row-normalized, and are shown only for cells with greater than 10 cases.
+
+=== COST (12 sentences) ===
+- Third, several setups leak di- sion support, with healthcare emerging as one of agnostic information and thereby weaken the task: the most prominent application domains (Costa- For example, some initialize the doctor with part Gomes et al., 2025, 2026).
+- We provide the Question currently experiencing the condition, in the first agent with the remaining question budget and turn- person, and in plain language.
+- Instead of passing the raw con- We test whether turn budget awareness helps the versation to the Diagnosis agent, a Summarizer agent plan and allocate its questions better.
+- in the first turn and conditioning on the remain- Before turn 10, when candidate diagnoses remain ing turn budget.
+- lidity of real patient interactions, as patients rarely Beatriz Costa-Gomes, Sophia Chen, Connie Hsueh, respond with repeated "I don’t know" responses.
+- Future work can address these lim- Beatriz Costa-Gomes, Pavel Tolmachev, Eloise Taysom, itations and evaluate whether the design choices Viknesh Sounderajah, Hannah Richardson, Philipp that help in simulation also transfer to supervised Schoenegger, Xiaoxuan Liu, Matthew M.
+- In Medical Image Computing and Computer Assisted Intervention – MICCAI 2025, pages 362–372, Cham.
+- Early Stop (%) is computed as 1 − #Cases×Max Rounds , representing the fraction of interaction rounds saved relative to the maximum budget of 20 rounds per case.
+- This prevents within the available 20-turn budget.
+- An initial computed tomography (CT) scan revealed Patient: I have abdominal pain and jaundice.
+- • IgG4-related sclerosing cholangitis: MRCP or PET to delineate biliary involvement and KB Diagnosis (top 3): exclude malignancy; serial serum IgG4 + corticosteroid response; biopsy for stori- 1.
+- IgG4-associated hepatic inflammatory cholangitis: serum amylase and lipase; pseudotumor (90%) – elevated IgG4, pancreatic MRI or EUS; response to IgG4+ plasma cells, mass-like hilar lesion; corticosteroid therapy for pancreatic consistent with history of IgG4-related dis- symptoms.

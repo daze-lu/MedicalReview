@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ECGQ UEST: B ENCHMARKING AND F INE -T UNING
+L ANGUAGE M ODELS FOR E LECTROCARDIOGRAPHY
+Matthew A. Reyna
+Department of Biomedical Informatics
+Emory University
+Atlanta, GA 30322, USA
+matthew@dbmi.emory.edu
+
+arXiv:2608.30893v1 [cs.CL] 31 Aug 2026
+
+Mohammadsina Hassannia
+Department of Biomedical Informatics
+Emory University
+Atlanta, GA 30322, USA
+sina.hassannia@dbmi.emory.edu
+Reza Sameni
+Department of Biomedical Engineering
+Georgia Institute of Technology
+and Department of Biomedical Informatics
+Emory University
+Atlanta, GA 30332, USA
+rsameni@emory.edu
+
+A BSTRACT
+Electrocardiogram (ECG) interpretation requires knowledge of cardiology, electrophysiology, clinical diagnosis, ECG waveforms, signal acquisition, and ECG
+instrumentation. While large language models have proven effective for such applications, existing language-models primarily assess broad medical knowledge
+or the interpretation of individual ECG signals and images, rather than comprehensive context knowledge required for ECG interpretation. We built ECGQuest,
+a literature-grounded resource for evaluating and fine-tuning ECG-specific language models. An automated GPT-4o-based pipeline generated questions from
+23 ECG references and proceedings of the Computing in Cardiology conference
+between 2003–2025. The final dataset contains 10,904 unique True/False questions paired with their negated form derived from the same source (21,808 Q&A
+in total). We evaluated three commercial and 20 open-source language models
+on the held-out ECGQuest test set in a zero-shot setting. We also fine-tuned five
+open-source models with 7–14 B parameters using Low-Rank Adaptation and included BERT and BiomedBERT as supervised encoder baselines. Generalization
+was evaluated using ECG-related subsets of MedMCQA and MedQA datasets
+converted to binary True/False questions using their official examination answer
+keys. Zero-shot accuracy on ECGQuest ranged from 49.5% to 74.4%, with GPT-5
+achieving the highest accuracy. General-purpose models outperformed all medically specialized models, and several models showed strong directional True/False biases. Encoder baselines performed near chance. Fine-tuning improved
+all open-source models on ECGQuest by 6.5–14.1%. The fine-tuned DeepSeekR1-Distill-Qwen-14 B model achieved 76.3% accuracy, and a five-model voting
+ensemble achieved the highest overall accuracy of 78.5%. On MedMCQA and
+MedQA, fine-tuning primarily benefited weak or class-biased models and did not
+consistently improve already strong base models. ECGQuest is a reproducible
+benchmark for evaluating contextual ECG knowledge in language models and
+demonstrates that targeted, parameter-efficient fine-tuning can make small language models competitive with substantially larger commercial models.
+
+1
+
+I NTRODUCTION
+
+The electrocardiogram (ECG) is among the most widely used diagnostic tools in cardiovascular
+medicine, routinely used across emergency, inpatient, and outpatient settings to detect arrhythmias,
+ischemia, conduction abnormalities, and a wide range of other cardiac conditions. Despite the broad
+use of the ECG, its accurate interpretation is challenging and requires substantial training and expe1
+
+rience in cardiac electrophysiology. Moreover, even experienced ECG annotators show significant
+inter-rater and intra-rater variability, leading to missed diagnoses, inappropriate or unnecessary interventions, and delayed treatments (Cook et al., 2020; Rafie et al., 2021). The combination of high
+clinical vol
+
+=== SECTION HEADINGS ===
+Results
+
+=== BENCHMARK (first 12 of 22 sentences) ===
+- Generalization was evaluated using ECG-related subsets of MedMCQA and MedQA datasets converted to binary True/False questions using their official examination answer keys.
+- On MedMCQA and MedQA, fine-tuning primarily benefited weak or class-biased models and did not consistently improve already strong base models.
+- (iv) We extended the evaluation to external ECG-related test sets extracted from MedQA (USMLE style) (Jin et al., 2021) and MedMCQA (Pal et al., 2022), whose labels come from official examination keys and are therefore independent of our generation pipeline; this analysis is reported in Supplement B.
+- 2 E XISTING M EDICAL Q&A AND D OMAIN -S PECIFIC L ANGUAGE M ODELS Multiple-choice benchmarks, such as MedQA (Jin et al., 2021), MedMCQA (Pal et al., 2022), and PubMedQA (Jin et al., 2019) have been used as references to evaluate medical language models.
+- (2) Closed, open, and medically specialized models were tested on the held-out test set (n=1,050), and external ECG-focused MedQA and MedMCQA questions, extracted by GPT-4o ECG-topic filtering and converted to True/False for independent validation.
+- Generalization to external exam-labeled questions: To test whether these gains reflect transferable ECG knowledge rather than adaptation ECGQuest, we evaluated every model on ECG-related subsets of MedMCQA (Pal et al., 2022) and MedQA (Jin et al., 2021), converted to balanced True/False items using their official examination keys.
+- The zero-shot ranking is broadly preserved across all three sets, but the effect of fine-tuning depends strongly on the base model: it improves weak or class-biased models, such as BioMistral-7 B (51.3% to 60.5% on MedMCQA) and Qwen2.5-Instruct-14 B (67.3% to 73.0%), while reducing accuracy for the already balanced Llama-3.1-Instruct-8 B and DeepSeek-R1-14 B.
+- The external sets also warrant caution: MedMCQA and MedQA are long-standing public resources.
+- PubMedQA: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- Dataset Preparation: ECG-related questions were extracted from multi-option Q&A exams MedMCQA (Pal et al., 2022) and MedQA (Jin et al., 2021).
+- This resulted in 1,054 questions from 187,005 in MedMCQA and 150 out of 12,723 in MedQA.
+
+=== ARCHITECTURE (1 sentences) ===
+- CRITICAL IMAGE RULES: * Extract only clinical knowledge EXPLICITLY WRITTEN in the image, including captions, labels, tables, and annotations.
+
+=== BASELINE (first 12 of 22 sentences) ===
+- We evaluated three commercial and 20 open-source language models on the held-out ECGQuest test set in a zero-shot setting.
+- We also fine-tuned five open-source models with 7–14 B parameters using Low-Rank Adaptation and included BERT and BiomedBERT as supervised encoder baselines.
+- Zero-shot accuracy on ECGQuest ranged from 49.5% to 74.4%, with GPT-5 achieving the highest accuracy.
+- (ii) We evaluated a diverse set of proprietary, general-purpose, biomedical, and open-access language models on this benchmark in a zero-shot setting.
+- Encoder-based model fine-tuning: As non-generative baselines, two pre-trained encoders were finetuned as binary True/False classifiers: BERT (Devlin et al., 2019) and BiomedBERT (Gu et al., 2021).
+- 4 R ESULTS 4.1 Z ERO - SHOT B ENCHMARKING OF LLM S AND SLM S ON ECGQ UEST We evaluated a comprehensive set of language models on the held-out test split (n=1,050) in a zero-shot setting, with no weight updates, to measure how well existing models answer ECG True/False questions.
+- Zero-shot accuracy ranges from 49.5% to 74.4%, with no model exceeding 75%.
+- 4.2 F INE - TUNED M ODEL P ERFORMANCES Encoder-based models: As non-generative baselines, the fine-tuned versions of BERT (Devlin et al., 2019) and BiomedBERT (Gu et al., 2021) both perform near the 50% chance level.
+- Fine-tuning outperformed all models on ECGQuest, by between 6.5 and 14.1 percentage points, enabling 7–14 B models match or exceed GPT-5 and GPT-4o, the two strongest models in the zero-shot setting, despite substantially fewer parameters.
+- We also evaluated an ensemble model by majority voting between the five adapted models.
+- All five are balanced, with closely aligned accuracy and macro-F1, and all outperform the encoder baselines reported in the previous section.
+- The zero-shot ranking is broadly preserved across all three sets, but the effect of fine-tuning depends strongly on the base model: it improves weak or class-biased models, such as BioMistral-7 B (51.3% to 60.5% on MedMCQA) and Qwen2.5-Instruct-14 B (67.3% to 73.0%), while reducing accuracy for the already balanced Llama-3.1-Instruct-8 B and DeepSeek-R1-14 B.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- To address this gap, we made the following contributions: (i) We used commercial LLMs to parse ECG-related literature and constructed a text-only database of general ECG questions and answers comprising 10,904 True/False question pairs (21,808 questions in total).
+- This resulted in 1,054 questions from 187,005 in MedMCQA and 150 out of 12,723 in MedQA.
+- For the low-performing biased BioMistral-7 B, fine-tuning improved accuracy on both sets (from 51.3% to 16 Table 3: Zero-shot and fine-tuned performance on the external, exam-labeled MedMCQA (n=1,042) and MedQA (n=147) True/False sets.
+
+=== COST (11 sentences) ===
+- In order to keep track of the integrity of the dataset, each source PDF was renamed to its 128-bit MD5 (Message-Digest Algorithm 5; RFC 1321) checksum before processing, computed over the raw file bytes and rendered as a 32character hexadecimal string.
+- The character count was calculated at this stage and subsequently used as an indicator to decide how each page should be processed for question generation (due to LLM and SLM token size limitations).
+- Gem M 1G-Disti Me B RG1-Dm Bio-3.1-2In.5-Insistill-Q BenGem 1 - Lla a R tr Qw k R s D a i e k n k e e e 1 M e pS LlamQweek-R pSe pSe Dee Dee pS Dee Dee Figure 2: Pairwise Cohen’s κ agreement between model predictions and the benchmark reference labels, computed on the held-out benchmark test set (n = 1,050).
+- Future studies can extend this framework to additional models and cardiology modalities, including echocardiography, cardiac magnetic resonance imaging (MRI), and cardiac computed tomography (CT), enabling specialized models that integrate complementary cardiovascular information.
+- R EFERENCES Proceedings of Computers in Cardiology 2003, volume 30 of Computers in Cardiology, Thessaloniki, Greece, 2003.
+- Proceedings of Computers in Cardiology 2004, volume 31 of Computers in Cardiology, Chicago, IL, USA, 2004.
+- Proceedings of Computers in Cardiology 2005, volume 32 of Computers in Cardiology, Lyon, France, 2005.
+- Proceedings of Computers in Cardiology 2006, volume 33 of Computers in Cardiology, Valencia, Spain, 2006.
+- Proceedings of Computers in Cardiology 2007, volume 34 of Computers in Cardiology, Durham, NC, USA, 2007.
+- Proceedings of Computers in Cardiology 2008, volume 35 of Computers in Cardiology, Bologna, Italy, 2008.
+- Proceedings of Computers in Cardiology 2009, volume 36 of Computers in Cardiology, Park City, UT, USA, 2009.

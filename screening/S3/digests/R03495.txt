@@ -1,0 +1,133 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2505.19538v1 [cs.CL] 26 May 2025
+
+DoctorRAG: Medical RAG Fusing Knowledge with
+Patient Analogy through Textual Gradients
+
+Yuxing Lu† , Wei Wu, Jinzhuo Wang‡
+Department of Big Data and Biomedical AI
+Peking University
+yxlu0613@gmail.com
+ww20ya@163.com
+wangjinzhuo@pku.edu.com
+
+Gecheng Fu† , Goi Sin Yee
+School of Life Science
+Peking University
+2200012176@stu.pku.edu.cn
+2200091101@stu.pku.edu.cn
+
+Xukai Zhao
+School of Architecture
+Tsinghua University
+zhaoxukai0208@163.com
+
+Abstract
+Existing medical RAG systems mainly leverage knowledge from medical knowledge bases, neglecting the crucial role of experiential knowledge derived from
+similar patient cases – a key component of human clinical reasoning. To bridge
+this gap, we propose DoctorRAG, a RAG framework that emulates doctor-like
+reasoning by integrating both explicit clinical knowledge and implicit case-based
+experience. DoctorRAG enhances retrieval precision by first allocating conceptual
+tags for queries and knowledge sources, together with a hybrid retrieval mechanism
+from both relevant knowledge and patient. In addition, a Med-TextGrad module
+using multi-agent textual gradients is integrated to ensure that the final output
+adheres to the retrieved knowledge and patient query. Comprehensive experiments
+on multilingual, multitask datasets demonstrate that DoctorRAG significantly outperforms strong baseline RAG models and gains improvements from iterative
+refinements. Our approach generates more accurate, relevant, and comprehensive
+responses, taking a step towards more doctor-like medical reasoning systems.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) hold considerable promise for transforming healthcare, offering capabilities to assist medical professionals, enhance patient care, and accelerate biomedical
+research [11]. Within this landscape, Retrieval-Augmented Generation (RAG) has emerged as a
+pivotal technique, grounding LLM outputs in factual knowledge to mitigate hallucinations and bolster
+reliability – qualities paramount in the high-stakes medical domain [30]. Existing medical RAG
+systems commonly incorporate extensive external knowledge bases containing clinical guidelines,
+evidence-based medicine, and research literature [41, 42, 46]. This approach, while valuable, overlooks a critical dimension of expert medical reasoning: the application of experience gained from
+encountering numerous patient cases over time.
+Human clinicians routinely integrate formal medical knowledge (Expertise) with experiential insights
+gleaned from similar past situations (Experience, i.e., case-based reasoning) iteratively to make
+diagnoses, formulate treatment plans, and answer patient queries [10]. Existing medical RAG
+frameworks fail to capture the information from similar patients, limiting their ability to truly emulate
+†
+‡
+
+These authors contributed equally to this work.
+Corresponding author.
+
+Preprint. Under review.
+
+Figure 1: General and Medical RAGs retrieve solely from knowledge bases, whereas DoctorRAG
+enhance responses by integrating both knowledge-based expertise and case-based experience,
+mirroring clinical practice.
+doctor-like reasoning (Figure 1). This deficiency can hinder their overall performance in complex,
+context-dependent tasks such as differential diagnosis or the formulation of personalized treatment
+recommendations. Furthermore, standard retrieval methods (e.g., dense vector search) often struggle
+to capture the fine-grained semantic distinctions crucial for medical r
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methodology | data sources: a Knowledge Base (K) and a Patient Base (P). | Dataset | Experimental Setup | Datasets | Results | methodology across varied linguistic and task environments. | Ablation Study and Token Analysis (RQ.5) | Ablation Configuration | Conclusion | Related Work | Discussion
+
+=== BENCHMARK (5 sentences) ===
+- We constructed the external knowledge base for DoctorRAG using MedQA [20] datasets.
+- MedQA encompasses bilingual Chinese-English medical question-answering pairs and medical textbooks, providing a foundation for cross-lingual knowledge retrieval.
+- We also translated a subset of MedQA to French for the French version of DDXPlus [14].
+- Beyond the multiple-choice questions, we also leveraged knowledge from medical textbooks in MedQA.
+- This textbook-derived information was segmented into appropriately sized chunks and, similar to the MedQA questions, transformed into declarative statements to ensure consistency.
+
+=== ARCHITECTURE (first 12 of 34 sentences) ===
+- In addition, a Med-TextGrad module using multi-agent textual gradients is integrated to ensure that the final output adheres to the retrieved knowledge and patient query.
+- This approach, while valuable, overlooks a critical dimension of expert medical reasoning: the application of experience gained from encountering numerous patient cases over time.
+- The generated answer is then refined and validated by Med-TextGrad, a multi-agent textual gradient process that iteratively ensures the output adheres to the retrieved context and patient query, effectively grounding the response and ensuring the system’s accuracy and reliability.
+- 2 Methodology We propose the DoctorRAG framework for clinical decision support, designed to integrate domainspecific medical knowledge with patient-specific clinical data, and to refine the generated response through a multi-agent, iterative optimization process.
+- The pipeline consists of two primary stages: (1) Expertise-Experience retrieval and aggregation, and (2) Iterative answer optimization using multi-agent textual gradients.
+- 2.1 Expertise-Experience retrieval and aggregation The retrieval and aggregation module (prompts in D.1, examples in E.1) operates on two primary data sources: a Knowledge Base (K) and a Patient Base (P).
+- A two-way multiagent Med-TextGrad optimization process refines the answer through an iterative computation graph involving textual gradient backpropagation.
+- 3 (2) Finally, the retrieved information is aggregated to construct a unified context C for the answer generation module.
+- 2.2 Iterative answer optimization with multi-agent Med-TextGrad To generate and refine answers, we propose Med-TextGrad, a multi-agent optimization framework adapted for the medical domain (Algorithm in B.2, prompts in D.2, examples in E.2).
+- The input prompt Pt at iteration t is formulated as the concatenation of the initial query q and the aggregated context C.
+- The aggregated textual critique, representing the overall “loss”, is given directly by L(At ): L(At ) = L(A | q, C) = CKC (At ) + CPC (At ) = KCψ (At , C) + PCψ (At , q).
+- This can be expressed as:    ∂L(At ) ∂KC(At ) ∂PC(At ) = ∇Gen Pt , At , Aggregate , .
+
+=== BASELINE (10 sentences) ===
+- Comprehensive experiments on multilingual, multitask datasets demonstrate that DoctorRAG significantly outperforms strong baseline RAG models and gains improvements from iterative refinements.
+- Comprehensive experiments conducted on diverse multilingual and multitask datasets—encompassing disease diagnosis, question answering, treatment recommendation, and text generation demonstrate that DoctorRAG significantly outperforms strong RAG baselines in terms of accuracy, relevance, and faithfulness.
+- 4.1 DoctorRAG vs other RAG (RQ.1) We compared DoctorRAG with several strong RAG baselines, including Proposition RAG [8] and Graph RAG [13].
+- We also compared it with Vanilla RAG [22] and direct generation using LLMs.
+- This dominance is often marked by substantial quantitative improvements; for instance, in DDXPlus (EN) diagnosis, DoctorRAG (GLM-4-Plus) reached 98.27% accuracy, significantly outperforming the strongest Graph RAG baseline (92.37%) and Proposition RAG (90.20%).
+- While DoctorRAG leads in most metrics, Vanilla RAG (when paired with GPT-4.1-mini) secured the highest BERTScore on RJUA (95.52) and COD (97.04).
+- 4.5 Ablation Study and Token Analysis (RQ.5) Ablation Configuration DialMed NEJM-QA DoctorRAG (Full Model) - Patient Base Retrieval - Knowledge Base Retrieval - Concept Tagging - Declarative Statement 93.56 92.20 91.34 91.65 92.23 71.73 70.21 70.52 70.52 71.12 Vanilla RAG 90.78 69.58  $ F F X U D F \ Table 3: Ablation study of DoctorRAG.
+- Comprehensive multilingual, multitask experiments demonstrate DoctorRAG’s outperformance of strong RAG baselines, generating more accurate, relevant, comprehensive and safe responses, thereby marking a crucial step towards more robust and clinically astute medical reasoning systems.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- Coherence and style are enhanced through techniques like Chain of Thought prompting [37], while alignment methods, including Direct Preference Optimization (DPO) [32] and Reinforcement Learning with AI Feedback (RLAIF) [21], ensure outputs align with user preferences and ethical standards.
+
+=== ABLATION (9 sentences) ===
+- Furthermore, a complementary ablation study (Table 3) quantitatively confirmed the contribution of retrieving similar patient cases, showing question answering accuracy improved from 70.21 to 71.73 on NEJM-QA.
+- 4.5 Ablation Study and Token Analysis (RQ.5) Ablation Configuration DialMed NEJM-QA DoctorRAG (Full Model) - Patient Base Retrieval - Knowledge Base Retrieval - Concept Tagging - Declarative Statement 93.56 92.20 91.34 91.65 92.23 71.73 70.21 70.52 70.52 71.12 Vanilla RAG 90.78 69.58  $ F F X U D F \ Table 3: Ablation study of DoctorRAG.
+-    7 R N H Q V    6 D P S O H We assessed the individual contributions of DoctorRAG’s components and its RAG computational cost-performance profile through ablation and token analysis (Table 3, Figure 5, details in B.8).
+- The ablation study (Table 3) demonstrates the value of DoctorRAG’s architecture.
+- Please convert it into a statement that includes only the question and the correct answer, without the incorrect options.
+- B.8 Ablation study Our ablation studies were conducted from three perspectives.
+- Firstly, we performed an ablation study on the doctorRAG by systematically removing individual modules and evaluating the model’s performance on two datasets: Muzhi and NEJM-QA.
+- 17 Secondly, we conducted an ablation study targeting Med-TextGrad.
+- Thirdly, our ablation experiments examined the impact of the volume of indexed knowledge and the quantity of patient information on the outcomes.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- Overall, T2 was preferred over T3 in 23/50 cases.
+- We focused on the five most frequent diseases per dataset, sampling up to 1000 instances per disease to ensure balanced representation.
+
+=== COST (first 12 of 21 sentences) ===
+- Retrieval from both databases proceeds as follows: Knowledge Retrieval: To retrieve relevant declarative sentences from K, a concept-constrained semantic similarity score sK (q, di ) is computed between the query q and each sentence di (associated with concepts ci ): ( ⊤ vq vd i if cq ∩ ci ̸= ∅, sK (q, di ) = ∥vq ∥∥vdi ∥ (1) −∞ otherwise, where the fraction denotes the cosine similarity.
+- Patient Retrieval: Concurrently, to retrieve relevant patient records from P, the cosine similarity sP (q, pj ) between vq and the embedding of each patient’s textual data vpj is computed: sP (q, pj ) = vq⊤ vpj .
+- The backward pass computes and propagates textual gradients from these critiques to guide prompt refinement.
+- 4 (8) 2.2.2 Textual gradient computation and backpropagation Gradients of the critiques with respect to the answer At are computed independently.
+- Subsequently, they are utilized to compute t) distinct textual gradients with respect to the prompt Pt .
+- ∂Pt ∂At (11) (12) In these equations, Ggrad_P uses the current prompt, the generated answer, and the corresponding answer-level gradient to compute the prompt-level textual gradient.
+- t) t) The computed prompt gradients, ∂KC(A and ∂PC(A ∂Pt ∂Pt , provide pathway-specific textual feedback for t) refining the prompt Pt .
+- 2.2.3 Iterative optimization with context and patient optimizers The iterative refinement of the prompt Pt is guided by the distinct textual gradients computed in the t) previous step: the context-focused prompt gradient ∂KC(A and the patient-focused prompt gradient ∂Pt ∂PC(At ) ∂Pt .
+- 4.5 Ablation Study and Token Analysis (RQ.5) Ablation Configuration DialMed NEJM-QA DoctorRAG (Full Model) - Patient Base Retrieval - Knowledge Base Retrieval - Concept Tagging - Declarative Statement 93.56 92.20 91.34 91.65 92.23 71.73 70.21 70.52 70.52 71.12 Vanilla RAG 90.78 69.58  $ F F X U D F \ Table 3: Ablation study of DoctorRAG.
+-    7 R N H Q V    6 D P S O H We assessed the individual contributions of DoctorRAG’s components and its RAG computational cost-performance profile through ablation and token analysis (Table 3, Figure 5, details in B.8).
+- The token-performance analysis (Figure 5) highlights a distinct trade-off.
+- While increasing the contextual information (which includes both clinical knowledge and patient cases, controlled by 9 the variable k) enhances DoctorRAG’s performance on the Muzhi dataset, it also leads to a linear increase of tokens processed per sample.

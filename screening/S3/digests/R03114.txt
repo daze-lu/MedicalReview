@@ -1,0 +1,131 @@
+=== FIRST PAGES (title, authors, abstract) ===
+QM-ToT: A Medical Tree of Thoughts
+Reasoning Framework for Quantized Model
+Zongxian Yang1 , Jiayu Qian1 , Kay Chen Tan2 , Hau-San Wong3 , Yulong
+Chen1 , Haoyu Zhang3 , and Zhi-An Huang1 ⋆
+
+arXiv:2504.12334v2 [cs.CL] 10 May 2026
+
+1
+
+City University of Hong Kong(Dongguan), Dongguan, China1
+2
+Hong Kong Polytechnic University, Hong Kong, China2
+3
+City University of Hong Kong, Hong Kong, China3
+huang.za@cityu-dg.edu.cn
+
+Abstract. Large language models (LLMs) have achieved substantial
+progress in biomedical question answering. However, real-world medical applications often operate under resource-constrained settings, where
+model quantization is a practical necessity for local and privacy-preserving
+deployment. In such settings, the inherent complexity of clinical reasoning further amplifies the performance degradation of quantized LLMs.
+To address these issues, we propose Quantized Medical Tree of Thought
+(QM-ToT), a structured tree-of-thought reasoning framework that supports feedback-guided clinical reasoning. QM-ToT decomposes complex
+medical problems into hierarchical reasoning paths and selects answers
+under dual-evaluation feedback. This framework facilitates substantial
+performance improvements in INT4-quantized models on the challenging MedQA-USMLE dataset. Specifically, we demonstrate a remarkable accuracy increase from 34% to 50.25% for the LLaMA2-70b model
+and from 58.77% to 69.49% for LLaMA-3.1-8b. Besides, we also proposed an effect data distillation method based on QM-ToT. Besides,
+we propose Reflection-ToT, a data distillation method based on QMToT. Using 1,000 questions, Reflection-ToT achieves 66.44% accuracy
+on LLaMA3.1-8B, compared with 65.01% from QwQ-based CoT distillation using 10,178 questions and 64.73% from a QwQ-based matchedpair setting with 1,514 pairs. The distilled data has been published4 . This
+work demonstrates the potential of structured tree-based reasoning with
+evaluator feedback for improving biomedical question answering under
+low-precision deployment, while also highlighting the need to account for
+evaluator dependence and inference cost.
+Keywords: model quantization· medical question answering · healthcare application · large language model
+⋆
+4
+
+Corresponding author.
+https://anonymous.4open.science/r/QM-ToT-DistillationData-5E0E
+
+2
+
+1
+
+Authors Suppressed Due to Excessive Length
+
+Introduction
+
+Large language models (LLMs), trained on massive text corpora, have revolutionized numerous Artificial Intelligence (AI) tasks, from recognition and classification to prediction [12,15,50]. Their ability to comprehend human instructions
+and solve complex problems has opened exciting new avenues in various domains.
+Although existing LLMs have shown promise in general medical language understanding, their performance on specialized biomedical benchmarks remains
+to be improved [39].
+This performance gap is primarily attributable to two key challenges. First,
+biomedical text analysis and interpretation demand a high level of reasoning
+complexity. LLMs must not only decipher intricate medical terminology but
+also generate accurate and clinically relevant insights conforming to professional
+standards and guidelines. Even state-of-the-art models like OpenAI-o1 5 require
+specialized strategies to enhance their reasoning capabilities in this domain [45],
+highlighting the need for innovative solutions.
+Second, the sensitive nature of medical data raises significant privacy and security concerns [23]. Data breaches in health
+
+=== SECTION HEADINGS ===
+Abstract. Large language models (LLMs) have achieved substantial | Introduction | Related Works | data-driven modeling in complex real-world systems [2, 49]. | Method | framework. | Result Evaluator | Data Distillation for Data Generation | Experiments | approach problems from multiple perspectives. | results. | Ablation Study | Limitations | Conclusion
+
+=== BENCHMARK (first 12 of 13 sentences) ===
+- This framework facilitates substantial performance improvements in INT4-quantized models on the challenging MedQA-USMLE dataset.
+- 1 reveals a significant performance drop when quantizing models from FP16 to INT4 on the United States Medical License Exams (MedQAUSMLE) dataset [17].
+- The experimental results of the MedQA-USMLE dataset demonstrate that our approach significantly boosts accuracy compared to chain of thought with self-consistency (CoT-SC): Qwen2.5-72b from 70.25% to 74.25%, LLaMA-2-70b from 27.75% to 50.25%, and LLaMA-3.1-8b from 59.19% to 69.49%.
+- Performance gap between FP16 and INT4 quantization for LLaMA3-70b, LLaMA2-70b, Qwen2.5-72b, and LLaMA3.1-8b models on the MedQA-USMLE dataset.
+- 3.3 Reasoning and Bias Boundaries To analyze the effectiveness of ToT reasoning on the MedQA dataset, we adapt the concept of reasoning boundary (RB) [6].
+- In the context of multiple-choice medical questions (normally with 4-5 options), we introduce the concept of a bias boundary (Ω), representing the accuracy achievable through random guessing (20-25% for MedQA).
+- Thus, the distilled dataset (T ) can be defined as: T = n X R(M (aQ )), (8) Q=1 where Q represents the question in MedQA-USMLE and M represents the random match policy to create the right-against-wrong sample pairs.
+- 4 Experiments We evaluated our approach on the test set of MedQA-USMLE with 1,272 questions.
+- 4.1 Performance Comparison Analysis In this section, we evaluate the performance of ToT across LLaMA2-70b, LLaMA370b, Qwen2.5-72b on the MiniTest and LLaMA3.1-8b on MedQA-USMLE test set.
+- TABLE 1 presents the accuracy of quantized (int4) LLMs on the MedQAUSMLE dataset across different reasoning methods.
+- Accuracy of Quantized (int4) LLMs on MedQA-USMLE Models CoT-AVG CoT-SC ToT QM-ToT LLaMA2-70b 34% 27.75% 35.25% LLaMA3-70b 78.65% 80.00% 76.72% Qwen2.5-72b 72.37% 70.25% 73.00% LLaMA3.1-8b 58.77% 59.19% 60.77% 50.25% 79.70% 74.25% 69.49% CoT-AVG represents the average accuracy achieved across all questions when CoT reasoning is applied.
+- 4.4 Performance of Reflection-ToT Distillation In this section, we use Llamafactory [53] as the training framework to measure LoRA [11] adapter performance on LLaMA3.1-8B for MedQA-USMLE-test.
+
+=== ARCHITECTURE (9 sentences) ===
+- QM-ToT decomposes complex medical problems into hierarchical reasoning paths and selects answers under dual-evaluation feedback.
+- The planner decomposes complex medical queries into hierarchical reasoning paths, while the evaluator provides feedbackdriven quality assessment.
+- Related studies on quantized sampled-data systems, secure consensus control, and lightweight authentication further highlight the importance of robustness and efficiency in resource-constrained intelligent systems [10,34,35].
+- While self-consistency through statistical aggregation is a common approach, it can be unreliable, especially when misleading information is present in the query.
+- This hierarchical categorization enables systematic analysis of model capabilities across different question complexities.
+- Hu, Y., Liu, R., Zhang, J., Huang, Z.A., Song, L., Tan, K.C.: Heterogeneous structured federated learning with graph convolutional aggregation for mri-based mental disorder diagnosis.
+- Liang, T., He, Z., Jiao, W., Wang, X., Wang, Y., Wang, R., Yang, Y., Shi, S., Tu, Z.: Encouraging divergent thinking in large language models through multi-agent debate.
+- Samy, S.A., Durairaj, P., Ali, A., Wu, Z., Li, J., Bai, X.: Secure fuzzy-based h consensus control for nonlinear multi-agent systems under quantized sampled-data mechanism and its applications.
+- Sharafian, A., Ghandi, F., Ali, A., Ullah, I., Zhang, B., Bai, X.: Consensus tracking control of incommensurate fractional order multiagent systems using sliding mode for secure communication systems.
+
+=== BASELINE (first 12 of 50 sentences) ===
+- Using 1,000 questions, Reflection-ToT achieves 66.44% accuracy on LLaMA3.1-8B, compared with 65.01% from QwQ-based CoT distillation using 10,178 questions and 64.73% from a QwQ-based matchedpair setting with 1,514 pairs.
+- The experimental results of the MedQA-USMLE dataset demonstrate that our approach significantly boosts accuracy compared to chain of thought with self-consistency (CoT-SC): Qwen2.5-72b from 70.25% to 74.25%, LLaMA-2-70b from 27.75% to 50.25%, and LLaMA-3.1-8b from 59.19% to 69.49%.
+- This pipeline refines short CoT generated by ToT into reflection-augmented long CoT for student-model training.
+- This result is higher than QwQ-based CoT distillation using 10,178 questions (65.01%) and a QwQ-based matched-pair setting with 1,514 pairs (64.73%).
+- This structured reasoning framework achieves an average accuracy gain of 9.14% over CoT-SC on INT4-quantized models.
+- – The novel ToT-driven data distillation pipeline named Reflection-ToT converts short CoT to long o1-style CoT with reflection.
+- Using only 9.8% of the question, we achieved obvious improvement compared to the traditional CoT distillation strategy from o1-like model QwQ 6 (a recently released model with output alignment to OpenAI-o1).
+- The answer and the chain of thought is then evaluated by two specialized evaluators - one for reasoning and one for medical fact correctness.
+- The process begins with a question that feeds into a tree of thought system, generating different chain of thought.
+- Short CoT generated by ToT without reflection is refined by the teacher model (eg.
+- Qwen2.5-72b or LLaMA370B) to produce long CoT.
+- Correct and incorrect long CoT are randomly paired to form Direct Preference Optimization (DPO) training data.
+
+=== ABLATION (6 sentences) ===
+- “ToT”: QM-ToT framework without the evaluator module.
+- 4.3 Ablation Study Statistical reliability.
+- We also ablate the two-stage selection rule that compares the option with the highest average score and the option with the highest individual path score.
+- Ablation of the two-stage answer selection strategy.
+- In this baseline, CoT-SC generates multiple reasoning chains and DeepSeek-V3 selects the best answer without the QM-ToT tree-search process.
+- Although the self-evaluator and DeepSeek-selector ablations indicate that both tree-structured search and evaluator quality contribute to performance, the framework is not a purely selfcontained reasoning method.
+
+=== SAMPLE_SIZE (8 sentences) ===
+- Using 1,000 questions, Reflection-ToT achieves 66.44% accuracy on LLaMA3.1-8B, compared with 65.01% from QwQ-based CoT distillation using 10,178 questions and 64.73% from a QwQ-based matchedpair setting with 1,514 pairs.
+- In our preliminary experiment, Reflection-ToT achieves 66.44% accuracy using 1,000 questions and 1,514 preference pairs.
+- This result is higher than QwQ-based CoT distillation using 10,178 questions (65.01%) and a QwQ-based matched-pair setting with 1,514 pairs (64.73%).
+- 4 Experiments We evaluated our approach on the test set of MedQA-USMLE with 1,272 questions.
+- Due to computational constraints associated with the 70b parameter model, we used a randomly sampled subset of 400 questions (MiniTest) to evaluate our model.
+- The 70B-class models are evaluated on 400 questions, leading to confidence intervals of approximately ±4–5 percentage points.
+- Full QwQ-CoT distillation uses 10,178 questions and reaches 65.01% accuracy, while a QwQ-based matched-pair setting with 1,514 DPO pairs reaches 64.73%.
+- Reflection-ToT uses only 1,000 questions to construct 1,514 preference pairs and achieves 66.44% accuracy.
+
+=== COST (9 sentences) ===
+- This work demonstrates the potential of structured tree-based reasoning with evaluator feedback for improving biomedical question answering under low-precision deployment, while also highlighting the need to account for evaluator dependence and inference cost.
+- Quantization techniques, which minimize memory overhead, enable deployment on resource-constrained devices with reduced operational costs [26].
+- (4) 8 https://github.com/deepseek-ai/DeepSeek-V3 Title Suppressed Due to Excessive Length 9 For each multiple-choice option x ∈ A, B, C, D, E, we compute both the average final score (Avg(f s)x ) across all reasoning chains leading to that option and the maximum final score (max(f s)x ) among those chains.
+- 5 Limitations First, QM-ToT improves medical question-answering accuracy by expanding and evaluating multiple reasoning paths, but this design increases inference cost compared with CoT-SC.
+- Based on the average number of paths and prompt length, QM-ToT requires substantially more tokens, with the estimated cost ranging from about 2.8× to 20.5× that of CoT-SC depending on model and question difficulty.
+- Therefore, although QM-ToT is useful for improving reliability under quantized deployment, future work should optimize path pruning, early stopping, and evaluator invocation to reduce token and latency overhead.
+- At the same time, this reliability gain comes with a higher inferencetoken cost, which should be considered when deploying QM-ToT in budgetconstrained clinical environments.
+- This work provides a viable solution for deploying LLMs in resource-constrained biomedical environments by reducing reliance on large-scale proprietary models and a ToT-driven low-cost data distillation strategy for medical tasks.
+- Computer Science Review 60, 100886 (2026) 3.

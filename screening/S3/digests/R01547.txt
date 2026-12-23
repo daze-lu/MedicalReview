@@ -1,0 +1,90 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Beyond Retrieval: Ensembling Cross-Encoders and GPT
+Rerankers with LLMs for Biomedical QA
+Notebook for the BioASQ Lab at CLEF 2025
+Shashank Verma1,*,† , Fengyi Jiang1,† and Xiangning Xue1,†
+1
+
+Georgia Institute of Technology, North Ave NW, Atlanta, GA 30332
+
+Abstract
+
+Biomedical semantic question answering rooted in information retrieval can play a crucial role in keeping up to
+date with vast, rapidly evolving and ever-growing biomedical literature. A robust system can help researchers,
+healthcare professionals and even layman users access relevant knowledge grounded in evidence. The BioASQ
+2025 Task13b Challenge serves as an important benchmark, offering a competitive platform for advancement of
+this space. This paper presents the methodologies and results from our participation in this challenge where we
+built a Retrieval-Augmented Generation (RAG) system that can answer biomedical questions by retrieving relevant
+PubMed documents and snippets to generate answers. For the retrieval task, we generated dense embeddings
+from biomedical articles for initial retrieval, and applied an ensemble of finetuned cross-encoders and large
+language models (LLMs) for re-ranking to identify top relevant documents. Our solution achieved an MAP@10
+of 0.1581, placing 10th on the leaderboard for the retrieval task. For answer generation, we employed few-shot
+prompting of instruction-tuned LLMs. Our system achieved macro-F1 score of 0.95 for yes/no questions (rank 12),
+Mean Reciprocal Rank (MRR) of 0.64 for factoid questions (rank 1), mean-F1 score of 0.63 for list questions (rank
+5), and ROUGE-SU4 F1 score of 0.29 for ideal answers (rank 11).
+
+Keywords
+
+Biomedical question answering, Information Retrieval (IR), Retrieval Augmented Generation (RAG), Dense
+Retrieval, Re-Ranker, Large Language Model (LLM), Semantic Question Answering, Prompt Engineering
+
+1. Introduction
+Answering biomedical questions with precise, well supported responses requires intensive searching, reading and synthesizing information from dozens of research articles - a time consuming task
+demanding both domain expertise and contextual understanding. It poses unique challenges due to
+domain-specific jargon and compositional question structure. Solving this problem will enable access to
+an accurate biomedical assistant for researchers and clinicians, supporting their decision-making and
+work efficiency and could even open doors for access to general public for self education and to help
+fight biomedical misinformation. BioASQ Task 13b Biomedical Semantic QA [1] describes this exact
+challenge, dividing it into two phases: Phase A is a retrieval task that identifies the most relevant list of
+documents and snippets for the given question, while Phase B focuses on generating both a formatted
+exact answer and a natural language ideal answer using the documents & snippets as context.
+The BioASQ challenge (Nentidis et al. [2]) has been continuously evolving to advance biomedical
+question answering, and we are participating in its 13th edition. We were provided a BioASQ-QA dataset
+[3] with 5,389 questions, each accompanied with gold responses for most relevant documents, snippets,
+exact answers, and ideal answers that were curated by field experts. The number of gold documents
+and snippets varied but were generally in the order of tens (Fig. 1). Questions were divided into four
+types as shown in Fig. 1: yes/no (n=1,459), factoid (n=1,600), list (n=1,047), and summary (n=1,283).
+Question types def
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | frameworks for structured answer generation in specialized domains. | 3. Methodology | 4. Results | 5. Discussion | 6. Conclusion
+
+=== ARCHITECTURE (6 sentences) ===
+- Subsequent work by Izacard et al [6] further refined RAG by introducing Fusion-in-Decoder (FiD), which enhances generation by aggregating information from multiple retrieved documents.
+- Malkov et al[7] introduced Hierarchical Navigable Small World (HNSW) algorithm and provided the foundation of many vector database implementations, offering logarithmic complexity scaling for similarity searches.
+- Since abstracts are critical for semantic retrieval and question answering, we performed an initial preprocessing step to remove the documents with empty or missing abstracts, de-duplicated documents and filtered out the corrupted records.
+- Discussion Our custom Qdrant Vector Database, utilizing the bge-large-en bi-encoder, significantly outperformed the PubMed Query API in retrieving relevant documents.
+- This discrepancy indicates a critical limitation of our evaluation strategy: sampled evaluation questions may not comprehensively represent the complexity and variability encountered in real-world questions, masking shortcomings in our prompts for yes/no questions.
+- Yashunin, Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs, arXiv preprint arXiv:1603.09320 (2016) 1–14.
+
+=== BASELINE (first 12 of 17 sentences) ===
+- For answer generation, we employed few-shot prompting of instruction-tuned LLMs.
+- We implemented a few-shot prompting pipeline with instruction-tuned LLMs to generate both exact and ideal answers.
+- Rosa et al[13] demonstrated the superiority of cross-encoders in zero-shot retrieval tasks while Nogueira and Cho [14] explored their use in passage re-ranking with BERT.
+- [17] has shown that LLMs are able to perform zero-shot listwise document re-ranking leveraging their unparalleled understanding of natural language and reasoning capabilities, somewhat bypassing the need for domain-specific fine-tuning.
+- Few-Shot Learning with Large Language Models Few-shot prompting using instruction-tuned models like GPT-4o-turbo [22] and Mistral-7B-Instructv0.3 [23] leverages in-context learning, a concept popularized by Brown et al [24] with GPT-3, where models generate outputs based on a few prompt examples.
+- Dataset Preparation: PubMed 2025 Baseline We downloaded the full PubMed 2025 Baseline [27], containing approximately 39 million records, including both article metadata and abstracts.
+- Phase B System: Answering Generation with Retrieved Data In Phase B, we focused on generating answers using few-shot prompting of instruction-tuned large language models (LLMs), leveraging snippets retrieved in Phase A.
+- (Few-shot examples, repeated {𝑛} times) User: {Query Template} Assistant: {Answer of the query} (Final query) User: {Query Template} Figure 3: Overall Prompt Template Structure.
+- Number of Few-Shot Examples: We tested using either a single example (1-shot) or ten examples (10-shots) as contextual demonstrations, corresponding to 𝑛 = 1 or 10 in Fig.
+- Prompts Templates Design: Each prompt varied along two core components: the Query Template, which defined how few-shot examples and questions were presented, and the Answer Formatting Template, which instructed the model on the expected format of question-specific responses.
+- Cross-Encoder Results We tried a few cross-encoders in their vanilla form as well as after finetuning them on our dataset.
+- Nogueira, In defense of cross-encoders for zero-shot retrieval, arXiv preprint arXiv:2212.06121 (2022) 1–12.
+
+=== ABLATION (1 sentences) ===
+- Since abstracts are critical for semantic retrieval and question answering, we performed an initial preprocessing step to remove the documents with empty or missing abstracts, de-duplicated documents and filtered out the corrupted records.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- We were provided a BioASQ-QA dataset [3] with 5,389 questions, each accompanied with gold responses for most relevant documents, snippets, exact answers, and ideal answers that were curated by field experts.
+- MAP scores are based on the last 100 questions in the dataset.
+- Phase B: Answer Generation While performance on previous batch submissions were not available during system development, we randomly sampled 80 questions from the training set—20 for each question type—and constructed queries using the gold-standard snippets.
+
+=== COST (8 sentences) ===
+- Embedding Generation: Bi-Encoder Model For dense semantic indexing, we employed a bi-encoder architecture, wherein documents and queries are encoded independently into vector representations, and similarity is computed via a simple metric such as cosine similarity.
+- Each PubMed abstract was tokenized and encoded into a fixed-length 1024-dimensional embedding vector with care to truncate the abstracts to model’s maximum token limit of 512, if necessary.
+- Initially, we explored using fully managed cloud-based deployment like Pinecone, but ultimately discarded it due to its high cost [28].
+- We finally settled on using a local Qdrant deployment [29] which allowed us to gain full fine-grained control over our index while saving the hosting cost of Pinecone.
+- Bi-encoders embed question and document independently and compute similarity based on their embeddings which is the secret to their efficiency but also doesn’t allow them to exploit the interaction between the question and the document.
+- Due to slower speed of cross-encoders, the two-stage hybrid approach of bi-encoders to maximize recall with top-1k retrieval followed by cross-encoders to maximize MAP@10 in the final top-10 documents is the optimal approach balancing accuracy, performance, and computational cost.
+- Recall@N computes the fraction of golden documents contained in the retrieved N documents.
+- Using LLMs as re-rankers takes more time to re-rank and is much more costly per question but probably slightly more accurate than cross-encoders, which is why they are employed on the top30 cross-encoder re-ranked documents only.

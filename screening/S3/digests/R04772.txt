@@ -1,0 +1,122 @@
+=== FIRST PAGES (title, authors, abstract) ===
+E-valuator: Reliable Agent Verifiers with Sequential Hypothesis Testing
+Shuvom Sadhuka1,2 , Drew Prinster1,3 , Clara Fannjiang1 , Gabriele Scalia1 , Bonnie Berger2 ,
+Aviv Regev1 , Hanchen Wang1,4
+
+arXiv:2512.03109v2 [cs.LG] 28 May 2026
+
+1
+
+Genentech
+
+2
+
+MIT
+
+3
+
+Johns Hopkins
+
+4
+
+Stanford
+
+May 29, 2026
+Abstract
+Agentic AI systems execute a sequence of actions, such as reasoning, coding or tool calls, in response to
+user prompts. To evaluate the success of their trajectories, researchers have developed verifiers, such as
+process-reward models, to score the quality of each action in an agent’s trajectory. Although these heuristic
+scores can be informative, there are no guarantees of correctness when used to decide whether an agent
+will yield a successful output. Here, we introduce e-valuator, a method to convert any black-box verifier
+score into a decision rule with provable control of false alarm rates. We frame the problem of distinguishing a successful trajectory—that is, a sequence of actions that will lead to a correct response to the user’s
+prompt—from an unsuccessful trajectory as a sequential hypothesis testing problem. E-valuator develops
+a sequential hypothesis test that remains valid at every step of an agent’s trajectory, enabling online monitoring of agents. Empirically, we demonstrate that e-valuator provides greater statistical power and better
+false alarm rate control than other strategies across six datasets and three agents. We additionally show
+that e-valuator can quickly terminate unsuccessful trajectories to save tokens. Together, e-valuator provides
+a lightweight framework that converts verifier heuristics into decision rules with statistical guarantees,
+enabling the deployment of reliable agents.
+
+1
+
+Introduction
+
+Agents are black-box systems that autonomously perform tasks by executing a sequence of actions, called
+a trajectory. The actions may include interacting with an external environment through tool calls, writing
+code, or steps of logical reasoning. In this work, we use agents to specifically denote large language model
+(LLM)-based systems that respond to user requests; more broadly, the agent can refer to robotic agents
+that execute physical tasks through sequences of mechanical actions [1] or game-playing agents that play
+games through sequences of game-legal actions [2, 3]. Agents have wide applications, and have delivered
+promising results across diverse domains, including identifying drug candidates to target diseases [4, 5],
+mining spatial transcriptomic datasets [6, 7], and verifying scientific hypotheses [8].
+Nonetheless, agents make mistakes, and it is important to be able to detect these [9]. To this end, verifier
+models have been developed to numerically score each action in an agent’s trajectory. These scores are
+typically used as a proxy for the probability that the trajectory will successfully produce a correct final
+output. Example verifiers include judge LLMs, which provide a score (as text output) after each step [10],
+and process-reward models, which are finetuned to give a prediction of whether each step in a trajectory
+is “correct” or “incorrect” [11, 12, 13]. These verifiers’ scores can then be used to identify unsuccessful
+trajectories, as those that will produce an incorrect final output.
+A key limitation of verifiers to date is that when their scores are used to decide whether to flag a trajectory as incorrect, there are no guarantees on the resulting probability of error of this downs
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Evaluation via hypothesis testing | Related Work | Experiments | Discussion | datasets/hemishveeraboina/aime-problem-set-1983-2024. | Discussion of calibration sample size | Ablations of calibration set size | Ablations of density ratio estimators | results for these two datasets in the Appendix. | Dataset
+
+=== BENCHMARK (first 12 of 15 sentences) ===
+- We experiment on six datasets across two domains: (1) mathematical reasoning (GSM8k [67], MATH [68], and AIME [69]), and (2) question-answering (HotpotQA [70], MedQA [71], and MMLU-Pro [72]).
+- The raw verifier sometimes achieves empirical false alarm rates less than the desired α (MedQA) but not always (HotpotQA, for α > 0.4).
+- Similarly, randomized Ville successfully controls the false alarm rate on one dataset (MedQA) but not others (HotpotQA, MATH).
+- Similar plots comparing false alarm rate control and power are available in Appendix 8.2 for the MMLU-Pro, AIME, and GSM8k datasets.
+- Similarly, on the MMLU-Pro dataset, e-valuator achieved 53% of the total accuracy using just 282,316 tokens, whereas the raw, calibrated, and PAC verifiers 9 each require more than 300,000 tokens.
+- MMLU-Pro: A more robust and challenging multitask language understanding benchmark.
+- 8.2 Additional results 8.2.1 Additional false alarm rate and power results We provide false alarm rate and power results from three additional datasets not presented in the main text (Section 4.1): GSM8k [67], MMLU-Pro [72], and AIME [69] (Figure 4).
+- Randomized Ville is able to control the false alarm rate on GSM8k but not on MMLU-Pro and AIME.
+- 8.2.2 Additional average run length under alternative results We provide average run length under alternative results from four additional datasets not presented in the main text: GSM8k [67], HotpotQA [70], MedQA [71], and AIME [69] (Figure 5).
+- 24 Successful trajectory ( N) log10 (Mt) 1.50 1.25 1.00 0.75 0.50 0.25 0.00 0.25 0.50 Unsuccessful trajectory ( A) log10 (Mt) Successful ( N) 1.50 1.25 1.00 0.75 0.50 0.25 0.00 0.25 0.50 Unsuccessful ( A) Post-rejection PAC threshold ( =0.1) MATH 0 2 4 6 0 2 4 6 MMLU-Pro 8 10 12 14 0 2 4 8 10 12 14 0 2 4 Step t Rejection Step t 6 8 10 6 8 10 Figure 8: Example sequences.
+- On the MMLU-Pro dataset (right column), which has shorter trajectories, there are more rejections later in the sequence.
+- 8.2.5 Example Mt sequences We additionally show some example Mt sequences (plotted as log(Mt ) for visual clarity) in Figure 8 for the MATH and MMLU-Pro datasets.
+
+=== ARCHITECTURE (5 sentences) ===
+- Rigorous guarantees may become particularly critical when agents are deployed in high-stakes settings with real-world implications, such as autonomous labs [14], gene editing [15], or hospital operations [16].
+- Furthermore, even if this property held at each timestep, it does not allow us to reason about the false alarm rate in the sequential hypothesis setting (see Appendix 8.1 for further discussion).
+- 5 Discussion In this paper, we introduced e-valuator, a method to improve any agent verifier model using sequential hypothesis testing.
+- 7 Acknowledgments We thank Ian Waudby-Smith, Kexin Huang, Divya Shanmugam, Kyunghyun Cho, Manish Raghavan, the Recht Lab, Sidhika Balachandar, and Chang Ma for helpful feedback and discussions.
+- 8.1.2 Discussion of calibration sample size Algorithm 1 chooses an index k by selecting min{j ∈ [n] : Pr[Bin(n, 1 − α) ≥ j] ≤ δ}.
+
+=== BASELINE (11 sentences) ===
+- Empirically, across six datasets and three agents, e-valuator provided better false alarm rate control and statistical power than other baselines, such as a raw, calibrated, or PAC thresholded verifier alone.
+- We also show that e-valuator terminates unsuccessful trajectories earlier than these baselines, which enables more favorable tradeoffs between token usage and accuracy.
+- Baselines We compare against four baselines inspired by sequential hypothesis testing and calibration.
+- We compare these baselines to e-valuator, in which we choose the threshold using the procedure in Proposition 1.
+- For the results presented in the main section, we use an 80/20 split of test/calibration data: we calibrate our method (and baselines) on 20% of the data and test on 80%.
+- 4.1 E-valuator provides better false alarm rate control than alternative methods We begin by analyzing the empirical false alarm rate achieved by e-valuator and the competing baselines.
+- For instance, at α = 0.3 on the MATH dataset, e-valuator detects unsuccessful trajectories within 5.5 steps on average, whereas all competing baselines reject after at least 6.8 steps on average.
+- Comparing e-valuator to the verifier in terms of tokens saved versus total accuracy, we find that e-valuator outperforms all competing baselines in recovering accuracy with fewer tokens.
+- 18 8.1.5 Baseline: Randomized Ville Prior work [73] provides an alternative procedure for controlling FAR while increasing power in sequential testing using a randomized variant of Ville’s inequality, which motivates our use of it as a baseline.
+- We experimented with this approach in our randomized Ville baseline, setting the stopping time τ as the final step T in the trajectory, and sampling Z ∼ Unif(0, 1).
+- The raw verifier and randomized Ville baselines do not control FAR in general.
+
+=== ABLATION (8 sentences) ===
+- Randomized Ville utilizes a modern variant of Ville’s inequality [73] to set the rejection threshold cα .
+- Finally, we also ablate the density ratio estimator in Appendix 8.2.4.
+- verifier results confirm that PAC thresholding alone (without the density ratio statistic) is insufficient: it controls FAR but achieves lower power, demonstrating that log-optimality is useful for detecting unsuccessful trajectories effectively.
+- 18 8.1.5 Baseline: Randomized Ville Prior work [73] provides an alternative procedure for controlling FAR while increasing power in sequential testing using a randomized variant of Ville’s inequality, which motivates our use of it as a baseline.
+- 8.2.3 Ablations of calibration set size We examine the effect of the size of the calibration set on e-valuator.
+- We run this ablation on the MATH dataset, which has 5000 total trajectories.
+- 8.2.4 Ablations of density ratio estimators We examine the effect of the density ratio estimation method on e-valuator.
+- 8.3.1 Additional computational details We use the default hyperparameter settings in scikit-learn with logistic regression for all experiments presented in this paper (except the density ratio ablation experiments, for which we also use the default SVM settings in scikit-learn).
+
+=== SAMPLE_SIZE (1 sentences) ===
+- 22 n=100 (2%) n=200 (4%) MATH n=1,000 (20%) False Alarm Rate 1.0 0.6 0.4 0.3 0.2 MATH Power 0.2 0.3 0.6 0.4 0.2 0.1 0.0 0.0 Exact FAR control 0.8 0.5 Power Empirical false alarm rate 0.7 n=500 (10%) 0.1 0.2 0.3 (nominal false alarm rate) 0.4 0.5 0.0 0.0 0.1 (nominal false alarm rate) 0.4 0.5 Figure 6: Calibration set size.
+
+=== COST (first 12 of 25 sentences) ===
+- We additionally show that e-valuator can quickly terminate unsuccessful trajectories to save tokens.
+- Furthermore, each action in a trajectory 1 costs time and resources, and trajectories can be long.
+- We therefore want to detect that a trajectory will be unsuccessful early on—ideally, after as few actions as possible—instead of having to incur the costs of rolling out the full trajectory before making the decision.
+- Furthermore, finetuning verifiers requires sufficient compute as well as white-box access to the verifier (and possibly the agent) weights.
+- Even with sufficient compute and access to the verifier weights, it may be impractical to obtain sufficient data appropriate for fine-tuning verifiers: one needs a “correctness” label for every action in every trajectory [13].
+- E-valuator requires minimal compute and can run on a standard laptop.
+- We also show that e-valuator terminates unsuccessful trajectories earlier than these baselines, which enables more favorable tradeoffs between token usage and accuracy.
+- For instance, e-valuator recovers up to 90% of an agent’s original accuracy with just 80% of the tokens on one dataset tested.
+- We apply it to the maximum of a sequentially-computed scoring process (Mt )Tt=1 , which is what yields FAR control over a random-length trajectory.
+- Randomized Ville, the raw verifier, and the calibrated verifier occasionally provide comparable power, at the cost of inflating the false alarm rate.
+- In those instances where the competing methods provide better power, it is at the cost of an inflated false alarm rate.
+- Similarly, randomized Ville has a power of 0.84 at the cost of a false alarm rate of 0.41.

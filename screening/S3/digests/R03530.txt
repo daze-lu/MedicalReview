@@ -1,0 +1,128 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedTrust-RAG: Evidence Verification and Trust
+Alignment for Biomedical Question Answering
+Yingpeng Ning1 , Yuanyuan Sun1 , Ling Luo1,* , Yanhua Wang2 , Yuchen Pan1 , Hongfei Lin1
+
+arXiv:2510.14400v2 [cs.CL] 18 Oct 2025
+
+1
+
+College of Computer Science and Technology, Dalian University of Technology, Dalian, China
+2
+Air Force Communications NCO Academy, Dalian, China
+*
+To whom correspondence should be addressed: lingluo@dlut.edu.cn
+
+Abstract—Biomedical question answering (QA) requires
+accurate interpretation of complex medical knowledge. Large
+language models (LLMs) have shown promising capabilities in
+this domain, with retrieval-augmented generation (RAG) systems
+enhancing performance by incorporating external medical
+literature. However, RAG-based approaches in biomedical QA
+suffer from hallucinations due to post-retrieval noise and
+insufficient verification of retrieved evidence, undermining
+response reliability. We propose MedTrust-Guided Iterative
+RAG, a framework designed to enhance factual consistency
+and mitigate hallucinations in medical QA. Our method
+introduces three key innovations. First, it enforces citation-aware
+reasoning by requiring all generated content to be explicitly
+grounded in retrieved medical documents, with structured
+Negative Knowledge Assertions used when evidence is
+insufficient. Second, it employs an iterative retrieval-verification
+process, where a verification agent assesses evidence adequacy
+and refines queries through Medical Gap Analysis until
+reliable information is obtained. Third, it integrates the
+MedTrust-Align Module (MTAM) that combines verified positive
+examples with hallucination-aware negative samples, leveraging
+Direct Preference Optimization to reinforce citation-grounded
+reasoning while penalizing hallucination-prone response patterns.
+Experiments on MedMCQA, MedQA, and MMLU-Med
+demonstrate that our approach consistently outperforms
+competitive baselines across multiple model architectures,
+achieving the best average accuracy with gains of 2.7% for
+LLaMA3.1-8B-Instruct and 2.4% for Qwen3-8B.
+Index
+Terms—biomedical
+question
+answering,
+retrieval-augmented generation, hallucination detection, large
+language models
+
+I. I NTRODUCTION
+Biomedical question answering (QA) is a critical task
+that requires accurate understanding of complex medical
+knowledge, effective synthesis of evidence from diverse
+sources, and precise reasoning over specialized clinical
+concepts to support healthcare decision-making. Large
+language models (LLMs) have demonstrated exceptional
+capabilities in this domain, excelling in medical question
+answering, clinical decision support, and biomedical text
+analysis [1]. However, their deployment in critical medical
+environments remains constrained due to requirements for
+high factual accuracy and specialized domain reasoning. A
+primary concern is the phenomenon of hallucination, where
+models generate plausible-sounding but factually incorrect
+information [2]. In clinical contexts, such inaccuracies can
+result in unsafe recommendations, diminish clinician trust,
+and hinder widespread adoption [3]. Furthermore, the static
+
+Q: What is the most likely diagnosis for
+lower back pain with radiating
+discomfort to the perineal region?
+(no retrieval)
+A: It may be due to nephrolithiasis.
+(with retrieval)
+Doc: Lumbar muscle strain is a significant
+cause of lower back pain. When the
+muscles in the lower back are damaged, it
+can result in localized pain and
+potentially restrict the range of mo
+
+=== SECTION HEADINGS ===
+Abstract—Biomedical question answering (QA) requires | Experiments on MedMCQA, MedQA, and MMLU-Med | result in unsafe recommendations, diminish clinician trust, | approach executes a principled refusal protocol through | methodology that combines verified positive samples | framework. | datas. Each instance follows the Medical Dual Verdict | approach leverages multi-model collaboration to generate | datasets, namely MedMCQA, MedQA, and MMLU-Med. | Method | methods | Methods | framework: Bm25 and beyond,” Foundations and Trends® in
+
+=== BENCHMARK (first 12 of 19 sentences) ===
+- Experiments on MedMCQA, MedQA, and MMLU-Med demonstrate that our approach consistently outperforms competitive baselines across multiple model architectures, achieving the best average accuracy with gains of 2.7% for LLaMA3.1-8B-Instruct and 2.4% for Qwen3-8B.
+- We evaluate the MedTrust-Guided Iterative RAG framework on three open-domain biomedical QA benchmarks, including MedMCQA [12], MedQA [13], and MMLU-Med [14].
+- Experiments on MedMCQA, MedQA, and MMLU-Med demonstrate that our framework consistently outperforms strong baselines under both LLaMA3.1-8B and Qwen3-8B.
+- MedTrust-Align Framework 1) MedRankQA Dataset Construction: We construct the MedRankQA dataset by merging the training sets of MedQA and MedMCQA, resulting in a combined corpus Dt containing over 180,000 QA pairs.
+- The Medium Group Qm consists of questions with partial agreement, where correct answers appear in some but not ① MedRank Judge Model MedQA Authenticity MMLU-Med Documents NLI Docs1 … Documents … … … NK.
+- QA Medical Dual Verdict Question Completeness … MedMCQA ④ Positive Answer Generation MedRankQA Hallucination Comb.
+- For MMLU-Med, we focus on six medical and life science subdomains including anatomy, clinical knowledge, college biology, college medicine, medical genetics, and professional medicine.
+- For instance, on MMLU-Med with LLaMA3.1, accuracy improves from 69.0 % to 72.4 %.
+- LLaMA3.1-8B-Instruct shows decreases of 2.3%, 3.8%, and 4.3% on MedMCQA, MedQA, and MMLU-Med.
+- Distribution of four hallucination types across the MMLU, MedQA and MedMCQA datasets.
+- The largest decrease is observed on MMLU-Med with a drop of 3.
+- LLaMA3.1-8B-Instruct drops by 3.4%, 5.1%, and 4.7% on MedMCQA, MedQA, and MMLU-Med.
+
+=== ARCHITECTURE (4 sentences) ===
+- I NTRODUCTION Biomedical question answering (QA) is a critical task that requires accurate understanding of complex medical knowledge, effective synthesis of evidence from diverse sources, and precise reasoning over specialized clinical concepts to support healthcare decision-making.
+- However, their deployment in critical medical environments remains constrained due to requirements for high factual accuracy and specialized domain reasoning.
+- This training strategy addresses four critical hallucination patterns in biomedical contexts through systematic construction of negative samples and multi-model collaboration, utilizing direct preference optimization (DPO) [11] to reinforce preference for verified citation-grounded reasoning while penalizing hallucination-prone response patterns.
+- To capture realistic hallucination patterns, our approach leverages multi-model collaboration to generate diverse negative samples.
+
+=== BASELINE (12 sentences) ===
+- Experiments on MedMCQA, MedQA, and MMLU-Med demonstrate that our approach consistently outperforms competitive baselines across multiple model architectures, achieving the best average accuracy with gains of 2.7% for LLaMA3.1-8B-Instruct and 2.4% for Qwen3-8B.
+- Compared to the strongest standard RAG baseline, our framework yields absolute gains of 2.7 % on LLaMA3.1-8B-Instruct and 2.4 % on Qwen3-8B.
+- Experiments on MedMCQA, MedQA, and MMLU-Med demonstrate that our framework consistently outperforms strong baselines under both LLaMA3.1-8B and Qwen3-8B.
+- 2) Baselines: We compare our approach against several competitive baseline methods.
+- Chain-of-Thought (CoT) [29] utilizes CoT prompting to enable step-by-step reasoning.
+- All retrieval-based baselines, including RAG, GenRead, PostAttr, ICL and Summary, utilize the same retrieval corpus and methodology employed in our proposed approach.
+- The MedTrust-Align (DPO) variant achieves substantial improvements of 64.1 % average EM on LLaMA3.1-8B-Instruct, representing 9.7 percentage points improvement over zero-shot and 2.7 percentage points over the best RAG baseline.
+- On Qwen3-8B, our method achieves 72.6 % average EM with 6.1 percentage points improvement over zero-shot and 2.4 percentage points over the best RAG baseline.
+- Experimental evaluations on MedMCQA, MedQA, and MMLU-Med demonstrate substantial improvements, with average accuracy gains of 2.7% and 2.4% over the strongest standard RAG baselines.
+- Lu, “Medcpt: Contrastive pre-trained transformers with large-scale pubmed search logs for zero-shot biomedical information retrieval,” Bioinformatics, vol.
+- Van Durme, “Hypothesis only baselines in natural language inference,” arXiv preprint arXiv:1805.01042, 2018.
+- Zhou et al., “Chain-of-thought prompting elicits reasoning in large language models,” Advances in neural information processing systems, vol.
+
+=== ABLATION (7 sentences) ===
+- The MedTrust-Align (DPO) variant achieves substantial improvements of 64.1 % average EM on LLaMA3.1-8B-Instruct, representing 9.7 percentage points improvement over zero-shot and 2.7 percentage points over the best RAG baseline.
+- Ablation Study We perform ablation experiments to evaluate the contribution of each component in the MedTrust-Guided Iterative RAG framework.
+- Removing the Medical Trust-Align Module (w/o MTAM) results in significant performance degradation across all benchmarks.
+- Each bar indicates the proportion under three model variants, where BASE is the original model without alignment, DPO is trained with preference optimization and SFT is trained with supervised fine-tuning.
+- Excluding the iterative retrieval module (w/o IR) leads to performance declines between 1.1% and 3.4%.
+- Removing both MTAM and IR (w/o MTAM and IR) yields the most substantial degradation.
+- Overall, the DPO-trained model consistently outperforms both the Base and SFT variants across most hallucination types, highlighting the advantage of preference optimization in learning from both successful and flawed reasoning behaviors.
+
+=== COST (1 sentences) ===
+- For each dj ∈ D, we compute: NLI(dj , q, a) → yj ∈ {entail, not entail} (5) Here, a label of entail indicates that the document supports the inference from question to answer, while not entail denotes insufficient or irrelevant evidence.

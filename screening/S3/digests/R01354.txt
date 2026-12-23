@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Evolving Language Models without Labels
+
+Evolving Language Models without Labels:
+Majority Drives Selection, Novelty Promotes Variation
+Yujun Zhou1,2† ∗, Zhenwen Liang1 † , Haolin Liu1,3 , Wenhao Yu1 , Kishan Panaganti1 ,
+Linfeng Song1 , Dian Yu1 , Xiangliang Zhang2 , Haitao Mi1 , Dong Yu1
+1 Tencent AI Lab, 2 University of Notre Dame, 3 University of Virginia
+† Core contributors
+
+arXiv:2509.15194v3 [cs.LG] 18 Feb 2026
+
+Correspondence to: yzhou25@nd.edu, zhenwzliang@global.tencent.com
+
+Abstract
+Large language models (LLMs) are increasingly trained with reinforcement learning
+from verifiable rewards (RLVR), yet real-world deployment demands models that can
+self-improve without labels or external judges. Existing self-improvement approaches
+primarily rely on self-confirmation signals (e.g., confidence, entropy, or consistency) to
+generate rewards. This reliance drives models toward over-confident, majority-favored
+solutions, causing an entropy collapse that degrades pass@n and reasoning complexity.
+To address this, we propose E VOL -RL, a label-free framework that mirrors the evolutionary principle of balancing selection with variation. Concretely, E VOL -RL retains
+the majority-voted answer as an anchor for stability, but adds a novelty-aware reward
+that scores each sampled solution by how different its reasoning is from other concurrently generated responses. This majority-for-stability + novelty-for-exploration rule
+mirrors the variation–selection principle: selection prevents drift, while novelty prevents
+collapse. Evaluation results show that E VOL -RL consistently outperforms the majorityonly baseline; e.g., training on label-free AIME24 lifts Qwen3-4B-Base AIME25 pass@1
+from baseline’s 4.6% to 16.4%, and pass@16 from 18.5% to 37.9%. E VOL -RL not only
+prevents in-domain diversity collapse but also improves out-of-domain generalization
+(from math reasoning to broader tasks, e.g., MMLU-Pro and BBEH).
+Code
+
+1
+
+Models
+
+Introduction
+
+The reasoning capabilities of Large Language Models (LLMs) have advanced dramatically, particularly through paradigms like Reinforcement Learning with Verifiable Rewards (RLVR) (Jaech et al.,
+2024; Guo et al., 2025; Yang et al., 2025). The next frontier of intelligence lies in enabling LLMs to
+autonomously evolve, continuously learning from the vast, unlabeled data streams they encounter
+in real-world environments. This label-free evolving paradigm allows a model to iteratively improve
+itself while solving tasks, without relying on ground-truth labels or external judges, making it both
+practical and necessary. However, turning inference into learning reopens a long-standing RL problem: balancing exploration and exploitation. This dilemma becomes especially severe in label-free
+settings, where models must rely on internal signals (e.g., inherent self-consistency, entropy, or confidence) to generate rewards for themselves (Grandvalet & Bengio, 2004; Lee et al., 2013; Zuo et al.,
+2025; Shafayat et al., 2025; Li et al., 2025b).
+The fundamental flaw in relying on internal signals is not merely that they are initially noisy or
+biased, but that the learning process itself actively degrades the quality of the reward signal over
+time (Liang et al., 2024). By rewarding conformity to its self-confirmation, the model systematically
+eliminates the solution diversity (Lee et al., 2024). This creates a degenerative feedback loop: a progressively narrower and more biased policy generates an increasingly impoverished reward
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Works | Method | Experiments | Experimental Setup | Ablation Study | Conclusion | Setup
+
+=== BENCHMARK (5 sentences) ===
+- E VOL -RL not only prevents in-domain diversity collapse but also improves out-of-domain generalization (from math reasoning to broader tasks, e.g., MMLU-Pro and BBEH).
+- Model Qwen3-8B-Base w/TTRL w/EVOL-RL 4.5 MMLU-Pro SuperGPQA BBEH Pass@1 Pass@4 Pass@1 Pass@4 Pass@1 Pass@4 47.3 53.4 55.3 74.5 73.9 78.5 26.5 29.7 30.2 54.1 53.3 57.0 10.4 12.1 11.5 24.0 24.1 24.9 E VOL -RL Components Also Strengthen Supervised GRPO (RLVR) Setup.
+- After training the Qwen3-8B-Base model on the MATH-TRAIN dataset in a label-free setting, we measure its performance on MMLU-Pro (Wang et al., 2024), SuperGPQA (Team et al., 2025), and BBEH (Kazemi et al., 2025).
+- For example, on MMLU-Pro, EVOL-RL achieves a pass@4 score of 78.5%, a clear improvement over TTRL’s 73.9%.
+- MMLU-pro: A more robust and challenging multitask language understanding benchmark.
+
+=== ARCHITECTURE (first 12 of 20 sentences) ===
+- While empirically powerful, we identify a critical flaw in the majority-driven approach: it suppresses solution diversity and actively punishes correct but non-mainstream reasoning, leading to entropy collapse.
+- Critically, this structure guarantees that any majority solution, regardless of its novelty, receives a higher reward than any minority solution.
+- Critically, during all training runs, we use only the problem statements, without any ground-truth labels or solutions.
+- The benefits of E VOL RL are robust across both the 4B and 8B model scales, and critically, across training datasets of vastly different sizes.
+- The Critical Role of Novelty on Easier Datasets.
+- Exploration Mechanisms as Critical Enablers on Harder Tasks.
+- On more challenging datasets like AIME24, where the inherent problem difficulty naturally induces a higher baseline of exploration, the other two components become more critical.
+- This pattern is consistent with our findings on the mathematical reasoning tasks, where the narrow focus of the consensus-only objective can hurt multi-path reliability.
+- 5 Conclusion In this work, we diagnose the entropy collapse, a critical failure mode in LLM evolving where majority-only rewards suppress solution diversity and harm generalization.
+- Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor.
+- The majority is not always right: Rl training for solution aggregation.
+- The results highlight a clear and consistent pattern: methods that optimize for a single signal (like consensus or confidence) fail to achieve robust, generalizable gains.
+
+=== BASELINE (first 12 of 26 sentences) ===
+- Evaluation results show that E VOL -RL consistently outperforms the majorityonly baseline; e.g., training on label-free AIME24 lifts Qwen3-4B-Base AIME25 pass@1 from baseline’s 4.6% to 16.4%, and pass@16 from 18.5% to 37.9%.
+- This dilemma becomes especially severe in label-free settings, where models must rely on internal signals (e.g., inherent self-consistency, entropy, or confidence) to generate rewards for themselves (Grandvalet & Bengio, 2004; Lee et al., 2013; Zuo et al., 2025; Shafayat et al., 2025; Li et al., 2025b).
+- Selection, based on correctness via majority vote, provides a stable signal to prevent the policy from drifting.
+- This ensures that the selection signal from the majority vote is always prioritized, while novelty refines the reward within each group:  if invalid;  −1, ri = 0.5 + 0.5 ũi ∈ [0.5, 1], if yi = +1 ;   −1 + 0.5 ũi ∈ [−1, −0.5], if yi = −1 .
+- The majority vote acts as our Selection pressure, providing a crucial anchor to correctness.
+- More baseline comparisons, including Entropy Minimization (Agarwal et al., 2025) and Self-Consistency (Wang et al., 2023; Huang et al., 2023), are presented in Appendix B.2.
+- We highlight four key findings that demonstrate the superiority of E VOL -RL over the majority-only TTRL baseline.
+- E VOL RL introduces three key modifications compared to the TTRL baseline: (i) the novelty-aware re7 Evolving Language Models without Labels Table 2: Performance of Qwen3-4B-Base with E VOL -RL and its ablations.
+- On more challenging datasets like AIME24, where the inherent problem difficulty naturally induces a higher baseline of exploration, the other two components become more critical.
+- We apply E VOL -RL’s three exploration-enhancing ingredients to a standard supervised GRPO baseline trained on MATH training set (Hendrycks et al., 2021) with a ground-truth verifier (RLVR) for two epochs.
+- A majority label is then determined by performing a majority vote on the final answers extracted from these 64 samples.
+- Subsequently, a random subset of 32 of these responses is used to form a batch for a single model update step.
+
+=== ABLATION (3 sentences) ===
+- We conduct an ablation study on E VOL -RL-trained models on Qwen3-4B-Base.
+- E VOL RL introduces three key modifications compared to the TTRL baseline: (i) the novelty-aware re7 Evolving Language Models without Labels Table 2: Performance of Qwen3-4B-Base with E VOL -RL and its ablations.
+- We systematically remove these components one at a time ("-Novelty Reward", "-Ent", "-ClipHigh") or in combination.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- A majority label is then determined by performing a majority vote on the final answers extracted from these 64 samples.
+
+=== COST (12 sentences) ===
+- A novelty score is then computed for each response based on its semantic dissimilarity to others.
+- Novelty (Variation): We compute embeddings for the reasoning part of each response to form a cosine similarity matrix.
+- Second, we add a token-level entropy regularizer to maintain diversity during the initial generation process: " # |o | 1 Lent (θ ) = −λent Eo∼πθ H (πθ (· | o<t , x )) , |o | t∑ =1 (2) H ( p) = − ∑ p(v) log p(v).
+- Beyond the 80/20 rule: High-entropy minority tokens drive effective reinforcement learning for llm reasoning.
+- Exploring multi-temperature strategies for token-and rollout-level control in rlvr.
+- To ensure that the model has sufficient capacity for complex, multi-step reasoning, we set the maximum response length to 12,288 tokens during generation.
+- , vG }, the cosine similarity matrix S ∈ RG×G is computed as S = VV T , where V is the matrix whose rows are the vectors vi .
+- These include methods based on self-consistency (Self-Consistency (Wang et al., 2023; Huang et al., 2023)) and intrinsic confidence (EM-RL-Token and EM-RL-Sequence (Agarwal et al., 2025)).
+- While baselines like TTRL, EM-RL-Token, and Self-Consistency all show moderate improvements in pass@1 accuracy on some benchmarks, they don’t show any consistent improvement in pass@16 performance, which is an indicator of entropy collapse.
+- While both costs naturally increase as the model evolves to generate longer reasoning paths, the reward calculation overhead remains a minor fraction of the total computational load.
+- • Low Relative Overhead: while the reward cost scales with response length (requiring embedding of longer sequences), the Novelty Reward Calculation (red curve) remains a small portion of the overall runtime, stabilizing around 100 seconds.
+- We conclude that the embedding-based reward introduces a manageable overhead that is marginal compared to the inherent cost of training reasoning models, especially given the substantial gains in performance and generalization it unlocks.

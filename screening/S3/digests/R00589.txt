@@ -1,0 +1,57 @@
+=== FIRST PAGES (title, authors, abstract) ===
+A self-correcting Agentic Graph RAG for clinical decision support in hepatology
+IntroductionClinical decision-making in hepatology is currently challenged by the rapid expansion of medical knowledge and the limitations of Large Language Models (LLMs), specifically their unreliability and tendency to hallucinate. Furthermore, standard Retrieval-Augmented Generation (RAG) paradigms often fail to effectively leverage complex medical knowledge structures.MethodsTo address these issues, we propose an Agentic Graph RAG framework built upon a clinically-verified hepatology knowledge graph. Our approach utilizes a state-driven agentic system employing a self-correcting “retrieve-evaluate-refine” loop. Within this workflow, agents dynamically generate, semantically validate, assess, and iteratively optimize graph search strategies to construct a comprehensive and accurate context, which is then used by an LLM to generate reliable responses.ResultsThe framework was evaluated on a custom dataset of clinical questions. It significantly outperformed baseline models (including GPT-4, standard RAG, and Graph RAG) across all evaluation metrics. Specifically, our model achieved superior scores in faithfulness (0.94), context recall (0.92), and answer relevancy (0.91).DiscussionThis agentic approach effectively mitigates LLM hallucinations and provides accurate, interpretable answers. These findings demonstrate the framework's potential as a robust, next-generation intelligent clinical decision support tool for hepatology.
+Introduction
+Clinical decision-making in hepatology is currently challenged by the rapid expansion of medical knowledge and the limitations of Large Language Models (LLMs), specifically their unreliability and tendency to hallucinate. Furthermore, standard Retrieval-Augmented Generation (RAG) paradigms often fail to effectively leverage complex medical knowledge structures.
+Methods
+To address these issues, we propose an Agentic Graph RAG framework built upon a clinically-verified hepatology knowledge graph. Our approach utilizes a state-driven agentic system employing a self-correcting “retrieve-evaluate-refine” loop. Within this workflow, agents dynamically generate, semantically validate, assess, and iteratively optimize graph search strategies to construct a comprehensive and accurate context, which is then used by an LLM to generate reliable responses.
+Results
+The framework was evaluated on a custom dataset of clinical questions. It significantly outperformed baseline models (including GPT-4, standard RAG, and Graph RAG) across all evaluation metrics. Specifically, our model achieved superior scores in faithfulness (0.94), context recall (0.92), and answer relevancy (0.91).
+Discussion
+This agentic approach effectively mitigates LLM hallucinations and provides accurate, interpretable answers. These findings demonstrate the framework's potential as a robust, next-generation intelligent clinical decision support tool for hepatology.
+Introduction
+The evolving role of clinical decision support in hepatology
+Clinical decision-making in hepatology is characterized by high stakes and significant complexity. Liver disease constitutes a major global public health concern, responsible for approximately 2 million deaths annually, or 4% of all global mortality (1). Amid an unprecedented expansion of medical knowledge, clinicians face a significant information processing burden. They must efficiently integrate patient-specific data with extensiv
+
+=== SECTION HEADINGS ===
+Introduction | Methods | Results | Discussion | Limitations of existing AI-assisted clinical paradigms | Data sourcing and pre-processing | Experiments and results | Experimental setup | Evaluation dataset | Evaluation metrics | Data availability statement
+
+=== ARCHITECTURE (first 12 of 17 sentences) ===
+- Specifically, our model achieved superior scores in faithfulness (0.94), context recall (0.92), and answer relevancy (0.91).DiscussionThis agentic approach effectively mitigates LLM hallucinations and provides accurate, interpretable answers.
+- Discussion This agentic approach effectively mitigates LLM hallucinations and provides accurate, interpretable answers.
+- MedRAG (19) proposes a comprehensive RAG system for clinical medicine, while Zebra-Llama (20) highlights the critical need for grounding LLMs in specialized domains, such as hepatology.
+- However, many basic Graph RAG implementations (our second baseline) still suffer from two critical gaps.
+- This is achieved through the collaboration between a comprehensive liver disease knowledge graph and a self-correcting intelligent agent.
+- It is designed to interpret a user's natural language query, autonomously plan and generate corresponding graph queries, and critically evaluate the retrieved information.
+- Furthermore, we introduced a weight attribute, designed to quantify the comprehensive confidence of a recommendation during subsequent aggregation phases.
+- After merging all fragments, we perform hierarchical deduplication on entities, prioritizing the UMLS CUI as the unique identifier, falling back to a normalized name if the CUI is absent, and using the original text only as a last resort.
+- For core, weighted relations like RecommendsDrug, we implemented an aggregation algorithm.
+- This step is critical to ensure the utmost accuracy and authoritativeness of the knowledge for clinical application.
+- Each model forms a preliminary decision (“Sufficient” or “Insufficient”) via majority vote and computes an internal consistency score, as shown in Equation 6: Concurrently, the system calculates a series of external, objective metrics, including coverage, the number of retrieved nodes, information density, the average number of attributes per node, and the critical metric of semantic relevance.
+- Semantic relevance is computed by calculating the vector cosine similarity between the user query and the aggregated context of the retrieved subgraph.
+
+=== BASELINE (first 12 of 21 sentences) ===
+- It significantly outperformed baseline models (including GPT-4, standard RAG, and Graph RAG) across all evaluation metrics.
+- Although RAG alleviates hallucinations (13, 14), standard implementations (our first baseline) retrieve unstructured text fragments (15), failing to capture the deep, logical relationships inherent in medical knowledge (16).
+- However, many basic Graph RAG implementations (our second baseline) still suffer from two critical gaps.
+- This module employs self-consistency voting, dual-model cross-validation, and a non-LLM vector similarity failsafe mechanism to rigorously evaluate the sufficiency of the context (36).
+- First, we implement a dual-model, self-consistency evaluation, wherein two independent LLMs each cast three votes to robustly assess the context's sufficiency.
+- 3 Experimental Validation of the Framework's Efficacy: Our experiments demonstrate that the synergy between the self-correcting agent and the KG significantly outperforms baseline methods—including general LLMs and traditional RAG—in terms of answer accuracy, completeness, and faithfulness across a range of clinical questions involving simple facts, multi-step reasoning, and ambiguity.
+- This judgment is made using dual-model validation and self-consistency methods.
+- This “retrieve-evaluate-adjust strategy” self-correction loop, combined with “dual-model-self-consistency” validation, ensures the rigor and flexibility of the reasoning process.
+- The evaluation employs a dual-model cross-validation mechanism, wherein the primary and secondary models each conduct 3 independent self-consistency votes.
+- Each model forms a preliminary decision (“Sufficient” or “Insufficient”) via majority vote and computes an internal consistency score, as shown in Equation 6: Concurrently, the system calculates a series of external, objective metrics, including coverage, the number of retrieved nodes, information density, the average number of attributes per node, and the critical metric of semantic relevance.
+- To comprehensively evaluate our framework, we compared its performance against three representative baselines: Standalone LLM: The standard GPT-4 model without access to any external knowledge base.
+- This baseline measures the performance of the raw foundation model.
+
+=== ABLATION (1 sentences) ===
+- Basic Graph RAG (40): An ablated version of our framework that proceeds directly from graph retrieval to answer synthesis, omitting the “Decision & Evaluation” and “Query Refinement” modules.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- Experiments and results Experimental setup Evaluation dataset This study involved the construction of an evaluation dataset comprising 30 questions designed to simulate real-world clinical consultation scenarios.
+- Using a benchmark of 30 questions, we assessed performance based on precision, recall, and F1-score.
+
+=== COST (3 sentences) ===
+- This algorithm employs the Levenshtein distance to quantify the similarity between a query term and a dictionary entry, with the similarity defined as shown in Equation 2: Where s1 and s2 represent the query token and the dictionary entry, respectively.
+- Each model forms a preliminary decision (“Sufficient” or “Insufficient”) via majority vote and computes an internal consistency score, as shown in Equation 6: Concurrently, the system calculates a series of external, objective metrics, including coverage, the number of retrieved nodes, information density, the average number of attributes per node, and the critical metric of semantic relevance.
+- Semantic relevance is computed by calculating the vector cosine similarity between the user query and the aggregated context of the retrieved subgraph.

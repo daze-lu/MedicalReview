@@ -1,0 +1,151 @@
+{
+  "study_key": "2505.12371",
+  "title": "MedAgentBoard: Benchmarking Multi-Agent Collaboration with Conventional Methods for Diverse Medical Tasks",
+  "coder": "RA",
+  "paper_type": "benchmark/comparison (evaluates existing MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Four-task benchmark; only Task 1 textual QA (MedQA 5-option multiple choice; PubMedQA multiple choice and free-form) is in scope. Out of scope: medical VQA (PathVQA, VQA-RAD), lay summary generation, EHR predictive modeling, clinical workflow automation. All numbers produced by the authors."
+  },
+  "mas_arms": [
+    {
+      "name": "MedAgents (official implementation adapted; comparator)",
+      "is_proposed": false,
+      "n_agents": "NR (VQA case study in App. H.3 shows 3 role-playing specialists)",
+      "n_rounds": "NR (average discussion rounds per question reported in App. D Table 12; maximum not stated)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["discussion"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "synthesis",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "official GitHub implementation adapted into the unified MedAgentBoard pipeline; collaboration by textual exchange only (basis for rag/tools false)",
+        "aggregation coded from the VQA case study (App. H.3: 'final synthesized answer'); not described for text QA"
+      ]
+    },
+    {
+      "name": "ReConcile (official implementation adapted; comparator)",
+      "is_proposed": false,
+      "n_agents": "3 (one agent per listed base model: DeepSeek-V3-0324, Qwen-Max-Latest, Qwen-VL-Max)",
+      "n_rounds": "NR (rounds continue while opinions diverge; average per question reported in Table 12)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["discussion", "other: round-table consensus among diverse LLMs"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": true,
+      "aggregation": "consensus",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "agent diversity via different base models ('encourage diversity for agent assignment')",
+        "App. D: divergent opinions from diverse base models require more rounds to resolve (consensus-based termination)"
+      ]
+    },
+    {
+      "name": "MDAgents (official implementation adapted; comparator)",
+      "is_proposed": false,
+      "n_agents": "dynamic (difficulty-gated: single agent for simpler questions, multi-agent collaboration otherwise)",
+      "n_rounds": "NR (0 discussion rounds when gated to a single agent; average per question reported in Table 12)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["discussion", "other: difficulty-gated interaction modes with checks"],
+      "topology": "dynamic",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "difficulty-gating defaults to a single agent for simpler questions (App. D)",
+        "excluded from the EHR task because of its 'complex interaction modes and checks' (3.3)"
+      ]
+    },
+    {
+      "name": "ColaCare (official implementation adapted; comparator)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR (average per question reported in Table 12)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["discussion", "other: simulated multi-disciplinary team discussion"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "originally an EHR-modeling MAS (reference title) adapted to QA; developed by an overlapping author group"
+      ]
+    }
+  ],
+  "control_arms": [
+    {"name": "Self-consistency (zero-shot samples, majority vote)", "type": "self_consistency", "k_or_samples": "5 (stated as 'typically 5')"},
+    {"name": "CoT-SC (CoT samples, majority vote on the Answer field)", "type": "self_consistency", "k_or_samples": "NR (multiple; SC described as typically 5)"}
+  ],
+  "backbones": [
+    {"model": "DeepSeek-V3-0324 (official DeepSeek API; every agent except ReConcile's mix; also all single-LLM text QA baselines)", "checkpoint_stated": true, "open_weights": true, "params_stated": "NR", "moe": true, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "Qwen-Max-Latest (Alibaba Cloud Model Studio; ReConcile agent)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "Qwen-VL-Max (Alibaba Cloud Model Studio; ReConcile agent in text QA; VLM for VQA)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true}
+  ],
+  "benchmarks": [
+    {"name": "MedQA (multiple choice)", "version_or_language": "USMLE, English, 5-option", "split": "test (official split; 1,273)", "subset": "200 sampled from the official test set", "n_items": "200", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "PubMedQA (multiple choice)", "version_or_language": "question + PubMed abstract without conclusion, yes/no/maybe, English", "split": "test (official split; 500)", "subset": "200 sampled from the official test set", "n_items": "200", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "PubMedQA (free-form)", "version_or_language": "long answer (abstract conclusion); LLM-as-a-judge score 1-10 scaled x100; judge model not named", "split": "test (official split; 500)", "subset": "200 sampled (Table 7: '200 (MC/FF)')", "n_items": "200", "sampling": "unspecified subsample", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "few-shot", "CoT", "self-consistency", "same backbone", "other: fine-tuned conventional encoders (BioLinkBERT, GatorTron) for text QA"],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {"present": false, "factors_varied": [], "one_factor_at_a_time": "NR"},
+  "difficulty": {"stratified_results": false, "per_item_results_available": "unclear", "difficulty_source": "NR"},
+  "uncertainty": {"repeated_runs": "NR (single run; SD from 10 bootstrap resamples of the test samples)", "sd_ci_or_test_reported": true},
+  "availability": {"code": true, "prompts": true, "predictions": "unclear"},
+  "notes": "Task 1 text QA: all LLM-based methods use DeepSeek-V3-0324 (official API; experiments 1-15 Apr 2025), except ReConcile, which mixes DeepSeek-V3-0324, Qwen-Max-Latest and Qwen-VL-Max; its single-LLM baselines therefore match only one of its models (same_checkpoint 'mixed'). MAS frameworks adapted from official GitHub implementations into a unified pipeline; collaboration by textual exchange only. Few-shot = 2 QA pairs from the training set; SC 'typically 5' zero-shot samples; CoT with JSON Thought/Answer. Conventional fine-tuned baselines (BioLinkBERT, GatorTron) trained on original splits. MAS internal structure (agent counts, max rounds, aggregation) not described in the paper; App. D reports average discussion rounds per question (Table 12) and estimated USD cost on the sampled test sets (Table 13, DeepSeek pricing) for MAS and single-LLM strategies. App. H.4 notes frequent JSON parsing errors in MAS frameworks requiring manual intervention and high prompt sensitivity. Temperature for Task 1 not stated (Task 4 uses 0.0). Sampling: about 200 per dataset from official test sets; procedure and seed not stated. 'Experimental results are open-sourced' on the project website; whether per-item predictions are included is unclear. ColaCare originates from an overlapping author group. Out-of-scope MAS arms in other tasks: AgentSimp-style 7-agent sequential pipeline (lay summaries), MedAgents/ReConcile/ColaCare on textualized EHR (Task 3), SmolAgents/OpenManus/Owl with code execution (Task 4); out-of-scope VQA benchmarks PathVQA and VQA-RAD use Qwen-VL-Max."
+}

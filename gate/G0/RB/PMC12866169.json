@@ -1,0 +1,305 @@
+{
+  "study_key": "PMC12866169",
+  "title": "Model confrontation and collaboration: A debate intelligence framework for enhancing medical reasoning in large language models",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "MCC: multi-round debate among three heterogeneous reasoning LLMs. Text MCQ benchmarks: MedQA (USMLE), PubMedQA (yes/no/uncertain), MMLU medical subsets, MedXpertQA Text, MetaMedQA, RABBITS. Also non-MCQ tasks: long-form QA (MultiMedQA 140, HealthBench Consensus/Hard) and OSCE-style diagnostic dialogue (16 cases)."
+  },
+  "mas_arms": [
+    {
+      "name": "MCC - Model Confrontation and Collaboration (proposed): o1-mini + QwQ-32B + DeepSeek-R1",
+      "is_proposed": true,
+      "n_agents": 3,
+      "n_rounds": "initial independent answers + up to 3 debate rounds (debate triggered only if initial answers diverge); majority vote if no consensus after 3 rounds",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "partly: 3 initial calls; if divergent, each debate round involves critique and revision by each of the 3 models (1-2 calls per model per round, not specified for MCQ) for up to 3 rounds, i.e. 3 to 12 (up to 21) calls per MCQ; consensus check (exact option match) and majority-vote fallback are non-LLM. Long-form: each round = 3 peer-evaluation calls + 3 refinement calls, plus 1 moderator consolidation call",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["debate", "critique/review"],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "consensus",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "conditional 'adversarial activation': debate only when initial answers diverge (MCQ consensus = all selected options identical)",
+        "majority-vote fallback after 3 unresolved debate rounds (MCQ)",
+        "peer critique followed by cooperative refinement of each model's own answer (critique comes from peers, not self - coded as debate/critique, not self_refine)",
+        "role-agnostic peers with full dialog context preserved across rounds",
+        "long-form variant: each model scores the others on factual accuracy / completeness / safety (1-10) with feedback; consensus score from per-dimension SD, A_d = max(0, 1 - sigma_d/4), stop when mean >= 0.8; moderator LLM (o1-mini) consolidates the refined answers without generating new content; maximum rounds for long-form not stated",
+        "dialogue variant: moderator (o1-mini) triages whether a patient turn needs a debate, adds a readability dimension, judges semantic equivalence of primary diagnoses; secondary diagnoses aggregated by collective summarization",
+        "post hoc prompt-based summarization of debate logs for clinicians (Data S17)"
+      ]
+    },
+    {
+      "name": "MCC two-model configurations (3 pairs: o1-mini+QwQ-32B, o1-mini+DeepSeek-R1, QwQ-32B+DeepSeek-R1) [configuration experiment, MedQA only]",
+      "is_proposed": false,
+      "n_agents": 2,
+      "n_rounds": "initial answers + up to 3 debate rounds; unresolved cases end as ties",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "partly: 2 initial calls + up to 3 rounds x 2 models x (1-2) calls",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["debate", "critique/review"],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "consensus",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "no consensus after 3 rounds = tie (majority impossible with 2 models); authors' scoring rule counts a tie as 0.5 correct if either model chose the correct option"
+      ]
+    },
+    {
+      "name": "MCC three-replica homogeneous configurations (3 variants: 3x o1-mini, 3x QwQ-32B, 3x DeepSeek-R1) [configuration experiment, MedQA only]",
+      "is_proposed": false,
+      "n_agents": 3,
+      "n_rounds": "initial answers + up to 3 debate rounds; majority vote if unresolved",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "partly: 3 initial calls + up to 3 rounds x 3 replicas x (1-2) calls",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["debate", "critique/review"],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "consensus",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "same MCC protocol with a single model replicated three times (homogeneous ensemble)"
+      ]
+    },
+    {
+      "name": "MCC four-model configuration (o1-mini + QwQ-32B + DeepSeek-R1 + Qwen3-30B-A3B-Thinking-2507) [configuration experiment, MedQA only]",
+      "is_proposed": false,
+      "n_agents": 4,
+      "n_rounds": "initial answers + up to 3 debate rounds; majority vote if unresolved (tie handling with 4 models not described)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "partly: 4 initial calls + up to 3 rounds x 4 models x (1-2) calls",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["debate", "critique/review"],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "consensus",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "adds a fourth reasoning model; computational cost described only qualitatively"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Majority vote over the 3 models' initial (pre-debate) answers, computed from the same initial responses; also the comparator in the cost analysis (Table S2)",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "3 (one answer per heterogeneous model)"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "o1-mini (OpenAI; labelled 'GPT-o1' in the paper)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "QwQ-32B (Alibaba; labelled 'Qwen-QwQ'; HF Qwen/QwQ-32B; accessed via API)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "32B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-R1-671B (HF deepseek-ai/DeepSeek-R1; priced as API model 'deepseek-reasoner')",
+      "checkpoint_stated": "unclear",
+      "open_weights": true,
+      "params_stated": "671B",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen3-30B-A3B-Thinking-2507 [four-model configuration only]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "30B total / 3B active (from model ID)",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA (USMLE)",
+      "version_or_language": "USMLE-style subset (via MultiMedQA suite); language and number of options not stated",
+      "split": "NR (1,273-question USMLE subset)",
+      "subset": "USMLE-style",
+      "n_items": 1273,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "reasoning-required setting (answer from abstract only); yes / no / uncertain",
+      "split": "NR (500 questions)",
+      "subset": "",
+      "n_items": 500,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MMLU (medical subsets)",
+      "version_or_language": "clinical knowledge, medical genetics, anatomy, professional medicine, college biology, college medicine",
+      "split": "NR",
+      "subset": "6 medical topics, reported separately",
+      "n_items": "NR",
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "MedXpertQA (Text subset)",
+      "version_or_language": "text subset only (multimodal subset not used)",
+      "split": "NR",
+      "subset": "Reasoning (1,861) + Understanding (589)",
+      "n_items": 2450,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MetaMedQA",
+      "version_or_language": "adversarial MCQ derived from MedQA-USMLE (fictional, malformed and modified items); metrics: accuracy, missing-answer recall, unknown-answer recall",
+      "split": "NR",
+      "subset": "",
+      "n_items": 1373,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "RABBITS (MedQA-derived subset)",
+      "version_or_language": "original vs brand/generic drug-name-substituted variants",
+      "split": "NR",
+      "subset": "MedQA-derived",
+      "n_items": 378,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "RABBITS (MedMCQA-derived subset)",
+      "version_or_language": "original vs brand/generic drug-name-substituted variants",
+      "split": "NR",
+      "subset": "MedMCQA-derived",
+      "n_items": 348,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MultiMedQA 140 [long-form, non-MCQ]",
+      "version_or_language": "100 HealthSearchQA + 20 LiveQA + 20 MedicationQA; human rating (10 physicians x 12 dimensions, 10 laypersons x 2 dimensions, physician ranking on 9 dimensions)",
+      "split": "NR",
+      "subset": "",
+      "n_items": 140,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "HealthBench Consensus [long-form, rubric-graded, non-MCQ]",
+      "version_or_language": "physician-written rubrics",
+      "split": "NR",
+      "subset": "Consensus",
+      "n_items": 3671,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "HealthBench Hard [long-form, rubric-graded, non-MCQ]",
+      "version_or_language": "physician-written rubrics",
+      "split": "NR",
+      "subset": "Hard",
+      "n_items": 1000,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "OSCE-style diagnostic dialogue (UK Royal College of Physicians scenario packs) [non-MCQ]",
+      "version_or_language": "16 simulated cases, students as simulated patients; metrics PICR, PRQR, PDA, SDA",
+      "split": "NR",
+      "subset": "",
+      "n_items": 16,
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "same backbone", "different backbone", "other: cited prior results - 'Previous SOTA' column (Med-Gemini, Medprompt on GPT-4, MDTeamGPT on gpt-4-turbo [a MAS]) and Med-PaLM 2; GPT-4o and LLaMA-3.3-70B values cited from the original MedXpertQA / MetaMedQA papers"],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "mixed"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": ["number of agents (2 / 3 / 4)", "other: model heterogeneity (three replicas of one model vs three models from different vendors)", "other: model composition (which pair; adding Qwen3-30B-A3B-Thinking-2507)"],
+    "one_factor_at_a_time": "no"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": true,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "10 (MedQA, PubMedQA, MMLU); NR for MedXpertQA, MetaMedQA, RABBITS and the configuration experiments",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": true
+  },
+  "notes": "Table 1 structure: rows = MedQA, PubMedQA, 6 MMLU topics; columns = 'Previous SOTA' (cited), Med-PaLM 2 (cited), o1-mini, QwQ-32B, DeepSeek-R1, MCC (mean +/- 95% CI over 10 runs; paired two-sided t-tests vs MCC). MedQA decision-dynamics analysis (Fig 2) splits items by initial agreement and tracks per-round consensus; results are also broken down by MedXpertQA reasoning vs understanding subsets and HealthBench Hard vs Consensus - none of these is a within-benchmark difficulty stratification of MCQs. Cost analysis (Table S2): runtime, tokens and USD per call / per case / total, MCC vs majority voting, from one sequential pass over MedQA; per-1K-token API prices listed. Configuration experiments (Table S3) run on MedQA only, run count not stated; agent number and composition co-vary in the two- and four-model settings, while the replica setting holds n = 3 and varies heterogeneity (hence one_factor_at_a_time = no). Other MAS frameworks are compared only via cited numbers, not re-run: MDTeamGPT appears in the 'Previous SOTA' column; the Discussion names MedAgents, MDTeamGPT and MDAgents and refers to Table S11 (supplement, not available) - therefore not coded as MAS arms. Temperature/decoding settings not stated; models accessed through APIs ('specific LLM versions selected based on availability at the time of experimentation'); no access dates. Long-form and dialogue tasks use adapted consensus rules and an o1-mini moderator (see other_mechanisms); human raters (10 physicians, 10 laypersons) for MultiMedQA 140. Per-item records: Data S1 (MedQA stance shifts) and debate logs on GitHub. Code: github.com/sunxinti/MCC and Zenodo 10.5281/zenodo.17834284; summarization prompt in Data S17 (debate prompts not printed in the main text; assumed contained in the deposited code). moe flags for open models coded from model identity/ID (not stated in the paper)."
+}

@@ -1,0 +1,116 @@
+=== FIRST PAGES (title, authors, abstract) ===
+AutoBench: Automating LLM Evaluation through Reciprocal Peer
+Assessment
+Dario Loi1 , Elena Maria Muià2 , Federico Siciliano2 , Giovanni Trappolini2 ,
+Vincenzo Crisà2 , Peter Kruger3 , Fabrizio Silvestri2 ,
+1
+
+2
+
+Department of Computer Science, Sapienza University of Rome
+Department of Computer, Control, and Management Engineering, Sapienza University of Rome
+3
+eZecute S.R.L.
+Correspondence: loi.1940849@studenti.uniroma1.it
+
+arXiv:2510.22593v1 [cs.CL] 26 Oct 2025
+
+Abstract
+We present AutoBench, a fully automated
+and self-sustaining framework for evaluating
+Large Language Models (LLMs) through reciprocal peer assessment. This paper provides
+a rigorous scientific validation of the AutoBench methodology, originally developed as
+an open-source project by eZecute S.R.L.. Unlike static benchmarks that suffer from testset contamination and limited adaptability, AutoBench dynamically generates novel evaluation tasks while models alternately serve as
+question generators, contestants, and judges
+across diverse domains. An iterative weighting mechanism amplifies the influence of consistently reliable evaluators, aggregating peer
+judgments into consensus-based rankings that
+reflect collective model agreement. Our experiments demonstrate strong correlations with
+established benchmarks including MMLU-Pro
+and GPQA (respectively 78% and 63%), validating this peer-driven evaluation paradigm.
+The multi-judge design significantly outperforms single-judge baselines, confirming that
+distributed evaluation produces more robust
+and human-consistent assessments. AutoBench
+offers a scalable, contamination-resistant alternative to static benchmarks for the continuous
+evaluation of evolving language models.
+
+1
+
+Introduction
+
+Evaluating Large Language Models (LLMs) remains a central challenge in natural language processing. While traditional benchmarks such as
+MMLU (Hendrycks et al., 2021a) and MATH
+(Hendrycks et al., 2021b) have been instrumental in
+measuring performance across a range of subjects,
+they are inherently static: the task sets are fixed,
+models can overfit to them, and their diagnostic
+power diminishes as LLMs rapidly improve.
+This paper provides a rigorous scientific validation of the AutoBench framework, an opensource, self-sustaining benchmark for LLMs originally developed by eZecute S.R.L. and detailed
+
+publicly1 . This public-facing project has already
+demonstrated the methodology’s effectiveness at
+scale; its third public run, for instance, evaluated
+33 models over 400 iterations, collecting ∼300,000
+individual ranks and showing exceptionally high
+correlation with established benchmarks, such as
+92.17% with Artificial Analysis Intelligence Index,
+and 86.85% with LMSYS Chatbot Arena (Kruger,
+2025a). This paper’s contribution is to formalize
+and analyze the system’s core methodology, built
+on a fully automated framework of reciprocal peer
+evaluation. In this system, models autonomously
+conduct the entire evaluation lifecycle, from generating tasks to delivering final judgments. The
+process begins with the collaborative creation of
+diverse tasks across varying topics and difficulty
+levels. Each model then answers all tasks, producing a shared pool of responses for assessment. In
+the core peer-evaluation phase, models judge both
+the tasks and answers of their peers, forming a directed, weighted graph where nodes represent models and edges encode assigned scores. An iterative
+weighting algorithm aggregates these judgments
+into authority scores, ampli
+
+=== SECTION HEADINGS ===
+Abstract | evaluation of evolving language models. | Introduction | evaluation. In this system, models autonomously | Related Works | Methods | evaluation: task generator, contestant, and judge. | evaluations in a judgment matrix J (t) ∈ Rn×n , | Experiments | Results and Discussion As shown in Table 1, | Conclusions and Future Work | framework for LLM evaluation through recipro- | Limitations | methods, particularly direct human oversight, and | experiments, we present the full list of language | framework’s ability to differentiate between a wide
+
+=== BENCHMARK (7 sentences) ===
+- Our experiments demonstrate strong correlations with established benchmarks including MMLU-Pro and GPQA (respectively 78% and 63%), validating this peer-driven evaluation paradigm.
+- While traditional benchmarks such as MMLU (Hendrycks et al., 2021a) and MATH (Hendrycks et al., 2021b) have been instrumental in measuring performance across a range of subjects, they are inherently static: the task sets are fixed, models can overfit to them, and their diagnostic power diminishes as LLMs rapidly improve.
+- These include well-established datasets like MMLU (Hendrycks et al., 2021a), a comprehensive 57-task multiple-choice suite, and MATH (Hendrycks et al., 2021b), comprising 12, 500 competition-level problems.
+- To validate the robustness of AUTO B ENCH, we measure how closely its emergent model rankings align with established human and task-based benchmarks, including MMLU-Pro (Hendrycks et al., 2021a), MATH (Hendrycks et al., 2021b), and GPQA (Rein et al., 2024).
+- Compared benchmark MMLU-Pro GPQA Multi-judge (AUTO B ENCH) Single-judge (gpt-oss-20b) Kendall’s τ Spearman’s ρ Kendall’s τ Spearman’s ρ 0.64 0.52 0.78 0.63 0.45 0.45 0.61 0.59 Table 1: Correlation analysis: multi-judge vs single-judge configurations.
+- Our experiments validate this paradigm, demonstrating that its consensus-driven rankings correlate strongly with established benchmarks such as MMLU-Pro and GPQA.
+- We present the full aggregate leaderboard in Table 3, showing the final AUTO B ENCH scores alongside their corresponding performance on MMLU-Pro and GPQA.
+
+=== ARCHITECTURE (first 12 of 25 sentences) ===
+- An iterative weighting mechanism amplifies the influence of consistently reliable evaluators, aggregating peer judgments into consensus-based rankings that reflect collective model agreement.
+- The process begins with the collaborative creation of diverse tasks across varying topics and difficulty levels.
+- An iterative weighting algorithm aggregates these judgments into authority scores, amplifying the influence of consistent evaluators and establishing a dynamic, self-regulating standard for model assessment.
+- The benchmark is dynamic, generating new prompts each iteration; reciprocal, as models act as both examiners and reviewers; and consensusdriven, with scores reflecting weighted collective agreement.
+- An iterative weighting algorithm that aggregates peer judgments into robust, consensusbased rankings.
+- This paradigm broadly divides into singlejudge and multi-agent approaches.
+- Building on this, multi-agent schemes simulate panels of evaluators to achieve more robust judgments.
+- AutoArena (Zhao et al., 2024) introduces a multi-stage pipeline involving an examiner, debate, and judge committee, boosting alignment with human preferences over static tests.
+- While these methods advance automated evaluation, they often rely on a centralized “strong” judge or pre-defined roles, and the aggregation of judgments can be based on fixed or learned weights rather than a dynamic, networkdriven authority.
+- All participating models simultaneously generate tasks, produce answers, and assess one another, with judgments aggregated via an iterative weighting mechanism that amplifies reliable evaluators.
+- The system evolves over a series of T iterations, progressively refining model evaluations to converge towards a stable consensus ranking.
+- At the conclusion of iteration t, an aggregate score vector r(t) is computed for the contestants.
+
+=== BASELINE (5 sentences) ===
+- The multi-judge design significantly outperforms single-judge baselines, confirming that distributed evaluation produces more robust and human-consistent assessments.
+- The multi-judge configuration achieves substantially higher correlation than the single-judge baseline, confirming that collective evaluation leads to more robust and human-consistent judgments.
+- Crucially, our ablation study highlights the value of the multi-judge design, which proves more robust than a single-judge baseline by mitigating individual model biases.
+- Return exactly the final question text only - do NOT include chain-of-thought, commentary, steps, or explanations.
+- Do NOT reveal chain-of-thought, internal reasoning steps, or chain-of-thought tags; output only the final answer.
+
+=== ABLATION (4 sentences) ===
+- To isolate the impact of the multi-judge design, we perform an ablation in which only the best opensource model, gpt-oss-20b, serves as judge.
+- The left block corresponds to the full multi-judge pipeline; the right block corresponds to an ablation using only gpt-oss-20b as judge.
+- By contrast, the single-judge variant exhibits noisier convergence, underscoring the stabilizing effect of distributed judgment aggregation.
+- Crucially, our ablation study highlights the value of the multi-judge design, which proves more robust than a single-judge baseline by mitigating individual model biases.
+
+=== COST (7 sentences) ===
+- AutoBench: Automating LLM Evaluation through Reciprocal Peer Assessment Dario Loi1 , Elena Maria Muià2 , Federico Siciliano2 , Giovanni Trappolini2 , Vincenzo Crisà2 , Peter Kruger3 , Fabrizio Silvestri2 , 1 2 Department of Computer Science, Sapienza University of Rome Department of Computer, Control, and Management Engineering, Sapienza University of Rome 3 eZecute S.R.L.
+- BenchBuilder (Li et al., 2024) exemplifies this by filtering Chatbot Arena queries to create Arena-Hard-Auto (Li et al., 2024), a 500task benchmark achieving high agreement with human rankings at low cost.
+- A task is accepted only if its mean and median weighted scores, computed using the current weight vector w(t) , exceed predefined thresholds λmean and λmedian , respectively.
+- At the conclusion of iteration t, an aggregate score vector r(t) is computed for the contestants.
+- Kendall’s τ and Spearman’s ρ computed between AUTO B ENCH model rankings and established benchmarks.
+- First, a difficulty level is sampled, with the generated token being ‘a very difficult’, ‘a difficult’, or ‘a’ (standard difficulty) with probabilities of 0.6, 0.3, and 0.1, respectively, to favor more challenging problems.
+- Due to our limited memory budget, models were loaded into and unloaded from GPU memory between evaluation steps, with this process accounting for a significant portion of the total runtime.

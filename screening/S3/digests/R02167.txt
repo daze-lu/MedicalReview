@@ -1,0 +1,81 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MARC v1: An Open-Source Multi-Agent Framework
+for Clinical AI Reasoning and Coordination
+Saisha Shetty1+, Satvik Tripath2+*, Austin Lin3, Colin Zhao3, Theodore Kim3, Don
+Enwerem4, Jacinta Arnold5, Shahriar Faghani2, Tessa S Cook2
+1. College of Engineering, University of California, Davis​
+2. Perelman School of Medicine, University of Pennsylvania ​
+3. School of Engineering and Applied Science, University of Pennsylvania​
+4. College of Computing and Informatics, Drexel University​
+5. UC Davis Graduate School of Management, Davis, CA​
++ co-first authors ​
+*satvik.tripathi@pennmedicine.upenn.edu
+Abstract
+We present Multi-Agent Reasoning and Coordination (MARC), an open-source framework that
+replaces monolithic LLM prompting with deterministic multi-agent orchestration for clinical
+reasoning. MARC coordinates role-specialized agents for extraction, reasoning, answer
+generation, and evaluation, with explicit context passing and traceable intermediate outputs,
+enabling stage-wise failure attribution. We additionally introduce a Decomposer module that
+generates task-specific agent prompts from a plain-language description, eliminating manual
+prompt engineering. The framework supports both API-based and local CPU-compatible
+deployments and is entirely configurable, without code modifications. MARC is designed to be
+model-agnostic, interpretable, and accessible to clinical domain experts without programming
+expertise. The full framework is available at https://github.com/Penn-RAIL/MARC-v1.
+
+1. Introduction
+Artificial intelligence and large language models (LLMs) have seen rapid adoption across
+medicine, demonstrating strong performance in automated report generation, clinical question
+answering, and medical image interpretation1–5. Recent vision-language models have shown the
+ability to generate radiology reports from chest radiographs, while LLMs such as GPT-56 and
+Med-PaLM 2 have achieved strong performance on medical question-answering benchmarks and
+clinical reasoning tasks1–3. In parallel, multimodal medical models such as MedGemma have
+extended these capabilities to image-text reasoning, supporting applications in medical visual
+question answering, chest X-ray interpretation, and other medical imaging tasks4. Beyond
+general benchmark performance, recent work has applied LLMs to structured radiology
+workflows, including information extraction from radiology reports, identification of critical
+findings, structured report generation, and extraction or generation of follow-up imaging
+recommendations7–11. These developments position LLMs as promising tools for augmenting
+radiologist decision-making and enabling scalable clinical AI workflows; however, their clinical
+deployment still requires careful validation, domain-specific adaptation, and safeguards to ensure
+reliability, transparency, and patient safety11,12.
+Despite these advances, most deployed systems still depend on single-prompting strategies, in
+which a single LLM instance is tasked with simultaneously performing extraction, reasoning,
+validation, and action generation13. This consolidation underutilizes the model's potential and
+limits interpretability13. In radiology, optimal decisions require context from multiple information
+sources, and it may take multiple steps or rounds of reasoning to form a decision14,15.
+Agentic AI systems offer a potential solution by extending LLMs beyond single-step generation
+toward iterative workflows in which models can plan, reason across intermedi
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Framework | 4. Discussion | 5. Conclusion
+
+=== BENCHMARK (1 sentences) ===
+- This enables rapid deployment across heterogeneous clinical tasks without manual prompt design, as demonstrated on chest CT pathology classification and USMLE-style clinical reasoning.
+
+=== ARCHITECTURE (first 11 of 22 sentences) ===
+- MARC v1: An Open-Source Multi-Agent Framework for Clinical AI Reasoning and Coordination Saisha Shetty1+, Satvik Tripath2+*, Austin Lin3, Colin Zhao3, Theodore Kim3, Don Enwerem4, Jacinta Arnold5, Shahriar Faghani2, Tessa S Cook2 1.
+- UC Davis Graduate School of Management, Davis, CA​ + co-first authors ​ *satvik.tripathi@pennmedicine.upenn.edu Abstract We present Multi-Agent Reasoning and Coordination (MARC), an open-source framework that replaces monolithic LLM prompting with deterministic multi-agent orchestration for clinical reasoning.
+- Beyond general benchmark performance, recent work has applied LLMs to structured radiology workflows, including information extraction from radiology reports, identification of critical findings, structured report generation, and extraction or generation of follow-up imaging recommendations7–11.
+- However, effective agentic workflows require deliberate orchestration to define how tasks are decomposed, how information is passed between components, and how intermediate outputs are evaluated before downstream actions are taken.
+- Multi-agent frameworks address these limitations by introducing modularity, specialization, and traceable reasoning, where agents can adaptively handle multi-step tasks by consulting multiple sources of information and building on prior agents' outputs13–17.
+- In this work, we present Multi-Agent Reasoning and Coordination (MARC), a configurable multi-agent framework for clinical AI that enables structured pipeline construction without code modification, supports flexible model deployment, and introduces an automated Decomposer module for task-adaptive pipeline generation.
+- Framework The MARC framework is a domain-agnostic, multi-agent system implemented in Python, which leverages the LangChain library to interface with various large language models.
+- 2.1 Multi-Agent Design MARC employs a structured workflow design pattern (Level 2 autonomy)20, where specialized agents execute tasks in a predetermined sequence with explicit handoffs between stages.
+- 2.5 Agent Collaboration The MARC pipeline executes agents in strict sequential order as defined in the configuration file.
+- Agent collaboration and context passing in the three-agent MARC pipeline: The Extractor receives only the raw input (no prior context) and produces a set of evidence bullets (Output 1).
+- Discussion Most deployed clinical LLM systems collapse several distinct cognitive steps into a single model call, which makes it difficult to determine why a system succeeds or fails.
+
+=== BASELINE (6 sentences) ===
+- Such systems are particularly relevant to clinical tasks that require sequential reasoning, validation, and integration of heterogeneous information rather than a single model response.
+- This declarative approach directly addresses the limitation of LLMs operating in isolation within fixed, multi-step workflows, as identified in prior single-agent medical AI systems, by enabling non-developers to modify agent workflows, swap foundation models for cost-performance optimization, and inject domain expertise through knowledge files without Python programming13.
+- Execution Phase: the MARC pipeline runs with the generated prompts, passing outputs sequentially from extraction through reasoning to final answer formatting 2.3 Agent Prompting Strategy All agents operate zero-shot at temperature = 0, ensuring fully deterministic and reproducible outputs across runs.
+- Discussion Most deployed clinical LLM systems collapse several distinct cognitive steps into a single model call, which makes it difficult to determine why a system succeeds or fails.
+- The framework is also model-agnostic, which is increasingly important as clinical AI moves beyond single-model evaluations.
+- Future evaluation should test MARC across diverse clinical tasks, datasets, and model backends to determine when multi-agent orchestration improves performance, reliability, interpretability, or robustness compared with single-prompt baselines.
+
+=== COST (5 sentences) ===
+- This declarative approach directly addresses the limitation of LLMs operating in isolation within fixed, multi-step workflows, as identified in prior single-agent medical AI systems, by enabling non-developers to modify agent workflows, swap foundation models for cost-performance optimization, and inject domain expertise through knowledge files without Python programming13.
+- Each prompt template is structured around four components: (1) a role definition establishing the agent's clinical identity and scope, (2) explicit task instructions specifying what to extract, analyze, or produce, (3) output constraints defining format, length, and valid response labels, and (4) runtime variables injected at inference time.
+- Local deployment with open or lightweight medical models may allow clinical teams to test and refine multi-agent workflows while maintaining greater control over data movement, cost, and reproducibility.
+- Because models can be swapped at the agent level, different stages of the pipeline can be assigned to different model families based on cost, latency, domain specialization, privacy requirements, or performance.
+- Such evaluation should include not only accuracy-based metrics but also error localization, reproducibility, latency, cost, and clinician usability.

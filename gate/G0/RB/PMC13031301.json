@@ -1,0 +1,319 @@
+{
+  "study_key": "PMC13031301",
+  "title": "Benchmarking large language model-based agent systems for clinical decision tasks",
+  "coder": "RB",
+  "paper_type": "benchmark/comparison (evaluates existing MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Evaluates Manus (closed commercial system described as a multi-agent planner-executor-verifier framework) and OpenManus (open source; described as agents organized in a three-layer hierarchy BaseAgent / ReActAgent / ToolCallAgent) plus author-customized OpenManus variants, against zero-shot single LLMs. Text MCQ: MedAgentsBench HARD (862 MCQs); HLE Biology/Medicine text items (multiple-choice and short-answer). Non-MCQ: AgentClinic dialog-based diagnosis (MedQA, MIMIC-IV, NEJM multimodal) and HLE multimodal. Structural caveat: as described, OpenManus runs as a single-backbone ReAct/tool-calling loop; no multi-agent interaction on a question is described, so its MAS status rests on the authors' framing."
+  },
+  "mas_arms": [
+    {
+      "name": "Manus (closed-source commercial agent system, queried via public web interface)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no (black box)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["other: planner-executor-verifier loop (as described; internals not observable)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "generic functional roles",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": true,
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": true,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": "unclear",
+      "other_mechanisms": [
+        "external tools per description: browser, code runner, file editor (web access coded under tools, not rag)",
+        "evaluated only on MedAgentsBench and HLE (text + multimodal); cannot be embedded in AgentClinic"
+      ]
+    },
+    {
+      "name": "OpenManus - original unmodified codebase (Llama-4 backbone)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "agent step cap: 10 on MCQ tasks (MedAgentsBench, HLE), 5 on AgentClinic (both chosen in pilot runs)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: variable number of agent steps (up to the cap), each with LLM and tool calls; plus 1 GPT-4o-mini post-processor call per MedAgentsBench item; tokens per question reported instead",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["other: ReAct-style tool-calling loop within a three-layer agent hierarchy (BaseAgent -> ReActAgent -> ToolCallAgent)"],
+      "topology": "other",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "other",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": true,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "built-in tools: web browsing (web_search, extract_content), code execution, text editing (web access coded under tools, not rag)",
+        "single final answer from the agent loop (aggregation 'other'); GPT-4o-mini post-processor compresses answers to a single letter on MedAgentsBench",
+        "AgentClinic only: Llama-4 post-processor reformats output to dialog format and filters hallucinated content (harness-level output filter, not an in-loop verifier)",
+        "maximum reasoning-step cap tuned on pilot items (1-20 steps explored)"
+      ]
+    },
+    {
+      "name": "OpenManus_MedAssist (physician-assistant prompt + few-shot exemplars; Llama-4; AgentClinic only)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "agent step cap 5 (AgentClinic; within the harness limit of 20 dialog turns)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: variable agent steps with LLM and tool calls; tokens per scenario reported instead",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["other: ReAct-style tool-calling loop within a three-layer agent hierarchy"],
+      "topology": "other",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "other",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": true,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "whole system framed as a physician assistant (single system-level persona, no per-agent roles)",
+        "added prompts and few-shot exemplars to restrict hallucinations",
+        "AgentClinic Llama-4 post-processor output filter"
+      ]
+    },
+    {
+      "name": "OpenManus_MedAssist_Tool (MedAssist + prompt encouraging tool use under clinical uncertainty; Llama-4; AgentClinic only)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "agent step cap 5 (AgentClinic; within the harness limit of 20 dialog turns)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: variable agent steps with LLM and tool calls; tokens per scenario reported instead",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["other: ReAct-style tool-calling loop within a three-layer agent hierarchy"],
+      "topology": "other",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "other",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": true,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "MedAssist prompt + few-shot exemplars, plus prompt encouraging tool use when clinical uncertainty arises",
+        "AgentClinic Llama-4 post-processor output filter"
+      ]
+    },
+    {
+      "name": "vOpenManus (MedAssist_Tool + custom medical-vision tool; Llama-4; multimodal AgentClinic-NEJM and HLE multimodal only)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "agent step cap 5 on AgentClinic-NEJM; NR for HLE multimodal",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: variable agent steps with LLM, tool and image-analysis calls; tokens per scenario reported instead",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["other: ReAct-style tool-calling loop within a three-layer agent hierarchy"],
+      "topology": "other",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "other",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": true,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "custom medical-vision (image_analysis) tool; otherwise mirrors MedAssist_Tool",
+        "evaluated only on multimodal tasks (out of text-MCQ scope)"
+      ]
+    }
+  ],
+  "control_arms": [],
+  "backbones": [
+    {
+      "model": "Llama-4-Maverick-17B-128E-Instruct-FP8 (Meta; backbone of all OpenManus variants and single-LLM baseline; local vLLM on 4x H200)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "17B active, 128 experts (from model ID); total NR",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen-3-235B-A22B-FP8 (Alibaba; baseline, text tasks; local vLLM on 2x H200)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "235B total / 22B active (from model ID)",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": "unclear",
+      "api_date_stated": false
+    },
+    {
+      "model": "MedGemma-27B-IT-FP8 (Google; baseline; vLLM on 1x A6000)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "27B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Gemma-3-27B-IT-Q8 (Google; baseline, multimodal tasks only; llama.cpp on 1x A6000)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "27B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4.1 (OpenAI API; baseline; no snapshot string)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4o-mini (OpenAI; auxiliary only: MedAgentsBench answer post-processor and AgentClinic patient / measurement / moderator agents)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Manus underlying model(s) - not reported (closed system)",
+      "checkpoint_stated": false,
+      "open_weights": "unclear",
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": "unclear",
+      "reasoning_model": "unclear",
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedAgentsBench (HARD subset)",
+      "version_or_language": "publicly released HARD subset; adversarially filtered to items answered correctly by <50% of a diverse LLM panel; multiple choice",
+      "split": "HARD subset",
+      "subset": "MedQA 100, PubMedQA 100, MedMCQA 100, MedExQA 100, MMLU-Pro 100, MedBullets 89, MMLU 73, MedXpertQA-Reasoning 100, MedXpertQA-Understanding 100",
+      "n_items": 862,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "Humanity's Last Exam (HLE) Biology/Medicine - text-only",
+      "version_or_language": "multiple-choice and short-answer items",
+      "split": "NR",
+      "subset": "Biology/Medicine, text-only",
+      "n_items": 222,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "Humanity's Last Exam (HLE) Biology/Medicine - multimodal [non-text]",
+      "version_or_language": "multimodal items",
+      "split": "NR",
+      "subset": "Biology/Medicine, multimodal",
+      "n_items": 58,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "AgentClinic-MedQA [dialog-based diagnosis, non-MCQ]",
+      "version_or_language": "OSCE-style simulated dialogs built from MedQA board-exam cases; free-text final diagnosis after at most 20 turns; patient / measurement / moderator agents run on GPT-4o-mini",
+      "split": "NR",
+      "subset": "",
+      "n_items": 214,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "AgentClinic-MIMIC-IV [dialog-based diagnosis, non-MCQ]",
+      "version_or_language": "de-identified MIMIC-IV inpatient encounters adapted to OSCE format (Llama-4 + manual verification); free-text diagnosis",
+      "split": "NR",
+      "subset": "",
+      "n_items": 200,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "AgentClinic-NEJM [multimodal dialog-based diagnosis, non-MCQ]",
+      "version_or_language": "image-centric NEJM case challenges; two image conditions: images given at start vs on request",
+      "split": "NR",
+      "subset": "",
+      "n_items": 120,
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "same backbone", "different backbone"],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "other: maximum agent reasoning steps (1-20) in pilot runs (20 AgentClinic-MedQA cases; 20 MedExQA items)",
+      "mechanism component: physician-assistant prompt + few-shot exemplars (MedAssist)",
+      "mechanism component: prompt encouraging tool use (MedAssist_Tool)",
+      "mechanism component: medical-vision tool (vOpenManus)",
+      "other: image-presentation timing in AgentClinic-NEJM (at start vs on request; benchmark condition applied to all models)"
+    ],
+    "one_factor_at_a_time": "no"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": false,
+    "prompts": false,
+    "predictions": false
+  },
+  "notes": "Table 1 (text tasks) and Table 2 (multimodal) structure: rows = GPT-4.1, Qwen-3, MedGemma, (Gemma-3 in Table 2), Llama-4, original OpenManus, OpenManus_MedAssist, OpenManus_MedAssist_Tool, vOpenManus, Manus; columns per benchmark = accuracy (95% Wilson CI), tokens per scenario/question, time per scenario (time only for Llama-4 and OpenManus variants). Arm x benchmark coverage is incomplete by design: MedAssist variants only on AgentClinic; Manus only on MedAgentsBench and HLE; vOpenManus only on multimodal tasks; no MedGemma results on AgentClinic (no answers produced). Only Manus and the original OpenManus were run on the text MCQ benchmarks. The MedAssist variants bundle several changes (persona framing + prompts + few-shot exemplars), hence one_factor_at_a_time = no; all OpenManus variants share the same Llama-4 backbone. Step caps were chosen on pilot items (20 AgentClinic-MedQA cases; 20 MedExQA items); the paper does not state whether pilot items were excluded from the evaluation sets (MedAgentsBench HARD contains a MedExQA portion). MedAgentsBench HARD is itself a difficulty-filtered set (LLM-panel pass rate < 50%); results are reported per source dataset (radar plot), not by difficulty stratum. AgentClinic is itself a multi-agent simulation harness (doctor, patient, measurement, moderator); the evaluated model/system plays the doctor role - this harness is not coded as a MAS arm. Additional structural endpoints: workflow-graph complexity (path length, node degree, cyclomatic complexity), tool-call counts, and manually reviewed hallucination types (AgentClinic only). Implementation validated on MedAgentBoard (Tongji Hospital dataset). Single run per model (no repeats stated); Cochran's Q, Holm-adjusted McNemar, Wilson CIs, chi-square tests. No code, prompt or prediction release stated (base OpenManus is MIT-licensed open source; the authors' variants are not stated as released). Quantized checkpoints (FP8 / Q8). moe flags coded from model IDs (128E, A22B); Qwen-3 thinking mode not stated, hence reasoning_model = unclear."
+}

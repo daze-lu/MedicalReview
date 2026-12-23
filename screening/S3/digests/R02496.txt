@@ -1,0 +1,141 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Graph Feedback Controls Consensus and Clique Formation in Open-Weight
+Language-Model Populations
+Samer Saab Jr.
+
+Chaouki Abdallah
+
+Electrical and Computer Engineering Department
+Lebanese American University
+Byblos, Lebanon
+
+arXiv:2607.12077v2 [cs.AI] 26 Jul 2026
+
+Abstract
+Multi-agent language-model (LM) systems often determine
+which agents communicate, yet routing is usually treated as
+an implementation detail. We ask whether routing itself determines whether a population converges on a shared convention or fragments into persistent cliques. We study openweight agents spanning 1.1B–32B parameters in a controlled naming game, tracking both emitted labels and full
+first-token preference distributions over the allowed labels.
+Similarity-based routing can isolate emerging conventions
+and sustain fragmentation even when every agent interacts
+in every round. Matched controls show that this effect is not
+explained solely by uneven participation or model-familyspecific score preferences: random rematching and policies
+that connect disagreeing groups improve coordination when
+partner-label history is retained, but not when it is absent.
+Exposure alone is nevertheless insufficient, as some mixedmodel populations remain divided despite frequent crossfamily interaction, although the same models coordinate
+homogeneously. Trajectory and controlled-history analyses
+further distinguish reaching consensus from maintaining it.
+Finally, ARC-Challenge and MMLU experiments show that
+routing changes how correct and incorrect answers propagate without reliably improving accuracy. These results
+establish the runtime interaction graph as a causal design
+variable whose effects depend jointly on memory, model response, and population composition.
+
+Introduction
+Multi-agent language-model (LM) systems increasingly
+rely on local communication; agents are paired, clustered,
+routed, or allowed to exchange partial histories before producing collective outputs. This paper tests a simple design
+claim: the runtime interaction graph is causal. A routing rule
+can keep emerging groups in contact and allow disagreement
+to dissipate, or it can isolate those groups and stabilize persistent fragmentation.
+We use a controlled naming game. Each of N agents repeatedly chooses one artificial label from a fixed set. The
+labels are selected to be single tokens for every model in the
+population, so agreement reflects social coordination rather
+than recovery of a semantically correct answer. The agents
+change only through their prompts, retained interaction histories, and sampling; model parameters remain fixed.
+
+Open-weight models expose a score for every allowed
+next-token label. Normalizing these scores gives each agent
+a measured preference distribution over the label set, which
+we call its score state. This lets us distinguish behavioral
+consensus, where all agents emit the same label, from scorestate connectedness, where the agents’ preference distributions form one connected similarity graph. A connected
+graph does not imply that the distributions are nearly identical, so we also report pairwise score distances and total
+score-state dispersion. We use convention basin to mean a
+group of agents with similar score-state preferences, and
+bridge to mean an interaction connecting agents from different basins.
+The experiments vary four elements of the collective system: who interacts, what social history agents
+retain, which model families populate the group, and
+which score representa
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Experiments | Results | results reported here use answer labels without rationales | Discussion | Limitations and Ethics | Conclusion | experiments were executed on two NVIDIA A100 GPUs.
+
+=== BENCHMARK (first 12 of 21 sentences) ===
+- Finally, ARC-Challenge and MMLU experiments show that routing changes how correct and incorrect answers propagate without reliably improving accuracy.
+- Controlled prompts measure how individual models respond to the same partner-label records, and ARC-Challenge and MMLU experiments test whether the same propagation mechanisms extend from artificial conventions to real answer choices.
+- ARCChallenge and MMLU experiments extend this propagation analysis to real answer choices.
+- The task-grounded branch uses Qwen2.5-7B agents on 295 fixed-four-choice ARC-Challenge validation items and 100 MMLU questions.
+- The task-grounded branch replaces nonce labels with answer choices on ARC-Challenge and MMLU items (Hendrycks et al.
+- MMLU-100 contains the 100 highest-entropy questions from a seed-11 pool of 1000 questions drawn from the pooled MMLU validation split.
+- On MMLU-100, final correctness remains similar across controllers, but topology still changes the collective state: threshold-similarity sharply suppresses both correct Table 4: Task-grounded label-only answer-choice validation.
+- ARC-Challenge uses the filtered full validation set with fixed four-choice items (295 items); MMLU uses 100 questions.
+- .870 .803 .055 .848 20/1770 Well-mixed .875 .823 .074 .894 26/1770 MMLU-100, n = 600 item–seed–temperature runs per policy State-comp.
+- The task-choice experiments are propagation studies on filtered ARC-Challenge and MMLU-100 with one model cohort, not standard benchmark evaluations.
+- MMLU-100 uses a fixed 100-item manifest, giving 100 × 2 × 3 = 600 runs per controller cell.
+- ARC-Challenge uses the fixed-four-choice filtered validation set (295 items); MMLU uses 100 questions.
+
+=== ARCHITECTURE (first 12 of 202 sentences) ===
+- Graph Feedback Controls Consensus and Clique Formation in Open-Weight Language-Model Populations Samer Saab Jr.
+- Chaouki Abdallah Electrical and Computer Engineering Department Lebanese American University Byblos, Lebanon arXiv:2607.12077v2 [cs.AI] 26 Jul 2026 Abstract Multi-agent language-model (LM) systems often determine which agents communicate, yet routing is usually treated as an implementation detail.
+- Trajectory and controlled-history analyses further distinguish reaching consensus from maintaining it.
+- Introduction Multi-agent language-model (LM) systems increasingly rely on local communication; agents are paired, clustered, routed, or allowed to exchange partial histories before producing collective outputs.
+- This lets us distinguish behavioral consensus, where all agents emit the same label, from scorestate connectedness, where the agents’ preference distributions form one connected similarity graph.
+- Across homogeneous and heterogeneous populations, the experiments isolate the effects of memory, routing, model family, scale, population composition, and stability after consensus.
+- The matched Qwen2.5-14B/32B comparison separately distinguishes reaching consensus from maintaining it.
+- Consensus and opinion-dynamics models supply the graph language used in this paper.
+- DeGroot-style averaging, nearest-neighbor consensus, and switching-topology consensus identify connectivity and repeated exposure as structural conditions for global agreement (DeGroot 1974; Jadbabaie et al.
+- Adaptive-network and bounded-confidence models show the complementary failure mode: when interaction depends on current state, the system can polarize or settle into cluster consensus rather than global consensus (Hegselmann and Krause 2002; Holme and Newman 2006; Gross and Blasius 2008; Lipowska and Lipowski 2012).
+- Recent work on LM-agent populations studies social conventions, collective bias, opinion dynamics, norm-like behavior, and multi-agent collaboration mechanisms (Ashery et al.
+- These quantities are not assumed to be the LM update rule; rather, they are observables inspired by switched-consensus dynamics.
+
+=== BASELINE (9 sentences) ===
+- Before computing routing distances, we remove that family-specific baseline from the agent’s current score state and renormalize the result.
+- Normalized connectedness asks whether their deviations relative to model-specific stationary baselines form one graph.
+- This dose response shows that the controlled record-position effect scales to a collective disturbance rather than remaining only a single-agent score shift.
+- F Baseline and history-ablation controls The control suite tests whether stationary priors, generic local averaging, prompt length, or an unstructured bridge budget can reproduce the graph and memory effects.
+- The bounded-confidence baseline uses a non-LM naming-game process with local distributional updates.
+- The bounded-confidence naming-game baseline also remains fragmented in the tested configuration, so generic local distributional averaging does not reproduce the observed repair behavior.
+- The randomized bridgebudget baseline gives a more nuanced control: with H = 0, targeting the standard matcher’s per-round bridge-pair count is still insufficient, while with retained history it can sometimes reach behavioral consensus.
+- The metadata baseline includes graph mode, history horizon, temperature, similarity threshold, and inferred population type.
+- Baseline and history-ablation implementations are located in scripts/baselines/, with paperscale wrappers in scripts/run_baselines_*.sh.
+
+=== ABLATION (12 sentences) ===
+- All Qwen variants follow either repeated convention in 30/30 probes, whereas TinyLlama follows sol in 30/30 and vel in 0/30.
+- No no-memory bridge variant reaches final behavioral consensus or score-state connectedness.
+- The homogeneous memory transition is invariant across the tested vocabulary sizes: H = 0 remains fragmented, while H = 3 reaches final behavioral consensus and score-state connectedness for every seed and vocabulary size.
+- All Qwen variants can be driven to either repeated convention.
+- D Task-grounded answer-choice ablations The label-only study uses homogeneous populations of N = 6 Qwen2.5-7B-Instruct agents for T = 20 rounds, with retained history H = 3, state threshold ∆ = 0.25, temperatures τ ∈ {0.3, 0.7}, and seeds 11–13.
+- F Baseline and history-ablation controls The control suite tests whether stationary priors, generic local averaging, prompt length, or an unstructured bridge budget can reproduce the graph and memory effects.
+- 22 Figure 1: Fraction of full-consensus rounds for history-ablation controls at H = 3, τ = 0.3.
+- Table 30: History-ablation controls at H = 3, τ = 0.3.
+- Setting History ablation Final labels Clabel /Cstate Stable Full frac.
+- G Trajectory and prompt diagnostics G.1 Counterfactual prompt-sensitivity probes When exact restricted score-state distributions are available, we can estimate exploratory counterfactual prompt sensitivity by ablating one agent’s rendered contribution from another agent’s prompt.
+- Round-level schedule audits verify the required invariants for all 200 rounds of every trajectory.
+- Baseline and history-ablation implementations are located in scripts/baselines/, with paperscale wrappers in scripts/run_baselines_*.sh.
+
+=== SAMPLE_SIZE (first 12 of 17 sentences) ===
+- The heterogeneous controller grid uses N = 10 agents drawn from TinyLlama-1.1B-Chat, Yi-1.5-6BChat, Qwen2-7B-Instruct, and Qwen2.5-7B-Instruct.
+- Homogeneous populations span TinyLlama-1.1B, Yi-1.5-6B, and Qwen2.5 at 7B, 14B, and 32B under the same N = 10, M = 10, T = 200, history, temperature, and state-threshold design.
+- The population-composition contrast contains five N = 10 cohorts.
+- MMLU-100 contains the 100 highest-entropy questions from a seed-11 pool of 1000 questions drawn from the pooled MMLU validation split.
+- ARC-Challenge uses the filtered full validation set with fixed four-choice items (295 items); MMLU uses 100 questions.
+- Wmaj → Cmaj ARC-Challenge, n = 1770 item–seed–temperature runs per policy State-comp.
+- .870 .803 .055 .848 20/1770 Well-mixed .875 .823 .074 .894 26/1770 MMLU-100, n = 600 item–seed–temperature runs per policy State-comp.
+- B.2 Homogeneous model-family and scale contrasts The homogeneous suite evaluates TinyLlama-1.1B-Chat, Yi-1.5-6B-Chat, and Qwen2.5-Instruct populations at 7B, 14B, and 32B under a shared N = 10, M = 10, and T = 200 protocol.
+- Homogeneous populations contain N = 10 Qwen2.5-14B or Qwen2.5-32B agents.
+- The N = 10 experiments provide inspectable graph artifacts, while the larger populations test whether the same mechanisms persist under a fixed interaction budget.
+- Table 20: Population-size stress tests at N = 20 and N = 50.
+- Retained history remains decisive in homogeneous Qwen2.5-7B populations: at both N = 20 and N = 50, H = 0 fragments, whereas H = 3 and H = 10 reach final behavioral consensus and score-state connectedness in every seed.
+
+=== COST (first 12 of 55 sentences) ===
+- Chaouki Abdallah Electrical and Computer Engineering Department Lebanese American University Byblos, Lebanon arXiv:2607.12077v2 [cs.AI] 26 Jul 2026 Abstract Multi-agent language-model (LM) systems often determine which agents communicate, yet routing is usually treated as an implementation detail.
+- We study openweight agents spanning 1.1B–32B parameters in a controlled naming game, tracking both emitted labels and full first-token preference distributions over the allowed labels.
+- The labels are selected to be single tokens for every model in the population, so agreement reflects social coordination rather than recovery of a semantically correct answer.
+- Open-weight models expose a score for every allowed next-token label.
+- Second, controls over partner choice and participation show that randomizing partners improves coordination under the same participation schedule, redistributing the same interaction budget improves it further, and similarity-based matching can preserve fragmentation even when every agent interacts in every round.
+- The open-weight setting lets us answer at both the behavioral level, through sampled labels, and the score-state level, through restricted first-token distributions over the allowed labels.
+- For open-weight models, let zi (t) ∈ RM contain the model’s unnormalized first-token scores, or logits, restricted to the M allowed labels.
+- We choose labels that are single tokens for every tokenizer in the cohort.
+- For t ≥ 1, the candidate graph is computed only from observations saved at round t − 1; the controller has no access to current-round labels or current-round score states.
+- The paircount-matched control preserves only kt : it randomly selects 2kt agents and randomly matches them, redistributing participation while holding the interaction budget fixed.
+- Controlled response probes use three tokenizer-safe vocabularies, randomized label orders, consistent and mixed three-record histories, and seeded population controls.
+- Open-weight runs use tokenizer-safe nonce labels chosen to be single tokens for every tokenizer in the relevant cohort.

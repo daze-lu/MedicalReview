@@ -1,0 +1,119 @@
+=== FIRST PAGES (title, authors, abstract) ===
+D IVIDE , R EWEIGHT, AND C ONQUER : A L OGIT
+A RITHMETIC A PPROACH FOR I N -C ONTEXT L EARNING
+Chengsong Huang Langlin Huang Jiaxin Huang
+{chengsong,h.langlin,jiaxinh}@wustl.edu
+Washington University in St. Louis
+
+arXiv:2410.10074v1 [cs.LG] 14 Oct 2024
+
+A BSTRACT
+In-Context Learning (ICL) emerges as a key feature for Large Language Models
+(LLMs), allowing them to adapt to new tasks by leveraging task-specific examples
+without updating model parameters. However, ICL faces challenges with increasing numbers of examples due to performance degradation and quadratic computational costs. In this paper, we propose Logit Arithmetic Reweighting Approach
+(LARA), a novel framework that enhances ICL by using logit-based ensembling
+of multiple demonstrations. Our approach divides long input demonstrations into
+parallelizable shorter inputs to significantly reduce memory requirements, and
+then effectively aggregate the information by reweighting logits of each group via
+a non-gradient optimization approach. We further introduce Binary LARA (BLARA), a variant that constrains weights to binary values to simplify the search
+space and reduces memory usage by filtering out less informative demonstration
+groups. Experiments on BBH and MMLU demonstrate that LARA and B-LARA
+outperform all baseline methods in both accuracy and memory efficiency. We also
+conduct extensive analysis to show that LARA generalizes well to scenarios of
+varying numbers of examples from limited to many-shot demonstrations.1
+
+1
+
+I NTRODUCTION
+
+In-Context Learning (ICL) (Brown et al., 2020) is one of the emergent abilities of Large Language
+Models (LLMs) as they are scaled to billions of parameters (Wei et al., 2022). ICL enables LLMs to
+adapt to new tasks by utilizing task-specific examples within the input context (Dong et al., 2023),
+and does not require any updates to or access to model parameters. While ICL has achieved impressive performance across various domains, it encounters significant challenges when dealing with an
+increasing number of examples. Longer context window size often leads to performance degradation (Xiong et al., 2023). This is due to the low density of useful information within longer prompts,
+and the reduced sensitivity to positional information, both of which diminish the capability of the
+model to effectively capture and utilize key content. Additionally, the quadratic growth of computational cost with the input length makes it particularly expensive for large-scale models.
+Previous works primarily focus on two directions to address these challenges. The first direction is
+input compression, which aims to shorten the input length (Jiang et al., 2023b; Pan et al., 2024; Xu
+et al., 2023a; Wingate et al., 2022) or selectively retrieve relevant portions of demonstrations to be
+included in the prompt (an Luo et al., 2024). However, these methods risk losing critical information,
+which may negatively impact model performance. The second direction involves aggregating hidden
+states within LLMs to simulate the effect of in-context demonstrations (Hao et al., 2022; Li et al.,
+2023; Hendel et al., 2023). These methods, however, are not applicable to closed-source models
+like GPT-4, as they require direct access to the model internal weights. Additionally, they contradict
+the core advantage of in-context learning, which is the ability to operate without modifications to
+hidden states or model parameters.
+In this study, we propose a novel framework, Logit Arithmetic Re
+
+=== SECTION HEADINGS ===
+framework described in Sec. 3.3. | results in Sec. 4.2. | Method | Results in Figure 3 demonstrate that | results in Out-of-Memory (OOM) errors | 4. Data points indicating Out-Of-Memory (OOM) are | experiment can be found in https://github.com/Chengsong-Huang/LARA. | DATASET D ETAILS | Dataset | DATASET S TATISTICS | abstract algebra
+
+=== BENCHMARK (12 sentences) ===
+- Experiments on BBH and MMLU demonstrate that LARA and B-LARA outperform all baseline methods in both accuracy and memory efficiency.
+- Our experiments on BBH and MMLU benchmarks show that both LARA and B-LARA consistently outperform direct in-context learning and simple retrieval-based demonstration selection across various models, with the additional benefit of lower GPU memory usage.
+- We evaluate our methods using two well-established benchmarks: Big-Bench Hard (BBH) (Srivastava et al., 2022) and Massive Multitask Language Understanding (MMLU) (Hendrycks et al., 2021).
+- MMLU measures generalization across 57 diverse subjects, covering both humanities and STEM fields, offering a comprehensive evaluation of knowledge and problem-solving abilities of LLMs.
+- We use the same 32 in-context examples as inputs 6 Table 1: Accuracy of all methods on BBH and MMLU.
+- 4.2 M AIN R ESULTS Results from Table 1 demonstrate the effectiveness of our proposed methods, LARA, and B-LARA, across BBH and MMLU benchmarks.
+- For instance, it achieved a notable 67.58 with Llama3.1-8B in the MMLU benchmark, which is better than directly ICL (65.63).
+- Method BBH MMLU LARA B-LARA w/o reweight2 w/o reweight4 w/o reweight8 47.46 47.69 43.33 44.50 43.02 66.54 67.80 67.23 67.58 67.43 The results further emphasize the importance of the reweighting step in LARA.
+- Experiments on BBH and MMLU benchmarks show that both LARA and B-LARA outperform traditional ICL methods in terms of efficiency and performance.
+- Prompt Question: {question} Answer: {answer} BBH Question: {question} Answer: MMLU The following are multiple choice questions (with answers) about {subject}.
+- MMLU 65 Multiple-choice questions across various subjects.
+- B F ULL R ESULTS B.1 F ULL A BLATION S TUDY B.2 F ULL M AIN R ESULTS Here we will show the full results of our three models in BBH and MMLU benchmark.
+
+=== ARCHITECTURE (11 sentences) ===
+- Our approach divides long input demonstrations into parallelizable shorter inputs to significantly reduce memory requirements, and then effectively aggregate the information by reweighting logits of each group via a non-gradient optimization approach.
+- However, these methods risk losing critical information, which may negatively impact model performance.
+- The second direction involves aggregating hidden states within LLMs to simulate the effect of in-context demonstrations (Hao et al., 2022; Li et al., 2023; Hendel et al., 2023).
+- We then design a weighted sum aggregation approach to combine 1 Our code is available at https://github.com/Chengsong-Huang/LARA.
+- Moreover, our ablation study highlights the critical role of the reweighting steps, although even logit averaging alone outperforms standard in-context learning.
+- For each token, logits are generated using Logit-Arithmetic Decoding, which aggregates the output logits from all subsets.
+- The output logits from these subgroups are then aggregated, and we assign weights to each subgroup using a non-gradient search algorithm.
+- Then we introduce how the outputs are aggregated across different subgroups in Sec.
+- Specifically, our approach focuses on aggregating the logits produced by the language model outputs for various contextual inputs.
+- Compared to the ICV baseline, which has the advantage of access to model parameters, our methods still achieve better performance without access to the hidden state, which further demonstrates the efficacy of our methods in aggregating information without direct access to model internal parameters.
+- This underscores the reweighting process as critical for enhancing model accuracy.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- Experiments on BBH and MMLU demonstrate that LARA and B-LARA outperform all baseline methods in both accuracy and memory efficiency.
+- Emotion: Neutral admiration Sounds nice owo exicitement sadness Emotion: love admiration exicitement sadness love Figure 1: Illustration of the differences between few-shot in-context learning and LARA (ours) during inference.
+- Unlike few-shot in-context learning, which concatenates all demonstrations as a prefix to the input, our method splits the in-context examples into different groups.
+- (2021), and show that LARA outperforms all baseline methods across all three models.
+- We demonstrate that our methods consistently outperform baselines across a wide range of example quantities, from fewer than 5 to more than 200.
+- As a baseline approach, we could set uniform weighting, where wi = 1/k.
+- The baseline methods also use the same Dtrain as input.
+- For our method and all baselines, we set the temperature to 0 to enforce greedy decoding.
+- We introduce several primary baseline methods: Direct In-Context Learning (ICL), KNN-Augmented In-ConText Example Selection Liu et al.
+- We evaluate KATE with 2, 4, and 8 demonstrations as baselines.
+- The final output is determined by applying majority voting across these individual group-based results.
+- B-LARA consistently outperforms most of baseline methods across three model architectures.
+
+=== ABLATION (10 sentences) ===
+- We further introduce Binary LARA (BLARA), a variant that constrains weights to binary values to simplify the search space and reduces memory usage by filtering out less informative demonstration groups.
+- Moreover, our ablation study highlights the critical role of the reweighting steps, although even logit averaging alone outperforms standard in-context learning.
+- 3.4 B INARY C ONSTRAINTS FOR LARA We further propose a variant of LARA, named as B-LARA, by imposing a hard constraint on the weight vector w to binary values {0, 1}.
+- For the ablation “w/o reweight”, the subscript means the size L of each group of demonstrations.
+- The results for other models are shown in Appendix B.1 In our ablation study, removing the reweighting step used in LARA also demonstrated its value by outperforming traditional baseline methods.
+- Method BBH MMLU LARA B-LARA w/o reweight2 w/o reweight4 w/o reweight8 47.46 47.69 43.33 44.50 43.02 66.54 67.80 67.23 67.58 67.43 The results further emphasize the importance of the reweighting step in LARA.
+- Notably, the B-LARA variant further amplifies this performance, outperforming all competing approaches on both datasets and across various models.
+- This is because LARA and B-LARA are simplified to our nonreweighting ablation when the size of each subgroup becomes 1 and no reweighting is required.
+- 44 ICL LARA B-LARA (Train) B-LARA (Inference) LARA (w/o rewighting) 43 420 5 10 Total Examples Used 15 Figure 4: Accuracy of LARA on BBH using different numbers of examples.
+- The methods include LARA, B-LARA, KATE, ICL, LAG(logit-average-generation which is the ablation study in our paper, together with IRE and ICV.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- In our main experiment, we use Dtrain consisting of N = 32 in-context examples for our methods.
+
+=== COST (first 12 of 21 sentences) ===
+- However, ICL faces challenges with increasing numbers of examples due to performance degradation and quadratic computational costs.
+- Additionally, the quadratic growth of computational cost with the input length makes it particularly expensive for large-scale models.
+- The next token is then generated based on a weighted average of logits, with weights precomputed using the framework described in Sec.
+- This not only reduces the computational cost but more importantly, leads to better performance due to the simplified search space for the binary weight vector.
+- These demonstrations are then concatenated to form a comprehensive context C = d1 ⊕ d2 ⊕ · · · ⊕ dN , with appropriate separators (e.g., newlines or special tokens) between 2 Question: Where did saki live?
+- For each token, logits are generated using Logit-Arithmetic Decoding, which aggregates the output logits from all subsets.
+- After generating all tokens, the cross-entropy loss is computed based on the weighted-average logits and the ground truth from the validation subset.
+- This process of token generation, loss calculation, and weight resampling is repeated iteratively.
+- Formally, given the logit z, the probability of the next token xt given the previous tokens x1:t−1 is computed using the softmax function: exp(zxt ) ′ x′ ∈V exp(zx ) P (xt | x1:t−1 ) = P (1) where zxt is the logit corresponding to the token xt , and V is the vocabulary set.
+- During inference, the precomputed weights are used to combine the logits from each group.
+- With the input query xtest and the example subset being Si , we can compute the logit outputs of the language model, denoted as fθ (Si , xtest ) = log p(y | Si , xtest ).
+- We then combine these logits using a weighted sum to get the generation probability over the output token: p(y | xtest , w) = softmax k X !

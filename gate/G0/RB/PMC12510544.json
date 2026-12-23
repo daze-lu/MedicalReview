@@ -1,0 +1,105 @@
+{
+  "study_key": "PMC12510544",
+  "title": "Collaborative intelligence in AI: Evaluating the performance of a council of AIs on the USMLE",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Council of five GPT-4 instances with an LLM-based Facilitator, evaluated on the June 2022 USMLE sample exam (Step 1, Step 2CK, Step 3); questions containing images or tables removed."
+  },
+  "mas_arms": [
+    {
+      "name": "Council of AI Agents (proposed): 5 GPT-4 council members + LLM Facilitator",
+      "is_proposed": true,
+      "n_agents": "5 (+1 LLM Facilitator)",
+      "n_rounds": "until unanimous consensus (no maximum stated); deliberation rounds only when round-1 answers diverge",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes, variable with R rounds: 5 member calls x R + 1 Facilitator agreement-check call x R + Facilitator summary/clarifying-question call(s) x (R-1) + 1 consensus-statement synthesis call; about 7 calls when round 1 is unanimous (if agreement check and consensus statement are separate calls)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion", "other: Facilitator-mediated deliberation - Facilitator summarizes each member's reasoning, states the key differences, poses a clarifying question, and members re-answer the original question"],
+      "topology": "star",
+      "context_shared": "summary",
+      "roles": "generic functional roles",
+      "heterogeneous_models": false,
+      "aggregation": "consensus",
+      "verifier_or_critic": "unclear",
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "functional role only for the Facilitator; the 5 members (AI_A-AI_E) share an identical system prompt (no specialist roles)",
+        "LLM-based agreement check by the Facilitator after each round (not exact option matching: one question was flagged divergent on reasoning despite identical option choices)",
+        "members do not receive each other's raw outputs, only the Facilitator's summary (token conservation)",
+        "consensus statement synthesized when members agree",
+        "shared system prompt: medical domain-space list + structured clinical-reasoning pattern (restate / plan / clinical reasoning / conclude / respond)",
+        "temperature 1 and top_p 1 for all instances to sample diverse responses",
+        "discrete semantic entropy computed per round for analysis only (not used to control the process)",
+        "Facilitator is described by the authors as a meta-reasoner that 'curates, critiques, and synthesizes', but its operational description contains no correctness verification - hence verifier_or_critic = unclear"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Majority vote of the 5 round-1 (pre-deliberation) member responses, computed from the same run",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "5"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "GPT-4 (API model string 'gpt-4'; authors state it was the initial version later known as gpt-4-0314)",
+      "checkpoint_stated": true,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "USMLE sample exam questions (FSMB / NBME, June 2022 release)",
+      "version_or_language": "English; multiple choice with a variable number of options; 376 public items minus 51 with images or tables",
+      "split": "NR (public sample exam; no split)",
+      "subset": "Step 1 (94), Step 2CK (109), Step 3 (122)",
+      "n_items": 325,
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "self-consistency", "other: single-instance GPT-4 results cited from prior studies (Table 5); majority vote over the 5 round-1 member answers computed internally (coded as control arm)"],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "mixed"
+  },
+  "ablations": {
+    "present": false,
+    "factors_varied": [],
+    "one_factor_at_a_time": "NA (no ablation)"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": true,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": true
+  },
+  "notes": "Results structure: per USMLE Step and overall (Table 2), with round-1 member-agreement categories (all correct / majority correct / at least one incorrect / all incorrect / unanimous incorrect); round-1 majority vote vs post-deliberation consensus contingency table (Table 3, McNemar with continuity correction, matched-pairs OR with 95% CI); per-question member answers and rounds for deliberated questions (Fig 2); rounds to consensus by Step (Fig 3); semantic-entropy trajectories by rounds needed (Fig 7); question characteristics by consensus correctness (Table 4: word count, number of options, initial disagreement, rounds, Step, topic, question type; t-tests / chi-square). No within-study single-agent arm: single-instance GPT-4 comparisons are cited from prior studies on the same or similar USMLE sample questions (Table 5, 'zero-shot'); GPT-4 version in those studies not given, hence same_checkpoint = mixed and same items = unclear. System message lists members AI_A-AI_F (six names) although text, Fig 2 and Table 4 describe five members (internal inconsistency). Council size fixed at five for token-limit reasons and not varied; temperature, top_p, prompt and max tokens held constant across members. Single run (no repeats). Wall-clock time per question reported in Limitations; no token/USD counts. Authors state they did not stratify by item difficulty (no standardized difficulty metric). Authors argue the June 2022 exam post-dates the GPT-4 training cutoff (contamination rationale). Code: github.com/councilofai/project-saru; prompts in S1 File; raw transcripts / LLM outputs per question in S2 Data."
+}

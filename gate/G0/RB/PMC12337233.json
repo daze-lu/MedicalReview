@@ -1,0 +1,229 @@
+{
+  "study_key": "PMC12337233",
+  "title": "Large Language Model Synergy for Ensemble Learning in Medical Question Answering: Design and Evaluation Study",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": "unclear",
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposes LLM-Synergy, an ensemble of multiple LLMs (boosting-based weighted majority vote; cluster-based dynamic model selection). The term 'agent' never appears; component LLMs answer independently and are combined by a learned, non-LLM weighting (no inter-model interaction), so MAS status is borderline (voting-only multi-LLM system). Benchmarks: MedMCQA and MedQA-USMLE (exam MCQs) plus PubMedQA (yes/no/maybe research QA)."
+  },
+  "mas_arms": [
+    {
+      "name": "LLM-Synergy: Boosting-based Weighted Majority Vote Ensemble (proposed)",
+      "is_proposed": true,
+      "n_agents": "NR",
+      "n_rounds": "1 (each component LLM answers once; no interaction)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: M component LLMs x 1 inference call each; M not stated explicitly (Table 3 lists four individual 13B models - Llama2-13B, MedLlama-13B, MedAlpaca-13B, Vicuna-13B - alongside the ensembles, suggesting M = 4); weights learned offline",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "vote",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "per-model vote weights learned with labels by a boosting-style (AdaBoost-like alpha) procedure: 80/20 stratified train/validation split of each dataset (seed 42), equal-weight initialization, iterate until accuracy change falls below a threshold over two iterations",
+        "static global weights at inference",
+        "parallel independent models; non-LLM weighted-vote aggregator (topology 'other')",
+        "component pool includes medical-domain models (MedAlpaca-13B, MedLlama-13B); base LLMs not fine-tuned by the authors"
+      ]
+    },
+    {
+      "name": "LLM-Synergy: Cluster-based Dynamic Model Selection (proposed; extension of the weighted majority vote)",
+      "is_proposed": true,
+      "n_agents": "NR",
+      "n_rounds": "1 (each component LLM answers once; no interaction)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: M component LLM calls + 1 Clinical-BERT encoding + KMeans cluster assignment per question (M not stated explicitly; see first arm)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": true,
+      "aggregation": "vote",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "question-context embeddings from Clinical-BERT (mean-pooled final hidden states, 768-d) clustered with KMeans; K chosen by highest mean silhouette + elbow method and tuned on the validation set",
+        "boosting-based weighted majority vote trained separately within each cluster (cluster-specific weights = per-question dynamic weighting)",
+        "final K per dataset reported in Results"
+      ]
+    }
+  ],
+  "control_arms": [],
+  "backbones": [
+    {
+      "model": "GPT-4 [benchmark phase only, 200-item samples; not in Table 3]",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "1.76 trillion (as stated in Table 1)",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-3.5-turbo [benchmark phase only]",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "20 billion (as stated in Table 1)",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Llama2-13B [Table 3 individual model / presumed ensemble component; chat vs base variant not specified]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B per name; Table 1 lists 20 billion",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Vicuna-13B [Table 3 individual model / presumed ensemble component; version not specified]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedAlpaca-13B [Table 3 individual model / presumed ensemble component]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedLlama-13B [Table 3 individual model / presumed ensemble component; LLaMA-13B with additional medical-corpus pretraining]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "PMC-Llama-13B [benchmark phase only]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedMCQA",
+      "version_or_language": "AIIMS / NEET-PG mock and past exam MCQs; 4 options (A-D)",
+      "split": "test (as described by authors: 4,183 QA pairs)",
+      "subset": "",
+      "n_items": 4183,
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "yes/no/maybe; authors 'only implement a QA process without reasoning'; source subset (PQA-L / PQA-U / PQA-A) not stated",
+      "split": "test (as described by authors: 11,269 QA pairs)",
+      "subset": "NR",
+      "n_items": 11269,
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "MedQA-USMLE",
+      "version_or_language": "English part only; 5 options (A-E) as described",
+      "split": "test (as described by authors: 1,272 QA pairs)",
+      "subset": "",
+      "n_items": 1272,
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "MedMCQA [benchmark phase, single models only]",
+      "version_or_language": "as above",
+      "split": "NR",
+      "subset": "random sample",
+      "n_items": 200,
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA [benchmark phase, single models only]",
+      "version_or_language": "as above",
+      "split": "NR",
+      "subset": "random sample",
+      "n_items": 200,
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "MedQA-USMLE [benchmark phase, single models only]",
+      "version_or_language": "as above",
+      "split": "NR",
+      "subset": "random sample",
+      "n_items": 200,
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "same backbone", "other: benchmark-phase single models (GPT-4, GPT-3.5-turbo, Llama2-13B, Vicuna-13B, MedAlpaca-13B, PMC-Llama-13B) and a random-guess predictor on 200-item samples, not compared with the ensembles on the same items"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": false,
+    "factors_varied": [],
+    "one_factor_at_a_time": "NA (no ablation)"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": false,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Two-stage structure: (1) benchmark phase - single LLMs + random-guess predictor on 200 randomly drawn items per dataset, seed not stated (Table 2; MedLlama-13B listed in Table 1 but absent from Table 2; Table 1 text says '6 LLMs' while listing 7); (2) ensemble phase - test-set comparison of four individual 13B models (Llama2, MedLlama, MedAlpaca, Vicuna) vs the two ensembles (Table 3). Ensemble membership (M) is never stated explicitly. Ensemble weights are learned with gold labels from an 80/20 stratified train/validation split (seed 42) of each dataset; training-pool size NR; test sets described as distinct from training/validation data. A tailored ensemble is built per dataset/answer format. Temperature 0.1, other decoding parameters default. Cost information: big-O complexity for both methods and per-question latency on a single A100 GPU (ensemble vs single model) in 'Computational Cost'; no token or USD counts. No repeated runs, CIs or statistical tests. Figure 4 shows learned component weights per dataset; Figure 5 shows two case-study questions with cluster weights. Method 2 differs from Method 1 by one component (question clustering with cluster-specific weights), but the comparison is presented as two proposed variants, not as an ablation. Prompts: one example prompt per dataset (Multimedia Appendices 1-3), same for benchmarking and modelling. No code link. Clinical-BERT is used only as a question encoder for clustering (not an answering model), so it is not listed under backbones."
+}

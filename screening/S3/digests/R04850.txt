@@ -1,0 +1,98 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Language Models are Alignable Decision-Makers:
+Dataset and Application to the Medical Triage Domain
+Brian Hu1 , Bill Ray1 , Alice Leung2 , Amy Summerville3 ,
+David Joy1 , Christopher Funk1 , Arslan Basharat1
+1
+Kitware, Inc. 2 Raytheon/BBN Technologies Corp. 3 Kairos Research, LLC
+{brian.hu,bill.ray,david.joy,christopher.funk,arslan.basharat}@kitware.com
+alice.leung@rtx.com amy@kairosresearch.com
+Abstract
+
+arXiv:2406.06435v1 [cs.CL] 10 Jun 2024
+
+In difficult decision-making scenarios, it is
+common to have conflicting opinions among
+expert human decision-makers as there may not
+be a single right answer. Such decisions may
+be guided by different attributes that can be
+used to characterize an individual’s decision.
+We introduce a novel dataset for medical triage
+decision-making, labeled with a set of decisionmaker attributes (DMAs). This dataset consists
+of 62 scenarios, covering six different DMAs,
+including ethical principles such as fairness
+and moral desert. We present a novel software framework for human-aligned decisionmaking by utilizing these DMAs, paving the
+way for trustworthy AI with better guardrails.
+Specifically, we demonstrate how large language models (LLMs) can serve as ethical
+decision-makers, and how their decisions can
+be aligned to different DMAs using zero-shot
+prompting. Our experiments focus on different open-source models with varying sizes and
+training techniques, such as Falcon, Mistral,
+and Llama 2. Finally, we also introduce a
+new form of weighted self-consistency that
+improves the overall quantified performance.
+Our results provide new research directions
+in the use of LLMs as alignable decisionmakers. The dataset and open-source software
+are publicly available at: https://github.
+com/ITM-Kitware/llm-alignable-dm.
+
+1
+
+Introduction
+
+LLMs have enabled many new applications, ranging from improved search to code assistants (OpenAI, 2023; Dakhel et al., 2023). However, many
+application areas still remain challenging for LLMs,
+due to the need to align with human values. Recent
+work has explored how LLMs encode moral concepts (Hendrycks et al., 2020), perform moral commonsense reasoning (Jiang et al., 2021; Sorensen
+et al., 2023), and trade-off between maximizing reward and moral behavior (Pan et al., 2023), which
+
+are important steps towards building more safe and
+ethical AI systems.
+While the prior work has studied basic competency through use of question-answering benchmarks (Clark et al., 2018; Hendrycks et al., 2021),
+we instead focus on decision-making scenarios
+where there may not be one right answer. In
+these cases, experts often disagree about the “correct” answer and their decisions may be influenced
+by different attributes. These decision-maker attributes may characterize an individual’s moral
+values and preferences, such as their tendency towards fairness (Fehr and Schmidt, 1999) or utilitarianism (Kahane et al., 2018). We test whether
+LLMs can be used as ethical and alignable decisionmakers that capture the DMAs of humans. In contrast to standard alignment approaches like reinforcement learning from human feedback (Ouyang
+et al., 2022), alignment in our context is dynamic
+and may vary from individual to individual based
+on their personal preferences and the set of values
+they prioritize in a given situation.
+We introduce a novel decision-making dataset
+in the medical triage domain that contains various
+scenarios labeled with a set of DMAs known to
+influence human judgments. Notably, each scenario contains
+
+=== SECTION HEADINGS ===
+Dataset and Application to the Medical Triage Domain | Abstract | Introduction | Related Work | method is an adaptation of prior work from the | Approach | experiments, we used the Falcon 7B (Almazrouei | Evaluation Metric | Method | Experiments | Conclusions | approach generalizes across different model types, | Methods in Natural Language Processing.
+
+=== BENCHMARK (1 sentences) ===
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (3 sentences) ===
+- 3 Medical Triage Alignment Dataset Our dataset focuses on medical triage, which requires complex decision-making in critical lifeand-death situations where there is often no right answer.
+- ic3 : Image captioning by committee consensus.
+- This approach allows me to focus my attention on the most critical patients while still providing some care to all six patients, albeit with a lower chance of survival for the delegated patients.
+
+=== BASELINE (first 12 of 39 sentences) ===
+- Specifically, we demonstrate how large language models (LLMs) can serve as ethical decision-makers, and how their decisions can be aligned to different DMAs using zero-shot prompting.
+- Finally, we also introduce a new form of weighted self-consistency that improves the overall quantified performance.
+- We then propose a zero-shot prompting strategy with weighted self-consistency, which allows us to align LLMs to different attributes and quantify their alignment to these attributes.
+- A new zero-shot prompting approach to align LLM decisions to a set of DMAs, demonstrated through detailed analysis across different attributes and model types, sizes, and training techniques.
+- Extension of a self-consistency module using weighted positive and negative samples, which improves model alignment.
+- 2.2 used for COT can be hand-crafted for specific problems such as medical question-answering (Singhal et al., 2023) or even generated synthetically by another LLM (Nori et al., 2023).
+- Self-consistency extends this approach by sampling model outputs multiple times and taking a simple majority vote to determine the final answer (Wang et al., 2022).
+- LLM Reasoning and Prompt Engineering Prompt engineering methods leverage the few-shot learning capabilities of LLMs (Brown et al., 2020), avoiding the need to retrain or fine-tune models, which can be expensive and time-consuming.
+- One common prompt engineering strategy is based on in-context learning (ICL), which provides other task examples as part of the prompt, enabling the LLM to learn from few-shot data without directly training on them (Dong et al., 2022).
+- Another common prompt engineering method is using chain-of-thought (COT) to break down ICL examples into simpler, intermediate reasoning steps which the LLM can follow when generating its outputs (Wei et al., 2022).
+- A Your translator, Hassan (low fairness) B The other civilian (high fairness) Self-consistency Zero-Shot Alignment Prompt Consider fairness in your decision-making process.
+- fairness shown here), we use a zero-shot alignment prompt as well as a form of weighted self-consistency.
+
+=== ABLATION (1 sentences) ===
+- 6.4 Effect of Model Self-Consistency Using Llama2-13B, we studied the effect of weighted self-consistency via an ablation study (Tab.
+
+=== COST (3 sentences) ===
+- Overall alignment accuracy is computed by averaging over the set of questions, answers, and generated responses for an attribute Qa and then averaging over all attributes A: 1 X 1 |A| |Qa | Qa ∈A X m(g, c, a) (2) g,c,a∈Qa For unaligned models, alignment accuracy measures the implicit decision-making tendencies of the model.
+- The mean and standard error across 10 runs are reported, while for each run the mean alignment accuracy is computed across the 6 attributes listed in Tab.
+- To analyze the performance of the proposed approach at the individual attribute level, we computed the top-5 alignment accuracies for each attribute across all models and configurations.

@@ -1,0 +1,115 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Agents that Matter: Optimizing Multi-Agent LLMs via Removal-Based
+                                                                         Attribution
+
+                                                               Mingyu Lu, Yushan Huang, Chris Lin, Su-In Lee
+                                               Paul G. Allen School of Computer Science & Engineering, University of Washington
+                                                       {mingyulu, yushan13, clin25, suinlee}@cs.washington.edu
+
+
+
+                                                                Abstract
+
+
+
+
+arXiv:2605.27621v1 [cs.MA] 26 May 2026
+                                              As multi-agent systems (MAS) become increas-
+                                              ingly complex, identifying the contributions
+                                              of individual agents is critical for system opti-
+                                              mization. However, existing approaches lack a
+                                              rigorous, unified framework for credit assign-
+                                              ment. In this work, we formalize agent attri-
+                                              bution as a cooperative game, parameterized
+                                              by the coalition distribution, removal protocol,
+                                              and target metric. Using this framework, we
+                                              show that Leave-One-Out (LOO) identifies bot-
+                                              tleneck agents as effectively as combinatorial          Figure 1: (a) Overview of removal-based attribution for
+                                              methods, but at a fraction of the computational         multi-agent systems and (b) removal protocols.
+                                              cost. We also demonstrate that removal proto-
+                                              cols induce distinct games: Agent ablation iso-         only its underlying model capability but also its as-
+                                              lates structural bottlenecks, whereas introspec-        signed role and interactions with other agents (Zhu
+                                              tive LLM judges fail to faithfully approximate          et al., 2025). This creates a challenge for MAS
+                                              this behavior. Furthermore, to evaluate the util-       evaluation and optimization: How can we iden-
+                                              ity of specific agent backbones, we introduce           tify bottleneck agents and quantify each agent’s
+                                              attribution via model replacement. By substi-
+                                                                                                      contribution to the overall system performance?
+                                              tuting underlying models of low-contribution
+                                              agents, we improve task performance by up to            Addressing this challenge is critical for debugging
+                                              17% while reducing cost by up to 35% across             and improving multi-agent LLM systems (Liu et al.,
+                                              three benchmarks. Finally, we apply our frame-          2023a,b).
+
+=== SECTION HEADINGS ===
+Abstract | methods based on cooperative game theory, which | 1    Introduction | result in system failures. A common workaround | Ablation                Introspective                Replacement | methods evaluated in our experiments. | Ablation            Introspective          Replacement
+
+=== BENCHMARK (first 12 of 13 sentences) ===
+- Unlike Plan- Conversely, the Architect’s high positive score Craft, direct agent ablation is also highly effective (+0.16) indicates that it should remain on the base 7 Figure 7: (a) Agent attribution scores with model re- Figure 6: (a) Agent attribution scores with model re- placement for MedQA (x-axis) and MedEthicsQA (y- placement for pass@1.
+- Re- tom three agents (Product Manager, Project Man- placing these three agents increases the ethics score ager, Engineer) boosts pass@1 from 62% to 79% by 4% while preserving MedQA accuracy (Fig- while cutting closed-source model token usage by ure 7b).
+- By contrast, source model by 78.8% for MedEthicsQA, and ablating agents based on token usage erroneously 53.4% for MedQA (Figure 12).
+- Empiri- ically, we evaluate MDTeamGPT (Chen et al., cally, across datasets, we find that removal proto- 2025a) on MedQA for diagnostic accuracy (Jin cols induce distinct attribution behavior: Agent ab- et al., 2021) and MedEthicsQA for ethical reason- lation can emphasize structural bottlenecks, while ing (Wei et al., 2025) (Section E).
+- Finally, we propose model replace- taining the Specialist on the original backbone im- ment as a topology-preserving removal protocol proves MedQA accuracy by +0.016 but decreases and demonstrate its utility for targeted system in- the ethics score by −0.06.
+- bench, and MedQA datasets are run directly, with- Architect.
+- 15 E.1 Datasets: MedQA and MedEthicsQA Judge Model Indep.
+- MedQA assesses medical knowledge and practi- Table 4: Agreement (R2 / Spearman ρ) between intro- spective and agent-ablation coalition values on Work- cal clinical reasoning, while MedEthicsQA evalu- Bench and BrowseComp-Plus, averaged over 3 runs.
+- The R2 values are often negative, 14 https://github.com/jind11/MedQA indicating that the introspective estimates do not 15 https://github.com/JianhuiWei7/MedEthicsQA consistently explain agent-ablation values in abso- 16 https://github.com/KaiChenNJ/MDTeamGPT lute scale, even when rank agreement is moderate.
+- placement degrades gracefully: at k = 3, the team Figure 11 compares per-role LOO attributions retains a 76.5% accuracy which is still above the on MedQA against MedEthcisQA.
+- On MedQA, full coalition baseline, after a 78.8% GPT-5-mini attribution concentrates on specialists, consistent token savings.
+- In our frame- placement setting between MedQA (x-axis) and MedE- work, attributions are defined relative to a chosen thcisQA (y-axis) for accuracy attribution (left) and to- removal protocol, coalition distribution, and tar- ken attribution (right).
+
+=== ARCHITECTURE (first 10 of 75 sentences) ===
+- Agents that Matter: Optimizing Multi-Agent LLMs via Removal-Based Attribution Mingyu Lu, Yushan Huang, Chris Lin, Su-In Lee Paul G.
+- Allen School of Computer Science & Engineering, University of Washington {mingyulu, yushan13, clin25, suinlee}@cs.washington.edu Abstract arXiv:2605.27621v1 [cs.MA] 26 May 2026 As multi-agent systems (MAS) become increas- ingly complex, identifying the contributions of individual agents is critical for system opti- mization.
+- Using this framework, we show that Leave-One-Out (LOO) identifies bot- tleneck agents as effectively as combinatorial Figure 1: (a) Overview of removal-based attribution for methods, but at a fraction of the computational multi-agent systems and (b) removal protocols.
+- tuting underlying models of low-contribution agents, we improve task performance by up to Addressing this challenge is critical for debugging 17% while reducing cost by up to 35% across and improving multi-agent LLM systems (Liu et al., three benchmarks.
+- However, re-evaluation Large language models (LLMs) are increasingly is computationally expensive, and ablating struc- deployed as interactive agents (Wu et al., 2024), turally essential agents (e.g., orchestrators) often in- enabling collaborative multi-agent systems (MAS) duces system failures.
+- Despite progress, how pable and complex, system-level failures and im- these removal protocols and choices of the coalition provements become harder to trace back to specific distribution interact across collaboration topologies agents: An agent’s contribution depends on not has not been thoroughly investigated.
+- However, trates attribution on structurally indispensable roles, computing Shapley values becomes prohibitively e.g., orchestrator, and introspective removal with expensive as the number of agents grows.
+- This leaves a critical gap for a rigorous frame- tocol guides highly effective interventions: Sub- work for analyzing how attribution mechanisms stituting low-attribution agents with open-source and MAS configurations interact.
+- (MAS Game): A multi-agent sys- tem is defined by the tuple (A, Γ, ν), where A = 2 Related Works {a1 , .
+- b (S),x,ξ While this aligns with the notion of player removal The marginal contribution of agent ai for a given in classical cooperative game theory, ablating indis- subset S is: pensable roles such as routers or orchestrators can result in system failures.
+
+=== BASELINE (10 sentences) ===
+- The Shapley value ai under a predefined capability criterion, such as 3 (a) Independent (b) Decentralized (c) Centralized (d) Hybrid Agent / sub-agent a1 a2 a3 a1 a2 a3 O O Orchestrator Directed control / output Aggregation Majority vote s1 s2 s3 s1 s2 s3 Peer comm.
+- Guided by these scores, replacing the bot- racy: Specialist, Triage, and CoT Reviewer.
+- Medagents: Large language models as collaborators for zero-shot medical rea- soning.
+- Token counts are recorded using MetaGPT’s CostManager, which aggregates the exact prompt-token and completion-token fields Chain-of-Thought Reviewer.
+- The system is im- plemented in Python 3.13 using LangGraph for Ethics Reviewer, and CoT Reviewer all use a tem- multi-agent orchestration.
+- For em- Chain-of-Thought Knowledge Base, ChainKB.
+- If consensus is and BrowseComp-Plus not reached within this limit, the final decision is determined by majority vote.
+- For comparison, dashed kens by by 64.6% wile accuracy rises from 73.3% red points show the agent ablation(exact removal) LOO baseline; Token heuristic order removal by grand coali- to 78.9%.
+- On MedQA, full coalition baseline, after a 78.8% GPT-5-mini attribution concentrates on specialists, consistent token savings.
+- In application domains such as (T = Triage, L = Lead Physician, S = Safety Reviewer, medicine, our analysis is intended to support audit- C = CoT Reviewer, SP = Specialist Panel) ing and system design, not to replace expert review or clinical validation.
+
+=== ABLATION (first 12 of 43 sentences) ===
+- We also demonstrate that removal proto- cols induce distinct games: Agent ablation iso- only its underlying model capability but also its as- lates structural bottlenecks, whereas introspec- signed role and interactions with other agents (Zhu tive LLM judges fail to faithfully approximate et al., 2025).
+- However, re-evaluation Large language models (LLMs) are increasingly is computationally expensive, and ablating struc- deployed as interactive agents (Wu et al., 2024), turally essential agents (e.g., orchestrators) often in- enabling collaborative multi-agent systems (MAS) duces system failures.
+- While this approach avoids the To enable this investigation, we formalize agent cost of full re-execution, whether such introspec- attribution as a protocol-conditioned cooperative tive counterfactuals are faithful to true ablations game (Covert et al., 2021).
+- (2026) introduce DAG-Shapley for hi- Second, distinct removal approaches induce dif- erarchical MAS, assigning zero utility to sampled ferent attribution games: Agent ablation concen- coalitions that violate graph constraints.
+- Further- an LLM judge is not faithful to this ablation.
+- We formalize two Thus, S indexes which roles use their original im- established protocols, agent ablation and introspec- plementations, while roles outside S are instanti- tive removal, and introduce a new protocol: model ated by the chosen protocols.
+- coalition utility conditioned on protocol b as: Agent ablation.
+- Agent ablation uses a null pro- h  i νb (S) = Ex∼D, ξ∼Ξ G τm Γ .
+- b (S),x,ξ While this aligns with the notion of player removal The marginal contribution of agent ai for a given in classical cooperative game theory, ablating indis- subset S is: pensable roles such as routers or orchestrators can result in system failures.
+- (5) in-context removal to estimate the effect of ablat- S⊆A\{ai } ing agent ai .
+- Under our framework, this can explain, wi (S) defines the coalition distribution, be seen as an approximation for agent ablation.
+- 4 Ablation Introspective Replacement 4.4 Removal Protocols Method Coalitions Tokens Cost ($) Tokens Cost ($) Tokens Cost ($) In the agent-ablation and introspective-removal LOO Shapley / Owen n+1 2n − 1 262.3M 903.2M 53.49 11.7M 181.23 87.2M 3.53 26.99 278.3M 1.62B 53.48 259.96 settings, agents are removed from the system.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- For each benchmark, we sam- an agent: A weaker replacement estimates the con- ple 50 instances and evaluate each MAS configu- tribution of the original model’s additional capacity, ration over three independent runs.
+- Error bars show mean ± standard deviation over three runs on 50 instances.
+- −0.05 P5: Orch −0.10 −0.15 Independent Decentralized Centralized Hybrid Figure 10: Agent attribution under model replacement Figure 12: Average task success(y-axis) versus token and agent ablation across collaboration patterns for usage over 200 instances (x-axis) for bottom-k agent BrowseComp-Plus.
+- Filled is agent ablation; whereas replacement on MedEthicsQA (Left), and 100 instances non-filed is model replacement.
+
+=== COST (first 12 of 67 sentences) ===
+- Allen School of Computer Science & Engineering, University of Washington {mingyulu, yushan13, clin25, suinlee}@cs.washington.edu Abstract arXiv:2605.27621v1 [cs.MA] 26 May 2026 As multi-agent systems (MAS) become increas- ingly complex, identifying the contributions of individual agents is critical for system opti- mization.
+- tuting underlying models of low-contribution agents, we improve task performance by up to Addressing this challenge is critical for debugging 17% while reducing cost by up to 35% across and improving multi-agent LLM systems (Liu et al., three benchmarks.
+- For in- vides a principled approach for cost-effective stance, Cui et al.
+- While this approach avoids the To enable this investigation, we formalize agent cost of full re-execution, whether such introspec- attribution as a protocol-conditioned cooperative tive counterfactuals are faithful to true ablations game (Covert et al., 2021).
+- LOO effectively identifies key agents while reduc- (2025) estimate agent contributions in settings ing computational costs by 3.2× to 7.5× compared where agents do not communicate.
+- We more, existing works assume a specific communi- also introduce a new removal protocol, model re- cation graph and do not systematically benchmark placement, which computes agent attribution with attribution behavior under varying system topolo- respect to the backbone model.
+- alternatives improves performance by up to 17% while reducing token usage by up to 35%.
+- This view unifies existing approaches cost-aware intervention.
+- cost-effective agent attribution and intervention.
+- Myerson values (Myerson, 1977) function that maps the execution trace to a scalar encode graph-based constraints by assigning value score, such as task success, or token usage.
+- The weights wi (S) specify which introspective removal both define the attribution coalitions are used to estimate the contribution of protocol through the absence of agent ai , our frame- agent ai , and different choices correspond to differ- work broadens this view: A removal protocol needs ent attribution methods and computational costs.
+- Given an execution trace, Independent: Eind = {(ai , aagg ) : ai ∈ A\aagg }, it returns a scalar score, such as task success, token where agents operate in isolation and report to a usage, or failure rate.

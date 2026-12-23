@@ -1,0 +1,96 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Neural at ArchEHR-QA 2025: Agentic Prompt Optimization for
+Evidence-Grounded Clinical Question Answering
+Sai Prasanna Teja Reddy1 , Abrar Majeedi, Viswanatha Reddy Gajjala,
+Zhuoyan Xu, Siddhant Rai, Vaishnav Potlapalli
+1
+
+University of Chicago
+bogireddyteja@uchicago.edu
+
+arXiv:2506.10751v2 [cs.LG] 6 Nov 2025
+
+Abstract
+Automated question answering (QA) over electronic health records (EHRs) can bridge critical
+information gaps for clinicians and patients, yet
+it demands both precise evidence retrieval and
+faithful answer generation under limited supervision. In this work, we present Neural, the
+runner-up in the BioNLP 2025 ArchEHR-QA
+shared task on evidence-grounded clinical QA.
+Our proposed method decouples the task into
+(1) sentence-level evidence identification and
+(2) answer synthesis with explicit citations.
+For each stage, we automatically explore the
+prompt space with DSPy’s MIPROv2 optimizer, jointly tuning instructions and few-shot
+demonstrations on the development set. A
+self-consistency voting scheme further improves evidence recall without sacrificing precision. On the hidden test set, our method attains an overall score of 51.5, placing second
+stage while outperforming standard zero-shot
+and few-shot prompting by over 20 and 10
+points, respectively. These results indicate
+that data-driven prompt optimization is a
+cost-effective alternative to model fine-tuning
+for high-stakes clinical QA, advancing the reliability of AI assistants in healthcare.
+
+1
+
+Introduction
+
+Automatically generating answers to patients’ medical questions using information from their electronic health records (EHRs) poses significant challenges, but also offers substantial potential for improving clinical communication and patient engagement (Soni and Demner-Fushman, 2025b). The
+ArchEHR-QA 2025 shared task directly targets this
+problem by providing patient questions alongside
+excerpts from clinicians’ notes, and requiring systems to generate grounded responses that explicitly
+cite the supporting sentences.
+Recent advances in Large Language Models
+(LLMs) have shown promising results in the domain of answering clinical questions based on un-
+
+structured patient notes (Singhal et al., 2025). However, fine-tuning LLMs for answering clinical questions based on unstructured patient notes is constrained by the limited availability of supervised
+clinical data, which increases the risk of overfitting.
+Consequently, prompt-based methods offer a practical and cost effective solution. Despite the advantages, prompt engineering comes with its own set
+of challenges (Karayanni et al., 2024). Crafting effective prompts for complex tasks often requires expert effort and iterative refinement. This difficulty
+is amplified in the clinical domain, where identifying the correct evidence from lengthy medical
+notes is critical for accurate answers. Prior studies
+have explored manual prompt designs and chainof-thought cues for medical QA (Tai and Tannier,
+2025), yet these ad-hoc methods may not yield optimal performance. Automated prompt optimization
+techniques (Wang et al., 2023) offer a systematic
+alternative, but often treat each task holistically and
+may not incorporate domain expertise effectively.
+In this work, we introduce a two-stage LLM
+pipeline for clinical question answering that explicitly separates evidence identification and answer
+generation. In each stage, prompts are automatically optimized using the MIPROv2 optimizer from
+DSPy (Khattab et al., 2021, 2024). The f
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methodology | Experimental Setup | Dataset: We evaluated our system on the | Evaluation Metrics: Following the official | Results | Conclusion | Limitations | dataset for addressing patient’s information needs
+
+=== ARCHITECTURE (2 sentences) ===
+- This difficulty is amplified in the clinical domain, where identifying the correct evidence from lengthy medical notes is critical for accurate answers.
+- The final label is obtained by majority vote, R X (r) vi = ŷi , r=1 ŷi =  1 if vi ≥ τ = ⌈R/2⌉, 0 otherwise, This aggregation suppresses spurious single-run errors and retains sentences identified as essential by at least three of the five passes, thereby reducing variance and boosting the expected F1 of the evidence selection step.
+
+=== BASELINE (first 12 of 17 sentences) ===
+- For each stage, we automatically explore the prompt space with DSPy’s MIPROv2 optimizer, jointly tuning instructions and few-shot demonstrations on the development set.
+- A self-consistency voting scheme further improves evidence recall without sacrificing precision.
+- On the hidden test set, our method attains an overall score of 51.5, placing second stage while outperforming standard zero-shot and few-shot prompting by over 20 and 10 points, respectively.
+- To further improve reliability, we integrate a self- consistency (Wang et al., 2022) approach in the evidence retrieval stage: the model is run multiple times, and a majority vote over the outputs determines the final cited sentences, reducing variability and errors.
+- • We perform a rigorous evaluation on an expert-annotated clinical QA dataset, demonstrating that our prompt-optimized pipeline yields significant improvements in factual accuracy and answer relevance compared to established baselines, underscoring its effectiveness for reliable clinical-QA.
+- Self-Consistency: Large LLMs can produce variable outputs given the same prompt, especially under chain-of-thought reasoning.
+- By searching this space of instructions and few-shot exemplars, the optimizer converges on a prompt P ∗ that elicits labels with markedly higher precision and recall, thereby yielding a more reliable evidence set for Stage 2.
+- Self-Consistency Voting: To improve the reliability of Stage 1, we apply a self-consistency voting scheme: the classifier is executed R = 5 times on the same (q, {si }) input, each run differing only in (r) its stochastic seed.
+- The final label is obtained by majority vote, R X (r) vi = ŷi , r=1 ŷi =  1 if vi ≥ τ = ⌈R/2⌉, 0 otherwise, This aggregation suppresses spurious single-run errors and retains sentences identified as essential by at least three of the five passes, thereby reducing variance and boosting the expected F1 of the evidence selection step.
+- Baselines: To gauge the performance of our prompt optimization approach, we compare it against two baselines: • Zero-Shot Prompting: A single, succinct instruction per stage.
+- • Few-Shot Prompting: Adds two manually selected demonstrations to each stage’s prompt but preserves the terse directive style.
+- We observe a substantial margin of improvement over baseline prompting strategies: our method outperforms the zero-shot and few-shot variants by approximately 20 and 10 points, respectively, on the overall score.
+
+=== ABLATION (3 sentences) ===
+- We used the 20 development cases for prompt optimization and for all ablations.
+- We report a strict variant that counts only essential Table 1: Evaluation of participants on factuality and relevance metrics.
+- We observe a substantial margin of improvement over baseline prompting strategies: our method outperforms the zero-shot and few-shot variants by approximately 20 and 10 points, respectively, on the overall score.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- The official split provides 20 cases as a development set and 100 cases as a test set .
+
+=== COST (5 sentences) ===
+- These results indicate that data-driven prompt optimization is a cost-effective alternative to model fine-tuning for high-stakes clinical QA, advancing the reliability of AI assistants in healthcare.
+- Consequently, prompt-based methods offer a practical and cost effective solution.
+- Furthermore, the model has not been domain-adapted and relies on a generic tokenizer, potentially missing specialized medical vocabulary crucial for understanding nuanced queries.
+- The modular two-step process, while flexible, introduces latency and risk of compounding errors, especially as the size of the candidate space in MIPROv2 grows.
+- To accommodate the extensive clinical context and few-shot demonstrations during prompt optimization, we allocate a maximum context window of 10,000 tokens.

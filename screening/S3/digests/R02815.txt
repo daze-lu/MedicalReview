@@ -1,0 +1,148 @@
+=== FIRST PAGES (title, authors, abstract) ===
+1
+
+arXiv:2606.18068v1 [cs.AI] 16 Jun 2026
+
+Agentic AI-based Framework for Mitigating
+Premature Diagnostic Handoff and Silent
+Hallucination in Healthcare Applications
+Divyansh Srivastava1,2 , Shreya Ghosh2 , Anshul Verma1, 3 Rajkumar Buyya1
+1
+Quantum Cloud Computing and Distributed Systems (qCLOUDS) Lab,
+School of Computing and Information Systems,
+The University of Melbourne, Australia
+2
+Department of Computer Science and Engineering,
+School of Electrical and Computer Sciences (SECS),
+Indian Institute of Technology Bhubaneswar, India
+3
+Department of Computer Science
+Banaras Hindu University, Varanasi, India
+
+Abstract—Recent advances in Large Language Models (LLMs)
+and multi-agent systems have driven the rise of Agentic AI,
+showing promise for medical reasoning. However, open-ended
+conversational agents remain prone to two critical failure modes:
+premature diagnostic handoff and silent clinical hallucinations
+that may go undetected before reaching the patient. In this
+work, we propose a multi-agent framework that addresses both
+issues by replacing “LLM-as-a-judge” routing with deterministic
+orchestration constraints. The framework incorporates two safety
+mechanisms. First, a neuro-symbolic state-tracking gate enforces
+completeness of the OLDCARTS clinical protocol (Onset, Location, Duration, Character, Aggravating/Alleviating factors, Radiation, Timing, and Severity) by blocking diagnostic transitions
+until all required dimensions are collected. Second, an epistemic
+uncertainty quantification (UQ) gate computes semantic entropy
+(H) across K = 5 independent diagnostic samples to identify
+and intercept divergent outputs before delivery.
+We evaluate the system using simulated patient agents powered
+by the llama-3.1-70b-instruct model on 150 test cases. The full
+architecture achieves 49.3% diagnostic precision, representing
+an absolute improvement of 11.3 percentage points over an
+unconstrained baseline. Additionally, we observe a statistically
+significant negative correlation (r = −0.181, p < 0.05) between
+OLDCARTS completeness (σ) and semantic entropy (H), suggesting that structured information gathering is associated with
+reduced diagnostic uncertainty.
+Index Terms—Agentic AI, Clinical Decision Support, Large
+Language Models (LLMs), Multi-Agent Systems, Natural Language Processing, Patient Triage.
+
+I. I NTRODUCTION
+LINICAL triage and diagnosis are high-stakes processes
+where errors in history taking or diagnostic reasoning can
+lead to delayed treatment, patient harm, and loss of trust in
+AI-assisted systems [1]. With increasing demand on healthcare
+systems and persistent workforce shortages, there is growing interest in deploying AI-based clinical decision support
+tools [2]. Large Language Models (LLMs) have emerged as
+promising candidates due to their ability to encode medical knowledge, perform reasoning, and interact with patients
+through natural language.
+
+C
+
+Fig. 1. Illustration of two critical failure modes of unconstrained LLM clinical
+agents: premature diagnostic handoff and silent hallucination.
+
+Recent work demonstrates the potential of LLMs in clinical
+applications. Generalist models such as MedFound support
+diagnosis across multiple specialties [3], while adapted LLMs
+have shown strong performance in structured clinical summarization tasks [4]. Specialized systems such as RadGPT
+further highlight the capability of LLMs to generate patientspecific explanations [5]. These advances suggest a pathway
+toward conversational agents c
+
+=== SECTION HEADINGS ===
+Abstract—Recent advances in Large Language Models (LLMs) | frameworks, operate in a probabilistic manner. While they | framework for clinical triage and diagnosis. The framework is | evaluation setting, a more directive form of corrective feedback | framework generates K = 5 independent diagnostic samples, | evaluation. | framework. | evaluation reported here. This choice allows us to isolate the | results provide quantitative evidence of the premature-handoff | Ablation A (Gate=T, K = 1) underperforms the Baseline | Ablation A (Gate=T, K=1) | Ablation A (A) | RESULT. | results of Ablation A indicate that enforcing structured
+
+=== BENCHMARK (5 sentences) ===
+- We evaluate the proposed framework on simulated clinical cases derived from MedQA [8], using LLM-based patient agents realised using Agentic-AI software system.
+- Early evidence of this potential came from studies showing that GPT-4 could perform strongly on the United States Medical Licensing Examination (USMLE) without task-specific finetuning, highlighting its broad medical knowledge and reasoning capability [10].
+- TABLE I C OMPARISON OF R ELATED M ULTI -AGENT AND LLM-BASED C LINICAL F RAMEWORKS System Med-PaLM 2 [9] GPT-4 (USMLE) [10] Conv.
+- Evaluation Methodology We evaluate the proposed framework using a fully automated pipeline built on a clinical vignette dataset derived 8 from the held-out test split of the MedQA-USMLE-4-options benchmark [8].
+- For each selected vignette, the chief complaint is extracted from the original MedQA case using Llama-3.1-8B-Instant through a zero-shot JSONformatted prompt.
+
+=== ARCHITECTURE (first 12 of 33 sentences) ===
+- However, open-ended conversational agents remain prone to two critical failure modes: premature diagnostic handoff and silent clinical hallucinations that may go undetected before reaching the patient.
+- In this work, we propose a multi-agent framework that addresses both issues by replacing “LLM-as-a-judge” routing with deterministic orchestration constraints.
+- Index Terms—Agentic AI, Clinical Decision Support, Large Language Models (LLMs), Multi-Agent Systems, Natural Language Processing, Patient Triage.
+- Illustration of two critical failure modes of unconstrained LLM clinical agents: premature diagnostic handoff and silent hallucination.
+- However, reliability remains a critical challenge.
+- Existing multi-agent systems do not enforce this requirement through a deterministic mechanism.
+- In this work, we address these limitations through a neurosymbolic multi-agent framework where we replace purely prompt-based control with deterministic orchestration at the system level.
+- The main contributions of this paper are summarized as follows: • Neuro-symbolic multi-agent framework: We proposed a structured multi-agent architecture, based on Agentic AI paradigm, for clinical triage and diagnosis that separates history taking, diagnostic reasoning, and safety supervision into distinct role-specialized components.
+- System architecture of the proposed Neuro-Symbolic Multi-Agent Triage framework.
+- Multi-agent frameworks offer a structural mechanism for decomposing complex clinical workflows into role-specialized components.
+- The Microsoft’s AutoGen agentic AI framework [13] provides a general-purpose multi-agent conversation infrastructure that has been applied to medical question answering and summarization tasks.
+- However, exist- ing multi-agent healthcare systems typically rely on promptbased constraints for inter-agent routing, leaving the completeness of information gathering to the model’s instructionfollowing probability rather than verified by a formal symbolic gate.
+
+=== BASELINE (first 12 of 21 sentences) ===
+- The full architecture achieves 49.3% diagnostic precision, representing an absolute improvement of 11.3 percentage points over an unconstrained baseline.
+- Current mitigation strategies, including retrieval-augmented 2 generation, chain-of-thought prompting, and LLM-as-a-judge frameworks, operate in a probabilistic manner.
+- Results show that the proposed system improves diagnostic accuracy by 11.3 percentage points over an unconstrained baseline.
+- • We evaluate the proposed framework through an ablation study across multiple test settings and show that the our proposed architecture improves diagnostic accuracy (+11.3 percentage-point accuracy gain) over an unconstrained baseline.
+- To mitigate such failures, prior work has explored strategies such as retrievalaugmented generation (RAG), chain-of-thought prompting, and self-consistency decoding.
+- For each selected vignette, the chief complaint is extracted from the original MedQA case using Llama-3.1-8B-Instant through a zero-shot JSONformatted prompt.
+- At N = 150, the Baseline condition achieves a mean σ-score of only 2.400/8, corresponding to 30.0% completeness.
+- In contrast, the Full Architecture (Gate=T) attains a mean σ-score of 6.667/8 at N = 150, representing an absolute gain of 4.267 points over the Baseline.
+- Diagnostic Accuracy Analysis At N = 150, the Baseline achieves a diagnostic accuracy of 38.0%, whereas the Full Architecture reaches 49.3%, yielding an absolute improvement of 11.3 percentage points.
+- The largest gain is observed at N = 50, where the Full Architecture achieves 56.0% accuracy compared with 34.0% for the Baseline, corresponding to a 22.0 percentage-point improvement.
+- Ablation A (Gate=T, K = 1) underperforms the Baseline across all three evaluation settings: 30.0% versus 34.0% at N = 50, 32.0% versus 36.0% at N = 100, and 32.7% versus 38.0% at N = 150.
+- (Gate=T, K=5) Accuracy (solid) (b) N = 100 (c) N = 150 80% 70% 60% 56 Accuracy (%) 60% 34 30 20% 47 36 40% 32 30% 20% 20% 10% 10% 0% B A FA 49 50% 30% 0% 8 60% 50% 40% 40% 33 A 2 0 FA B A FA (e) Symptom Completeness Scaling with N 8 56.0% 50% 49.3% 47.0% 40% 34.0% 30.0% 38.0% 36.0% 32.0% 32.7% Baseline (Gate=F, K=1) Ablation A (Gate=T, K=1) Full Arch.
+
+=== ABLATION (first 12 of 13 sentences) ===
+- • We evaluate the proposed framework through an ablation study across multiple test settings and show that the our proposed architecture improves diagnostic accuracy (+11.3 percentage-point accuracy gain) over an unconstrained baseline.
+- Ablation Study Design We conduct an ablation study to isolate the effects of the two proposed components: the OLDCARTS verification gate (M1) and the semantic entropy-based uncertainty quantification module (M2).
+- Ablation Study Results Table II presents the mean σ-score and diagnostic accuracy for each ablation condition across N ∈ {50, 100, 150} test cases.
+- Ablation A (Gate=T, K = 1) underperforms the Baseline across all three evaluation settings: 30.0% versus 34.0% at N = 50, 32.0% versus 36.0% at N = 100, and 32.7% versus 38.0% at N = 150.
+- 5 and the correlation statistics in Table II address the central statistical hypothesis: that higher OLDCARTS 9 Ablation A (Gate=T, K=1) (a) N = 50 Full Arch.
+- (Gate=T, K=5) Accuracy (solid) (b) N = 100 (c) N = 150 80% 70% 60% 56 Accuracy (%) 60% 34 30 20% 47 36 40% 32 30% 20% 20% 10% 10% 0% B A FA 49 50% 30% 0% 8 60% 50% 40% 40% 33 A 2 0 FA B A FA (e) Symptom Completeness Scaling with N 8 56.0% 50% 49.3% 47.0% 40% 34.0% 30.0% 38.0% 36.0% 32.0% 32.7% Baseline (Gate=F, K=1) Ablation A (Gate=T, K=1) Full Arch.
+- Ablation study across N ∈ {50, 100, 150} test cases.
+- Panels (a)–(c): diagnostic accuracy (solid bars) and OLDCARTS σ-score (hatched bars) with 95% bootstrap CIs for Baseline (B), Ablation A (A), and Full Architecture (FA).
+- N 50 100 150 Condition Gate Mean σ-score K Accuracy (%) Baseline (B) F Ablation A (A) T Full Arch.
+- (FA) T Mean H [FA]: 0.9342 1 1.740 34.0 1 6.540 30.0 5 6.680 56.0 Pearson r (σ ⇔ H) [FA]: r = −0.0084, p = 0.954 95% CI: [−0.286, 0.271] — −4.0 +22.0 Baseline (B) F Ablation A (A) T Full Arch.
+- (FA) T Mean H [FA]: 0.9273 1 2.390 36.0 1 6.230 32.0 5 6.440 47.0 Pearson r (σ ⇔ H) [FA]: r = −0.2703, p = 0.0065 95% CI: [−0.443, −0.078] — −4.0 +11.0 Baseline (B) F Ablation A (A) T Full Arch.
+- Taken together, these results support three main observations: 1) M1 alone does not improve diagnostic accuracy: The results of Ablation A indicate that enforcing structured symptom completeness, by itself, does not lead to improved diagnostic performance.
+
+=== SAMPLE_SIZE (first 12 of 17 sentences) ===
+- All three conditions are evaluated on N ∈ {50, 100, 150} test cases, with N = 150 used as the primary reporting setting.
+- At N = 150, the Baseline condition achieves a mean σ-score of only 2.400/8, corresponding to 30.0% completeness.
+- In contrast, the Full Architecture (Gate=T) attains a mean σ-score of 6.667/8 at N = 150, representing an absolute gain of 4.267 points over the Baseline.
+- Diagnostic Accuracy Analysis At N = 150, the Baseline achieves a diagnostic accuracy of 38.0%, whereas the Full Architecture reaches 49.3%, yielding an absolute improvement of 11.3 percentage points.
+- The largest gain is observed at N = 50, where the Full Architecture achieves 56.0% accuracy compared with 34.0% for the Baseline, corresponding to a 22.0 percentage-point improvement.
+- Ablation A (Gate=T, K = 1) underperforms the Baseline across all three evaluation settings: 30.0% versus 34.0% at N = 50, 32.0% versus 36.0% at N = 100, and 32.7% versus 38.0% at N = 150.
+- 5 and the correlation statistics in Table II address the central statistical hypothesis: that higher OLDCARTS 9 Ablation A (Gate=T, K=1) (a) N = 50 Full Arch.
+- (Gate=T, K=5) Accuracy (solid) (b) N = 100 (c) N = 150 80% 70% 60% 56 Accuracy (%) 60% 34 30 20% 47 36 40% 32 30% 20% 20% 10% 10% 0% B A FA 49 50% 30% 0% 8 60% 50% 40% 40% 33 A 2 0 FA B A FA (e) Symptom Completeness Scaling with N 8 56.0% 50% 49.3% 47.0% 40% 34.0% 30.0% 38.0% 36.0% 32.0% 32.7% Baseline (Gate=F, K=1) Ablation A (Gate=T, K=1) Full Arch.
+- At N = 150, the Pearson correlation between OLDCARTS completeness and semantic entropy is r = −0.181 (p = 0.027, 95% CI [−0.331, −0.021]), which is statistically significant at α = 0.05.
+- At N = 50, the correlation is not statistically significant (r = −0.0084, p = 0.954), likely reflecting limited statistical power at the smaller sample size.
+- A post-hoc power analysis based on the effect observed at N = 150 suggests that approximately N = 120 cases are required to achieve 80% power at α = 0.05 (two-tailed), which is consistent with the emergence of statistical significance at N = 100 and N = 150.
+- The accuracy of the Full Architecture is not monotonic with increasing N : it reaches 56.0% at N = 50 and then remains close to 49% for N ≥ 100.
+
+=== COST (first 12 of 13 sentences) ===
+- Second, an epistemic uncertainty quantification (UQ) gate computes semantic entropy (H) across K = 5 independent diagnostic samples to identify and intercept divergent outputs before delivery.
+- Second, a Semantic Entropy-based Uncertainty Quantification (UQ) gate (M2), that computes normalized entropy across different independent diagnostic samples to identify divergent outputs before they are presented to the user.
+- Token-probability-based measures suffer from the “linguistic paraphrase problem”: semantically equivalent outputs (e.g., “STEMI” vs.
+- After clustering, we compute the normalized Shannon entropy over the cluster distribution: H=− 1 |C| X log2 |C| j=1 pj log2 pj , H ∈ [0, 1], (3) where pj = |cj |/n, |C| is the number of semantic clusters, and n is the total number of diagnosis labels aggregated across all K samples.
+- Their outputs are then passed to an NLI clustering and entropy calculation module, which groups semantically equivalent diagnosis labels and computes the semantic entropy score H.
+- Phase 2 computes semantic entropy over multiple independently generated diagnostic samples to estimate uncertainty.
+- From this state vector, the framework computes the completeness score σ defined in Eq.
+- In the deployed system, these samples are generated concurrently to reduce end-to-end latency, whereas in the evaluation pipeline they are executed sequentially due to external rate constraints.
+- After clustering, the normalized Shannon entropy over the cluster distribution is computed as described in Eq.
+- To reduce ambiguity in automated scoring, the judge is instructed to return only the token 1 or 0, although occasional verbose outputs containing a digit remain a minor limitation of this evaluation setup.
+- All experiments are conducted using llama-3.1-70b-instruct served via NVIDIA NIM, which replaces the Groq-based production endpoint to avoid token-per-minute constraints during large-scale evaluation.
+- Statistical analysis is performed post hoc using Pearson correlation, Fisher z-transformation, and 95% bootstrap confidence intervals computed from B = 2000 resamples with random seed 42.

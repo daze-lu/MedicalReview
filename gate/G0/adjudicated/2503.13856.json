@@ -1,0 +1,510 @@
+{
+ "study_key": "2503.13856",
+ "title": "MDTeamGPT: A Self-Evolving LLM-based Multi-Agent Framework for Multi-Disciplinary Team Medical Consultation",
+ "adjudicator": "ADJ-1",
+ "eligibility": {
+  "llm_mas": true,
+  "text_medical_exam_mcq": true,
+  "original_experiment": true,
+  "evidence": "Sec 3 and Alg. 1-2 (triage agent, specialist agents, lead physician, safety reviewer; multi-round consultation to consensus); Sec 4.1 (MedQA and PubMedQA test sets); Table 1 header (gpt-4-turbo)"
+ },
+ "arms": [
+  {
+   "name": "MDTeamGPT (proposed)",
+   "arm_class": "mas_proposed",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": "dynamic",
+   "n_expert_agents": "dynamic",
+   "n_rounds": "until consensus (max 10); majority vote with random tie-break if no consensus",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": null,
+    "min": 5,
+    "max": 82,
+    "formula": "1 Primary Care Doctor triage + R x (k specialist calls + 1 Lead Physician summary) + 1 Safety and Ethics Reviewer; k = specialists selected per case (2-7 observed, App. B.2), R = rounds (1-10; Alg. 1 as written always runs rounds 1-2, giving min 8 for k=2). Knowledge-base retrieval uses embeddings (not counted). The Chain-of-Thought Reviewer runs only while building the knowledge bases on the training split.",
+    "evidence": "Sec 3.1-3.3; Alg. 1-2; Sec 4.1; App. A; App. B.2"
+   },
+   "flags": {
+    "m_debate": true,
+    "m_hier": true,
+    "m_parallel": true,
+    "m_topology": "star",
+    "m_context": "summary",
+    "m_rag": true,
+    "m_rag_source": "self-built experience knowledge bases (CorrectKB, ChainKB) from 600 training-split consultations per dataset; OpenAI text-embedding-3-small; cosine top-K=5; consulted from round 2 on conflict or reflectively after round-1 consensus",
+    "m_tool": false,
+    "m_memory": true,
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "consensus",
+    "m_confidence": false,
+    "m_verify": true,
+    "m_selfrefine": false,
+    "m_abstain": false,
+    "m_early_stop": true,
+    "ctl_adaptive": true
+   },
+   "other_mechanisms": [
+    "expert_recruitment",
+    "summarizer",
+    "reflection",
+    "residual_discussion_context",
+    "safety_ethics_reviewer",
+    "majority_vote_fallback"
+   ]
+  },
+  {
+   "name": "MedAgents (Tang et al., 2023; Table 1 comparator; provenance unclear, see notes)",
+   "arm_class": "mas_comparator_run",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": "NR",
+   "n_expert_agents": "NR",
+   "n_rounds": "NR",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "not described in this paper",
+    "evidence": "Sec 2.1; Table 1"
+   },
+   "flags": {
+    "m_debate": "unclear",
+    "m_hier": "unclear",
+    "m_parallel": "unclear",
+    "m_topology": "NR",
+    "m_context": "NR",
+    "m_rag": "unclear",
+    "m_rag_source": "unclear",
+    "m_tool": "unclear",
+    "m_memory": false,
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "consensus",
+    "m_confidence": "unclear",
+    "m_verify": "unclear",
+    "m_selfrefine": "unclear",
+    "m_abstain": "unclear",
+    "m_early_stop": "unclear",
+    "ctl_adaptive": "unclear"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "LLM Discussion (Lu et al., 2024; Table 1 comparator)",
+   "arm_class": "mas_comparator_run",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": "NR",
+   "n_expert_agents": "NR",
+   "n_rounds": "NR (initiation, discussion and convergence phases)",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "not described in this paper",
+    "evidence": "Sec 2.3; Table 1"
+   },
+   "flags": {
+    "m_debate": true,
+    "m_hier": "unclear",
+    "m_parallel": "unclear",
+    "m_topology": "NR",
+    "m_context": "NR",
+    "m_rag": "unclear",
+    "m_rag_source": "unclear",
+    "m_tool": "unclear",
+    "m_memory": "unclear",
+    "m_role": "unclear",
+    "m_role_type": "unclear",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "NR",
+    "m_confidence": "unclear",
+    "m_verify": "unclear",
+    "m_selfrefine": "unclear",
+    "m_abstain": "unclear",
+    "m_early_stop": "unclear",
+    "ctl_adaptive": "unclear"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Single-Agent, zero-shot (gpt-4-turbo; per-backbone single agent also in Fig. 5)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Sec 4.2; Table 1 (caption: gpt-4-turbo); Fig. 5"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Single-Agent w/ CoT ('Let's think step by step')",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Sec 4.2; Table 1 (caption: gpt-4-turbo)"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Single-Agent w/ ReAct-style prompt (Thought / Action (Selection) / Observation (Reflection); no tools)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single ReAct-style prompt as described; multi-turn use not stated",
+    "evidence": "Sec 4.2; Table 1 (caption: gpt-4-turbo)"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Medprompt (Nori et al., 2023); Sec 4.2: 'evaluated solely on four-option scenarios'",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "structure not described in this paper",
+    "evidence": "Sec 4.2; Table 1 (caption: gpt-4-turbo)"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Multi-expert Prompting (Long et al., 2024) [structure not described; borderline]",
+   "arm_class": "control",
+   "control_type": "single_llm_role_play",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "structure not described in this paper",
+    "evidence": "Sec 4.2; Table 1 (caption: gpt-4-turbo)"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": true,
+    "m_role_type": "unclear",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  }
+ ],
+ "backbones": [
+  {
+   "model": "gpt-4-turbo (all agents in main results and ablations; Table 1 baselines)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "gpt-3.5-turbo (Figs. 4-5)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "gpt-4o (Figs. 4-5)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "LLaMA3-8B (Figs. 4-5)",
+   "closed": false,
+   "active_params_b": 8,
+   "total_params_b": 8,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "both"
+  },
+  {
+   "model": "LLaMA3-70B (Figs. 4-5)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "both"
+  },
+  {
+   "model": "glm-4-plus (Figs. 4-5)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "deepseek-v3 (Figs. 4-5)",
+   "closed": false,
+   "active_params_b": 37,
+   "total_params_b": 671,
+   "moe": true,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "public",
+   "used_in": "both"
+  }
+ ],
+ "benchmarks": [
+  {
+   "benchmark": "MedQA",
+   "variant": "USMLE-style, English; 'four or five possible answers' (App. A/B examples show 5 options; Sec 4.2 contrasts Medprompt's 'four-option scenarios')",
+   "split": "test (knowledge bases built from the training split)",
+   "sampling": "full",
+   "n_items": "NR",
+   "text_mcq": true,
+   "evidence": "Sec 4.1 ('final results are based on the test sets'; no subsampling described; n not reported); Sec 4.2; App. A-B"
+  },
+  {
+   "benchmark": "PubMedQA",
+   "variant": "research-abstract questions, yes/no/maybe",
+   "split": "test (knowledge bases built from the training split)",
+   "sampling": "full",
+   "n_items": "NR",
+   "text_mcq": true,
+   "evidence": "Sec 4.1 (as above)"
+  }
+ ],
+ "ablation": {
+  "present": true,
+  "factors": [
+   "mechanism:residual_discussion",
+   "mechanism:lead_physician_summary",
+   "mechanism:CorrectKB",
+   "mechanism:ChainKB",
+   "backbone_scale",
+   "other:accumulated_experience_size",
+   "other:knowledge_base_source_dataset"
+  ],
+  "ofat": "yes"
+ },
+ "difficulty": {
+  "stratified": false,
+  "evidence_level": "n/a",
+  "per_item_available": false
+ },
+ "uncertainty": {
+  "repeated_runs": "NR",
+  "sd_ci_or_test": false
+ },
+ "g1": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": false,
+  "evidence": {
+   "P1": "Sec 4.1 (all final results on each dataset's test set) and Sec 4.2/Table 1 (Single-Agent, +CoT, +ReAct run by the authors with gpt-4-turbo, the backbone of all MDTeamGPT agents); Fig. 5 (per-backbone single-agent baselines)",
+   "P2": "Sec 3.1-3.3, Alg. 1-2, App. B.2: explicit formula with bounded k and R (MAS arm)",
+   "P3": "Sec 4.3 Table 2 (four components toggled)",
+   "P4": "No difficulty-stratified or per-item results",
+   "P5": "No repeated runs, SD, CI or tests"
+  }
+ },
+ "resolved_disagreements": [
+  {
+   "indicator": "prop_interaction",
+   "RA": "critique|discussion|hierarchical|sequential",
+   "RB": "critique|discussion|hierarchical",
+   "final": "critique|discussion|hierarchical|sequential",
+   "basis": "RA",
+   "evidence": "Fig. 2 and Sec 3.1-3.3: staged pipeline triage (Primary Care Doctor) -> multi-round consultation with Lead Physician summaries -> Safety and Ethics Reviewer output; same staged-pipeline convention both coders used for MedAgents."
+  },
+  {
+   "indicator": "ablation_factors",
+   "RA": "mechanism",
+   "RB": "mechanism|scale",
+   "final": "mechanism|scale",
+   "basis": "RB",
+   "evidence": "Table 2 (residual discussion, lead physician, CorrectKB, ChainKB toggled); Sec 4.4-4.5 and Figs. 4-5: the framework is deliberately run on seven backbones incl. LLaMA3-8B and LLaMA3-70B, each against its own single-agent baseline (backbone_scale); also other: accumulated-experience size (Fig. 4) and knowledge-base source dataset (Table 3)."
+  },
+  {
+   "indicator": "prop_adaptive_routing_or_difficulty_based",
+   "RA": "true",
+   "RB": "false",
+   "final": "true",
+   "basis": "RA",
+   "evidence": "Sec 3.1 and App. A.1: the Primary Care Doctor routes each case to a case-specific specialist subset of variable size (2-7 observed, App. B.2), i.e. routing by case type to different team configurations (rules §2 ctl_adaptive); not difficulty-based."
+  },
+  {
+   "indicator": "any_adaptive_routing_or_difficulty_based",
+   "RA": "true",
+   "RB": "unclear",
+   "final": "true",
+   "basis": "RA",
+   "evidence": "Follows from the proposed arm (Sec 3.1; App. B.2)."
+  }
+ ],
+ "notes": "Correction of an agreed value: both coders coded same-items 'unclear' and hence G1 P1 false; adjudicated P1 true because Sec 4.1 states that the final results are on each dataset's test set and the Single-Agent, CoT and ReAct baselines were run by the authors with gpt-4-turbo ('Single-Agent denotes the baseline performance using only gpt-4-turbo'; ReAct 'simplified and modified in our experiments'). Test-set sizes are not reported and no subsampling is described (sampling coded 'full', implied). Comparator provenance: the Table 1 caption says all results used gpt-4-turbo, but Sec 4.2 states that Medprompt 'is evaluated solely on four-option scenarios', so at least one comparator row reflects its original publication; MedAgents and LLM Discussion are coded mas_comparator_run on the caption, and ARB should verify whether they were re-run (if cited, reclassify as mas_comparator_cited). Comparator MAS are described only in Related Work (2.1, 2.3). Agents at inference: triage + k specialists + Lead Physician + Safety and Ethics Reviewer; the Chain-of-Thought Reviewer stores training-split consultations only (Sec 4.1). Round-structure inconsistency: Alg. 1 always runs rounds 1-2, while the text and Alg. 2 allow stopping after round-1 consensus. Specialist pool: eight roles listed but App. B.2 says 'seven'; the triage prompt makes Radiologist, Pathologist and Pharmacist mandatory yet App. B shows cases without them. m_rag and m_memory both true: the experience knowledge bases are retrieved at inference and persist across questions. ctl_adaptive true for case-type routing with variable team size (unlike fixed-count recruitment in MedAgents). Temperature 0.7 (App. B.3). The human evaluation (10 items) is outside the MCQ accuracy design. No token, cost or call counts reported. Code on the project page."
+}

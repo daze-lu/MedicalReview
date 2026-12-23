@@ -1,0 +1,199 @@
+{
+ "study_key": "2505.16648",
+ "title": "Collaboration among Multiple Large Language Models for Medical Question Answering",
+ "adjudicator": "ADJ-1",
+ "eligibility": {
+  "llm_mas": true,
+  "text_medical_exam_mcq": true,
+  "original_experiment": true,
+  "evidence": "Sec III.B and Alg. 1-2 (three heterogeneous LLMs exchange majority answers and summarized reasoning on disagreed questions and re-decide); Sec III.A and Table I (USMLE sample-exam MCQs, text-only)"
+ },
+ "arms": [
+  {
+   "name": "Iterative Collaboration Framework, ICF (proposed): Med42-70B, ClinicalCamel-70B, Mixtral 8x7B + external Mixtral summarizer",
+   "arm_class": "mas_proposed",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": 4,
+   "n_expert_agents": 3,
+   "n_rounds": "1 initial ZS-CoT-SC round + collaboration loops on disagreed questions until the dataset-level consensus rate reaches 80% (2 loops executed)",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": null,
+    "min": 63,
+    "max": 129,
+    "formula": "Initial round: 3 members x 10 samples x 2 sequential prompts (T_reasoning, T_answer) + 3 summarizer calls = 63. Each collaboration loop for a still-disagreed question: 3 members x 10 samples x 1 prompt (T_reasoning_review) + 3 summarizer calls = 33. Total 63 + 33L, L = loops the question re-enters (0-2 in the reported run; the stopping rule is dataset-level, not per question).",
+    "evidence": "Alg. 1-2; Sec III.B.1-2; Figs. 2-3; Sec IV.A"
+   },
+   "flags": {
+    "m_debate": true,
+    "m_hier": false,
+    "m_parallel": true,
+    "m_topology": "full",
+    "m_context": "summary",
+    "m_rag": false,
+    "m_rag_source": "none",
+    "m_tool": false,
+    "m_memory": false,
+    "m_role": false,
+    "m_role_type": "none",
+    "m_hetero": true,
+    "m_finetuned": false,
+    "m_agg": "other",
+    "m_confidence": false,
+    "m_verify": false,
+    "m_selfrefine": false,
+    "m_abstain": false,
+    "m_early_stop": true,
+    "ctl_adaptive": false
+   },
+   "other_mechanisms": [
+    "summarizer",
+    "within_member_self_consistency",
+    "disagreement_gated_loop",
+    "dataset_level_consensus_threshold"
+   ]
+  },
+  {
+   "name": "ZS-CoT-SC single LLM for each member (Med42, ClinCamel, Mixtral) = ICF stage-1 output before collaboration",
+   "arm_class": "control",
+   "control_type": "self_consistency",
+   "k_or_samples": "10",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 20,
+    "min": 20,
+    "max": 20,
+    "formula": "10 samples x 2 sequential prompts (reasoning, answer) + majority vote",
+    "evidence": "Alg. 1; Sec III.B.1; Table III layout"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "vote",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  }
+ ],
+ "backbones": [
+  {
+   "model": "med42-70B-v1 (Llama-2-70B-based medical fine-tune; int8)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "both"
+  },
+  {
+   "model": "ClinicalCamel-70B (Llama-2-70B base, QLoRA clinical fine-tune; int8)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "both"
+  },
+  {
+   "model": "Mixtral 8x7B (team member and separate summarizer instance; int8; total 46.7B stated in paper)",
+   "closed": false,
+   "active_params_b": 12.9,
+   "total_params_b": 46.7,
+   "moe": true,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "public",
+   "used_in": "both"
+  }
+ ],
+ "benchmarks": [
+  {
+   "benchmark": "USMLE sample exam (Steps 1-3)",
+   "variant": "official USMLE sample exam MCQs, English; text-only after removing items with tables, charts, text-based patient records or pictures (following Lucas et al.); Step 1/2/3 subsets of 87/100/118",
+   "split": "n/a (no split; whole filtered sample set)",
+   "sampling": "full",
+   "n_items": 305,
+   "text_mcq": true,
+   "evidence": "Sec III.A; Table I"
+  }
+ ],
+ "ablation": {
+  "present": false,
+  "factors": [],
+  "ofat": "n/a"
+ },
+ "difficulty": {
+  "stratified": false,
+  "evidence_level": "n/a",
+  "per_item_available": false
+ },
+ "uncertainty": {
+  "repeated_runs": "NR",
+  "sd_ci_or_test": false
+ },
+ "g1": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false,
+  "evidence": {
+   "P1": "Table III layout: each member's own ZS-CoT-SC answer (same checkpoint, same 305 items, same run) vs its post-collaboration answer",
+   "P2": "Alg. 1-2 and Sec III.B: explicit formula 63 + 33L (MAS arm)",
+   "P3": "No component or agent-count ablation",
+   "P4": "Results split by USMLE Step (exam stage, not difficulty); no per-item release",
+   "P5": "Single run; no SD/CI/test for accuracy (the Spearman test in Sec V.A concerns confidence across three models)"
+  }
+ },
+ "resolved_disagreements": [
+  {
+   "indicator": "prop_interaction",
+   "RA": "critique",
+   "RB": "critique|discussion",
+   "final": "critique|discussion",
+   "basis": "RB",
+   "evidence": "Sec III.B.2 and Alg. 2: members review an integrated transcript of all members' answers and summarized reasoning ('critically reviewing their reasoning', Fig. 2) and re-decide, repeated over collaboration loops: iterative exchange (discussion) plus critique; no direct back-and-forth dialogue (Sec V.B)."
+  },
+  {
+   "indicator": "repeated_runs",
+   "RA": "false",
+   "RB": "true",
+   "final": "false",
+   "basis": "RA",
+   "evidence": "RB's value was 'NR (single run; SC with n=10 samples ...)': the indicator parsed the SC sample count. No repeated runs are reported (Sec III-IV)."
+  },
+  {
+   "indicator": "G1_P5_runs_or_interval",
+   "RA": "false",
+   "RB": "true",
+   "final": "false",
+   "basis": "RA",
+   "evidence": "Follows from repeated_runs = NR and no SD/CI/test for accuracy; the Spearman test (Sec V.A) is a secondary association analysis across three models."
+  }
+ ],
+ "notes": "No team-level answer: each member's post-collaboration answer is scored separately (Table III), so m_agg is 'other'. The only baseline is each member's stage-1 ZS-CoT-SC output from the same run (k=10; 20 calls per question because the reasoning and answer prompts are sequential); no external single-agent, other-MAS or non-interacting cross-member vote control. Loop termination uses the dataset-level consensus rate (80% threshold) and only disagreed questions are re-circulated, so per-question loops are coupled across items (m_early_stop true). 'Confidence' (insist vs concede) and 'consistency' are post-hoc analysis metrics, not pipeline inputs (m_confidence false). Members share a generic 'expert medical professional' prompt; the only functional role is the external summarizer (separate Mixtral instance), hence m_role false; m_hier false because the summarizer condenses each member's own samples rather than aggregating across agents. Med42 and ClinicalCamel are third-party medical fine-tunes, not trained in this study (m_finetuned false). Mixtral active parameters from public knowledge; total stated in Sec III.C. Prompt formats were tailored per model on 30 randomly selected sample questions whose overlap with the 305 evaluation items is not stated. Temperature 1; int8 quantization on local A40 GPUs. Results are split by USMLE Step (exam stage, not difficulty). No token, cost or call counts; no code link."
+}

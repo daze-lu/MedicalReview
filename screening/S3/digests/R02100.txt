@@ -1,0 +1,156 @@
+=== FIRST PAGES (title, authors, abstract) ===
+S ELECTLLM: Query-Aware Efficient Selection Algorithm
+for Large Language Models
+
+Abstract
+
+arXiv:2408.08545v4 [cs.CL] 12 Jun 2025
+
+Large language models (LLMs) have been
+widely adopted due to their remarkable performance across various applications, driving
+the accelerated development of a large number
+of diverse models. However, these individual
+LLMs show limitations in generalization and
+performance on complex tasks due to inherent
+training biases, model size constraints, and the
+quality or diversity of pre-training datasets. A
+promising direction is to efficiently harness the
+diverse capabilities of LLMs to overcome these
+individual limitations. To address these limitations, we introduce a novel LLM selection algorithm called S ELECT LLM, which efficiently
+directs input queries to the most suitable subset
+of LLMs from a large pool, ensuring that the
+selected models collectively provide accurate
+responses. S ELECT LLM employs a multi-label
+classifier and policy based on the classifier’s
+predictions and confidence scores in selecting
+an optimal, query-aware, and lightweight subset of LLMs. Our findings indicate that the proposed model outperforms existing ensemblebased baselines and achieves competitive performance with similarly sized top-performing
+LLMs while maintaining efficiency. Specifically, it achieves a huge reduction in inference
+latency on two challenging reasoning benchmarks: 13% on GSM8K and 70% on MMLU, compared to the top-performing baseline. Also,
+we establish a theoretical upper bound by an
+Oracle with LLMs and perform an in-depth linguistic analysis to understand the performance
+gap between the Oracle and S ELECT LLM.
+ github.com/kaushal0494/SelectLLM
+
+1
+
+Introduction
+
+In recent years, large language models (LLMs)
+have demonstrated remarkable capabilities in solving a wide range of core NLP tasks (Bommasani
+et al., 2021; Chang et al., 2023). Despite these
+* Equal contribution
+
+Avg. Majority-Vote Accuracy
+
+Kaushal Kumar Maurya*
+KV Aditya Srivatsa*
+Ekaterina Kochmar
+Mohamed Bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE
+{kaushal.maurya, vaibhav.kuchibhotla, ekaterina.kochmar}@mbzuai.ac.ae
+
+0.76
+0.74
+0.72
+0.70
+0.68
+0.66
+0.64
+0.62
+0.60
+
+GSM8K
+MMLU
+Highest Accuracy
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Number of LLMs Accessed from Model Pool
+
+6
+
+7
+
+Figure 1: Accuracy (using majority voting) versus the
+number of LLMs plot for the GSM8K and MMLU test sets.
+Models are added in descending order of their performance on their corresponding training sets.
+
+advances, existing LLMs still struggle with complex tasks such as factually-grounded reasoning
+and planning (Wei et al., 2022; Kojima et al., 2022;
+Minaee et al., 2024). Moreover, the wide range of
+LLMs available seem to exhibit diverse capabilities (Jiang et al., 2023), resulting in no single (especially open-source) LLM being effective across all
+benchmarks and datasets. Aligning with recent research trends (DeepSeek-AI et al., 2025; Mirzadeh
+et al., 2024), we focus on natural language understanding tasks grounded in reasoning, specifically
+those with discrete output values, and do not consider general natural language generation tasks.
+Although newer and more powerful models
+are constantly introduced, an alternative and costeffective approach involves harnessing the diverse
+capabilities of existing models to improve the overall response quality using ensembling (Wang et al.,
+2022, 2023; Li et al., 2024) and collaborative frameworks (Wu et al., 2023; Li et al., 2023). However,
+th
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | result in the best scores overall. Thus, selectively | approach would implicitly save computational | approach first employs a multi-label classifier to | Related Work | Data Collection | Methodology | Data Preparation for the S ELECT LLM | dataset for the multi-label classification module of | Experimental Setup | Evaluation Metrics | Results and Discussion | dataset. In Figure 3, we present the feature value | data. For the subject-level experiment, we created | Conclusions and Future Directions | Setup | Limitations | limitations in the extraction algorithm, which fails | Framework for Contrastive Learning of Abstractive | results in over 95% viable answers (except | limitations section. | Data Statistics and Selected LLMs | dataset once took approximately 1-2 hours. | datasets. | Ablation Studies
+
+=== BENCHMARK (first 12 of 41 sentences) ===
+- Specifically, it achieves a huge reduction in inference latency on two challenging reasoning benchmarks: 13% on GSM8K and 70% on MMLU, compared to the top-performing baseline.
+- 1 reports the accuracy of a LLM model pool (spanning up to 7 diverse LLMs) on two challenging reasoning benchmarks – GSM8K (Cobbe et al., 2021) and MMLU (Hendrycks et al., 2021).
+- We report an improvement of 1.90 points on GSM8K and 4.89 points in terms of accuracy on MMLU compared to the existing strong ensemble-based baselines and competitive performance with a model, which consists of similarly sized top-performing LLM subsets.
+- Additionally, we observe significantly lower inference latencies, with reductions of 13% for GSM8K and 70% for MMLU, compared to the top-performing baseline.
+- The second benchmark, MMLU, proposed by Hendrycks et al.
+- In the rest of this paper, we consider only those LLMs for which the viable extracted answers are above 90% (see more details in Appendix Section A) to ensure response reliability, resulting in 6 acceptable LLMs for the GSM8K dataset and 7 for the MMLU dataset.
+- We denote this dataset as SLDATA which is separately prepared for both GSM8K and MMLU.
+- The models were fine-tuned using SLDATA with a multi-label classification objective, incorporating label imbalance techniques (Zhang et al., 2020) for both the GSM8K and MMLU datasets.
+- Among the tested models, the RoBERTabased MLC outperformed the others, achieving weighted F1 scores of 0.71 and 0.68 for the GSM8K and MMLU test datasets, respectively.
+- 6 Results and Discussion Table 2 presents the performance results for the Oracle, baselines, and the proposed S ELECT LLM models across both GSM8K and MMLU datasets.
+- However, this effect is minimal for the MMLU dataset, where the label distribution across LLMs is more balanced.
+- Specifically, it reduces latency by 13% for the GSM8K dataset and by 70% for the MMLU dataset compared to all baselines (except Random).
+
+=== ARCHITECTURE (8 sentences) ===
+- Although newer and more powerful models are constantly introduced, an alternative and costeffective approach involves harnessing the diverse capabilities of existing models to improve the overall response quality using ensembling (Wang et al., 2022, 2023; Li et al., 2024) and collaborative frameworks (Wu et al., 2023; Li et al., 2023).
+- (3) Using multiple LLMs in a multi-agent collaboration setting (Tran et al., 2025), where specialized LLMs work together to solve complex problems.
+- how collaboration functions when non-specialized models are involved.
+- The Proposed S ELECT LLM Algorithm Building on the discussion in Section 1, prior research (Ding et al., 2024) indicates that easy queries are correctly solved by smaller or generalpurpose LLMs, whereas complex queries necessitate the use of specialized or larger LLMs.
+- Towards this objective, we introduce the queryaware S ELECT LLM algorithm, designed to select a tailored subset of LLMs, taking into account the nature of the query and enabling them to collaboratively provide correct responses efficiently.
+- 6 Results and Discussion Table 2 presents the performance results for the Oracle, baselines, and the proposed S ELECT LLM models across both GSM8K and MMLU datasets.
+- Multi-Agent Collaboration Mechanisms: A Survey of LLMs.
+- Autogen: Enabling next-gen LLM applications via multiagent conversation framework.
+
+=== BASELINE (first 12 of 44 sentences) ===
+- Our findings indicate that the proposed model outperforms existing ensemblebased baselines and achieves competitive performance with similarly sized top-performing LLMs while maintaining efficiency.
+- Specifically, it achieves a huge reduction in inference latency on two challenging reasoning benchmarks: 13% on GSM8K and 70% on MMLU, compared to the top-performing baseline.
+- We report an improvement of 1.90 points on GSM8K and 4.89 points in terms of accuracy on MMLU compared to the existing strong ensemble-based baselines and competitive performance with a model, which consists of similarly sized top-performing LLM subsets.
+- Additionally, we observe significantly lower inference latencies, with reductions of 13% for GSM8K and 70% for MMLU, compared to the top-performing baseline.
+- The implicit criteria include factors such as diverse inference latencies (refer to Table 7) and prompting types (i.e., zero-shot vs.
+- We employ Majority Voting (Li et al., 2024) to assess whether a query is correctly answered by the LLM or not.
+- Specifically, Majority Voting(MAJ @M ∈ {0, 1}) determines whether the most frequent answer from an LLM matches (using exact string match) the gold answer or not.
+- We prepare the training dataset for the multi-label classification module of S ELECT LLM (detailed in the next section) by associating each input query with the LLM(s) whose majority vote answer (across M samples) matches the gold answer, i.e., MAJ @M = 1.
+- This adjustment ensures fairer opportunities for each selected LLM to contribute to the majority voting.
+- 5 Experimental Setup 5.1 Baseline Models Based on recent literature, the following baseline models are included for comparison: 1.
+- Oracle: The maximum performance is assumed under the premise that an Oracle always selects the lowest latency subset of LLMs that generates the correct majority vote answer for each question (if possible; otherwise, the question attempt is marked as incorrect).
+- All LLMs: This baseline reports the mean accuracy of MAJ @(M×|L|) based on the combined pool of M generations from each LLM and is similar to Li et al.
+
+=== ABLATION (3 sentences) ===
+- Ablation studies: Is the proposed algorithm effective with different LLMs pool sizes (i.e., value of k)?
+- To investigate this question, we conduct ablation studies considering various LLM pool sizes, i.e., k = 1, ..., 6, for the GSM8K dataset.
+- I Ablation Studies The details are presented in Figure 8.
+
+=== COST (first 12 of 39 sentences) ===
+- Specifically, it achieves a huge reduction in inference latency on two challenging reasoning benchmarks: 13% on GSM8K and 70% on MMLU, compared to the top-performing baseline.
+- Although newer and more powerful models are constantly introduced, an alternative and costeffective approach involves harnessing the diverse capabilities of existing models to improve the overall response quality using ensembling (Wang et al., 2022, 2023; Li et al., 2024) and collaborative frameworks (Wu et al., 2023; Li et al., 2023).
+- However, these approaches often require access to the responses from all models in the pool to choose the optimal response(s), which greatly increases the overall computational cost for such ensembles.
+- This approach efficiently navigates input queries to the ideal subset of LLMs from a larger pool to improve response quality and simultaneously reduce computational costs.
+- (2) Minimizing the number of queries to larger LLMs to reduce latency and computational costs, as demonstrated by Shnitzer et al.
+- This minimizes querying costs with minimal performance drop.
+- This, in turn, reduces computational costs and latency by avoiding unnecessary queries to unsuitable LLMs.
+- The algorithm harnesses the diverse capabilities of different LLMs and selects a subset of models for the input query, jointly leading to the correct response, and this selection of a small subset leads to the reduction in latency.
+- , lk }, the objective is to learn a selection model M that selects a subset of LLMs Ls ⊆ L, which jointly produce the correct answer for a given input query qi ∈ Q, such that the cumulative latency satisfies latency(Ls ) < latency(L).
+- Multi-label Classifier (MLC) As indicated by prior studies (Hu et al., 2024), lightweight language models such as BERT, RoBERTa, and T5 exhibit negligible lower query inference latency compared to LLMs.
+- This ensures that the query is accurately addressed while maintaining lower latency compared to running inference on all LLMs in the pool.
+- Additionally, when there are two subsets with similar confidence and accuracy, it is more efficient to select the subset with lower cumulative latency.

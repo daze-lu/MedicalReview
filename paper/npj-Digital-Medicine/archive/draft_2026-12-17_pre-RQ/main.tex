@@ -1,0 +1,88 @@
+%% main.tex — npj Digital Medicine draft (systematic review)
+%% Class per paper/npj_template/README.md: \documentclass[pdflatex,sn-nature]{sn-jnl} (npj journals
+%% submit through eJP, which needs the pdflatex option).
+%% Body text lives in parts/*.tex; numbers come only from generated macros:
+%%   numbers.tex, numbers_extra.tex   <- emit_manuscript_numbers.py (regenerate after any pipeline change)
+%%   numbers_derived.tex (\Dv...)    <- emit_derived_numbers.py (run after emit_manuscript_numbers.py)
+%% Springer Nature asks for a single .tex file at final submission; \input is used for this working
+%% draft and the parts will be inlined before submission.
+
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+% Numeric macros end in \xspace; these tokens must not get a space in front of them.
+\xspaceaddexceptions{\% \ensuremath \_ \$ \{ \} \/}
+
+\raggedbottom
+
+\input{numbers}
+\input{numbers_extra}
+\input{numbers_derived}
+\input{parts/01_title_abstract}% defines \paperTitle, \paperShortTitle, \paperKeywords, \paperAbstract, \paperAbstractShort
+
+% Lower-case forms of generated words used mid-sentence.
+\newcommand{\gradelevel}{\MakeLowercase{\GradeLevel}}
+\newcommand{\gradestart}{\MakeLowercase{\GradeStart}}
+\newcommand{\pp}{\,pp}
+% \input that works inside tabular (generated table rows).
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+
+% Draft-status box and author-only placeholders (working draft only; \draftfalse hides both).
+\newif\ifdraft \drafttrue
+\newcommand{\authortodo}[1]{\ifdraft\textcolor{red}{[#1]}\fi}
+\newcommand{\DraftStatusBox}{\ifdraft
+\begin{center}\fcolorbox{red}{yellow!20}{\parbox{0.94\linewidth}{\small
+\textbf{DRAFT --- NOT FOR CITATION.} Interim results, data lock \DataLockDate; numbers are regenerated
+by \texttt{emit\_manuscript\_numbers.py} and \texttt{emit\_derived\_numbers.py}. Not yet analyzed:
+\DvLateIncluded\ late-screened main-search inclusions and \DvLatePending\ pending decisions;
+\BacklogIncludedReports\ supplementary-search inclusions and \BacklogPendingDecisions\ full texts awaiting a
+decision; \DvPreprintCandEligible\ preprint-only studies with a candidate peer-reviewed version that could
+enter the primary analysis after verification and reconciliation. Red brackets mark items only the authors can supply.}}
+\end{center}\fi}
+
+\begin{document}
+
+\title[\paperShortTitle]{\paperTitle}
+
+% Author details: to be completed by the authors.
+\author*[1]{\fnm{[Given name]} \sur{[Family name]}}\email{[corresponding author e-mail]}
+\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}
+
+\abstract{\paperAbstract}
+
+\keywords{\paperKeywords}
+
+\maketitle
+
+\DraftStatusBox
+
+\input{parts/02_introduction}
+\input{parts/03_results}
+\input{parts/04_discussion}
+\input{parts/05_methods}
+
+\backmatter
+
+\input{parts/06_declarations}
+
+\bmhead{Supplementary information}
+Supplementary Information (single PDF): Supplementary Note~1, search strategies and citation search;
+Supplementary Tables 1--6: included main-search studies and their status in the primary analysis; every
+primary comparison row; descriptive subgroups; risk of bias by domain; amendments and deviations; PRISMA 2020,
+PRISMA-S and SWiM checklists.
+
+\bibliography{refs,refs_included}
+
+\end{document}

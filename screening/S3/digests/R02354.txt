@@ -1,0 +1,116 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ClinicalLab: Aligning Agents for Multi-Departmental
+Clinical Diagnostics in the Real World
+
+arXiv:2406.13890v2 [cs.CL] 9 Oct 2024
+
+Weixiang Yan∗ Haitian Liu∗ Tengxiao Wu∗ Qian Chen Wen Wang
+Jiayi Wang Weishan Zhao Yixin Zhang Renjun Zhang Li Zhu
+
+Haoyuan Chai
+Xuandong Zhao
+
+Abstract
+Large language models (LLMs) have achieved significant performance progress in
+various natural language processing applications. However, LLMs still struggle to
+meet the strict requirements for accuracy and reliability in the medical field and
+face many challenges in clinical applications. Existing clinical diagnostic evaluation benchmarks for evaluating medical agents powered by LLMs have severe
+limitations. Firstly, most existing medical evaluation benchmarks face the risk
+of data leakage or contamination. Secondly, existing benchmarks often neglect
+the characteristics of multiple departments and specializations in modern medical practice. Thirdly, existing evaluation methods are limited to multiple-choice
+questions, which do not align with the real-world diagnostic scenarios and are
+not robust. Lastly, existing evaluation methods lack comprehensive evaluations of
+end-to-end real clinical scenarios. These limitations in benchmarks in turn obstruct
+advancements of LLMs and agents for medicine. To address these limitations, we
+introduce ClinicalLab, a comprehensive clinical diagnosis agent alignment suite.
+ClinicalLab includes ClinicalBench, an end-to-end multi-departmental clinical
+diagnostic evaluation benchmark for evaluating medical agents and LLMs. ClinicalBench is based on real cases that cover 24 departments and 150 diseases. We
+ensure that ClinicalBench does not have data leakage. ClinicalLab also includes
+four novel metrics (ClinicalMetrics) for evaluating the effectiveness of LLMs in
+clinical diagnostic tasks. We evaluate 17 general and medical-domain LLMs and
+find that their performance varies significantly across different departments. Based
+on these findings, in ClinicalLab, we propose ClinicalAgent, an end-to-end clinical
+agent that aligns with real-world clinical diagnostic practices. We systematically investigate the performance and applicable scenarios of variants of ClinicalAgent on
+ClinicalBench. Our findings demonstrate the importance of aligning with modern
+medical practices in designing medical agents. The code and dataset are publicly
+available at https://github.com/WeixiangYAN/ClinicalLab.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated exceptional capabilities across a wide variety of
+natural language processing tasks [12, 9, 30]. Recent studies attempt to apply LLMs to the medical
+field [29], aiming to improve the efficiency of healthcare systems through early disease diagnosis
+and timely health management, thereby reducing the workload of medical professionals. However,
+the high sensitivity of the medical field and the strict requirements for accuracy and reliability in
+clinical decision-making pose great challenges to LLMs. Recent studies find that LLMs are prone to
+producing hallucinations in medical diagnoses [28, 4], and such erroneous diagnoses could harm the
+physical and psychological health of patients and also potentially lead to serious medical negligence.
+How to effectively, reliably, and comprehensively evaluate the true capabilities of LLMs and the
+∗
+
+Equal contribution. Work is supported by Alibaba Group. Corresponding to: yanweixiang.ywx@gmail.com
+
+Hospital powered by Multi-Agent
+I will arrange for c
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Data Source | Related Work | Data Sources & Licenses | Data Processing & Quality | Data Statistics | Experiments of LLMs on ClinicalBench | Evaluation Metrics (ClinicalMetrics) | Results & Analysis | evaluation using the English version of ClinicalBench. | Conclusion | Limitations | Evaluation Metrics | Evaluation Methods for ClinicalAgent | Data Example (Chinese) | Data Example (English)
+
+=== BENCHMARK (first 12 of 14 sentences) ===
+- 2 Related Work 2.1 Existing Medical Benchmarks The Chinese Medical Benchmark [33] consists of CMB-Exam and CMB-Clin, with data collected from various public examination databases and multiple-choice questions from textbooks.
+- MedBench [5] also includes multiple-choice questions from the Chinese mainland medical licensing examination and 1,025 QA pairs based on electronic medical records.
+- MMedBench [26] is a multilingual medical evaluation benchmark covering six languages, with data sourced from medical textbooks and open-source medical websites in different languages.
+- Different from our method of collecting real cases from different departments, MMedBench and CMExam [20] utilize GPT-4 to categorize each question according to a pre-defined list of departments.
+- MedQA [15] consists of multiple-choice questions collected from professional medical board examinations.
+- Its USMLE-style English subset offers four possible answer options for each question and is widely used to evaluate the performance of LLMs in the medical domain.
+- PubMedQA [16] is a biomedical QA dataset collected from the PubMed website, where questions need to be answered with Yes/No/Maybe.
+- MMLU [12] is a benchmark covering 57 tasks across multiple domains, recent work [28] extracts 6 medicine-related tasks from MMLU to evaluate the medical capabilities of LLMs.
+- However, due to the lack of a comprehensive dataset covering the entire medical process, currently its effectiveness is only validated on the MedQA multiple-choice dataset.
+- Medbench: A large-scale chinese benchmark for evaluating medical large language models.
+- Pubmedqa: A dataset for biomedical research question answering.
+- Benchmarking large language models on cmexam - A comprehensive chinese medical exam dataset.
+
+=== ARCHITECTURE (first 12 of 13 sentences) ===
+- Corresponding to: yanweixiang.ywx@gmail.com Hospital powered by Multi-Agent I will arrange for clinicians to meet with you.
+- Inspired by the findings, we propose ClinicalAgent, a novel clinical diagnostic agent that dynamically allocates the K most relevant departments and assigns N clinicians from each department for a collaborative consultation based on the patient’s chief complaint.
+- 3 2.2 Existing Agents for Medical Applications Recent works attempt to solve medical and healthcare issues through paradigms of dividing tasks and collaboration among multiple agents.
+- MedAgent [31] is the first multi-agent framework in the medical field that improves the accuracy of solving medical multiple-choice questions by allowing the same LLM to play different roles in multi-round collaborative dialogues.
+- MDAgents [17] is a multi-agent framework that employs an adaptive decision-making mechanism, addressing medical multiple-choice questions through multiple stages of checking problem complexity, dynamically recruiting experts, reasoning, and decision-making.
+- Therefore, developing an evaluation benchmark based on real medical diagnostic processes is critical.
+- Overall, ClinicalAgent (Agent#K@N) excel in handling complex diagnosis tasks, showcasing the effectiveness of collaborative diagnostic strategies across multiple departments and doctors.
+- In comparison, Agent#1@1, as an ablation study of Agent#3@1 and Agent#1@3, while not performing as well as the collaboration of multiple experts, still clearly outperforms other top-performing LLMs, demonstrating the effectiveness of flexible and optimized department scheduling and doctor allocation strategies in clinical diagnostic agents.
+- Adaptive collaboration strategy for llms in medical decision making.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- A hierarchical attention retrieval model for healthcare question answering.
+- Treatment Plan: (1) Provide critical care, cardiac monitoring, establish venous access, declare medical emergency, and closely monitor vital signs.
+
+=== BASELINE (5 sentences) ===
+- 3.3 Data Statistics ClinicalBench is a fine-grained evaluation benchmark based on chain-of-thought reasoning, specifically designed for multi-departmental clinical diagnosis, covering 24 departments such as pediatrics, orthopedics, and neurosurgery.
+- Clinical Diagnosis includes 6 sub-tasks, each designed according to the standard diagnostic process recommended by the Chinese official record [22] and using the chain-of-thought pattern.
+- 5 ClinicalAgent: An End-to-End Clinical Agent Aligned with Real-World Multi-Departmental Clinical Diagnostic Practices 5.1 ClinicalAgent: Methodology Our findings in Section 4.3, shows obvious performance deficiencies when requiring a single model to play different departmental roles in highly specialized medical scenarios.
+- We have not conducted practical engineering tests on widely recognized methods such as few-shot learning and RAG, although these methods have proven effective in other medical agents.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ABLATION (5 sentences) ===
+- We systematically investigate the performance and applicable scenarios of variants of ClinicalAgent on ClinicalBench.
+- Therefore, we compare the default configuration of ClinicalAgent with several variants and the top-performing LLMs in Table 2 to verify the effectiveness of the ClinicalAgent approach.
+- Each variant, Agent#K@N, employs different department scheduling and clinician allocation strategies for clinical diagnosis, where K denotes the number of departments to be scheduled, and N denotes the number of the top clinicians assigned to each department.
+- We conduct deeper analysis of these variants.
+- In comparison, Agent#1@1, as an ablation study of Agent#3@1 and Agent#1@3, while not performing as well as the collaboration of multiple experts, still clearly outperforms other top-performing LLMs, demonstrating the effectiveness of flexible and optimized department scheduling and doctor allocation strategies in clinical diagnostic agents.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- It involves 150 different diseases, each comprising 10 specific cases, totaling 1500 samples, with an average of about 1000 tokens per case3 .
+- GPT-4o Evaluation We randomly select one data sample for each disease, totaling 150 cases.
+
+=== COST (9 sentences) ===
+- It involves 150 different diseases, each comprising 10 specific cases, totaling 1500 samples, with an average of about 1000 tokens per case3 .
+- Additionally, the cases include various medical imaging reports IR, such as X-rays, computed tomography (CT) scans, magnetic resonance imaging (MRI), and ultrasound examinations, as well as biochemical, immunological, microbiological, and pathological laboratory examination reports LR from biological samples such as blood, urine, and cerebrospinal fluid.
+- The experimental evaluation is completed through API calls and 8 NVIDIA A6000 GPUs.
+- For an LLM, we compute the average (Avg.) score over all the 9 scores under the 8 tasks as its overall performance on ClinicalBench.
+- We find LLMs occasionally hallucinate and 5 Due to high costs, we are unable to conduct these repetitive experiments, but we provide code to support the evaluation using the English version of ClinicalBench.
+- In the experiment, we use the “bert-base-chinese”6 model along with the “jieba”7 Chinese segmentation tool to ensure accurate word tokenization.
+- Liver dullness was present, with the upper boundary at the right mid-clavicular line at the fifth intercostal space, with no shifting dullness.
+- Liver dullness present, upper boundary at the right mid-clavicular line at the fifth intercostal space, no shifting dullness.
+- The liver dullness is intact, with the upper border of the liver located at the right midclavicular line in the fifth intercostal space.

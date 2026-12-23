@@ -1,0 +1,336 @@
+{
+  "study_key": "2609.01045",
+  "title": "AgentFactory: Towards Automated Agentic System Design and Optimization",
+  "coder": "RA",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposes an automated agentic-system design framework (LLM optimizer searches jointly over fine-tuned models and code workflows); the structure of the system evaluated on MedQA is not reported. An explicit MAS arm (LLM Debate, 3 rounds) is run on MedQA with the same foundation models. General-domain paper: MedQA is 1 of 8 benchmarks (complete test set; version NR)."
+  },
+  "mas_arms": [
+    {
+      "name": "AgentFactory (proposed)",
+      "is_proposed": true,
+      "n_agents": "NR (workflow generated per task by the LLM optimizer; final MedQA workflow not described)",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no (MedQA workflow not reported)",
+      "tokens_or_usd_reported": "yes (USD inference cost per method averaged over the 8 benchmarks, Table 1; per-token pricing stated)",
+      "interaction": [
+        "other: LLM-optimizer-generated code workflow; MedQA structure NR (examples elsewhere: 'Multi-expert Cross-validation' and 'Multi-Reasoning' workflows on FinEval, Reflexion-style workflow with tools on GSM8K)"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": "unclear",
+        "source": "NR"
+      },
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": true,
+      "other_mechanisms": [
+        "design-time LLM-as-optimizer search over the joint (model, workflow) space: planning -> tuning -> workflow-design stages; max 20 iterations; stops when accuracy/cost targets are met, otherwise returns best scalarized solution",
+        "automated fine-tuning of Llama-3.1-8B-Instruct via OpenRLHF (LoRA/QLoRA/full), max 20K samples and 4 h per session; datasets chosen by the optimizer from a pool incl. benchmark training splits and IndustryInstruction Health-Medicine subset",
+        "code-based workflow representation (following ADAS)",
+        "multi-objective optimization over accuracy, cost and latency",
+        "optimizer LLM options: GPT-4o, GPT-4o-mini, Claude-3.5-sonnet, Gemini Pro 1.5, DeepSeek V3"
+      ]
+    },
+    {
+      "name": "LLM Debate [9] (baseline)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "3",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no (number of agents NR); = n_agents x 3 if every agent answers in every round",
+      "tokens_or_usd_reported": "yes (USD cost averaged over benchmarks, Table 1)",
+      "interaction": [
+        "debate"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "ADAS [17] (automated agentic-system design baseline)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes (USD cost averaged over benchmarks, Table 1)",
+      "interaction": [
+        "other: search-discovered code-based agent workflow; discovered MedQA system not described"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": "unclear",
+        "source": "NR"
+      },
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    },
+    {
+      "name": "AFlow [36] (automated workflow optimization baseline)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes (USD cost averaged over benchmarks, Table 1)",
+      "interaction": [
+        "other: MCTS-optimized workflow with named nodes (§2.2); discovered MedQA workflow not described"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "NR",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {
+        "used": "unclear",
+        "source": "NR"
+      },
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": []
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "CoT-SC (self-consistency CoT)",
+      "type": "self_consistency",
+      "k_or_samples": "5"
+    },
+    {
+      "name": "Reflexion (single-agent self-reflection, 3 rounds)",
+      "type": "other",
+      "k_or_samples": "n/a (3 rounds)"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "Llama-3.1-8B-Instruct (foundation model, setting 1; also base for fine-tuning)",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4o-mini (2024-07-18) (foundation model, setting 2; snapshot given in optimizer list §4.3)",
+      "checkpoint_stated": true,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct fine-tuned by AgentFactory (OpenRLHF; task-specific, data chosen by optimizer)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": "unclear",
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-4o (2024-08-06) (LLM optimizer only)",
+      "checkpoint_stated": true,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Claude-3.5-sonnet (2024-10-22) (LLM optimizer only)",
+      "checkpoint_stated": true,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Gemini Pro 1.5 (LLM optimizer only)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek V3 (LLM optimizer only)",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "NR",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA",
+      "version_or_language": "Jin et al. 2021; region/language and number of options NR",
+      "split": "test",
+      "subset": "",
+      "n_items": "NR",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MMLU",
+      "version_or_language": "general multitask MCQ",
+      "split": "test",
+      "subset": "",
+      "n_items": "1000",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "DROP",
+      "version_or_language": "reading comprehension with discrete reasoning",
+      "split": "test",
+      "subset": "",
+      "n_items": "1000",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "HumanEval",
+      "version_or_language": "code generation",
+      "split": "test",
+      "subset": "",
+      "n_items": "NR",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MBPP",
+      "version_or_language": "code generation",
+      "split": "test",
+      "subset": "",
+      "n_items": "NR",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "GSM8K",
+      "version_or_language": "math word problems",
+      "split": "test",
+      "subset": "",
+      "n_items": "NR",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "MATH",
+      "version_or_language": "competition math",
+      "split": "NR",
+      "subset": "difficulty level 5; Combinatorics & Probability, Number Theory, Pre-algebra, Pre-calculus",
+      "n_items": "617",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "FinEval",
+      "version_or_language": "Chinese financial knowledge",
+      "split": "test",
+      "subset": "",
+      "n_items": "NR",
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "zero-shot",
+      "CoT",
+      "self-consistency",
+      "same backbone",
+      "other: Reflexion (3 rounds)"
+    ],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: fine-tuning removed (workflow-design-only optimization) - Fig. 5, Llama-3.1-8B-Instruct",
+      "mechanism component: workflow design removed (fine-tuning-only optimization) - Fig. 5, Llama-3.1-8B-Instruct",
+      "other: LLM optimizer model (GPT-4o-mini, GPT-4o, Claude-3.5-sonnet, Gemini Pro 1.5, DeepSeek V3) - Table 2",
+      "other: foundation-model setting for all methods (Llama-3.1-8B-Instruct vs GPT-4o-mini) - Table 1"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "3",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": false,
+    "prompts": false,
+    "predictions": false
+  },
+  "notes": "Structure only. Automated agentic-system design paper, general domain; MedQA is 1 of 8 benchmarks (§4.1). The architecture of the AgentFactory system evaluated on MedQA (agents, rounds, models used, fine-tuning data) is not reported; only a FinEval optimization trace (Fig. 4, §5.2) and a GSM8K workflow example (Fig. 3) are shown, so most mechanism flags for the proposed arm are 'unclear'. During search, candidate systems are evaluated on the task (G(s,T), Algorithm 1); the split used during search is not stated, while MedQA evaluation uses the complete test set. Fine-tuning data pool includes training splits of the evaluation benchmarks and IndustryInstruction Health-Medicine; which data were used for MedQA NR. In Table 1 AgentFactory may draw on both Llama-3.1-8B-Instruct and GPT-4o-mini (plus fine-tuned variants), whereas each baseline uses a single foundation model per setting (§4.2), hence same_checkpoint_as_mas 'mixed'. The optimizer LLM used for the Table 1 results is not stated explicitly (Table 2 compares optimizers). Baselines: IO, CoT, CoT-SC (5 samples), Reflexion (3 rounds), LLM Debate (3 rounds; agent count NR), ADAS, AFlow; ADAS/AFlow meta-optimizer model NR. Cost column = total inference cost averaged across benchmarks (pricing: OpenAI official for GPT-4o-mini, OpenRouter for Llama); MedQA-specific cost and search/fine-tuning cost NR. 'Each experiment repeated three times' but only single values reported, no SD/CI/test. MedQA region/language/option count not stated. Hardware 4x A6000 (48GB). Prompts: only the optimizer meta-prompt template (Fig. 2); agent prompts/workflow code for evaluated systems not provided. open_weights/moe/reasoning_model from general model knowledge; optimizer-only models listed for completeness (they do not answer benchmark items)."
+}

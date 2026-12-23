@@ -1,0 +1,111 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MArgE: Meshing Argumentative Evidence from
+Multiple Large Language Models for Justifiable Claim Verification
+Ming Pok Ng1 * , Junqi Jiang1 * † , Gabriel Freedman1 , Antonio Rago12 , Francesca Toni1
+1
+
+Department of Computing, Imperial College London, UK
+Department of Informatics, King’s College London, UK
+
+arXiv:2508.02584v1 [cs.CL] 4 Aug 2025
+
+2
+
+Abstract
+Leveraging outputs from multiple large language models
+(LLMs) is emerging as a method for harnessing their power
+across a wide range of tasks while mitigating their capacity for making errors, e.g., hallucinations. However, current
+approaches to combining insights from multiple LLMs often involve unstructured interactions (e.g., free debate), resulting in model generations that are not faithfully justifiable. In this work, we introduce MArgE, a novel framework
+to provide formal structure to the evidence from each LLM,
+in the form of a tree of extracted arguments, for the task of
+claim verification. We use a variant of Argumentative LLMs
+(ArgLLMs), i.e. LLMs driven by frameworks and semantics
+from the field of computational argumentation, to construct
+structured argument trees for given claims. This process creates an inspectable pathway from the initial arguments to the
+final claim verification decisions, providing a faithful justification thereof. We show experimentally that MArgE can
+significantly outperform single LLMs, including three opensource models (4B to 8B parameters), GPT-4o-mini and existing ArgLLMs, as well as prior methods for unstructured
+multi-LLM debates. We thus demonstrate the advantages of
+incorporating formal, argumentative reasoning mechanisms
+when combining multiple LLM outputs.
+
+1
+
+Introduction
+
+Large language models (LLMs) have emerged as powerful
+tools in deep learning, excelling at tasks such as generating
+coherent text, answering complex queries and assisting in
+decision-making across a wide range of domains (Vaswani
+et al. 2017; Brown et al. 2020; Ouyang et al. 2022). These
+models are increasingly being explored for high-risk applications such as claim verification, where they can help identify factual inaccuracies and support automated reasoning
+(Wang and Shu 2023). Methods based on prompting and decoding have been developed to present the internal reasoning traces of a single LLM, thereby improving performance
+and transparency (Wei et al. 2022; Yao et al. 2023; Besta
+et al. 2024). To enhance utility and reliability, combining
+outputs from multiple LLMs has also become a popular line
+of research (Chen et al. 2025). Specifically, LLM ensembling, such as debate- and voting-based methods (Du et al.
+* These authors contributed equally.
+†
+
+Correspondence to junqi.jiang@imperial.ac.uk. Preprint.
+
+2024; Khan et al. 2024; Estornell and Liu 2024; Guha et al.
+2024), aim to encourage more robust outcomes by aggregating diverse model perspectives. However, despite these
+improvements in task performance, existing approaches remain limited in justifiability - it is often ambiguous how final
+decisions are reached. Recent findings show that Chain-ofThought (CoT) outputs can suffer from hallucinations and
+may not faithfully reflect the true reasoning process of the
+models (Arcuschin et al. 2025; Barez et al. 2025), undermining their reliability as post hoc justifications. Additionally,
+the unstructured nature of multi-LLM debates makes the rationale behind the collective decisions difficult to trace. Recently, Argumentative LLMs (ArgLLMs) (Freedman et al.
+2025) have been
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluation of the effectiveness of MArgE in Section 4 with | Frameworks (BAFs) (Cayrol and Lagasquie-Schiex 2005), | Evaluation | Experiment Setup | experiment with 3 rounds of debates and GPT-4o mini | Method | datasets by 3.5% and 1.0%. On MedClaim, MArgE is less | dataset. Our method reports the best of union and semantic | datasets. MArgE-D1 uses about half of the tokens of Debate | Ablation Study | Related Work | Conclusions and Future Work | Dataset | approach described in Section 3. | Framework
+
+=== ARCHITECTURE (first 12 of 43 sentences) ===
+- However, current approaches to combining insights from multiple LLMs often involve unstructured interactions (e.g., free debate), resulting in model generations that are not faithfully justifiable.
+- We show experimentally that MArgE can significantly outperform single LLMs, including three opensource models (4B to 8B parameters), GPT-4o-mini and existing ArgLLMs, as well as prior methods for unstructured multi-LLM debates.
+- Specifically, LLM ensembling, such as debate- and voting-based methods (Du et al.
+- 2024), aim to encourage more robust outcomes by aggregating diverse model perspectives.
+- Additionally, the unstructured nature of multi-LLM debates makes the rationale behind the collective decisions difficult to trace.
+- We demonstrate that MArgE can significantly outperform strong baselines, including GPT-4o-mini, ensembles of ArgLLMs and multi-LLM debates (Khan et al.
+- Then, gradual semantics recursively compute an argument’s dialectical strength by combining its base score with the aggregated strengths of its attackers and supporters.
+- This setup allows us to aggregate perspectives without biasing the outcome with a predefined root confidence.
+- Discussion on Justifiability Justifiability reflects the degree to which a decision process can be understood, rationalised, and grounded in transparent reasoning, which our proposed framework aims to address (Miller 2019).
+- Any unstructured LLM output aggregation framework could also inherit this limitation.
+- Further, the existing multi-LLM debate methods are also vulnerable to the involvement of adversarial agents misleading the debate process (Amayuelas et al.
+- This baseline allows a direct comparison against our proposed MArgE, which also aggregates outputs from the same models.
+
+=== BASELINE (first 12 of 39 sentences) ===
+- Recent findings show that Chain-ofThought (CoT) outputs can suffer from hallucinations and may not faithfully reflect the true reasoning process of the models (Arcuschin et al.
+- Specifically, instead of asking each model to directly produce CoT outputs to judge the claim, we ask for arguments that would either support or attack the claim.
+- This example illustrates how MArgE integrates diverse and potentially conflicting perspectives from multiple models, allowing the final verdict to be driven by the structure and strength of evidence rather than any single model’s binary judgement.
+- In contrast, GPT-4o-mini’s CoT output states “...the U.S.
+- We demonstrate that MArgE can significantly outperform strong baselines, including GPT-4o-mini, ensembles of ArgLLMs and multi-LLM debates (Khan et al.
+- Traditionally, in prompt-based generation for a single LLM, the model output might not have easily decomposable reasoning traces, and can contain conflicting arguments within the chunk of text, making it difficult for an external agent (either a human or an LLM) to understand, e.g., the CoT outputs from GPT-4o-mini in Figure 1 example.
+- MArgE, on the other hand, does not rely on CoT-style outputs to reach a final decision.
+- Unlike CoT outputs, our merged and scored argument tree (in the form of QBAFs) is intuitive to inspect.
+- We use a held-out validation split of 200 claims from each dataset for exploratory experiments for MArgE, then use different test sets for evaluation against baselines, each containing 250 true and 250 false claims.
+- Baselines We compare the performance of MArgE against the following baselines: • Single LLM (direct questioning and CoT prompting): We individually assess the argument trees produced by the three open-source LLMs (Llama, Mistral, Phi).
+- • Ensemble of LLMs: An ensemble baseline that takes the majority vote prediction of the above three models.
+- This baseline allows a direct comparison against our proposed MArgE, which also aggregates outputs from the same models.
+
+=== ABLATION (6 sentences) ===
+- We use a variant of Argumentative LLMs (ArgLLMs), i.e.
+- We also conduct a detailed ablation study, providing insights into the strengths of MArgE.
+- 4.3 Ablation Study Next, to provide more insights into why MArgE demonstrates competitive performance, we explore how each configuration choice affects the accuracy.
+- Appendix C also reports ablation results with additional LLM-based relation mining (Cabessa, Hernault, and Mushtaq 2025) across each model’s argument tree for tree merging, and a different argumentation semantics (Potyka 2018) for updating argument strengths.
+- C Additional Ablation Studies We explore two configurations of MArgE in addition to the approach described in Section 3.
+- We prompt the Llama-3.1-Binstruct for finding such new relations, and report the ablation results in Table 16.
+
+=== COST (first 12 of 16 sentences) ===
+- Then, gradual semantics recursively compute an argument’s dialectical strength by combining its base score with the aggregated strengths of its attackers and supporters.
+- Argumentative strength calculation Σσ (Q) → σQ (x) applies a gradual semantics σ to compute the dialectical strength of every argument, in particular the root claim.
+- We separately report accuracy and computational cost comparison between MArgE and Debate, both with two LLMs, in Tables 2 and 3.
+- Accuracy and Cost Comparison with Debate In this set of comparisons, both MArgE and Debate use two opensource LLMs for generating the rationales and the GPT model for higher-level evaluation.
+- We report in Table 3 the number of tokens (for each claim) needed to obtain the results in Table 2, averaged across datasets.
+- GPT and Open, respectively, report the tokens used for the GPT-4o mini model, and the sum of the two open-source models.
+- Two numbers in each entry stand for the amount of input/output tokens.
+- † Our implementation prompts GPT for base scores separately for each argument, which could be simplified and result in fewer tokens.
+- for open-source LLM and GPT-4o mini outputs, about one third for the open-source LLM input tokens, but about eight times the GPT input tokens.
+- Overall, MArgE requires more input tokens but fewer output tokens.
+- We note that in our implementations, we use separate prompts for GPT to score each argument, causing large duplications in input tokens.
+- Should this be implemented in parallel, i.e., score multiple arguments with one prompt, we could observe a 70% reduction in the number of input tokens for GPT, making our D1 configurations less costly than Debate.

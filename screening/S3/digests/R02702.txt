@@ -1,0 +1,192 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Rewarding Reasoning, Not Answers: Fixing and Bounding
+Test-Time Reinforcement Learning on Medical QA
+Kailong Fan1,2 , Anqi Pu3 , Yichen Wu1∗ , Wanhua Li3 , Yicong Li3 ,
+Hanspeter Pfister3 , Huafeng Liu2 , Xiang Li1 , Quanzheng Li1 , Ning Guo1
+1
+
+0.75
+
+Abstract
+
+1
+
+Introduction
+
+Recent work shows that large language models can adapt at
+test time using their own sampled outputs (Zuo et al. 2026;
+Moradi et al. 2025; Yang et al. 2026). Test-time reinforcement
+learning (TTRL) turns these outputs into a learning signal:
+for each unlabeled test question, the model samples multiple
+responses, treats the majority answer as a pseudo-label, and
+updates itself to agree with it. This simple recipe has produced strong gains in mathematics, making it attractive since
+it requires only test questions rather than ground-truth labels
+or additional annotation.
+Medical question answering is a natural setting where such
+label-free adaptation would be especially valuable. Expert
+annotation is costly, clinical distributions vary across institutions and specialties, and privacy constraints often limit external labeling (Wang et al. 2021; Zech et al. 2018; Price and
+Cohen 2019). At the same time, many medical benchmarks
+and decision-support interfaces are formulated as multiplechoice QA (MCQ), where the answer space is small and
+∗
+
+Corresponding author.
+
+TTRL
+
+0.75
+
+PROSE
+
+0.72
+0.69
+0.66
+0.63
+0
+
+TTRL
+
+PROSE
+
+0.72
+
+Accuracy
+
+Test-time reinforcement learning adapts a model on its own
+unlabeled test set using majority-vote pseudo-labels and has
+shown strong results in mathematics. We show that this recipe
+collapses on medical multiple-choice QA: accuracy stagnates
+while output diversity rapidly declines. Through a controlled
+experiment that keeps the questions, model, and optimizer
+fixed while changing only the answer space, we trace this failure to answer-space structure rather than domain difficulty.
+In small answer spaces, incorrect rollouts often collide on
+the same wrong pseudo-label and reinforce it; in large answer spaces, they disperse and receive little reward. This
+diagnosis motivates PROSE, Process Reward Guided SelfTraining, which rewards reasoning quality instead of answer
+agreement. PROSE scores each reasoning step with a medical process reward model, assigns the trajectory reward as
+the minimum score across steps, and enforces answer-format
+constraints. Without labels, PROSE substantially improves a
+general Llama model, surpassing purpose-built medical models and matching much larger systems. Because the process
+signal is internalized into the policy, the adapted model requires no reward model at inference and transfers its gains to
+unseen datasets. We further show that the minimum aggregation is essential: mean aggregation can be exploited, saturating
+the proxy reward while degrading accuracy.
+
+Accuracy
+
+arXiv:2609.16660v1 [cs.CL] 15 Sep 2026
+
+Harvard Medical School/MGH
+2
+Zhejiang University
+3
+Harvard University
+Corresponding author: yiwu6@mgh.harvard.edu
+
+0.69
+0.66
+0.63
+
+10
+
+20
+
+30
+
+(a) Avg@16
+
+40
+
+50
+
+0
+
+10
+
+20
+
+30
+
+40
+
+50
+
+(b) Maj@16
+
+Figure 1: Rewarding reasoning prevents test-time RL collapse. Standard TTRL yields only modest gains in average
+accuracy over 16 sampled responses (avg@16) (a) and no
+gain in majority-vote accuracy over 16 sampled responses
+(maj@16) (b), whereas PROSE consistently improves both
+metrics. Curves show the mean, and shaded regions denote
+± one standard deviation across three random seeds.
+
+highly structured. This format
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | experiment that keeps the questions, model, and optimizer | method that rewards reasoning quality with a medical | Related Work | result points to answer space structure rather than domain | Method | Experiments Setup | Results and Analysis | dataset×model settings. Compared with the strongest PRM | Ablation: What matters in the reward design | results within each model block are shown in bold. | Ablation: Effect of model scale | Conclusion
+
+=== BENCHMARK (first 12 of 15 sentences) ===
+- We use four clinical multiplechoice benchmarks: MedQA-5op (5-option), MedQA-4op (4-option) (Jin et al.
+- 2021), MedMCQA (Pal, Umapathi, and Sankarasubbu 2022), and DDXPlus (Fansi Tchango et al.
+- Category Model Size MedQA-5op MedMCQA DDXPlus MedQA-4op Avg.
+- Proprietary and 32B models retain an advantage on the exam-style MedQA and MedMCQA datasets, but PROSE closes much of this gap using a small, open model and no labeled data.
+- Llama3.1-8B Qwen3-8B Test-Time Method MedQA-5op MedMCQA DDXPlus MedQA-4op Avg.
+- We therefore freeze the policy adapted on MedQA-5op and evaluate it on three datasets unseen during adaptation, using standard sampling without the PRM.
+- Figure 4 shows that PROSE improves over the base model on all three out-of-distribution datasets and outperforms TTRL in every case: MedMCQA improves from 0.550 to 0.561, DDXPlus from 0.657 to 0.723, and MedQA4op from 0.634 to 0.728.
+- The gain is largest on MedQA4op, which most closely resembles the adaptation set, and smallest on MedMCQA.
+- 0.75 Accuracy (avg@16) Model base TTRL PROSE 0.70 0.65 0.60 0.55 MedMCQA DDXPlus MedQA-4op Figure 4: Out-of-distribution generalization measured by avg@16.
+- The policy is adapted on MedQA-5op, then frozen and evaluated on three unseen datasets without further adaptation or PRM scoring.
+- Table 3: Effect of incorporating process supervision into TTRL on MedQA-5op with Llama3.1-8B.
+- Table 3 isolates the first choice on MedQA-5op.
+
+=== ARCHITECTURE (first 12 of 24 sentences) ===
+- We further show that the minimum aggregation is essential: mean aggregation can be exploited, saturating the proxy reward while degrading accuracy.
+- 2026) depends on the structure of the answer space: in a large free-form answer space, incorrect rollouts usually disperse across distinct strings and are rarely reinforced by the majority-vote reward; in a small multiple-choice answer space, different mistaken rationales can converge on the same wrong option, producing a false consensus that is then rewarded as a pseudo-label.
+- Minimum aggregation makes the reward depend on the weakest step in the chain, preventing trajectories from hiding flawed reasoning behind many easy or fluent steps.
+- • We show that PROSE internalizes the process reward into the policy, requires no reward model at inference, generalizes beyond the adapted datasets, and avoids the reward hacking observed with mean aggregation.
+- A dominant line of work samples multiple solutions and aggregates them via consensus (e.g., Self-Consistency) or selection (e.g., Best-of-M with a reward model) (Wang et al.
+- As shown in Figure 3, PROSE samples rollouts from the current policy, scores their reasoning steps with a medical process reward model (PRM), aggregates step scores with a minimum operator, applies a format guard, and updates the policy with GRPO.
+- i (5) This aggregation matches the structure of multi-step reasoning: a chain is only as reliable as its weakest step.
+- Mean or sum aggregation can be increased by adding high-scoring steps that dilute a flawed one, whereas the minimum can improve only when the weakest step improves.
+- Empirically, this distinction is important: mean aggregation saturates the proxy reward while degrading accuracy, whereas minimum aggregation remains aligned with answer correctness.
+- Med-PRM is used only during test-time training: it provides the per-step scores that PROSE aggregates into a reward; the adapted policy answers at inference without it.
+- Method avg@16 maj@16 MV as label PRM as label PRM as reward (PROSE) 0.672 0.709 0.724 0.684 0.710 0.740 Two design choices decide how much of the process signal survives: how the signal enters training, and how the per-step scores are aggregated.
+- But keeping the Min aggregation keeps the reward honest.
+
+=== BASELINE (12 sentences) ===
+- After adaptation, the policy is evaluated on its own, using ordinary sampling or majority voting without access to the PRM.
+- A dominant line of work samples multiple solutions and aggregates them via consensus (e.g., Self-Consistency) or selection (e.g., Best-of-M with a reward model) (Wang et al.
+- We first examine standard majority vote TTRL on medical multiple choice QA.
+- As shown in Figure 1, TTRL produces only limited gains in sample-level accuracy, while majority vote accuracy remains essentially unchanged.
+- After adaptation, the policy is evaluated directly with ordinary sampling or majority voting and requires no PRM scoring at inference.
+- 2026); (iii) inference-time Med-PRM selection at a matched sampling budget, including best-ofN reranking (BoN) and reward-weighted self-consistency (SC+RM); and (iv) Large-scale General-purpose LLMs, open-source small language models and medical models rerun under our protocol (Chen et al.
+- Where we compare against inference-time selection (BoN, SC+RM), whose output is a single chosen answer, we instead report maj@16, the accuracy of the majority vote over 16 samples, so that all methods spend the same sampling budget.
+- All models, including the external baselines, are evaluated identically: 16 samples per question at temperature 0.6 and top-p 0.95.
+- Compared with the strongest PRM selection baseline, it improves the average from 0.700 to 0.749 on Llama-3.1-8B and from 0.725 to 0.767 on Qwen38B.
+- The reward is thereby internalized into the weights rather than merely consulted—the adapted policy answers by plain majority voting, with no PRM at inference, while BoN and SC+RM query the PRM on every question.
+- Replacing majority voting with a PRM-derived pseudo-label already improves avg@16 from 0.672 to 0.709, confirming that the process signal captures information missed by majority voting.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ABLATION (3 sentences) ===
+- We therefore freeze the policy adapted on MedQA-5op and evaluate it on three datasets unseen during adaptation, using standard sampling without the PRM.
+- With minimum 6.2 Ablation: What matters in the reward design Table 4: Effect of model scale on maj@16 performance.
+- 6.3 Ablation: Effect of model scale Does internalizing the reward still pay off when the policy is small?
+
+=== SAMPLE_SIZE (6 sentences) ===
+- Our primary metric is avg@16: the average accuracy over 16 samples per question.
+- Where we compare against inference-time selection (BoN, SC+RM), whose output is a single chosen answer, we instead report maj@16, the accuracy of the majority vote over 16 samples, so that all methods spend the same sampling budget.
+- All models, including the external baselines, are evaluated identically: 16 samples per question at temperature 0.6 and top-p 0.95.
+- Each update step uses 7 prompts × 32 samples (224 rollouts), Table 1: Avg@16 performance on four medical QA datasets.
+- Since BoN and SC+RM return a single answer, we evaluate PROSE using maj@16 from the same N =16 samples, ensuring a comparable single-answer evaluation and inference-time sampling budget.
+- Table 4 compares PROSE with TTRL and inferencetime PRM selection on Qwen3-4B and Qwen3-1.7B under the same matched budget of N =16 samples per question.
+
+=== COST (first 12 of 15 sentences) ===
+- Expert annotation is costly, clinical distributions vary across institutions and specialties, and privacy constraints often limit external labeling (Wang et al.
+- Thus, the process signal is absorbed into the model parameters rather than applied as an external selector at inference time.
+- Empirically, this learned policy outperforms PRM-based selection under the same sampling budget and preserves its gains on datasets that were never used for adaptation, indicating that PROSE learns transferable reasoning behavior rather than dataset-specific answer preferences.
+- Increasing computation at inference time has become a practical way to elicit stronger reasoning from LLMs, often complementing or even rivaling gains from scaling model size (Snell et al.
+- 2026); (iii) inference-time Med-PRM selection at a matched sampling budget, including best-ofN reranking (BoN) and reward-weighted self-consistency (SC+RM); and (iv) Large-scale General-purpose LLMs, open-source small language models and medical models rerun under our protocol (Chen et al.
+- Where we compare against inference-time selection (BoN, SC+RM), whose output is a single chosen answer, we instead report maj@16, the accuracy of the majority vote over 16 samples, so that all methods spend the same sampling budget.
+- Training rollouts use temperature 1.0 (top-p 1.0); prompts and responses are capped at 1024 and 2048 tokens (context 3072).
+- Since BoN and SC+RM return a single answer, we evaluate PROSE using maj@16 from the same N =16 samples, ensuring a comparable single-answer evaluation and inference-time sampling budget.
+- We do not claim a net compute saving: test-time training is itself expensive.
+- The point is that the PRM is needed only once, during adaptation, rather than on every future query, so its cost amortizes whenever the adapted policy is reused.
+- The practical implication is that internalization pays off once the policy is strong enough to act on the signal, from roughly 4B in our setting, while below that scale the reward is better used at inference time.
+- Table 4 compares PROSE with TTRL and inferencetime PRM selection on Qwen3-4B and Qwen3-1.7B under the same matched budget of N =16 samples per question.

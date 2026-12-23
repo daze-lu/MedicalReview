@@ -1,0 +1,109 @@
+=== FIRST PAGES (title, authors, abstract) ===
+TensorOpera Router: A Multi-Model Router
+for Efficient LLM Inference
+Dimitris Stripelis1 , Zijian Hu1 , Jipeng Zhang1 , Zhaozhuo Xu1 , Alay Dilipbhai Shah1 , Han
+Jin1 , Yuhang Yao1 , Salman Avestimehr1 , and Chaoyang He1
+
+arXiv:2408.12320v3 [cs.AI] 23 Oct 2024
+
+1
+
+TensorOpera, Inc., Palo Alto, CA, USA
+contact@tensoropera.com
+October 25, 2024
+Abstract
+
+With the rapid growth of Large Language Models (LLMs) across various domains, numerous
+new LLMs have emerged, each possessing domain-specific expertise. This proliferation has
+highlighted the need for quick, high-quality, and cost-effective LLM query response methods.
+Yet, no single LLM exists to efficiently balance this trilemma. Some models are powerful but
+extremely costly, while others are fast and inexpensive but qualitatively inferior. To address
+this challenge, we present TO-Router, a non-monolithic LLM querying system that seamlessly
+integrates various LLM experts into a single query interface and dynamically routes incoming
+queries to the most high-performant expert based on query’s requirements. Through extensive
+experiments, we demonstrate that when compared to standalone expert models, TO-Router
+improves query efficiency by up to 40%, and leads to significant cost reductions of up to 30%,
+while maintaining or enhancing model performance by up to 10%.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated remarkable performance across a diverse set
+of challenging domain-specific tasks [2]. However, no single LLM can outperform all others across
+every task and use case [21]. Recent works [11, 17, 7] highlight the urgent need for efficient tools
+that can unify the expertise of multiple LLMs, combining them into a single cohesive unit. Given
+the increased costs and latency associated with querying models hosted at different providers [4], it
+is critical for multi-LLM querying systems to efficiently route queries to the most appropriate LLM
+expert. This must be done while balancing query execution throughput, monetary costs, and model
+performance—a challenge we term the multi-LLM routing trilemma.
+Our aim is to provide an empirical solution to this trilemma by showcasing the potential of a
+multi-LLM routing system that improves this balance. We propose an LLM routing system, called
+TensorOpera-Router (hereinafter referred to as TO-Router ), to explore the feasibility of building a
+multi-LLM routing model that leverages the collective power of multiple LLM experts. TO-Router
+aims to efficiently, inexpensively, and accurately answer query prompts by selecting the most costeffective and suitable LLM from a diverse set of expert models. Our contributions are as follows:
+• We empirically demonstrate the promise of different routing methods developed through the
+TO-Router system in balancing query execution time, query cost, and model performance,
+leading to significant gains.
+1
+
+Figure 1: TO-Router system’s overview of router data preparation, router model training and
+deployment pipelines.
+• We show that, on average, our routing system outperforms standalone model experts.
+• We demonstrate that routing methods trained to learn the embedding query space outperform
+naive routing methods.
+• We introduce a soft label based approach based on BERT similarity score. to train the
+proposed model routing methods.
+• We present a routing method based on a pre-trained BERT model that exhibits the best
+performance.
+
+2
+
+Background & Related Work
+
+LLM Routing. Depending on the mechanism used
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experiments | Evaluation Criteria | Datasets | Methods | Evaluation | Conclusion | dataset, i.e., the total
+
+=== BENCHMARK (2 sentences) ===
+- The PubMedQA dataset is a biomedical question-answering dataset designed for answering research questions with yes/no/maybe responses.
+- Pubmedqa: A dataset for biomedical research question answering.
+
+=== ARCHITECTURE (11 sentences) ===
+- Given the increased costs and latency associated with querying models hosted at different providers [4], it is critical for multi-LLM querying systems to efficiently route queries to the most appropriate LLM expert.
+- This must be done while balancing query execution throughput, monetary costs, and model performance—a challenge we term the multi-LLM routing trilemma.
+- Our aim is to provide an empirical solution to this trilemma by showcasing the potential of a multi-LLM routing system that improves this balance.
+- We propose an LLM routing system, called TensorOpera-Router (hereinafter referred to as TO-Router ), to explore the feasibility of building a multi-LLM routing model that leverages the collective power of multiple LLM experts.
+- 3 TensorOpera Router System Overview To effectively learn and deploy a multi-LLM routing model, a sequence of different critical development phases need to be executed, from data preparation to router model training and evaluation and model deployment/serving.
+- 5 Unlock the Potential of Collaborative Routing: Edge-to-Cloud So far, we have discussed routing methods that can route query prompts to the most suitable expert hosted on a cloud service.
+- To provide further insights towards the materialization of this edge-to-cloud collaborative approach, in the heatmap shown in Figure 6, we record the number of test queries answered by each expert model for every routing method.
+- As a result, deploying such routing methods on the edge enables edge devices to decide whether a query prompt should be routed to the local SLM or a cloud model expert, paving the way for the effective development of collaborative edge-to-cloud model routing techniques.
+- 6 Conclusion We present our multi-LLM routing system, called TO-Router, for the first time.
+- Routerbench: A benchmark for multi-llm routing system.
+- Hierarchical mixtures of experts and the em algorithm.
+
+=== BASELINE (2 sentences) ===
+- In the case of the routing methods that did not use one single model to answer the sequence of testing queries but routed different testing queries to different expert models M , the total cost is P measured as: Cr = m∈M Cm .
+- By using as a reference routing method the BERT-Router approach and baseline the mean performance of all standalone model experts (i.e., the Zero-Router), we find that the BERT-Router leads to a close of 30% cost reduction and 40% query inference throughput increase compared to no routing at all.
+
+=== ABLATION (2 sentences) ===
+- For the Biomedical domain, we selected two variants from Llama-3-8B (BioLlama-7B) [19] and Mistral-7B (BioMistral-7B) [16] models 2 .
+- In the code domain, we select Meta’s officially released Llama2-7B (CodeLlama-7B) [18] variant trained on code datasets.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- We use its challenge partition with 2,590 samples, which includes only those questions that were answered incorrectly by both a retrieval-based algorithm and a word co-occurrence algorithm.
+
+=== COST (first 12 of 41 sentences) ===
+- This proliferation has highlighted the need for quick, high-quality, and cost-effective LLM query response methods.
+- Some models are powerful but extremely costly, while others are fast and inexpensive but qualitatively inferior.
+- Through extensive experiments, we demonstrate that when compared to standalone expert models, TO-Router improves query efficiency by up to 40%, and leads to significant cost reductions of up to 30%, while maintaining or enhancing model performance by up to 10%.
+- Given the increased costs and latency associated with querying models hosted at different providers [4], it is critical for multi-LLM querying systems to efficiently route queries to the most appropriate LLM expert.
+- This must be done while balancing query execution throughput, monetary costs, and model performance—a challenge we term the multi-LLM routing trilemma.
+- TO-Router aims to efficiently, inexpensively, and accurately answer query prompts by selecting the most costeffective and suitable LLM from a diverse set of expert models.
+- Our contributions are as follows: • We empirically demonstrate the promise of different routing methods developed through the TO-Router system in balancing query execution time, query cost, and model performance, leading to significant gains.
+- In this work, we collect the following metrics per instruction prompt: {negative log likelihood, BERT similarity score (BERTSim), inference time in seconds, total input tokens, total output tokens}; for more details on these metrics, please see section 4.1.
+- Whenever a new user query is submitted, the router first tokenizes and encodes the text of the incoming query prompt using the tuned embedding model from Phase 2 (step 8).
+- Throughout the router’s deployment time, the platform provides the necessary monitoring capabilities to troubleshoot and tune the routing model, such as number of requests, queries’ semantic context, expert models hitting frequency, and total costs.
+- 4.1 Evaluation Criteria All expert models and routing methods are evaluated on four dimensions: (1) total inference cost, (2) throughput, (3) BERT similarity score, and (4) negative log loss (NLL).
+- For any expert model the total cost to execute a given test query is measured based on the input and output token costs.

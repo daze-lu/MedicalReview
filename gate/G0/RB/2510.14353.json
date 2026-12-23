@@ -1,0 +1,175 @@
+{
+  "study_key": "2510.14353",
+  "title": "CURE: Confidence-driven Unified Reasoning Ensemble Framework for Medical Question Answering",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Multi-LLM collaboration with confidence-gated escalation. A primary model self-assesses confidence; on 'Not Sure' two helper models answer independently and the primary model adjudicates with CoT. It is a MAS only in the broad sense: one pass, no multi-round exchange, and helpers see only the question. Exam MCQ benchmarks: MedQA and MedMCQA; PubMedQA is research QA. The CURE runs and the Table 2 ablation are original; Table 1 comparators are literature values."
+  },
+  "mas_arms": [
+    {
+      "name": "CURE (proposed)",
+      "is_proposed": true,
+      "n_agents": "3",
+      "n_rounds": "1",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: 'Sure' path = 1 confidence-check call + 1 primary answer call = 2; 'Not Sure' path = 1 confidence check + 2 helper answers (Phi-4 14B, Gemma 12B) + 1 primary CoT adjudication = 4; expected = 2 + 2 x share of items routed 'Not Sure' (the Discussion reports the share of items classified high-confidence; value not recorded here)",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "judge",
+        "sequential pipeline",
+        "other: confidence-gated escalation; helper models answer independently and only their chosen options are passed to the primary model"
+      ],
+      "topology": "star",
+      "context_shared": "answer_only",
+      "roles": "generic functional roles (e.g. critic, planner)",
+      "heterogeneous_models": true,
+      "aggregation": "judge",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": true,
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "zero-shot self-assessed confidence gate: primary model outputs only 'Sure' or 'Not Sure' without answering (Prompt Template 1)",
+        "helpers selected for different pretraining corpora (model diversity)",
+        "CoT adjudication prompt that labels helper choices as potentially correct and requests JSON with answer and integer confidence scores (Prompt Template 2)"
+      ]
+    },
+    {
+      "name": "LLM-MedQA ('Llama3.1 Multi-Agent' per reference annotation; comparator row in Table 1, literature value from Li et al. 2025)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no: architecture not described in this paper",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "other: not described in this paper"
+      ],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "none",
+      "heterogeneous_models": "unclear",
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": "unclear",
+      "other_mechanisms": []
+    }
+  ],
+  "control_arms": [],
+  "backbones": [
+    {
+      "model": "Qwen3-30B-A3B-Instruct (reference: Qwen3-30B-A3B-Instruct-2507-FP8, Hugging Face, accessed 2025-10-05) [primary model: confidence check, direct answer, final CoT adjudication; also zero-shot and CoT baselines]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "30.5B total / 3.3B activated (MoE, 128 experts, 8 active)",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": "unclear",
+      "api_date_stated": false
+    },
+    {
+      "model": "Phi-4 14B [helper model]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "14B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Gemma 12B [helper model; text says 'Gemma 2 12B' but Fig. 1 labels 'Gemma3-12B']",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "12B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA",
+      "version_or_language": "USMLE-style board-exam MCQ ('derived from professional medical board examinations across multiple countries, including the USMLE'); language, regional subset and option count not specified",
+      "split": "NR",
+      "subset": "1,000 samples",
+      "n_items": "1000",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "MedMCQA",
+      "version_or_language": "AIIMS / NEET PG entrance-exam MCQ, four options, 21 subjects",
+      "split": "NR",
+      "subset": "1,000 samples",
+      "n_items": "1000",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "research-abstract QA with context; answer format described inconsistently (yes/no/maybe in Introduction, binary yes/no in Sec 2.1)",
+      "split": "NR",
+      "subset": "1,000 samples (PubMedQA subset/version not stated)",
+      "n_items": "1000",
+      "sampling": "NR",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "zero-shot",
+      "CoT",
+      "same backbone",
+      "different backbone",
+      "other: literature-reported values for general/frontier LLMs, medical LLMs/frameworks and prompt-engineering techniques (Table 1)"
+    ],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "mixed"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: confidence routing + multi-model collaboration (full framework vs single-model zero-shot)",
+      "other: single primary model with CoT prompting vs zero-shot"
+    ],
+    "one_factor_at_a_time": "no"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": false,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Workflow (Sec 2.3, Fig. 1): Module 1 asks Qwen3-30B-A3B-Instruct for a 'Sure'/'Not Sure' self-assessment. On 'Sure' the primary answers directly. On 'Not Sure' Phi-4 14B and Gemma 12B each answer independently, their chosen options are aggregated as 'candidate optimal choices', and the primary model adjudicates with a CoT prompt (App. A.2). Prompt Template 2 asks for '\"answer\": \"A\" or \"B\"' and confidence scores for 'A-B'. It is unclear whether the choice is between the two agents' answers or among option letters; the main text says the primary selects among the options. Helper-model prompts are not shown. Model identity issues: the text says 'Gemma 2 12B' and the Fig. 1 legend says 'Gemma3-12B'. The primary model is described as a hybrid thinking/non-thinking model, but the reference is the Instruct-2507-FP8 checkpoint, and the mode used is not stated, hence reasoning_model = unclear. One text slip refers to 'Qwen2.5'. Ablation (Table 2) has three rows: zero-shot primary, CoT primary, full framework. There is no always-collaborate (no-routing) variant and no helper-only variant, so routing and collaboration are not separated; one_factor_at_a_time = no. Sec 3.2 and Figs 2-3 report per-component 'contributions' of PhiZeroShot, GemmaZeroShot and 'Agent'; it is unclear whether these are computed on all items or only routed items. Sec 3.2 and Table 2 report different values for the same zero-shot primary baseline; noted as a reporting inconsistency, values not recorded here. Table 1 compares CURE with literature-reported results that carry per-row citations and were not rerun; items and splits are not matched. The reference list annotates LLM-MedQA as 'Llama3.1 Multi-Agent', so it is coded as a comparator MAS arm. The MedAgentsBench row is called 'multi-agent frameworks' in the Discussion but annotated 'Thinking Models' in the references, so it is not coded as a MAS arm. Evaluation: 1,000 samples per dataset; split, sampling procedure, decoding settings, hardware and repeated runs are not reported; there is no variance or significance testing. There is no code link. The two main prompts are in App. A."
+}

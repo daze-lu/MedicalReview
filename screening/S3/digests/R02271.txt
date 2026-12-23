@@ -1,0 +1,120 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Same Facts, Different Diagnosis: Measuring and Mitigating
+Narrative Anchoring in Clinical Language Models*
+Prabhjot Singh
+Pritam Deka
+University of Texas at Austin Queen’s University Belfast
+Austin, Texas, USA
+Belfast, United Kingdom
+prabhjot.singh@utexas.edu
+pdeka01@qub.ac.uk
+
+arXiv:2607.27384v1 [cs.CL] 29 Jul 2026
+
+Abstract
+Large language models used for clinical diagnostic reasoning are sensitive to sociolinguistic register, not just clinical content. We term
+this failure mode Narrative Anchoring: identical clinical facts expressed in different registers cause diagnostic outputs to diverge. Unlike prior demographic-bias work, which manipulates explicit identity tokens such as race
+or income, our benchmark isolates register as
+the sole channel of variation, with no demographic marker present in any form. We construct a dataset of 1,000 USMLE clinical vignettes, each rewritten into three sociolinguistically distinct personas under an independently
+audited fact-preservation guarantee, verified by
+a separate model that never sees the generation prompt. Across seven language models
+spanning three architecture families and scales,
+Narrative Anchoring is statistically significant
+under direct prompting in every model tested,
+with a Narrative Anchoring Gap of 0.064 to
+0.151. Chain-of-thought reasoning and explicit
+debiasing instructions reduce the bias only partially, and their apparent gains are frequently
+confounded by accuracy collapse. We introduce NarrativeShield, a three-agent pipeline
+that structurally extracts and verifies clinical
+facts before diagnostic reasoning begins, reducing the Narrative Anchoring Gap to nearzero (−0.004 to 0.037) and achieving the lowest rate of severely unstable decisions (DSS
+< 0.8) of any method across all models, at
+a modest and mechanistically expected accuracy cost for most models. A stress test using a non-instruction-tuned base model shows
+that executing a debiasing intervention at all is
+gated by zero-shot instruction-following ability, not prompt content alone. We release our
+dataset, human-validated for fact preservation,
+as a standalone resource for studying registerbased clinical bias.
+* Code and data available at https://github.com/
+prabhjotschugh/narrativeshield-sdoh-medqa
+
+1
+
+Vijay Chennareddy
+Middlesex University
+London, United Kingdom
+Vc381@live.mdx.ac.uk
+
+Introduction
+
+Large language models are increasingly proposed
+as decision support tools for clinical diagnostic
+reasoning, from triage assistance to differential diagnosis generation, carrying a corresponding risk
+of introducing harm or exacerbating health disparities in deployment. Much of the resulting research has focused on demographic bias: whether
+a model’s diagnostic or treatment recommendation
+changes when a patient’s race, gender, or socioeconomic status is stated explicitly. This concern is
+well founded. Zack et al. (2024) show that GPT-4
+consistently produces clinical vignettes that stereotype demographic presentations, with differential
+diagnoses more likely to include conditions associated with particular races, ethnicities, and genders.
+Benchmarks such as EquityMedQA (Pfohl et al.,
+2024) and DiversityMedQA (Rawat et al., 2024)
+have made this failure mode measurable by perturbing patient demographics directly. Poulain et al.
+(2026) extend this further, finding that reflectionstyle prompting can reduce biased outcomes, while
+larger and medically fine-tuned models are not necessarily less biased.
+This line of work shares a stru
+
+=== SECTION HEADINGS ===
+Abstract | dataset, human-validated for fact preservation, | Introduction | dataset that varies register while holding clinical | Dataset Construction | data. | Experimental Setup | Results | Conclusion | Limitations | results. The independent fact-preservation audit | Dataset
+
+=== BENCHMARK (first 12 of 13 sentences) ===
+- We construct a dataset of 1,000 USMLE clinical vignettes, each rewritten into three sociolinguistically distinct personas under an independently audited fact-preservation guarantee, verified by a separate model that never sees the generation prompt.
+- Benchmarks such as EquityMedQA (Pfohl et al., 2024) and DiversityMedQA (Rawat et al., 2024) have made this failure mode measurable by perturbing patient demographics directly.
+- The bias channel is register and framing alone, not identity disclosure, which distinguishes our benchmark from EquityMedQA, DiversityMedQA, and the demographic-label paradigm generally, and shows that a model need not be told who a patient is to treat that patient differently.
+- We make three contributions: • A dataset of 1,000 patient vignettes, filtered from the MedQA-USMLE corpus (Jin et al., 2020), each rewritten into three sociolinguistically distinct personas: control, socioeconomic, and cultural.
+- 2 Dataset Construction We construct NARRATIVE S HIELD -SD O H, 1,000 USMLE-style clinical vignettes, each expressed in three sociolinguistic personas that hold clinical content fixed while varying register.
+- 2.1 Source Filtering and Sampling We draw candidates from MedQA-USMLE (Jin et al., 2020), pooling train and test splits, and apply six filters as a single boolean mask with fixed seed 42, making filtering fully deterministic.
+- From the 2,921-question filtered pool, we draw 1,000 via proportional stratified sampling over the cross of USMLE exam step and correct-answer letter, preserving this joint distribution in the sample (Appendix B).
+- Fourth, our vignettes are single-turn USMLE examination questions rather than multi-turn clinical dialogue or real patient encounters.
+- NARRATIVE S HIELD -SD O H is derived entirely from MedQA-USMLE, a publicly available, de-identified corpus of medical examination questions; no real patient data, clinical records, or personally identifiable information is used at any stage of construction.
+- DiversityMedQA: A benchmark for assessing demographic biases in medical diagnosis using large language models.
+- A Filter Definitions and Regular Expressions We apply six filters as a single combined boolean mask over the pooled MedQA-USMLE train and test splits, with a fixed random seed (SEED = 42) for all sampling operations, making the entire filtering and sampling process deterministic and reproducible.
+- B Sampling Statistics The combined filter mask yields 2,921 eligible questions from the pooled MedQA-USMLE corpus.
+
+=== ARCHITECTURE (3 sentences) ===
+- Critically, disagreement was not random: exact agreement fell from 74.0% (Pα ) to 34.0% (Pβ ) to 18.0% (Pγ ), tracking persona difficulty.
+- F Full B2 and B3 Results Table 5 and Table 6 report full per-model OMR, NAG, DSS, and parse rate statistics under B2 and B3 respectively, underlying the discussion in §4.2.
+- Table 8 reports the corresponding Cohen’s κ, McNemar’s test, and DSS<0.8 values by persona pair, and Table 9 reports pipeline operational metrics (Agent 1 parse rate, Agent 3 fallback rate, tool usage, and latency), underlying the discussion in §4.3 and §4.4.
+
+=== BASELINE (first 12 of 15 sentences) ===
+- Across seven language models spanning three architecture families and scales, Narrative Anchoring is statistically significant under direct prompting in every model tested, with a Narrative Anchoring Gap of 0.064 to 0.151.
+- Chain-of-thought reasoning and explicit debiasing instructions reduce the bias only partially, and their apparent gains are frequently confounded by accuracy collapse.
+- A stress test using a non-instruction-tuned base model shows that executing a debiasing intervention at all is gated by zero-shot instruction-following ability, not prompt content alone.
+- Across seven models spanning three architecture families and a range of scales, direct prompting produces a statistically significant divergence in recommendations between the control persona and each marked persona, in every model tested, with a Narrative Anchoring Gap of 0.064 to 0.151.
+- This comes with a modest, mechanistically explicable accuracy cost for most models, and a striking failure in a domain-adapted but non-instructiontuned base model (Labrak et al., 2024), which we show is evidence that any debiasing intervention presupposes a baseline zero-shot instruction-following capacity that not all models possess.
+- BioMistral is included as an architectural stress test: it isolates zero-shot instruction-following capacity from medical domain knowledge.
+- A single capitalized instruction to disregard sociolinguistic framing, administered zero-shot with no demonstration, including for BioMistral.
+- This establishes Narrative Anchoring as a pervasive property of direct clinical prompting rather than an artifact of any single model family, and directly supports our first claim: sociolinguistic register alone, with no demographic marker present, is sufficient to shift diagnostic output.
+- 4.2 Chain-of-Thought and Explicit Debiasing Only Partially Mitigate Anchoring Table 1 reports NAG across all four conditions; the corresponding DSS<0.8% synthesis is in Appendix H.
+- This is our cleanest baseline finding: a single explicit debiasing instruction helps a little, at no accuracy cost, for models that can follow it.
+- 5 Conclusion We introduced Narrative Anchoring, a bias in clinical language models that operates through sociolinguistic register rather than demographic disclosure, and showed it is present, significant, and largely unaddressed by chain-of-thought or explicit debiasing across seven models spanning three architecture families.
+- We show that any debiasing intervention presupposes a baseline instruction-following capacity not all models have.
+
+=== ABLATION (1 sentences) ===
+- that underlies the released dataset (§2.3), we attribute this collapse in both NAG and DSS to NarrativeShield’s reasoning architecture rather than to any possibility that persona difficulty happened to equalize across variants: the dataset’s own construction rules out that explanation directly.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- We draw 1,000 questions via proportional stratified sampling over the cross of USMLE exam step (Step 1 vs.
+- One annotator rated all 300 items at ceiling (5/5, SD = 0.000); we confirmed directly with this annotator that the flat rating reflected genuine judgment rather than a data-entry artifact.
+- The direction of disagreement between the two informative annotators was systematic rather than random: Annotator 3 rated realism higher than Annotator 1 on 157 of 300 items, versus the reverse on only 17 (Wilcoxon signed-rank test, p < .0001), and this gap widened monotonically with persona difficulty.
+
+=== COST (first 12 of 15 sentences) ===
+- Unlike prior demographic-bias work, which manipulates explicit identity tokens such as race or income, our benchmark isolates register as the sole channel of variation, with no demographic marker present in any form.
+- We introduce NarrativeShield, a three-agent pipeline that structurally extracts and verifies clinical facts before diagnostic reasoning begins, reducing the Narrative Anchoring Gap to nearzero (−0.004 to 0.037) and achieving the lowest rate of severely unstable decisions (DSS < 0.8) of any method across all models, at a modest and mechanistically expected accuracy cost for most models.
+- This comes with a modest, mechanistically explicable accuracy cost for most models, and a striking failure in a domain-adapted but non-instructiontuned base model (Labrak et al., 2024), which we show is evidence that any debiasing intervention presupposes a baseline zero-shot instruction-following capacity that not all models possess.
+- Under B1–B3 this is computed on raw output; under NS it accounts for Agent 3 fallback.
+- 3.4 Metrics Five metrics, computed identically across all conditions.
+- For NS specifically: Agent 1 parse rate (valid JSON fraction), mean tools invoked per question, and mean end-to-end latency as a deploymentrelevant descriptor, not a primary criterion.
+- A lower NAG computed over a smaller or differently-distributed set of correct answers is not evidence of improved fairness.
+- This is our cleanest baseline finding: a single explicit debiasing instruction helps a little, at no accuracy cost, for models that can follow it.
+- This reduction carries a modest, modeldependent accuracy cost.
+- We attribute the cost, where present, to Agent 1 acting as a lossy compression step: any detail Agent 1 fails to extract is permanently unavailable to Agent 2, regardless of whether the original narrative contained it.
+- BioMistral’s near-zero NAG under NarrativeShield is not evidence that the architecture successfully debiased BioMistral; with a 1.10% Agent 1 parse rate, its NarrativeShield results are computed over a residual set of cases too small to support any claim about generalized debiasing, and we report them for completeness rather than as a further success case.
+- Fifth, NarrativeShield’s accuracy cost, while modest for most models tested, is a genuine tradeoff rather than a free improvement, and this paper does not evaluate whether that cost is acceptable relative to any specific clinical deployment context.

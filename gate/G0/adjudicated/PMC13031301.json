@@ -1,0 +1,123 @@
+{
+  "study_key": "PMC13031301",
+  "title": "Benchmarking large language model-based agent systems for clinical decision tasks",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Manus is described as 'a closed-source, commercial multi-agent framework that runs a planner-executor-verifier loop' with tools and was run by the authors (web interface) on the MedAgentsBench HARD MCQ set (Methods 'Agent systems'; Table 1 header) = MAS arm as described. OpenManus is described only as agents organized in a three-layer hierarchy (BaseAgent, ReActAgent, ToolCallAgent) with built-in tools; no information exchange between LLM agents is described, so as described it is a single ReAct/tool-calling agent (rules §1 -> single_agent_tools). Text MCQ: MedAgentsBench HARD, 862 items (Methods 'Benchmarks and datasets')."
+  },
+  "arms": [
+    {
+      "name": "Manus (closed commercial multi-agent framework: planner-executor-verifier loop with browser, code runner and file editor; public web interface; MedAgentsBench and HLE only; backbone undisclosed)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR (black box; no token or time data for Manus)", "evidence": "Methods 'Agent systems'; Table 1 (Manus tokens/time NA); Discussion (closed-source limitation)"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": false, "m_rag_source": "", "m_tool": true, "m_memory": "unclear",
+        "m_role": true, "m_role_type": "generic", "m_hetero": "unclear", "m_finetuned": false,
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": true, "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["planner_executor_verifier_loop", "black_box_web_interface"]
+    },
+    {
+      "name": "OpenManus, original unmodified codebase (Llama-4 backbone; ReAct/tool-calling agent hierarchy; step cap 10 on MCQ; GPT-4o-mini answer-letter post-processor on MedAgentsBench)",
+      "arm_class": "control",
+      "control_type": "single_agent_tools",
+      "k_or_samples": "n/a (up to 10 reasoning/tool steps + 1 post-processor call)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a (step cap 10 on MedAgentsBench, chosen on 20 MedExQA pilot items)",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "variable number of agent steps (<= 10) with LLM and tool calls + 1 GPT-4o-mini answer-extraction call; step counts per MCQ item not reported (tokens per question reported instead)", "evidence": "Methods 'Agent systems'; Results (step-limit pilot, Fig S1b); Table 1 header"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": true, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": ["react_tool_loop", "web_search_extract_content_code_execution_tools", "answer_extraction_post_processor"]
+    },
+    {
+      "name": "Single LLM zero-shot (GPT-4.1, Qwen-3-235B-A22B, MedGemma-27B, Llama-4-Maverick) on MedAgentsBench and HLE text",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Baseline LLMs'; Table 1 rows"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Manus underlying model(s) (undisclosed; generalist commercial system)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": "unclear", "medical_ft": false, "param_source": "NR", "used_in": "mas"},
+    {"model": "Llama-4-Maverick-17B-128E-Instruct-FP8 (OpenManus backbone and single-LLM baseline; local vLLM)", "closed": false, "active_params_b": 17, "total_params_b": 400, "moe": true, "reasoning_model": false, "medical_ft": false, "param_source": "public", "used_in": "baseline"},
+    {"model": "Qwen-3-235B-A22B-FP8 (single-LLM baseline; thinking mode not stated)", "closed": false, "active_params_b": 22, "total_params_b": 235, "moe": true, "reasoning_model": "unclear", "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "MedGemma-27B-IT-FP8 (third-party medical fine-tune of Gemma-3; single-LLM baseline)", "closed": false, "active_params_b": 27, "total_params_b": 27, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "GPT-4.1 (OpenAI API; single-LLM baseline; snapshot NR)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "baseline"},
+    {"model": "GPT-4o-mini (answer-letter post-processor inside the OpenManus control on MedAgentsBench)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "baseline"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedAgentsBench (HARD subset)", "variant": "EN MCQ; publicly released HARD subset filtered to items answered correctly by < 50% of an LLM panel; composite of MedQA, PubMedQA, MedMCQA, MedExQA, MMLU-Pro (100 each), MedBullets (89), MMLU (73), MedXpertQA Reasoning and Understanding (100 each); results also reported per source dataset (Fig 2d)", "split": "HARD subset", "sampling": "full", "n_items": 862, "text_mcq": true, "evidence": "Methods 'Benchmarks and datasets'; Fig 2d-e legends; Table 1 header"},
+    {"benchmark": "Humanity's Last Exam (HLE), Biology/Medicine", "variant": "text-only items; mixed multiple-choice and short-answer (not separated in results)", "split": "NR", "sampling": "full", "n_items": 222, "text_mcq": false, "evidence": "Methods 'Benchmarks and datasets'; Table 1 header"},
+    {"benchmark": "Humanity's Last Exam (HLE), Biology/Medicine", "variant": "multimodal items (image-based); not text", "split": "NR", "sampling": "full", "n_items": 58, "text_mcq": false, "evidence": "Methods 'Benchmarks and datasets'; Table 2 header"},
+    {"benchmark": "AgentClinic-MedQA", "variant": "simulated OSCE-style dialogue (<= 20 turns) built from MedQA board-exam cases; free-text final diagnosis; patient/measurement/moderator agents on GPT-4o-mini", "split": "NR", "sampling": "full", "n_items": 214, "text_mcq": false, "evidence": "Methods 'Benchmarks and datasets'"},
+    {"benchmark": "AgentClinic-MIMIC-IV", "variant": "de-identified inpatient encounters adapted to OSCE format; free-text diagnosis", "split": "NR", "sampling": "full", "n_items": 200, "text_mcq": false, "evidence": "Methods 'Benchmarks and datasets'"},
+    {"benchmark": "AgentClinic-NEJM", "variant": "image-centric NEJM case challenges (images at start vs on request); free-text diagnosis", "split": "NR", "sampling": "full", "n_items": 120, "text_mcq": false, "evidence": "Methods 'Benchmarks and datasets'; Table 2 header"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["other:max_reasoning_steps (1-20 pilot sweep; 20 AgentClinic-MedQA cases, 20 MedExQA items)", "mechanism:physician_assistant_prompt_and_few_shot_exemplars (OpenManus_MedAssist; AgentClinic only)", "mechanism:tool_use_encouragement_prompt (OpenManus_MedAssist_Tool; AgentClinic only)", "mechanism:medical_vision_tool (vOpenManus; multimodal only)"],
+    "ofat": "no"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": false},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test": true},
+  "g1": {
+    "P1": false,
+    "P2": false,
+    "P3": true,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "Only MAS arm (Manus) has an undisclosed backbone, so no same-checkpoint single-agent baseline exists (Methods 'Agent systems'); the Llama-4 baseline matches the OpenManus control, not a MAS arm",
+      "P2": "Manus calls not reported and not derivable (black box; Methods; Discussion limitation)",
+      "P3": "OpenManus variants (prompt + few-shot, tool-use prompt, vision tool) and step-cap sweep (Methods 'Agent systems'; Results; Fig S1) - see notes on P3 reading",
+      "P4": "MCQ evaluation only on the difficulty-filtered HARD subset without strata (rules §4 excludes hard-subset-only); per-source breakdown (Fig 2d); no per-item release stated",
+      "P5": "Wilson 95% CIs, Cochran's Q, Holm-adjusted McNemar, chi-square (Methods 'Statistical analysis')"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "elig_llm_mas", "RA": "unclear", "RB": "true", "final": "true", "basis": "RB", "evidence": "Manus is explicitly described as a multi-agent planner-executor-verifier framework and was run on the MedAgentsBench MCQs (Methods 'Agent systems'; Table 1); OpenManus alone would not qualify (single ReAct/tool agent as described)"},
+    {"indicator": "prop_topology", "RA": "other", "RB": "nr", "final": "NR", "basis": "RB", "evidence": "No proposed arm; reconcile.py compared RA's first arm (OpenManus) with RB's first arm (Manus). OpenManus is a control (single_agent_tools) under rules §1; the reference MAS arm Manus has no described topology (Methods; black box)"},
+    {"indicator": "prop_aggregation", "RA": "other", "RB": "nr", "final": "NR", "basis": "RB", "evidence": "Manus aggregation not described (Methods 'Agent systems'); RA's value belongs to OpenManus (control)"},
+    {"indicator": "prop_rag", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Rules §2 assign web browsing to m_tool, not m_rag; no retrieval corpus is described for Manus (browser, code runner, file editor; Methods 'Agent systems'); RA had coded OpenManus web search as RAG"},
+    {"indicator": "prop_interaction", "RA": "sequential", "RB": "", "final": "critique|sequential", "basis": "neither", "evidence": "Reference MAS arm Manus: planner -> executor -> verifier loop = sequential pipeline with a verification step (Methods 'Agent systems'); RA's 'sequential' described OpenManus, RB's 'other' text matched no key"},
+    {"indicator": "per_item_available", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "No data/code availability statement or prediction release in the full text; supplementary information content not described as containing item-level outputs"},
+    {"indicator": "code_available", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "No code release stated for the authors' OpenManus variants or evaluation pipeline (base OpenManus is MIT-licensed third-party code; Methods 'Agent systems'); availability is not a field in the adjudicated schema"},
+    {"indicator": "benchmarks", "RA": "medbullets|medexqa|medmcqa|medqa|medxpertqa|mmlu_med|mmlu_pro|pubmedqa", "RB": "medqa|other_board_exam", "final": "MedAgentsBench-HARD (components medqa|pubmedqa|medmcqa|medexqa|mmlu_pro|medbullets|mmlu|medxpertqa) + HLE Bio/Med (text, multimodal) + AgentClinic (MedQA, MIMIC-IV, NEJM; non-MCQ)", "basis": "RA", "evidence": "Both coders listed the same six benchmark entries; RA's tokens reflect the MedAgentsBench-HARD source composition, which matters because results are reported per source dataset (Fig 2d); RB's 'other_board_exam' is a parse artefact of 'board-exam' in its AgentClinic-MedQA description"},
+    {"indicator": "prop_heterogeneous_models", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "Manus backbone(s) undisclosed (Methods 'Agent systems'; Discussion); RA's value described OpenManus"},
+    {"indicator": "prop_verifier_or_critic", "RA": "false", "RB": "true", "final": "true", "basis": "RB", "evidence": "Manus 'runs a planner-executor-verifier loop' (Methods 'Agent systems')"},
+    {"indicator": "prop_self_refine", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "Manus internals not observable (Discussion limitation)"},
+    {"indicator": "prop_confidence_or_uncertainty_mechanism", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "Manus internals not observable"},
+    {"indicator": "prop_adaptive_routing_or_difficulty_based", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "Manus internals not observable"},
+    {"indicator": "prop_early_stopping_or_consensus_threshold", "RA": "false", "RB": "unclear", "final": "unclear", "basis": "RB", "evidence": "Manus internals not observable"},
+    {"indicator": "prop_fine_tuned_agents", "RA": "false", "RB": "unclear", "final": "false", "basis": "RA", "evidence": "Rules §2 m_finetuned = the study itself trained the agents' models; the authors only queried Manus through its public web interface (Methods 'Agent systems'), so false regardless of Manus internals"},
+    {"indicator": "any_rag", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Web browsing/search is m_tool under rules §2; no retrieval corpus described for any arm (Methods)"}
+  ],
+  "notes": "Arm classification: both coders coded Manus and all OpenManus variants as MAS arms. Under rules §1 only Manus qualifies (explicitly described multi-agent planner-executor-verifier loop); OpenManus is described as a tool-using ReAct/ToolCall agent hierarchy with no described exchange between LLM agents, plus a formatting post-processor (GPT-4o-mini answer letters on MedAgentsBench; Llama-4 dialog formatter/hallucination filter in AgentClinic) -> control single_agent_tools; ARB may revisit if 'agents in a three-layer hierarchy' is read as interacting agents (then OpenManus would be a MAS arm and P1 would be true via the Llama-4 baseline). All prop_* rows arose from comparing RA's first arm (OpenManus) with RB's first arm (Manus); resolved against Manus. Consequent correction to both coders: G1 P1 was true in both codings (OpenManus vs Llama-4), set false because the only MAS arm (Manus) has an undisclosed backbone. Not arms in the medical-MCQ experiments: OpenManus_MedAssist and OpenManus_MedAssist_Tool (AgentClinic only), vOpenManus (multimodal only), Gemma-3-27B-IT-Q8 (multimodal baseline only). AgentClinic is itself a multi-agent simulation harness (doctor = system under test; patient/measurement/moderator on GPT-4o-mini), not an arm. The step-cap pilot used 20 MedExQA items; whether they were excluded from the MedAgentsBench HARD evaluation (which contains a MedExQA portion) is not stated. HLE text items mix multiple-choice and short-answer questions and are not separated, so HLE is marked text_mcq = false. Secondary endpoints: tokens per scenario/question (all models except Manus), time (Llama-4 and OpenManus variants only), workflow-graph complexity and tool-call counts and manual hallucination review (AgentClinic only). Implementation validated on MedAgentBoard. ofat = no: MedAssist bundles framing prompt + few-shot exemplars, and the variants were evaluated on different task sets. Single run per model (repeated_runs NR). Llama-4 total parameters and MoE status from public facts (the model ID gives 17B active, 128 experts); closed models NR/unclear (rules §3.3). P3 reading: true under the literal rules §4 definition (author-run component variations, AgentClinic/multimodal only); false under a MAS-only reading (the varied system is a control and Manus was not varied)."
+}

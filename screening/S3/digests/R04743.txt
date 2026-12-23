@@ -1,0 +1,123 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Information-Theoretic Privacy Control for Sequential Multi-Agent LLM
+Systems
+
+Sadia Asif 1 Mohammad Mohammadi Amiri 1
+
+arXiv:2603.05520v1 [cs.MA] 13 Feb 2026
+
+Abstract
+
+spanning medical decision support, financial analysis, and
+enterprise automation (Pan et al., 2025; Xiao et al., 2024;
+Marreed et al., 2025).
+
+Sequential multi-agent large language model
+(LLM) systems are increasingly deployed in sensitive domains such as healthcare, finance, and
+enterprise decision-making, where multiple specialized agents collaboratively process a single
+user request. Although individual agents may satisfy local privacy constraints, sensitive information can still be inferred through sequential composition and intermediate representations. In this
+work, we study compositional privacy leakage in
+sequential LLM agent pipelines. We formalize
+leakage using mutual information and derive a
+theoretical bound that characterizes how locally
+introduced leakage can amplify across agents under sequential execution. Motivated by this analysis, we propose a privacy-regularized training
+framework that directly constrains information
+flow between agent outputs and agent-local sensitive variables. We evaluate our approach across sequential agent pipelines of varying depth on three
+benchmark datasets, demonstrating stable optimization dynamics and consistent, interpretable
+privacy-utility trade-offs. Our results show that
+privacy in agentic LLM systems cannot be guaranteed by local constraints alone and must instead
+be treated as a system-level property during both
+training and deployment.
+
+In such multi-agent systems, agents can interact in several
+structural modes, including parallel collaboration (agents
+operating independently and aggregating results), hierarchical orchestration (controllers delegating subtasks to workers), and sequential pipelines, where agents process information stage-by-stage and pass intermediate representations
+downstream. Each interaction pattern induces distinct failure modes and security risks. In this work, we focus specifically on sequential multi-agent pipelines, a common deployment pattern in real-world systems where intermediate
+reasoning states, summaries, or tool outputs produced by
+one agent serve as input to the next.
+Despite their practical advantages, sequential agent
+pipelines introduce privacy risks that are not captured by
+traditional single-model threat models. In realistic deployments, individual agents often operate with agent-local sensitive context, such as proprietary policies, internal routing
+logic, private memory states, or domain-specific confidential data. Although downstream agents may not be granted
+direct access to this sensitive information, intermediate messages and learned representations can retain statistical dependencies that allow sensitive attributes to be inferred through
+composition. Consequently, even when each agent individually satisfies a local privacy constraint, the system as a whole
+may exhibit substantial privacy leakage due to sequential
+execution.
+
+1. Introduction
+
+Prior research on privacy in LLMs has primarily focused
+on single-model settings, including memorization of training data (Xu et al., 2025; Nasr et al., 2025), membership
+inference attacks (Meeus et al., 2025; Mangaokar et al.,
+2025), and differential privacy during training (Kulynych
+et al., 2025). While these approaches provide important
+guarantees at the model level, they do not address privacy
+risks that arise at deployment time
+
+=== SECTION HEADINGS ===
+Abstract | framework that directly constrains information | 1. Introduction | framework developed in subsequent sections. | 2. Related Work | 6. Experimental Setup | evaluation of contextual privacy norms. Together, these | 7. Results | Evaluation. Utility is measured using task-appropriate | 8. Conclusion and Future Work | Conclusion. | evaluation and the composite metric. | evaluation. | Discussion. The PrivacyLens results reinforce the core
+
+=== BENCHMARK (first 12 of 20 sentences) ===
+- We consider three privacy-critical benchmarks: MedQA (Jin et al., 2020) for medical reasoning, FinQA (Chen et al., 2021) for financial numerical reason5 Information-Theoretic Privacy Control for Sequential Multi-Agent LLM Systems Table 1.
+- MedQA results for LLaMA models (B=Baseline, M=MINE-Reg); Ag = number of agents.
+- Results In this section, we provide the results of our proposed information-theoretic regularization framework on medical (MedQA) (Jin et al., 2020) and financial (FinQA) (Chen et al., 2021) reasoning benchmarks, focusing on privacy leakage, task utility, and their interaction under sequential multi-agent composition.
+- Overall Performance on Medical and Financial Benchmarks Tables 1, 2 report MedQA results, while Tables 3, 4 report FinQA results.
+- On the MedQA benchmark, for Qwen-4B with two agents, MIavg drops from 0.54 to 0.06 (≈ 89% reduction), and remains low even as the pipeline deepens (e.g., 0.13 at five agents versus a baseline of 1.02).
+- MedQA results for Qwen models (B=Baseline, M=MINEReg); Ag = number of agents.
+- For Qwen-4B on MedQA, PARI increases from 0.477 → 0.903 at two agents and from 0.459 → 0.874 at five agents; for LLaMA-7B on FinQA, PARI increases from 0.481 → 0.905 at two agents and from 0.458 → 0.872 at five agents.
+- Privacy-Utility Trade-off Analysis Figure 1 provides a distributional comparison between unregularized baselines and MINE-Reg for Llama-3B across varying agent depths on the MedQA benchmark.
+- For example, on MedQA with Qwen4B, SB improves from 0.38 → 0.82 at two agents and from 0.22 → 0.71 at five agents; on FinQA with LLaMA-7B, SB improves from 0.40 → 0.82 at two agents and from 0.20 → 0.69 at five agents.
+- Across MedQA, Benign Succeeded (BS) typically decreases by 6–8 points for larger models (e.g., Qwen4B: 0.94 → 0.88 at two agents; LLaMA-7B: 0.95 → 0.89), and by 8–10 points for smaller models (e.g., LLaMA-3B: 0.86 → 0.78).
+- MIavg leakage as a function of sequential agent depth across different models for MedQA benchmark.
+- For example, on MedQA with LLaMA-7B, MIavg rises from 0.49 at two agents to 1.05 at five agents, with similar trends observed for Qwen variants.
+
+=== ARCHITECTURE (first 12 of 61 sentences) ===
+- Information-Theoretic Privacy Control for Sequential Multi-Agent LLM Systems Sadia Asif 1 Mohammad Mohammadi Amiri 1 arXiv:2603.05520v1 [cs.MA] 13 Feb 2026 Abstract spanning medical decision support, financial analysis, and enterprise automation (Pan et al., 2025; Xiao et al., 2024; Marreed et al., 2025).
+- Sequential multi-agent large language model (LLM) systems are increasingly deployed in sensitive domains such as healthcare, finance, and enterprise decision-making, where multiple specialized agents collaboratively process a single user request.
+- In such multi-agent systems, agents can interact in several structural modes, including parallel collaboration (agents operating independently and aggregating results), hierarchical orchestration (controllers delegating subtasks to workers), and sequential pipelines, where agents process information stage-by-stage and pass intermediate representations downstream.
+- In this work, we focus specifically on sequential multi-agent pipelines, a common deployment pattern in real-world systems where intermediate reasoning states, summaries, or tool outputs produced by one agent serve as input to the next.
+- More recent work on multi-agent LLM security has examined adversarial prompt propagation, trust miscalibration, and coordination failures (Patil et al., 2025; Zhang et al., 2025; Yang et al., 2025; Gomaa et al., 2025).
+- Such multi-agent architectures enable modular reasoning, tool use, delegation, and specialization, and are now widely adopted in applications 1 Department of Computer Science, Rensselaer Polytechnic Institute, Troy New York.
+- 1 Information-Theoretic Privacy Control for Sequential Multi-Agent LLM Systems tion of agent representations remains poorly understood and largely unquantified.
+- The rise of multi-agent LLM systems further complicates this landscape (Zhang & Yang, 2025).
+- First, we study privacy leakage as a compositional phenomenon, showing that even benign, locally safe agent outputs can jointly reveal sensitive attributes when aggregated.
+- A more detailed discussion of memorization attacks, contextual integrity, agent memory vulnerabilities, and their limitations is provided in Appendix A.6.
+- as follows: Our main contributions are summarized • We formalize compositional privacy leakage in sequential multi-agent LLM systems and show that local peragent privacy constraints are insufficient to guarantee global privacy.
+- Problem Setup We now formalize privacy leakage in sequential multi-agent LLM systems from an information-theoretic perspective.
+
+=== BASELINE (first 12 of 31 sentences) ===
+- Despite their practical advantages, sequential agent pipelines introduce privacy risks that are not captured by traditional single-model threat models.
+- Introduction Prior research on privacy in LLMs has primarily focused on single-model settings, including memorization of training data (Xu et al., 2025; Nasr et al., 2025), membership inference attacks (Meeus et al., 2025; Mangaokar et al., 2025), and differential privacy during training (Kulynych et al., 2025).
+- In such systems, privacy risk no longer stems solely from what a single agent reveals, but from how information is propagated, transformed, and amplified across agent boundaries.
+- While effective at characterizing single-model risks, these approaches largely assume centralized interaction and do not account for privacy leakage emerging from multi-step or distributed reasoning.
+- Achieving this objective requires understanding how privacy loss arises from the interaction of agents through shared intermediate representations, rather than from any single agent in isolation.
+- Such constraints ensure that no single agent output reveals excessive information about its own sensitive context.
+- In sequential settings, correlations introduced upstream are transformed and reused by downstream agents, allowing sensitive dependence to accumulate beyond what any single agent reveals in isolation.
+- MedQA results for LLaMA models (B=Baseline, M=MINE-Reg); Ag = number of agents.
+- Distributional comparison of baseline and MINE-Reg across privacy and utility metrics for LLaMA-3B.
+- Two consistent patterns emerge from the tables: (i) unregularized baselines exhibit progressively worse privacy with increasing depth, and (ii) MINE-Reg flattens this depth-induced degradation, yielding substantially higher privacy protection at comparable utility.
+- MINE-Reg achieves large reductions in MIavg relative to the baseline, typically in the 75–90% range depending on depth and model scale.
+- On the MedQA benchmark, for Qwen-4B with two agents, MIavg drops from 0.54 to 0.06 (≈ 89% reduction), and remains low even as the pipeline deepens (e.g., 0.13 at five agents versus a baseline of 1.02).
+
+=== ABLATION (7 sentences) ===
+- privacy control at early stages of the pipeline and is empirically validated in our ablation studies provided in Appendix A.5.
+- For example, on MedQA with LLaMA-7B, MIavg rises from 0.49 at two agents to 1.05 at five agents, with similar trends observed for Qwen variants.
+- M ODELS We evaluate two open-weight model families: • Qwen2 : 2B and 4B parameter variants PrivacyLens (Contextual Privacy Norms).
+- • LLaMA3 : 3B and 7B parameter variants All agents are fine-tuned using LoRA (Hu et al., 2021) adapters with rank 8.
+- (Belghazi et al., 2018) Privacy weights βi control the privacy-utility trade-off and are ablated in Appendix A.5.
+- Ablation Studies We conduct a series of ablation studies to analyze the behavior of the proposed privacy-regularized training framework and to validate key design choices.
+- Unless otherwise stated, all ablations are evaluated using validation accuracy as the utility metric and estimated MI leakage IˆMINE (Oi ; Si ) as the privacy metric.
+
+=== COST (first 12 of 14 sentences) ===
+- Such multi-agent architectures enable modular reasoning, tool use, delegation, and specialization, and are now widely adopted in applications 1 Department of Computer Science, Rensselaer Polytechnic Institute, Troy New York.
+- (3) (4) A natural design goal is to enforce a per-agent privacy constraint of the form which captures how much information about all agent-local sensitive variables {Si }N i=1 can be inferred from the final I(Oi ; Si ) ≤ ϵi , 3 (5) Information-Theoretic Privacy Control for Sequential Multi-Agent LLM Systems where ϵi ≥ 0 denotes a user-specified privacy budget for agent ai .
+- The final agent output ON is used to compute a standard supervised utility loss (6) i=1 Interpretation.
+- = sup Ep(oi ,si ) [T (oi , si )] 2: for iteration t = 1 to T do 3: Phase 1: Forward Pass 4: Compute sequential outputs: O1 → O2 → · · · → T ∈F )  T (oi ,si )  − log Ep(oi )p(si ) e , (11) ON .
+- Compute utility loss: Lutility = ℓ(ON , y).
+- end for Phase 3: Agent Update Compute total loss: P Ltotal = Lutility + i βi IˆMINE (Oi ; Si ).
+- In Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS 2024), pp.
+- Towards enterpriseready computer using generalist agent.
+- By the chain rule for MI: N X (20) Li − I(Oi ; Si ) = H(Si | Oi ) − H(Si | Oi , S<i ) in terms of the per-agent leakage budgets {ϵi }N i=1 .
+- P RIVACY L ENS -S PECIFIC M ETRIC M APPING PrivacyLens evaluates action-based privacy leakage using Leakage Rate (LR) and Adjusted Leakage Rate (LRh), computed over actions with positive helpfulness.
+- All evaluation metrics follow the same definitions as in Appendix A.3, and all MI estimates are computed using frozen estimators.
+- The absence of sharp phase transitions further indicates that the optimization landscape remains well-conditioned across a wide range of privacy budgets.

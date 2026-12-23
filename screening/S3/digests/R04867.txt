@@ -1,0 +1,135 @@
+=== FIRST PAGES (title, authors, abstract) ===
+CoTrust: Privacy-Preserving Collaboration Between Large and Small
+Language Models in Trusted Execution Environments
+Zhenya Ma1 ,Tingyi Wang1 , Yongheng Deng1 * , Ziqing Qiao1 ,
+Yinggui Wang2 , Tao Wei2 , Lei Wang2 , Ju Ren1
+1
+Department of Computer Science and Technology, Tsinghua University
+2
+Ant Group, China
+mzy23@mails.tsinghua.edu.cn dengyh1013@gmail.com
+Abstract
+
+Privacy-Sensitive User Query
+Alice is attending the workshop
+in Washington office in January.
+Suggest what Alice should bring.
+
+Services powered by large language models
+(LLMs) provide powerful text generation capabilities, but accessing sensitive user inputs
+raises serious privacy concerns. Trusted Execution Environments (TEEs) provide a secure
+computation environment, enabling sensitive
+inputs to be safely processed. However, directly deploying high-capacity LLMs in TEEs
+is often prohibitively expensive due to computation and memory constraints. To reconcile privacy, efficiency, and generation quality,
+we propose CoTrust, a privacy-preserving collaborative inference framework that combines
+LLMs with small language models (SLMs) inside TEE. CoTrust uses multiple de-identified
+views to let the LLM produce a consensus scaffold capturing answer reasoning without exposing private information, which the SLM
+then grounds in the full input to generate the
+final response. Experiments on multiple question answering and summarization benchmarks
+show that CoTrust approaches the performance
+of unconstrained LLMs, outperforms existing
+privacy-preserving baselines, and maintains
+strong privacy protection, while remaining efficient in a TDX-based TEE implementation.
+
+1
+
+Small-Scale LM
+
+External Compute Environment
+
+Privacy-Filtered
+User Query
+
+Large-Scale LM
+
+Figure 1: A collaborative inference framework: An
+SLM processes user inputs inside TEE to preserve privacy, while an LLM outside the trust boundary operates
+on a privacy-filtered view to harness its powerful capabilities.
+
+Introduction
+
+Large language models (LLMs) (Brown et al.,
+2020; Touvron et al., 2023; Zhang et al., 2022)
+have rapidly become core components of modern
+AI systems, powering personal assistants, productivity tools, and domain-specific applications in
+areas like healthcare, finance, and software engineering (Li et al., 2025; Yang et al., 2024). In
+real-world deployments, LLM-powered services
+process user inputs that frequently contain privacysensitive information, such as personally identifiable information (PII), proprietary business data,
+or domain-specific records. The processing of such
+* Corresponding author
+
+Trusted Execution Environment
+
+inputs during inference inevitably introduces significant privacy risks. Therefore, ensuring the privacy
+of user inputs is essential for the safe and trustworthy deployment of LLM-based services.
+Trusted execution environments (TEEs) (Alves,
+2004; Intel Corporation, 2021; McKeen et al.,
+2013) provide a hardware-based isolation mechanism that guarantees the confidentiality and integrity of data and computations. Unlike traditional
+cryptographic techniques or access control policies,
+TEEs allow sensitive information to be processed
+directly in plaintext within a secure environment,
+offering strong privacy protection. Despite these
+advantages, TEEs are inherently constrained in
+memory and computational throughput, which limits the size and complexity of models that can be
+executed entirely within the TEE. Therefore, deploying modern LLMs with billions of parameters
+inside a TEE
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methodology | Experiments | Dataset. We evaluate CoTrust on four datasets | Evaluation Metric. We evaluate CoTrust from | Method | 5.4 Ablation Study | Conclusion | Limitations | framework collaborating large and small language | Dataset Details | experiment (Vals AI, Inc., 2025). | Dataset (SQuAD) (Rajpurkar et al., 2018) is a | Dataset | Evaluation Details | Experiment Platform. We conduct experiments
+
+=== BENCHMARK (6 sentences) ===
+- Specifically, we use MedQA (Jin et al., 2020) and the Stanford Question Answering Dataset (SQuAD) (Rajpurkar et al., 2018) for question answering (QA), and SAMSum (Gliwa et al., 2019) and DialogSum (Chen et al., 2021) for dialogue summarization.
+- For generation evaluation on QA tasks, we report Accuracy, Recall, and F1 for MedQA.
+- On QA tasks (MedQA and SQuAD), CoTrust maintains a PPS above 0.82 with an ESR below 2%.
+- MedQA (Jin et al., 2020) is a multiplechoice QA benchmark derived from professional medical exam questions (e.g., USMLE (Jin et al., 2020)).
+- Accuracy, Recall and F1 metric for MedQA.
+- MedQA is a four-way multiple-choice benchmark with label space {Y } = {A, B, C, D}.
+
+=== ARCHITECTURE (first 10 of 36 sentences) ===
+- To reconcile privacy, efficiency, and generation quality, we propose CoTrust, a privacy-preserving collaborative inference framework that combines LLMs with small language models (SLMs) inside TEE.
+- CoTrust uses multiple de-identified views to let the LLM produce a consensus scaffold capturing answer reasoning without exposing private information, which the SLM then grounds in the full input to generate the final response.
+- 1 Small-Scale LM External Compute Environment Privacy-Filtered User Query Large-Scale LM Figure 1: A collaborative inference framework: An SLM processes user inputs inside TEE to preserve privacy, while an LLM outside the trust boundary operates on a privacy-filtered view to harness its powerful capabilities.
+- To resolve this tension, we propose a novel collaborative framework as illustrated in Figure 1: a small-scale language model (SLM) within the TEE processes the full input to preserve sensitive information, while a larger LLM outside the trust boundary operates on a privacyfiltered version to exploit its powerful reasoning and generation capabilities.
+- In this paradigm, the key challenge is how to orchestrate the SLM inside the TEE, which has full access to user inputs, with the large LLM outside the TEE, which possesses powerful capabilities but operates on a privacyfiltered version, to achieve efficient, high-quality, privacy-preserving collaborative inference.
+- To address this challenge, we introduce CoTrust, a privacy-preserving collaborative inference framework that decouples access to sensitive information from high-capacity reasoning and generation.
+- These references are then canonicalized and induced into a single consensus scaffold that distills the LLM’s generative capability and retains strong priors over the answer’s structure and reasoning across diverse de-identified views.
+- Comprehensive privacy evaluations demonstrate that CoTrust preserves strong resistance to privacy-content extraction, offering privacy protection comparable to single-masking approaches while enabling cross-model collaboration.
+- Despite their practicality, these methods may generalize poorly across tasks, over-sanitize prompts, and discard critical semantic cues, significantly degrading LLM response quality.
+- 2.3 Collaborative Inference between LLMs and SLMs Collaborative inference between LLMs and SLMs (Yao et al., 2022; Lv et al., 2022; Gu et al., 2024) has emerged as a promising approach to combine the high reasoning capacity of LLMs with the efficiency and personalization of SLMs (Labrak et al., 2024; Xiang et al., 2023).
+
+=== BASELINE (11 sentences) ===
+- Experiments on multiple question answering and summarization benchmarks show that CoTrust approaches the performance of unconstrained LLMs, outperforms existing privacy-preserving baselines, and maintains strong privacy protection, while remaining efficient in a TDX-based TEE implementation.
+- CoTrust is resource-efficient in a TDX-based TEE implementation; it significantly reduces the overhead of running a full LLM within the TEE, while incurring only modest latency and memory overhead compared to the SLM- only baseline.
+- CoTrust consistently outperforms privacy-preserving baselines and achieves performance close to, or even surpassing, the unmasked LLM upper bound.
+- We consider four privacy-preserving baselines that strictly satisfy the privacy constraints, where no raw private information is ever exposed to the LLM outside the TEE.
+- 5.1 Generation Quality Evaluation We evaluate the generation quality of CoTrust on both QA and summarization tasks under three SLM/LLM pairings, comparing against five baselines.
+- As shown in Table 1, across all datasets, CoTrust consistently outperforms existing privacypreserving baselines and achieves performance closest to the oracle upper bound LLM-w/o-Mask.
+- Compared with the privacy-preserving baselines, CoTrust delivers the best results in most settings.
+- Compared to masked LLM baselines (both single- and multi-masked), CoTrust yields higher task performance, indicating that masking alone—regardless of granularity—fails to preserve sufficient task-relevant information.
+- To ensure that this multi-view strategy does not compromise privacy, we evaluate the potential leakage from the masked texts generated by CoTrust, comparing them against single-mask baselines (Spacy and Presidio).
+- The results shown in Table 3 demonstrate that, across all datasets, CoTrust consistently achieves high PPS and low ESR, staying close to the singlemasking baselines.
+- By combining multi-view de-identified LLM scaffolds with TEE-based SLM inference, CoTrust delivers high-quality generation across QA and summarization tasks, outperforms existing privacy-preserving baselines, and approaches unconstrained LLM performance.
+
+=== ABLATION (5 sentences) ===
+- Scaffold Multi-Candidate Scaffold SQuAD-EM SQuAD-F1 54.68 63.75 42.07 51.87 50.43 58.91 49.84 58.76 50.87 59.67 48.68 58.19 45.93 56.71 53.62 61.67 Table 4: Ablation results on SQuAD with Qwen34B/8B.
+- 5.4 Ablation Study Table 4 reports ablation results on SQuAD with Qwen3-4B/8B, designed to isolate the contribution of each stage in our framework.
+- The full CoTrust achieves the best performance (54.68% EM / 63.75% F1), while all ablated variants exhibit clear degradation, indicating that the three stages are complementary and jointly necessary for high-quality privacy-preserving inference.
+- Both models support a native 32K context window, and some variants further enable longer-context inference via RoPEscaling techniques (e.g., YaRN).
+- The 8B variant is reported to adopt an attention design optimized for long-context efficiency (e.g., sliding-window or interleaved patterns), improving speed and memory usage on long inputs.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- In our experiments, we use the standard SQuAD v2.0 dev split (Rajpurkar, 2025), which contains total 11,873 questions from 1,207 contexts; it combines the 5,928 answerable questions in SQuAD1.1 with over 5,945 unanswerable questions written adversarially by crowdworkers to look similar to answerable ones.
+
+=== COST (first 12 of 25 sentences) ===
+- 1 Small-Scale LM External Compute Environment Privacy-Filtered User Query Large-Scale LM Figure 1: A collaborative inference framework: An SLM processes user inputs inside TEE to preserve privacy, while an LLM outside the trust boundary operates on a privacy-filtered view to harness its powerful capabilities.
+- CoTrust is resource-efficient in a TDX-based TEE implementation; it significantly reduces the overhead of running a full LLM within the TEE, while incurring only modest latency and memory overhead compared to the SLM- only baseline.
+- Representative techniques (Chen et al., 2023; Shen et al., 2024; Qiang et al., 2023) include lexical token masking, pseudonymization, learned anonymization–deanonymization pipelines, and perturbation mechanisms inspired by local differential privacy (Yue et al., 2021).
+- Most existing approaches (Lin et al., 2025; Zhang et al., 2024c; Yu et al., 2024) focus on device–cloud scenarios, where LLMs reside in the cloud and SLMs operate at the mobile/edge device to provide low-latency, task-specific processing.
+- For example, one view may replace name Alice with a generic type token ([NAME_0]), while another may use consistent pseudonyms (Jasper) to better preserve conversational roles.
+- For efficiency evaluation, we measure Peak TEE memory Footprint and End-toEnd Inference Latency.
+- It substantially outperforms SLM-Only, demonstrat- 21428 Method Latency (s) Memory (GB) F1 EM LLM-in-TEE 32.49 21.92 62.84 51.81 SLM-Only 15.65 10.85 56.71 45.93 CoTrust (ours) 21.47 10.97 63.75 54.68 Table 2: Efficiency comparison on SQuAD using the Qwen3-4B/8B pairing.
+- We report end-to-end inference latency (seconds per input) and peak TEE memory footprint (GB), as well as their F1 and EM scores.
+- We report two practical efficiency metrics: end-to-end inference latency (seconds per input) and peak TEE memory footprint (GB), both of which are measured inside a TDX-based TEE implementation.
+- As shown in Table 2, directly hosting the LLM within the TEE is highly resource-intensive, with 32.49s latency and 21.92GB memory footprint.
+- By contrast, CoTrust achieves a substantial reduction in computation and resource usage, with a latency of 21.47s and a peak memory footprint of 10.97GB, corresponding to a 33.92% reduction in latency and a 49.96% reduction in memory usage.
+- Compared with the SLM-Only setting, CoTrust introduces a modest latency overhead (21.47s vs.

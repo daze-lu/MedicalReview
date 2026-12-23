@@ -1,0 +1,102 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Domain Fine-Tuning vs. Retrieval-Augmented Generation
+for Medical Multiple-Choice Question Answering:
+A Controlled Comparison at the 4B-Parameter Scale
+
+arXiv:2604.23801v1 [cs.CL] 26 Apr 2026
+
+Avi-ad Avraam Buskila
+Department of Information Science and Applied Artificial Intelligence, Bar-Ilan University, Ramat-Gan,
+Israel
+[aviad-avraam.buskila@biu.ac.il]
+
+April 2026
+Abstract
+Practitioners deploying small open-weight large language models (LLMs) for medical
+question answering face a recurring design choice: invest in a domain-fine-tuned model, or
+keep a general-purpose model and inject domain knowledge at inference time via retrievalaugmented generation (RAG). We isolate this trade-off by holding model size, prompt
+template, decoding temperature, retrieval pipeline, and evaluation protocol fixed, and varying
+only (i) whether the model has been domain-adapted (Gemma 3 4B vs. MedGemma 4B,
+both 4-bit quantized and served via Ollama) and (ii) whether retrieved passages from a
+medical knowledge corpus are inserted into the prompt. We evaluate all four cells of this 2×2
+design on the full MedQA-USMLE 4-option test split (1,273 questions) with three repetitions
+per question (15,276 LLM calls). Domain fine-tuning yields a +6.8 percentage-point gain in
+majority-vote accuracy over the general 4B baseline (53.3% vs. 46.4%, McNemar p < 10−4 ).
+RAG over MedMCQA explanations does not produce a statistically significant gain in either
+model, and in the domain-tuned model the point estimate is slightly negative (−1.9 pp,
+p = 0.16). At this scale and on this benchmark, domain knowledge encoded in weights
+dominates domain knowledge supplied in context. We release the full experiment code and
+JSONL traces to support replication.1
+
+1
+
+Introduction
+
+Building reliable medical question-answering systems with small, locally-runnable language
+models is attractive for cost, latency, and privacy reasons, but small models lag larger frontier
+models on clinical benchmarks [11, 6]. Two practical interventions are available to a practitioner
+who is constrained to a fixed parameter budget:
+1. Fine-tuning / continued pretraining on medical corpora, which encodes domain
+knowledge into the model’s weights (e.g., MedGemma [10] on the Gemma [3] backbone).
+2. Retrieval-augmented generation (RAG) [5], which leaves the weights untouched and
+instead conditions the model on retrieved passages from a domain corpus at inference time.
+Both interventions have well-documented benefits on medical benchmarks [13, 12], but they
+are usually compared in different studies, with different backbones, different evaluation sets, and
+different retrieval pipelines. The practitioner’s actual question — at a fixed parameter budget,
+which intervention buys more accuracy? — is rarely answered head-to-head.
+1
+
+Release v1: https://github.com/aviad-buskila/what_makes_it_right/tree/v1.
+
+1
+
+This paper conducts that head-to-head comparison in a controlled 2×2 design (general vs.
+domain-tuned model) × (no RAG vs. RAG) at the 4B-parameter scale. We deliberately use
+small quantized models served via Ollama because that is the deployment profile most accessible
+to clinicians, students, and small clinics.
+Contributions.
+• A controlled, paired comparison of domain fine-tuning and RAG on the full MedQA-USMLE
+4-option test split (1,273 questions, 3 repetitions, 15,276 LLM calls).
+• Statistical evidence (McNemar’s test on paired predictions) that, at 4B parameters, domain
+fine-tuning gives a significant accuracy
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | setups are summarized in Table 1. | Setup | Evaluation set | conclusions. | Results | Setup A | Setup B | Discussion | Conclusion
+
+=== BENCHMARK (first 12 of 16 sentences) ===
+- We evaluate all four cells of this 2×2 design on the full MedQA-USMLE 4-option test split (1,273 questions) with three repetitions per question (15,276 LLM calls).
+- RAG over MedMCQA explanations does not produce a statistically significant gain in either model, and in the domain-tuned model the point estimate is slightly negative (−1.9 pp, p = 0.16).
+- • A controlled, paired comparison of domain fine-tuning and RAG on the full MedQA-USMLE 4-option test split (1,273 questions, 3 repetitions, 15,276 LLM calls).
+- established that scaling plus instruction tuning yields strong USMLE-style performance [11], and GPT-4 demonstrated near- or above-passing performance on USMLE-style items [6].
+- 3.3 Evaluation set We use the test split of MedQA-USMLE 4-option [4] (1,273 items).
+- Each item is a USMLE Step-style multiple-choice question with four options and a single gold answer.
+- 3.4 Retrieval pipeline To avoid trivially leaking answers, the retrieval corpus is the explanation field of the MedMCQA training split [9] — the questions and answer options of MedMCQA are never indexed, and MedMCQA is disjoint from MedQA.
+- Setup gemma3-4b gemma3-4b+RAG medgemma-4b+RAG medgemma-4b Accuracy 95% CI Correct N 0.4643 0.4729 0.5137 0.5326 [0.4370, 0.4917] [0.4456, 0.5004] [0.4863, 0.5411] [0.5051, 0.5599] 591 602 654 678 1273 1273 1273 1273 Table 2: Majority-vote accuracy on the MedQA-USMLE 4-option test split.
+- (i) USMLE items are heavily reasoning-driven: the diagnosis or next-best step usually requires integrating findings, not retrieving a fact; even a perfectly relevant passage may not shortcut the chain of reasoning.
+- (ii) The corpus (MedMCQA explanations) is broad but not authoritative, and may dilute rather than reinforce the model’s prior.
+- We evaluate only on MedQA-USMLE 4-option.
+- We use one retrieval corpus (MedMCQA explanations) and one embedding model (nomic-embed-text).
+
+=== ARCHITECTURE (3 sentences) ===
+- All other factors — prompt template, decoding temperature, max retrieval budget, evaluation set, repetitions, and aggregation — are held constant.
+- 3.6 Repetitions and aggregation Each (question, setup) pair is evaluated three times.
+- We also report consistency (the average within-setup agreement across the three repetitions), which is high in all conditions (≥ 0.99, Table 4), so the choice of aggregation rule has negligible impact on the conclusions.
+
+=== BASELINE (1 sentences) ===
+- Domain fine-tuning yields a +6.8 percentage-point gain in majority-vote accuracy over the general 4B baseline (53.3% vs.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- We evaluate all four cells of this 2×2 design on the full MedQA-USMLE 4-option test split (1,273 questions) with three repetitions per question (15,276 LLM calls).
+- • A controlled, paired comparison of domain fine-tuning and RAG on the full MedQA-USMLE 4-option test split (1,273 questions, 3 repetitions, 15,276 LLM calls).
+- 3.3 Evaluation set We use the test split of MedQA-USMLE 4-option [4] (1,273 items).
+- 3.7 Statistical testing To compare any two setups we use McNemar’s exact paired test [2] on majority-vote correctness over the same 1,273 items.
+
+=== COST (8 sentences) ===
+- We release the full experiment code and JSONL traces to support replication.1 1 Introduction Building reliable medical question-answering systems with small, locally-runnable language models is attractive for cost, latency, and privacy reasons, but small models lag larger frontier models on clinical benchmarks [11, 6].
+- Two practical interventions are available to a practitioner who is constrained to a fixed parameter budget: 1.
+- Retrieval-augmented generation (RAG) [5], which leaves the weights untouched and instead conditions the model on retrieved passages from a domain corpus at inference time.
+- The practitioner’s actual question — at a fixed parameter budget, which intervention buys more accuracy?
+- All other factors — prompt template, decoding temperature, max retrieval budget, evaluation set, repetitions, and aggregation — are held constant.
+- The corpus is chunked at 512 tokens with 50-token overlap, embedded with nomic-embed-text [7], and stored in a ChromaDB persistent collection [1].
+- At inference time we form a query from the question text concatenated with all four answer options, retrieve dense candidates, drop chunks with cosine distance above 0.3, and re-rank them with a hybrid score α · dense + (1 − α) · lexical (α = 0.6).
+- For a practitioner choosing how to spend an engineering budget on a small, locally-deployable medical QA system, our results suggest that adopting a domain-adapted backbone is a more reliable lever than building a retrieval pipeline.

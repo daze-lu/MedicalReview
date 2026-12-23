@@ -1,0 +1,92 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint. Under review.
+
+Reflection or Re-Generation? Why LLM Revision Fails Where
+Human Revision Succeeds
+Yefan Tao, Gerald Friedland, Madhusudhanan Chandrasekaran, Luyang Kong
+Amazon
+{tayefan, gfriedla, chandmad, luyankon}@amazon.com
+
+arXiv:2607.28908v1 [cs.LG] 31 Jul 2026
+
+Abstract
+Reflection, the ability to revisit and revise prior reasoning, is central to
+how humans improve their own answers. Large language models (LLMs)
+are increasingly prompted to “reflect,” yet whether this process resembles
+human revision remains unclear. We introduce the Human–LLM Reflection
+Framework (HRF), a controlled two-pass protocol that compares human
+and LLM revision behavior under identical conditions across self-revision,
+peer-revision, and cross-agent settings. Using an information-theoretic
+analysis grounded in per-iteration cross-entropy reduction, we identify two
+distinct failure modes of LLM reflection. On objective reasoning tasks with
+finite answer spaces, reflection yields near-zero information gain (∆I ≈ 0),
+behaving as neutral re-generation indistinguishable from independent resampling. On subjective evaluation tasks, reflection produces statistically
+significant negative information gain (∆I < 0), consistently moving predictions away from the target. Human revision, by contrast, yields positive
+information gain across both settings. Cross-agent experiments localize the
+failure to the revision step rather than input quality: LLMs degrade even
+high-quality human first-pass responses. Diagnostic analyses—revision
+conditioned on first-pass correctness, and oracle-guided revision against
+a random-reshuffle baseline—show that which sub-step dominates the
+failure varies by task and by model rather than reducing to a single mechanism: self-error detection is present on objective multiple-choice tasks
+but weak on subjective ones, and recovery under an oracle error signal
+exceeds a random-reshuffle baseline for some models and falls below it for
+others. The unifying account is structural: without external information,
+self-conditioned revision cannot reduce uncertainty about the target, so
+LLM reflection is better understood as conditioned re-generation than as
+genuine error-driven revision.
+
+1
+
+Introduction
+
+The ability to reconsider and improve prior reasoning is a hallmark of human cognition. In
+educational psychology, this capacity is studied under the framework of metacognition—the
+monitoring and regulation of one’s own cognitive processes Dunlosky & Metcalfe (2008). A
+key insight from this literature is that effective revision involves two separable components:
+error detection (recognizing that something is wrong) and error correction (producing a better
+response) Nelson (1990); Yeung & Summerfield (2012). This distinction matters because it
+implies that the ability to generate correct answers does not, by itself, guarantee the ability
+to identify and fix errors in existing ones.
+Large language models (LLMs) have been prompted to engage in analogous behavior.
+Reflection-based methods instruct a model to revisit a previously generated response and
+decide whether to retain or revise it Shinn et al. (2023); Ji et al. (2023); Renze & Guven (2024).
+While some studies report improvements from such prompting, particularly on reasoning
+tasks, others find that LLMs frequently fail to self-correct and may even degrade their own
+outputs without external feedback Huang et al. (2023); Li et al. (2024b); Kamoi et al. (2024).
+This tension raises a question t
+
+=== SECTION HEADINGS ===
+Abstract | Framework (HRF), a controlled two-pass protocol that compares human | Introduction | Framework and Experimental Setup | Related Work | Discussion and Conclusion
+
+=== ARCHITECTURE (8 sentences) ===
+- Second, an information-theoretic characterization of revision dynamics, to move beyond aggregate accuracy comparisons and ask whether each revision step accumulates task-relevant information or merely reshuffles the model’s output distribution.
+- For group-level analysis, we aggregate via majority voting.
+- Aggregating multiple LLM responses via majority voting partially stabilizes outcomes but does not close the gap to human performance.
+- 3.2 Revision Frequency and Precision Beyond aggregate accuracy, we examine how often annotators revise and how often those revisions are beneficial.
+- 7 Discussion and Conclusion Reflection as conditioned re-generation.
+- Improvements are more likely when a stronger agent revises a weaker response (Section 5.2), suggesting that multi-agent architectures with heterogeneous capabilities may be more effective than singlemodel self-revision.
+- a critical survey of self-correction of llms.
+- MalAlgoQA exhibits substantial agreement (α = 0.685 → 0.731) with near-ceiling majority agreement (92.4% → 96.6%), indicating that most items admit a clear consensus answer.
+
+=== BASELINE (7 sentences) ===
+- Revision conditioned on firstpass correctness and oracle-guided revision against a random-reshuffle baseline show that the dominant sub-step—detecting which answers need revision versus producing a better one—varies by task and by model; we report this heterogeneity rather than attributing the failure to a single mechanism.
+- For group-level analysis, we aggregate via majority voting.
+- Aggregating multiple LLM responses via majority voting partially stabilizes outcomes but does not close the gap to human performance.
+- Recovery exceeds the 33.3% random-reshuffle baseline only for the stronger models (DeepSeek-R1: 41.3%, Claude: 37.2%), sits at chance for GPT-4o (33.4%), and falls well below it for the weaker models (Mistral: 17.1%, Llama: 16.8%).
+- If correction capacity were intact and only detection missing, a flagged-wrong answer should recover at least at the reshuffle baseline; for most models it does not.
+- Our work adds a matched human baseline, characterizes two distinct failure modes (neutral re-generation on objective tasks, distributional flattening on subjective tasks), and shows via direct detection and oracle experiments (Sections 5.3, 5.4) that the dominant sub-step of the failure varies by task and by model rather than reducing to a single bottleneck.
+- Correction, as unlocked by an oracle error signal, exceeds a random-reshuffle baseline for the strongest models but falls below it for weaker ones, whose oracle benefit comes mainly from retention.
+
+=== ABLATION (2 sentences) ===
+- For IMDb-Rating, we use the ordinal variant of α to account for the ordered 1–10 scale; for MalAlgoQA and TISER, we use the nominal variant.
+- E Geometric Evidence for Distributional Attraction To assess whether reflection produces targeted error correction or instead yields a conditioned variant of a model’s typical output, we analyze reflection as geometric drift in embedding space relative to an item-conditioned task prior.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- A sentiment evaluation task pairing movie reviews with ground-truth ratings on a discrete 1–10 scale (908 items).
+- A 4-choice mathematical reasoning benchmark (709 questions, shuffled options).
+- A temporal reasoning benchmark requiring consistency under evolving constraints (250 samples); because responses are free-form, we use TISER for behavioral analysis only, with correctness assessed by a fixed LLM judge (Alexandru et al., 2025).
+
+=== COST (3 sentences) ===
+- For each revision step k, we compute the cross-entropy H (y∗ | p(k) ) between the model’s predicted answer distribution p(k) and the one-hot ground-truth label y∗ , where p(k) is estimated from K = 10 independent runs under identical decoding settings.
+- We compute paired differences (k) (k) dk = Metricrefl − Metricre-gen , and apply a standard two-sided paired t-test (Dietterich, 1998; Bouckaert & Frank, 2004) to evaluate whether conditioning on the first-pass output produces a systematic performance change relative to re-generation.
+- Given (1) (2) the first-pass reasoning embedding eq and the second-pass (reflection) embedding eq , we compute their cosine distances to the estimated prior, (1) dq (1) (2) = dist(eq , µq ), dq (2) (1) (2) = dist(eq , µq ), and define the per-question drift as ∆q = dq − dq .

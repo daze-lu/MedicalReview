@@ -1,0 +1,124 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2604.13349v3 [cs.LG] 22 Aug 2026
+
+When Less Latent Leads to Better Relay:
+Information-Preserving Compression for Latent
+Multi-Agent LLM Collaboration
+
+Yiping Li, Zhiyu An, Wan Du
+Department of Computer Science and Engineering
+University of California, Merced
+Merced, CA 95343
+{yipingli, zan7, wdu3}@ucmereced.edu
+
+Abstract
+Multi-agent LLM systems are moving beyond discrete-token messages toward
+richer relays that preserve internal state. Recent work such as LatentMAS
+transmits full key-value (KV) caches between agents but pays a high memory
+and communication cost. We adapt KV-cache eviction to this setting and introduce Orthogonal BackFill (OBF), which injects a low-rank residual from
+the discarded KV states back into the retained ones, orthogonal to what is already kept. With only 9.9%–20.2% of the prompt KV retained, compressed
+relay cuts bandwidth by 4.7× and GPU memory by 8% at under 5% wallclock overhead, and stays close to full relay in accuracy across nine benchmarks, ahead of it on several. OBF matches or improves over headwise eviction on all nine, and its gain is proportional to the accuracy gap eviction opens
+against full relay (r=0.78 across three model scales), so it gives back part of what
+eviction takes. Code is available at https://github.com/markli404/
+When-Less-Latent-Leads-to-Better-Relay.
+
+1
+
+Introduction
+
+Large language model (LLM) based multi-agent systems (MAS) rely on communication to coordinate reasoning, critique intermediate outputs, and refine final decisions. Early multi-agent frameworks use natural language as the communication medium, where agents exchange explicit messages under predefined roles or protocols [13, 8, 2]. Text-based communication is lossy. The model
+produces a probability distribution over the vocabulary, but only one sampled token is transmitted, discarding all other plausible alternatives. This has pushed work toward richer communication
+channels that preserve more of the model’s internal computation [19, 22]. LatentMAS (LMAS) pairs
+latent reasoning with lossless inter-agent communication. Each agent reasons in continuous latent
+space and relays its full key-value (KV) cache directly to the next agent, so downstream reasoning
+can continue from internal states rather than from text alone [32]. That fidelity is expensive. Relaying full KV caches consumes memory and bandwidth that grow with the number of agents, rounds,
+and prompt tokens.
+A natural solution is to compress the communicated KV states, as recent work on efficient LLM
+inference suggests that not all cached states are equally important. Methods such as StreamingLLM,
+H2 O, and Scissorhands show that selective retention or eviction of KV states can reduce memory
+usage while preserving generation quality in single-agent settings [25, 29, 16]. However, these
+methods target online cache management during token-by-token generation within a single agent.
+In LatentMAS-style communication, compression instead occurs at the relay boundary between
+Preprint.
+
+agents, where the relevant question is whether the transmitted states remain useful for downstream
+continuation by another agent.
+In this work, we adapt KV-cache eviction methods to inter-agent relay and propose Orthogonal
+BackFill (OBF). Under a fixed relay budget, we aim to make each retained state carry as much
+signal as possible for the downstream agent. OBF extracts from the discarded value states a low-rank
+component orthogonal to the retained ones and injects it into the ret
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methodology | Experiments | Setup | Method | Results | Discussion | Limitations | Experiment Settings | Datasets | Ablation Analysis of OBF Design Choices
+
+=== BENCHMARK (10 sentences) ===
+- Following the evaluation protocol of LatentMAS [32], we evaluate on a suite of benchmarks organized into four groups: (i) Math: GSM8K [4] and AIME 2024/2025 [18, 17]; (ii) Expert QA: GPQA [20] and MedQA [10]; (iii) Commonsense QA: ARC (Easy/Challenge) [3]; (iv) Coding: MBPP-Plus and HumanEval-Plus [15].
+- The benchmarks where Full leads (GSM8K [4], GPQA [20], MedQA [10], ARC-E, ARC-C [3]) reward factual retention, where the prompt acts as evidence and any deletion costs information.
+- (2) Multiple-choice tasks (arc easy, arc challenge, gpqa, medqa): Target Question: Q You are a helpful assistant.
+- Datasets Max generated tokens Batch size 2048 4096 8192 20000 4 2 2 2 GSM8K, ARC-E, ARC-C MBPP+, HumanEval+, MedQA GPQA AIME2024, AIME2025 Table 2: Task-specific token generation budgets and batch sizes.
+- The sweep covers five benchmarks, one per capability in the suite (GSM8K reasoning, MedQA domain knowledge, ARC-C commonsense, MBPP+ and HumanEval+ code); ARC-E is dropped as a near duplicate of ARC-C, and GPQA groups with the AIME sets as long reasoning and is deferred per the AIME convention.
+- 23 F Effect of kv budget We sweep kv budget B ∈ {4, 8, 16, 32, 64} for headwise eviction (H) and H-OBF at the paper’s fixed rank r=2, on four benchmarks (GSM8K, ARC-C, MedQA, HumanEval+).
+- At B=4 recovery is negative on all four benchmarks, most severely on MedQA, so injecting into a retained set that small hurts rather than helps.
+- The largest recoveries appear on MedQA and HumanEval+, the two benchmarks where headwise eviction opens the widest gap against Full.
+- Headwise eviction therefore reaches a given accuracy at lower end-to-end cost on GSM8K and ARC-C, while on MedQA and HumanEval+ the accuracy gain is large enough that H-OBF sits above H at every latency it occupies.
+- All runs follow Appendix A.5, restricted to the five benchmarks with three-seed coverage for every method (GSM8K, ARC-C, MedQA, MBPP+, HumanEval+).
+
+=== ARCHITECTURE (first 12 of 39 sentences) ===
+- 1 Introduction Large language model (LLM) based multi-agent systems (MAS) rely on communication to coordinate reasoning, critique intermediate outputs, and refine final decisions.
+- Early multi-agent frameworks use natural language as the communication medium, where agents exchange explicit messages under predefined roles or protocols [13, 8, 2].
+- • We give, to our knowledge, the first adaptation of KV-cache eviction to multi-agent latent relay, together with an explicit role decomposition of the cache that makes the eviction operator interpretable.
+- Early MAS frameworks such as CAMEL [13] and MetaGPT [8] organize collaboration through natural-language exchanges under predefined roles and workflows, while later systems such as Optima [2] train agent policies to shorten messages and reduce redundant exchanges.
+- Our setting is most directly related to LMAS [32], a training-free framework for pure latent collaboration among LLM agents.
+- 4 Methodology We extend single-agent KV-cache eviction to multi-agent latent communication.
+- 0 0 New Token Incremental cache updates under a rolling budget OBF Current Prompt + Four-Part Decomposition in Multi-Agent Collaboration Attention Sink Message History K ...
+- Bottom: our multi-agent setup adds inherited message history and selects retained prompt states in a single shot.
+- 4.2 From Single-Agent KV-Cache Eviction to Multi-Agent Cache Decomposition Candidate Pool ...
+- In multi-agent collaboration, latent memory is no longer produced by a single homogeneous stream.
+- We build on the official LatentMAS implementation [32] with Qwen34B [26] as the backbone, evaluating only the sequential multi-agent setting.
+- A layerwise variant that aggregates attention across heads within each layer before selection; all heads in a layer share the retained positions.
+
+=== BASELINE (first 12 of 23 sentences) ===
+- Methods such as StreamingLLM, H2 O, and Scissorhands show that selective retention or eviction of KV states can reduce memory usage while preserving generation quality in single-agent settings [25, 29, 16].
+- However, these methods target online cache management during token-by-token generation within a single agent.
+- MAS outperform single-agent baselines on complex tasks such as software engineering, mathematical reasoning, and deliberative evaluation [8, 5, 1, 14].
+- All of these target single-agent online inference, where compression interleaves with token generation rather than acting at an inter-agent boundary.
+- 4 Methodology We extend single-agent KV-cache eviction to multi-agent latent communication.
+- Building on a fourpart cache decomposition, we adapt single-agent eviction rules such as StreamingLLM and H2 O to the relay setting, and propose OBF to address the limitations of direct eviction.
+- Since |Mi | grows linearly with the Pi number of agents under full relay (|Mi | ∝ k=0 |KV(Yk )|), each agent compresses its prompt 3 Three-Part Decomposition in Single-Agent Inference Attention Sink Candidate Pool Local Window K ...
+- Top: single-agent inference uses three roles (sink, candidate pool, local window) and updates the cache incrementally under a rolling budget.
+- Three-Part Decomposition in Single-Agent Inference Under a per-agent budget that retains a ratio ρ ∈ (0, 1] of the prompt positions, our goal is to design Φ that maximizes downstream task accuracy at any given ρ.
+- 4.2 From Single-Agent KV-Cache Eviction to Multi-Agent Cache Decomposition Candidate Pool ...
+- 4.3 Eviction Baselines in LatentMAS (LMAS) C We adapt standard KV-cache eviction rules to LMAS by compressing only the current agent’s local prompt states P, while the current reasoning states G and the inherited memory Mi−1 are forwarded unchanged.
+- We compare each OBF variant against its own eviction baseline at the same relay budget, H-OBF against H and L-OBF against L.
+
+=== ABLATION (first 12 of 22 sentences) ===
+- We ablate each of the three design choices (projection, filtering, and scaling) in Appendix D.
+- A layerwise variant that aggregates attention across heads within each layer before selection; all heads in a layer share the retained positions.
+- LMAS-Sink has no H/L variant because it performs no position-wise selection.
+- We compare each OBF variant against its own eviction baseline at the same relay budget, H-OBF against H and L-OBF against L.
+- Against all six methods, at least one OBF variant places in the top two on eight of nine benchmarks, and on HumanEval+ L-OBF matches Full while relaying 12.1% of the prompt KV.
+- Appendix D ablates OBF’s design in two groups.
+- Component ablations show that each internal step contributes to the full L-OBF result, and alternative designs such as attention-weighted injection and adaptive rank do not improve over OBF at the same relay budget.
+- The benchmarks where compressed variants lead (MBPP+, HumanEval+ [15]) demand code generation, where the prompt acts more like a scratchpad and redundant context distracts.
+- Layerwise and headwise selection show complementary strengths across tasks, and the stronger OBF variant depends on the underlying selector.
+- Compressed variants cut per-round prompt KV bandwidth by 4.7× for about 10% more final-agent tokens and 5% more inference time (Appendix I), and OBF’s overhead drops further with the fast subspace iteration of Appendix H.
+- OBF variants use fixed ranks pca rank = 4 for L-OBF and pca rank = 2 for H-OBF, chosen on Qwen3-4B before any Qwen3-8B or Qwen3-14B run.
+- We quote their numbers alongside the other benchmarks but treat their margins as inconclusive, and cross-benchmark averages are computed on the seven non-AIME benchmarks (or the five used in the compression and ablation sweeps).
+
+=== SAMPLE_SIZE (2 sentences) ===
+- Data are from Qwen3-4B (Table 1), Qwen3-8B (Table 3) and Qwen3-14B (Table 4); AIME24 and AIME25 (hollow markers in Figure 4) are excluded from the fit following Appendix A.5, leaving N = 21 non-AIME cells per selector.
+- Solid lines are OLS fits on the non-AIME cells at all three scales (N =21 per selector).
+
+=== COST (first 12 of 129 sentences) ===
+- Recent work such as LatentMAS transmits full key-value (KV) caches between agents but pays a high memory and communication cost.
+- The model produces a probability distribution over the vocabulary, but only one sampled token is transmitted, discarding all other plausible alternatives.
+- Relaying full KV caches consumes memory and bandwidth that grow with the number of agents, rounds, and prompt tokens.
+- However, these methods target online cache management during token-by-token generation within a single agent.
+- Under a fixed relay budget, we aim to make each retained state carry as much signal as possible for the downstream agent.
+- These works motivate a broader shift from token-level to latent-state communication.
+- A separate line of work studies how to reduce KV-cache cost in long-context inference.
+- RazorAttention [21] summarizes removed context through compensation tokens in non-retrieval heads, while 2 CaM [28] and WeightedKV [27] merge discarded information into retained states instead of removing it outright.
+- All of these target single-agent online inference, where compression interleaves with token generation rather than acting at an inter-agent boundary.
+- In contrast, we compress at the relay step in a single block, removing multiple tokens at once.
+- First, it injects only the residual orthogonal to the retained span, avoiding double counting of information already accessible through retained tokens.
+- Second, it broadcasts a single low-rank correction to all retained values, rather than merging individual deleted tokens or appending compensation tokens.

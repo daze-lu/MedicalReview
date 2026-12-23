@@ -1,0 +1,132 @@
+=== FIRST PAGES (title, authors, abstract) ===
+A Communication-Theoretic Framework for LLM
+Agents: Cost-Aware Adaptive Reliability
+
+arXiv:2605.09121v1 [cs.LG] 9 May 2026
+
+Hamed Omidvar, Vahideh Akhlaghi
+INTELLERCE LLC
+San Jose, CA, USA
+{hamed.omidvar, vahideh.akhlaghi}@intellerce.com
+
+Abstract
+Agents built on large language models (LLMs) rely on a range of reliability
+techniques, including retry, majority voting, and self-consistency, that have been
+developed in parallel rather than within a common analytical framework. We
+observe that an LLM sampled at temperature T is a discrete stochastic channel
+p(y | x) in the sense of Shannon’s coding theory, and use this identity as the entry
+point for such a framework grounded in communication theory. Each of these
+techniques is a special case of one of six classical reliability operators: diversity
+combining, hybrid retransmission, iterative generator-critic decoding, rateless
+sampling, structured redundant verification, and difficulty-adaptive routing. Within
+the framework we give two closed-form results: a noise-variance threshold above
+which uniform averaging beats quality-weighted averaging, and a contractivity
+criterion for generator-critic refinement, consistent with a contractive-to-divergent
+transition we observe between 3B- and 14B-parameter models. We further
+introduce a cost-aware semantic-nearest-neighbor router whose single Lagrangian
+knob traverses the quality-cost frontier without retraining. Across six channel
+configurations spanning local and cloud models on 69 hard tasks, no fixed modeltechnique-budget choice dominates, motivating per-task allocation. On a 300-item
+hard split of MMLU, GSM8K, and HumanEval, our router occupies the full
+empirical Pareto frontier: at matched quality, its normalized cost is ≈56% lower
+than the strongest fixed technique; at matched normalized cost, it improves quality
+by ≈7% (26% over single-shot decoding). These results argue for consolidating
+these reliability techniques into a single tunable layer informed by channel coding.
+
+1
+
+Introduction
+
+Large language models (LLMs) have become the computational backbone of autonomous AI agents,
+powering applications from code generation to scientific reasoning [OpenAI, 2023, Anthropic, 2024].
+Yet a fundamental tension persists: individual LLM calls are stochastic and unreliable. Output
+quality varies substantially with prompt formulation, sampling temperature, and model choice.
+Hallucination, logical gaps, and omissions occur unpredictably, particularly on tasks near the frontier
+of a model’s capability. Current approaches to agent reliability—retry loops, majority voting, and
+ensemble methods—each address specific failure modes but lack a unified theoretical framework that
+would provide principled design criteria across techniques. Communication engineering offers such a
+framework: from Shannon’s channel capacity theorem [Shannon, 1948] through turbo [Berrou et al.,
+1993] and low-density parity-check (LDPC) codes [Gallager, 1962], it has developed a principled
+toolkit for extracting reliable information from unreliable channels.
+Core insight. An autoregressive LLM with weights θ, conditioned on a fixed system prompt with
+any in-context examples and sampled at temperature T , defines a conditional distribution pθ (y | x)
+over outputs y given task input x. The weights θ and the system context are held fixed across calls
+and together specify the channel; T is a tunable channel parameter (suppressed in the notation for
+Preprint.
+
+brevity). Treating each
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related work | 5.1 Setup | Discussion | Conclusion | evaluation. | Result: PASS. | experiments (Sec. 5.4) thus provide constructive lower bounds.
+
+=== BENCHMARK (11 sentences) ===
+- On a 300-item hard split of MMLU, GSM8K, and HumanEval, our router occupies the full empirical Pareto frontier: at matched quality, its normalized cost is ≈56% lower than the strongest fixed technique; at matched normalized cost, it improves quality by ≈7% (26% over single-shot decoding).
+- We report paired-per-task quality and cost on 69 curated tasks (four categories) and on a 300-task hard split of MMLU, GSM8K, and HumanEval, across six configurations: three local Ollama scales (3B/8B/14B), an Anthropic + OpenAI cloud pair (Claude Haiku 4.5 + GPT-5-mini), and an Ollama-cloud trio (Nemotron-Nano-3 30B + Devstral-Small-2 24B channels, GLM-5.1 judge).
+- Standard benchmarks: Hard 100-item splits of MMLU, GSM8K, HumanEval (Sec.
+- The standard-benchmark experiment (300 hard items drawn from MMLU, GSM8K and HumanEval) is run on the Ollama-cloud trio.
+- To rule out curation artifacts we re-evaluate on hard-stratified splits of n = 100 items per dataset of GSM8K, MMLU (abstract_algebra), and HumanEval, constructed via published structural proxies (step count, subject difficulty, doctest count); technique rankings match the curated-task results on all three (per-dataset bars and Pareto scatters in Figures 36 and 37, full breakdown in Sec.
+- The Ollama-cloud column uses Nemotron-Nano-3 + Devstral-Small-2 with GLM-5.1 as judge; the right-most column reports the same channels on the 300-task hard-benchmark split (MMLU/GSM8K/HumanEval).
+- We restrict to abstract_algebra (100 items), one of the hardest MMLU subjects for small open-weight models and a consistent low-scoring category in published leaderboards.
+- The per-split best fixed technique varies (Diversity-SC-N on GSM8K-Hard, fountain A17 on MMLU-Hard, HARQ-IR on HumanEval-Hard; Table 11), tracking the same operating-point dependence observed on the curated tasks.
+- On the headline n=300 hard-benchmark split the aggregate is r=0.665, but Table 13 shows this average hides a sharp split: r= − 0.03 on the MMLU-QA tasks (near-independent failures) versus r= + 0.73 on HumanEval-code (shared training-data overlap).
+- P.7 Ollama-cloud trio on the 300-task hard-benchmark split (MMLU/GSM8K/HumanEval) This subsection covers the headline 300-task hard-benchmark split.
+- Models: nemotron-3-nano:30b-cloud, devstral-small-2:24b-cloud | Judge: glm-5.1:cloud HumanEval-Hard *** *** *** *** 0.6 0.4 0.2 0.0 Figure 36: Per-dataset mean quality on the 300-task hard-benchmark split, one panel per dataset (GSM8K hard, MMLU hard, HumanEval hard).
+
+=== ARCHITECTURE (first 10 of 62 sentences) ===
+- Each of these techniques is a special case of one of six classical reliability operators: diversity combining, hybrid retransmission, iterative generator-critic decoding, rateless sampling, structured redundant verification, and difficulty-adaptive routing.
+- Within the framework we give two closed-form results: a noise-variance threshold above which uniform averaging beats quality-weighted averaging, and a contractivity criterion for generator-critic refinement, consistent with a contractive-to-divergent transition we observe between 3B- and 14B-parameter models.
+- 4), which instantiates six communication-theoretic reliability operators adapted for LLM agents: diversity combining (selection, equal-gain, maximal-ratio), hybrid retransmission (chase combining and incremental redundancy), iterative generator-critic decoding, rateless sampling, structured redundant verification, and difficulty-adaptive routing.
+- 1) that sharpens classical noisy-CSI results on maximal-ratio combining [Tomiuk et al., 1999, Gao et al., 2003, Simon ∗2 and Alouini, 2005] into a one-line diagnostic with closed-form critical variance σw above which equal-gain combining dominates noisy maximal-ratio combining, reading the local-versus-cloud reversal of Sec.
+- Multi-agent debate [Du et al., 2024, Ning et al., 2025] corresponds to turbo decoding but lacks the extrinsic-only exchange that is central to classical turbo decoders.
+- This applies to independent invocations only: multi-turn chains that condition on prior turns (HARQ and turbo, which feed critic feedback into the generator’s prompt) violate it and are analyzed as channels with feedback in Secs.
+- Residual imperfect-CSI effects can still attenuate MRC’s gain over EGC [Gao et al., 2003, Simon ∗2 and Alouini, 2005], quantified by the critical variance σw of Prop.
+- Each refinement round either nudges the answer toward a high-quality target or drags it toward a low-quality one, depending on how the generator-critic loop responds to small changes in current quality; below a critical sensitivity the loop is self-correcting, 4 Table 1: Communication → agent mapping.
+- HARQ-IR 5 iteratively refines via a critic that identifies specific errors (new parity); both stop at quality ≥ τ .
+- A generator and critic iteratively exchange extrinsic information: each round, the critic provides only new feedback (scaled by a damping factor α < 1), mirroring the extrinsiconly exchange used in classical turbo decoders.
+
+=== BASELINE (first 12 of 67 sentences) ===
+- Current approaches to agent reliability—retry loops, majority voting, and ensemble methods—each address specific failure modes but lack a unified theoretical framework that would provide principled design criteria across techniques.
+- Self-consistency [Wang et al., 2023], its confidence-informed extensions [Taubenfeld et al., 2025, Feng et al., 2025, Cordero-Encinar and Duncan, 2025], best-ofN [Chow et al., 2025, Lightman et al., 2024], and verifier-weighted best-of-N [Li et al., 2023] are selection combining (SC), with the weighted variants amounting to MRC over the discrete answer space.
+- Every widely cited inference-time reliability method is recovered as a special case of an AGENT C ODEC technique by setting a single hyperparameter; the AGENT C ODEC variant adds one mechanism the prior method omits, so at matched inference budget it upper-bounds the baseline.
+- Prior method AGENT C ODEC variant Reduction (prior = ours when) Added mechanism Self-Consistency [Wang et al., 2023] Best-of-N [Cobbe et al., 2021b, Lightman et al., 2024] Weighted BoN [Li et al., 2023] CISC [Taubenfeld et al., 2025] Div.-MRC-Discrete-N Div.-SC-N cluster-MRC, qj ≡ 1 single policy, N temp.
+- We report quality q ∈ [0, 1], coding gain (mean quality improvement over the uncoded baseline), and cost overhead (normalized cost).
+- 5.2 Baselines and direct comparisons to prior methods We re-implement Self-Consistency, Best-of-N , Weighted Best-of-N , Confidence-Informed SelfConsistency, Mixture-of-Agents, Self-Refine, and Chain-of-Verification as standalone techniques (not AGENT C ODEC variants), following the canonical recipes in the cited papers, scored on the same tasks and judge as the AGENT C ODEC runs.
+- Diversity-MRC, HARQ-IR, fountain), per-task cost overhead (normalized cost) ρ(π, X) := Cost(π, X)/Cost(baseline, X) is analogous to Eb /N0 in communications (Sec.
+- D); throughout this section we pair the coding gain G(π) = E[qπ (X)] − E[qbaseline (X)] with the coding-gain efficiency η(π) := G(π)/ρ(π).
+- r = 3/4 (one extra step-by-step reasoning section) gives the best qualitycost trade, consistent with chain-of-thought scaling [Wei et al., 2022]; lower rates saturate because the syndrome-decoding LLM does not exploit additional, less-decorrelated parity sections (Fig.
+- This is the apples-to-apples baseline, since both policies are scored out-of-fold.
+- Certified self-consistency: Statistical guarantees and test-time training for reliable reasoning in LLMs.
+- Optimal self-consistency for efficient reasoning with large language models.
+
+=== ABLATION (first 8 of 31 sentences) ===
+- Self-consistency [Wang et al., 2023], its confidence-informed extensions [Taubenfeld et al., 2025, Feng et al., 2025, Cordero-Encinar and Duncan, 2025], best-ofN [Chow et al., 2025, Lightman et al., 2024], and verifier-weighted best-of-N [Li et al., 2023] are selection combining (SC), with the weighted variants amounting to MRC over the discrete answer space.
+- Except for variants discussed later that require the availability of log-probabilities, we implement q as a separate large language model (the “judge”), an external channel estimator that plays the role of pilot-based signal-to-noise-ratio estimation in classical receivers; this introduces estimator noise that we discuss in Remark 3.
+- Every widely cited inference-time reliability method is recovered as a special case of an AGENT C ODEC technique by setting a single hyperparameter; the AGENT C ODEC variant adds one mechanism the prior method omits, so at matched inference budget it upper-bounds the baseline.
+- Prior method AGENT C ODEC variant Reduction (prior = ours when) Added mechanism Self-Consistency [Wang et al., 2023] Best-of-N [Cobbe et al., 2021b, Lightman et al., 2024] Weighted BoN [Li et al., 2023] CISC [Taubenfeld et al., 2025] Div.-MRC-Discrete-N Div.-SC-N cluster-MRC, qj ≡ 1 single policy, N temp.
+- Three optional soft variants (S OFT-MRC, S OFT-F OUNTAIN, S OFT-ACM) replace judge-score CSI  with the intrinsic log-likelihood-ratio-like P (LLR-like) signal c(y) = exp L1 t log p(yt | y<t , x) from L per-token log-probabilities (Sec.
+- 5.2 Baselines and direct comparisons to prior methods We re-implement Self-Consistency, Best-of-N , Weighted Best-of-N , Confidence-Informed SelfConsistency, Mixture-of-Agents, Self-Refine, and Chain-of-Verification as standalone techniques (not AGENT C ODEC variants), following the canonical recipes in the cited papers, scored on the same tasks and judge as the AGENT C ODEC runs.
+- Wider-pool variants extend the picture: at 8B, Diversity-SC-N reaches +33% and Diversity-MRC-Discrete-N reaches +31%.
+- Three validation experiments rule out methodology artifacts: an inter-judge ablation preserves the technique ordering despite absolute-score variation; a judge-in-loop confound check shows that judge-free decoders still win about 39% of oracle assignments on the 8B split, ruling out the strong borrowing hypothesis; and a synthesisintegrity audit (Sec.
+
+=== SAMPLE_SIZE (first 8 of 30 sentences) ===
+- Each task is generated nrep =3 independent times, giving n=300 unique tasks × 3 repeats = 900 trial-task observations; 5-fold stratified cross-validation (folds applied at the task level so all three repeats of a task land in the same fold); 4000 bootstrap samples drawn with seed-aware resampling that propagates within-task generation variance into every confidence interval.
+- The headline numbers are computed on 900 trial-task observations (n=300 tasks × 3 independent generation repeats per task) with seed-aware bootstrap resampling that propagates within-task generation variance into every confidence interval.
+- To rule out curation artifacts we re-evaluate on hard-stratified splits of n = 100 items per dataset of GSM8K, MMLU (abstract_algebra), and HumanEval, constructed via published structural proxies (step count, subject difficulty, doctest count); technique rankings match the curated-task results on all three (per-dataset bars and Pareto scatters in Figures 36 and 37, full breakdown in Sec.
+- The evaluation cache is the Ollama-cloud configuration with n=300 standard-benchmark tasks generated nrep =3 independent times each (900 trial-task observations), 240/60 train/test split per fold, and 4000 bootstrap samples for confidence intervals; the same fold partition is applied across repeats so within-task generation variance is absorbed by the bootstrap.
+- Headline numbers on the n=300 Ollama-cloud cache (full per-policy comparison in Table 10): The Oracle, Feasible, simulated-ACM, and realized-ACM rows are scored in-sample on all n=300 tasks (averaged over nrep =3 generation repeats per task); every other row is out-of-fold and pays a generalization tax that the in-sample rows do not.
+- In all three panels the green all-tasks running-max curve (n = 69 fixed) is monotonic, confirming the best-of-sequence guard prevents regression; but only at 14B does the refinement map itself produce genuine quality gains per iteration.
+- feasible 0.795 (n=100); reasoning, 0.960 vs.
+- Decomposition results for the remaining channel configurations of Table 7 will be appended to this section as their caches become available; the n=300 Ollama-cloud result is the primary headline because it is the largest evaluated split, includes the most candidate techniques, and exercises the cost-aware Pareto sweep end-to-end.
+
+=== COST (first 12 of 145 sentences) ===
+- We further introduce a cost-aware semantic-nearest-neighbor router whose single Lagrangian knob traverses the quality-cost frontier without retraining.
+- Across six channel configurations spanning local and cloud models on 69 hard tasks, no fixed modeltechnique-budget choice dominates, motivating per-task allocation.
+- On a 300-item hard split of MMLU, GSM8K, and HumanEval, our router occupies the full empirical Pareto frontier: at matched quality, its normalized cost is ≈56% lower than the strongest fixed technique; at matched normalized cost, it improves quality by ≈7% (26% over single-shot decoding).
+- Conditional on this channel context, temperature controls the sampling component of noise, while model capacity, training-data coverage, and task-distribution mismatch jointly determine an irreducible “floor” noise that persists even at T = 0; token-level log-probabilities provide intrinsic soft-decision channel output.
+- A cost-aware semantic-nearest-neighbor router.
+- We introduce a dispatcher that embeds each task with a sentence encoder, looks up the per-technique mean quality and cost over its k nearest training-cache neighbors, and selects the technique that maximizes a single cost-regularized objective with one Lagrangian knob λ (Sec.
+- The same router instance traverses the empirical quality-cost frontier without retraining: on 300 hard-benchmark items it beats the cross-validated best-fixed-technique policy by ≈6.8% in mean quality at matched cost, and at matched quality runs at ≈55.7% lower normalized cost than fixed-best.
+- We report paired-per-task quality and cost on 69 curated tasks (four categories) and on a 300-task hard split of MMLU, GSM8K, and HumanEval, across six configurations: three local Ollama scales (3B/8B/14B), an Anthropic + OpenAI cloud pair (Claude Haiku 4.5 + GPT-5-mini), and an Ollama-cloud trio (Nemotron-Nano-3 30B + Devstral-Small-2 24B channels, GLM-5.1 judge).
+- Test-time compute scaling [Snell et al., 2025, Roberts et al., 2026, Zhu et al., 2025] identifies parallel and sequential regimes mapping to diversity combining and HARQ / turbo coding.
+- Fix a finite token vocabulary V and let V ∗ denote the set of all finite-length token sequences over V.
+- , |y|} indexes token position, yt ∈ V is the token at position t, y<t := (y1 , .
+- , yt−1 ) denotes the prefix preceding position t (with y<1 := ∅, the empty sequence, and an end-of-sequence symbol terminating the product), and pθ (yt | y<t , x) is the next-token distribution produced by the model’s softmax output.

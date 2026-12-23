@@ -1,0 +1,128 @@
+=== FIRST PAGES (title, authors, abstract) ===
+SkillFlow: Flow-Driven Recursive Skill Evolution
+for Agentic Orchestration
+
+Mingda Zhang1 , Tiesunlong Shen2 , Haoran Luo3 , Wenjin Liu3
+Zikai Xiao4 , Erik Cambria3 , Xiaoying Tang1
+
+arXiv:2605.14089v1 [cs.AI] 13 May 2026
+
+1
+
+The Chinese University of Hong Kong, Shenzhen
+3
+Nanyang Technological University
+
+2
+4
+
+National University of Singapore
+Zhejiang University
+
+Abstract
+In recent years, a variety of powerful LLM-based agentic systems have been
+applied to automate complex tasks through task orchestration. However, existing orchestration methods still face key challenges, including strategy collapse
+under reward maximization, high gradient variance with opaque credit assignment, and unguided skill evolution whose decisions are typically made by directly prompting an LLM to judge rather than derived from principled training
+signals. To address these challenges, we propose SkillFlow, a flow-based framework that takes a trainable Supervisor as the agent and a structured environment
+with dynamic skill library and frozen executor, automating task orchestration
+through multi-turn interaction. SkillFlow employs Tempered Trajectory Balance
+(TTB), a regression-based flow-matching loss that samples trajectories proportional to reward, preserving diverse orchestration strategies rather than collapsing
+to a single mode. The same flow objective yields a jointly learned backward
+policy that provides transparent per-step credit assignment at zero additional
+inference cost. Building on these flow diagnostics, a recursive skill evolution
+mechanism determines when to evolve, what skills to create or prune, and where
+decision gaps lie—closing the loop from training signal to autonomous capability
+growth. Experimental results on 14 datasets show that SkillFlow significantly
+outperforms baselines across question answering, mathematical reasoning, code
+generation, and real-world interactive decision making tasks. Our code is available
+at https://anonymous.4open.science/r/SkillFlow-E850.
+
+1
+
+Introduction
+
+In recent years, a variety of powerful LLMbased agentic systems have been applied to solve
+a wide range of complex tasks [Yao et al., 2022b,
+Hong et al., 2023, Wang et al., 2024b, Dang
+et al., 2025], gradually moving beyond singleturn question answering toward executable endto-end task completion.
+In this process, task orchestration has become
+a key bridge from task goals to reproducible
+execution: by organizing primitive actions and
+reusable skills into structured trajectories on an
+action-level orchestration DAG (Fig. 1, left),
+where each node is an interaction history and
+each edge is one orchestration action, agents can
+Preprint.
+
+Figure 1: SkillFlow at a glance. Left: before training, flow on the orchestration DAG is uniform.
+Right: after TTB, flow concentrates on rewardrich paths (colormap = flow magnitude). Inset:
+each edge is one action (Kt tokens).
+
+Figure 2: Three orchestration paradigms. (a) heuristic dispatch over a locked library; (b) learningbased with terminal reward, prone to trajectory-level mode collapse; (c) SkillFlow co-trains a forward
+and backward policy under TTB and uses flow diagnostics to drive recursive skill evolution.
+complete complex tasks with improved controllability, compositionality, and reusability [Zeng et al.,
+2024, Qian et al., 2024]. However, in practice, orchestration still heavily relies on manual skill design
+and rigid action definitions [Hu et al., 2024, Xu and Yan, 2026], making it costly to transfer across
+new t
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methodology: SkillFlow | Experiments | Dataset | Experimental Setup | Method | Conclusion | Methods in Natural Language Processing, pages 13449–13462, 2025. | Dataset Details | Evaluation Metrics | Limitations | 2. Limitations | 7. Experiment statistical significance | 8. Experiments compute resources | limitations, etc.
+
+=== BENCHMARK (5 sentences) ===
+- 6 Baseline Dataset Metric SFT GRPO AFlow Agent+RL Ours Qwen3.5 v4-flash Qwen3.5 Qwen3.5 Qwen3.5 AgentFlow FlowSteer SkillRL SkillFlow (∆ ↑) (a) In-Distribution (IID) benchmarks HotpotQA TriviaQA AIME 2026 MedQA WebShop ALFWorld SWE-bench Avg.
+- In-distribution (IID, 7): HotpotQA [Yang et al., 2018], TriviaQA [Joshi et al., 2017], MedQA [Jin et al., 2021], AIME 2026, WebShop [Yao et al., 2022a], ALFWorld [Shridhar et al., 2020], SWE-bench [Jimenez et al., 2023].
+- F1 for QA, Accuracy for AIME/MedQA/MATH/GPQA, Average Score and Success Rate for WebShop/ALFWorld, Resolved Rate for SWE-bench, pass@1 for HumanEval.
+- • MedQA [Jin et al., 2021]: A multiple-choice medical QA benchmark drawn from professional medical-licensing examinations, requiring multi-step clinical reasoning.
+- For mathematical reasoning (AIME, MATH-Hard) and multichoice QA (MedQA, GPQA Diamond), we report exact-match accuracy after canonicalization: Acc = N  1 X I norm(yi ) = norm(yi∗ ) , N i=1 (116) where norm(·) standardizes whitespace, casing, and final-answer extraction.
+
+=== ARCHITECTURE (first 12 of 70 sentences) ===
+- However, existing orchestration methods still face key challenges, including strategy collapse under reward maximization, high gradient variance with opaque credit assignment, and unguided skill evolution whose decisions are typically made by directly prompting an LLM to judge rather than derived from principled training signals.
+- To address these challenges, we propose SkillFlow, a flow-based framework that takes a trainable Supervisor as the agent and a structured environment with dynamic skill library and frozen executor, automating task orchestration through multi-turn interaction.
+- SkillFlow employs Tempered Trajectory Balance (TTB), a regression-based flow-matching loss that samples trajectories proportional to reward, preserving diverse orchestration strategies rather than collapsing to a single mode.
+- In this process, task orchestration has become a key bridge from task goals to reproducible execution: by organizing primitive actions and reusable skills into structured trajectories on an action-level orchestration DAG (Fig.
+- 1, left), where each node is an interaction history and each edge is one orchestration action, agents can Preprint.
+- Left: before training, flow on the orchestration DAG is uniform.
+- However, in practice, orchestration still heavily relies on manual skill design and rigid action definitions [Hu et al., 2024, Xu and Yan, 2026], making it costly to transfer across new tasks, new skill configurations, or different agent capabilities.
+- To address these issues, early approaches rely on heuristic orchestration (Fig.
+- Recent work has shifted to learning-based orchestration (Fig.
+- 2c), a flow-based framework [Bengio et al., 2021, 2023, Malkin et al., 2022] for general task orchestration with recursive skill evolution.
+- In contrast, REINFORCE-family objectives push nearly all probability mass onto one reward-maximizing trajectory; this reward-proportional sampling instead keeps multiple high-reward sub-trajectories—distinct successful paths through the orchestration DAG—alive under a single loss, preserving strategic diversity.
+- The same loss jointly trains a backward policy that, once an orchestration terminates, attributes the trajectory-level outcome to its individual steps at zero additional inference cost—flagging which decisions actually drove success and which were incidental.
+
+=== BASELINE (first 12 of 28 sentences) ===
+- Experimental results on 14 datasets show that SkillFlow significantly outperforms baselines across question answering, mathematical reasoning, code generation, and real-world interactive decision making tasks.
+- Results show SkillFlow outperforms direct LLMs, REINFORCE-style RL baselines [Li et al., 2025b, Zhang et al., 2026b, Xia et al., 2026], and skill-evolution methods [Jiang et al., 2026a, Yang et al., 2026b, Ma et al., 2026, Alzubi et al., 2026] in task accuracy, strategy diversity, and orchestration cost—a foundation for self-evolving, flow-based agentic orchestration.
+- Existing work spans single-agent sequential decision making [Qin et al., 2023, Yao et al., 2022b], LLM-controllerbased routing and constrained API planning [Ong et al., 2024, Wang et al., 2024a, Su et al., 2026], and multi-agent SOP/role collaboration [Hong et al., 2023, Wu et al., 2024, Dang et al., 2025].
+- RQ5: How does SkillFlow compare against other agent RL algorithms (GRPO, Tree-GRPO, HCAPO) and skill-evolution baselines in accuracy and computational cost?
+- 6 Baseline Dataset Metric SFT GRPO AFlow Agent+RL Ours Qwen3.5 v4-flash Qwen3.5 Qwen3.5 Qwen3.5 AgentFlow FlowSteer SkillRL SkillFlow (∆ ↑) (a) In-Distribution (IID) benchmarks HotpotQA TriviaQA AIME 2026 MedQA WebShop ALFWorld SWE-bench Avg.
+- 5.2 Main Results (RQ1) Table 1 shows SkillFlow leads across all 14 benchmarks and surpasses even much stronger directLLM baselines (v4-flash, Claude Haiku 4.5), indicating gains come from how the orchestration policy is trained rather than from backbone capacity.
+- Margins concentrate on WebShop, ALFWorld, and SWE-bench — where REINFORCE-family baselines suffer strategy collapse and AFlow’s static workflow runs out of moves — and persist across both IID and OOD halves.
+- SkillFlow retains its IID lead with comparable margins; notably, the gap to REINFORCE-style baselines widens on OOD because reward-proportional sampling preserves multiple solution paths, whereas a single-mode policy fails once surface forms shift.
+- (b) Per-call cost vs five skill-evolution baselines.
+- On cost (Figure 5(b)), SkillFlow uses the fewest tokens and lowest time against five skillevolution baselines [Jiang et al., 2026a, Yang et al., 2026b, Ma et al., 2026, Alzubi et al., 2026, Xia et al., 2026]; the ∼32% / ∼35% saving over SkillRL pins the gain on flow-signal-driven evolution.
+- Across 14 benchmarks it outperforms direct-LLM, RL, and skill-evolution baselines on accuracy, diversity, and cost.
+- When single-agent with skills replace multi-agent systems and when they fail.
+
+=== ABLATION (8 sentences) ===
+- Policy optimization has converged on GRPO-style objectives [Guo et al., 2025, Shao et al., 2024] with extensions (DAPO [Yu et al., 2025], VAPO [Yue et al., 2025], multi-agent variants [Liu et al., 2026, Cang et al., 2026]), also applied to workflow orchestration [Zhang et al., 2026b, Li et al., 2025b] and search-augmented reasoning [Jin et al., 2025, Yang et al., 2026a].
+- Main results (§5.2, RQ1), OOD (§5.3, RQ2), −TTB ablation (§5.5, RQ4), and algorithm comparison (§5.6, RQ5) provide empirical validation; full proof in Appendix J.
+- Leave-one-out ablation (§5.5, RQ4) and skill-evolution cost savings (§5.6, RQ5) provide empirical validation; full proof in Appendix K.
+- −TTB replaces TTB with GRPO (C1); −Backward policy removes the hindsight Pϕ (C2); the last three rows ablate the when/where/what signals of skill evolution (C3).
+- 5.5 Component Ablation (RQ4) Table 2 reports a leave-one-out ablation mapping onto claims C1–C3.
+- Evolution (C3): ablating any of the three flow signals when, where, or what independently degrades performance, indicating none is redundant.
+- This distinguishes our setting from token-level GFlowNet variants where each token is its own DAG edge.
+- This trajectory-level identity is the empirical analogue of the Detailed-Balance condition F (H) PF (H ′ | H) = F (H ′ ) PB (H | H ′ ) at every edge (Appendix D.1), and serves as a sanity check that the per-step I(t) values are mutually consistent — a property that ablating Pϕ (Table 2, −Backward policy) immediately breaks.
+
+=== COST (first 12 of 66 sentences) ===
+- The same flow objective yields a jointly learned backward policy that provides transparent per-step credit assignment at zero additional inference cost.
+- Inset: each edge is one action (Kt tokens).
+- However, in practice, orchestration still heavily relies on manual skill design and rigid action definitions [Hu et al., 2024, Xu and Yan, 2026], making it costly to transfer across new tasks, new skill configurations, or different agent capabilities.
+- The same loss jointly trains a backward policy that, once an orchestration terminates, attributes the trajectory-level outcome to its individual steps at zero additional inference cost—flagging which decisions actually drove success and which were incidental.
+- Results show SkillFlow outperforms direct LLMs, REINFORCE-style RL baselines [Li et al., 2025b, Zhang et al., 2026b, Xia et al., 2026], and skill-evolution methods [Jiang et al., 2026a, Yang et al., 2026b, Ma et al., 2026, Alzubi et al., 2026] in task accuracy, strategy diversity, and orchestration cost—a foundation for self-evolving, flow-based agentic orchestration.
+- While reward-matching flow training has been explored in LLM reasoning [Yu et al., 2024] and robust scheduling [Zhang et al., 2023], SkillFlow targets a different setting—multi-turn agentic orchestration with a co-evolving skill library—and contributes reward-proportional trajectory sampling together with zero-cost per-step credit.
+- (4) The Supervisor interacts with E until αt = accept (early termination) or t = Tmax (budget exhausted); the resulting trajectory τ determines the answer yq via the terminal action’s output.
+- (9) Here T = |τ |, Zθ (q) is a task-conditioned partition function, and each per-step log-probability is per-token normalized (details in Appendix B.3).
+- Rearranging yields the step importance: I(t) = F (Ht ) πθ (at | rt , Ht−1 ) = , F (Ht−1 ) Pϕ (at | Ht−1 ⊕ oexec t ) (10) which incurs no extra inference cost.
+- TTB training induces reward-proportional sampling and yields per-step credit at no extra inference cost.
+- Leave-one-out ablation (§5.5, RQ4) and skill-evolution cost savings (§5.6, RQ5) provide empirical validation; full proof in Appendix K.
+- RQ5: How does SkillFlow compare against other agent RL algorithms (GRPO, Tree-GRPO, HCAPO) and skill-evolution baselines in accuracy and computational cost?

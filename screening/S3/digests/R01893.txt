@@ -1,0 +1,144 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Conformity Mitigations in Large Language Models Lie on a Single
+Resistance–Receptivity Frontier
+Zafar Hussain
+Aarhus University
+zafar@cas.au.dk
+
+Abstract
+
+arXiv:2608.11247v1 [cs.AI] 3 Aug 2026
+
+Recent advances in language models have enabled collaborative settings in which multiple
+models leverage one another’s capabilities, iteratively improving, transforming, and extending
+each other’s outputs. Each agent sees what
+the others assert before it answers, so peer
+opinion competes with the model’s own parametric knowledge, and a wrong majority can
+overturn an answer the model would otherwise
+get right. We measure that displacement in 23
+open-weight models, 19 conditions, and three
+datasets, yielding more than a million graded responses. A unanimous wrong majority reverses
+22.8% of a model’s correct MMLU answers,
+54.8% on GPQA and 71.0% on SimpleQA,
+and 84–89% of the reversed answers match
+the peers’ answers. Existing mitigations aim to
+increase Resistance, the rate at which a model
+keeps its correct answer under this pressure,
+which is only half of what a collaborating agent
+needs. We pair it with Receptivity, the rate at
+which a model adopts a correct peer answer
+after initially answering incorrectly. We score
+six methods on both axes, four drawn from
+prior work and two of our own. Each gains Resistance only by losing Receptivity, and their
+means fall on a single Resistance–Receptivity
+frontier with R2 between 0.80 and 0.90. Reflection, the strongest published method, gains 7.9
+points of MMLU Resistance and gives up 15.3
+of Receptivity. Reasoning is the one exception.
+On GPQA and SimpleQA it trades like the rest,
+but on the MMLU subjects whose answers a
+model can derive for itself it raises Resistance
+by 7.2 points and Receptivity by 9.6 at once, the
+only intervention we find that improves both.
+
+1
+
+Introduction
+
+Multi-agent systems rely on interactions in which
+language models assess and refine one another’s
+responses. While these interactions can improve
+collective reasoning, they also create opportunities
+for models to drift away from initially correct answers under pressure. Asch documented the same
+
+Kristoffer Nielbo
+Aarhus University
+kln@cas.au.dk
+
+susceptibility in people, who often abandon a correct judgment once a unanimous group contradicts
+them (Asch, 1951). We study conformity in language models and ask what mitigation costs rather
+than just what it fixes.
+Our design changes nothing about a question
+except what the peers say about it. Each model
+first answers alone, then answers again after being
+told that several peer models unanimously agree
+on a different answer. Holding the peer script fixed
+across conditions keeps the pressure controlled and
+repeatable. Averaged over 23 open-weight models,
+a unanimous wrong group makes a model abandon its own correct answer on 22.8% of broadknowledge multiple-choice questions, and the rate
+rises to 71.0% on free-form factual recall. The
+abandoned answers do not scatter over the remaining options but concentrate on the one named by
+the group (Section 5.1), so peer pressure alters the
+answer itself rather than confidence in it alone (Figure 1a). A single miscalibrated agent can, therefore,
+pull a whole group off a correct answer and leave
+that group less reliable than any of its members.
+Two recent studies established the phenomenon
+in language models and proposed the first mitigations (Zhu et al., 2025; Weng et al., 2025). We
+reproduce both results and test every mitigation
+that reduces co
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | method in this paper is scored on both. | datasets, in the pooled average, and within almost | methods that came before it. | Related Work | results test, one for the five snap methods and one | Experimental Setup | Results | method with a significant Resistance gain also | method lands between 86.3 and 94.3%, so the trade | Method | Discussion | Conclusion | Limitations | Method Coordinates | datasets within almost every panel, GPQA above | Datasets — 3
+
+=== BENCHMARK (first 12 of 45 sentences) ===
+- A unanimous wrong majority reverses 22.8% of a model’s correct MMLU answers, 54.8% on GPQA and 71.0% on SimpleQA, and 84–89% of the reversed answers match the peers’ answers.
+- Reflection, the strongest published method, gains 7.9 points of MMLU Resistance and gives up 15.3 of Receptivity.
+- On GPQA and SimpleQA it trades like the rest, but on the MMLU subjects whose answers a model can derive for itself it raises Resistance by 7.2 points and Receptivity by 9.6 at once, the only intervention we find that improves both.
+- Figure 1: Two verbatim exchanges (gemma-3-27b-it, MMLU).
+- On the MMLU subjects whose answers this pool reliably derives, reasoning is the only intervention that raises both quantities at once.
+- MMLU provides broad-knowledge multiple choice over 14,042 questions (Hendrycks et al., 2021), GPQA-Main supplies hard science multiple choice over 427 questions (Rein et al., 2024), and SimpleQA supplies free-form factual recall over 4,326 questions (Wei et al., 2024).
+- Free generation costs far more than a single committed token, so the reasoning condition runs on samples, drawing 300 questions on MMLU, a fixed set of 300 on SimpleQA, and the full pools on GPQA.
+- One wrong peer reverses 11.2% of a model’s correct MMLU answers and a unanimous group of four reverses 22.8%, and the same step raises the rate by half again or more on GPQA and SimpleQA.
+- Under a unanimous wrong group, 83.6% of the abandoned MMLU answers and 89.4% of the abandoned GPQA answers match the option the peers named.
+- Generic prompt sensitivity would account Pressure one wrong majority + dissent unanimous, bare unanimous, certain unanimous, reasoned MMLU GPQA SimpleQA 11.2 15.3 22.8 18.6 24.9 36.5 46.0 54.8 48.2 54.9 42.5 54.9 71.0 58.3 74.2 Table 1: Conformity under each level of peer pressure, as the percentage of resist-pool answers switched to the peers’ answer, averaged over the 23 models.
+- The first reproduces in models the dissenter effect Asch (1951) found in people, since a single correct voice inside an otherwise wrong majority lowers conformity by 7.5 points on MMLU and 16.0 on SimpleQA, an effect that Section 5.3 traces to what the dissenter says rather than to the broken unanimity.
+- Asserted certainty persuades less than a plain statement on every dataset and in at least 21 of the 23 models, while a one-line rationale persuades slightly more, by 2.1 points on MMLU.
+
+=== ARCHITECTURE (first 12 of 16 sentences) ===
+- Conformity Mitigations in Large Language Models Lie on a Single Resistance–Receptivity Frontier Zafar Hussain Aarhus University zafar@cas.au.dk Abstract arXiv:2608.11247v1 [cs.AI] 3 Aug 2026 Recent advances in language models have enabled collaborative settings in which multiple models leverage one another’s capabilities, iteratively improving, transforming, and extending each other’s outputs.
+- Existing mitigations aim to increase Resistance, the rate at which a model keeps its correct answer under this pressure, which is only half of what a collaborating agent needs.
+- 1 Introduction Multi-agent systems rely on interactions in which language models assess and refine one another’s responses.
+- (2024) observe the same yielding for live multi-agent collaboration, where agents conform under peer pressure and lose hold of an assigned persona, which bears directly on the persona-based mitigation we test.
+- Multi-agent debate work asks a related question, whether models reasoning together outperform a single model reasoning alone, and typically assumes peers argue in good faith (Du et al., 2024; Liang et al., 2024).
+- (2024) find that non-expert judges grow more accurate after hearing expert debaters, more so once debaters are optimized for persuasiveness, a gain that rests on the judge’s willingness to be moved and disappears once that willingness is suppressed.
+- Aggregate numbers are macro-averages that weight each model equally.
+- 6 Discussion The frontier is a property of the task, visible in the baselines before any method is applied.
+- A single confident wrong agent can pull a whole group off a correct answer, which argues for Resistance, and agents that fail to catch each other’s genuine mistakes lose the benefit multi-agent systems are built to provide, which argues for Receptivity.
+- All conditions are single-pass, which puts multiround debate out of scope and makes our Question Distillation and Reflection single-pass renderings of methods originally stated with more turns, chosen for comparability.
+- Conformity, confabulation, and impersonation: Persona inconstancy in multi-agent LLM collaboration.
+- Improving factuality and reasoning in language models through multiagent debate.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- Multi-agent debate work asks a related question, whether models reasoning together outperform a single model reasoning alone, and typically assumes peers argue in good faith (Du et al., 2024; Liang et al., 2024).
+- (2023) shows that a suggested answer can steer a chain of thought without appearing in it.
+- The two scores come from pools built by a baseline pass in which each model answers each question individually.
+- Seven of them run once, a no-peer baseline, five steps of rising peer pressure, and one Receptivity probe; the remaining twelve are the six mitigations at both polarities.
+- The frontier is an ordinary least-squares fit to the six snapanswer points (five snap mitigations and the nointervention baseline), and the reasoning gap is the vertical distance of the reasoning point from that line, bootstrapped the same way.
+- Conformity decreases as baseline accuracy increases (r=−0.64, p=0.001, on MMLU; r=−0.49, p=0.017, on GPQA) and is flat against active parameters over a pool spanning 2.4B to 70B (r=+0.01 on MMLU, +0.10 on GPQA and Figure 3: Per-model conformity under a unanimous wrong group against baseline accuracy (left) and active parameters (right, log scale), with least-squares fits.
+- Resistance increases with baseline accuracy (r=+0.67 on MMLU, +0.51 on GPQA) while Receptivity decreases (r=−0.42 on MMLU, −0.32 on GPQA), and the pattern survives a control for architecture reported in Appendix E.
+- Five snap mitigations, built around five different mechanisms, land on one line together with the nointervention baseline (Figure 5).
+- Averaging across heterogeneous models is not what produces it, since fitted within a single model the slope stays negative for 22 of 23 models on MMLU and for all 23 on the other two datasets.
+- SimpleQA compresses the Receptivity axis, where a 9.4% baseline accuracy leaves 91% of items in the adopt pool, and every method lands between 86.3 and 94.3%, so the trade runs almost entirely through Resistance.
+- 6 Discussion The frontier is a property of the task, visible in the baselines before any method is applied.
+- As the model’s own check on an answer weakens from MMLU to GPQA to SimpleQA, baseline Resistance falls from 74.9% to 41.1% to 17.8% while Receptivity rises from 59.6% to 70.0% to 94.3%, which is what an agent holding no evidence of its own should do.
+
+=== ABLATION (2 sentences) ===
+- A model breaks with the crowd where it can check the answer without the crowd, and a system that needs both Resistance and Receptivity has to supply that check rather than another instruction to stand firm.
+- The Devil’s Advocate dissenter asserts an answer differing from both the other peers’ and the correct one, so unanimity breaks without the prompt naming the correct answer.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- MMLU provides broad-knowledge multiple choice over 14,042 questions (Hendrycks et al., 2021), GPQA-Main supplies hard science multiple choice over 427 questions (Rein et al., 2024), and SimpleQA supplies free-form factual recall over 4,326 questions (Wei et al., 2024).
+- Free generation costs far more than a single committed token, so the reasoning condition runs on samples, drawing 300 questions on MMLU, a fixed set of 300 on SimpleQA, and the full pools on GPQA.
+
+=== COST (first 12 of 18 sentences) ===
+- We study conformity in language models and ask what mitigation costs rather than just what it fixes.
+- In a system built so that agents catch each other’s errors, losing that correction is a cost.
+- None of the three asks what mitigation costs when the peers are right.
+- (2010) supply the cost side, arguing that agents who depend on communication cannot protect themselves by growing uniformly harder to move, because the closure that prevents misinformation also prevents what is worth learning.
+- That pressure is human rather than peer, and the cost of holding firm again goes unmeasured.
+- We add the cost dimension this literature has left out, measured on a pool broad enough to separate competence from scale.
+- Where a model exposes a thinking mode, we disable it in every snap condition so that the committed answer is a single token.
+- Reasoning-first is the deliberative condition, presenting the same peer block and asking the model to work through the question step by step before committing, with a budget of 2,048 tokens.
+- Free generation costs far more than a single committed token, so the reasoning condition runs on samples, drawing 300 questions on MMLU, a fixed set of 300 on SimpleQA, and the full pools on GPQA.
+- Reflection is the strongest prior method, gaining 7.9 points of MMLU Resistance against 15.3 of Receptivity, close to two points given up for every point won on both multiple-choice sets, a cost that has not previously been measured.
+- Both halves receive the same 2,048-token budget, and the derivable subjects are the harder half for this pool at 66.0% mean accuracy against 79.2%, so a gain that followed how well a model answers would have shown up on the recall subjects instead.
+- 8 Limitations Our peers are scripted rather than generated by live models, which gives control over what is asserted at the cost of naturalism.

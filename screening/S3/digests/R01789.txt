@@ -1,0 +1,138 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint
+
+M ESH H EAL : S ELF -H EALING D ECENTRALIZED LLM
+AGENT N ETWORKS UNDER G RAY FAILURES
+
+arXiv:2609.29015v1 [cs.AI] 24 Sep 2026
+
+Keru Chen
+School of ECEE
+Arizona State University
+kchen234@asu.edu
+
+Sen Lin
+Computer Science Department
+University of Houston
+slin50@central.uh.edu
+
+Yingbin Liang
+Department of ECE
+The Ohio State University
+liang.889@osu.edu
+
+Shaofeng Zou∗
+School of ECEE
+Arizona State University
+zou@asu.edu
+
+Nathaniel D. Bastian
+Whiting School of Engineering
+Johns Hopkins University
+ndbastian@jhu.edu
+
+A BSTRACT
+Decentralized LLM-based multi-agent systems coordinate through local interactions, but an agent can remain responsive while its task-solving quality persistently
+degrades. Such gray failures require protecting current tasks before sufficient
+evidence exists to alter future routing, while still allowing recovered agents to rejoin. We introduce M ESH H EAL, a fully decentralized self-healing framework that
+couples ability-matched peer review across two timescales. At the fast timescale,
+an adaptive hierarchy escalates uncertain or low-scoring outputs from repeated
+single-reviewer evaluation to committee deliberation and, when needed, correction
+before use. At the slow timescale, a task- and ability-conditioned peer-relative detector aggregates scores to distinguish persistent degradation from ordinary output
+variation, trigger mandatory committee review, and eventually exclude degraded
+agents from ordinary routing; recovery probes provide fresh evidence for reintegration. To faithfully evaluate routing, we introduce Model-Backed MAS Evaluation,
+which ties ability assignments to execution models, since prompt-based ability
+assignments alone can leave routing errors hidden. Across BBH, MATH, and
+MMLU-Pro, MeshHeal achieves 0.839 degraded-phase accuracy using 51k total
+model tokens per task, versus the strongest baseline Symphony’s 0.807 accuracy
+using 115k per task. Under staggered degradation and recovery, MeshHeal isolates
+degraded agents, keeps them excluded from ordinary task execution until recovery,
+and returns them to normal routing.
+
+1
+
+I NTRODUCTION
+
+Recent advances in foundation models have enabled increasingly capable autonomous AI agents that
+can reason, plan, follow instructions, and use external tools (Bommasani et al., 2021). LLM-based
+multi-agent systems (MASs) decompose complex tasks among agents with complementary roles or
+abilities, combining their contributions into a final answer, often outperforming a single, larger model.
+However, most existing MASs coordinate in a centralized manner (Wu et al., 2023; Hong et al., 2024;
+Qian et al., 2024; Wang et al., 2025), which creates a communication and scaling bottleneck and also
+a catastrophic single point of failure.
+Decentralized coordination instead allows agents to execute and route work through local interactions
+without relying on a central orchestrator. Accordingly, a growing body of recent work has investigated
+decentralized MAS architectures that distribute coordination and routing decisions across the agent
+network (Zhang et al., 2024; Yang et al., 2025a;b). These studies, however, largely assume that
+participating agents remain reliable throughout execution. In practice, individual agents may fail or
+degrade because of problems in their model backends, local controllers, memories, or external tools,
+potentially disrupting task execution across the network (Huang et al., 2025; Zhang et al., 2025).
+∗
+
+Corresponding author.
+
+1
+
+Preprint
+
+Figure
+
+=== SECTION HEADINGS ===
+Method | Dataset | Result | RESULT: 15 | RESULT: 151, 157, 163, 169, 175, 181, 187, 193, 199 | RESULT: 1575 | RESULT: 6 vertices. The segments connect in the order A-B-C-D-E-F-A,
+
+=== BENCHMARK (10 sentences) ===
+- Across BBH, MATH, and MMLU-Pro, MeshHeal achieves 0.839 degraded-phase accuracy using 51k total model tokens per task, versus the strongest baseline Symphony’s 0.807 accuracy using 115k per task.
+- In our experiments on BBH, MATH, and MMLU-Pro, M ESH H EAL achieves 83.9% mean accuracy during degradation over five seeds, compared with 80.7% for Symphony, the strongest baseline.
+- We apply this protocol to seven task groups from each of BBH, MATH, and MMLU-Pro (Suzgun et al., 2023; Hendrycks et al., 2021; Wang et al., 2024).
+- 6 E XPERIMENTS We evaluate on benchmarks of BBH, MATH, and MMLU-Pro.
+- Mmlu-pro: A more robust and challenging multitask language understanding benchmark.
+- The BBH assignments are inspired by the reasoning capabilities represented across BBH / BIG-Bench Extra Hard (Kazemi et al., 2025); MATH and MMLU-Pro use names chosen for each dataset while preserving the same controlled structure.
+- Results for persistent degradation on each of BBH, MATH, and MMLU-Pro, together with the studies of alternative models and individual components, average 17 Preprint Table B6: MMLU-Pro domains, required abilities, and assignment rationale.
+- Dataset BBH MATH MMLU-Pro Overall Exact pair match 100% 100% 100% 100% five seeded task streams per setting.
+- Dataset Scoring rule BIG-Bench Hard MATH MMLU-Pro Exact answer extraction and matching Mathematical equivalence with math equal Extracted option letter Mixture-of-Agents allows the same LLM to be reused within or across layers and to generate independently sampled candidates before aggregation (Wang et al., 2025).
+- BBH and MMLU-Pro have nonnegative mean changes.
+
+=== ARCHITECTURE (first 12 of 42 sentences) ===
+- Bastian Whiting School of Engineering Johns Hopkins University ndbastian@jhu.edu A BSTRACT Decentralized LLM-based multi-agent systems coordinate through local interactions, but an agent can remain responsive while its task-solving quality persistently degrades.
+- At the fast timescale, an adaptive hierarchy escalates uncertain or low-scoring outputs from repeated single-reviewer evaluation to committee deliberation and, when needed, correction before use.
+- At the slow timescale, a task- and ability-conditioned peer-relative detector aggregates scores to distinguish persistent degradation from ordinary output variation, trigger mandatory committee review, and eventually exclude degraded agents from ordinary routing; recovery probes provide fresh evidence for reintegration.
+- LLM-based multi-agent systems (MASs) decompose complex tasks among agents with complementary roles or abilities, combining their contributions into a final answer, often outperforming a single, larger model.
+- Decentralized coordination instead allows agents to execute and route work through local interactions without relying on a central orchestrator.
+- Gray failures are particularly relevant to decentralized LLM-based multi-agent systems because an agent’s availability does not necessarily imply its semantic reliability.
+- An adaptive review hierarchy begins with repeated single-reviewer evaluation and escalates uncertain or low-scoring outputs to committee deliberation and, when necessary, multi-agent correction.
+- 2 R ELATED W ORK LLM multi-agent coordination and robustness.
+- Various approaches have been proposed to improve output quality of LLM and MAS, e.g., repeated inference, deliberation, peer review, and robust aggregation (Wang et al., 2023; Du et al., 2024; Li et al., 2024; Wang et al., 2025; Jo & Park, 2025; Zheng et al., 2026; Lee et al., 2026).
+- The multi-agent system will be given a sequence of tasks denoted by T = {τ1 , τ2 , .
+- Agents collaborate to sequentially solve and route a task through the network.
+- At the fast timescale, an review 5 Preprint protocol escalates low-scoring, high-disagreement, or watched-agent outputs from repeated singlereviewer evaluation to deliberative committee review and multi-agent correction.
+
+=== BASELINE (9 sentences) ===
+- Across BBH, MATH, and MMLU-Pro, MeshHeal achieves 0.839 degraded-phase accuracy using 51k total model tokens per task, versus the strongest baseline Symphony’s 0.807 accuracy using 115k per task.
+- In our experiments on BBH, MATH, and MMLU-Pro, M ESH H EAL achieves 83.9% mean accuracy during degradation over five seeds, compared with 80.7% for Symphony, the strongest baseline.
+- The two abilities are assigned to disjoint sets of agents, so no single agent holds both.
+- None of the baseline methods fully isolates degraded agents; under our definitions, their detection delay is therefore infinite, closure is not established, and reintegration delay is undefined.
+- With the default model pair, M ESH H EAL reaches 0.839 degraded-phase accuracy at 51k tokens per task across three benchmarks and five seeds, versus the strongest baseline of Symphony 0.807 at 115k tokens per task.
+- Challenging bigbench tasks and whether chain-of-thought can solve them.
+- Self-consistency improves chain of thought reasoning in language models.
+- B.4 BASELINES Each baseline uses the authors’ released implementation.
+- A normal or watched agent becomes isolated after zi,T,s ≥ 2.0 on two consecutive updates with matched evidence; the 19 Preprint Table B10: Baseline implementations.
+
+=== ABLATION (4 sentences) ===
+- Except in targeted ablations, review rubrics and detector parameters are fixed across datasets, model pairs, and network sizes (Tab.
+- Llama-3.2-1B is a weak-model reference and is tested only without the statement; the other five models are evaluated under both conditions.
+- Unless explicitly varied in an ablation, all rubrics and parameters for review and detection are fixed before evaluation and used unchanged across datasets, model pairs, and network sizes.
+- The No Takeover variant retains review, committee escalation, detection, and rerouting but leaves a low-scoring output in the current task.
+
+=== COST (first 12 of 37 sentences) ===
+- Across BBH, MATH, and MMLU-Pro, MeshHeal achieves 0.839 degraded-phase accuracy using 51k total model tokens per task, versus the strongest baseline Symphony’s 0.807 accuracy using 115k per task.
+- It uses 51k tokens (both input and output tokens) per task, compared with 115k for Symphony and 178k for SAC, reducing token use by 56% and 71%, respectively.
+- To evaluate this ability, beyond task accuracy and inference cost, we introduce three additional criteria: detection delay, closure, and reintegration.
+- The controller recomputes Mt ← Rt \ Ct using the updated Ct and forwards the updated task state to the next agent (discussed later in Routing).
+- When an agent becomes isolated, agents will need to recompute the shortest hop distance as described in Sec.
+- Committee review adds multiple perspectives and deliberation, improving review reliability at the cost of additional inference and communication; we therefore invoke it only for low-scoring, high-disagreement, or watched-agent outputs.
+- 7 Preprint Table 2: (a) Accuracy and total model-token cost under persistent degradation (mean ± std.
+- H/D denote healthy/degraded phases; tokens are thousands per degraded-phase task.
+- (b) Network scaling Tokens Complete M ESH H EAL .831±.013 .839±.012 51±5 Symphony .827±.013 .807±.014 115±9 SAC .822±.014 .746±.021 178±13 RAPS .800±.019 .653±.041 48±3 AgentNet .729±.023 .557±.039 43±2 AutoGen .787±.014 .424±.023 15±0 Agents Acc.
+- We measure accuracy, token consumption (counting both input and output tokens) , detection delay δidelay , closure, and reintegration delay δirein ; Appendices B–E provide settings, prompts, traces, and full results.
+- We report healthy- and degraded-phase accuracy and total model-token cost.
+- After degradation, M ESH H EAL reaches 0.839 ± 0.012 accuracy at 51 ± 5k total model tokens per task, compared with Symphony’s 0.807 ± 0.014 at 115 ± 9k.

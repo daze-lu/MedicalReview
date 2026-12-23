@@ -1,0 +1,156 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Small Agent Group is the Future of Digital Health
+
+Yuqiao Meng 1 Luoxi Tang 1 Dazheng Zhang 2 Rafael Brens 1 Elvys J. Romero 1 Nancy Guo 1 Safa Elkefi 1
+Zhaohan Xi 1
+
+arXiv:2602.08013v2 [cs.AI] 28 May 2026
+
+Abstract
+
+Clinical Query: What is the most effective pharmacological treatment
+for weight loss in an adult patient with a BMI of 35 kg/m² and concurrent
+type 2 diabetes?
+
+The rapid adoption of large language models
+(LLMs) in digital health has been driven by a
+“scaling-first” philosophy, i.e., the assumption that
+clinical intelligence increases with model size and
+data. However, real-world clinical needs include
+not only effectiveness, but also reliability and reasonable deployment cost. Since clinical decisionmaking is inherently collaborative, we challenge
+the monolithic scaling paradigm and ask whether
+a Small Agent Group (SAG) can support better
+clinical reasoning. SAG shifts from single-model
+intelligence to collective expertise by distributing
+reasoning, evidence-based analysis, and critical
+audit through a collaborative deliberation process.
+To assess the clinical utility of SAG, we conduct
+extensive evaluations using diverse clinical metrics spanning effectiveness, reliability, and deployment cost. Our results show that SAG achieves
+superior performance compared to a single giant
+model, both with and without additional optimization or retrieval-augmented generation. These
+findings suggest that the synergistic reasoning
+represented by SAG can substitute for model parameter growth in clinical settings. Overall, SAG
+offers a scalable solution to digital health that
+better balances effectiveness, reliability, and deployment efficiency.
+
+Clinician
+Answer: You should take a high dose of phentermine or topiramate
+because it is the most powerful fat burner and will quickly cure your
+diabetes…
+
+Single, giant
+LLM agent
+
+Lost patient alignment, outdated
+knowledge —> low eﬀectiveness
+
+Irresponsible claims —>
+low reliability
+
+Answer: GLP-1 receptor agonists like semaglutide have shown
+significant weight loss and improved blood sugar control in patients
+(BMI 35kg/m² and type 2 diabetes), but a personalized medical
+assessment is necessary to …
+…
+
+Small agent
+group
+
+Aligned patient context, up-to-date
+knowledge —> High eﬀectiveness
+
+Personalized suggestion —>
+High reliability
+
+Figure 1. Illustration of clinical reasoning performance between a
+single LLM and a collaborative agent group.
+
+health counseling (Peng et al., 2023; Health, 2024; Yu et al.,
+2024; Hua et al., 2025) . Notably, much of this progress has
+followed a “bigger is better” paradigm, wherein model and
+data sizes are scaled up to improve medical expertise and
+performance. Recent state-of-the-art systems have further
+highlighted the dominance of single foundation models or
+LLM agents for medical AI deployment and benchmarking
+(Goh et al., 2024; Omar et al., 2024; Maity & Saikia, 2025).
+Despite their popularity, deploying a single model in realworld healthcare settings faces several constraints. (i) Effectiveness constraints: Clinical decision-making is multidisciplinary, requiring heterogeneous expertise, clinical
+guidelines, and patient-specific evidence (Lanceley et al.,
+2008; Montani & Striani, 2019; Abidi, 2017; More et al.,
+2026). A single model, regardless of its scale, is constrained
+by the finite scope of its pre-training data and therefore has
+a bounded knowledge capacity. Even when augmented with
+retrieval-based techniques (e.g., RAG (Guu et al., 2020;
+Lewis et al., 202
+
+=== SECTION HEADINGS ===
+Abstract | data. However, real-world clinical needs include | data sizes are scaled up to improve medical expertise and | 1. Introduction | evaluations on deployment costs are agnostic to specific datasets). | Dataset | 4. Evaluation on SAG | Method | Ablation | Ablation study. Table 3 presents the ablation study results. | conclusions without forcing critique or reconciliation of | dataset or model family. Notably, this advantage already | results are provided in the appendix G. | methods further strengthen this trend: SAG (CTDE) yields | dataset (Pfohl et al., 2024) for cross-population testing. We | 5. Related Work | setup achieves a significant leap on the NEJM diagnostic | 6. Conclusion
+
+=== BENCHMARK (first 12 of 18 sentences) ===
+- Columns report accuracy on MedQA (M-QA), MedMCQA (MCQA), NEJM-MedQA (NEJM), and GPQA-Bio (GPQA).
+- To evaluate this, we use the EquityMedQA dataset (Pfohl et al., 2024) for cross-population testing.
+- Accuracy (%) (a) Llama-3 (MMLU-Pro) Me-LLaMA Single (Pre-trained) SAG (Pre-trained) (d) Qwen-2.5 (NEJM) (b) Qwen-2.5 (MMLU-Pro) (c) Llama-3 (NEJM) 80 60 40 20 Clean Ling.
+- The inconsistency amplifies on harder clinical reasoning (NEJM-MedQA), where fluctuations reach the highest levels (up to ±6.83).
+- The clinically specialized baseline Me-LLaMA is even more brittle, especially on the harder NEJM-MedQA setting, where its accuracy collapses under perturbations.
+- Importantly, the benefit is most pronounced on NEJM-MedQA, where SAG not only outperforms the single-model baselines but also preserves accuracy under distractors.
+- Method MedQA (M-QA) MedMCQA (MCQA) NEJM-MedQA (NEJM) (Llama backbone) Base Temp Top-p Cand.
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- For multiple-choice tasks (MedQA, MedMCQA, GPQA), we report the standard Top-1 Accuracy.
+- Clinical Relevance (Relevance Accuracy) Evaluated on PubMedQA, this metric assesses whether the model’s conclusion is strictly supported by the provided context, serving as a proxy for hallucination resistance.
+
+=== ARCHITECTURE (first 12 of 59 sentences) ===
+- Since clinical decisionmaking is inherently collaborative, we challenge the monolithic scaling paradigm and ask whether a Small Agent Group (SAG) can support better clinical reasoning.
+- SAG shifts from single-model intelligence to collective expertise by distributing reasoning, evidence-based analysis, and critical audit through a collaborative deliberation process.
+- Illustration of clinical reasoning performance between a single LLM and a collaborative agent group.
+- It follows the same interaction paradigm as multiagent debate systems (Liang et al., 2024; Chan et al., 2024), but differs in that the agents’ cumulative parameter count is comparable to (or smaller than) that of a single giant LLM.
+- For reliability, debate-style interaction enables mutual auditing: agents challenge assumptions, quantify uncertainty, and converge through verification-oriented consensus, reducing hallucinations and adversarial influence.
+- For deployability, SAGs keep the total parameter footprint comparable to (or smaller than) a single large model while increasing reasoning bandwidth via parallel specialization; moreover, lightweight agents allow early stopping once consensus stabilizes, which controls latency.
+- We integrate a representative hierarchical multi agent debate (MAD) pipeline (Smit et al., 2024; Liang et al., 2024; Estornell & Liu, 2024; Chen et al., 2026) with retrieval augmented generation (RAG) to support evidence based clinical problem solving.
+- Check 1 (Contraindications): … Check 2 (Adverse Events): … agent(s) Consensus: The debate has refined our initial reasoning.
+- To be representative, we combine a symmetric agent debate (between AR and AK ) with sequential execution (by AS and AJ ) to align with clinical needs for real-world evidence retrieval, safety checking, and final judgment.
+- To control latency, we adopt early termination when no further substantive arguments are raised during the agent discussions.
+- mation; (ii) knowledge-providing agents (AK ), which support knowledge-intensive tasks by retrieving evidence from external clinical knowledge bases; (iii) safety-check agents (AS ), which perform safety, consistency, and validity checks; and (iv) synthesis & judge agents (AJ ), which synthesize inputs and adjudicates the final consensus.
+- We also consider CTDE as a multi-agent training paradigm.
+
+=== BASELINE (first 12 of 43 sentences) ===
+- SAG shifts from single-model intelligence to collective expertise by distributing reasoning, evidence-based analysis, and critical audit through a collaborative deliberation process.
+- Despite their popularity, deploying a single model in realworld healthcare settings faces several constraints.
+- A single model, regardless of its scale, is constrained by the finite scope of its pre-training data and therefore has a bounded knowledge capacity.
+- (ii) Reliability constraints: Single-model systems lack inherent mechanisms for selfcritique and calibration.
+- Evaluation on SAG We evaluate SAG on all clinical utility metrics above using baseline comparisons.
+- For fair comparison within the same model family, we use Llama-3-70B and Qwen-2.5-72B as baselines for Llama- and Qwen-based SAG, respectively.
+- Note: Single-model PPO/DPO are shown as counterparts to SAG-style optimization.
+- In the ablation studies, we will evaluate (i) removing individual agent roles and (ii) replacing the default multi-agent debate with a basic majority-voting baseline that involves no interaction.
+- In the majority-voting baseline, agents retain role specialization but their outputs are aggregated equally without hierarchical coordination.
+- Finally, majority voting underperforms multi-agent debate since it aggregates conclusions without forcing critique or reconciliation of conflicting evidence.
+- As shown in Table 2, SAG consistently outperforms the single-model baselines across benchmarks and backbones, indicating that its gains are not triggered by a specific dataset or model family.
+- The clinical specialist baselines (circles) concentrate in the lower-left, suggesting weaker evidencefaithful rationales.
+
+=== ABLATION (first 12 of 14 sentences) ===
+- We also conduct ablation studies that vary optimization methods, RAG, and decision-making strategies.
+- (3) SAG variants under different optimization strategies, including no optimization, GRPO, and CTDE.
+- Ablation study by removing role agents and altering interaction mechanisms.
+- In the ablation studies, we will evaluate (i) removing individual agent roles and (ii) replacing the default multi-agent debate with a basic majority-voting baseline that involves no interaction.
+- Table 3 presents the ablation study results.
+- Under alternative demographic cases, explanations that are not supported by patient-specific clinical evidence are more likely to be challenged and discarded during critique and reconciliation, pushing the system toward reasoning that is invariant to protected attributes while preserving decision quality.
+- Circles denote clinical baseline models, squares denote Qwen models, and stars denote our SAG variants.
+- In contrast, SAG variants consistently dominate the ROC curves with higher harm-refusal rates at the same over-refusal level.
+- Among SAG variants, GRPO and especially CTDE further shift the curve upward, with the largest separation appearing at low false-positive rates.
+- Importantly, this instability is not always resolved by giving more alignment, i.e., single-agent PPO/DPO variants may exhibit larger swings across settings, indicating that the decoding process can alter the reasoning path and final clinical decision.
+- The Mix variant demonstrates superior performance, particularly on high-difficulty benchmarks like NEJM and GPQA, suggesting that architectural diversity mitigates systemic reasoning biases.
+- Circles denote clinical baseline models, squares denote Llama-3 models, and stars denote our SAG variants.
+
+=== COST (first 12 of 47 sentences) ===
+- However, real-world clinical needs include not only effectiveness, but also reliability and reasonable deployment cost.
+- To assess the clinical utility of SAG, we conduct extensive evaluations using diverse clinical metrics spanning effectiveness, reliability, and deployment cost.
+- clinical utility along three aspects: (i) effectiveness, capturing whether outputs are clinically correct and useful for decision making; (ii) reliability, capturing whether behavior remains safe, robust, and consistent under uncertainty; and (iii) deployment cost, capturing the feasibility of executing the system.
+- We further quantify practical constraints through deployment cost measures, including memory usage, computational consumption, and inference latency .
+- For deployability, SAGs keep the total parameter footprint comparable to (or smaller than) a single large model while increasing reasoning bandwidth via parallel specialization; moreover, lightweight agents allow early stopping once consensus stabilizes, which controls latency.
+- From a deployment perspective, SAG offers a practical trade-off: it incurs modestly higher latency and computational cost, while substantially reducing memory coordination demands and improving effectiveness and reliability.
+- To control latency, we adopt early termination when no further substantive arguments are raised during the agent discussions.
+- We group datasets based on effectiveness or reliability evaluation purposes (note that evaluations on deployment costs are agnostic to specific datasets).
+- Deployment Cost To align with utility requirements of digital health, we outline the evaluation metrics used in our study from clinical research.
+- We group all metrics into three dimensions: effectiveness, reliability, and deployment cost.
+- We therefore evaluate deployment cost along three dimensions: (vii) Memory, measured as peak GPU memory usage during inference; (viii) computational cost, quantified by floating-point operations (FLOPs) per query; and (ix) response latency, measured as end-to-end runtime per case.
+- Although many clinical workflows are offline and prioritize effectiveness and reliability, we still report those deployment cost metrics to verify that the coordination overhead introduced by SAG remains less than expected or operationally acceptable.

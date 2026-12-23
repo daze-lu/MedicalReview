@@ -1,0 +1,162 @@
+=== FIRST PAGES (title, authors, abstract) ===
+The Fortieth AAAI Conference on Artificial Intelligence (AAAI-26)
+
+Mixture-of-Trees: Learning to Select and Weigh Reasoning Paths
+for Efficient LLM Inference
+Yangbo Wei1,2 * , Zhen Huang 2,4 * Shaoqiang Lu1,2 , Junhong Qian3 , Dongge Qin3 ,
+Ting Jung Lin2 , WEI W. XING5 , Chen Wu2† , Lei He2†
+1
+
+Shanghai Jiao Tong University, Shanghai, China
+Eastern Institute of Technology, Ningbo, China
+3
+Southeast University, Nanjing, China
+4
+University of Science and Technology of China, Hefei, China
+5
+University of Sheffield, Sheffield, England
+yangforever@sjtu.edu.cn
+2
+
+Abstract
+
+Method
+
+We introduce Mixture-of-Trees (MoT), a novel framework
+that integrates sparse expert activation with structured treebased reasoning for efficient LLM inference. MoT employs
+a learned gating mechanism to selectively activate only the
+most relevant expert reasoning trees for each problem, where
+experts use models of varying capacities based on task complexity. The framework features three key innovations: (1)
+sparse expert activation through unified gating networks, (2)
+specialized expert trees that leverage domain-specific expertise while optimizing the quality-efficiency trade-off, and
+(3) collaborative debate mechanisms for conflicting solutions. Additionally, MoT includes a shared baseline tree with
+early stopping—activated experts perform lightweight validation and terminate early when confidence is high. Experiments across five benchmarks (GSM8K, MATH, AIME 2024,
+MMLU, HotpotQA) show that MoT achieves 2-7 percentage
+point accuracy improvements while reducing LLM calls by
+37-40% compared to existing multi-path methods.
+
+MAD
+ToT
+FoT
+GoT
+BoT
+XoT
+MoT
+
+Specialized
+Reasoning
+✔
+✗
+✔
+✗
+✗
+✗
+✔
+
+Multi-Expert
+Collaboration
+✔
+✗
+✗
+✗
+✗
+✗
+✔
+
+Efficiency
+Optimization
+✗
+✗
+✗
+✗
+✗
+✗
+✔
+
+Complexity
+Adaptivity
+✗
+✗
+✗
+✔
+✗
+✔
+✔
+
+Table 1: Comparison among different reasoning techniques.
+inherent uncertainty and multiple valid pathways present in
+human problem-solving processes (Plaat et al. 2024).
+Recent advances in multi-path reasoning approaches (Liu
+et al. 2025; Mo and Xin 2024), including Tree-of-Thought
+(ToT) (Yao et al. 2023) and Forest-of-Thought (FoT) (Wu
+et al. 2025), have shown promising improvements by exploring multiple reasoning trajectories and leveraging ensemble techniques. However, these methods suffer from significant computational overhead, as they typically allocate
+uniform resources across all reasoning paths without considering problem complexity or domain specificity. This onesize-fits-all paradigm becomes particularly problematic in
+large-scale deployments, where computational costs grow
+exponentially with the number of explored paths, making
+such approaches prohibitively expensive for practical applications (Chen et al. 2025).
+The field has witnessed growing interest in mixtureof-experts architectures, particularly Mixture-of-Experts
+(MoE) (Shazeer et al. 2017; Zhou et al. 2022) models
+that achieve computational efficiency through sparse activation of specialized components. While traditional MoE
+approaches focus on parameter-level efficiency within neural network architectures, their principles of selective activation and specialized expertise offer compelling insights
+for reasoning-level optimization. The key insight lies in recognizing that different types of problems may benefit from
+different reasoning strategies, expert knowledge domains,
+and computational resources—much like how human experts naturally specialize in specific domains while collaborating on comp
+
+=== SECTION HEADINGS ===
+Abstract | Method | Introduction | Related Work | Experiments | Experimental Setup | Datasets. We select five benchmark datasets: GSM8K | dataset, Qwen2.5-7B improves from baseline CoT’s 51.8% | Dataset | datasets. Left: simpler tasks (e.g., GSM8K) activate more | datasets. MoT achieves optimal cost-effectiveness through | Ablation Studies | Conclusion | framework that combines sparse expert activation with
+
+=== BENCHMARK (9 sentences) ===
+- Experiments across five benchmarks (GSM8K, MATH, AIME 2024, MMLU, HotpotQA) show that MoT achieves 2-7 percentage point accuracy improvements while reducing LLM calls by 37-40% compared to existing multi-path methods.
+- 2021), AIME 2024 (Zhang 2025), MMLU (Hendrycks et al.
+- Dataset GSM8K MMLU Method ToT (b=5) FoT (n=4) MoT (Ours) ToT (b=5) FoT (n=4) MoT (Ours) LLM Calls 13.74 32.32 19.21 15.21 28.67 18.05 Acc(%) 91.8% 95.5% 96.2% 84.5% 91.6% 93.9% Table 3: Cost-performance trade-off † Efficiency Score (ES) = Accuracy / Cost.
+- Cost Experiments Table 3 shows the cost-performance trade-off comparison of different reasoning methods on GSM8K and MMLU datasets.
+- MoT achieves optimal cost-effectiveness through intelligent expert model allocation: maintaining the same cost level as ToT on GSM8K ($0.011) while achieving higher accuracy (96.2% vs 91.8%), and reducing cost by 25% on MMLU ($0.009 vs $0.012) while significantly improving accuracy (93.9% vs 84.5%).
+- Compared to the computationally expensive FoT method, MoT reduces LLM calls by 40.6% and 37.0% on GSM8K and MMLU respectively, while maintaining the highest accuracy, fully demonstrating the effectiveness of sparse activation and early stopping mechanisms.
+- On GSM8K, the efficiency score reaches 87.4, improving 4.8% over ToT and 138% over FoT; on MMLU, the efficiency score is 104.3, improving 48% over ToT and 162% over FoT.
+- After 33859 Figure 3: Accuracy Gains and Controlled Token Costs with Increasing Expert Scale in MoT across GSM8K, MATH, and MMLU Accuracy improves steadily as expert scale increases, with diminishing returns beyond 32 experts, while token costs rise only slightly due to MoT’s sparse activation, demonstrating efficient scalability.
+- As expert scale increases from 8 to 64, accuracy on three tasks (GSM8K, MATH, MMLU) steadily rises but with gradually diminishing improvements, showing typical diminishing marginal returns.
+
+=== ARCHITECTURE (first 11 of 36 sentences) ===
+- The framework features three key innovations: (1) sparse expert activation through unified gating networks, (2) specialized expert trees that leverage domain-specific expertise while optimizing the quality-efficiency trade-off, and (3) collaborative debate mechanisms for conflicting solutions.
+- MAD ToT FoT GoT BoT XoT MoT Specialized Reasoning ✔ ✗ ✔ ✗ ✗ ✗ ✔ Multi-Expert Collaboration ✔ ✗ ✗ ✗ ✗ ✗ ✔ Efficiency Optimization ✗ ✗ ✗ ✗ ✗ ✗ ✔ Complexity Adaptivity ✗ ✗ ✗ ✔ ✗ ✔ ✔ Table 1: Comparison among different reasoning techniques.
+- The key insight lies in recognizing that different types of problems may benefit from different reasoning strategies, expert knowledge domains, and computational resources—much like how human experts naturally specialize in specific domains while collaborating on complex interdisciplinary challenges.
+- vote Validate output output output (a) CoT (b) Tree-of-Thought (ToT) (c) Forest-of-Thought (FoT) … … … … Expert Collaborative Debate … …… … *W2 （ > > … … Gate [W1,W2,W3,…Wn] topk base prompt0 … Step 2 Step n Input2 *W1+ *W3） *Wn output (d)Mixture-of-Trees (MoT) Figure 1: Overview of LLM reasoning paradigms.
+- (d) MoT (ours): introduces sparse expert activation via gating, heterogeneous expert trees, a shared baseline tree with early stopping, and expert debate, achieving improved accuracy and efficiency.
+- Collaborative Debate Mechanism: When multiple experts produce conflicting solutions, MoT facilitates structured multi-round debates where experts can examine each other’s reasoning and identify potential flaws.
+- Despite these advances, existing reasoning frameworks face three critical limitations that hinder their practical deployment.
+- Third, limited collaboration mechanisms: While some methods explore multiple reasoning paths, they lack sophisticated mechanisms for experts to learn from each other’s insights and converge toward higherquality solutions through structured collaboration.
+- As shown in Table 1, MoT stands out from existing techniques (e.g., ToT, FoT, GoT) by uniquely combining specialized reasoning, multi-expert collaboration, efficiency optimization, and complexity adaptivity.
+- Input Enhancement Mechanism: Expert-specific input enhancement is performed during the activation phase, with customized enhancement strategies tailored to each expert’s role characteristics: Multi-Agent Systems and Collaborative Reasoning Recent years have witnessed significant advantages of multiagent systems in complex reasoning tasks.
+- Multi-Agent Debate frameworks such as MAD (Liang et al.
+
+=== BASELINE (first 12 of 25 sentences) ===
+- Additionally, MoT includes a shared baseline tree with early stopping—activated experts perform lightweight validation and terminate early when confidence is high.
+- vote Validate output output output (a) CoT (b) Tree-of-Thought (ToT) (c) Forest-of-Thought (FoT) … … … … Expert Collaborative Debate … …… … *W2 （ > > … … Gate [W1,W2,W3,…Wn] topk base prompt0 … Step 2 Step n Input2 *W1+ *W3） *Wn output (d)Mixture-of-Trees (MoT) Figure 1: Overview of LLM reasoning paradigms.
+- (a) CoT: single sequential reasoning path.
+- (d) MoT (ours): introduces sparse expert activation via gating, heterogeneous expert trees, a shared baseline tree with early stopping, and expert debate, achieving improved accuracy and efficiency.
+- Another key efficiency innovation in MoT is the shared baseline tree with early stopping mechanism.
+- Rather than requiring all experts to perform complete reasoning from scratch, the system first generates a baseline solution using a shared reasoning tree.
+- Activated experts then perform lightweight validation of this baseline solution.
+- If weighted expert validation indicates high confidence in the baseline answer, the system terminates early, avoiding the computational overhead of full expert reasoning.
+- Expert Trees: Recognizing that different reasoning tasks require Related Work CoT and Tree-based Reasoning Methods Chain-of-Thought (CoT) enables LLMs to tackle complex problems through explicit generation of intermediate reasoning steps (Wei et al.
+- Self-Consistency CoT (SCCoT) further enhances robustness by introducing multi-path generation and voting mechanisms (Wang et al.
+- 33856 Activation Probability Computation: Given problem input x and expert role set R = {r1 , r2 , ..., rn }, the gating network computes activation probabilities for each expert: pi = Gateθ (x, ri ) = σ(MLPθ ([embed(x), embed(ri )])), This shared tree uses general reasoning strategies and original input, providing reasonable baseline answers for most problems.
+- All activated experts i ∈ A perform quick evaluation of the baseline answer rather than complete rereasoning.
+
+=== ABLATION (2 sentences) ===
+- Acc (%) 82.8 81.4 79.2 81.1 LLM Invoked 98.45 33.67 23.91 20.23 Table 4: Ablation study of MoT components on HotpotQA.
+- Ablation Studies We conduct systematic ablation experiments on the HotpotQA dataset to analyze the contribution of each core component in the MoT framework.
+
+=== COST (first 12 of 29 sentences) ===
+- This onesize-fits-all paradigm becomes particularly problematic in large-scale deployments, where computational costs grow exponentially with the number of explored paths, making such approaches prohibitively expensive for practical applications (Chen et al.
+- (b) ToT: tree-structured multi-path search with higher cost.
+- However, these approaches typically employ homogeneous models without differentiating resource allocation based on model complexity and task difficulty, leading to rapidly escalating costs when confronting challenging tasks.
+- 2017) activates only top-k experts at each step, decoupling parameter scale from computational cost and enabling larger-capacity training and inference.
+- (4) The heterogeneous model allocation strategy optimizes configuration based on the complexity requirements of expert roles and computational budget constraints.
+- Highcomplexity reasoning experts (such as university mathematics experts) are assigned stronger models to ensure reasoning quality, while basic functional experts use lightweight models to reduce costs.
+- 33856 Activation Probability Computation: Given problem input x and expert role set R = {r1 , r2 , ..., rn }, the gating network computes activation probabilities for each expert: pi = Gateθ (x, ri ) = σ(MLPθ ([embed(x), embed(ri )])), This shared tree uses general reasoning strategies and original input, providing reasonable baseline answers for most problems.
+- Training Objective: The loss function design comprehensively considers task performance and computational cost: Early_Stop = True, False, P P if i∈A,vi =rej wi i∈A,vi =acc wi > .
+- For activated experts, their voting weights are computed through normalized activation probabilities: ( p ·cα P i i α if i ∈ A j∈A pj ·cj wi = , (9) 0 else where ci is the confidence score of expert i, and α is a balance factor controlling the influence of confidence on final weights.
+- 2025) as base models, employing zero-shot CoT prompts, setting maximum token length to 2048 and temperature to 0.0 to ensure deterministic outputs.
+- Dataset GSM8K MMLU Method ToT (b=5) FoT (n=4) MoT (Ours) ToT (b=5) FoT (n=4) MoT (Ours) LLM Calls 13.74 32.32 19.21 15.21 28.67 18.05 Acc(%) 91.8% 95.5% 96.2% 84.5% 91.6% 93.9% Table 3: Cost-performance trade-off † Efficiency Score (ES) = Accuracy / Cost.
+- Figure 2: Expert model allocation and token cost across datasets.

@@ -1,0 +1,139 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Measuring Black-Box Confidence via Reasoning
+Trajectories:
+Geometry, Coverage, and Verbalization
+
+arXiv:2605.06308v1 [cs.AI] 7 May 2026
+
+Marc Boubnovski Martell1 Josefa Lia Stoisser1 Kaspar Märtens1 Jialin Yu2
+Robert Kitchen1 Philip Torr2 Jesper Ferkinghoff-Borg1
+1
+
+Novo Nordisk
+
+2
+
+University of Oxford
+
+Abstract
+Reliable confidence estimation gates safe deployment of chain-of-thought (CoT)
+reasoning through text-only APIs, yet the dominant black-box baseline, selfconsistency over K samples, is linearly expensive and ignores the geometry of the
+trace. We introduce a black-box trajectory-confidence score that embeds a CoT as
+a sliding-window trajectory and measures its convergence toward external answer
+anchors with a one-parameter softmax, requiring no logits, hidden states, or supervised calibrators. On six (benchmark, reasoner) settings over MedQA-USMLE,
+GPQA Diamond, and MMLU-Pro × {Gemini 3.1 Pro, Claude Sonnet 4.6}, fusing this score with coverage and verbalized-confidence channels at K=4 Paretoimproves self-consistency at K=8 in 6/6 settings (median AUC 0.78 vs. 0.71,
+∆AUC = +0.075); a fixed-pick control (+0.060) and an E5 cross-embedder replication rule out answer-switching and single-vendor artifacts. Mechanistically, the
+geometry signal peaks in the penultimate reasoning window across all benchmarks
+and reasoners and inverts at the terminal window on GPQA Diamond, exposing
+answer commitment before literal verbalization. Three increasingly unscaffolded
+regimes decompose black-box confidence into a judge-mediated Coverage prior
+(C), within-trace Geometry (G), and a conditional Verbalization channel (V );
+across 18 benchmark×reasoner×proposer settings, C and G carry independent
+signal in 18/18 and 16/18, while V contributes residual signal in only 6/18. A
+judge-family swap (GPT-5-mini → Claude Sonnet 4.6) leaves G-only AUC unchanged (|∆| ≤ 0.013) and shifts C-only AUC by at most ±0.02 (κ=0.82), and
+fusion beats the best single channel in 17/18 settings (median AUC 0.78, max
+0.92). Together, these results show that black-box CoT confidence can be read
+more reliably from a trace’s geometric convergence in embedding space than from
+sample-vote agreement, at lower sampling cost and without access to logits or
+hidden states.
+
+1
+
+Introduction
+
+Chain-of-thought (CoT) reasoning Wei et al. [2022] is often deployed through text-only APIs Stoisser
+et al. [2025a], where logits, hidden states, and retrieval support are unavailable and confidence must
+be estimated from the generated text alone Kuhn et al. [2023], Lin et al. [2023], Pedapati et al.
+[2024]. The dominant black-box baseline is self-consistency: sample many CoTs and use vote
+concentration as confidence Wang et al. [2022b], Martell et al. [2026]. It is effective, but linearly
+expensive in K, blind to the internal geometry of the trace, and produces an inherently discrete
+confidence, a k/K ratio over a finite ballot, which loses resolution at small K and cannot rank
+ties Martell et al. [2025]. We study a different signal: the trajectory of the CoT itself. By embedding
+sliding windows of the trace and scoring their convergence toward external answer anchors with
+
+a one-parameter softmax calibration model (a single inverse-temperature slope β fit by maximum
+likelihood), we read out a continuous numerical black-box confidence score from text alone, one
+logit-shaped probability per option per question, with the same sign and significance of β̂ under
+three embedders (gemini-embedding-001,
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Setup and Trajectory Construction | Dataset | Experimental Setup | Result 1: A One-Parameter Softmax Tracks Correctness | Result 2: A Single Confidence Signal Across Domains and Models | Result 3: The Signal Lives in the Penultimate Trajectory Window | Ablations | Setup: Proposer, Judge, and the Three Channels | Conclusion | Methods in Natural Language Processing, pages 530–543, 2023. | Dataset option (ours) | ablation. | ablations, used at most ∼3× the API spend reported there.
+
+=== BENCHMARK (first 12 of 61 sentences) ===
+- On six (benchmark, reasoner) settings over MedQA-USMLE, GPQA Diamond, and MMLU-Pro × {Gemini 3.1 Pro, Claude Sonnet 4.6}, fusing this score with coverage and verbalized-confidence channels at K=4 Paretoimproves self-consistency at K=8 in 6/6 settings (median AUC 0.78 vs.
+- The fitted softmax slope is deepest negative in the penultimate CoT window across all three benchmarks (GPQA, MedQA, MMLU-Pro) and both reasoners (6/6 combinations), validating the penultimate-window default as a robust scoring position.
+- On closed-set MedQA, GPQA, and MMLU-Pro, G alone reaches single-feature selective AUC 0.71–0.82 with no proposer, judge, or self-report.
+- Dataset Model Geo Str Sem Vol Ens Composite No-Geo ∆(Geo) MedQA MedQA Gemini 3.1 Pro Claude Sonnet 4.6 0.821 0.753 0.512 0.536 0.562 0.549 0.558 0.490 0.506 0.508 0.826 0.752 0.577 0.519 +0.249 +0.234 GPQA GPQA Gemini 3.1 Pro Claude Sonnet 4.6 0.710 0.750 0.579 0.628 0.530 0.466 0.593 0.496 0.552 0.538 0.701 0.727 0.560 0.605 +0.141 +0.122 refers to β̂all (Eq.
+- Auxiliary features additionally use a zero-shot condensation call to the same generator (Appendix G); questions whose condensation fails on any of the K samples are dropped, yielding retained N of 1272/1271 (MedQA) and 117/187 (GPQA) for Gemini/Sonnet.
+- 4 Validating the Geometric Measurement 4.1 Experimental Setup We evaluate on MedQA-USMLE Jin et al.
+- A stratified 200-question MMLU-Pro pilot is used only for sign-level robustness and self-consistency generalization; because GPQA/Gemini retains only N =117, we interpret that cell jointly with GPQA/Sonnet and the MMLU-Pro replication when making generality claims.
+- In all four MedQA/GPQA benchmark–model combinations, the fitted one-parameter softmax slope is strongly negative (z = −5.48 to −25.39), and the single geometric score reaches Disc.
+- Geo is strongest on MedQA and remains competitive with, or stronger than, the full composite on GPQA.
+- on a MedQA/Gemini pilot reaches AUC 0.590 versus 0.821 for the geometric composite.
+- Swapping the embedder to OpenAI text-embedding-3-large preserves the geometry-vs-SC sign in the four matched MedQA/GPQA combinations and lifts the geometry-plus-SC composite over SC in 7/7 open-ended settings.
+- Mean c̄ moves by at most 1 pp under proposer swaps on GPQA (0.716 → 0.711) and MedQA (0.835 → 0.827), against a cross-benchmark range of 12 pp, and the transfer audit gives in-setting / within-benchmark / cross-benchmark medians of 0.767/0.767/0.768 for C, versus 0.696/0.663/0.659 for G and 0.627/0.620/0.617 for V .
+
+=== ARCHITECTURE (8 sentences) ===
+- We fuse G EO with four auxiliary features computed on the same K=4 samples: S TR (string consensus of condensed answers), S EM (mean pairwise cosine among condensedanswer embeddings), VOL (sample- and window-averaged cosine distance between consecutive P P (k) (k) 1 1 trajectory windows, VOL = K k Mk −1 m d(zm−1 , zm )), and E NS (cross-model agreement of the modal condensed answer).
+- String Consensus alone remains far below the composite and removing G EO costs 0.12–0.25 AUC, isolating a non-lexical component.
+- Mechpert: Mechanistic consensus as an inductive bias for unseen perturbation prediction.
+- B Window-Position Sweep on GPQA To test whether the softmax signal is a property of the question stem (which would yield a flat β̂ across window positions) or of the trajectory’s late-stage convergence, we refit the one-parameter softmax of Section 3 after replacing each trace’s penultimate-window aggregate with a single sliding window at position k from the end of the trace.
+- Third, the k= − 1 sign reversal (β̂ = +22.1 on Gemini, +23.7 on Claude) is GPQA-specific: aggregate β̂ at the terminal window remains strongly negative on MedQA (−65.4/ − 62.7) and MMLUPro (−52.6/ − 49.1).
+- Aggregate β̂all at k=−1 (terminal) and k=−2 (penultimate), and the wrong-pick stratification at the terminal window: βwrong is fit on the subset where the geometric pick differs from gold.
+- The Geo-only comparison softens but survives in aggregate: Geo@4 exceeds SC@8 with median ∆AUC= + 0.027, mean +0.022, and pooled one-sided Stouffer z=1.73 (p=0.042).
+- Orchestration, caching, fold-wise logistic and softmax fits, AUC bootstraps, and figure generation ran on a single commodity Apple-silicon workstation (≤ 32 GB RAM, ≤ 100 GB scratch storage); 23 end-to-end wall-clock per cell is dominated by API latency rather than local compute.
+
+=== BASELINE (first 12 of 64 sentences) ===
+- We introduce a black-box trajectory-confidence score that embeds a CoT as a sliding-window trajectory and measures its convergence toward external answer anchors with a one-parameter softmax, requiring no logits, hidden states, or supervised calibrators.
+- On six (benchmark, reasoner) settings over MedQA-USMLE, GPQA Diamond, and MMLU-Pro × {Gemini 3.1 Pro, Claude Sonnet 4.6}, fusing this score with coverage and verbalized-confidence channels at K=4 Paretoimproves self-consistency at K=8 in 6/6 settings (median AUC 0.78 vs.
+- Together, these results show that black-box CoT confidence can be read more reliably from a trace’s geometric convergence in embedding space than from sample-vote agreement, at lower sampling cost and without access to logits or hidden states.
+- 1 Introduction Chain-of-thought (CoT) reasoning Wei et al.
+- The dominant black-box baseline is self-consistency: sample many CoTs and use vote concentration as confidence Wang et al.
+- We study a different signal: the trajectory of the CoT itself.
+- This yields three complementary blackbox channels, Coverage, Geometry, and Verbalization (C+G+V), whose fusion Pareto-improves matched self-consistency (better AUC at comparable end-to-end API cost, accounting for proposer, judge, verbalization, and embedding calls; Appendix D.4).
+- The fitted softmax slope is deepest negative in the penultimate CoT window across all three benchmarks (GPQA, MedQA, MMLU-Pro) and both reasoners (6/6 combinations), validating the penultimate-window default as a robust scoring position.
+- Black-box baselines instead use verbalized confidence Lin et al.
+- Our method instead scores sliding windows of a single CoT against fixed answer anchors, yielding a black-box measurement of late-stage commitment.
+- Process-reward models require step-level supervision and white-box generation ?; CoT-faithfulness asks whether the surface trace reflects the underlying computation Turpin et al.
+- [2025], since abstention under an accuracy–coverage tradeoff is the deployment setting in which CoT confidence matters.
+
+=== ABLATION (first 12 of 20 sentences) ===
+- Euclidean and PCA-reduced distance variants behave similarly and are reported in Section 4.5.
+- The all-option fit β̂all in Table 4 retains the units of the underlying cosine distances, so its sign and significance, not its raw magnitude, is the comparable invariant across protocols.
+- The comparable invariant across protocols is the sign of β̂, not its raw magnitude, which depends on the anchor construction.
+- We fuse G EO with four consistency and ensemble covariates defined in Appendix F, and compare against a No-Geo ablation that refits the same logistic without the geometric feature.
+- 4.5 Ablations The result is robust to the main design choices.
+- 5.1 Why a Second Channel Is Necessary The geometric score measures how strongly a CoT trace concentrates near one option region in embedding space; it is invariant to whether that region happens to contain the gold option.
+- The calibration knobs internal to the channel, increasing K, swapping the anchor variant (condensed-answer vs.
+- 11 Table 3: Anchor-design ablation on GPQA Diamond.
+- All three variants use the same trajectory and the same softmax scoring; only the per-option anchor differs.
+- AUC N 0.821 0.753 0.710 0.750 1272 1271 117 187 p < 10−6 , ∗∗ p < 10−3 , ∗ p < 0.05 Anchor-Design Ablation The central design choice of our pipeline is what to embed as the per-option anchor against which we measure trajectory convergence.
+- This avoids the collapse of the condensed-answer variant but introduces a different pathology: the anchor lives inside the trajectory it is scoring, so final-window distance is trivially small for every option.
+- The ablation suggests a structural lesson for this setup: anchors derived from the model’s own output are either close to a point estimate of its answer or closely tied to the reasoning trace being scored.
+
+=== SAMPLE_SIZE (11 sentences) ===
+- [2021], a 1,273-question four-option benchmark, with retained N =1272/1271 for Gemini/Sonnet after condensation-parseability filtering.
+- [2023] (198 questions; retained N =117/187).
+- A stratified 200-question MMLU-Pro pilot is used only for sign-level robustness and self-consistency generalization; because GPQA/Gemini retains only N =117, we interpret that cell jointly with GPQA/Sonnet and the MMLU-Pro replication when making generality claims.
+- (ii) A judge-family swap (GPT-5-mini → Claude Sonnet 4.6) on two combinations (MedQA / Gemini-proposer N =200, GPQA / Gemini-proposer N =192) yields κ=0.82 (5-class, MedQA), leaves G-only AUC unchanged within noise (∆=−0.013, −0.001), and shifts C-only AUC by at most ±0.02 under cross-judge evaluation (matched outcome label); the C+G ranking is preserved in both combinations (Appendix D.3).
+- The β̂ values (Table 6) are strongly negative and highly significant on every benchmark, including MMLU-Pro at N =200, providing third-benchmark replication of the calibration result.
+- , −8} on GPQA Diamond (N =197 questions, K=5 samples per question, W =30, S=15) for both Gemini 3.1 Pro and Claude Sonnet 4.6, with 95% bootstrap confidence intervals over 200 resamples.
+- MedQA rows use the matched N =273 held-out split from the self-consistency audit and compare against the stronger SC@10 baseline; GPQA rows use budget-matched SC@4 on the retained subsets of Table 1.
+- MMLU-Pro N matches Section 3.1 (N =200 per setting, N =199 for prop / Gemini).
+- Model GPQA Diamond GPQA Diamond — — MMLU-Pro MMLU-Pro MMLU-Pro MMLU-Pro MMLU-Pro MMLU-Pro MCQ MCQ open open prop prop the sweep on MedQA-USMLE (N =200, K=5) and MMLU-Pro (N =200, K=5) using newly built sliding-window caches under the identical protocol; results are reported in Table 9.
+- Reusing the cached (gold, hypotheses) tuples for two combinations (MedQA / Geminiproposer, N =200; GPQA / Gemini-proposer, N =192 aligned), we re-judge every (question, seed) tuple with Anthropic Claude Sonnet 4.6 in place of the original Azure-hosted openai_gpt5_mini, holding the prompt, parser, and downstream pipeline fixed.
+- Parameters θ ≡ (βs , βv , αh0 ), with αh0 a scalar log-odds offset on the rejection state h0 , are fit by joint MLE on closed-set positives plus null trajectories as h0 exemplars (the discriminative softmax objective); we pool N =198+200+200 questions across GPQA Diamond, MedQA-USMLE-4, and MMLU-Pro.
+
+=== COST (first 12 of 26 sentences) ===
+- Together, these results show that black-box CoT confidence can be read more reliably from a trace’s geometric convergence in embedding space than from sample-vote agreement, at lower sampling cost and without access to logits or hidden states.
+- This yields three complementary blackbox channels, Coverage, Geometry, and Verbalization (C+G+V), whose fusion Pareto-improves matched self-consistency (better AUC at comparable end-to-end API cost, accounting for proposer, judge, verbalization, and embedding calls; Appendix D.4).
+- On GPQA Diamond the slope additionally inverts at the terminal window (β̂all = + 22.1, +23.7), identifying a regime in which closing-token verbalization measurably reorients the trajectory toward the model’s committed pick; the penultimate-window default avoids this regime by construction.
+- intermediate reasoning traces), and the reference the score is computed against (self-referential agreement/self-report vs.
+- White-box methods use token probabilities, post-hoc calibration, hidden-state probes, contrastive decoding, and lens-style readouts Shorinwa et al.
+- We fuse G EO with four auxiliary features computed on the same K=4 samples: S TR (string consensus of condensed answers), S EM (mean pairwise cosine among condensedanswer embeddings), VOL (sample- and window-averaged cosine distance between consecutive P P (k) (k) 1 1 trajectory windows, VOL = K k Mk −1 m d(zm−1 , zm )), and E NS (cross-model agreement of the modal condensed answer).
+- Table 1 shows that the composite reaches AUC 0.701–0.826 across all four benchmark–model combinations, while removing Geo costs 0.12– 0.25 AUC.
+- As a sanity check before the full three-channel decomposition of Section 5, single-channel G already exceeds budget-matched selfconsistency Wang et al.
+- String Consensus alone remains far below the composite and removing G EO costs 0.12–0.25 AUC, isolating a non-lexical component.
+- 6 5 Three Channels of Black-Box Confidence Section 4 established that G is a valid black-box measurement: the geometric score tracks correctness in every benchmark–model setting and beats budget-matched self-consistency in 9/10 single-channel settings.
+- The open-ended panel uses K=5 reasoner samples per question; the closed-set protocol of Section 3 uses K=4, and the budget-matched headline of Section 5.3 compares fused C+G+V at K=4 against SC@8.
+- On MedQA, GPQA, and MMLU-Pro we summarize the resulting per-question option scores by a null-standardized top-two margin D̃ and ask whether it adds rank information beyond an option-text tail margin computed from the original trajectories.

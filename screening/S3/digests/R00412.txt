@@ -1,0 +1,66 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Cardiology-Chat: A Multi-LLMs Powered System for Cardiac Diagnostic Reasoning and Clinical Support
+Corresponding Authors: Q. Fang and Y. Chen
+Cardiovascular diseases are a leading global cause of death, but their accurate diagnosis remains challenging. While Large Language Models (LLMs) show promise in assisting disease diagnosis in general, their adoption in cardiology is hindered by three critical limitations: hallucination, inadequate domain-specific reasoning, and restricted knowledge coverage. To overcome these barriers, we developed Cardiology-Chat, an LLM-based system specifically tailored for cardiology. The system employs a three-step main reasoning framework: 1) parsing user queries with Llama 3.1 8B-instruct to extract key clinical information; 2) retrieving evidence from the knowledge base via Retrieval-augmented generation (RAG); and 3) generating diagnostic conclusions using the fine-tuned Llama model. Two critical components have been developed to support the system’s functionality. The first is a specialized cardiovascular vector knowledge base, constructed from multiple data sources to enhance the RAG subsystem. The second is a Chain-of-Thought–augmented dataset designed to strengthen the LLM’s in-depth reasoning capabilities. In addition, multiple LLMs were adopted to mitigate the possible “self-consistency” bias. Experiments on public cardiology QA and real clinical cases demonstrated significant performance improvements, achieving 0.796 accuracy and 0.807 F1 respectively.
+Cardiovascular diseases are a leading global cause of death, but their accurate diagnosis remains challenging. While Large Language Models (LLMs) show promise in assisting disease diagnosis in general, their adoption in cardiology is hindered by three critical limitations: hallucination, inadequate domain-specific reasoning, and restricted knowledge coverage. To overcome these barriers, we developed Cardiology-Chat, an LLM-based system specifically tailored for cardiology. The system employs a three-step main reasoning framework: 1) parsing user queries with Llama 3.1 8B-instruct to extract key clinical information; 2) retrieving evidence from the knowledge base via Retrieval-augmented generation (RAG); and 3) generating diagnostic conclusions using the fine-tuned Llama model. Two critical components have been developed to support the system’s functionality. The first is a specialized cardiovascular vector knowledge base, constructed from multiple data sources to enhance the RAG subsystem. The second is a Chain-of-Thought–augmented dataset designed to strengthen the LLM’s in-depth reasoning capabilities. In addition, multiple LLMs were adopted to mitigate the possible “self-consistency” bias. Experiments on public cardiology QA and real clinical cases demonstrated significant performance improvements, achieving 0.796 accuracy and 0.807 F1 respectively.
+Introduction
+Cardiovascular diseases (CVD) are the leading cause of death worldwide. According to the World Health Organization, approximately 18 million people die annually from CVD, representing 32% of all deaths [1]; however, their accurate and timely diagnosis presents a persistent challenge, often requiring the complex integration of heterogeneous patient data and deep domain expertise [2]. The emergence of large language models (LLMs) such as ChatGPT, Gemini, and DeepSeek has revolutionized natural language processing [3] and demonstrated compelling potential in the broader medical field for han
+
+=== SECTION HEADINGS ===
+Introduction | Related Work | Limitations of RAG for Cardiology | Method | Data Sources | Experiments | Evaluation Datasets and Benchmarks | Data screening and inclusion workflow for evaluation datasets. | Evaluation Metrics | Evaluation workflow for Cardiology-Chat. | Evaluation Results | Ablation Study | Discussion | Conclusion
+
+=== BENCHMARK (6 sentences) ===
+- The custom-generated questions were sourced from MedQA and MedMCQA, and the resulting 7k verified CoTs were combined with 20k publicly available CoT examples to form the final 27k dataset for supervised fine-tuning.
+- Each cardiovascular question from MedQA and MedMCQA was prompted once to produce a single reasoning path and final answer, with no involvement of R1 or knowledge retrieval.
+- All custom CoT samples were generated exclusively from the training splits (MedQA-train, MedMCQA-train), while evaluation relied on non-overlapping validation and test sets (MedQA-test, MedMCQA-val, PubMedQA-test).
+- This dataset was derived from three authoritative public medical question-answering benchmarks: MedQA (test set portion based on USMLE practice questions), MedMCQA (validation set portion), and PubMedQA (test set portion) [33].
+- Benchmark QA Evaluation On MedQA, MedMCQA, and PubMedQA, Accuracy is reported as the primary correctness measure.
+- A large-scale open domain question answering dataset from medical exams MedMCQA: A large-scale multi-subject multi-choice dataset for medical domain question answering DeepSeek-V3 technical report DeepSeek-r1: Incentivizing reasoning capability in LLMs via reinforcement learning PubMedQA: A dataset for biomedical research question answering
+
+=== ARCHITECTURE (11 sentences) ===
+- Cardiology-Chat: A Multi-LLMs Powered System for Cardiac Diagnostic Reasoning and Clinical Support Corresponding Authors: Q.
+- While Large Language Models (LLMs) show promise in assisting disease diagnosis in general, their adoption in cardiology is hindered by three critical limitations: hallucination, inadequate domain-specific reasoning, and restricted knowledge coverage.
+- Two critical components have been developed to support the system’s functionality.
+- A Cardiology-Specific Knowledge Base: We constructed a cardiology vector knowledge base, integrating authoritative medical guidelines, expert consensus, and the latest research findings, to provide a reliable and retrievable source of external knowledge for RAG.
+- A Task-Optimized Multi-LLM Architecture: We integrate multiple LLMs: Llama 3.1 8B-instruct forms the basis for our fine-tuned reasoning model, while the use of distinct DeepSeek models (V3 for generation, R1 for validation) are crucial for generating high-fidelity CoT data and ensuring robustness against bias, enhancing the overall effectiveness and efficiency.
+- First, DeepSeek-V3 [31] was used to convert the source documents into a hierarchical Markdown format that preserved the structure of headings, lists, etc.
+- Using distinct DeepSeek releases (V3 for generation, R1 for validation) is critical for reliability and objectivity.
+- Discussion This study developed and evaluated Cardiology-Chat, a cardiology-specific diagnostic reasoning system that integrates a multi-LLM framework, a structured knowledge base, and Chain-of-Thought (CoT)-enhanced fine-tuning.
+- Conclusion This study successfully developed and validated Cardiology-Chat, which addresses complex challenges in cardiology diagnosis by integrating a multi-LLM-supported three-step reasoning framework, a specialized knowledge base, and a CoT enhancement strategy.
+- The system innovatively combines RAG with SFT, leveraging a task-optimized multi-LLM approach.
+- Ablation studies confirm the critical contributions of the structured knowledge base and reliable CoT fine-tuning within this tailored multi-LLM architecture.
+
+=== BASELINE (first 12 of 35 sentences) ===
+- The second is a Chain-of-Thought–augmented dataset designed to strengthen the LLM’s in-depth reasoning capabilities.
+- In addition, multiple LLMs were adopted to mitigate the possible “self-consistency” bias.
+- A Cardiology Reasoning Model: We enhanced the model’s reasoning capabilities to handle complex clinical cases through Chain-of-Thought (CoT) data generation, using the generated data as a training set for model fine-tuning.
+- A Task-Optimized Multi-LLM Architecture: We integrate multiple LLMs: Llama 3.1 8B-instruct forms the basis for our fine-tuned reasoning model, while the use of distinct DeepSeek models (V3 for generation, R1 for validation) are crucial for generating high-fidelity CoT data and ensuring robustness against bias, enhancing the overall effectiveness and efficiency.
+- CoT for Clinical Reasoning CoT prompting improves LLM reasoning by eliciting intermediate steps [24], [25].
+- While beneficial in medical question answering, obtaining expert-annotated CoT is costly [26].
+- With ongoing advancements, methods for automatically generating more sophisticated CoT data have emerged, including approaches like those explored in HuatuoGPT-o1, often involving iterative refinement and validation [27].
+- However, a key challenge remains in grounding generated CoT data in reliable, evidence-based reasoning, especially in specialized domains like cardiology where domain expertise is crucial.
+- The model leverages its complex clinical reasoning abilities acquired through CoT training to deeply integrate and analyze the input symptom information and retrieved evidence-based knowledge, ultimately outputting concrete diagnostic results.
+- Data Sources This section focuses on constructing two key datasets that underpin the system’s functionality: a specialized cardiovascular vector knowledge base supporting the RAG framework; and a CoT augmented dataset for cultivating the large language model’s in-depth reasoning abilities, as illustrated in Fig.
+- FIGURE 2.Cardiology-Chat Knowledge Base and CoT Training Dataset Construction Process.
+- Cardiology-Chat Knowledge Base and CoT Training Dataset Construction Process.
+
+=== ABLATION (5 sentences) ===
+- To provide a direct baseline for the ablation study, we also created a simple CoT dataset using the same generator (DeepSeek-V3) but without any validation or correction.
+- We also include an ablated variant of our model without retrieval (Cardiology-Chat 8B w/o RAG).
+- Benchmark QA Evaluation Cardiology-Chat 8B leads the cardiology QA benchmark (n=182) with 0.796 average accuracy across four subcategories (Table 1), surpassing Llama 3.1 8B-Instruct (0.612, + 18.4 pp) and the no-RAG ablation (0.703, + 9.3 pp).
+- Ablation results confirm that removing either component markedly reduces diagnostic coverage and consistency.
+- Ablation studies confirm the critical contributions of the structured knowledge base and reliable CoT fine-tuning within this tailored multi-LLM architecture.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- The final cardiology test set contains 182 questions distributed across four subcategories, i.e., Structural (52), Functional (54), Coronary & Vascular (46), and Special (30).
+- 3 (initial n=72; pre-screen exclusions: deduplicated visits n=8; missing/not-updated diagnosis n=11; eligible n=53; excluded at eligibility n=4; included n=49).
+- Benchmark QA Evaluation Cardiology-Chat 8B leads the cardiology QA benchmark (n=182) with 0.796 average accuracy across four subcategories (Table 1), surpassing Llama 3.1 8B-Instruct (0.612, + 18.4 pp) and the no-RAG ablation (0.703, + 9.3 pp).
+
+=== COST (7 sentences) ===
+- While beneficial in medical question answering, obtaining expert-annotated CoT is costly [26].
+- Data preprocessing used a maximum sequence length of 8192 tokens and instruction alignment was performed using a template format compatible with LLaMA 3 Instruct.
+- Real-Clinical Evaluation (Diagnosis List Generation) For 49 in house cases, Precision, Recall, and F1 are computed between model generated and expert diagnosis lists (Fig.
+- System-Level Efficiency Evaluation p50 and p95 per sample and per batch latency, time to first token (TTFT), and throughput in tokens per second are reported.
+- QA: p50/p95 latency 105.5/177.1 ms, TTFT 46.8 ms, Throughput 4,020 tokens/s; in-house: 118.4/199.9 ms, 55.2 ms, 3,911 tokens/s.
+- Compared with no-RAG, latency rises ~16% and throughput falls ~7%, still suitable for near-real-time use.
+- 0.839 without RAG) reflects the expected trade-off of retrieval-augmented reasoning—enhanced completeness and interpretability at the cost of minimal verbosity, a desirable balance for clinical applications prioritizing safety and clarity.

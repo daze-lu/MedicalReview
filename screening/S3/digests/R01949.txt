@@ -1,0 +1,123 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ContextPRM: Leveraging Contextual Coherence for multi-domain
+Test-Time Scaling
+Haotian Zhang1,2 Liu Liu1,2∗ Baosheng Yu3 Jiayan Qiu4 Likang Xiao2
+Yanwei Ren1,2 Quan Chen5 Xianglong Liu1
+1
+
+arXiv:2509.24460v1 [cs.AI] 29 Sep 2025
+
+2
+
+School of Artificial Intelligence, Beihang University
+Hangzhou International Innovation Institute, Beihang University
+3
+Nanyang Technological University 4 University of Leicester
+5
+Kuaishou Technology
+Abstract
+
+Process reward models (PRMs) have demonstrated significant efficacy in enhancing the mathematical reasoning capabilities of large language models (LLMs) by leveraging test-time scaling (TTS). However, while
+most PRMs exhibit substantial gains in mathematical domains, the scarcity of domain-specific training data and
+knowledge-based learning patterns limits their generalization ability when faced with other domains. To address
+this limitation, we shift the learning objective from verifying domain-specific knowledge to modeling domainagnostic logical flow. Centering on contextual coherence between chain-of-thought (CoT) steps, our approach
+is realized through a novel data annotation and training framework, which enhances the model’s generalization
+capabilities across diverse domains. For instance, our resulting model, ContextPRM, achieves a notable 6.5%
+average accuracy improvement over the majority voting baseline via weighted majority voting across nine nonmathematical domains in MMLU-Pro, including law, history, and philosophy, significantly surpassing the 2.2%
+improvement from VersaPRM and 0.5% gains from other mathematics-focused PRMs, demonstrating consistent
+performance across both mathematical and non-mathematical domains.
+
+Figure 1. Key results demonstrating ContextPRM’s effectiveness. (Left): Training on a single non-math domain surpasses
+the prior multi-domain SOTA, VersaPRM. (Right): In non-math-adjacent domains, ContextPRM consistently outperforms all
+baselines under WMV sampling, showcasing superior generalization.
+
+1. Introduction
+Recent advancements in large language models (LLMs) have fostered significant interest in enhancing their
+reasoning abilities [1, 6, 9, 21]. Among the strategies explored, test-time scaling (TTS) has emerged as a prominent
+approach, leveraging additional computational resources during inference to improve performance [2, 4, 12, 25,
+26]. The effectiveness of TTS methods, however, relies heavily on the quality of the underlying verifiers that
+* Corresponding author: liuliubh@buaa.edu.cn
+
+1
+
+guide the reasoning process [8]. Process Reward Models (PRMs) represent a key class of such verifiers, and
+have demonstrated strong performance in reranking generated solutions through step-by-step verification [16, 17].
+Despite their promise, PRMs face several inherent limitations that restrict their broader applicability.
+While several studies demonstrate the strong performance of PRMs on mathematical reasoning tasks [18, 24,
+31], most research remains concentrated within the math domain, focusing on synthetic data generation [8, 18],
+training methodologies [23, 32], and evaluation benchmarks [13, 33, 34]. Their application to non-mathematical
+reasoning, however, is still insufficiently explored. VersaPRM [28] highlights this limitation, showing that mathematical PRMs transfer poorly to non-mathematical tasks. It further proposes an efficient and automated method
+for generating and annotating multi-domain training data, which partially improves PRM performance outside the
+mat
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related Work | 3. Method | evaluation. | 4. Experiments | 5. Conclusion | methods in isolation compared to their full integration. | experiment with illegal drugs but do not continue use.
+
+=== BENCHMARK (11 sentences) ===
+- Comparison of WMV (top) and BoN (bottom) under Min-Aggregation using ContextPRM (Ours) against VersaPRM and other open-source math PRMs on MMLU-Pro-CoT-Eval (Unlabeled).
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- These figures supplement the aggregated results presented in Section 4.2 and offer a more granular view of model performance across the diverse disciplines within the MMLU-Pro-CoT-Eval benchmark.
+- Success Cases: ContextPRM Correctly Identifies Errors Missed by VersaPRM Question ID: 7251 mmlu economics Category: Economics 13 Question: Which of the following criticisms of standard (”plain vanilla”) GARCH models can be overcome by EGARCH models?
+- Question ID: 6191 mmlu health Category: Health Question: Which of the following vitamins is required for fatty acid b-oxidation?
+- Question ID: 3393 mmlu biology Category: Biology Question: Which of the following characteristics is predicted for an early-successional plant community?
+- Question ID: 10995 mmlu philosophy Category: Philosophy Question: Shapiro claims that surveys have been confirmed by longitudinal studies that indicate that Options: A.
+- Question ID: 5860 mmlu other Category: Other Question: All of the following statements about gerrymandering are true EXCEPT that it Options: A.
+- Failure Cases: ContextPRM Identifies Errors Later Than Ground Truth Question ID: 1968 mmlu law Category: Law Question: One Sunday afternoon, a sports fan went to a professional football game.
+- Question ID: 1986 mmlu psychology Category: Psychology Question: A person who received a Level 4 rating on the Rancho Los Amigos Scale of Cognitive Functioning: Options: A.
+- Question ID: 2618 mmlu psychology Category: Psychology Question: The primary advantage of the forced-choice distribution of rated attributes in performance appraisal is that it Options: A.
+
+=== ARCHITECTURE (first 12 of 21 sentences) ===
+- However, a critical gap remains in developing a training methodology that enables genuine multi-domain generalization, which requires unifying heterogeneous reasoning styles across disciplines, from the formal and symbol-dense CoTs of the sciences to the nuanced argumentation typical of the humanities.
+- Test-Time Scaling Reranking-based inference methods, commonly used in test-time scaling for chain-of-thought (CoT) reasoning, select the final answer from a set of sampled CoT solutions using aggregation strategies.
+- Aggregation functions—such as min-, mean-, and max-aggregation—combine the stepwise scores assigned by the PRM into a single chain-of-thought (CoT) score, which serves as the foundation for downstream reranking [8, 15, 18].
+- Building on this, Majority Voting (MV) [19] selects the most frequently occurring answer across sampled CoTs, while Best-of-N (BoN) identifies the answer derived from the CoT with the highest aggregated score.
+- A critical component of our methodology is the tight coupling of our training method with its corresponding supervision signal.
+- The distinction between these outcomes is critical.
+- Comparison of WMV (top) and BoN (bottom) under Min-Aggregation using ContextPRM (Ours) against VersaPRM and other open-source math PRMs on MMLU-Pro-CoT-Eval (Unlabeled).
+- Conclusion In this work, we addressed the critical challenge of limited cross-domain generalization in Process Reward Models (PRMs).
+- Error typing for smarter rewards: Improving process reward models with error-aware hierarchical supervision, 2025.
+- These figures supplement the aggregated results presented in Section 4.2 and offer a more granular view of model performance across the diverse disciplines within the MMLU-Pro-CoT-Eval benchmark.
+- Success Cases: ContextPRM Correctly Identifies Errors Missed by VersaPRM Question ID: 7251 mmlu economics Category: Economics 13 Question: Which of the following criticisms of standard (”plain vanilla”) GARCH models can be overcome by EGARCH models?
+- Let’s break down the criticisms of standard GARCH models and how EGARCH models address them: 2.
+
+=== BASELINE (first 12 of 46 sentences) ===
+- Centering on contextual coherence between chain-of-thought (CoT) steps, our approach is realized through a novel data annotation and training framework, which enhances the model’s generalization capabilities across diverse domains.
+- (Right): In non-math-adjacent domains, ContextPRM consistently outperforms all baselines under WMV sampling, showcasing superior generalization.
+- Specifically, in domains non-adjacent to mathematics, ContextPRM achieves a 6.5% average accuracy improvement over the majority voting baseline using Weighted Majority Voting, significantly surpassing the 2.2% gain from the previous state-of-the-art VersaPRM.
+- Process Reward Models PRMs outperform Outcome Reward Models (ORMs) in enhancing LLM chain-of-thought reasoning, particularly for mathematical tasks [7, 22, 29, 30].
+- Training Method for PRMs As step verifiers for inference LLMs, PRMs are required to assign stepwise reward scores to each reasoning step within a CoT.
+- Test-Time Scaling Reranking-based inference methods, commonly used in test-time scaling for chain-of-thought (CoT) reasoning, select the final answer from a set of sampled CoT solutions using aggregation strategies.
+- Let aC denote the answer extracted from a CoT solution C, and CN = {C1 , C2 , .
+- Aggregation functions—such as min-, mean-, and max-aggregation—combine the stepwise scores assigned by the PRM into a single chain-of-thought (CoT) score, which serves as the foundation for downstream reranking [8, 15, 18].
+- Building on this, Majority Voting (MV) [19] selects the most frequently occurring answer across sampled CoTs, while Best-of-N (BoN) identifies the answer derived from the CoT with the highest aggregated score.
+- Weighted Majority Voting (WMV) [16] further refines MV by weighting each answer’s frequency according to its CoT score, thereby integrating both occurrence and quality signals.
+- We then present the context-coherence-based CoT annotation pipeline, which captures contextual dependencies within reasoning steps, and detail how ContextPRM is applied during test-time computation.
+- In the following, we first review conventional PRMs to establish the baseline, and then introduce our context-aware training approach, which leverages contextual dependencies to enhance multi-step reasoning evaluation.
+
+=== ABLATION (first 12 of 14 sentences) ===
+- The same hyperparameter configuration is maintained for all other LoRA-tuned models used in our ablation studies.
+- Ablation Studies on Context Methods In this section, we conduct ablation studies to investigate the individual contributions of our proposed contextbased training method in 3.1.2 and context-based labeling method in 3.2.
+- Configuration of models used in the ablation study.
+- Model VersaPRM (Baseline) Context-train Only Context-label Only ContextPRM (Ours) Context-based Training Context-based Labeling X ✓ X ✓ X X ✓ ✓ two ablation models.
+- Ablation study results on the contributions of context-based training and context-based labeling.
+- In the math domain, models trained with either ablation method perform nearly identically to VersaPRM, whereas our full ContextPRM shows 6 a 2.2% performance decrease, suggesting a trade-off for generalization.
+- This trade-off is validated in the nonmath-adjacent domains, where the ablation models offer only a marginal improvement over VersaPRM ( 0.5%), but the complete ContextPRM, integrating both methods, achieves a substantial 4.3% increase in accuracy.
+- Ablation Studies on Domain Generalization In this section, we investigate the inter-domain relationships and assess whether our method retains its multidomain capabilities when trained on a limited, single-domain dataset.
+- Extensive experiments, including ablation and single-domain studies, validate that our approach successfully imbues the model with robust generalization capabilities by teaching it the universal principles of logical flow.
+- Detailed Results for Ablation on Context Methods To further dissect the contributions of our proposed components, this section delves into the specifics of the ablation studies referenced in Section 4.3.
+- Detailed domain-by-domain performance of ablation models under WMV sampling.
+- Heatmap of performance improvement for ablation models with WMV sampling.
+
+=== COST (12 sentences) ===
+- Recent approaches reduce reliance on costly human annotations through automated supervision, data synthesis, or weak and preference-based signals [8, 18, 28], while frameworks for PRM training and evaluation improve scalability, robustness, and fine-grained assessment [23, 27, 31, 33].
+- [5, 11, 29, 32] first trained the model to generate intermediate reasoning before producing digit rewards, trading increased test time cost for improved accuracy.
+- This classification is typically achieved by computing a cross-entropy loss over the logits of predefined positive (‘+’) and negative (‘-’) tokens.
+- The loss is computed only at the position of the final token of step Si , which we denote by pi .
+- The loss function for the entire CoT is defined as: k X {t ,t } LPRM (θ) = CrossEntropy(oi,p−i + , li ), (1) i=1 {t ,t } where oi,p−i + represents the logits for the negative token t− and positive token t+ at position pi .
+- Then, a concat function is applied for each step and its context, which takes the context and the current step as input and structures them into a new sequence by inserting special tokens that explicitly mark the beginning of the context and the step.
+- The loss is computed at the final token position of the contextualized step S̃i , denoted by p̃i .
+- The math-adjacent split comprises all questions from the chemistry, computer science, engineering, and physics domains.
+- Scaling LLM test-time compute optimally can be more effective than scaling parameters for reasoning.
+- Inference scaling laws: An empirical analysis of compute-optimal inference for LLM problem-solving.
+- Generative verifiers: Reward modeling as next-token prediction.
+- Genprm: Scaling test-time compute of process reward models via generative reasoning.

@@ -1,0 +1,116 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Evaluating Persona Prompting for Question
+Answering Tasks
+Carlos Olea, Holly Tucker, Jessica Phelan, Cameron Pattison, Shen Zhang,
+Maxwell Lieb, Doug Schmidt, Jules White
+Department of Computer Science, Vanderbilt University,
+Nashville, TN, United States
+
+Abstract. Using large language models (LLMs) effectively by applying prompt engineering is a
+timely research topic due to the advent of highly performant LLMs, such as ChatGPT-4. Various
+patterns of prompting have proven effective, including chain-of-thought, self-consistency, and personas. This paper makes two contributions to research on prompting patterns. First, we measure
+the effect of single- and multi-agent personas in various knowledge-testing, multiple choice, and
+short answer environments, using a variation of question answering tasks known as as ”openness.”
+Second, we empirically evaluate several persona-based prompting styles on 4,000+ questions. Our
+results indicate that single-agent expert personas perform better on high-openness tasks and that
+effective prompt engineering becomes more important for complex multi-agent methods.
+Keywords: Prompt Engineering, Large Language Models, Question Answering.
+
+1
+
+Introduction
+
+Large language models (LLMs) have received significant attention since the release
+of the GPT3 model [1], most notably after the ChatGPT chat-aware LLM achieved
+widespread popularity [2]. This attention stems from the unprecedented performance of LLMs on a variety of tasks, not only in the role of chatbots but also in
+other complex tasks, such as generating user-requested code [3]; improving the efficiency and effectiveness of clinical, educational, and research work in healthcare [4];
+and producing educational exercises [5]. In this context, an increasingly relevant focus of LLM application is prompt engineering, which is an emerging discipline that
+structures interactions with LLM-based computational systems to solve complex
+problems via natural language interfaces [6].
+The pattern catalog presented in [6] and the chain-of-thought strategy in [7]
+are notable methods and strategies for prompt engineering. A common strategy
+for LLM manipulation and prompt design is the Persona pattern, which a structured prompt engineering approach that embeds a consistent and predefined set
+of characteristics, behaviors, or traits to guide the model’s responses in a manner
+aligned with a specific personality or identity. Previous studies have evaluated LLM
+capability to replicate the big five personality traits [8] and generated workflows
+for creating personas [9]. Despite this previous work, however, the Persona pattern
+David C. Wyld et al. (Eds): SPTM, AIS, SOENG, AMLA, NLPA, IPPR, CSIT – 2024
+pp. 63-81, 2024. CS & IT - CSCP 2024
+DOI: 10.5121/csit.2024.141106
+
+Computer Science & Information Technology (CS & IT)
+
+64
+
+remains relatively opaque due to the inherent variance between LLM responses, the
+multi-faceted nature of creating a persona for LLM use, and the variety of problems
+and interactions that may be encountered while using personas.
+This paper further elucidates the effects of personas when using LLMs for question answering tasks. In particular, we measure the performance of various methods
+of minimal single and multi-agent1 persona prompting on several datasets of multiple choice and short answer questions. These questions vary in difficulty from simple
+primary school science questions to in-depth understanding of medical phenomena,
+as well as detailed financial
+
+=== SECTION HEADINGS ===
+Introduction | Methodology | Datasets Applied | Dataset | 2.3 Experiment Design | Related Work | methods.
+
+=== BENCHMARK (5 sentences) ===
+- PubMedQA is a question answering dataset derived from the abstracts of publications on PubMed.com.
+- 3.1 Multiple Choice Test Results Multiple choice test sets included CommonsenseQA, PubMedQA, and ai2-arc.
+- Multiple Choice ChatGPT-3.5 Turbo Results Across 200 Questions by Percentage commonsense qa Control 0.68 Fixed simple persona 0.67 auto-generated persona 0.56 Roundtable 0.63 ai2 arc 0.93 0.92 0.91 0.92 mmlu 0.76 0.78 0.76 0.80 pubmed qa 0.69 0.68 0.71 0.65 Table 5.
+- Multiple Choice ChatGPT-4 Results Across 200 Questions by Percentage commonsense qa Control 0.73 Fixed simple persona 0.79 auto-generated persona 0.71 Roundtable 0.8 ai2 arc 0.94 0.94 0.94 0.93 mmlu 0.92 0.91 0.91 0.85 pubmed qa 0.8 0.81 0.81 0.72 performance on each dataset and of each style varied considerably based on the model that was used (either ChatGPT-3.5-turbo or ChatGPT-4).
+- There have also been evaluations of specific LLMs on a spread of datasets, such as [15], which analyzes the performance of ChatGPT-4 on several datasets, including the mmlu dataset included in our study.
+
+=== ARCHITECTURE (first 12 of 37 sentences) ===
+- First, we measure the effect of single- and multi-agent personas in various knowledge-testing, multiple choice, and short answer environments, using a variation of question answering tasks known as as ”openness.” Second, we empirically evaluate several persona-based prompting styles on 4,000+ questions.
+- Our results indicate that single-agent expert personas perform better on high-openness tasks and that effective prompt engineering becomes more important for complex multi-agent methods.
+- In particular, we measure the performance of various methods of minimal single and multi-agent1 persona prompting on several datasets of multiple choice and short answer questions.
+- – An evaluation of multi-agent prompting styles with minimal ancillary techniques, highlighting the importance of effective prompt engineering when dealing with more complex prompting styles and systems.
+- Roundtable Auto-Generated Persona Multi-Agent roundtable admin initial You are taking a test.
+- roundtable expert You are [insert expert name].You are assisting the administrator in taking a test by offering useful critique and information.
+- Provide feedback on the most recent answer given by the administrator, as well as their reasoning and offer suggested changes if you think the answer is incorrect, as well as your reasoning why.
+- Revise the previous answer according to the feedback provided by the experts you are collaborating with.
+- Multi-agent auto-generated persona prompting consisted of prompting the LLM to generate multiple expert personas for the given question.
+- Each persona was assigned to a unique agent and the question was first given to an “administrator” LLM instructed to generate an answer to the question (similar to single-agent non-persona prompting), but was also instructed to provide reasoning for its selection of a given answer.
+- After this answer was generated, each expert persona was provided with the current log of responses (including any messages from the administrator or other experts) and instructed to make revisions to the answer and provide its reasoning for the revisions.
+- After comments from each expert were acquired, the administrator was prompted to make changes according to the expert feedback if changes were deemed necessary and output a revised answer, thus completing one round.
+
+=== BASELINE (first 12 of 17 sentences) ===
+- Various patterns of prompting have proven effective, including chain-of-thought, self-consistency, and personas.
+- Our results indicate that single-agent expert personas perform better on high-openness tasks and that effective prompt engineering becomes more important for complex multi-agent methods.
+- The pattern catalog presented in [6] and the chain-of-thought strategy in [7] are notable methods and strategies for prompt engineering.
+- – An evaluation of the effects of single-agent persona prompting on question answering tasks, showing an increase in performance that is commensurate with increased ”openness” from dataset to dataset.
+- Single-Agent Auto-Generated Persona persona generator Describe a detailed persona of an expert who would be able to answer the following question including their background and a detailed description of their capabilities and qualifications:[question is inserted here] You are taking a test.
+- Single-agent non-persona prompting (the control) only provided the LLM with information needed to elicit an appropriate answer response in the proper format, i.e., multiple choice or short answer.
+- Likewise, single-agent minimal persona prompting was a prompting method identical to the control style, with the addition of a short, unchanging persona description preceding the instructions for test taking.
+- Single-agent auto-generated persona prompting consisted of first prompting the LLM to generate an expert persona for the given question.
+- Each persona was assigned to a unique agent and the question was first given to an “administrator” LLM instructed to generate an answer to the question (similar to single-agent non-persona prompting), but was also instructed to provide reasoning for its selection of a given answer.
+- Computer Science & Information Technology (CS & IT) 75 3.3 Roundtable Prompting Test Results As shown in the data presented in Tables 6 and 7, despite also using auto-generated personas the roundtable prompting style did not experience equivalent gains to the single-agent auto-generated personas.
+- Unlike single-agents, there are at least two additional axes on which multi-agent prompting styles vary: Table 6.
+- Moreover, we conclude that single-agent personas have a substantially smaller effect on the ability to answer less open-ended questions, such as multiple choice tests or simple yes/no answers to questions regarding text summarization or comprehension.
+
+=== ABLATION (2 sentences) ===
+- The return message from the judge was then parsed for the score, of which scores of 6 or higher were considered “correct.” However, comparisons of judge-compatible datasets were analyzed more by numeric question grade average than by a correct/incorrect method as the multiple choice dataset variants were.
+- Those answers could often be a unique individual’s perspective, findings, or knowledge that might be hard to surmise from the situation without the same highly specialized knowledge.
+
+=== SAMPLE_SIZE (7 sentences) ===
+- We test each of these methods on over 4,000 questions residing in 9 datasets.
+- At least 200 questions were rated for every unique combination of dataset, style and model (ChatGPT-3.5-turbo or ChatGPT-4).
+- Multiple Choice ChatGPT-3.5 Turbo Results Across 200 Questions by Percentage commonsense qa Control 0.68 Fixed simple persona 0.67 auto-generated persona 0.56 Roundtable 0.63 ai2 arc 0.93 0.92 0.91 0.92 mmlu 0.76 0.78 0.76 0.80 pubmed qa 0.69 0.68 0.71 0.65 Table 5.
+- Multiple Choice ChatGPT-4 Results Across 200 Questions by Percentage commonsense qa Control 0.73 Fixed simple persona 0.79 auto-generated persona 0.71 Roundtable 0.8 ai2 arc 0.94 0.94 0.94 0.93 mmlu 0.92 0.91 0.91 0.85 pubmed qa 0.8 0.81 0.81 0.72 performance on each dataset and of each style varied considerably based on the model that was used (either ChatGPT-3.5-turbo or ChatGPT-4).
+- The most notable observation, however, is the apparent lack of difference between styles when powered by ChatGPT-4, particularly for the ai2 arc dataset which had a sample size of 700 questions, unlike the other entries in the table.
+- Short Answer ChatGPT-3.5 Results Across 200 Questions by Mean Grade LongForm Databricks Databricks FinTalk pubmed qa subset Control 5.70 7.74 6.35 7.34 7.94 Fixed simple persona 5.18 7.47 6.32 7.51 8.18 Auto-generated persona 6.12 7.77 7.11 7.86 8.38 Roundtable 3.97 6.78 6.32 7.12 N/A Table 7.
+- Short Answer ChatGPT-4 Results Across 200 Questions by Mean Grade LongForm Databricks Databricks FinTalk pubmed qa subset Control 5.69 7.68 6.5 7.22 8.36 Fixed simple persona 5.27 8.06 6.46 7.42 8.53 Auto-generated persona 6.49 8.14 7.14 8.12 8.66 Roundtable 4.8 7.69 6.67 7.52 N/A – Organization of communication between agents.
+
+=== COST (first 12 of 17 sentences) ===
+- Evaluating Persona Prompting for Question Answering Tasks Carlos Olea, Holly Tucker, Jessica Phelan, Cameron Pattison, Shen Zhang, Maxwell Lieb, Doug Schmidt, Jules White Department of Computer Science, Vanderbilt University, Nashville, TN, United States Abstract.
+- CS & IT - CSCP 2024 DOI: 10.5121/csit.2024.141106 Computer Science & Information Technology (CS & IT) 64 remains relatively opaque due to the inherent variance between LLM responses, the multi-faceted nature of creating a persona for LLM use, and the variety of problems and interactions that may be encountered while using personas.
+- Computer Science & Information Technology (CS & IT) 65 Table 1.
+- Computer Science & Information Technology (CS & IT) 67 Fig.
+- 68 Computer Science & Information Technology (CS & IT) partially—the consistently low scores on this particular set across all prompting styles, as shown in Table 6.
+- The dataset Computer Science & Information Technology (CS & IT) 69 Table 2.
+- 70 Computer Science & Information Technology (CS & IT) consists of a medical question, as well as context that contains information relevant to a question (the abstracts of the aforementioned publications).
+- This testing was performed by having the LLM judge evaluate 100 answer-key Computer Science & Information Technology (CS & IT) 71 Table 3.
+- Computer Science & Information Technology (CS & IT) 72 pairs generated from the PubMed and LongForm datasets.
+- Computer Science & Information Technology (CS & IT) 73 These results suggest that in prompts of simple knowledge extraction the types of persona usage we tested (and perhaps persona and multi-agent usage in general) has a negligible impact in the accuracy of the output.
+- 74 Computer Science & Information Technology (CS & IT) In the interest of creating more high openness test sets, we split the databricks test set into a subset of high openness questions containing the “brainstorming” and “creative writing” questions.
+- Computer Science & Information Technology (CS & IT) 75 3.3 Roundtable Prompting Test Results As shown in the data presented in Tables 6 and 7, despite also using auto-generated personas the roundtable prompting style did not experience equivalent gains to the single-agent auto-generated personas.

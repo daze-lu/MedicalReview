@@ -1,0 +1,331 @@
+{
+  "study_key": "2509.23725",
+  "title": "MedLA: A Logic-Driven Multi-Agent Framework for Complex Medical Reasoning with Large Language Models",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Methods (Agent Designs in MedLA; Logical Reasoning Workflow Phase A-C; Fig. 2): P-, D-, M- and C-Agents, M-Agents exchange and revise logic trees over rounds before the final answer; Experiments (Datasets & Benchmarks), Table 6, App. dataset details: MedQA-US and MMLU-Med (MIRAGE) and a MedXpertQA random sample are text exam-style MCQ; MedLA runs by the authors (Tables 1-4, Fig. 3)"
+  },
+  "arms": [
+    {
+      "name": "MedLA (proposed): P-Agent + D-Agent + N_M parallel M-Agents + C-Agent, multi-round logic-tree discussion",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "until all M-Agents have shared their trees (multi-round; max NR)",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 17,
+        "min": null,
+        "max": null,
+        "formula": "Paper states per-question inference passes 'through 17 subagents' (read as 17 agent invocations). Structure: P-Agent (major + minor premises) + D-Agent recursive option elimination (depth NR) + N_M M-Agent tree calls (one LLM call each) + N_M C-Agent calibrations + N_M x R revision calls + tree merge; N_M and R are not reported separately, so the formula cannot be checked against 17",
+        "evidence": "Time Consumption Analysis paragraph (with Table 5); Methods, Logical Reasoning Workflow Phase A-C"
+      },
+      "flags": {
+        "m_debate": true,
+        "m_hier": "unclear",
+        "m_parallel": true,
+        "m_topology": "full",
+        "m_context": "full",
+        "m_rag": false,
+        "m_rag_source": "none (Eq. 2 wording and Fig. 4 caption mention retrieval, but Table 5, Conclusion and App. Input Standardization state no external retrieval)",
+        "m_tool": false,
+        "m_memory": false,
+        "m_role": true,
+        "m_role_type": "generic",
+        "m_hetero": false,
+        "m_finetuned": false,
+        "m_agg": "synthesis",
+        "m_confidence": true,
+        "m_verify": true,
+        "m_selfrefine": true,
+        "m_abstain": false,
+        "m_early_stop": "unclear",
+        "ctl_adaptive": false
+      },
+      "other_mechanisms": [
+        "syllogistic_logic_tree",
+        "premise_extraction",
+        "question_decomposition_option_elimination",
+        "node_credibility_labels",
+        "tree_merge"
+      ]
+    },
+    {
+      "name": "DyLAN (MAS comparator; results taken from Su et al. 2025a)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {
+        "source": "NR",
+        "typical": null,
+        "min": null,
+        "max": null,
+        "formula": "architecture not described in this paper",
+        "evidence": "Baselines paragraph; Tables 1-2 caption"
+      },
+      "flags": {
+        "m_debate": "unclear",
+        "m_hier": "unclear",
+        "m_parallel": "unclear",
+        "m_topology": "NR",
+        "m_context": "NR",
+        "m_rag": "unclear",
+        "m_rag_source": "NR",
+        "m_tool": "unclear",
+        "m_memory": "unclear",
+        "m_role": "unclear",
+        "m_role_type": "n/a",
+        "m_hetero": "unclear",
+        "m_finetuned": false,
+        "m_agg": "NR",
+        "m_confidence": "unclear",
+        "m_verify": "unclear",
+        "m_selfrefine": "unclear",
+        "m_abstain": "unclear",
+        "m_early_stop": "unclear",
+        "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "MedAgents (MAS comparator; results taken from Su et al. 2025a)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {
+        "source": "NR",
+        "typical": null,
+        "min": null,
+        "max": null,
+        "formula": "architecture only sketched in this paper",
+        "evidence": "Fig. 1(a-Left) caption; App. Details of Related Work"
+      },
+      "flags": {
+        "m_debate": true,
+        "m_hier": "unclear",
+        "m_parallel": "unclear",
+        "m_topology": "NR",
+        "m_context": "NR",
+        "m_rag": "unclear",
+        "m_rag_source": "NR",
+        "m_tool": "unclear",
+        "m_memory": "unclear",
+        "m_role": true,
+        "m_role_type": "medical",
+        "m_hetero": "unclear",
+        "m_finetuned": false,
+        "m_agg": "NR",
+        "m_confidence": "unclear",
+        "m_verify": "unclear",
+        "m_selfrefine": "unclear",
+        "m_abstain": "unclear",
+        "m_early_stop": "unclear",
+        "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "MDAgents (MAS comparator; results taken from Su et al. 2025a)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {
+        "source": "NR",
+        "typical": null,
+        "min": null,
+        "max": null,
+        "formula": "architecture only sketched in this paper",
+        "evidence": "App. Details of Related Work"
+      },
+      "flags": {
+        "m_debate": "unclear",
+        "m_hier": "unclear",
+        "m_parallel": "unclear",
+        "m_topology": "dynamic",
+        "m_context": "NR",
+        "m_rag": "unclear",
+        "m_rag_source": "NR",
+        "m_tool": "unclear",
+        "m_memory": "unclear",
+        "m_role": "unclear",
+        "m_role_type": "n/a",
+        "m_hetero": "unclear",
+        "m_finetuned": false,
+        "m_agg": "NR",
+        "m_confidence": "unclear",
+        "m_verify": "unclear",
+        "m_selfrefine": "unclear",
+        "m_abstain": "unclear",
+        "m_early_stop": "unclear",
+        "ctl_adaptive": true
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Majority Voting MV-LLaMA3.1(8B) (Tables 1-2 / 9-10; results taken from Su et al. 2025a)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "k votes; k NR", "evidence": "Baselines paragraph; Tables 1-2"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "MV ensemble (Table 4 last row; authors' runs): common LLaMA-3.1-8B backbone and same agent prompts, no logic tree, no interaction",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "k votes; k NR", "evidence": "Table 4 caption"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Stand-alone LLMs, direct answer (LLaMA3.1-8B [baseline], LLaMA3-8B, Llama3-OpenBioLLM-8B, LLaMA2-7B/13B, Mistral-7B, MedAlpaca-7B, PMC-LLaMA-7B; results taken from Su et al. 2025a)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Baselines paragraph (iii); Tables 1-2, 9-10"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Stand-alone LLMs with CoT (same model set as direct-answer arm; results taken from Su et al. 2025a)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Baselines paragraph (iii); Tables 1-2, 9-10"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single-agent RAG methods: Self-RAG (7B, 13B), KG-Rank (13B), MedRAG (70B) (results taken from Su et al. 2025a)",
+      "arm_class": "control",
+      "control_type": "single_agent_rag",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "not described", "evidence": "Baselines paragraph (iv); Tables 1-2"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "Graph-based KG-QA models: QA-GNN, JointLK, DRAGON (not LLM agents; results taken from Su et al. 2025a)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "n/a",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "not an LLM-call method", "evidence": "Baselines paragraph (i); Tables 1-2"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    },
+    {
+      "name": "DeepSeek-R1 / DeepSeek-V3 single-model baseline on MedXpertQA random sample (Table 3; text says both 'implemented on the same commercial model' and 'referenced' from Su et al. 2025a)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2); prompting not described", "evidence": "Overall Performance Analysis (commercial LLMs) paragraph; Table 3"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "LLaMA-3.1-8B (official base weights; base vs instruct not stated)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "LLaMA-3.1-70B", "closed": false, "active_params_b": 70, "total_params_b": 70, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "DeepSeek-R1", "closed": false, "active_params_b": 37, "total_params_b": 671, "moe": true, "reasoning_model": true, "medical_ft": false, "param_source": "public", "used_in": "both"},
+    {"model": "DeepSeek-V3", "closed": false, "active_params_b": 37, "total_params_b": 671, "moe": true, "reasoning_model": false, "medical_ft": false, "param_source": "public", "used_in": "both"},
+    {"model": "LLaMA-3-8B", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "Llama3-OpenBioLLM-8B", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "LLaMA-2-7B", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "LLaMA-2-13B", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "Mistral-7B", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "MedAlpaca-7B", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "PMC-LLaMA-7B", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "baseline"},
+    {"model": "Self-RAG-7B", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"},
+    {"model": "Self-RAG-13B", "closed": false, "active_params_b": 13, "total_params_b": 13, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "MedQA-US (USMLE), 4-option, English; MIRAGE version", "split": "NR (MIRAGE MedQA-US set)", "sampling": "full", "n_items": 1273, "text_mcq": true, "evidence": "Experiments, Datasets & Benchmarks; Table 6; App. multi-choice QA details; footnote 1 (MIRAGE)"},
+    {"benchmark": "MMLU-Med", "variant": "MMLU medical subset, 4-option, English; MIRAGE version", "split": "NR (MIRAGE set)", "sampling": "full", "n_items": 1089, "text_mcq": true, "evidence": "Experiments, Datasets & Benchmarks; Table 6; App. multi-choice QA details"},
+    {"benchmark": "MedXpertQA", "variant": "Text vs MM subset not stated; options A/B/C/D/...; inputs limited to question/option fields (App. Experimental Setup)", "split": "NR", "sampling": "unspecified subsample", "n_items": 60, "text_mcq": true, "evidence": "Table 3 header; Table 6 'Medxpert (random samples)'; App. MedXpertQA details"},
+    {"benchmark": "BioASQ-Y/N", "variant": "yes/no, English; MIRAGE version", "split": "NR (MIRAGE set)", "sampling": "full", "n_items": 618, "text_mcq": false, "evidence": "Table 6; App. multi-choice QA details (biomedical research QA, not exam items)"},
+    {"benchmark": "MedDDx", "variant": "Basic tier; KG-derived 4-option differential-diagnosis MCQ from STaRK-Prime (Su et al. 2025a protocol)", "split": "test (from STaRK-Prime testing set)", "sampling": "full", "n_items": 245, "text_mcq": false, "evidence": "Table 6; App. Details of the MedDDx (not exam-derived)"},
+    {"benchmark": "MedDDx", "variant": "Intermediate tier; as MedDDx Basic", "split": "test (from STaRK-Prime testing set)", "sampling": "full", "n_items": 1041, "text_mcq": false, "evidence": "Table 6; App. Details of the MedDDx (not exam-derived)"},
+    {"benchmark": "MedDDx", "variant": "Expert tier; as MedDDx Basic", "split": "test (from STaRK-Prime testing set)", "sampling": "full", "n_items": 483, "text_mcq": false, "evidence": "Table 6; App. Details of the MedDDx (not exam-derived)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "mechanism:revision_loop",
+      "mechanism:credibility_agent",
+      "mechanism:logic_tree",
+      "other:reduction_to_majority_vote_ensemble",
+      "backbone_scale",
+      "other:backbone_family (DeepSeek-R1/V3, Table 3)"
+    ],
+    "ofat": "yes"
+  },
+  "difficulty": {
+    "stratified": true,
+    "evidence_level": "L4",
+    "per_item_available": false
+  },
+  "uncertainty": {
+    "repeated_runs": 3,
+    "sd_ci_or_test": true
+  },
+  "g1": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "evidence": {
+      "P1": "Tables 1-2 / 9-10 single-LLM baselines (incl. LLaMA3.1(8B)[baseline] and CoT variant) are 'taken from (Su et al. 2025a)'; item identity with the MedLA runs is not confirmed (App. says MedDDx was constructed 'following the protocol of' Su et al.). Table 3 DeepSeek baseline: text says both implemented on the same model and referenced from Su et al. Own-run Table 4 rows are ablation variants and an MV ensemble, not an explicit single-agent baseline",
+      "P2": "Time Consumption Analysis: per-question inference passes 'through 17 subagents'; Methods Phase A-C",
+      "P3": "Ablation Study paragraph; Table 4 step-wise removal of revision loop, Credibility Agent and logic tree (authors' runs, 3 seeds)",
+      "P4": "Detailed Difficulty vs. Performance Analysis; Fig. 3-left; Table 1 columns by MedDDx Basic/Intermediate/Expert tiers",
+      "P5": "Evaluation Metric & Testing Protocol: three independent runs, +/- std; App. Experimental Setup"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "prop_calls_derivable", "RA": "false", "RB": "true", "final": "true", "basis": "RB", "evidence": "Time Consumption Analysis: 'medLA performs stepwise inference through 17 subagents', a per-question agent-invocation count stated by the paper (unit 'subagents'); N_M and rounds otherwise NR (Methods Phase B)"},
+    {"indicator": "prop_interaction", "RA": "critique|discussion|sequential", "RB": "critique|discussion", "final": "critique|discussion|sequential", "basis": "RA", "evidence": "Logical Reasoning Workflow: three-stage pipeline Phase A (P-Agent then D-Agent) -> Phase B (parallel M-Agents, C-Agent calibration, tree exchange and revision) -> Phase C (merge); Fig. 2"},
+    {"indicator": "benchmarks", "RA": "bioasq|medddx|medqa|medxpertqa|mmlu_med", "RB": "bioasq|medddx|medqa|medxpertqa|mmlu_med|other_board_exam", "final": "bioasq|medddx|medqa|medxpertqa|mmlu_med", "basis": "RA", "evidence": "Table 6 lists the same seven sets both coders coded; RB's other_board_exam token is a parse artefact of the words 'board-exam-derived' in its MedXpertQA variant text, not a separate benchmark"},
+    {"indicator": "G1_P2_R_derivable", "RA": "false", "RB": "true", "final": "true", "basis": "RB", "evidence": "Same basis as prop_calls_derivable: Time Consumption Analysis states 17 subagents per inference"},
+    {"indicator": "prop_adaptive_routing_or_difficulty_based", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "Methods Phase A-C describe the same pipeline for every item; 'dynamically invokes specialized agents' (Fig. 2 caption; Agent Designs) comes with no routing rule; the D-Agent MCQ vs open-ended branch is by question format, and all evaluated items are MCQ (App. Single-choice QA Format)"},
+    {"indicator": "ctl_types", "RA": "majority_vote_no_interaction|other|single_agent_rag", "RB": "majority_vote_no_interaction|single_agent_rag", "final": "majority_vote_no_interaction|other|single_agent_rag", "basis": "RA", "evidence": "Final set equals RA's value, but 'other' comes from the single-LLM direct/CoT, graph KG-QA and DeepSeek single-model baseline arms (Baselines paragraph; Tables 1-3). RA's 'other' arm, KGAREVION, appears only in the Table 5 latency analysis on BioASQ-Y/N and is excluded from comparison (Baselines paragraph), so it is not coded as an arm"}
+  ],
+  "notes": "Structure: Phase A (P-Agent premises, D-Agent decomposition) -> Phase B (N_M parallel M-Agent trees, C-Agent High/Medium/Low node labels, low nodes flagged and medium/high locked, tree exchange and revision prompt) -> Phase C (merge of local trees). N_M and the maximum number of rounds are never stated; '17 subagents' (Time Consumption Analysis) is the only count and is used as the per-question call count with its unit caveat. m_hier coded unclear: the Phase C merge is done by 'the system' and no aggregator agent is named. m_early_stop unclear: discussion repeats 'until all agents have shared their trees', and App. Property 2 gives only theoretical fixed-point termination. Agent naming is inconsistent (Introduction 'logical agents'; M-Agent prompt refers to 'L-Agent'), and the revision prompt proRev is not printed. Retrieval wording conflicts (Eq. 2; Fig. 4 caption); coded no RAG following Table 5, Conclusion and App. Input Standardization. All agents share one backbone (Table 4 caption 'common backbone'). Provenance: all Tables 1-2 / 9-10 baselines, including the three MAS comparators (backbones NR) and MV-LLaMA3.1(8B), are taken from Su et al. 2025a, so the comparators are coded mas_comparator_cited. MedAgents, MV, KG-RAG and KGAREVION were timed by the authors on BioASQ-Y/N (Table 5, latency only). KG-RAG and KGAREVION appear in no MCQ table and are not coded as arms. Table 4 (authors' runs, 3 seeds) is cumulative step-wise: each row removes one more component, and the MV row changes several factors at once. Fig. 3 compares MedLA with its LLaMA-3.1 backbone by tier and for 8B vs 70B, without stating whether the backbone values were re-run. PubMedQA* is named in the appendix, but no results are shown. Difficulty L4: MedDDx tiers are defined by the SD of answer-distractor embedding similarity (Su et al. protocol), with no validation reported. The appendix says the authors built MedDDx following that protocol. Corrections to both coders: (1) m_selfrefine set true under rules section 2, because each M-Agent revises its own tree from peer and C-Agent feedback via the revision prompt (Phase B); (2) plain single-LLM direct and CoT baselines, graph KG-QA models and the DeepSeek single-model baseline are coded as control arms (control_type other), which neither coder listed as control arms. DeepSeek-R1/V3 parameter counts and MoE status are public facts (the paper calls them 'commercial LLMs', access mode not stated). KG-Rank (13B), MedRAG (70B) and KG-QA backbones are not named and so are not listed as backbones."
+}

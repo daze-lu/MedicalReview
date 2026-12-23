@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+CaRT: Teaching LLM Agents to Know When
+They Know Enough
+Grace Liu*1 , Yuxiao Qu*1 , Jeff Schneider1 , Aarti Singh1 , Aviral Kumar1
+1 Carnegie Mellon University, * Equal contribution
+
+arXiv:2510.08517v1 [cs.AI] 9 Oct 2025
+
+a
+
+b
+
+Figure 1: A schematic illustration of the termination behavior of models with and without our proposed approach. While
+LLMs typically fail to recognize the best points to stop thinking or questioning often either overshooting or undershooting the
+amount of information needed (a - top, b - left), our approach CaRT imbues them with the ability to correctly identify this point.
+
+Abstract: Many tasks require learned models to strategically gather relevant information over multiple rounds
+of interaction before actually acting on a task. Strategic information gathering requires models to know not
+only how to effectively acquire information, but also when to stop gathering information and make a decision,
+in order to avoid overthinking or getting derailed when acting. In this paper, we formalize this problem and
+introduce Counterfactuals and Reasoning for Termination (CaRT), an approach for teaching LLMs when to stop
+seeking information. To appropriately learn when to terminate, CaRT fine-tunes LLMs using counterfactual pairs of
+trajectories, one where termination is appropriate and a minimally modified version of the same trajectory where it
+is not. It trains the LLM to explain the rationale for the termination decision in either case via verbal reasoning, and
+imbues this capability into the base LLM via fine-tuning. We instantiate CaRT in two domains: interactive medical
+diagnosis and math problem solving. In both domains, we find that CaRT improves the efficiency of information
+gathering and task success rate compared to other fine-tuning methods.
+
+1. Introduction
+Strategic information gathering is core to problem solving and decision making with AI [53]. For example,
+when attempting to design and prescribe a course of treatment to a user, it is important to gather complete
+information about their symptoms. In many scenarios, information gathering relies not only on deciding
+how to acquire more information, but also on deciding when the model has gathered enough information
+to solve the task. A model that stops too late wastes resources, while one that stops too early risks failure.
+Moreover, additional information can be detrimental for many of the transformer architecture based
+models used commonly right now, where extra information in the input context may lead the model to
+latch onto spurious information [34, 55]. The ability to recognize when “I know enough” is therefore
+essential to efficient and reliable problem solving.
+Corresponding author(s): gliu2@andrew,cmu.edu, yuxiaoq@andrew.cmu.edu
+Project Website: https://graliuce.github.io/cart-page/
+
+CaRT: Teaching LLM Agents to Know When They Know Enough
+
+Deciding when to stop thinking, interacting, or seeking information is challenging because it requires
+predicting the expected future utility of continuing under the model’s current policy. Classical statistical approaches to this problem rely on accurately estimating a value function [40, 52] with limited
+data and typically operate in domains with well-defined environment dynamics, such as airline ticket
+purchasing [18, 21]. We study this problem of termination when large language models (LLMs) are
+utilized as decision makers: LLMs possess natural language capabilities and rich priors about the world,
+providing
+
+=== SECTION HEADINGS ===
+1. Introduction | 2. Related Work | 5. Experiments | 6. Discussion and Perspectives on Future Work | evaluation study. JMIR Medical Informatics, 13:e66917, 2025.
+
+=== BENCHMARK (11 sentences) ===
+- Due to the lack of standardized benchmarks, we construct training data out of GPT-4osimulated doctor-patient conversations, covering 1,233 diagnosis problems from the MedQA-USMLE subset of the craft-MD benchmark [26] and the MedMCQA dataset [42].
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- Dataset Curation Interactive Medical Diagnosis Dataset To construct a dataset of medical diagnosis problems, we used a combination of problems from the MedQA-USMLE [25] and the MedMCQA dataset [42].
+- For the MedQA-USMLE split, we used the 1.8k problems from the Craft-MD benchmark [26] sourced from this dataset.
+- For the MedMCQA split, we filtered the original MedMCQA train set of 183k problems to retain only diagnostic problems that had more than one sentence and contained the keyphrases “most likely diagnosis”, “most likely the diagnosis”, and “most likely causative”.
+- After filtering, there were 1,352 problems from the MedMCQA split and 3,152 problems total.
+- For the MedQA split and the dermatology evaluation set, the external diagnostic model was GPT-4o (we acquired this data from the authors of the Craft-MD benchmark [26]).
+- For the MedMCQA split, the external diagnostic model was Qwen2.5-14B-Instruct.
+- For the MedQA split of the dataset, we used simulated doctor-patient conversations provided by the authors of the Craft-MD benchmark.
+- Following [26], we simulated 20 doctor-patient conversations for each problem in the MedMCQA split using GPT-4o (gpt-4o-2024-11-20) as both the seeker and provider agent.
+- Prompts for generating medical conversations The following prompts, adapted from [26] were used to simulate medical diagnosis conversations based on diagnostic case study questions from the MedMCQA dataset [42].
+
+=== ARCHITECTURE (9 sentences) ===
+- These fairly static approaches are suboptimal because LLMs often produce answers even when a query is underspecified or missing critical details [17, 61].
+- Additionally, reasoning traces make the model’s termination decisions more transparent, improving explainability which might be critical in certain domains.
+- Because our counterfactual pairs isolate the most critical information determining success, we can learn this policy efficiently with limited data.
+- Discussion and Perspectives on Future Work The problem of deciding when to stop gathering information is challenging because it involves maintaining accurate estimates of both acquired and missing information, and requires anticipating what information might be available if the model spends more compute or interaction steps.
+- Adaptive domain modeling with language models: A multi-agent approach to task planning, 2025.
+- Timing of initiation of antiretroviral therapy in aids-free hiv1-infected patients: a collaborative analysis of 18 hiv cohort studies.
+- Prompting and evaluating large language models for proactive dialogues: Clarification, target-guided, and non-collaboration.
+- Don’t hallucinate, abstain: Identifying llm knowledge gaps via multi-llm collaboration.
+- Ddo: Dual-decision optimization via multi-agent collaboration for llm-based medical consultation.
+
+=== BASELINE (first 12 of 21 sentences) ===
+- Our contributions are: (1) We develop an approach for studying and formalizing the problem of optimal information seeking in long chain-of-thought and multi-turn settings.
+- Additionally, LLMs possess rich priors about the world and flexible thinking capabilities: they can simulate possible futures through chain-of-thought [57] and 2 CaRT: Teaching LLM Agents to Know When They Know Enough adapt policies to new tasks without explicit environment models [4] Despite these advantages, LLMs face limitations for learning effective termination.
+- Methods for addressing termination in singleshot or few-shot settings include prompting or using rollout diversity to measure user ambiguity [12, 30, 43, 59] and preference fine-tuning [54, 60].
+- Our approach differs from prior work by directly optimizing for termination behavior in long-form, multi-step reasoning tasks rather than one-shot or few-shot ambiguity detection [59, 60].
+- This approach is motivated by prior work showing that chain-of-thought reasoning [56] improves generalization in a variety of settings [28, 46, 48], but we show that it can also help improve the accuracy and generalization of implicitly learning a utility of continuing in the future.
+- • FRQ SR Difference from Mean: Difference between CaRT’s FRQ SR and that of a fixed-budget heuristic baseline which terminates at the mean termination index of the evaluated model.
+- Since medical Q/A pairs and math episodes are discrete, the baseline stochastically rounds to the nearest indices while preserving the mean termination step.
+- (a) Performance on holdout data showing CaRT outperforms the base model and SFT baseline.
+- We evaluate the termination model trained with CaRT along with the base model and SFT baseline on AIME 2025.
+- CaRT substantially outperforms the base model and SFT baseline across all metrics, achieve higher performance while using fewer test-time tokens (Fig.
+- • Medical diagnosis domain: CaRT terminates precisely when diagnostic accuracy saturates, outperforming SFT and fixed-length baselines on both in-distribution and OOD tasks.
+- Our approach maintains superior performance, achieving high discounted FRQ success rates relative to the fixed termination baseline.
+
+=== ABLATION (first 12 of 19 sentences) ===
+- We analyze the advantages provided by training with reasoning and counterfactuals through ablations and representation analysis.
+- For a variant of our method in the medical setting, we also perform additional RL, using GRPO [50] on top of the fine-tuned model.
+- In our ablation analysis, we additionally compare to methods that utilize confidence prediction.
+- Ablation Studies 1) Termination performance generalizes to out-of-distribution data.
+- We conducted ablations to understand the importance of each of the primary components of our method (Fig.
+- These ablation results remain consistent in the math domain: Ablating reasoning and/or CFs leads to lower success rate with more tokens outputted (Appendix A).
+- We ablate counterfactual training data and reasoning augmentation.
+- We also ablate over the ratio of terminate to continue labels in the SFT baseline training dataset, denoted by the gray model markers.
+- For the SFT + confidence ablation (CaRT - CF - reason + conf in Fig.
+- For other ablations, the confidence score served as additional context before the termination decision.
+- To investigate the impact of counterfactuals and reasoning on our model, we evaluate the termination rate of the key design choice ablations using the the external FRQ success rate across three example conversations (Fig.
+- We 1.0 evaluate three model variants: 0.5 the base model, CaRT - reason, and the full CaRT approach, 0.0 1 10 20 1 10 20 1 10 20 on the termination classificaConversation Turn tion task.
+
+=== COST (first 12 of 23 sentences) ===
+- We instantiate CaRT in two multi-step domains: a) interactive medical diagnosis, which requires interaction with an external environment, and b) mathematical reasoning, which requires spending test-time compute to think longer for harder problems.
+- internal thinking of the model generated by spending more test-time compute [49]).
+- Each time the model chooses the continue action, it receives a stream of intermediate thinking tokens in the implicit setting1 or environmental feedback in the explicit setting z = (𝑜0 , 𝑎0 , 𝑜1 , ...).
+- The state includes prompt x, the tokens so far z0:𝑡 , and observations o0:𝑡 .
+- The goal is to train a policy 𝜋(𝑎𝑡 | 𝑥, z0:𝑡 , o0:𝑡 ) that adaptively decides when to terminate its reasoning or interaction process once sufficient information has been gathered to solve a task, balancing task accuracy with computation or interaction cost.
+- Therefore, the model would have to accurately assess the value of currently 1 Note that these tokens correspond to the model’s own context so far, though formalizing this process as “receiving” a stream of tokens allows us to unify terminology in all settings.
+- [48] argues, even spending more test-time compute provides information gain, making this formulation natural even in the absence of external interaction.
+- If it terminates, the base model is forced to produce a final answer from the current prefix; otherwise generation resumes from the stopping point until a solution is produced or the budget is reached.
+- • FRQ SR Difference from Mean: Difference between CaRT’s FRQ SR and that of a fixed-budget heuristic baseline which terminates at the mean termination index of the evaluated model.
+- Confidence intervals for all models are computed over 30 evaluation runs.
+- Confidence intervals for CaRT and SFT are computed over 3 training runs.
+- Confidence intervals for all models are computed over 3 training seeds and 16 evaluations.

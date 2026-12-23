@@ -1,0 +1,110 @@
+=== FIRST PAGES (title, authors, abstract) ===
+S PARSE M ULTI -S TAGE E XPERT-AGENT ROUTING FOR C OMPLEX
+C LINICAL R EASONING
+A P REPRINT
+Qian Sun Jia Cheng Yusi Wei Amir Atapour-Abarghouei∗
+Department of Computer Science
+Durham University
+sike.xiang@durham.ac.uk shuang.chen@durham.ac.uk
+qian.sun@durham.ac.uk jia.cheng@durham.ac.uk
+yusi.wei@durham.ac.uk amir.atapour-abarghouei@durham.ac.uk
+
+arXiv:2608.21948v1 [cs.CV] 22 Aug 2026
+
+Sike Xiang
+
+Shuang Chen
+
+August 25, 2026
+
+A BSTRACT
+Complex clinical reasoning requires models to update diagnostic hypotheses as new evidence emerges
+and to coordinate different medical specialities under limited consultation resources. Existing LLMbased clinical reasoning systems typically perform single-pass prediction or rely on fixed multi-agent
+workflows, making expert participation either static or unnecessarily exhaustive. We propose Sparse
+Multi-Stage Expert-Agent Routing, a language-based clinical reasoning framework that models
+diagnosis as a stage-wise routing process. Given progressively available clinical evidence derived
+from multiple modalities, the framework maintains an evolving case state and adaptively activates a
+sparse set of medical expert agents, supported by expert-specific memory across stages. To evaluate
+free-text diagnostic conclusions beyond surface similarity, we further introduce ClinFEScore, a factaware semantic evaluation protocol for clinical reasoning outputs. On reconstructed multi-stage cases
+from MAC and AgentClinic-NEJM, our framework reduces the average number of activated experts
+from 17.0 to 3.0 whilst maintaining strong fact-level diagnostic quality. On 200 real-world hospital
+MDT cases, ClinFEScore correlates strongly with clinician judgements (Spearman’s ρ = 0.81;
+Pearson’s r = 0.87), whilst our method achieves 91.5% clinician-verified diagnostic accuracy
+with approximately five expert-agent/LLM calls per case. These results support sparse stage-wise
+coordination as an efficient and clinically relevant approach to LLM-based clinical reasoning.
+Keywords Clinical Reasoning · Multi-Agent Systems · Sparse Expert Routing
+
+1
+
+Introduction
+
+Clinical diagnosis rarely begins with a complete case. Presenting symptoms and examination findings are usually
+available first, whilst laboratory results, imaging, pathology and follow-up observations arrive as the investigation
+proceeds Gamborg et al. [2023], Hendriks et al. [2024]. Clinicians revise their judgement as this evidence accumulates,
+often with input from different medical specialities List et al. [2025]. The specialists involved may also change as the
+diagnostic question becomes more specific Bonaconsa et al. [2025], Matsumoto et al. [2025]. Most LLM-based clinical
+reasoning systems do not model this process directly. They receive a case description once and produce a final answer,
+or they follow a fixed multi-agent workflow in which the same agents participate throughout Hager et al. [2024], Gaber
+et al. [2025], Zhou et al. [2025]. In either case, expert participation cannot respond naturally to changes in the evidence.
+Modelling progressive clinical reasoning requires the system to preserve an evolving case state. New evidence should
+be able to revise an earlier hypothesis instead of being treated as an independent input Tan et al. [2025]. Expert
+participation must also remain conditional: whether an expert agent is useful depends on the evidence available at
+∗
+
+Corresponding author
+
+Sparse Multi-Stage Expert-Agent Routing
+
+A P REPRINT
+
+Figure 1: Illustration of th
+
+=== SECTION HEADINGS ===
+Introduction | Related Work | Method | Experiments | Dataset | Evaluation Metrics | Ablation Studies | Conclusion
+
+=== ARCHITECTURE (first 12 of 33 sentences) ===
+- Existing LLMbased clinical reasoning systems typically perform single-pass prediction or rely on fixed multi-agent workflows, making expert participation either static or unnecessarily exhaustive.
+- Keywords Clinical Reasoning · Multi-Agent Systems · Sparse Expert Routing 1 Introduction Clinical diagnosis rarely begins with a complete case.
+- They receive a case description once and produce a final answer, or they follow a fixed multi-agent workflow in which the same agents participate throughout Hager et al.
+- [2026], whilst medical multi-agent systems organise reasoning around specialist roles or predefined consultation processes Ke et al.
+- These approaches, however, make routing decisions at a single point or determine collaboration through a largely fixed workflow.
+- 2.1) and medical multi-agent reasoning with routing mechanisms (Sec.
+- In complex cases, reasoning often extends beyond individual judgement to collaborative clinical reasoning, where multiple specialities jointly interpret evolving evidence and coordinate decision-making Lee et al.
+- Building on this, our work formulates complex clinical reasoning as a sparse multi-stage expert-coordination problem, where evolving multimodal evidence updates the case state and determines which specialist agents should be activated under limited consultation resources.
+- 2.2 Medical Multi-Agent Reasoning Recent work has explored multi-agent paradigms for clinical reasoning, including diagnosis and simulated consultation Schmidgall et al.
+- [2024], alongside broader multi-agent collaboration frameworks that support role-specialised reasoning Wu et al.
+- Existing medical multi-agent systems typically define collaboration at the level of dialogue structure or agent roles, whereas routing-based models usually operate over latent representations rather than observable specialist consultations.
+- The router selectively activates medical expert agents across stages, whose outputs are aggregated into a final clinical report.
+
+=== BASELINE (5 sentences) ===
+- By decomposing reasoning into specialised roles, these systems can improve robustness and reduce some limitations of single-model inference.
+- The simplest single-agent setting achieves 0.9434, 0.9590 and 0.9556, showing that a single expert agent is insufficient for complex clinical reasoning, although it activates only one expert agent on average and incurs the lowest energy cost of 1.2.
+- [2025] as the corresponding 4B medical baseline.
+- MedAgents: Large language models as collaborators for zero-shot medical reasoning.
+- C Energy Setting To quantify the relative resource cost of expert-agent routing, we assign a fixed energy weight to each expert agent according to the typical diagnostic burden associated with its activation, using the initial triage agent as the baseline with energy 1.0.
+
+=== ABLATION (6 sentences) ===
+- (iii) We show through controlled experiments, real-world MDT evaluation and backbone ablations that sparse stage-wise routing preserves diagnostic quality whilst substantially reducing expert-agent invocation cost (Sec.
+- 4.5 4.5.1 Ablation Studies Backbone Ablation Tab.
+- [2026] provides two versions, but only the 4B variant is multimodal, whereas the 27B variant is text-only.
+- 4.5.2 Routing Layers Ablation As shown in Tab.
+- The four-layer configuration is therefore not intended to represent four naturally occurring clinical stages, but is introduced as a routing-depth ablation.
+- 3 provides the detailed routing-layer ablation results.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- Our method correctly 8 Sparse Multi-Stage Expert-Agent Routing A P REPRINT diagnoses 183 of the 200 cases, corresponding to an accuracy of 91.5%, whilst requiring approximately five calls per case.
+- MDAgents correctly diagnoses 174 cases with approximately seven calls per case, whereas MedAgents correctly diagnoses 166 cases with approximately seventeen calls per case.
+
+=== COST (first 12 of 22 sentences) ===
+- Consultation is costly, so invoking every expert at every stage is neither clinically realistic nor computationally efficient Al-Hammouri et al.
+- As a result, it remains difficult to determine which expert should participate at a given stage, how earlier reasoning should influence that decision and what consultation cost the decision incurs.
+- The experiments show that sparse routing reduces consultation cost without sacrificing the factual quality of the final conclusion.
+- Relative to full multi-stage consultation, the complete framework reduces the average number of activated expert agents from 17.0 to 3.0 and lowers the simulated energy cost from 34.2 to 7.15, whilst maintaining comparable or better ClinFEScore results.
+- (iii) We show through controlled experiments, real-world MDT evaluation and backbone ablations that sparse stage-wise routing preserves diagnostic quality whilst substantially reducing expert-agent invocation cost (Sec.
+- This leaves the consultation process weakly coupled to clinical evidence progression, which makes it difficult to analyse which expert was invoked, at which stage and at what resource cost.
+- After activation, we apply a soft attenuation to the internal state and compute the average activation intensity over the internal update window: (s) (s) (s) (s) ui,t ← ui,t − zi,t θi,t , (6) T (s) z̄i = s 1 X (s) z .
+- The expert-agent invocation energy loss is defined as: X X Lenergy = c(a) + c(a) + 0.5 · I(|S1 | > 0) + 0.5 · I(|S2 | > 0), (19) a∈S1 a∈S2 where S1 and S2 denote the activated expert-agent sets in the first and second stages, respectively and c(a) denotes the invocation cost of expert agent a.
+- The two indicator terms impose a fixed overhead when at least one expert agent is activated in a stage, which reflects stage-level coordination cost.
+- C), which quantifies the relative resource cost of expert-agent collaboration.
+- The simplest single-agent setting achieves 0.9434, 0.9590 and 0.9556, showing that a single expert agent is insufficient for complex clinical reasoning, although it activates only one expert agent on average and incurs the lowest energy cost of 1.2.
+- Expanding the system to single-stage full expert-agent consultation improves the three scores to 0.9537, 0.9691 and 0.9676, but increases the average number of activated expert agents to 9.0 and the energy cost to 17.1.

@@ -1,0 +1,108 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Simulating Student Interactions for Virtual Pretesting with
+In-Context Learning
+Arthur Thuy1,2 , Luca Benedetto3,4 , Ekaterina Loginova5 , Dries F. Benoit1,2
+1
+
+Ghent University, 2 CVAMO Core Lab, Flanders Make, 3 ALTA Institute, University of Cambridge,
+4
+Télécom SudParis, Institut Polytechnique de Paris, 5 Dedalus Healthcare
+{arthur.thuy, dries.benoit}@ugent.be, lb990@cam.ac.uk, ekaterina.d.loginova@gmail.com
+Abstract
+
+Recent research has experimented with using Large Language Models (LLMs) for simulating student responses
+to exam questions. This approach, known as virtual pretesting, potentially offers a scalable alternative to
+traditional pretesting, which is costly and time-intensive, by enabling the creation of datasets of virtual students’
+responses. Prior studies focused on zero-shot role-playing, prompting one LLM to imitate students of different
+levels, but showed limited alignment with response patterns of real students. This work introduces a framework
+that improves the alignment of LLM-based student simulations through in-context learning (ICL), leveraging
+previous question-answer records to provide the model with richer information about students’ skills and
+misconceptions. Our experiments show that not all models can leverage the additional contextual information.
+However, a multi-model approach, which combines simulations from several models, significantly improves
+alignment of the simulated responses when provided with relevant context: we observe a reduction of up to 30%
+in difficulty estimation RMSE with respect to the non-contextual and individual contextual models. Overall, our
+findings indicate that LLMs can be used with ICL to create synthetic datasets of student responses approximating some patterns of learner behavior, however their ability to align with authentic student performance remains limited.
+Keywords: virtual pretesting, dataset generation, student simulation, in-context learning
+
+1.
+
+Introduction
+
+which are expensive and difficult to acquire.
+
+Keeping students engaged with questions that are
+challenging, but not frustratingly difficult, is essential for sustaining motivation and fostering effective
+learning (Vygotsky and Cole, 1978). Personalized
+learning systems (Van der Linden and Glas, 2000)
+address this challenge by tailoring questions to
+a student’s skill level. To do this, they leverage
+Question Difficulty Estimation (QDE) to ensure that
+questions of the “right” difficulty are selected. Traditionally, QDE has relied on pretesting (Lane et al.,
+2016): new questions are embedded within exams without contributing to students’ scores and
+the responses to these questions, combined with
+data from other test items, are then used to perform QDE with statistical models, such as Item
+Response Theory (IRT) (Hambleton et al., 1991).
+Although pretesting ensures reliable QDE, it is timeintensive, costly, and exposes assessment content.
+To mitigate these limitations, previous research
+has explored QDE from text by training machine
+learning models on large collections of calibrated
+questions to predict their difficulty from their textual
+content (Benedetto, 2023; Benedetto et al., 2023;
+AlKhuzaey et al., 2021). The current state of the
+art involves fine-tuning pre-trained encoder-only
+Transformer models, such as BERT (Devlin et al.,
+2018). Although this approach leverages transfer
+learning to generalize difficulty estimation to new
+items, it still depends on substantial amounts of
+calibrated (i.e., pretested) qu
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methodology | Dataset of | Datasets | Experimental Setup | Evaluation Metrics | experiments, we identify the best-performing con- | Results and Analysis | experiments. This might also be due to the fact that | Conclusion | datasets of synthetic student-question interactions | Limitations | evaluation. arXiv preprint arXiv:2208.12651.
+
+=== ARCHITECTURE (first 12 of 43 sentences) ===
+- Prior studies focused on zero-shot role-playing, prompting one LLM to imitate students of different levels, but showed limited alignment with response patterns of real students.
+- (i) Multi-LLM simulation: exploiting the natural variation in accuracy across different LLMs, ranging from low to high-performing models (Park et al., 2024).
+- (ii) Role-playing with a single LLM: prompting one LLM to generate responses as if it were a student of a specific skill level, ranging from low to high proficiency (Benedetto et al., 2024).
+- In essence, multi-LLM simulation uses the different “skill levels” of various LLMs, while role-playing steers one LLM into answering at different skill levels.
+- While the multi-LLM approach is competitive to supervised models on some datasets, its dependence on tens of LLMs makes it computationally expensive and unsuitable for most applications.
+- Conversely, zero-shot role-playing with a single LLM is more efficient but exhibits very limited alignment with real students, reducing its reliability for practical use.
+- Within the generative setting, two strategies dominate: Multi-LLM simulation, which leverages the diverse performance levels of different LLMs (Park 1 et al., 2024), and Role-playing with a single LLM, where one model is prompted to imitate students across a range of proficiency levels (Benedetto et al., 2024; Liu et al., 2025; Säuberli et al., 2025).
+- Studies focusing on role-playing consistently adopt zero-shot prompting and generally express skepticism regarding its feasibility for high-stakes applications.
+- It consists of two steps: i) previous responses of students are used to determine their skills and misconceptions (§3.1); ii) the responses to new questions of a prototypical student with a certain proficiency level are simulated with role-playing (§3.2), providing the skills and misconceptions as context.
+- Both student role-playing and replication leverage ICL, supported by a variety of example selection strategies (§3.4), to condition the model’s predictions with information on skills and misconceptions.
+- In role-playing, the evaluation set of questions is combined with a predefined number of proficiency levels (five in our experiments, though this choice is flexible).
+- Within role-playing, the LLM adopts one of two personas.
+
+=== BASELINE (12 sentences) ===
+- Prior studies focused on zero-shot role-playing, prompting one LLM to imitate students of different levels, but showed limited alignment with response patterns of real students.
+- Prior work merely adopted zero-shot prompting, thereby avoiding reliance on real question–answer records that may be unavailable in practice.
+- Conversely, zero-shot role-playing with a single LLM is more efficient but exhibits very limited alignment with real students, reducing its reliability for practical use.
+- Rather than relying solely on zero-shot prompting, our approach uses authentic question–answer records to provide the LLM with rich information about relevant student skills and misconceptions, thus enabling a more accurate replication of realistic response patterns.
+- Studies focusing on role-playing consistently adopt zero-shot prompting and generally express skepticism regarding its feasibility for high-stakes applications.
+- Collectively, this line of work highlights the need to move beyond zero-shot prompting and to enrich LLM simulations with student-specific contextual information.
+- Notably, while our methodology fits within the broader paradigm of in-context learning for prompt engineering (Dong et al., 2024), it differs from conventional few-shot prompting.
+- As a primary baseline, we adopt the zero-shot LLM simulation, reflecting the dominant setup in prior role-playing studies (§2).
+- For llama3.1–3.2, the effect of merging is more noticeable: combining simulations narrows the performance gap with the qwen3 family and improves over the corresponding single-model results.
+- As in the student role-play task, non-contextual models serve as baselines.
+- The others barely exceed baseline performance, with the best of them (qwen3:8B non-contextual) reaching 0.561.
+- Large language models are students at various levels: Zero-shot question difficulty estimation.
+
+=== ABLATION (3 sentences) ===
+- On Cam-MCQ (Table 2) the pattern is different: non-contextual models generally achieve lower RMSE than their contextual variants, while Monotonicity scores are comparable across both settings.
+- Overall, replication performance remains modest across both contextual and non-contextual variants.
+- A survey of knowledge tracing: Models, variants, and applications.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- For example, with five levels and 20 questions, the model produces 100 simulated interactions.
+- The dataset is split by question ID into training (92 questions), validation (23), and test (39) sets.
+- Cam-MCQ is split by question ID into validation (25 questions) and test (75) sets, and the whole FCE dataset is used as train set.
+
+=== COST (8 sentences) ===
+- This approach, known as virtual pretesting, potentially offers a scalable alternative to traditional pretesting, which is costly and time-intensive, by enabling the creation of datasets of virtual students’ responses.
+- Although pretesting ensures reliable QDE, it is timeintensive, costly, and exposes assessment content.
+- Related Work Natural language processing (NLP) has been widely applied to QDE to reduce reliance on manual calibration (Attali et al., 2014) and pretesting (Lane et al., 2016), both of which are costly and time-consuming.
+- They differ in domain (computer science and language learning) and in type of context (MCQ and short essays).
+- The dataset consists of MCQs in English, for which we compute question difficulty using IRT, regarded as the gold standard for the regression-based QDE task.
+- The training interactions (i.e., students’ answer to training questions) are used for ICL and to compute the student proficiency levels; they include 65,494 responses from 988 students.
+- Computerized adaptive testing: Theory and practice.
+- The variable exam_type is the string “database systems (Department of Computer Science)”; the variable input represents the multiple-choice question.

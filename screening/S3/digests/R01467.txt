@@ -1,0 +1,130 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Cost-Effective Communication: An Auction-based Method for
+Language Agent Interaction
+Yijia Fan1 * , Jusheng Zhang1 * , Kaitong Cai1 , Jing Yang1 ,
+Chengpei Tang1† , Jian Wang2 , Keze Wang1,3†
+1
+
+arXiv:2511.13193v2 [cs.AI] 24 Apr 2026
+
+Sun Yat-sen University
+2
+Snap Inc.
+3
+Guangdong Key Laboratory of Big Data Analysis and Processing
+Abstract
+Multi-agent systems (MAS) built on large language models
+(LLMs) often suffer from inefficient “free-for-all” communication, leading to exponential token costs and low signal-tonoise ratios that hinder their practical deployment. We challenge the notion that more communication is always beneficial, hypothesizing instead that the core issue is the absence
+of resource rationality. We argue that “free” communication,
+by ignoring the principle of scarcity, inherently breeds inefficiency and unnecessary expenses. To address this, we introduce the Dynamic Auction-based Language Agent (DALA),
+a novel framework that treats communication bandwidth as a
+scarce and tradable resource. Specifically, our DALA regards
+inter-agent communication as a centralized auction, where
+agents learn to bid for the opportunity to speak based on the
+predicted value density of their messages. Thus, our DALA
+intrinsically encourages agents to produce concise, informative messages while filtering out low-value communication.
+Extensive and comprehensive experiments demonstrate that
+our economically-driven DALA achieves new state-of-theart performance across seven challenging reasoning benchmarks, including 84.32% on MMLU and a 91.21% pass@1
+rate on HumanEval. Note that this is accomplished with remarkable efficiency, i.e., our DALA uses only 6.25 million
+tokens, a fraction of the resources consumed by current stateof-the-art methods on GSM8K. Further analysis reveals that
+our DALA cultivates the emergent skill of strategic silence,
+effectively adapting its communication strategies from verbosity to silence in a dynamical manner via resource constraints. Our code and updates are available at https://github.
+com/waltstephen/Cost-Effective-Communication.
+
+Introduction
+The research for Large Language Models (LLMs)(Zhao and
+et al. 2025; Zhang et al. 2025f) is rapidly shifting from
+single-agent(Wang, Ma, and et al. 2024; Yao et al. 2023)
+solvers to complex Multi-Agent Systems (MAS)(Chen et al.
+2024; Zhang et al. 2025b,d; Fan et al. 2025), which hold
+the promise of tackling problems beyond the reach of any
+individual model. This collaborative approach has shown
+* These authors contributed equally.
+†
+Corresponding
+author:
+kezewang@gmail.com
+and
+tchengp@mail.sysu.edu.cn
+Copyright © 2026, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights reserved.
+
+initial success in domains like complex reasoning(Li et al.
+2025a) and software development(Huang et al. 2024), where
+agents can refine solutions by pooling distributed knowledge
+and engaging in iterative dialogue. However, these advancements often rely on “free-for-all” communication protocols,
+which permit agents to broadcast information at a low cost.
+This architectural reliance leads to an exponential increase
+in token consumption, inundating agents with low-value,
+verbose exchanges. Existing methods, such as PHP(Zheng
+et al. 2024) and DyLAN(Liu et al. 2024), despite their performance gains, overlook the resource cost of communication, resulting in high operational overhead and a low
+signal-to-noise ratio. For instance, on the GSM8K benchmark(Cobbe, Kosaraju, a
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methodology | Experiments | Method | ablation studies on the MMLU and GSM8K benchmarks. | ablation of Value Learning, causing an accuracy drop of up | Conclusion | Abstracts and CD-ROM of Full Papers, volume Track8, 10
+
+=== BENCHMARK (11 sentences) ===
+- Extensive and comprehensive experiments demonstrate that our economically-driven DALA achieves new state-of-theart performance across seven challenging reasoning benchmarks, including 84.32% on MMLU and a 91.21% pass@1 rate on HumanEval.
+- For general reasoning, we use MMLU(Hendrycks et al.
+- On the MMLU general reasoning task, DALA achieves an accuracy of 84.32%, outperforming all evaluated baselines.
+- MMLU Method Ours (DALA) AgentPrune-R LLM-Debate PHP DyLAN Vanilla GSM8K Accuracy (%) Token Cons.
+- 84.3 84.0 83.7 83.4 80.2 82.1 3.80 × 105 9.60 × 105 1.50 × 106 2.60 × 106 1.20 × 106 1.50 × 105 96.2 95.8 90.2 92.5 88.2 85.4 6.20 × 106 7.50 × 106 2.20 × 107 2.60 × 107 1.40 × 107 3.50 × 106 Table 2: Consolidated performance comparison on MMLU and GSM8K datasets.
+- On MMLU, it consumes only 1.81×105 tokens, an order of magnitude less than methods like PHP (2.60 × 106 ).
+- These settings are benchmarked against the token consumption of a standard baseline (Vanilla, i.e., gpt-4-1106-preview), which uses approximately 1.5 × 105 tokens for the MMLU task.
+- We there- Figure 2: The learning curve of the average predicted value (vi ) on MMLU, showing the agent’s internal value network rapidly learns to assign high value to critical information while devaluing non-critical information, with the valuation gap stabilizing as training converges around epoch 160.
+- To demonstrate the detailed contributions of DALA’s key components, we conduct a series of ablation studies on the MMLU and GSM8K benchmarks.
+- w/o Dynamic Variant DALA (Full Model) w/o Value Learning w/o Value Density w/o Tiered Content w/o Dynamic Budget w/o Cost Penalty (β = 0) MMLU (Acc.
+- Tokens (×106 ) 84.32 96.18 3.22 75.77 (↓8.55) 79.16 (↓5.16) 79.83 (↓4.49) 80.71 (↓3.61) 77.48 (↓6.84) 86.35 (↓9.83) 89.76 (↓6.42) 90.95 (↓5.23) 91.30 (↓4.88) 88.27 (↓7.91) 4.13 4.91 4.49 3.65 6.23 Table 4: Ablation study on MMLU and GSM8K.
+
+=== ARCHITECTURE (first 12 of 37 sentences) ===
+- 3 Guangdong Key Laboratory of Big Data Analysis and Processing Abstract Multi-agent systems (MAS) built on large language models (LLMs) often suffer from inefficient “free-for-all” communication, leading to exponential token costs and low signal-tonoise ratios that hinder their practical deployment.
+- 2023) solvers to complex Multi-Agent Systems (MAS)(Chen et al.
+- This collaborative approach has shown * These authors contributed equally.
+- Specifically, an Actor Network generates candidate messages, and a Critic Network computes their value density (ρi ) based on utility (Vi ) and cost.
+- The entire actor-critic system is trained with MAPPO to maximize a reward signal combining task success and auction costs, thereby learning an efficient communication strategy.
+- Related Work The Evolution of Multi-Agent Communication.
+- The challenge of efficient communication in Multi-Agent Systems (MAS) is not new, but has been amplified by the token-based economics of modern Large Language Models (LLMs).
+- However, ”free-for-all” communication was found to introduce noise often and hinder collaboration (Foerster et al.
+- By integrating multi-agent reinforcement learning with the VCG auction mechanism, our DALA creates a communication market to force agents to bid for the opportunity to speak, thereby cultivating a resource rationality characterized by “strategic silence” for a balance between performance and cost.
+- This directs the LLM’s attention to the most critical parts of the query, guiding it to generate a more focused and relevant initial candidate message, which forms the basis for the subsequent value evaluation and bidding process.
+- We employ a hierarchical control mechanism: first, a total episode budget (t) Bepisode ; second, a dynamic round-level budget Bround = P (k) Bepisode − t−1 k=0 C ; and finally, an instantaneous hard cap T −t+1 (t) (t) Bmax = min(Bround , Bhard ).
+- The dynamics and reward structure of our DALA form the basis for multi-agent reinforcement learning.
+
+=== BASELINE (11 sentences) ===
+- 2025f) is rapidly shifting from single-agent(Wang, Ma, and et al.
+- To comprehensively evaluate the performance of our proposed DALA, we compare it against a suite of strong baselines.
+- These are categorized into two groups: i) single-agent methods, including Vanilla prompting, Chainof-Thought (CoT)(Wei et al.
+- 2023), and Self-Consistency (SC)(Wang et al.
+- This setup ensures that no single agent possesses sufficient information to solve the problem alone, making effective and efficient communication a prerequisite for success and thereby creating an ideal testbed for our DALA.
+- For the specific comparison models, benchmarks, and datasets, please refer to Appendix “Benchmarks and Baseline Methods”.
+- On the MMLU general reasoning task, DALA achieves an accuracy of 84.32%, outperforming all evaluated baselines.
+- Values in parentheses show absolute gain over the Vanilla baseline.
+- MMLU Method Ours (DALA) AgentPrune-R LLM-Debate PHP DyLAN Vanilla GSM8K Accuracy (%) Token Cons.
+- These settings are benchmarked against the token consumption of a standard baseline (Vanilla, i.e., gpt-4-1106-preview), which uses approximately 1.5 × 105 tokens for the MMLU task.
+- Self-Consistency Improves Chain of Thought Reasoning in Language Models.
+
+=== ABLATION (10 sentences) ===
+- To demonstrate the detailed contributions of DALA’s key components, we conduct a series of ablation studies on the MMLU and GSM8K benchmarks.
+- We compare the full DALA model against several ablated variants, where each variant disables a single, critical mechanism.
+- The variants are as follows: w/o Value Learning: Replaces the learned value function Vϕ with a heuristic bid (e.g., proportional to message length), to verify that intelligent, learned valuation is essential for the auction’s success.
+- w/o Value Density: Bids are based on raw predicted value vi , removing the 1/L(m) term.
+- w/o Tiered Content: Collapses the communication strategy to a binary choice (Full message vs.
+- w/o Dynamic Variant DALA (Full Model) w/o Value Learning w/o Value Density w/o Tiered Content w/o Dynamic Budget w/o Cost Penalty (β = 0) MMLU (Acc.
+- Tokens (×106 ) 84.32 96.18 3.22 75.77 (↓8.55) 79.16 (↓5.16) 79.83 (↓4.49) 80.71 (↓3.61) 77.48 (↓6.84) 86.35 (↓9.83) 89.76 (↓6.42) 90.95 (↓5.23) 91.30 (↓4.88) 88.27 (↓7.91) 4.13 4.91 4.49 3.65 6.23 Table 4: Ablation study on MMLU and GSM8K.
+- w/o Cost Penalty (β = 0): Removes the communication cost from the reward function (Eq.
+- The results of our ablation study (Table 4) confirm the architectural integrity of our DALA, as removing any component causes a substantial decline in performance.
+- The most pronounced degradation occurs with the ablation of Value Learning, causing an accuracy drop of up to 9.83 points.
+
+=== COST (first 12 of 71 sentences) ===
+- Cost-Effective Communication: An Auction-based Method for Language Agent Interaction Yijia Fan1 * , Jusheng Zhang1 * , Kaitong Cai1 , Jing Yang1 , Chengpei Tang1† , Jian Wang2 , Keze Wang1,3† 1 arXiv:2511.13193v2 [cs.AI] 24 Apr 2026 Sun Yat-sen University 2 Snap Inc.
+- 3 Guangdong Key Laboratory of Big Data Analysis and Processing Abstract Multi-agent systems (MAS) built on large language models (LLMs) often suffer from inefficient “free-for-all” communication, leading to exponential token costs and low signal-tonoise ratios that hinder their practical deployment.
+- Note that this is accomplished with remarkable efficiency, i.e., our DALA uses only 6.25 million tokens, a fraction of the resources consumed by current stateof-the-art methods on GSM8K.
+- com/waltstephen/Cost-Effective-Communication.
+- However, these advancements often rely on “free-for-all” communication protocols, which permit agents to broadcast information at a low cost.
+- This architectural reliance leads to an exponential increase in token consumption, inundating agents with low-value, verbose exchanges.
+- 2024), despite their performance gains, overlook the resource cost of communication, resulting in high operational overhead and a low signal-to-noise ratio.
+- For instance, on the GSM8K benchmark(Cobbe, Kosaraju, and Bavarian 2021), these methods consume tens of millions of tokens, failing to achieve efficient deployment.
+- To achieve this objective, we challenge a fundamental question: the bottleneck in MAS performance is not a lack of communication, but the absence of resource rationality in its budget management.
+- Specifically, an Actor Network generates candidate messages, and a Critic Network computes their value density (ρi ) based on utility (Vi ) and cost.
+- This density serves as a bid in a budget-constrained VCG auction that allocates speaking rights.
+- The entire actor-critic system is trained with MAPPO to maximize a reward signal combining task success and auction costs, thereby learning an efficient communication strategy.

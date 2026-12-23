@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Conformal Cascade: Distribution-Free Accuracy Guarantees
+for Multi-Tier LLM Inference
+Yifan Dou
+
+yd25b@fsu.edu
+
+Department of Computer Science, Florida State University
+
+Shikan Lian
+
+shikanlian@gmail.com
+
+Shibo Li
+
+shiboli@cs.fsu.edu
+
+Department of Computer Science, Florida State University
+
+arXiv:2607.25018v3 [cs.LG] 31 Jul 2026
+
+Abstract
+Large language model (LLM) cascades reduce inference cost by routing easy queries to a
+small model and deferring hard queries to a larger one. Production cascades govern this
+deferral through a confidence threshold, but LLM confidence scores are miscalibrated, the
+threshold must be tuned per model pair and per domain, and no setting yields a formal
+bound on cascade accuracy. We introduce Conformal Cascade (CC), a multi-tier inference framework that uses conformal prediction set size as the deferral rule: accept when
+the calibrated set collapses to a single answer, defer otherwise. The procedure delivers a
+distribution-free, finite-sample accuracy guarantee. By a per-tier union bound, the prediction set at the accepting tier covers the correct answer with probability at least 1 − Kα
+for any user-specified α; under a selection-preservation condition (consistent with, but not
+strictly implied by, our marginal coverage results), the bound tightens to 1 − α. We further characterise expected cascade cost as an explicit function of α and the calibration-set
+acceptance rate. Across 18 multiple-choice benchmarks spanning science, medicine, commonsense, and standardized exams, evaluated on two-tier cascades drawn from four openweight model families, CC strictly improves over the strongest calibration-tuned heuristic
+cascade on the majority of family–benchmark pairs, with the largest gains on reasoningheavy benchmarks where majority vote is unreliable; on easier benchmarks the cascade
+commits the vast majority of queries to the small model at no accuracy cost. Extension
+to open-ended generation requires an answer-clustering step that we leave for future work.
+The method requires no model training and only black-box API access.
+
+1. Introduction
+Deploying large language models at scale forces a sharp trade-off between answer quality
+and inference cost. Serving a frontier model on every query is often prohibitive: at current
+token prices, inference dominates the operating expense of any high-traffic product, and each
+expensive call consumes accelerator time that could serve simpler queries cheaply elsewhere.
+LLM cascades offer the dominant production response: a query runs first on a small model,
+and escalates to a larger one only when needed (Chen et al., 2023; Ong et al., 2025; Aggarwal
+et al., 2024). What determines whether a cascade works is the deferral rule: at each tier,
+the decision to return the current answer or hand the query to the next model. Production
+cascades implement this decision as a threshold on a confidence signal such as softmax
+probability (Ong et al., 2025), self-consistency agreement (Wang et al., 2023; Valkanas et al.,
+1
+
+2025), or a learned router score (Shnitzer et al., 2023): accept if the signal exceeds a cutoff
+θ, defer otherwise.
+Confidence-threshold deferral has a well-documented calibration problem. LLMs are
+overconfident in ways that depend on domain and input format, sharpest on the reasoningheavy queries that benefit most from escalation (Kadavath et al., 2022; Xiong et al., 2024),
+and no choice of θ separates confidently-wrong inputs from genuinely easy ones. The deeper
+issue
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 3. Method | 4. Related Work | 5. Experiments | 5.1 Setup | 6. Discussion | dataset from medical exams. Applied Sciences, 11(14), 2021. | datasets. arXiv preprint arXiv:2309.15789, 2023. | Method | data.
+
+=== BENCHMARK (first 12 of 28 sentences) ===
+- Gains are broad (49 wins of 72 pairs) and concentrate on reasoning-heavy benchmarks (GPQA-Diamond, MathQA, MMLU-Pro, MMLU, TruthfulQA, MedMCQA, MedQA-USMLE-4).
+- The six largest gains are Ministral/MathQA (+4.6), Phi/GPQA-Diamond (+4.3), Phi/MedMCQA (+3.6), Gemma/TruthfulQA (+3.3), Gemma/MedMCQA (+3.0), and Gemma/MedQA-USMLE-4 (+2.8).
+- Phi is the outlier on the losing side: large wins on reasoning and medicine (Phi/GPQA-Diamond +4.3, Phi/MedMCQA +3.6), but −4.5 pp on AGI-Eval and −1.4 pp on both MathQA and PubmedQA.
+- Benchmark α = 0.05 α = 0.10 α = 0.20 α = 0.30 AGI-Eval MMLU-Pro MMLU TruthfulQA GPQA-Diamond MedMCQA ARC-Challenge HellaSwag 0.000 0.000 0.000 0.000 0.000 0.000 0.078 0.000 0.000 0.000 0.087 0.000 0.000 0.130 0.124 0.065 0.169 0.194 0.210 0.278 0.000 0.254 0.166 0.199 0.298 0.295 0.298 0.357 0.223 0.351 0.207 0.308 tier-2 samples (e.g., 45.7% vs 51.0% on Phi/AGI-Eval; see Appendix H).
+- At α = 0.10, six of eight benchmarks meet the strict target within the ±0.02 finite-sample band; MedMCQA at 0.130 and ARCChallenge at 0.124 exceed strict α by margins that are statistically significant given their test-set sizes (5.4σ and 2.3σ, respectively), but both remain comfortably inside the worstcase Kα = 0.20 bound of Theorem 2.
+- Figure 1 plots the cost–accuracy scatter on MMLU for three of the four cascades (Llama, Gemma, Ministral), sweeping every hyperparameter of every method; the Phi panel is in Appendix D.
+- A difficulty breakdown on MMLU-Pro (Llama, α = 0.10, 100% deferral to tier 2) shows CC’s gap over Always-Strong sitting on the hard bucket: 7.2% versus 3.4% on queries where the strong model’s per-query accuracy p̂ < 0.25, a +3.8 pp gain.
+- The same hard-bucketconcentrated pattern holds on Ministral/MMLU and Ministral/MMLU-Pro (CC ahead by 4–6 pp on hard queries); on Gemma/MMLU-Pro the strong model bottoms out at 0% on hard queries and CC has no headroom to recover.
+- Acceptance ranges from 0% on MMLU-Pro and GPQA-Diamond (all queries defer) to 95.6% on BelebeleEng (almost all queries commit at tier 1): the cascade automatically routes benchmarks where the small model is reliable to tier 1 and defers the rest, without per-benchmark tuning.
+- Benchmark |A| Tier-1 accept (%) Median |C1 | Belebele-Eng SciQ ARC-Challenge Cosmos-QA PIQA QASC BoolQ MMLU MedMCQA GPQA-Diamond MMLU-Pro 4 4 4 4 2 8 2 4 4 4 10 95.6 94.0 85.6 85.6 80.3 75.7 72.8 31.3 22.0 0.0 0.0 1 1 1 1 1 1 1 2 2 4 10 Diagnosing failures.
+- PubMedQA: A dataset for biomedical research question answering.
+- MedMCQA: A largescale multi-subject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (2 sentences) ===
+- This rules out the worst-case Kα bound being tight in our setting; it is consistent with, but does not directly verify, Assumption 3, which would require the per-tier conditional miscoverage breakdown that our aggregate logs do not retain (Section 3.4).
+- Aggregate-only logs preclude bootstrap intervals; small differences (|∆| < 0.5 pp on GPQA-Diamond at ntest = 139) are point estimates.
+
+=== BASELINE (first 12 of 19 sentences) ===
+- Production cascades implement this decision as a threshold on a confidence signal such as softmax probability (Ong et al., 2025), self-consistency agreement (Wang et al., 2023; Valkanas et al., 1 2025), or a learned router score (Shnitzer et al., 2023): accept if the signal exceeds a cutoff θ, defer otherwise.
+- The method imposes no architectural constraints beyond self-consistency-style sampling, requires neither training nor logprob access, and exposes one interpretable hyperparameter.
+- The score uses only black-box API access, reuses the N samples already produced under self-consistency decoding, and composes naturally with a majorityvote tiebreaker when multiple answers survive calibration; its validity as a nonconformity measure follows Kumar et al.
+- Consider a 4-choice query x on which tier-1 self-consistency draws (N = 16) yield extracted-answer counts {A : 10, B : 4, C : 1, D : 1} and tier-1 score values s1 (x, A) = 6/16, s1 (x, B) = 12/16, s1 (x, C) = 15/16, s1 (x, D) = 15/16.
+- Cost is monotone in α on the admissible range, and the cascade strictly improves over the always-defer baseline (E[Cost] < c1 +c2 ) whenever the cheap model produces any singleton sets on calibration (Proposition 10).
+- These methods cover single-model or two-model settings; none constructs conformal sets at every tier of a cascade, uses set size as the deferral criterion, or proves coverage composition across tiers.
+- Our frequency-based score builds on self-consistency decoding (Wang et al., 2023; Chen et al., 2024), which is itself part of the chain-of-thought family (Wei et al., 2022).
+- CC is compared against five label-light deferral rules that share its sample budget: (1) Always-Weak and (2) Always-Strong (majority vote at the corresponding tier, no tuning); (3) Agreement cascade, deferring if tier-1 top-answer agreement is below θ ∈ {0.5, 0.6, 0.7, 0.8, 0.9}; (4) Entropy cascade, τ ∈ {−1.5, −1.0, −0.5, −0.3}; (5) Random defer, p ∈ {0.2, 0.5, 0.8}.
+- Learned routers (Ong et al., 2025; Shnitzer et al., 2023; Ding et al., 2024) require labelled preference data and a separate parametric scorer outside CC’s calibration regime; we discuss them in Section 4 but do not run them as direct baselines.
+- Setup is three steps: hold out a labelled calibration split per tier (n ≥ 200 recommended), draw N self-consistency samples per calibration query at the production temperature and store q̂k , and at inference run Algorithm 1.
+- Universal self-consistency for large language models.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ABLATION (6 sentences) ===
+- A logprob-based variant sk (x, a) = 1 − pk (a | x) slots into the same framework with finer resolution; we develop the frequency version because it preserves the black-box interface assumed by many production deployments and discuss the comparison to the logprob alternative in Appendix L.1.
+- The relaxed-acceptance variant and the heterogeneous-αk extension are also in Appendix L.3.
+- The Belebele benchmark: A parallel reading comprehension dataset in 122 language variants.
+- At the committed tier-2 output, the cascade’s accuracy is then lower than Always-Strong’s accuracy on the same benchmark (e.g., on Phi/AGI-Eval: all CC variants achieve 45.7% accuracy versus 51.0% for AlwaysStrong).
+- , Wn+1 ) is therefore invariant under any permutation π of {1, .
+- , K, under which the conditional cascade-error bound Pr[ŷ ̸= ytrue | A] ≤ α holds without the factor of K.
+
+=== SAMPLE_SIZE (10 sentences) ===
+- Consider a 4-choice query x on which tier-1 self-consistency draws (N = 16) yield extracted-answer counts {A : 10, B : 4, C : 1, D : 1} and tier-1 score values s1 (x, A) = 6/16, s1 (x, B) = 12/16, s1 (x, C) = 15/16, s1 (x, D) = 15/16.
+- For each query we draw N = 16 samples at temperature τ = 0.7 from each tier via vLLM (Kwon et al., 2023).
+- On benchmarks with many answer choices (MMLU-Pro has 10), the correct answer often receives only 4–6 of the 16 samples while incorrect answers fragment across the remaining nine alternatives.
+- The Phi tier-1 saturation itself is a property of the Phi-3.5-mini-instruct checkpoint at N = 16: on benchmarks where the mini model is uniformly uncertain, the frequency-based score produces broad sets that never meet the singleton acceptance criterion, and the cascade cannot exit at tier 1.
+- All experiments use temperature τ = 0.7 and N = 16 samples.
+- The full evaluation (four families × 18 benchmarks × N = 16 samples per tier per query) runs on four NVIDIA B200 SXM6 GPUs.
+- At N = 16 (our default), the per-query resolution is 1/16 ≈ 0.063, which means the conformal threshold can be placed at one of 17 discrete levels per tier.
+- At finite N (we use N = 16), strict monotonicity is not guaranteed, so the heuristic recipe should be validated by sweeping α on calibration data and inspecting the cost curve before deployment.
+- For the frequency score with N samples per query, empty sets occur only at q̂k < 1/N , which corresponds to α close to 1; at N = 16, the non-empty regime at γ = 0.05 covers α ≲ 0.9 on the benchmarks we evaluate.
+- , 1} at N = 16 (Section L.1, “Resolution of the frequency score”), so calibration scores tie with positive probability and the hypothesis fails.
+
+=== COST (first 12 of 79 sentences) ===
+- We further characterise expected cascade cost as an explicit function of α and the calibration-set acceptance rate.
+- Introduction Deploying large language models at scale forces a sharp trade-off between answer quality and inference cost.
+- Serving a frontier model on every query is often prohibitive: at current token prices, inference dominates the operating expense of any high-traffic product, and each expensive call consumes accelerator time that could serve simpler queries cheaply elsewhere.
+- The calibrated threshold is fully determined by α, which reads directly as the user’s error budget, and the expected cascade cost is a closed-form function of α and the calibration-set acceptance rate.
+- We then derive a closedform expression for expected cascade cost as a function of α (Theorem 4).
+- , mK ordered by increasing capability and per-call cost c1 < · · · < cK .
+- If the cascade accepts at tier k ∗ , the incurred cost is Cost(x) = kk=1 ck , since a cheap-model response is always produced before an expensive one is requested.
+- The goal is to minimise expected inference cost E[Cost(X)] subject to Pr[ytrue ∈ Ck∗ (X)] ≥ 1 − α, (2) where the coverage target is on the prediction set at whichever tier the cascade commits, not at a fixed tier index; this is what makes the guarantee a cascade-level statement.
+- Sections 3.4–3.5 establish the cascade-level coverage guarantee and the cost– accuracy trade-off.
+- The user-specified parameter α then appears in two roles: as a coverage level (Theorem 2) and as a handle on expected cost (Theorem 4).
+- Under black-box API access, where tokenlevel probabilities are typically not exposed, the natural choice is the sampling frequency of a under repeated decoding from mk .
+- , K do 2: Draw N samples from mk on x 3: Compute sk (x, a) for each a ∈ A ▷ Eq.

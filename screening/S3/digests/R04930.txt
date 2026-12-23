@@ -1,0 +1,139 @@
+=== FIRST PAGES (title, authors, abstract) ===
+TextResNet: Decoupling and Routing Optimization Signals in Compound AI
+Systems via Deep Residual Tuning
+
+Suizhi Huang 1 2 Mei Li 1 Han Yu 1 Xiaoxiao Li 3 4
+
+1. Introduction
+
+arXiv:2602.08306v2 [cs.LG] 15 Jun 2026
+
+Abstract
+
+The shift from monolithic LLMs to Compound AI Systems
+(CAS) enables complex, long-horizon tasks via component
+orchestration (Kandogan et al., 2025; Chen et al., 2024a;
+Yao et al., 2023a; Shinn et al., 2023; Huang et al., 2023;
+Yu et al., 2014; Pan et al., 2016). However, the discrete
+nature of these systems poses a fundamental optimization
+challenge (Khattab et al., 2022; Opsahl-Ong et al., 2024;
+Zhang et al., 2024). Unlike neural networks, CAS cannot
+be optimized via standard automatic differentiation, leaving
+it reliant on unscalable manual engineering or black-box
+search (Zhou et al., 2022; Guo et al., 2023; Yang et al.,
+2023).
+
+Textual Gradient-style optimizers (TextGrad)
+(Yuksekgonul et al., 2025) enable gradient-like
+feedback propagation through compound AI systems. However, they do not work well for deep
+chains. The root cause of this limitation stems
+from the Semantic Entanglement problem in these
+extended workflows. In standard textual backpropagation, feedback signals mix local critiques
+with upstream contexts, leading to Attribution Ambiguity. To address this challenge, we propose
+T EXT R ES N ET, a framework that reformulates
+the optimization process to achieve precise signal
+routing via four key innovations. Firstly, in the forward pass, it enforces Additive Semantic Deltas
+to preserve an Identity Highway for gradient flow.
+Secondly, in the backward pass, it introduces Semantic Gradient Decomposition via a Semantic
+Projector to disentangle feedback into causally
+independent subspaces. Thirdly, it implements
+Causal Routing, which routes projected signals
+to their specific components. Finally, it performs
+Density-Aware Optimization Scheduling to leverage the disentangled signals to dynamically allocate resources to key system bottlenecks. Our
+results show that T EXT R ES N ET not only achieves
+superior performance compared to TextGrad, but
+also exhibits remarkable stability for agentic tasks
+in compound AI systems where baselines collapse.
+Code is available at https://github.com/
+JeanDiable/TextResNet.
+
+A promising breakthrough is “differentiation via text” (e.g.,
+TextGrad (Yuksekgonul et al., 2025)), which treats CAS as
+differentiable graphs. While effective for shallow chains,
+this paradigm fails in extended workflows due to Semantic
+Entanglement: feedback signals mix local critiques with
+noisy upstream context (Chen et al., 2023a; Peng et al.,
+2024; Cemri et al., 2025; Huang et al., 2024). Without
+disentangling these signals, the optimizer faces Attribution
+Ambiguity, leading to three distinct problems that hinder
+optimization (Fig. 1):
+1. Signal Blockage: Feedback becomes too generic before it reaches the upstream component that caused the
+error, leaving the root cause unaddressed, often shown
+as general conclusion of feedback.
+2. Downstream Over-correction: A downstream component is asked to hallucinate fixes for an error caused
+by upstream components, even when its own output is
+faithful to its input.
+3. Upstream Pollution: Feedback from a downstream
+error is incorrectly concluded and sent to upstream,
+causing a previously correct component to change.
+
+1
+
+Nanyang Technological University, Singapore 2 Jinan-NTU
+Green Technology Research Institute, China 3 The University
+of British Columbia, Canada 4 V
+
+=== SECTION HEADINGS ===
+1. Introduction | Abstract | results show that T EXT R ES N ET not only achieves | 2. Related Work | approach relies on Reinforcement Learning (RL) with dense | limitations of standard textual backpropagation, identifying | 4. Methodology: The T EXT R ES N ET | Framework | Method | approach accelerates convergence by prioritizing nodes with | 5. Experiments | Datasets and Benchmarks. We evaluate T EXT R ES N ET | 6. Ablation Studies and In-depth Analysis | methods. | 7. Conclusion | framework with agent team optimization. arXiv preprint | Conclusion. The noise variance is bounded by the constant 1−p | result in lower score further prove the importance.
+
+=== BENCHMARK (4 sentences) ===
+- Pubmedqa: A dataset for biomedical research question answering.
+- We use a PubMedQA-style dataset stored as JSONL (train and test) (Jin et al., 2019).
+- Baselines We follow the baseline suite and reproduction protocol used in OPTIMAS for the same set of compound-system benchmarks (PubMedQA, STaRK-Prime, HotpotQA, BigCodeBench).
+- PubMedQA and BigCodeBench show moderate gains because their component interactions are shorter or more localized.
+
+=== ARCHITECTURE (first 12 of 25 sentences) ===
+- Introduction arXiv:2602.08306v2 [cs.LG] 15 Jun 2026 Abstract The shift from monolithic LLMs to Compound AI Systems (CAS) enables complex, long-horizon tasks via component orchestration (Kandogan et al., 2025; Chen et al., 2024a; Yao et al., 2023a; Shinn et al., 2023; Huang et al., 2023; Yu et al., 2014; Pan et al., 2016).
+- The Retriever is forced to "unlearn" the correct knowledge, polluting its critical feedback.
+- We identify three critical failure modes arising from Attribution Ambiguity in standard textual backpropagation.
+- (a) Signal Blockage: Critical feedback fails to propagate to the upstream node.
+- HBC (Le et al., 2018) is a hierarchical imitation learning method adapted for component-level supervision.
+- We evaluate T EXT R ES N ET on four diverse multi-step reasoning and tool-orchestration benchmarks, which are proven diverse and used (Wu et al., 2025).
+- Similarly, on BigCodeBench, where precise code corrections are critical along the chain, T EXT R ES N ET achieves a 37.86% pass rate, improving upon DSPy (33.81%) and TextGrad (35.71%).
+- Robustness Check: Causal Attribution under Batch Shuffling A critical property of T EXT R ES N ET is the ability to correctly distinguish between local errors and upstream input noise.
+- Conclusion References We presented T EXT R ES N ET, a unified framework that resolves the critical optimization bottlenecks in Compound AI Systems.
+- Improving retrieval-augmented generation through multi-agent reinforcement learning.
+- Hierarchical imitation and reinforcement learning.
+- Dcir: Dynamic consistency intrinsic reward for multi-agent reinforcement learning, 2023.
+
+=== BASELINE (first 12 of 26 sentences) ===
+- Our results show that T EXT R ES N ET not only achieves superior performance compared to TextGrad, but also exhibits remarkable stability for agentic tasks in compound AI systems where baselines collapse.
+- We progressively add components to the TextGrad baseline to evaluate the performance gain.
+- Chain-of-Thought (CoT) (Wei et al., 2022) serves as the unoptimized lower bound.
+- TextGrad (Yuksekgonul et al., 2025) is the primary baseline for textual backpropagation.
+- T EXT R ES N ET achieves consistent improvements over all baselines, with particularly strong gains on complex reasoning benchmarks.
+- Notably, the TextGrad+Sum baseline often underperforms the vanilla TextGrad.
+- Ablation Study To rigorously quantify the contribution of each module, we conduct a progressive ablation study starting from the TextGrad baseline.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- Detailed Experimental Setup This section provides complete experimental and implementation details for T EXT R ES N ET, including datasets, system pipelines, baselines, optimization hyperparameters, and full prompt templates for all LLM-driven components.
+- Baselines We follow the baseline suite and reproduction protocol used in OPTIMAS for the same set of compound-system benchmarks (PubMedQA, STaRK-Prime, HotpotQA, BigCodeBench).
+- All baselines share the same system graphs (same component boundaries and I/O interfaces) and differ only in how they select/update the optimizable component configurations (primarily prompts).
+- This baseline uses default component settings with no learning and no prompt updates.
+
+=== ABLATION (first 12 of 16 sentences) ===
+- To ensure a rigorous comparison, we also include TextGrad+Sum (Chen et al., 2025a), an enhanced variant using summarization to compress feedback, addressing context overflow issues.
+- The unrouted variant (Orange) removes Causal Routing but retains Density-Aware Scheduling; it stabilizes slowly due to noise accumulation.
+- While the random variant (Green) keeps Causal Routing but removes DensityAware Scheduling, it suffers from high variance.
+- Ablation Study To rigorously quantify the contribution of each module, we conduct a progressive ablation study starting from the TextGrad baseline.
+- Ablation Studies and In-depth Analysis In this section, we break down T EXT R ES N ET to investigate the internal mechanisms driving its performance.
+- Figure 3 visualizes the training trajectories of our T EXT R ES N ET and its two ablation variants.
+- The Random Schedule variant (Green) eliminates the 7 TextResNet: Decoupling and Routing Optimization Signals in Compound AI Systems via Deep Residual Tuning Pure Local(STOP_GRADIENT) 100 Local + Upstream Ours Pure Upstream TextGrad Percentage (%) 80 60 40 question_rewriter 20 0 ctor a extr info_ ans hint_generator answer_generator Figure 6.
+- The Unrouted variant (Orange) eliminates the Causal Routing from the full T EXT R ES N ET, it stabilizes the process but converges slowly.
+- By enforcing architectural constraints rather than learning auxiliary models, we achieve precise signal routing without the overhead of training reward functions.
+- We therefore omit fixed forward prompt templates in the supplement, since the variable content evolves during training and the invariant part is the interface (input/output fields) rather than handcrafted wording.
+- We compared our method against TextGrad and its summarization variant.
+- T EXT R ES N ET (Blue) maintains performance stability as depth increases, whereas standard TextGrad (Orange) and its summarization variant (Pink) suffer from severe degradation due to semantic entanglement and signal vanishing.
+
+=== COST (first 12 of 40 sentences) ===
+- This allows the scheduler to dynamically allocate the optimization budget to the system’s true bottlenecks via Boltzmann sampling.
+- However, this approach relies on Reinforcement Learning (RL) with dense component-level supervision, incurring high costs for data annotation and auxiliary reward modeling (Hu et al., 2024; Chen et al., 2025c).
+- (3) Optimization: A Density-Aware Scheduler tracks the accumulation of local errors (Gradient Density ρ) to dynamically allocate the optimization budget to true system bottlenecks via Boltzmann sampling.
+- We then allocate the optimization budget using a Boltzmann distribution to choose the component to optimize at each step: (t) exp(ρk /τ ) , P (k is selected) = P (t) exp(ρ /τ ) j j (7) where temperature parameter τ regulates the entropy of the scheduling policy, controlling the trade-off between focusing strictly on the worst-performing bottlenecks and maintaining gradients for other components.
+- This policy dynamically focuses compute on the system’s true bottlenecks, implementing a robust form of coordinate descent (Wright, 2015).
+- Finally, the Density-Aware Scheduling further boosts performance (+8.52 F1), suggesting that allocating computational budget to nodes with high “Gradient Density” (true bottlenecks) is far more efficient than uniform or random scheduling, resulting in better performance with the same training steps.
+- reduces the computational cost and energy usage associated with developing and fine-tuning complex AI systems.
+- Frugalgpt: How to use large language models while reducing cost and improving performance.
+- Additionally, our experiments (Appendix F) show that T EX T R ES N ET is efficient, requiring significantly fewer tokens to reach convergence compared to existing methods.
+- In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp.
+- For each query, we retrieve candidate entities using dense similarity (precomputed embeddings).
+- To control cost, we evaluate on fixed-size subsets (Prime): train 250, validation 25, test 100.

@@ -1,0 +1,174 @@
+{
+  "study_key": "2606.15419",
+  "title": "Let LLMs Judge Each Other: Multi-Agent Peer-Reviewed Reasoning for Medical Question Answering",
+  "coder": "RA",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Heterogeneous LLM agents answer independently with CoT, then every agent scores every candidate's reasoning (0-5 rubric) and the top-rated answer is adopted. Medical exam MCQ: MedQA-USMLE and HeadQA; also PubMedQA (yes/no/maybe with abstract)."
+  },
+  "mas_arms": [
+    {
+      "name": "Multi-agent peer-reviewed reasoning (proposed)",
+      "is_proposed": true,
+      "n_agents": "2-5 (all 26 combinations of 5 models: 10 pairs, 10 triplets, 5 quadruplets, 1 quintuplet)",
+      "n_rounds": "2 fixed phases: 1 independent CoT generation round + 1 peer-review scoring round; no revision",
+      "calls_per_question_reported": "30 for N=5 (stated as N + N^2 = 5 + 25 'computational units' / generation calls; Discussion)",
+      "calls_per_question_derivable": "yes: N CoT generations + N x N review calls (each agent scores every response incl. its own) = N + N^2 (N=2 -> 6, 3 -> 12, 4 -> 20, 5 -> 30); self-excluded judge variant = N + N(N-1)",
+      "tokens_or_usd_reported": "no (average per-phase runtime only, Fig. 4)",
+      "interaction": [
+        "critique/review",
+        "judge"
+      ],
+      "topology": "full",
+      "context_shared": "full",
+      "roles": "none (every agent acts as solver then reviewer; no persona or specialty prompts)",
+      "heterogeneous_models": true,
+      "aggregation": "rank",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {
+        "used": false,
+        "source": ""
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "0-5 rubric jointly scoring answer correctness and reasoning quality; reviewer sees question, full reasoning trace and final answer, returns score + short justification; no ground-truth access",
+        "cross-model score matrix aggregated by mean or median (which one is used for the reported results is not specified); highest-scored chain's answer adopted",
+        "deterministic tie-breaking by initial generation order (Python stable sort); same rule applied to the majority-vote baseline",
+        "self-review included in main setting (reviewer not told which response is its own); self-excluded reviewer pool tested as a variant",
+        "task-specific CoT prompts (option-by-option analysis for MCQ; abstract evidence extraction for PubMedQA)"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "CoT-based majority voting over the same model combinations (ties -> first answer)",
+      "type": "majority_vote_no_interaction",
+      "k_or_samples": "2-5 models, one CoT sample each"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "Llama-3.1-8B (base vs Instruct variant not specified)",
+      "checkpoint_stated": "unclear",
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen2.5-7B (base vs Instruct variant not specified)",
+      "checkpoint_stated": "unclear",
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Phi-4",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "NR (only the overall 7B-20B range is stated)",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DeepSeek-LLM-7B (base vs chat variant not specified)",
+      "checkpoint_stated": "unclear",
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "GPT-oss-20B",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "20B",
+      "moe": true,
+      "medical_finetuned": false,
+      "reasoning_model": true,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA (USMLE)",
+      "version_or_language": "USMLE (US); number of options NR",
+      "split": "test",
+      "subset": "",
+      "n_items": "1273",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "HeadQA",
+      "version_or_language": "Spanish healthcare professional exams (medicine, nursing, psychology, pharmacy, ...); language of items used NR",
+      "split": "test (as labelled in Table 1)",
+      "subset": "",
+      "n_items": "244",
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "yes/no/maybe research questions with abstract context provided",
+      "split": "test (as labelled in Table 1)",
+      "subset": "",
+      "n_items": "500",
+      "sampling": "NR",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "CoT",
+      "same backbone"
+    ],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "number of agents: 2, 3, 4, 5 models (results pooled over all combinations of each size; Fig. 2)",
+      "other: agent-pool composition (all 26 model combinations; Tables 2 and 4 show top-ranked combinations)",
+      "mechanism component: judge prompt (3 prompt variants; MedQA-USMLE, 15 combinations; Table 3)",
+      "mechanism component: answer-generating model excluded from its own reviewer pool vs included (Table 4)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR (single pass implied: configurations evaluated on the entire test set 'rather than through repeated sampling'; fixed seeds, temperature 0.1)",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Structure only. Phase 1: each agent generates CoT + answer independently; Phase 2: each agent scores every candidate on a 0-5 rubric; the score matrix is aggregated and the top-scored answer adopted (Methods). Experiments decoupled into three stages (all generations, then all reviews, then aggregation), which implies single-model CoT, majority vote and peer review share the same Phase-1 generations. Model identities replaced by indices in tables; reviewers not told authorship. Table 2 lists model combinations 'selected and sorted' by average accuracy, i.e. combinations are presented after ranking on the evaluation sets. Uncertainty: 95% bootstrap CIs (1000 resamples) per dataset; Fig. 2 error bars = SD across combinations of the same size; Table 3 SD is across the 3 judge prompts, not across runs; a correlation with p-value between mean peer score and single-model accuracy is reported. Local inference (A100 40GB, HF Transformers), temperature 0.1, max 1,024 generated tokens, fixed seeds (values NR). Cost given analytically (N + N^2 vs N for majority vote) plus measured per-phase runtime (Fig. 4); no token/USD counts. CoT and three judge prompts are in Supplementary Material 1 (not in the extracted text); code on GitHub. Table 4 'biased peer-review' = reviewer pool excludes the answer-generating model. HeadQA n=244 labelled as the test set, selection procedure not described; option counts per dataset NR; few-shot vs zero-shot for CoT prompts NR. Limitations mention possible training-data contamination (not addressed). open_weights/moe/reasoning_model from general model knowledge (GPT-oss-20B reasoning effort setting NR)."
+}

@@ -1,0 +1,113 @@
+=== FIRST PAGES (title, authors, abstract) ===
+BIT.UA at BioASQ 14B: Modular Retrieval with
+pg_textsearch and Qdrant, and Agent-Based Answer
+Generation
+BIT.UA at CLEF 2026
+André Ribeiro2,* , Rúben Garrido1,* , Alexander Christiansen3 , Richard A. A. Jonker1,3 and
+Sérgio Matos1
+1
+
+IEETA/DETI, LASI, University of Aveiro, Aveiro, Portugal
+IT, University of Aveiro, Aveiro, Portugal
+3
+Aalborg University Business School, Aalborg, Denmark
+2
+
+Abstract
+
+This paper describes the participation of the BIT.UA team from the University of Aveiro in the 14th edition of
+the BioASQ Task B challenge on biomedical question answering. Building on our previous submissions, we
+introduced a substantially refactored and modular codebase, and made significant changes to both the retrieval
+and generation components of the pipeline. For Phase A document retrieval, we replaced the PyTerrier PISA index
+with PostgreSQL-based pg_textsearch for BM25 retrieval and adopted Qdrant for dense embedding indexing,
+enabling more efficient storage and GPU-accelerated similarity search. We explored HyDE-based query expansion
+alongside a Context-1 retrieval strategy. A new reranker training pipeline was developed, incorporating dense
+retrieval for negative sampling. For Phases A+ and B answer generation, we introduced an LLM-as-a-judge
+framework and a novel agent quorum mechanism, where multiple agents with diverse prompts debate and
+iteratively converge on a consensus answer using adaptive document retention. We also participated in the
+snippets generation subtask for the first time. Our systems achieved competitive results across all batches, with
+Phase A systems achieving MAP ranks of 5 (Batch 1,3). We discuss the impact of these architectural changes,
+lessons learned, and outline directions for future work including SPLADE and ColBERT integration. All code is
+openly available: https://github.com/bioinformatics-ua/BioASQ14b.
+
+Keywords
+
+Information Retrieval, Document Retrieval, Dense Retrieval, Large Language Model, Answer Generation, MultiAgent Systems, Biomedical Question Answering
+
+1. Introduction
+Biomedical question answering remains a critical and challenging task in natural language processing,
+driven by the accelerating growth of biomedical literature. Systems capable of retrieving relevant
+documents and generating accurate, evidence-based answers to complex biomedical questions are
+essential for researchers and clinicians navigating an ever-expanding knowledge base. The BioASQ
+Task B challenge [1, 2] has consistently provided a rigorous benchmark for evaluating and advancing
+these technologies, requiring participants to retrieve relevant PubMed documents (Phase A) and generate
+answers from them (Phases A+ and B).
+Our team, BIT.UA from the University of Aveiro, has participated in several consecutive editions
+of the BioASQ challenge [3, 4]. Each year, we have iteratively refined our pipeline based on lessons
+learned from both automatic metrics and, more critically, human evaluation results. The 13th edition [4]
+revealed a persistent misalignment between automatic evaluation metrics and human-judged answer
+quality, motivating a fundamental rethinking of our approach. In that edition, we also observed that
+CLEF 2026 Working Notes, 21 – 24 September 2026, Jena, Germany
+Corresponding author.
+$ andrepedroribeiro@ua.pt (A. Ribeiro); rubengarrido@ua.pt (R. Garrido); ach22@student.aau.dk (A. Christiansen);
+richard.jonker@ua.pt (R. A. A. Jonker); aleixomatos@ua.pt (S. Matos)
+ 0009-0008-0194-7171 (A. Ribeiro); 0009-0002-1508
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 3. Methodology | 4. Results | Method | 5. Discussion | approach is a promising direction. | 6. Conclusion
+
+=== ARCHITECTURE (first 12 of 34 sentences) ===
+- For Phases A+ and B answer generation, we introduced an LLM-as-a-judge framework and a novel agent quorum mechanism, where multiple agents with diverse prompts debate and iteratively converge on a consensus answer using adaptive document retention.
+- Keywords Information Retrieval, Document Retrieval, Dense Retrieval, Large Language Model, Answer Generation, MultiAgent Systems, Biomedical Question Answering 1.
+- Introduction Biomedical question answering remains a critical and challenging task in natural language processing, driven by the accelerating growth of biomedical literature.
+- Each year, we have iteratively refined our pipeline based on lessons learned from both automatic metrics and, more critically, human evaluation results.
+- For Phases A+ and B, we introduced an LLM-as-a-judge framework and a novel multiagent quorum mechanism, where agents with diverse prompts debate and converge on a consensus answer using adaptive document retention based on snippet-level evidence.
+- Critical insights from the 13th edition included the persistent misalignment between automatic evaluation metrics and human judgments.
+- The generated embeddings are indexed and stored in Qdrant, a vector database that supports GPUaccelerated approximate nearest neighbor search via HNSW (Hierarchical Navigable Small World) indexing.
+- Rather than relying on a single generation call, this edition explores two complementary strategies for combining and refining candidate outputs from multiple models: an LLM-as-a-judge framework that evaluates and selects among independently generated answers, and an agent quorum mechanism that has multiple models debate and converge on a shared answer.
+- Majority Voting For Batch 1, we employed previous editions’ majority voting as the primary method for aggregating outputs from multiple generation models.
+- Each model produces an answer independently given the same question and context, and the final answer is selected by a fixed, rule-based aggregation strategy that varies by question type.
+- Rather than applying a fixed aggregation rule, a separate LLM instance evaluates the outputs of different generation models and either selects the best candidate answer or synthesizes a superior answer by combining elements from multiple outputs.
+- First, an LLM can critically evaluate the evidence grounding of each answer, penalizing hallucinations that a voting scheme would not detect.
+
+=== BASELINE (first 12 of 28 sentences) ===
+- Both approaches aim to improve robustness over simple majority voting by incorporating richer signals about correctness, evidentiary support, and completeness.
+- Majority Voting For Batch 1, we employed previous editions’ majority voting as the primary method for aggregating outputs from multiple generation models.
+- For yes/no questions, a simple majority vote is taken: whichever answer (“yes” or “no”) appears most frequently across model outputs wins, with ties defaulting to “yes.” For factoid questions, which ask for a specific named entity, models produce ranked lists of up to five candidates.
+- LLM as a Judge For this edition, we replaced majority voting with an LLM-as-a-judge framework.
+- The motivation for adopting an LLM judge over majority voting is twofold.
+- Table 2 Internal retrieval testing results comparing BM25 baseline, fusion strategies of BM25 and dense retrieval (hybrid RRF and weighted sum), reranked variants, and Context-1.
+- The BM25 baseline achieves the lowest M@100 (11.01), MRR (0.549), and R@100 (0.373), confirming that lexical retrieval alone is insufficient for this task.
+- When applied to the RRF-fused results, the BGE-reranker-v2-m3 yields an MRR of 0.649, slightly below the un-reranked RRF baseline (0.696), while the base variant drops to 0.498.
+- Conversely, hybrid Reciprocal Rank Fusion (RRF) underperformed relative to the BM25 baseline.
+- In Batch 3, we investigated query expansion techniques via bioinfo-1 and bioinfo-2; however, these configurations once again fell short of the established BM25 baseline.
+- The results indicate that HyDE significantly boosts retrieval effectiveness, marginally outperforming the BM25 baseline in this instance.
+- This suggests that either the newly introduced hybrid configurations are less effective, our evaluation baseline is inherently biased toward BM25, or performance metrics will normalize once final ground-truth evaluations are released.
+
+=== ABLATION (first 12 of 20 sentences) ===
+- Table 2 Internal retrieval testing results comparing BM25 baseline, fusion strategies of BM25 and dense retrieval (hybrid RRF and weighted sum), reranked variants, and Context-1.
+- When applied to the RRF-fused results, the BGE-reranker-v2-m3 yields an MRR of 0.649, slightly below the un-reranked RRF baseline (0.696), while the base variant drops to 0.498.
+- The base reranker variant consistently underperforms its v2-m3 counterpart, confirming the expected performance hierarchy between these models observed in our validation.
+- Additionally, we noted that the 2025 rerankers outperformed the 2026 variants.
+- We incorporated dense retrieval results into the negative sampling process for reranker training, which we hypothesize helps the reranker generalize across both BM25 and dense retrieval paradigms; however, this specific claim awaits formal ablation testing.
+- Multi-negative pairwise training uses multiple negative documents per positive pair, while InfoNCE is a contrastive loss variant applied to the LLaMA Nemotron model.
+- Full template text is available in the project repository; we describe each variant’s design rationale below.
+- Exact Answer Prompts Exact answer prompts (prompts_exact.json) target yes/no, factoid, and list question types with multiple variants per type, each employing a distinct reasoning strategy.
+- Seven variants explore increasingly structured synthesis strategies, summarized in Table 13.
+- Each variant produces both an ideal_answer (paragraph summary) and an exact_answer (typed JSON).
+- Table 12 Exact answer prompt variants by question type.
+- Each variant embodies a different reasoning strategy: evidence weighing, null-hypothesis framing, coverage, precision, or reformulation.
+
+=== COST (first 12 of 17 sentences) ===
+- TEI provides tokenization and model inference in a single binary supporting both CPU and GPU execution.
+- The agent interacts with the underlying search infrastructure through structured tool calls—searching the corpus, reading full documents, and pruning irrelevant chunks—within a fixed token budget that forces explicit relevance judgments.
+- The RRF score for a document 𝑑 is computed as: 𝑅𝑅𝐹 (𝑑) = ∑︁ 𝑟∈𝑅 1 𝑘 + 𝑟𝑎𝑛𝑘𝑟 (𝑑) (2) where 𝑅 is the set of reranker runs and 𝑘 is a constant (typically 60) that mitigates the impact of high-ranked documents dominating the final score.
+- The agents ensemble (bioinfo-4 in Batch 3) did not outperform the best individual agent (Agents v3), suggesting that ensemble proliferation adds cost without proportional benefit when a well-tuned single agent is available.
+- The small model agents (v0) required only 4 calls with models runnable on consumer GPUs, representing a ∼10× cost reduction.
+- In many practical scenarios, lightweight agents offer a favorable cost-performance trade-off, particularly for high-throughput or resource-constrained deployment.
+- However, the judge-based approach can be more effective for recall-oriented tasks where generating a diverse set of candidates is beneficial, albeit at the cost of lower precision and higher computational overhead.
+- Small model agents (v0 [S]) achieved competitive ROUGE-2 F1 ranks of 21st (Batch 3) and 30th (Batch 4), again demonstrating that lightweight configurations can produce coherent ideal answers at a fraction of the computational cost.
+- A practical consideration is the computational cost of the agent quorum.
+- Running multiple debate rounds with several large LLMs is expensive in terms of both inference cost and wall-clock time.
+- In many scenarios, this cost is difficult to justify relative to simpler ensembling or single-model approaches.
+- However, the finding that lightweight local models (Gemma 4 E2B/E4B, Nemotron-3-Nano-4B) perform competitively fundamentally changes this calculus: these models can run on consumer-grade GPUs with negligible inference cost, making iterative agent loops and multiturn debate economically viable.

@@ -1,0 +1,87 @@
+{
+  "study_key": "2311.10537",
+  "title": "MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning",
+  "coder": "RA",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposes MedAgents (role-playing multi-disciplinary LLM agents, training-free, zero-shot). Text-only MCQ benchmarks: MedQA (USMLE), MedMCQA (AIIMS/NEET PG), six MMLU medical subtasks; PubMedQA (yes/no/maybe with context) also evaluated. MAS and same-backbone baselines run by the authors with GPT-3.5/GPT-4; Flan-PaLM rows appear to be cited."
+  },
+  "mas_arms": [
+    {
+      "name": "MedAgents (proposed)",
+      "is_proposed": true,
+      "n_agents": "7 domain experts (m=5 question-domain + n=2 option-domain; PubMedQA m=4, n=2) + 1 report summarizer + 1 decision maker (all same LLM); plus 2 expert-recruitment calls",
+      "n_rounds": "until consensus (max t=5 attempts)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: 2 recruitment calls (question domains, option domains) + m question analyses + n option analyses + 1 report summarization + per consultation round (|D| yes/no votes + 1 modification call per 'no' voter + 1 report revision if any 'no'), up to t=5 rounds + 1 decision call. Minimum (unanimous in round 1) = 2+m+n+1+|D|+1 (=16 with m=5, n=2, |D|=5); maximum = 2+m+n+1+5*(2|D|+1)+1 (=66 with |D|=5). |D| (voting experts) not explicit; case studies (Tables 9-11) show the 5 question-domain experts voting.",
+      "tokens_or_usd_reported": "yes",
+      "interaction": [
+        "sequential pipeline",
+        "hierarchical aggregation",
+        "discussion",
+        "critique/review",
+        "other: yes/no approval vote on a shared synthesized report; dissenting experts propose modifications; report revised iteratively"
+      ],
+      "topology": "star",
+      "context_shared": "summary",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "consensus",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "per-question LLM-based recruitment of specialist domains (question classified into 5 fields, options into 2 fields; counts fixed)",
+        "option-domain analyses conditioned on the question-domain analyses",
+        "report summarizer ('medical report assistant') synthesizes all analyses into a Key Knowledge / Total Analysis report",
+        "separate decision-maker call selects the option from the final unanimous report",
+        "no dedicated verifier agent: verification/critique is done by the domain experts voting on the report"
+      ]
+    }
+  ],
+  "control_arms": [
+    {"name": "Zero-shot CoT + SC (GPT-3.5 and GPT-4)", "type": "self_consistency", "k_or_samples": "5"},
+    {"name": "Few-shot (5-shot) CoT + SC (GPT-3.5 and GPT-4)", "type": "self_consistency", "k_or_samples": "5"},
+    {"name": "Flan-PaLM Few-shot CoT + SC (different backbone; appears cited from Singhal et al. 2023a)", "type": "self_consistency", "k_or_samples": "NR"}
+  ],
+  "backbones": [
+    {"model": "GPT-3.5-Turbo (Azure OpenAI Service)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "GPT-4 (Azure OpenAI Service)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false}
+  ],
+  "benchmarks": [
+    {"name": "MedQA", "version_or_language": "USMLE, English, 4-option (k=4 stated in 3.1)", "split": "test (1,273 items per Table 1)", "subset": "random sample of 300", "n_items": "300", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MedMCQA", "version_or_language": "AIIMS/NEET PG entrance exams, English, 4-option", "split": "test (Table 1 lists 6.1K)", "subset": "random sample of 300", "n_items": "300", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "PubMedQA", "version_or_language": "question + PubMed abstract context, yes/no/maybe (k=3), English", "split": "test (500 per Table 1)", "subset": "random sample of 300", "n_items": "300", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MMLU (6 medical subtasks)", "version_or_language": "English, 4-option", "split": "test (1,089 items across the 6 subtasks per Table 1)", "subset": "anatomy, clinical knowledge, college medicine, medical genetics, professional medicine, college biology (results reported per subtask)", "n_items": "NR (300-per-dataset sampling rule stated; per-subtask counts not given)", "sampling": "unspecified subsample", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "few-shot", "CoT", "self-consistency", "same backbone", "different backbone"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "mixed"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: analysis proposition, report summarization, collaborative consultation (cumulative addition, with direct and CoT prompting as reference rows; Table 3, MedQA)",
+      "number of agents: question-domain agents 1-8 and option-domain agents 1-5, other variables fixed (Fig. 3, Table 5)",
+      "other: domain relevance of experts - remove most relevant / least relevant / random domain (Table 6; 20 samples; GPT-3.5)",
+      "other: domain diversity vs agent count - 6 different domains vs 6/5/4 identical-domain agents (Table 7; 300 samples; GPT-3.5)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {"stratified_results": false, "per_item_results_available": false, "difficulty_source": "NR"},
+  "uncertainty": {"repeated_runs": "5 (Appendix E supplementary check of MedAgents only: GPT-3.5 and GPT-4, MedQA and MedMCQA, 300 samples; main results single run)", "sd_ci_or_test_reported": false},
+  "availability": {"code": true, "prompts": true, "predictions": false},
+  "notes": "Settings (3.1): temperature 1.0 and top_p 1.0 for all generations; SC uses 5 samples at temperature 0.7; few-shot baselines are 5-shot (Section 1); MedAgents run zero-shot. Cost reported as USD per 100 questions plus approximate inference time per example (3.1); no call or token counts. Algorithm 1 (2.4): each round every expert votes yes/no on the current report, 'no' voters give modification opinions, report revised; stops at unanimity or t=5 attempts. Same-backbone baselines (GPT-3.5/GPT-4: zero-shot, zero-shot CoT, zero-shot CoT+SC, few-shot, few-shot CoT, few-shot CoT+SC) described as run on the same 300 random samples per dataset (3.1). Different-backbone comparators: Flan-PaLM rows in Table 2 (not publicly accessible; paper follows the Flan-PaLM evaluation setting, footnote 2; treated as cited, not on the same items) and Table 4 open-source medical models (MedAlpaca-7B, BioMedGPT-10B, BioMedLM-2.7B, BioBERT/SciBERT/BERT-large) described as 'preliminary attempts' - run vs cited and item set unclear. Sample size of the Table 3 ablation not stated. Backbone (GPT-3.5 vs GPT-4) varied across all main experiments (not framed as an ablation). Human error analysis on 40 error cases (4.6). GPT model versions/dates not stated."
+}

@@ -1,0 +1,254 @@
+{
+  "study_key": "PMC12057199",
+  "title": "Performance of single-agent and multi-agent language models in Spanish language medical competency exams",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "MEDAGENTS and MDAGENTS (specialized agents with iterative discussions and voting; Background; Methods 'Multiagent configuration') re-run by the authors on GPT-4o = MAS arms (rules §1). EUNACOM (Chilean national licensing exam) Spanish text MCQs, image-based/multimodal items excluded (Methods 'EUNACOM as a Benchmark')."
+  },
+  "arms": [
+    {
+      "name": "MDAGENTS (existing framework; run by the authors on GPT-4o; internals in supplementary Appendix B, not available)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR ('iterative discussions')",
+      "calls_per_question": {"source": "reported", "typical": 21.14, "min": null, "max": null, "formula": "mean API calls per question reported; structure not described in the main text (non-integer mean implies variable calls)", "evidence": "Table 1 'API Calls' column; Methods 'Evaluation metrics' (per query); Results 'Computational considerations' says 'per experiment' (unit wording inconsistent)"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "unclear",
+        "m_role": true, "m_role_type": "medical", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "vote", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": true
+      },
+      "other_mechanisms": ["context_adapted_reasoning_strategy_diagnostic_vs_therapeutic"]
+    },
+    {
+      "name": "MEDAGENTS (existing framework; run by the authors on GPT-4o; internals in supplementary Appendix B, not available)",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR ('iterative discussions')",
+      "calls_per_question": {"source": "reported", "typical": 17, "min": null, "max": null, "formula": "mean API calls per question reported; structure not described in the main text", "evidence": "Table 1 'API Calls' column; Methods 'Evaluation metrics'"},
+      "flags": {
+        "m_debate": true, "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "unclear",
+        "m_role": true, "m_role_type": "medical", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "vote", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": ["medical_specialist_role_assignment"]
+    },
+    {
+      "name": "VOTING: six independent GPT-4o agents, simple majority vote (author-labelled multi-agent; no information exchange)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "6",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 6, "min": null, "max": null, "formula": "6 agents x 1 call", "evidence": "Methods 'Multiagent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Weighted Voting: confidence-weighted vote over independent GPT-4o agents (no information exchange)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "6 (6.00 API calls, Table 1; agent count stated only for simple voting)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 6, "min": null, "max": null, "formula": "6 calls", "evidence": "Methods 'Multiagent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": true, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "BORDA COUNT: rank-based vote over independent GPT-4o agents, presented as a confidence-based weighting scheme (no information exchange)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "6 (6.00 API calls, Table 1)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 6, "min": null, "max": null, "formula": "6 calls", "evidence": "Methods 'Multiagent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": "n/a",
+        "m_agg": "rank", "m_confidence": true, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Zero-shot (single GPT-4o)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Single-agent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Few-shot (single GPT-4o; number of exemplars NR)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Single-agent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "CoT (single GPT-4o)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Single-agent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "CoT + few-shot (single GPT-4o)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Single-agent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "SELF-REFLECTION: single GPT-4o CoT followed by self-review and refinement",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "n/a (mean 2.65 API calls per question, Table 1)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "reported", "typical": 2.65, "min": null, "max": null, "formula": "mean API calls per question reported", "evidence": "Methods 'Single-agent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": true,
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "MEDPROMPT (single GPT-4o; one API call in this study)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Methods 'Single-agent configuration'; Table 1 'API Calls'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "GPT-4o (OpenAI API via langchain; base version, no fine-tuning; snapshot NR)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "EUNACOM", "variant": "Chilean national medical licensing exam, ES; 1,062 publicly available previously administered MCQs; image/multimodal items excluded; option order re-randomized per run; option count NR", "split": "n/a (curated item set)", "sampling": "full", "n_items": 1062, "text_mcq": true, "evidence": "Methods 'EUNACOM as a Benchmark'; Methods 'Evaluation metrics' (n = 1,062)"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["mechanism:aggregation_rule (majority vs Borda count vs confidence-weighted vote over the same six-agent GPT-4o pool; these voting arms are controls under rules §1)", "other:sampling_temperature (0.3 / 0.6 / 1.3, applied to every strategy)"],
+    "ofat": "yes"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": "unclear"},
+  "uncertainty": {"repeated_runs": 2, "sd_ci_or_test": true},
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "Single-agent GPT-4o strategies (zero-shot, CoT, etc.) run on the same 1,062 EUNACOM items with the same model as MEDAGENTS/MDAGENTS (Methods 'Language model and implementation'; 'Evaluation metrics'; Table 1 structure)",
+      "P2": "Mean API calls per question reported for MDAGENTS and MEDAGENTS and for all controls (Table 1 'API Calls'; Methods 'Evaluation metrics')",
+      "P3": "Aggregation rule varied across the six-agent voting variants (Methods 'Multiagent configuration'; Table 1 rows) - see notes on P3 reading",
+      "P4": "Only specialty (topic) breakdown averaged over all strategies (Table 2; App. D); per-item availability unclear (App. C 'subsets of the data')",
+      "P5": "Each configuration run twice per temperature; mean +/- SD; Kruskal-Wallis and Mann-Whitney U with Benjamini-Hochberg (Methods 'Experimental design', 'Evaluation metrics and statistical analyses')"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "prop_agent_bin", "RA": "NR", "RB": "A3", "final": "NR", "basis": "RA", "evidence": "No proposed arm; reconcile.py took each coder's first arm (RA: MDAGENTS; RB: simple voting). Simple voting is a control under rules §1; the reference MAS arm MDAGENTS has no stated agent count (Methods 'Multiagent configuration'; details deferred to App. B)"},
+    {"indicator": "prop_topology", "RA": "nr", "RB": "other", "final": "NR", "basis": "RA", "evidence": "Reference MAS arm MDAGENTS: topology not described in the main text (Methods; App. B unavailable); RB's value belongs to the voting control"},
+    {"indicator": "prop_context", "RA": "nr", "RB": "answer_only", "final": "NR", "basis": "RA", "evidence": "MDAGENTS/MEDAGENTS context sharing not described (Methods; App. B unavailable); 'answer_only' describes the voting control"},
+    {"indicator": "prop_roles", "RA": "medical", "RB": "none", "final": "medical", "basis": "RA", "evidence": "'specialized agents' (Background), MEDAGENTS 'domain-specific roles (e.g., cardiologist, pediatrician)' (Methods), 'specialized roles' / 'interdisciplinary clinical reasoning' (Discussion, Conclusion); 'none' describes the voting control"},
+    {"indicator": "prop_interaction", "RA": "discussion", "RB": "voting", "final": "discussion (m_debate = true) with vote aggregation", "basis": "RA", "evidence": "Background: 'iterative discussions and voting mechanisms among specialized agents' for MEDAGENTS and MDAGENTS; 'voting' alone describes the non-interacting voting controls"},
+    {"indicator": "ablation_factors", "RA": "mechanism", "RB": "", "final": "mechanism", "basis": "RA", "evidence": "Methods 'Multiagent configuration': simple voting, weighted voting and Borda count share the six-agent pool and differ only in the aggregation rule (component replacement with results reported, Table 1); temperature sweep recorded as other"},
+    {"indicator": "G1_P3_internal_ablation", "RA": "true", "RB": "false", "final": "true", "basis": "RA", "evidence": "Rules §4 P3 literal definition (replacement of a mechanism component with reported results) met by the aggregation-rule variants (Methods; Table 1); see notes for the MAS-only reading"},
+    {"indicator": "prop_verifier_or_critic", "RA": "unclear", "RB": "false", "final": "unclear", "basis": "RA", "evidence": "MDAGENTS/MEDAGENTS verification steps not described in the main text (App. B unavailable); RB's false belongs to the voting control"},
+    {"indicator": "prop_self_refine", "RA": "unclear", "RB": "false", "final": "unclear", "basis": "RA", "evidence": "Not described for MDAGENTS/MEDAGENTS (Methods; App. B unavailable)"},
+    {"indicator": "prop_confidence_or_uncertainty_mechanism", "RA": "unclear", "RB": "false", "final": "unclear", "basis": "RA", "evidence": "Not described for MDAGENTS/MEDAGENTS; confidence weighting belongs to the weighted-voting/Borda controls (Methods)"},
+    {"indicator": "prop_memory", "RA": "unclear", "RB": "false", "final": "unclear", "basis": "RA", "evidence": "Not described for MDAGENTS/MEDAGENTS (Methods; App. B unavailable)"},
+    {"indicator": "prop_adaptive_routing_or_difficulty_based", "RA": "true", "RB": "false", "final": "true", "basis": "RA", "evidence": "MDAGENTS 'further adapted agent reasoning strategies to the diagnostic or therapeutic context' = question-type-dependent configuration (Methods 'Multiagent configuration'; rules §2 ctl_adaptive)"},
+    {"indicator": "prop_early_stopping_or_consensus_threshold", "RA": "unclear", "RB": "false", "final": "unclear", "basis": "RA", "evidence": "Stopping rule of the discussions not described (Methods; App. B unavailable)"}
+  ],
+  "notes": "Correction to both coders: the three voting strategies (simple voting, weighted voting, Borda count) were coded as MAS arms by both, but they are independent GPT-4o responses combined by voting without any information exchange -> controls (majority_vote_no_interaction) under rules §1; MAS arms are MEDAGENTS and MDAGENTS only (both mas_comparator_run). No proposed arm: all prop_* disagreement rows arose because reconcile.py compared RA's first arm (MDAGENTS) with RB's first arm (simple voting); they are resolved against the reference MAS arm MDAGENTS (MEDAGENTS values in its own arm). Flags for MEDAGENTS/MDAGENTS rely on the Background sentence ('iterative discussions and voting mechanisms among specialized agents') and the Methods lines; everything else is deferred to supplementary Appendix B (not in the full text) and coded unclear/NR. m_rag/m_tool = false carried from both coders (no retrieval corpus or tools anywhere in the GPT-4o/langchain setup). MEDAGENTS ctl_adaptive kept 'unclear' (role assignment per question not described). Table 1 structure: rows = 6 single-agent + 5 author-labelled multi-agent strategies; columns = results (mean +/- SD), API calls, time. Weighted voting vs Borda count: the Methods sentence presents Borda count as an example of confidence-based weighting while Table 1 lists them as separate rows; six-agent size for both is inferred from 6.00 API calls. Specialty breakdown (Table 2) is averaged over strategies (topic, not difficulty). Max response 3,048 tokens; Python 3.8, langchain, OpenAI API; GPT-4o snapshot NR (closed model: parameters/MoE NR/unclear per rules §3.3). P3 reading: true under the literal rules §4 definition; under a MAS-only reading it would be false (MEDAGENTS/MDAGENTS were not varied; the varied voting ensembles are controls)."
+}

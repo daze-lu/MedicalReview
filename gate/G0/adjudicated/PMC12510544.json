@@ -1,0 +1,108 @@
+{
+  "study_key": "PMC12510544",
+  "title": "Collaborative intelligence in AI: Evaluating the performance of a council of AIs on the USMLE",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Five GPT-4 Council members answer independently; an LLM-based Facilitator checks agreement, summarizes each member's reasoning, poses a clarifying question and asks all members to re-answer until consensus (Methods 'Sampling the response space...'; Fig 1; Table 1) = facilitated deliberation (rules §1). Public USMLE sample exam (June 2022), items with images/tables removed (Methods 'USMLE questions')."
+  },
+  "arms": [
+    {
+      "name": "Council of AI Agents (proposed): 5 GPT-4 members + LLM Facilitator; deliberation only when round-1 answers diverge; iterate until unanimous consensus",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 6,
+      "n_expert_agents": 5,
+      "n_rounds": "until unanimous consensus (no maximum stated)",
+      "calls_per_question": {
+        "source": "derived",
+        "typical": null,
+        "min": 7,
+        "max": null,
+        "formula": "R rounds: 5 member calls x R + 1 Facilitator agreement check x R + (R - 1) x [Facilitator summarization + clarifying question] + 1 consensus-statement synthesis = 8R - 1 (7R if summarization and clarifying question share one call); R = 1 when round 1 is unanimous; no round cap; per-item rounds shown for deliberated items (Fig 2)",
+        "evidence": "Methods (numbered process steps; Fig 1); Discussion (stages: initial response, agreement comparison, summarization, clarifying question, re-answer); S1 File listed prompt types"
+      },
+      "flags": {
+        "m_debate": true, "m_hier": true, "m_parallel": true, "m_topology": "star", "m_context": "summary",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": true, "m_role_type": "generic", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "consensus", "m_confidence": false, "m_verify": false, "m_selfrefine": false,
+        "m_abstain": false, "m_early_stop": true, "ctl_adaptive": false
+      },
+      "other_mechanisms": ["moderator", "summarizer", "clarifying_question_prompt", "deliberate_only_if_divergent", "unanimity_stop"]
+    },
+    {
+      "name": "Majority vote of the five members' round-1 answers (before deliberation; derived from the same run)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "5",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 5, "min": null, "max": null, "formula": "5 member calls (round 1)", "evidence": "Methods 'Analysis of AI council performance'; Table 2 row structure; Table 3"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": false, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single-instance GPT-4 zero-shot results cited from prior studies (Table 5: Mihalache et al.; Nori et al.) on the same or similar USMLE sample sets",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call (zero-shot)", "evidence": "Discussion 'Comparison of USMLE performance with prior studies'; Table 5"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "GPT-4 (API model 'gpt-4'; authors state the initial version later known as gpt-4-0314)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": false, "medical_ft": false, "param_source": "NR", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "USMLE sample exam (FSMB/NBME, June 2022 release)", "variant": "EN; Step 1 / Step 2CK / Step 3; variable number of options; 51 of 376 public items with images or tables removed", "split": "n/a (entire public sample set)", "sampling": "full", "n_items": 325, "text_mcq": true, "evidence": "Methods 'USMLE questions'; Table 2 header"}
+  ],
+  "ablation": {"present": false, "factors": [], "ofat": "n/a"},
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": true},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test": true},
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": true,
+    "P5": true,
+    "evidence": {
+      "P1": "Round-1 answers of each member are single GPT-4 calls with the same checkpoint and prompt on the same 325 items, reported per item (Fig 2 for deliberated items; unanimous items share one answer; S2 raw outputs) and summarized in Table 2; majority-vote control on the same items (Table 3)",
+      "P2": "Explicit call formula from the enumerated Council / Facilitator steps (Methods process list; Discussion stage list); single-agent = 1 call",
+      "P3": "Council size and all LLM attributes held constant; variation only proposed as future work (Methods 'Selecting the number of council members'; Discussion; Table 6)",
+      "P4": "Per-item member answers and rounds (Fig 2); raw inputs/outputs and transcripts (S2 File); code on GitHub",
+      "P5": "McNemar test with continuity correction and matched-pairs OR with 95% CI (Table 3); t-tests / chi-square (Table 4)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "prop_calls_derivable", "RA": "false", "RB": "true", "final": "true", "basis": "RB", "evidence": "Each LLM step is enumerated: 5 member calls per round, Facilitator agreement check, summarization, clarifying question, consensus statement (Methods process steps; Fig 1; Discussion stage list); calls = 8R - 1 with R per item (Fig 2); RA's 'partly' concerned the unstated split of Facilitator steps, which only shifts the formula to 7R"},
+    {"indicator": "prop_roles", "RA": "none", "RB": "generic", "final": "generic", "basis": "RB", "evidence": "Clear division of labour between the Facilitator (agreement check, summarization, clarifying question, consensus statement) and the five identical members (Methods; Discussion 'meta-reasoner'); members themselves have no specialist roles (identical system prompt)"},
+    {"indicator": "baseline_same_items", "RA": "yes", "RB": "unclear", "final": "yes", "basis": "RA", "evidence": "Round-1 single-member answers and the round-1 majority vote are on the same 325 items as the Council (Methods 'Analysis of AI council performance'; Table 2; Table 3); only the cited Table 5 studies have unmatched items"},
+    {"indicator": "difficulty_stratified", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "Authors state they did not stratify by item length or complexity (Limitations); breakdowns by USMLE Step (exam stage) and by round-1 member disagreement (Fig 2, Fig 6; endogenous to the same run) are not treated as difficulty stratification"},
+    {"indicator": "G1_P1_core3", "RA": "true", "RB": "false", "final": "true", "basis": "RA", "evidence": "Same checkpoint, same 325 items: round-1 member answers within the same run (Table 2; Fig 2; S2 File); RB's false rested on the cited Table 5 studies only"},
+    {"indicator": "G1_P2_R_derivable", "RA": "false", "RB": "true", "final": "true", "basis": "RB", "evidence": "As prop_calls_derivable: explicit formula from enumerated steps (Methods; Discussion)"},
+    {"indicator": "prop_verifier_or_critic", "RA": "false", "RB": "unclear", "final": "false", "basis": "RA", "evidence": "Operational description of the Facilitator contains no correctness check: agreement check, neutral summary, clarifying question (Methods steps; Table 1 example); the Discussion's characterization 'curates, critiques, and synthesizes' is not an operational verification step"},
+    {"indicator": "any_verifier_or_critic", "RA": "false", "RB": "unclear", "final": "false", "basis": "RA", "evidence": "Single MAS arm; see prop_verifier_or_critic"}
+  ],
+  "notes": "Members never receive each other's raw outputs (token limits); they interact only through Facilitator summaries (star topology, context = summary; Limitations). The Facilitator 'algorithm' includes LLM instantiations and is counted as an agent (n_agents_total = 6; rules §5). The example system message names six members (AI_A-AI_F) while the text, Fig 2 and Table 4 describe five; five coded. Members re-answer after seeing the summary of all members' reasoning (debate-type revision, m_debate = true; not individualized feedback, so m_selfrefine = false). Deliberation starts only when round-1 answers diverge (m_early_stop = true, rules §2); consensus = unanimity, no round cap stated. Temperature 1 and top_p 1 for all members; server state reset between questions (no cross-question memory). Discrete semantic entropy is computed per round for analysis only (not a decision input), so m_confidence = false. Results structure: by USMLE Step (Table 2), majority-vote vs consensus contingency (Table 3), item characteristics by consensus correctness (Table 4), cited single-instance studies (Table 5). No repeated runs reported (repeated_runs NR). Council size fixed at 5 for token limits; heterogeneous councils and other sizes only proposed as future work (Table 6). GPT-4 is closed: parameters/MoE NR/unclear (rules §3.3)."
+}

@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at COLM 2026
+
+Revision or Re-Solving?
+Decomposing Second-Pass Gains in Multi-LLM Pipelines
+Jingjie Ning∗
+
+Xueqi Li∗
+
+Chengyu Yu∗
+
+School of Computer Science, Carnegie Mellon University
+{jening, xueqil, cy4}@andrew.cmu.edu
+
+arXiv:2604.01029v2 [cs.SE] 8 Aug 2026
+
+Abstract
+Multi-LLM revision pipelines use one model to review another model’s
+draft and are often described as collaborative error correction. We study
+what produces their second-pass gain. A controlled four-condition design
+separates the gain into re-solving, scaffold, and content effects. We evaluate
+two heterogeneous model pairs on three benchmarks spanning knowledgeintensive MCQ and competitive programming. On MCQ tasks, most gains
+are consistent with stronger-model re-solving, and direct routing to the
+stronger model can outperform revision of a weak draft. On code generation, two-stage prompting remains useful because semantically null drafts
+provide substantial structural scaffolding, while weak draft content can be
+harmful. Role-reversed experiments show that strong drafts benefit weak
+reviewers. The same task-dependent patterns recur in both model pairs.
+The controls also apply when one model or agent passes an intermediate
+artifact to another. They distinguish information transfer from downstream
+recomputation and interface effects, which makes them relevant to routing,
+communication, resource allocation, and graph design in model cascades
+and multi-agent workflows.
+
+1
+
+Introduction
+
+Using one language model to critique
+and refine another model’s output has
+become a common way to improve response quality beyond single-pass generation (Madaan et al., 2023; Shinn et al.,
+2023; Chen et al., 2024). The same handoff
+pattern increasingly appears in model cascades and multi-agent workflows, where
+planners, solvers, critics, and verifiers exchange intermediate artifacts. The usual
+intuition is that downstream models improve the artifact by exploiting information contributed upstream, and end-toend results often appear consistent with
+this view.
+
+Figure 1: Illustration of the decomposition.
+End-to-end improvement alone, however,
+cannot reveal whether the handoff transferred useful information. When the reviewer is also the stronger model, an apparent
+revision gain may arise simply because it can independently re-solve the problem. The
+consequential question is therefore not whether an additional model call helps, but what
+resource supplied by that call produces the gain. If gains mostly come from re-solving, routing
+the query to the stronger model may be enough; if they come from scaffold or content,
+∗ These authors contributed equally to this work.
+
+1
+
+Published as a conference paper at COLM 2026
+
+multi-stage collaboration remains useful. This distinction turns aggregate accuracy into an
+architectural diagnosis and may differ sharply across task types.
+Prior work has largely measured overall revision gains without separating these mechanisms (Madaan et al., 2023; Paul et al., 2024; Olausson et al., 2024). The few studies that
+include re-solving controls are narrower in scope and do not test role-reversed settings
+or separate the structural and semantic contributions of the draft in a unified controlled
+design (Stechly et al., 2023; Huang et al., 2024).
+We introduce a four-condition design that additively decomposes second-pass gains into
+three effects: re-solving, scaffold, and content, as shown in Figure 1. We evaluate this design
+on two model
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related work | Method | Datasets and Evaluation | Results and Analysis | Dataset Pair x1 | Conclusion | evaluation across multi-agent workflows. | Experimental Setup and Prompt Templates | Dataset
+
+=== ARCHITECTURE (first 12 of 28 sentences) ===
+- Decomposing Second-Pass Gains in Multi-LLM Pipelines Jingjie Ning∗ Xueqi Li∗ Chengyu Yu∗ School of Computer Science, Carnegie Mellon University {jening, xueqil, cy4}@andrew.cmu.edu arXiv:2604.01029v2 [cs.SE] 8 Aug 2026 Abstract Multi-LLM revision pipelines use one model to review another model’s draft and are often described as collaborative error correction.
+- They distinguish information transfer from downstream recomputation and interface effects, which makes them relevant to routing, communication, resource allocation, and graph design in model cascades and multi-agent workflows.
+- The same handoff pattern increasingly appears in model cascades and multi-agent workflows, where planners, solvers, critics, and verifiers exchange intermediate artifacts.
+- 1 Published as a conference paper at COLM 2026 multi-stage collaboration remains useful.
+- This distinction turns aggregate accuracy into an architectural diagnosis and may differ sharply across task types.
+- Because the design requires only an upstream artifact and a downstream model, it also provides a reusable unit of analysis for substantially broader forms of sequential collaborative inference.
+- Across both heterogeneous model pairs, these task-dependent regimes recur, motivating a general diagnostic framework for model cascades and multi-agent systems that distinguishes transferred semantics from structural coordination and additional downstream computation.
+- Our work sits at the intersection of (i) iterative refinement and critique pipelines, (ii) analyses questioning when self-correction truly works, and (iii) multi-agent and capability-asymmetric collaboration.
+- SCREWS (Shridhar et al., 2023) organizes revision around modular sampling, conditional-resampling, and selection strategies, while REFINER (Paul et al., 2024) trains a critic to provide structured feedback over intermediate reasoning representations.
+- In programming, Self-Debugging (Chen et al., 2024) uses execution results to enable iterative code repair, and CRITIC (Gou et al., 2024) interleaves generation with tool-based validation.
+- Draft quality, capability asymmetry, and multi-agent decomposition.
+- Multi-agent debate frameworks improve reasoning and factuality (Du et al., 2024; Liang et al., 2024), but recent decompositions reveal simple ensembling accounts for much of the observed gain (Choi et al., 2025).
+
+=== BASELINE (5 sentences) ===
+- weak baseline, the gain is therefore largely consistent with the stronger reviewer solving the question independently rather than extracting reliable semantic value from the weak draft.
+- Residual cases are assigned to Re-solving, where the reviewer behaves the same regardless of the draft and only differs from the generator baseline.
+- Rather than preserving a correct baseline, the second pass re-engages the question and drifts away from it.
+- x1 is the generator-only baseline, where the generator answers the question directly.
+- This design avoids contaminating the null baseline with accidental content signals such as a wrong function name.
+
+=== ABLATION (7 sentences) ===
+- An appendix ablation comparing the Null Scaffold and the True-Null Scaffold shows only negligible differences (Appendix Table 9), suggesting that these scaffold gains are not primarily driven by trivial identifier retention.
+- For the coding task, we additionally define an ablation condition x5 , used only to test possible identifier leakage in the null scaffold.
+- Generator steps (x1 and x1r ) are cached and reused by downstream conditions so that all revision and scaffold variants for a given question operate on the same generator draft.
+- B.5 Scaffold Ablation on Identifier Retention To test whether the gains of the scaffold control are partly driven by task-specific identifier cues, we compare the Null Scaffold against a more neutral True-Null Scaffold.
+- Pair Null Scaffold True-Null Scaffold p Pair 1 87.0 86.4 0.617 Pair 2 86.0 85.1 0.481 Table 9: Scaffold ablation on LiveCodeBench.
+- At the same time, this ablation should be interpreted narrowly.
+- It does not imply that all structural signals are irrelevant, nor that the two scaffold variants are behaviorally identical in every respect.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- GPQA Diamond (Rein et al., 2023) (198 questions) consists of graduate-level multiple-choice science questions in physics, chemistry, and biology.
+- HLE (Humanity’s Last Exam) (Phan et al., 2025) (451 questions) contains expert-level questions across many disciplines and serves as a higher-difficulty MCQ complement to GPQA.
+
+=== COST (11 sentences) ===
+- Decomposing Second-Pass Gains in Multi-LLM Pipelines Jingjie Ning∗ Xueqi Li∗ Chengyu Yu∗ School of Computer Science, Carnegie Mellon University {jening, xueqil, cy4}@andrew.cmu.edu arXiv:2604.01029v2 [cs.SE] 8 Aug 2026 Abstract Multi-LLM revision pipelines use one model to review another model’s draft and are often described as collaborative error correction.
+- Parallel agentic-search rollouts can likewise become redundant when shared initial queries anchor their retrieved evidence; diverse initialization improves exploration at matched compute (Murali et al., 2026).
+- As difficulty rises, weak drafts are more likely to contain deeply flawed implementation structure, increasing the anchoring cost.
+- As later tokens depend heavily on earlier structural choices, the reviewer is more vulnerable to anchoring by a weak draft and more likely to benefit from a scaffold that frames the task as repair rather than fresh generation.
+- Whether applied to individual handoffs or to individual edges in larger agent graphs, the decomposition can guide dynamic routing, agent selection and pruning, communication compression, scaffold design, evidence allocation, trajectory diversification, and compute allocation.
+- The role-reversed experiments complete this picture: re-solving becomes costly when the reviewer is weaker, whereas high-quality drafts transfer useful capability downstream.
+- This diagnostic supports principled topology, communication, routing, compute allocation, training, and evaluation across multi-agent workflows.
+- Critique and re-solving steps (x2 , x3 , x4 , and x5 , together with their supplementary counterparts) always bypass the cache and are issued as fresh API calls.
+- Importantly, the wrapper does not explicitly set decoding controls such as temperature, top-p, max tokens, or random seed.
+- When use_cache=False, the system always makes a fresh API call and does not read from or write to the cache.
+- The cache is guarded by a thread lock, so reads and writes are synchronized even if API calls are issued concurrently.

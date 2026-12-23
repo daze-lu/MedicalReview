@@ -1,0 +1,106 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2604.18302v1 [cs.AI] 20 Apr 2026
+
+Toward Zero-Egress Psychiatric AI: On-Device LLM
+Deployment for Privacy-Preserving Mental Health
+Decision Support
+Eranga Bandaraa , Asanga Gunaratnab , Ross Gorea , Anita H. Claytonc ,
+Christopher K. Rheaa , Sachini Rajapaksed , Isurunima Kularathnad , Sachin
+Shettya , Ravi Mukkamalaa , Xueping Liange , Preston Samuelf , Atmaram
+Yarlagaddag
+a
+
+Old Dominion University, Norfolk, VA, USA
+b
+AI Motion Labs, Melbourne, Australia
+c
+Department of Psychiatry and Neurobehavioral Sciences,
+University of Virginia School of Medicine, Charlottesville, VA, USA
+d
+IcicleLabs.AI
+e
+Florida International University, FL, USA
+f
+Blanchfield Army Community Hospital, Fort Campbell, KY, USA
+g
+McDonald Army Health Center, Newport News, VA, USA
+
+Abstract
+Privacy represents one of the most critical yet underaddressed barriers to AI
+adoption in mental healthcare—particularly in high-sensitivity operational
+environments such as military, correctional, and remote healthcare settings,
+where the risk of patient data exposure can deter help-seeking behavior entirely. Existing AI-enabled psychiatric decision support systems predominantly rely on cloud-based inference pipelines, requiring sensitive patient
+data to leave the device and traverse external servers, creating unacceptable
+privacy and security risks in these contexts. In this paper, we propose a zeroEmail addresses: cmedawer@odu.edu (Eranga Bandara),
+founders@complianceoslab.app (Asanga Gunaratna), rgore@odu.edu (Ross Gore),
+AHC8V@uvahealth.org (Anita H. Clayton), crhea@odu.edu (Christopher K. Rhea),
+sachini.rajapakse@iciclelabs.ai (Sachini Rajapakse),
+isurunima.kularathna@iciclelabs.ai (Isurunima Kularathna), sshetty@odu.edu
+(Sachin Shetty), mukka@odu.edu (Ravi Mukkamala), xuliang@fiu.edu (Xueping Liang),
+preston.l.samuel.mil@health.mil (Preston Samuel),
+atmaram.yarlagadda.civ@health.mil (Atmaram Yarlagadda)
+
+Preprint submitted to Journal Name
+
+April 21, 2026
+
+egress, on-device AI platform for privacy-preserving psychiatric decision support, deployed as a cross-platform mobile application. The proposed system
+extends our prior work on fine-tuned LLM consortiums for psychiatric diagnosis standardization by fundamentally re-architecting the inference pipeline
+for fully local execution—ensuring that no patient data is transmitted to,
+processed by, or stored on any external server at any stage. The platform
+integrates a consortium of three lightweight, fine-tuned, and quantized opensource LLMs—Gemma (Google DeepMind), Phi-3.5-mini (Microsoft), and
+Qwen2 (Alibaba)—selected for their compact architectures and proven efficiency on resource-constrained mobile hardware. Each model is fine-tuned
+on curated psychiatrist–patient conversational datasets and compressed using
+Quantized Low-Rank Adaptation (QLoRA) to enable real-time on-device inference. An on-device orchestration layer coordinates ensemble inference and
+consensus-based diagnostic reasoning, producing DSM-5-aligned assessments
+for conditions including depression, anxiety disorder, post-traumatic stress
+disorder (PTSD), and schizophrenia. The platform is designed to assist clinicians with differential diagnosis and evidence-linked symptom mapping, as
+well as to support patient-facing self-screening with appropriate clinical safeguards. Initial evaluation demonstrates that the proposed zero-egress deployment achieves diagnostic accuracy comparable to its server-side predecessor
+while sustaining real-time inference latency
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 6. Related Work | 7. Conclusion and Future Work | dataset for DSM-5 aligned LLM fine-tuning (2025). | framework, arXiv preprint arXiv:2503.05786 (2025).
+
+=== ARCHITECTURE (first 11 of 36 sentences) ===
+- An on-device orchestration layer coordinates ensemble inference and consensus-based diagnostic reasoning, producing DSM-5-aligned assessments for conditions including depression, anxiety disorder, post-traumatic stress disorder (PTSD), and schizophrenia.
+- The shortage of trained psychiatrists, the subjectivity inherent to diagnosis, cultural and linguistic barriers, and—critically—the pervasive stigma surrounding mental illness collectively impede care delivery at scale [2, 3].
+- Three lightweight LLMs—Gemma, Phi-3.5-mini, and Qwen2—are finetuned on curated psychiatrist–patient conversational datasets, quantized using QLoRA for mobile deployment, and orchestrated by an on-device ensemble reasoning layer that produces consensus-based diagnostic assessments without any data egress.
+- On-device ensemble reasoning: We adapt the consensus-based multi-model diagnostic reasoning framework from our prior server-side work [9] for fully local execution, replacing the cloud-hosted reasoning LLM with an on-device orchestration layer that aggregates and reconciles ensemble predictions without external dependencies.
+- The pri6 mary barrier cited is not distance or cost, but fear of stigma and, critically, concern that disclosure will affect career progression, security clearances, or unit cohesion [5, 6].
+- Our prior work demonstrated this effect directly: a consortium of finetuned LLMs — Llama-3, Mistral, and Qwen2 — trained on approximately 2,000 annotated psychiatrist–patient conversations achieved significantly improved diagnostic precision across multiple conditions, with a consensusdriven reasoning layer further refining ensemble outputs [9].
+- The proposed platform eliminates this dependency entirely: all inference, orchestration, and storage operations execute on the user’s device, and patient conversational data never traverses a network interface at any point.
+- Layer 2 provides the on-device orchestration layer, coordinating prompt engineering, ensemble inference, and consensus-based diagnostic reasoning without any external API dependency.
+- Together, the three models contribute diverse architectural inductive biases to the ensemble, improving the robustness of consensus-based diagnostic reasoning.
+- Layer 2 — On-Device Orchestration Layer The orchestration layer coordinates the full inference pipeline without any external API calls or network dependencies.
+- It comprises three components: a prompt engineer, a consensus reasoner, and an LLM agent.
+
+=== BASELINE (7 sentences) ===
+- Disagreements between models are resolved through a combination of majority voting, confidence-weighted aggregation, and DSM5 criterion alignment checks.
+- The cloud-backed baseline exhibited materially faster first-response times of approximately 2.5 to 3.0 seconds under comparable task conditions, consistent with the latency advantages of server-side GPU inference over on-device CPU/NPU execution.
+- Rather than relying on a single model’s output for psychiatric assessment — which carries the risk of systematic errors or overconfident predictions — the platform invokes all three fine-tuned models independently for each query and aggregates their outputs through a consensus-based reasoning process [9].
+- This consensus-driven approach meaningfully improves diagnostic robustness and reduces the risk of single-model failure modes in high-stakes psychiatric contexts, while preserving the zero-egress guarantee throughout.
+- However, this work relied on zero-shot prompting of general-purpose models rather than domain-specific fine-tuning, and all inference was server-side.
+- Federated learning for depression detection from multilingual social media posts was demonstrated by [69], showing that federated models can match centralized baselines while preserving data locality.
+- Brown, et al., Language models are few-shot learners, Advances in Neural Information Processing Systems (NeurIPS) 33 (2020) 1877–1901.
+
+=== ABLATION (6 sentences) ===
+- Qwen2 offers a range of sizes from 0.5B to 72B, with the smaller variants explicitly designed for multilingual, privacy-preserving on-device use [12, 29].
+- Two quantization variants are supported: a lightweight Fast variant (∼529 MB) optimized for low-latency response on resource-constrained devices, and a Full 19 Table 1: Model sizes and on-device memory requirements after QLoRA 4-bit quantization.
+- Model Parameters Format Disk size Runtime memory Gemma (Fast) Gemma (Full) Phi-3.5-mini Qwen2 2B 2B 3.8B 1.5B GGUF Q4 K M GGUF Q4 K M ONNX INT4 GGUF Q4 K M ∼0.53 GB ∼1.5 GB ∼2.0 GB ∼0.9 GB ∼0.7 GB ∼1.7 GB ∼2.2 GB ∼1.1 GB Total ensemble — — ∼4.9 GB ∼5.7 GB variant (∼1.5 GB) offering higher output quality.
+- While the current application interface exposes Gemma as the primary visible on-device model (available in Fast ∼529 MB and Full ∼1.5 GB variants), the underlying psychiatric decision support pipeline invokes all three fine-tuned models in parallel via the on-device orchestration layer described in Section 4.
+- Two quick-action variants are available: Generate SOAP note (from clinician-provided details) and Document this consult (from a free-form consultation summary).
+- Gaur, et al., “characterization of time-variant and time-invariant assessment of suicidality on reddit using C-SSRS”, PLOS ONE 16 (5) (2021) e0250448.
+
+=== COST (first 12 of 25 sentences) ===
+- Initial evaluation demonstrates that the proposed zero-egress deployment achieves diagnostic accuracy comparable to its server-side predecessor while sustaining real-time inference latency on commodity mobile hardware.
+- However, virtually all existing platforms—including our own prior work—depend on cloud-based or server-side inference pipelines in which patient conversational data is transmitted to remote compute infrastructure for processing [9, 7].
+- Multiple intersecting factors drive this gap, including workforce shortages [2], geographic inaccessibility, cost, and the pervasive stigma that surrounds mental illness in most cultures [3].
+- The pri6 mary barrier cited is not distance or cost, but fear of stigma and, critically, concern that disclosure will affect career progression, security clearances, or unit cohesion [5, 6].
+- Models of meaningful capability typically required tens of gigabytes of memory and GPU compute far exceeding that available on smartphones.
+- QLoRA combines 4-bit quantization of base model weights with the insertion of trainable low-rank adapter matrices, enabling fine-tuning and inference at a fraction of the memory cost of full-precision models.
+- Further compression via GGUF [30] format and frameworks such as llama.cpp [31] and MLC LLM [32] enables efficient token generation on mobile CPUs and NPUs without requiring dedicated GPU hardware.
+- demonstrated that sub-4B quantized models can achieve interactive inference speeds (5–15 tokens per second) on modern smartphones [15], and Xu et al.
+- While cloud providers offer HIPAA Business Associate Agreements and FedRAMP-authorized environments, these arrangements introduce latency, dependency on network availability, and residual exposure risk from data in transit and at rest on third-party infrastructure [37].
+- Layer 2 — On-Device Orchestration Layer The orchestration layer coordinates the full inference pipeline without any external API calls or network dependencies.
+- No patient data is involved in any stage of this pipeline beyond the device boundary at inference time.
+- Two quantization variants are supported: a lightweight Fast variant (∼529 MB) optimized for low-latency response on resource-constrained devices, and a Full 19 Table 1: Model sizes and on-device memory requirements after QLoRA 4-bit quantization.

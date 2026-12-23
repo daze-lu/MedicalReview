@@ -1,0 +1,125 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Scientific Reports
+ARTICLE | Article in Press
+
+Retrieval-augmented multi-agent framework for
+evidence-centric medical reasoning
+Ziming Gao · Weiwei Lu · Wanting Zhu · Wenke Xia · Ruixue Tian · Weiqi Li ·
+Peiming Zhang
+Received: 25 May 2026 / Accepted: 16 September 2026
+© The Author(s) 2026
+
+Abstract
+Although large language models have shown great promise in the medical domain, they still face challenges
+in complex medical reasoning tasks, including hallucinations and inconsistent reasoning. To address these
+challenges, we propose MRER (multi-agent reasoning with evidence retrieval), a multi-agent retrieval and
+reasoning framework inspired by evidence-based medicine. MRER employs a closed-loop adaptive reasoning
+process that uses accumulated evidence to identify unresolved evidence needs and guide targeted follow-up
+retrieval. Experimental results show that MRER achieves an average accuracy of 70.68% across three widely
+used medical benchmarks, representing an absolute improvement of 8.20% over the direct inference baseline.
+The framework enables a lightweight 8B open-source model to outperform a 70B medical domain-specific
+model and GPT-3.5 in our experiments. MRER also demonstrates adaptive, on-demand computation when
+handling complex queries. Human evaluation further indicates that MRER improves the logical coherence and
+trustworthiness of the generated reasoning. These findings suggest that incorporating evidence-based medicine
+principles into multi-agent collaboration can support the development of more evidence-grounded and scalable
+medical AI systems.
+Keywords Medical question answering · Evidence-based medicine · Large language models · Multi-agent
+system · Retrieval-augmented generation
+
+Introduction
+Large language models (LLMs) have shown considerable promise in medicine, advancing both healthcare
+research and practice1,2. Owing to their ability to process and understand large amounts of unstructured clinical
+data, these models have demonstrated substantial value in applications such as medical question answering and
+diagnostic assistance3,4. Despite this progress, deploying LLMs in high-stakes medical settings still faces several
+challenges. A major concern is hallucination, where models generate coherent and plausible but incorrect information5,6. In addition, updating their parametric knowledge is often costly, making it difficult to maintain current
+medical information for application7,8. Retrieval-augmented generation (RAG)9 has emerged as a promising
+This Article in Press is shared early to give you faster access to new research. It is citable and carries a permanent DOI.
+The final edited version will replace it automatically.
+
+Scientific Reports
+
+https://doi.org/10.1038/s41598-026-72525-8
+
+Article in Press
+
+https://doi.org/10.1038/s41598-026-72525-8
+
+paradigm for addressing these challenges by supporting LLM reasoning with relevant information retrieved from
+external, domain-specific knowledge bases.
+In medicine, RAG has been widely explored and can be broadly divided into naive, advanced, and modular
+stages according to its technical evolution10. Early naive RAG studies mainly followed a linear, one-pass architecture and focused on domain adaptation through professional medical corpora or domain-specific retrievers11,12.
+For example, MedCPT13 trains a specialized biomedical retriever on large-scale PubMed search logs. Advanced
+RAG further improved retrieval precision and generation quality through optimization strategi
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methodology | Datasets | Evaluation settings | Method | Dataset | Results | Ablation studies | Discussion | Conclusion
+
+=== BENCHMARK (first 12 of 16 sentences) ===
+- Datasets We evaluated MRER on three widely used multiple-choice medical question answering benchmarks, including MedQA (USMLE)3, MedMCQA32, and MMLU-Med33.
+- MedQA and MedMCQA are derived from professional medical examinations and emphasize diagnostic reasoning, symptom interpretation, treatment selection, and domain-specific expertise, whereas MMLU-Med covers six biomedical and clinical subdomains spanning foundational to advanced medical knowledge.
+- We randomly sampled 60 clinically oriented complex cases from the test sets, including 30 from MedQA and 30 from MedMCQA.
+- Scientific Reports Article in Press https://doi.org/10.1038/s41598-026-72525-8 Table 1 Performance comparison of different methods on MedQA-US, MedMCQA, and MMLU-Med.
+- A notable finding is that MRER remains robust against the negative retrieval effect on MedMCQA.
+- Statistical significance analysis To further assess whether the performance gains of MRER are consistent across different medical QA benchmarks, we conducted statistical significance testing on MedQA-US, MedMCQA, and MMLU-Med.
+- As shown in Table 2, MRER produced more uniquely correct answers than RAG on MedQA-US (285 vs.
+- Scientific Reports https://doi.org/10.1038/s41598-026-72525-8 Article in Press The differences were statistically significant across all three datasets, with p < 0.0001 for MedQA-US and MedMCQA and p = 0.0037 for MMLU-Med.
+- Sensitivity to model architecture and scale To assess whether the structured multi-agent reasoning paradigm of MRER remains robust across different backbone models, we evaluated MRER on MedQA-US using the Llama and Qwen model families at multiple parameter scales.
+- Effect of iteration limit To investigate the effect of the maximum number of iterations on accuracy and computational cost, we conducted experiments on MedQA-US using Llama-3.1-8B-Instruct.
+- Table 3 Performance comparison of MRER across different LLM backbones and model scales on MedQA-US.
+- Dataset MedQA-US MedMCQA Complexity Hard Full Hard Full Table 6 Ablation study of MRER on three medical question answering datasets.
+
+=== ARCHITECTURE (first 12 of 28 sentences) ===
+- To address these challenges, we propose MRER (multi-agent reasoning with evidence retrieval), a multi-agent retrieval and reasoning framework inspired by evidence-based medicine.
+- These findings suggest that incorporating evidence-based medicine principles into multi-agent collaboration can support the development of more evidence-grounded and scalable medical AI systems.
+- Keywords Medical question answering · Evidence-based medicine · Large language models · Multi-agent system · Retrieval-augmented generation Introduction Large language models (LLMs) have shown considerable promise in medicine, advancing both healthcare research and practice1,2.
+- These systems generally follow two main directions: single-agent and multi-agent approaches.
+- Multi-agent collaborative systems address complex differential diagnosis through task decoupling and multidimensional collaboration.
+- Such systems assign different aspects of clinical decision-making to specialized roles through sequential task chains23 and simulate multidisciplinary team (MDT) consultations for cross-validation and debate24.
+- To address these challenges, we propose MRER, an evidence-centric multi-agent retrieval and reasoning framework inspired by the EBM workflow.
+- We position MRER as a proof of concept for evidence-centric medical reasoning, showing how closed-loop multi-agent collaboration can support more reliable, interpretable, and resource-efficient medical AI systems.
+- The main contributions of this work are as follows: ● We propose MRER (Multi-Agent Reasoning with Evidence Retrieval), a novel evidence-centric multi-agent framework that incorporates key principles of evidence-based medicine into collaborative retrieval and reasoning.
+- Methodology In this work, we propose MRER, a multi-agent framework inspired by key principles of EBM for evidencedriven medical reasoning, as illustrated in Fig.
+- Such long-text input with a low signal-to-noise ratio (SNR) not only dilutes critical reasoning signals, but also easily triggers the inherent lost in the middle effect in LLMs31, thereby increasing the risk of hallucination.
+- Instead of relying on coarse-grained chunk concatenation, the agent conducts fine-grained selective extraction, identifying and aggregating medical factual snippets from 𝐷𝐷𝑡𝑡 that are highly aligned with the current sub-query 𝑞𝑞𝑡𝑡 .
+
+=== BASELINE (first 12 of 21 sentences) ===
+- Experimental results show that MRER achieves an average accuracy of 70.68% across three widely used medical benchmarks, representing an absolute improvement of 8.20% over the direct inference baseline.
+- These systems generally follow two main directions: single-agent and multi-agent approaches.
+- Single-agent systems build closed loops through state memory and reflection, enabling autonomous medical tool use and multi-step clinical planning21,22.
+- Through this process, MRER improves reasoning transparency and model performance, enabling lightweight open-source models to outperform larger model baselines on selected benchmarks.
+- Scientific Reports https://doi.org/10.1038/s41598-026-72525-8 Article in Press LLMs and baselines Large language models To evaluate the architectural contribution of MRER rather than relying on the parametric knowledge of domainspecific models, we used general-purpose open-source foundation models and excluded models explicitly finetuned on biomedical corpora.
+- Baselines We compared MRER with three groups of baselines.
+- First, direct inference baselines, including zero-shot Custom36 and Chain-of-Thought (CoT)37, were used to assess performance without external evidence.
+- Second, retrieval-augmented baselines, including Naive RAG9, MedRAG14, and i-MedRAG17, were used to distinguish retrieval gains from agentic orchestration.
+- All experiments were conducted in a zero-shot setting with greedy decoding.
+- Method Direct inference Retrieval baselines Agentic systems Custom CoT RAG MedRAG i-MedRAG RARE AMG-RAG MRER Table 2 McNemar’s exact test comparing MRER and RAG across three benchmarks.
+- Specifically, it reaches an average accuracy of 70.68%, representing an absolute improvement of 8.20% over the Custom baseline and outperforming the leading iterative medical RAG method, i-MedRAG, by approximately 2.80%.
+- Relative to the Custom baseline, Naive RAG and MedRAG reduce accuracy by 2.42 and 1.64%, respectively.
+
+=== ABLATION (9 sentences) ===
+- ● Comprehensive automatic and expert evaluations, together with ablation and sensitivity analyses, demonstrate the effectiveness and robustness of MRER and support its potential for lightweight, privacy-preserving local deployment.
+- Dataset MedQA-US MedMCQA Complexity Hard Full Hard Full Table 6 Ablation study of MRER on three medical question answering datasets.
+- Ablation studies In the absence of ground-truth retrieval chunks, we evaluated retrieval effectiveness through downstream question answering performance.
+- To examine the contribution of each agent module, we constructed three ablation variants.
+- The first variant bypasses the Clinical Strategist and performs retrieval directly from the raw user query (w/o PICO Strategy).
+- The second variant removes active distillation and serialized state updates, retrieves evidence for all sub-questions in parallel, and directly concatenates the retrieved evidence (w/o Evidence Excavator).
+- The third variant disables the auditing and feedback loop and generates the answer directly from the retrieved evidence (w/o Diagnostic Auditor).
+- The three ablation variants further reveal distinct failure modes that MRER is designed to address throughout the evidence-driven reasoning Scientific Reports https://doi.org/10.1038/s41598-026-72525-8 Article in Press Fig.
+- The ablation results further support the complementary roles of these mechanisms, as removing the PICO strategy, Evidence Excavator, or Diagnostic Auditor consistently reduces performance across all three benchmarks.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- Following the partitioning strategy of MedAgentsBench44, hard and full test subsets were constructed for each dataset, with 100 samples in each hard subset.
+
+=== COST (12 sentences) ===
+- In addition, updating their parametric knowledge is often costly, making it difficult to maintain current medical information for application7,8.
+- To balance reasoning refinement and computational cost, the red-light self-correction loop is capped at three iterations.
+- Computational cost was evaluated in terms of processing time (P-Time) and token consumption.
+- P-Time was measured as the average end-to-end latency per question in seconds (s).
+- Token consumption was quantified by the average number of completion tokens (C-Tokens) generated by the LLM and total tokens (T-Tokens) per question, with the latter including both input and output tokens.
+- Effect of iteration limit To investigate the effect of the maximum number of iterations on accuracy and computational cost, we conducted experiments on MedQA-US using Llama-3.1-8B-Instruct.
+- Max.Iterations 1 2 3 4 Accuracy 67.15 70.26 71.38 71.46 P-Time 27.63 34.86 38.92 41.17 C-Tokens 0.42 × 104 0.56 × 104 0.67 × 104 0.69 × 104 T-Tokens 1.48 × 104 1.94 × 104 2.26 × 104 2.51 × 104 Table 5 Performance comparison of MRER across different case complexity levels.
+- These results indicate diminishing returns beyond three iterations, suggesting that a maximum of three iterations provides a reasonable balance between accuracy and computational cost.
+- First, the multi-agent design introduces overhead because each agent invocation requires an independent prompt-response cycle, increasing latency and inference cost.
+- These costs may be reduced by optimizing interaction protocols49 and refining internal communication mechanisms50.
+- “My Answer is C”: First-token probabilities do not match text answers in instruction-tuned language models.
+- S^2-MAD: breaking the token barrier to enhance multi-agent debate efficiency.

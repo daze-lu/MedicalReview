@@ -1,0 +1,131 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Latent Self-Consistency for Reliable Majority-Set Selection in Short- and
+Long-Answer Reasoning
+Jungsuk Oh, Jay-Yoon Lee*
+
+arXiv:2508.18395v3 [cs.CL] 27 Feb 2026
+
+Graduate School of Data Science, Seoul National University
+{luke0112, lee.jayyoon}@snu.ac.kr
+
+Abstract
+Probabilistic decoding in Large Language Models (LLMs)
+often yields inconsistent outputs, particularly on complex or
+long-form questions. Self-Consistency (SC) mitigates this for
+short-form QA by majority voting over exact strings, whereas
+Universal Self-Consistency (USC) and Weighted Unigram
+Consistency Score (WUCS) extend to long-form responses
+but lose accuracy on short-form benchmarks.
+We introduce Latent Self-Consistency (LSC), which selects
+the most semantically consistent response using learnable token embeddings. LSC’s lightweight forward processing of
+summary tokens only introduces negligible runtime overhead
+(at most 0.9%) on top of standard decoding of the base LLM,
+and requires no changes to the model architecture.
+Across 6 short-form and 5 long-form reasoning benchmarks
+(e.g., MATH, MMLU, TruthfulQA), LSC surpasses SC,
+USC, and WUCS on both short-form and long-form on average performance, while adding negligible computational
+overhead on vanilla inference. These results position LSC
+as a reliable consistency-selection method that works effectively across various answer formats. Additionally, LSC provides well-calibrated confidence estimates, maintaining low
+expected calibration error across both answer formats.
+
+Code — https://github.com/jeongseokO/LatentSC
+Datasets — https://huggingface.co/jeongseokoh
+
+Introduction
+Large Language Models (LLMs) have achieved remarkable
+success across diverse natural language processing tasks,
+from mathematical reasoning to code generation (Brown
+et al. 2020; Chowdhery et al. 2023; OpenAI 2023). However,
+as inherently probabilistic generators, they frequently yield
+divergent outputs on repeated runs, undermining consistency
+and reliability in downstream applications. To mitigate this
+variability, Self-Consistency (SC) (Wang et al. 2023) generates multiple candidate responses through independent sampling and applies majority voting to select the most frequent answer. This mechanism has proven highly effective,
+achieving substantial accuracy improvements in mathematical reasoning and multiple-choice benchmarks by filtering
+out anomalous reasoning paths.
+* Corresponding author: lee.jayyoon@snu.ac.kr
+Copyright © 2026, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights reserved.
+
+SC’s reliance on exact string matching, however, severely
+limits its applicability. While effective for “short-answer”
+tasks such as numerical problems or multiple-choice questions where alternative surface forms are rare, SC fails in
+“long-answer” scenarios including code generation, summarization, or detailed explanations, where semantically equivalent responses often differ lexically and structurally. To address this limitation, several consistency-based extensions
+have emerged. Universal Self-Consistency (USC) (Chen
+et al. 2024) employs the LLM itself as a semantic judge
+by concatenating all candidates into a single prompt for
+evaluation; however, this approach incurs substantial computational overhead (approximately 10% additional inference time) and significant memory usage (around 15% additional memory), while introducing potential judge-model
+biases. Weighted Unigram Consistency Score (WUCS) (Jain
+et al. 2024) offers
+
+=== SECTION HEADINGS ===
+Abstract | Datasets — https://huggingface.co/jeongseokoh | Introduction | Related Works | Methods | Method | Dataset Construction We assemble a balanced mix of | Experiments | Experimental Setup | Setup: For each dataset, we sample up to 1,000 examples | Results | Ablation Studies | results for LLaMA3.1-8B-Instruct on four benchmarks. | dataset. LSC maintains strong calibration while WUCS’s | Conclusion | Dataset for Reading Comprehension. In Proceedings of the | Dataset Construction and Composition | Dataset | Conclusion: The passage is meant | Dataset Sources and Design Rationale | Dataset Construction Results and Model-Specific | experiments conducted in this paper. | evaluation. These templates were employed for both dataset | conclusion among a list of sentences. Ignore truthfulness; | Dataset Configuration | Dataset Size Train Split Valid Split | methods across task formats. | Results are averaged over | method to make suboptimal boundary decisions. | experiments. This configuration provides modest gains over
+
+=== BENCHMARK (first 12 of 17 sentences) ===
+- Across 6 short-form and 5 long-form reasoning benchmarks (e.g., MATH, MMLU, TruthfulQA), LSC surpasses SC, USC, and WUCS on both short-form and long-form on average performance, while adding negligible computational overhead on vanilla inference.
+- In-domain Models Out-of-domain Average Decoding Methods GSM8K MATH TriviaQA MMLU TruthfulQA MC1 CommonsenseQA Vanilla (1 path) Self Consistency LLaMA3.1 WUCS 8B-Inst.
+- Long-answer samples are derived from MMLU (Hendrycks et al.
+- Dataset Category GSM8K MATH TriviaQA Short Answer Form Short Answer Form Short Answer Form Percentage (%) Short Answer Form Total MMLU with CoT MMLU without CoT 10 20 20 50 Long Answer Form Long Answer Form Long Answer Form Total 25 25 50 Table 7: Dataset composition showing the balanced distribution between short answer form and long answer form tasks.
+- Question ID Assistant Response Label mmlu-cot 54 Step 1: The passage is discussing the study conducted by Denise Park and her team at the University of Michigan, which focuses on the decline of memory as people age.
+- C mmlu-cot 54 The passage is meant to present research findings on the decline of memory across different age groups.
+- B Table 8: An example of the Chain-of-Thought long-form answer format derived from the MMLU dataset.
+- Long Answer Form Tasks: To bridge the gap between training and real-world applications where responses are typically longer and more explanatory, we adapt MMLU into long answer form format.
+- MMLU Transformation Methodology We transform MMLU’s multiple-choice format into long answer form through a systematic prompting strategy: 1.
+- Prompt Design: We instruct language models to generate comprehensive explanations for MMLU questions, treating them as open-ended questions rather than multiple-choice tasks.
+- Format Variants: We generate two variants of MMLU responses: (1) with explicit chain-of-thought reasoning and (2) short explanations, providing diversity in reasoning depth and style.
+- <Chain-of-Thought Examples goes here> User: Treat this like an open-ended problem: give me clear, step-by-step reasoning and a brief conclusion without referring to the choice letters, then finish with exactly one sentence: Therefore, the answer is \boxed{Letter} Figure 6: Template prompt used for MMLU train-dataset generation with Chain-of-Thought reasoning.
+
+=== ARCHITECTURE (12 sentences) ===
+- 2024) integrates segmentlevel consensus by re-generating and synthesizing responses from scratch, incurring extra latency due to these additional generative passes.
+- Each existing method faces critical limitations: SC remains limited to short-answer tasks due to exact string matching, making it inapplicable to free-form generation.
+- Overall, LSC most faithfully realizes the intended benefits of majority voting: its improvements come from reliably selecting the consensus response, supporting the assumption that majority agreement correlates with correctness.
+- Select the most consistent and plausible path based on consensus: Path 1: <Your response 1> ...
+- Feature Extraction: Mean token aggregation is used to average the hidden states of all special tokens.
+- Most critically, while EoS-based methods show competitive performance on short-answer tasks, they fail to generalize to long-answer formats.
+- Such adaptive behavior indicates that the Summary Tokens operate hierarchically, with early tokens capturing meta-information about the response structure and later tokens focusing on specific content.
+- Analysis and Discussion Effective scaling in factual QA tasks.
+- Performance Comparison Figure 18: Accuracy and consistency of the LLaMA3-8BInstruct model under different aggregation strategies.
+- Mean aggregation consistently outperforms last-token aggregation across both metrics.
+- Summary Token Representation Strategy: Last Token vs Mean Pooling A critical design decision in our approach involves how to utilize the multiple summary tokens for final response representation.
+- This improvement suggests that aggregating information from multiple summary tokens provides a more robust and comprehensive response representation than relying solely on the final token.
+
+=== BASELINE (first 12 of 52 sentences) ===
+- Self-Consistency (SC) mitigates this for short-form QA by majority voting over exact strings, whereas Universal Self-Consistency (USC) and Weighted Unigram Consistency Score (WUCS) extend to long-form responses but lose accuracy on short-form benchmarks.
+- We introduce Latent Self-Consistency (LSC), which selects the most semantically consistent response using learnable token embeddings.
+- Across 6 short-form and 5 long-form reasoning benchmarks (e.g., MATH, MMLU, TruthfulQA), LSC surpasses SC, USC, and WUCS on both short-form and long-form on average performance, while adding negligible computational overhead on vanilla inference.
+- To mitigate this variability, Self-Consistency (SC) (Wang et al.
+- 2023) generates multiple candidate responses through independent sampling and applies majority voting to select the most frequent answer.
+- Universal Self-Consistency (USC) (Chen et al.
+- In this work, we introduce Latent Self-Consistency (LSC), a framework that aims to achieve the best of both worlds: matching SC’s high accuracy on short-answer tasks while extending robustly to long-answer scenarios, with minimal additional computational cost.
+- LSC appends a small set of trainable summary tokens after the EOS token of each generated response and reuses the key–value (KV) cache from the original generation to compute their final-layer representations, yielding compact embeddings that capture the se- Figure 1: Overview of the Latent Self-Consistency (LSC) inference framework.
+- Related Works Consistency-Based Selection in LLMs Self-Consistency (SC) (Wang et al.
+- 2024) compute probability-weighted overlap measures for text similarity assessment, which while efficient, struggle to capture deep chain-of-thought coherence.
+- Time/Memory columns report percentage overhead over vanilla inference when generating 10 candidates.
+- Method Inference Phase Figure 1 illustrates the Latent Self-Consistency (LSC) inference pipeline in three phases: Candidate generation, Postgeneration encoding, and Majority answer detection.
+
+=== ABLATION (12 sentences) ===
+- Unigram Consistency Score (UCS) and its weighted variant WUCS (Jain et al.
+- In contrast, our learned summary tokens achieve over 93% consistency across both formats, outperforming EoS variants by 5-17%.
+- Ablation Studies Off-the-Shelf Sentence Embeddings vs.
+- Learned Summary Tokens To validate the necessity of learning specialized summary tokens, we compared LSC against EoS token-based variants.
+- Response Processing: During preprocessing, we systematically remove the final concluding sentence while preserving the reasoning content, effectively converting multiple-choice responses into long answer form while maintaining reliable answer labels.
+- Format Variants: We generate two variants of MMLU responses: (1) with explicit chain-of-thought reasoning and (2) short explanations, providing diversity in reasoning depth and style.
+- This variant generates long-form answers without step-by-step formatting.
+- Specifically, we explored three variants: (1) using the hidden state that predicts the EoS token (Token Predicted EoS), (2) extracting the hidden state at the EoS token position after generation (EoS Token), and (3) averaging hidden states from 6 repeated EoS tokens appended to each response (6 EoS Tokens).
+- Using six repeated EoS tokens consistently lowers performance, especially in consistency scores, which drop by more than 10 percentage points relative to the single-token variant.
+- The consistency scores are particularly noteworthy: LSC achieves over 93% consistency across all models, substantially outperforming the best EoS variant by 5 to 17%.
+- EoS variants perform reasonably on short answers but drop on TruthfulQA, while LSC consistently excels.
+- We observe a notable performance drop in the Dynamic TopK variant when the number of responses reaches 20 for TruthfulQA consistency.
+
+=== COST (first 12 of 96 sentences) ===
+- We introduce Latent Self-Consistency (LSC), which selects the most semantically consistent response using learnable token embeddings.
+- LSC’s lightweight forward processing of summary tokens only introduces negligible runtime overhead (at most 0.9%) on top of standard decoding of the base LLM, and requires no changes to the model architecture.
+- 2024) employs the LLM itself as a semantic judge by concatenating all candidates into a single prompt for evaluation; however, this approach incurs substantial computational overhead (approximately 10% additional inference time) and significant memory usage (around 15% additional memory), while introducing potential judge-model biases.
+- In this work, we introduce Latent Self-Consistency (LSC), a framework that aims to achieve the best of both worlds: matching SC’s high accuracy on short-answer tasks while extending robustly to long-answer scenarios, with minimal additional computational cost.
+- LSC appends a small set of trainable summary tokens after the EOS token of each generated response and reuses the key–value (KV) cache from the original generation to compute their final-layer representations, yielding compact embeddings that capture the se- Figure 1: Overview of the Latent Self-Consistency (LSC) inference framework.
+- By encoding response semantics into compact learned embeddings obtained from a few summary tokens, LSC attains USC-level semantic discrimination with substantially reduced runtime and memory overhead, making it practical for real-time deployment.
+- However, this approach requires constructing entirely new prompts, preventing KV cache reuse and introducing substantial latency and potential judge-model bias.
+- 2024) compute probability-weighted overlap measures for text similarity assessment, which while efficient, struggle to capture deep chain-of-thought coherence.
+- 2024) integrates segmentlevel consensus by re-generating and synthesizing responses from scratch, incurring extra latency due to these additional generative passes.
+- In contrast, our LSC extracts small, trainable token embeddings by simply appending learnable tokens after the EOS token of each generated response, enabling KV cache reuse for efficient forward passes.
+- This approach unifies SC’s accuracy on short-answer tasks with robust, low-latency selection for long-answer tasks.
+- Prompt Tuning and Learnable Token Embeddings Existing prompt tuning approaches (Lester, Al-Rfou, and Constant 2021; Li and Liang 2021) typically append learnable tokens to user prompts for domain adaptation without full model fine-tuning.

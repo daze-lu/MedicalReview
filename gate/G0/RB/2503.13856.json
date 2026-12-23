@@ -1,0 +1,147 @@
+{
+  "study_key": "2503.13856",
+  "title": "MDTeamGPT: A Self-Evolving LLM-based Multi-Agent Framework for Multi-Disciplinary Team Medical Consultation",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposes MDTeamGPT, a multi-agent MDT consultation framework with experience knowledge bases. Benchmarks: MedQA (USMLE-style MCQ) and PubMedQA (yes/no/maybe). Comparator MAS in Table 1: MedAgents, LLM Discussion (plus Multi-expert Prompting, coded as single-LLM role-play control). Coded from arXiv v1 (18 Mar 2025)."
+  },
+  "mas_arms": [
+    {
+      "name": "MDTeamGPT (proposed)",
+      "is_proposed": true,
+      "n_agents": "dynamic — a triage agent selects k specialists per case from 8 predefined specialist roles (typically 3-5 on MedQA and about 5 on PubMedQA; 2-7 observed, App. B.2), plus 4 auxiliary agents: Primary Care Doctor, Lead Physician, Chain-of-Thought Reviewer, Safety and Ethics Reviewer",
+      "n_rounds": "until consensus (max 10 rounds); stops when all specialists choose the same option; majority-vote fallback with random tie-break (Sec. 3.2, Alg. 1)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: 1 triage call + R x (k specialist calls + 1 lead-physician call) + 1 Safety and Ethics Reviewer call. R runs from 1 (text/Alg. 2) or 2 (Alg. 1 runs rounds 1-2 unconditionally) up to 10. Example k=5: 8 calls (R=1) to 62 calls (R=10). Add 1 Chain-of-Thought Reviewer call per question while building the knowledge bases (training split). Embedding calls for retrieval are not counted.",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "discussion",
+        "hierarchical aggregation",
+        "critique/review",
+        "other: residual discussion structure — specialists see only the lead physician's structured summaries of the last one or two rounds",
+        "other: majority-vote fallback when no consensus is reached by max rounds"
+      ],
+      "topology": "star — specialists exchange information only through the lead physician's per-round summaries stored in the Historical Shared Pool; round 1 is independent",
+      "context_shared": "summary — four-part lead-physician summary (consistency, conflict, independence, integration) of the previous one or two rounds",
+      "roles": "medical specialist roles (8 predefined specialties, selected per case) + generic functional roles (triage/primary care doctor, lead physician, CoT reviewer, safety and ethics reviewer)",
+      "heterogeneous_models": false,
+      "aggregation": "consensus — unanimous option choice; majority vote (random tie-break) if max rounds reached; the Safety and Ethics Reviewer outputs the final answer ID",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": true, "source": "experience knowledge bases only (CorrectKB and ChainKB) built from 600 consultations on each dataset's training split; top-K=5 similar cases by cosine similarity, embedded with OpenAI text-embedding-3-small; no external corpus"},
+      "tools": false,
+      "memory": true,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "triage agent (Primary Care Doctor, few-shot prompted) selects the specialist subset per case; Radiologist, Pathologist and Pharmacist are mandatory per the prompt",
+        "lead physician structures each round into consistency / conflict / independence / integration",
+        "residual discussion: agents see the previous round's summary (round 2) or the last two rounds' summaries (round >= 3)",
+        "experience accumulation: the CoT Reviewer stores correct consultations (CorrectKB) and error reflections on incorrect ones (ChainKB), routed by gold labels",
+        "knowledge bases consulted from round 2 when conflicts arise, or as a post-hoc 'reflective measure' after round-1 consensus; not used in round 1",
+        "Safety and Ethics Reviewer filters and finalizes the answer",
+        "'self-evolving': performance tracked against the number of accumulated consultations"
+      ]
+    },
+    {
+      "name": "MedAgents (Tang et al., 2023; comparator in Table 1)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no — not described",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion", "other: consensus voting (Sec. 2.1)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles — 'assigns distinct doctor roles to each LLM-Agent' (Sec. 2.1)",
+      "heterogeneous_models": false,
+      "aggregation": "consensus — 'uses consensus voting' (Sec. 2.1)",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": ["Table 1 caption says all results were obtained with gpt-4-turbo; whether it was re-run or cited is unclear"]
+    },
+    {
+      "name": "LLM Discussion (Lu et al., 2024; comparator in Table 1)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR — conversation split into initiation, discussion and convergence phases (Sec. 2.3)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no — not described",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "unclear (cited title refers to role-play; role types not described)",
+      "heterogeneous_models": false,
+      "aggregation": "NR ('convergence' phase)",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": ["originally a creativity-oriented discussion framework (per cited title); adaptation to MCQ not described"]
+    }
+  ],
+  "control_arms": [
+    {"name": "Single-Agent, zero-shot (gpt-4-turbo; also per-backbone single agent in Fig. 5)", "type": "other", "k_or_samples": "1"},
+    {"name": "Single-Agent w/ CoT ('Let's think step by step')", "type": "other", "k_or_samples": "1"},
+    {"name": "Single-Agent w/ ReAct-style prompt, simplified to Thought / Action (Selection) / Observation (Reflection), no tools", "type": "other", "k_or_samples": "1"},
+    {"name": "Medprompt (Nori et al., 2023); text says it 'is evaluated solely on four-option scenarios'", "type": "other", "k_or_samples": "NR"},
+    {"name": "Multi-expert Prompting (Long et al., 2024) [borderline: structure not described; cited among 'role configuration' work; coded as single-LLM multi-expert role-play from its name]", "type": "single_llm_role_play", "k_or_samples": "NR"}
+  ],
+  "backbones": [
+    {"model": "gpt-4-turbo (all agents in main results, ablations, cross-dataset and human evaluation; all Table 1 methods per caption)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "gpt-3.5-turbo (self-evolving / framework-efficacy experiments, Figs. 4-5)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "gpt-4o (Figs. 4-5)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "LLaMA3-8B (Figs. 4-5)", "checkpoint_stated": false, "open_weights": true, "params_stated": "8B", "moe": false, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "LLaMA3-70B (Figs. 4-5)", "checkpoint_stated": false, "open_weights": true, "params_stated": "70B", "moe": false, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "glm-4-plus (Figs. 4-5)", "checkpoint_stated": false, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false},
+    {"model": "deepseek-v3 (Figs. 4-5)", "checkpoint_stated": false, "open_weights": true, "params_stated": "NR", "moe": true, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false}
+  ],
+  "benchmarks": [
+    {"name": "MedQA", "version_or_language": "USMLE-style, English; 'four or five possible answers' (examples show 5 options A-E)", "split": "test (knowledge bases built from the training split)", "subset": "", "n_items": "NR", "sampling": "NR", "seed_stated": false},
+    {"name": "PubMedQA", "version_or_language": "research-abstract-based yes/no/maybe", "split": "test (knowledge bases built from the training split)", "subset": "", "n_items": "NR", "sampling": "NR", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "CoT", "same backbone", "other: ReAct-style single agent without tools", "other: Medprompt", "other: Multi-expert Prompting"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "unclear"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: residual discussion mode (on/off)",
+      "mechanism component: lead physician structuring (on/off)",
+      "mechanism component: CorrectKB (on/off)",
+      "mechanism component: ChainKB (on/off)",
+      "other: amount of accumulated consultation experience in the knowledge bases (Fig. 4, per backbone)",
+      "other: knowledge-base source dataset (cross-dataset transfer, Table 3)",
+      "other: backbone LLM, 7 models of different families and sizes (Figs. 4-5)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {"stratified_results": false, "per_item_results_available": false, "difficulty_source": "NR"},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test_reported": false},
+  "availability": {"code": true, "prompts": true, "predictions": false},
+  "notes": "Table 1 metrics are accuracy and F1 on MedQA and PubMedQA. Comparators: Single-Agent, +CoT, +ReAct, Medprompt, Multi-expert Prompting, LLM Discussion, MedAgents. The caption says all results were 'obtained using gpt-4-turbo', yet the text says Medprompt 'is evaluated solely on four-option scenarios', implying a different MedQA setting. Comparator provenance (re-run vs cited) is therefore unclear. Table 2 ablation has 7 configurations: a 2x2 of residual mode x lead physician, then CorrectKB and ChainKB added singly and jointly, so one-factor contrasts exist for each component. Its 'no strategy' baseline row is a joint discussion that stops at consensus or max rounds. Knowledge bases come from 600 consultations on training splits, with gold labels used to route records. KB size 600 was 'chosen after considering both performance and cost'. Fig. 4 plots test-set accuracy against the number of accumulated consultations, and no validation split is described. Specialist pool inconsistencies: 8 roles are listed but App. B.2 says 'seven'. The triage prompt makes Radiologist, Pathologist and Pharmacist mandatory, yet App. B.1 Case B shows 3 specialists without Pathologist/Pharmacist and App. B.2 reports 2-specialist cases. Round-structure inconsistency: Alg. 1 runs rounds 1 and 2 unconditionally, while the text and Alg. 2 allow stopping at round-1 consensus. Temperature 0.7 (App. B.3). Human evaluation: 5 volunteers with clinical-medicine degrees, 10 randomly selected items (5 MedQA + 5 PubMedQA), 10 rubric dimensions. Prompts are simplified templates for the main roles (App. A). No token, cost or call counts are reported. Test-set sizes and whether full test sets were used are not stated. Coder convention: open-weights/MoE status is not stated in the paper. It is coded from general model knowledge where unambiguous, otherwise 'unclear'."
+}

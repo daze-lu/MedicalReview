@@ -1,0 +1,127 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Opti-Q: A Constraint-Based Optimization
+Framework for Multi-LLM Question Planning
+Aamir Hamid1 , Bharg Barot1 , Satvik Racharla1 , Tim Finin1 , Primal Pappachan2 , and Roberto Yus1
+University of Maryland, Baltimore County, USA. 2 Portland State University, USA.
+{ahamid2, bhargvb1, yv04378, finin, ryus}@umbc.edu, primal@pdx.edu
+
+arXiv:2607.22621v1 [cs.AI] 17 Jun 2026
+
+1
+
+Abstract—While large language models (LLMs) enable strong
+question answering (QA), budgeted deployment is complicated by nondeterminism and heterogeneous resource profiles
+(cost, latency, and energy). We present O PTI -Q, a databaseinspired, cost-based optimizer that implements a plan-beforeexecute paradigm for multi-LLM orchestration. O PTI -Q models
+LLM invocations as physical operators in an execution DAG
+and, for each question, searches for plans that optimize answer
+quality (QoA) while trading off financial cost, latency, and energy
+under user-specified resource constraints. Plans can include
+sequential operators that pass intermediate answers as context
+and parallel/blend operators that run models concurrently and
+merge their outputs. To search this space without executing
+each candidate plan, O PTI -Q uses P ERF DB, a statistics catalog
+populated and refreshed from benchmarks and execution traces,
+to estimate the QoA and resource costs of both individual
+operators and composed subplans. Using these estimates, O PTI Q performs Pareto-frontier search and selects a final plan based
+on user preferences. On MMLU-Pro and SimpleQA under userspecified budgets, O PTI -Q improves average QoA by ≈ 58% and
+≈ 41% over baselines at comparable cost, demonstrating that
+database-style planning yields better quality–resource trade-offs
+for multi-LLM QA.
+Index Terms—Large language models, multi-LLM systems,
+query planning, multi-objective optimization.
+
+I. I NTRODUCTION
+Large Language Models (LLMs) such as GPT-5 [1],
+Llama 3 [2], and DeepSeek-R1 [3] have transformed natural
+language processing (NLP) [4], driving advances in questionanswering (QA) [5], text summarization [6] and domainspecific reasoning [7]. Their success has fueled adoption
+across industries, from customer service to healthcare [8],
+[9]. However, real-world deployment remains challenging due
+to nondeterminism, leading to hallucinations [10], high computational costs [11], substantial energy consumption [12],
+and latency trade-offs [13]. Considerable effort has focused
+on these issues, including increasing accuracy and reliability through advanced prompting strategies (e.g., Chain-ofThought prompting) or extensive fine-tuning [14]. However, a
+fundamental challenge persists: different LLMs exhibit varying
+performance across question/task types [15]. Moreover, recent
+evidence suggests that a single high-capability LLM is not
+always optimal; coordinated multi-LLM collaboration can
+outperform the single “best” model on real-world tasks [16].
+Inspired by machine learning (ML) ensembles [17], recent
+work explores combining multiple LLMs to improve reliability and answer quality [18], [19], as cross-model validation
+helps mitigate hallucinations and raise response quality [20].
+
+However, naive execution strategies (e.g., always querying
+all models and combining (blending) [21] their outputs, or
+always choosing a fixed “strong” subset of models) introduce
+new challenges: higher financial costs and latency, inefficient
+resource use, and sometimes lower answer quality. Moreover,
+while many systems rely on dynamic sequential or
+
+=== SECTION HEADINGS ===
+Framework for Multi-LLM Question Planning | Abstract—While large language models (LLMs) enable strong | methods [36], this randomized choice within the interval does | experiments of Section VI. | Evaluation setup. Our evaluation targets two foundational | datasets; we denote these adapted versions with an asterisk | setup, O PTI -Q runs NSGA-II with feasibility dominance and | Dataset | Method | methods use the same sampled MMLU-Pro and SimpleQA
+
+=== BENCHMARK (first 12 of 19 sentences) ===
+- On MMLU-Pro and SimpleQA under userspecified budgets, O PTI -Q improves average QoA by ≈ 58% and ≈ 41% over baselines at comparable cost, demonstrating that database-style planning yields better quality–resource trade-offs for multi-LLM QA.
+- For tuning system parameters, we construct a held-out configuration set by sampling 100 SimpleQA and 100 MMLU-Pro questions; this set is strictly disjoint from the test set in Section VI to prevent leakage.
+- For multiple-choice QA, we score single-answer questions (e.g., MMLU-Pro) by normalized exact match (binary in {0, 1}).
+- Our evaluation targets two foundational QA paradigms using specialized benchmarks: S IMPLE QA, an open-ended factual QA dataset containing 4K questions, and MMLU-P RO, a domain-specific dataset comprising 12K multiple choice questions.
+- To enable a comparison on MMLU-Pro, we treat each question as a classification and compare O PTI -Q against T HRIFT LLM [31], LLM-E NSEMBLE [55], F RUGAL GPT [29] and LLMB LENDER [21].
+- However, LLM-Blender is not budget-aware and invokes its full model set for every query, leading to different average costs across questions: ≈ 4.4×10−5 USD/query for the MMLUPro classification benchmark and ≈ 1.6×10−5 USD/query for the SimpleQA open-ended benchmark.
+- 3: QoA versus budget across two benchmarks: (a) MMLUPro, where QoA is measured as the percentage of questions answered correctly, and (b) SimpleQA, where QoA is measured as the average quality per question.
+- a) Classification-reasoning QA (MMLU-PRO): We first evaluate O PTI -Q on the MMLU-Pro benchmark, a multiplechoice QA task where each question has fixed answer options, and performance is measured by accuracy under varying budget constraints.
+- Conversely, MMLU-Pro demonstrates a much stronger return on resource investment at higher k.
+- Due to space constraints, the main paper reports NSGAII results for MMLU-Pro and SimpleQA (Figures 4a and 4b); the extended version [39] includes the corresponding levelsweep analysis for DP and Hill Climbing, which show the same qualitative trend.
+- For MMLU-Pro, QoA increases monotonically from 0.40 at Level 0 to 0.67 at Level 4 (+0.27, ≈ 66.7% relative improvement), while resource usage stabilizes after an early Level 1 calibration increase.
+- For MMLU-Pro, MAE drops from Level 0 to Level 4 for cost (1.37→0.33×10−4 USD), energy (173.8→41.5 J), latency (257.0→48.8 s), and QoA (0.58→0.34).
+
+=== ARCHITECTURE (first 12 of 38 sentences) ===
+- Opti-Q: A Constraint-Based Optimization Framework for Multi-LLM Question Planning Aamir Hamid1 , Bharg Barot1 , Satvik Racharla1 , Tim Finin1 , Primal Pappachan2 , and Roberto Yus1 University of Maryland, Baltimore County, USA.
+- We present O PTI -Q, a databaseinspired, cost-based optimizer that implements a plan-beforeexecute paradigm for multi-LLM orchestration.
+- On MMLU-Pro and SimpleQA under userspecified budgets, O PTI -Q improves average QoA by ≈ 58% and ≈ 41% over baselines at comparable cost, demonstrating that database-style planning yields better quality–resource trade-offs for multi-LLM QA.
+- Index Terms—Large language models, multi-LLM systems, query planning, multi-objective optimization.
+- Moreover, recent evidence suggests that a single high-capability LLM is not always optimal; coordinated multi-LLM collaboration can outperform the single “best” model on real-world tasks [16].
+- Moreover, while many systems rely on dynamic sequential orchestration, where later model choices depend on earlier model outputs (e.g., via LangChain-style chains) [22] or executiontime optimization for cost/throughput [23].
+- A robust multi-LLM QA system must therefore determine the best execution plan dynamically for each question, while accounting for end-to-end cost, latency, energy, and quality.
+- In Multi-LLM QA, many alternative workflows may be possible for a user question, each trading off monetary cost, latency, energy, and answer quality.
+- We therefore cast multi-LLM orchestration as a cost-based (and multi-objective) query-planning problem, where the question serves as the query, each LLM invocation is a physical operator, and an end-to-end workflow is a physical plan whose selection is guided by a model “catalog” of historical performance statistics.
+- Unlike classical query optimization, multiLLM planning must account for stochastic and semantic operator outputs (quality is uncertain and non-monotonic), outputdependent downstream costs (e.g., token lengths and content can amplify later latency/cost/energy), and inherently multidimensional objectives (quality–cost–latency–energy) under user constraints.
+- To tackle these challenges, we introduce O PTI -Q, a costbased optimizer for multi-LLM QA that selects an execution plan before issuing any model calls, mirroring how DBMS optimizers choose physical query plans prior to execution.
+- As illustrated in Figure 1, the plans generated by O PTI -Q involve combinations of parallel and sequential multi-LLM operations.
+
+=== BASELINE (first 12 of 24 sentences) ===
+- On MMLU-Pro and SimpleQA under userspecified budgets, O PTI -Q improves average QoA by ≈ 58% and ≈ 41% over baselines at comparable cost, demonstrating that database-style planning yields better quality–resource trade-offs for multi-LLM QA.
+- We evaluate our approach on two QA benchmarks, one open-ended and one multiple-choice, and compare it against four state-of-the-art baselines.
+- In both, O PTI -Q achieves superior QoA-cost efficiency, improving the average QoA by ≈ 58% and ≈ 41% over the strongest budget-aware baseline at matched per-question cost (budget level b=3).
+- We adopt a multiplicative relative-effect formulation because composition effects in our traces scale with the successor’s baseline quality (i.e., prepending a context-providing model tends to improve a weak successor proportionally more than a strong one) which an additive model does not capture.
+- DP provides a systematic baseline by enumerating canonical plan structures and propagating feasible assignment sets per structure.
+- We consider four prompting strategies: Zero-Shot (ZS) [51], Few-Shot (FS) [52], and Chain-ofThought (CoT) [14], and a baseline strategy (B) (i.e., just instructions without examples or reasoning).
+- Unless noted, all methods (O PTI -Q and baselines) were evaluated under identical budget constraints.
+- Baseline Comparison We evaluate all baseline systems under a unified cost–accuracy framework.
+- Furthermore, we adapt FrugalGPT to operate under our strict per-query budget constraint rather than its native expected-cost scheduling mechanism to align its behavior with other baselines.
+- All baseline systems were reimplemented using our selected model suite and benchmark datasets; we denote these adapted versions with an asterisk (e.g., FrugalGPT*, ThriftLLM*).
+- Hereafter, all baseline names refer to these re-implemented variants.
+- , 5}, each scaling a baseline single-model usage cost of 1.2 × 10−5 .
+
+=== ABLATION (8 sentences) ===
+- New models, fine-tuned checkpoints, prompt variants, and serving backends are represented as distinct configured LLM invocation instances with initially sparse statistics; O PTI -Q bootstraps these instances from metadata or similar invocations and refines their estimates as new benchmark runs and live traces accumulate.
+- Moreover, optimizing over Π is NP-hard even for simplified variants of our objective structure [32].
+- Due to space constraints, we present only the core mechanics below; full plan-generation details and algorithmic variants appear in the extended version [39].
+- Unless noted otherwise, in subsequent experiments, we use pruned DP as the default DP-based planner and Hill Climbing with strict Pareto dominance (i.e., without the ∆-QoA filter) as the default Hill Climbing variant, with per-question timeout matched to NSGA-II for the same question and operation limit, based on the above runtime–quality trade-offs.
+- Because LLM-E NSEMBLE lacks a budget constraint, we implement a budgeted variant that greedily selects top-K weighted models until the budget is met [55].
+- Hereafter, all baseline names refer to these re-implemented variants.
+- At the lowest budget (b=1), as shown in Figure 3(a), ThriftLLM* is competitive with the O PTI Q planner variants (about 41%), due to its routing mixture between Mistral and Qwen models and its per-question ensemble aggregation, which balance cost and model capability.
+- In contrast, all three O PTI -Q planner variants outperform these baselines.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- We tuned NSGA-II hyperparameters via grid search on a held-out stratified set (200 questions); we report the best setting and release configs/scripts.
+
+=== COST (first 11 of 159 sentences) ===
+- {ahamid2, bhargvb1, yv04378, finin, ryus}@umbc.edu, primal@pdx.edu arXiv:2607.22621v1 [cs.AI] 17 Jun 2026 1 Abstract—While large language models (LLMs) enable strong question answering (QA), budgeted deployment is complicated by nondeterminism and heterogeneous resource profiles (cost, latency, and energy).
+- We present O PTI -Q, a databaseinspired, cost-based optimizer that implements a plan-beforeexecute paradigm for multi-LLM orchestration.
+- O PTI -Q models LLM invocations as physical operators in an execution DAG and, for each question, searches for plans that optimize answer quality (QoA) while trading off financial cost, latency, and energy under user-specified resource constraints.
+- To search this space without executing each candidate plan, O PTI -Q uses P ERF DB, a statistics catalog populated and refreshed from benchmarks and execution traces, to estimate the QoA and resource costs of both individual operators and composed subplans.
+- On MMLU-Pro and SimpleQA under userspecified budgets, O PTI -Q improves average QoA by ≈ 58% and ≈ 41% over baselines at comparable cost, demonstrating that database-style planning yields better quality–resource trade-offs for multi-LLM QA.
+- However, real-world deployment remains challenging due to nondeterminism, leading to hallucinations [10], high computational costs [11], substantial energy consumption [12], and latency trade-offs [13].
+- However, naive execution strategies (e.g., always querying all models and combining (blending) [21] their outputs, or always choosing a fixed “strong” subset of models) introduce new challenges: higher financial costs and latency, inefficient resource use, and sometimes lower answer quality.
+- Moreover, while many systems rely on dynamic sequential orchestration, where later model choices depend on earlier model outputs (e.g., via LangChain-style chains) [22] or executiontime optimization for cost/throughput [23].
+- A robust multi-LLM QA system must therefore determine the best execution plan dynamically for each question, while accounting for end-to-end cost, latency, energy, and quality.
+- Database systems face a similar problem where the same declarative query can be executed by many alternative physical plans, and the optimizer uses a cost model and statistics to select a plan before execution [24].
+- In Multi-LLM QA, many alternative workflows may be possible for a user question, each trading off monetary cost, latency, energy, and answer quality.

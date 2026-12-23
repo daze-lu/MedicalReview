@@ -1,0 +1,143 @@
+=== FIRST PAGES (title, authors, abstract) ===
+TCP-MCP: Landscape-Guided Co-Evolution of
+Prompts and Communication Topologies for
+Multi-Agent Systems
+
+arXiv:2605.27850v1 [cs.AI] 27 May 2026
+
+Yi Ding1 Zijie Xuan2 Haowei Zhou3 Zhenyu Ju4 Xiaoxiao Dong1
+Jingwen Zhang5 Xingyu Zhu6∗ Leixin Sun7 Haochi Zhang8
+1
+National Institute of Metrology, China
+2
+University of California, Berkeley
+3
+Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences
+4
+Nanjing University of Chinese Medicine
+5
+WEEX Exchange
+6
+National University of Singapore
+7
+Wuhan University
+8
+Peking University
+dingyiapply@163.com
+
+Abstract
+Effective multi-agent systems cannot be designed by selecting prompts or communication graphs in isolation. Agent behavior depends on the information an
+agent receives, while the usefulness of a communication edge depends on how
+the receiving agent interprets and uses that information. We propose TCP-MCP
+(Topology-Coupled Prompting for Multi-Agent Collaborative Problem-Solving), a
+co-evolution framework that searches agent prompts and communication topologies
+as a unified genome. TCP-MCP uses an initialization-time landscape probe to
+calibrate early search behavior, and then relies on Pareto-front diagnostics to adapt
+exploration under three objectives: task performance, token cost, and structural
+complexity. Using the same DeepSeek-V3.2 backbone across all methods, TCPMCP achieves 82.66%, 89.96%, and 96.61% accuracy on MMLU-Pro, MMLU,
+and GSM8K, respectively. Across the three benchmarks, it consistently outperforms automated graph-generation baselines and achieves competitive accuracy
+relative to debate-style systems, while using up to 5.69× fewer tokens than those
+systems at the reported operating points. These results show that jointly evolving
+prompts and communication structure provides a practical route to cost-aware and
+task-adaptive multi-agent system design in controlled evaluations.
+
+1
+
+Introduction
+
+LLM-based multi-agent systems (MAS) support reasoning by assigning roles, exchanging intermediate reasoning, and aggregating outputs. As these systems become more capable, performance depends
+not only on each agent’s prompt, but also on how agents are organized, what information passes
+between them, and which topology governs exchange. MAS construction is therefore a system-level
+design problem, rather than a direct extension of single-agent prompt engineering.
+Current MAS design workflows remain fragmented. Single-agent reasoning methods such as Complex
+CoT [5] and Self-Consistency [12] improve inference within one model. Multi-agent protocols such
+as LLM-Debate [4] and LLM-Blender [8] introduce interaction and aggregation. General frameworks
+∗ Corresponding author.
+
+Preprint.
+
+such as AutoGen [14], ChatDev [11], and MetaGPT [7] simplify workflow construction, while
+topology-oriented methods such as GPTSwarm [17] and G-Designer [15] automate part of the
+communication-structure design process. These approaches, however, often fix the communication
+structure, optimize topology separately from prompts, or rely on reusable templates. This separation
+misses a central property of MAS design: prompt behavior and topology are coupled. A prompt that
+works under one communication pattern may fail under another, and an edge is useful only when
+the receiving agent is instructed to interpret and use the transmitted reasoning. We provide a more
+detailed discussion of related work in Appendix A. This coupling raises two challenges: how to move
+beyond fixed architectural priors and op
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Evaluation | Methods | Experiments | Experimental Setup | Method | Conclusion, Limitations, and Future Work | Related Work | Dataset | experiments, and baseline reruns. | Ablation Study Details
+
+=== BENCHMARK (first 12 of 33 sentences) ===
+- Using the same DeepSeek-V3.2 backbone across all methods, TCPMCP achieves 82.66%, 89.96%, and 96.61% accuracy on MMLU-Pro, MMLU, and GSM8K, respectively.
+- We evaluate TCP-MCP on MMLU, MMLU-Pro, and GSM8K under a unified backbone, showing that it outperforms strong baselines such as G-Designer.
+- We evaluate TCP-MCP on MMLU [6], MMLU-Pro [13], and GSM8K [1], covering broad-domain question answering, high-distraction option analysis, and 5 Table 1: Main results on MMLU, MMLU-Pro, and GSM8K.
+- MMLU Method Zero-shot PHP Complete Graph GPTSwarm LLM-Blender G-Designer Complex CoT Self-Consistency LLM-Debate Random Graph AutoGen ChatDev MetaGPT TCP-MCP MMLU-Pro GSM8K Acc.
+- For search, we sample fixed development subsets of 80, 100, and 40 questions for MMLU, MMLU-Pro, and GSM8K from the original test collections.
+- Table 1 shows that TCP-MCP outperforms G-Designer, the strongest automated graph-generation baseline, on all three benchmarks, raising accuracy from 87.90 to 89.96 on MMLU, 79.32 to 82.66 on MMLU-Pro, and 95.81 to 96.61 on GSM8K.
+- We show MMLU and MMLU-Pro because they contain visible trade-off fronts; GSM8K is omitted because the selected operating region does not form a visually informative trade-off front.
+- LLM-Debate, it is 0.88 points lower on MMLU with 4.59× fewer tokens, 1.01 points lower on MMLU-Pro with 5.69× fewer tokens, and 1.13 points higher on GSM8K with 4.09× fewer tokens.
+- On MMLU-Pro, it slightly exceeds Random Graph while using about 3.41× fewer tokens.
+- On MMLU, we select the highest-accuracy point with competitive token cost, while on MMLU-Pro we avoid a much higher-cost point that gives only a small accuracy gain.
+- The transferred genomes remain competitive, with accuracy drops of 1.54 points from MMLU to MMLU-Pro and 1.20 points from MMLU-Pro to MMLU.
+- TCP-MCP achieves the best GPT-4 accuracy among the compared methods on all three benchmarks, with the largest gain on MMLU-Pro.
+
+=== ARCHITECTURE (first 12 of 41 sentences) ===
+- We propose TCP-MCP (Topology-Coupled Prompting for Multi-Agent Collaborative Problem-Solving), a co-evolution framework that searches agent prompts and communication topologies as a unified genome.
+- Across the three benchmarks, it consistently outperforms automated graph-generation baselines and achieves competitive accuracy relative to debate-style systems, while using up to 5.69× fewer tokens than those systems at the reported operating points.
+- These results show that jointly evolving prompts and communication structure provides a practical route to cost-aware and task-adaptive multi-agent system design in controlled evaluations.
+- 1 Introduction LLM-based multi-agent systems (MAS) support reasoning by assigning roles, exchanging intermediate reasoning, and aggregating outputs.
+- Multi-agent protocols such as LLM-Debate [4] and LLM-Blender [8] introduce interaction and aggregation.
+- We provide a more detailed discussion of related work in Appendix A.
+- We formulate joint prompt and topology optimization for multiagent systems as a simultaneous co-evolution problem over a unified genome.
+- The results further show that TCP-MCP discovers task-adaptive collaboration structures while exposing clear Pareto trade-offs among performance, cost, and complexity.
+- 2 Preliminaries 2.1 Notations and Problem Formulation We model a multi-agent system (MAS) as a directed graph G = (V, E), where each node is a role-specific agent and each edge specifies a communication link.
+- The final prediction is produced by a decision node vdec , which aggregates the relevant outputs from sink nodes.
+- Q1–Q3 are reported in this section, and additional discussion of sensitivity and design choices, including implementation-constant and budget effects, is provided in the appendix.
+- MMLU Method Zero-shot PHP Complete Graph GPTSwarm LLM-Blender G-Designer Complex CoT Self-Consistency LLM-Debate Random Graph AutoGen ChatDev MetaGPT TCP-MCP MMLU-Pro GSM8K Acc.
+
+=== BASELINE (first 12 of 27 sentences) ===
+- Across the three benchmarks, it consistently outperforms automated graph-generation baselines and achieves competitive accuracy relative to debate-style systems, while using up to 5.69× fewer tokens than those systems at the reported operating points.
+- MAS construction is therefore a system-level design problem, rather than a direct extension of single-agent prompt engineering.
+- Single-agent reasoning methods such as Complex CoT [5] and Self-Consistency [12] improve inference within one model.
+- We evaluate TCP-MCP on MMLU, MMLU-Pro, and GSM8K under a unified backbone, showing that it outperforms strong baselines such as G-Designer.
+- Small annotations indicate baseline-minus-TCP-MCP differences; blue upward arrows denote larger values than TCP-MCP, and orange downward arrows denote smaller values.
+- MMLU Method Zero-shot PHP Complete Graph GPTSwarm LLM-Blender G-Designer Complex CoT Self-Consistency LLM-Debate Random Graph AutoGen ChatDev MetaGPT TCP-MCP MMLU-Pro GSM8K Acc.
+- For baselines involving structural search, we rerun them under the same evaluation protocol and comparable budget constraints.
+- 4.2 Superiority (Q1) We evaluate selected Pareto solutions on held-out test sets against single-agent baselines, fixedtopology MAS variants, and automated design baselines under the same backbone and protocol.
+- Table 1 shows that TCP-MCP outperforms G-Designer, the strongest automated graph-generation baseline, on all three benchmarks, raising accuracy from 87.90 to 89.96 on MMLU, 79.32 to 82.66 on MMLU-Pro, and 95.81 to 96.61 on GSM8K.
+- Drop Method MMLU M-Pro GSM8K MMLU MMLU-Pro MMLU MMLU-Pro MMLU MMLU-Pro MMLU-Pro MMLU 89.96 82.66 81.12 88.76 Vanilla Self-Cons.
+- TCP-MCP improves over graph-generation baselines and exposes Pareto trade-offs among accuracy, cost, and complexity.
+- The selected operating points can require more tokens than lower-cost baselines, although the search exposes this trade-off.
+
+=== ABLATION (first 12 of 22 sentences) ===
+- 4.2 Superiority (Q1) We evaluate selected Pareto solutions on held-out test sets against single-agent baselines, fixedtopology MAS variants, and automated design baselines under the same backbone and protocol.
+- We first examine role structures selected by the final Pareto elites, then analyze operator and coupling ablations.
+- Operator ablations test TCP-MCP’s internal search components, while coupling ablations test whether prompt–topology design is better optimized jointly than in sequential stages under the same evaluation and selection protocol.
+- We ablate four variants of the genome search over M = (G, P ).
+- Table 4: Ablation analysis for effectiveness and the staged optimization variant (Q3).
+- AB4 is a staged coupling ablation: it first optimizes prompts under a fixed topology, then fixes the prompt configuration and searches topology.
+- This variant tests whether prompt–topology design can be separated into sequential phases.
+- Among operator ablations, removing structural crossover yields the largest drop on MMLU-Pro (-2.51pp), suggesting that local perturbations do not replace module-level recombination.
+- The staged variant AB4 underperforms full TCP-MCP across the three benchmarks.
+- Together, these ablations support TCP-MCP’s search components and the treatment of prompts and communication topology as an interdependent design object under the evaluated search and reporting protocol.
+- The ablations show that prompt–topology co-evolution outperforms the prompt-first topology-search variant.
+- Because full multi-seed evolutionary runs are computationally expensive, our ablation and transfer analyses are interpreted as directional evidence rather than as full multi-seed significance tests.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- For search, we sample fixed development subsets of 80, 100, and 40 questions for MMLU, MMLU-Pro, and GSM8K from the original test collections.
+
+=== COST (first 12 of 109 sentences) ===
+- TCP-MCP uses an initialization-time landscape probe to calibrate early search behavior, and then relies on Pareto-front diagnostics to adapt exploration under three objectives: task performance, token cost, and structural complexity.
+- Across the three benchmarks, it consistently outperforms automated graph-generation baselines and achieves competitive accuracy relative to debate-style systems, while using up to 5.69× fewer tokens than those systems at the reported operating points.
+- These results show that jointly evolving prompts and communication structure provides a practical route to cost-aware and task-adaptive multi-agent system design in controlled evaluations.
+- It returns a Pareto set of MAS designs that trade off task performance, token cost, and structural complexity.
+- The framework combines coupled evolutionary operators, Pareto-diagnostic adaptive control, and multiobjective selection over task performance, token cost, and structural complexity.
+- The results further show that TCP-MCP discovers task-adaptive collaboration structures while exposing clear Pareto trade-offs among performance, cost, and complexity.
+- Given an evaluation set D, we optimize task accuracy, token cost, and structural complexity.
+- Let A(M ) denote task accuracy, C(M ) denote token cost, and K(G) = |V | + |E| denote graph complexity.
+- exploit + Adaptive operator adjustment + Adaptive guidance it y lex mp co f3 ( Diverse Pareto solutions Iterate until convergence or budget is reached.
+- We compute a scalar preference score S(M ) that rewards accuracy while penalizing token cost and normalized graph complexity during the initial landscape probe: S(M ) = A(M )k , (C(M )/T0 )γ · K̄(G)β (4) where T0 normalizes cost, K̄(G) = 1 + K(G)/K0 is a graph complexity term, K0 > 0 normalizes graph complexity, and k, γ, β > 0 control the relative emphasis of the objectives.
+- Fitness Distance 0 Correlation (FDC) is then computed over the initialized population P0 = {Mj }nj=1 as:  0 0 FDC = Spearman {S(Mj )}nj=1 , {d(Mj , M ⋆ )}nj=1 , (5) where M ⋆ = arg maxMj ∈P0 S(Mj ) is the current best individual under S(M ) and d(Mj , M ⋆ ) denotes genome distance to M ⋆ .
+- It first builds a diverse population with Latin Hypercube Sampling (LHS) [10], instantiates the sampled prompt–topology configurations as executable systems, and computes FDC [9] as a coarse initialization signal.

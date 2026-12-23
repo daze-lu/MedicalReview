@@ -1,0 +1,112 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at ICLR 2026
+
+T OWARDS S CALABLE OVERSIGHT
+VIA PARTITIONED H UMAN S UPERVISION
+Ren Yin1,2 Takashi Ishida2,1 Masashi Sugiyama2,1
+1
+The University of Tokyo 2 RIKEN
+
+arXiv:2510.22500v2 [cs.LG] 24 Feb 2026
+
+A BSTRACT
+As artificial intelligence (AI) systems approach and surpass expert human performance across a broad range of tasks, obtaining high-quality human supervision for
+evaluation and training becomes increasingly challenging. Our focus is on tasks
+that require deep knowledge and skills of multiple domains, where this bottleneck
+is severe. Unfortunately, even the best human experts are knowledgeable only in a
+single narrow area, and will not be able to evaluate the correctness of advanced AI
+systems on such superhuman tasks. However, based on their narrow expertise, humans may provide a weak signal, i.e., a complementary label indicating an option
+that is incorrect. For example, a cardiologist could state that “this is not related to
+any cardiovascular disease,” even if they cannot identify the true disease. Based
+on this weak signal, we propose a scalable oversight framework that enables us
+to evaluate frontier AI systems without the need to prepare the ground truth. We
+derive an unbiased estimator of top-1 accuracy from complementary labels and
+quantify how many complementary labels are needed to match the variance of
+ordinary labels. We further introduce two estimators to combine scarce ordinary
+labels with abundant complementary labels. We provide finite-sample deviation
+guarantees for both complementary-only and the mixed estimators. Empirically,
+we show that we can evaluate the output of large language models without the
+ground truth, if we have complementary labels. We further show that we can train
+an AI system with such weak signals: we show how we can design an agentic
+AI system automatically that can improve itself with this partitioned human supervision. Our code is available at § Towards Scalable Oversight via Partitioned
+Human Supervision.
+
+1
+
+I NTRODUCTION
+
+As foundation models and artificial intelligence (AI) systems (OpenAI, 2025a; Anthropic, 2025;
+DeepSeek, 2025; DeepMind, 2025) approach and in some areas surpass expert human performance,
+supervision itself becomes a key bottleneck. Current alignment pipelines such as supervised finetuning (SFT), reinforcement learning from human feedback (RLHF; Ziegler et al. (2019); Stiennon
+et al. (2020); Ouyang et al. (2022)), or reinforcement learning from verifiable rewards (RLVR; Shao
+et al. (2024); Yu et al. (2025); Lambert et al. (2025)) presuppose that humans can reliably provide
+supervision or design verifiers for training and evaluation. Yet for the superalignment regime (Bowman et al., 2022), future models will tackle problems whose solutions are too technical or too crossdisciplinary for any single human to verify comprehensively. When we cannot produce ground truth
+or prepare automated verifiers, how should we evaluate and train such systems?
+We begin from an observation about the expertise in high-skill domains in the human society
+(Wuchty et al., 2007). As tasks grow in difficulty, human experts specialize ever more narrowly:
+cardiology vs. oncology in medicine, sector-specific analysts in finance, or sub-subfields in science.
+Specialists can often make local determinations with high precision, e.g., a cardiologist might say,
+“this is not a cardiovascular disease,” while an oncologist might point out, “this pattern is never
+seen in the
+
+=== SECTION HEADINGS ===
+approach would be to count the | evaluation data (e.g. the plug-in w | DATA L ABELING AND E STIMATION P ROTOCOL | evaluation data (e.g., the plug-in w
+
+=== BENCHMARK (6 sentences) ===
+- With finite ordinary labels and (K − 1)-times complementary labels (where K is the number of choices), Ord and Comp-no can occasionally yield point estimates that are numerically closer to Ord-Eval (as seen in MedQA and GPQA).
+- To further examine whether the closed-form coefficient yields the optimal trade-off, we conduct an ablation on MedQA-USMLE by varying the number of complementary labels from nc = no to nc = 20no (with no = 300).
+- MMLU-Pro: A more robust and challenging multi-task language understanding benchmark.
+- H B ENCHMARK D ETAILS From MMLU-Pro (Wang et al., 2024b), we select only the 10-option questions, yielding 9,795 examples.
+- MedQA-USMLE (Jin et al., 2021) and GPQA (Rein et al., 2024) are both four-option multiple-choice benchmarks; for GPQA we adopt the extended version for broader coverage.
+- Ord and Comp-no can occasionally produce point estimates that are numerically closer to Ord-Eval (as in MedQA and GPQA).
+
+=== ARCHITECTURE (first 12 of 16 sentences) ===
+- Debate (Khan et al., 2024) elicits truth via adversarial arguments that a judge selects among.
+- For practical plug-in forms and further discussion, see Appendix G.
+- Each dataset is evaluated on all five metrics using gpt-5-nano (OpenAI, 2025b), with three independent runs averaged; aggregated outcomes are summarized in Table 1.
+- (2025), we include C OT (Wei et al., 2022), C OT-SC (Wang et al., 2023), SelfRefine (Madaan et al., 2023), LLM Debate (Du et al., 2024), Step-back Abstraction (Zheng et al., 2024), Quality-Diversity (Lu et al., 2025), and Role Assignment (Xu et al., 2025) as manually designed baselines, and compare against ADAS (Hu et al., 2025) and AFlow (Zhang et al., 2025b).
+- Among the many scalable oversight protocols (such as weak-to-strong generalization (Burns et al., 2024), easyto-hard generalization (Sun et al., 2024), debate (Khan et al., 2024), and RLAIF (Bai et al., 2022)), our approach may seem similar to iterated amplification/IDA (Christiano et al., 2018) and recursive task decomposition (Wu et al., 2021) at a glance.
+- Agentic systems LLMs have inspired a wide range of system architectures (Wei et al., 2022; Wang et al., 2023; Madaan et al., 2023; Shinn et al., 2023), in particular by incorporating multiple LLMs into collaborative frameworks (Du et al., 2024; Liu et al., 2024; Chen et al., 2024; Wu et al., 2024; Wang et al., 2024c).
+- The end-to-end service may look open-ended, but it can often be separated into different sectors or a hierarchical structure.
+- AgentVerse: Facilitating multi-agent collaboration and exploring emergent behaviors.
+- Improving Factuality and Reasoning in Language Models through Multiagent Debate.
+- A dynamic LLM-powered agent network for task-oriented agent collaboration.
+- Unleashing the emergent cognitive synergy in large language models: A task-solving agent through multi-persona self-collaboration.
+- AutoGen: Enabling next-gen LLM applications via multi-agent conversations.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- The last column reports the macro-average across datasets (counting Math and Math-COT separately).
+- Among mixture estimators, IVW consistently improves over the equal-weighted baseline in within-run standard deviation (IVW-0.5), confirming that inverse-variance weight- (a) Optimal w vs.
+- ing provides the optimal linear combinaFigure 2: Comparison of optimal weighting and baseline tion of ordinary and complementary la(w = 0.5).
+- ML further achieves narrower inter- variance compared to the equal-weighted baseline, demonvals owing to its joint likelihood formula- strating more reliable estimation with limited samples.
+- In particular, when A is close to 1—as suggested by the Ord-Eval K 1 + AK+K−2 A+K−2 AK+K−2 reference—the optimal weight approaches 12 , explaining why in Table 1 the IVW estimator often performs similarly to the ordinary baseline.
+- As shown in Figure 2, when nc ≈ 3no (the setting used in Table 1), the optimal weight is close to the fixed baseline w = 0.5.
+- However, for nc < no or nc > 6no , the optimal variance is consistently lower than the baseline.
+- By contrast, the fixed baseline cannot adapt, leading to consistently higher variance.
+- Across GPQA, Math-MC, and Medical Abstract, agentic systems guided by weak complementary signals (ADAS and AFlow) consistently outperform manually designed baselines.
+- (2025), we include C OT (Wei et al., 2022), C OT-SC (Wang et al., 2023), SelfRefine (Madaan et al., 2023), LLM Debate (Du et al., 2024), Step-back Abstraction (Zheng et al., 2024), Quality-Diversity (Lu et al., 2025), and Role Assignment (Xu et al., 2025) as manually designed baselines, and compare against ADAS (Hu et al., 2025) and AFlow (Zhang et al., 2025b).
+- Figure 3 compares ADAS and AFlow against strong baselines on GPQA, Math-MC, and Medical Abstracts.
+- transformed complementary accuracy) leads to different outcomes depending on task difficulty, the overall pattern remains robust: weak signals suffice to improve performance beyond established baselines, with additional variance analysis provided in Appendix K.
+
+=== ABLATION (7 sentences) ===
+- Based on this weak signal, we propose a scalable oversight framework that enables us to evaluate frontier AI systems without the need to prepare the ground truth.
+- Empirically, we show that we can evaluate the output of large language models without the ground truth, if we have complementary labels.
+- As a proof-of-concept, we use finance and medical benchmarks to demonstrate that partitioned feedback from sector analysts or highly-specialized doctors enable accurate model evaluation without the ability to solve the task alone.
+- 3) We demonstrate empirically that these estimators enable both evaluation and training without the full ground truth.
+- To further examine whether the closed-form coefficient yields the optimal trade-off, we conduct an ablation on MedQA-USMLE by varying the number of complementary labels from nc = no to nc = 20no (with no = 300).
+- For ADAS and AFlow, we follow the original protocol (see Appendix J), computing both complementary and transformed complementary accuracy on the validation set and reporting the better-performing variant.
+- For these cases, a wide range of complementary-label variants has been studied, such as biased complementary labels (Yu et al., 2018; Wang et al., 2024a), noisy complementary labels (Ishiguro et al., 2022), and multiple complementary labels (Feng et al., 2020).
+
+=== SAMPLE_SIZE (2 sentences) ===
+- Since the original dataset contains only 496 samples (comparable to GPQA), we extend it following their released code, resulting in 3,269 samples; we refer to this as EDINET-Bench Extended.
+- Ord Ordinary-label estimator based on no = 300 samples per dataset (no = 120 for GPQA due to dataset size).
+
+=== COST (8 sentences) ===
+- 3.2 B ENCHMARK E VALUATION IN R EAL -W ORLD TASKS To demonstrate the practicality of our method in real-world scenarios, we conduct proof-of-concept experiments for estimation and learning under partitioned human supervision, as directly collecting superhuman tasks would be prohibitively costly.
+- We define the accuracy computed by q as complementary accuracy and apply Eq.
+- Complementary labels (Ishida et al., 2017; 2019; Yu et al., 2018; Wang et al., 2024a; 2025), in particular, provide “not-this-class” in9 Published as a conference paper at ICLR 2026 formation, with the traditional motivation of reducing annotation cost.
+- In Proceedings of the European conference on computer vision, 2018.
+- For the 0–1 loss ℓ(k, Ŷ ) = I{Ŷ ̸= k}, we compute ℓ̄(k, Ŷ ) = −(K − 1) I{Ŷ ̸= k} + K X I{Ŷ ̸= j} j=1 = −(K − 1) I{Ŷ ̸= k} + (K − 1) = (K − 1) I{Ŷ = k}.
+- 9: end if 10: end for P P 11: Compute So = j zj , Sc = i wi .
+- 12: Option A (ML): return A bord , A bcomp , and b bIVW with plug-in confidence 13: Option B (IVW): compute A w, then return A interval.
+- Accuracy is computed directly from the proportion of correct ordinary labels.

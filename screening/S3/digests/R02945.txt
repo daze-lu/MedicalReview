@@ -1,0 +1,118 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedKGent: A Large Language Model Agent Framework for
+Constructing Temporally Evolving Medical Knowledge Graph
+Duzhen Zhang∗1 , Zixiao Wang∗1 , Zhong-Zhi Li∗2 , Yahan Yu3 , Shuncheng Jia2 , Jiahua Dong1 ,
+Haotian Xu4 , Xing Wu2 , Yingying Zhang5 , Tielin Zhang6 , Jie Yang7 , Xiuying Chen†1 , and Le
+Song†1,8
+
+arXiv:2508.12393v3 [cs.CL] 24 Jul 2026
+
+1
+
+Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE
+2
+University of Chinese Academy of Sciences, Beijing, China
+3
+Kyoto University, Kyoto, Japan
+4
+Tsinghua University, Beijing, China
+5
+East China Normal University, Shanghai, China
+6
+Center for Excellence in Brain Science and Intelligence Technology, Chinese Academy of Sciences, Shanghai, China
+7
+Brigham and Women’s Hospital, Harvard Medical School, Boston, MA, USA
+8
+GenBio AI, San Francisco, USA
+∗
+Contribute equally.
+†
+Corresponding author. Email: xiuying.chen@mbzuai.ac.ae; le.song@mbzuai.ac.ae.
+
+Abstract
+The rapid expansion of medical literature challenges the scalable structuring of domain knowledge. Knowledge Graphs (KGs) offer a solution, yet current construction methods lack generalizability and ignore the temporal dynamics of evolving knowledge. To address this, we introduce MedKGent, a Large Language Model (LLM)
+agent framework for building temporally evolving medical KGs. Using over 10 million PubMed abstracts from
+1975 to 2023, MedKGent incrementally constructs a KG daily via two specialized agents. The Extractor Agent
+identifies knowledge triples and assigns confidence scores, while the Constructor Agent integrates these triples
+into a temporal graph, reinforcing recurring knowledge and resolving conflicts. The resulting KG contains
+156,275 entities and 2,971,384 triples, making it, to our knowledge, the largest LLM-derived medical KG to
+date. Automated and expert assessments showed triple-validity rates approaching 90%. In downstream evaluations, MedKGent-KG significantly improved retrieval-augmented generation for five LLMs across seven medical
+question-answering benchmarks. Together, these results position MedKGent as a scalable and temporally aware
+infrastructure for medical knowledge representation and literature-grounded AI research.
+
+1
+
+1
+
+Introduction
+
+The rapid expansion of medical literature presents mounting challenges for organizing, synthesizing, and accessing
+structured domain knowledge [1]. With millions of publications spanning decades and disciplines, clinicians
+and researchers increasingly struggle to keep pace with new findings, reconcile conflicting evidence, and extract
+actionable insights from an ever-growing body of unstructured text [2]. These challenges underscore the need for
+scalable approaches that can transform unstructured medical literature into structured representations to support
+data-driven discovery and literature-grounded AI reasoning [3, 4].
+Knowledge Graphs (KGs) offer a powerful paradigm for organizing biomedical knowledge by representing
+entities and their relations as relational triples [5, 6]. By encoding semantic content and contextual connections in
+a graph-based form, KGs enable machine reasoning, large-scale knowledge integration, and interpretable downstream analysis [7, 8]. They have been widely applied to a range of biomedical research and informatics tasks, including drug repurposing studies, disease-gene association analysis, and knowledge-augmented biomedical question answering [9–11]. More recently, KGs have been increasingly integrated into Large Language M
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | data-driven discovery and literature-grounded AI reasoning [3, 4]. | Results | Method overview. | Discussion | Methods | Data Preprocessing. | Data availability | datasets/ShowerMaker/MedKGent-KG. | Methods in Natural Language Processing, pages 1107–1128, 2024. | Datasets
+
+=== BENCHMARK (5 sentences) ===
+- To assess downstream utility, we evaluated knowledge-augmented question answering on seven medical QA datasets, including four widely used benchmarks, MMLU-Med, MedQA-US, PubMedQA*, and BioASQ-Y/N [49], and three recently released differential diagnosis datasets: MedDDx-Basic, MedDDx-Intermediate, and MedDDx-Expert [50].
+- These include four widely used datasets [49]—MMLU-Med, MedQA-US, PubMedQA*, and BioASQ-Y/N—covering a broad range of medical knowledge and reasoning tasks, as well as MedDDx, a newly introduced diagnostic reasoning benchmark suite [50].
+- On MedQA-US, OurKG-based RAG improves accuracy by up to 8.4 percentage points over direct answering (e.g., GPT-3.5-turbo: 0.599 to 0.683) and consistently outperforms SemMedDB-based RAG across all evaluated models.
+- On knowledge-intensive but less ambiguous tasks such as MMLU-Med and BioASQ-Y/N, improvements are smaller but remain consistent, with OurKG achieving the highest overall accuracy among all evaluated settings.
+- Radar plots showing accuracy on MMLU-Med, MedQA-US, PubMedQA*, and BioASQ-Y/N.
+
+=== ARCHITECTURE (10 sentences) ===
+- Moreover, most existing LLM-based KG construction methods treat medical literature as a static corpus, aggregating extracted relations without explicit consideration of temporal provenance.
+- 3 Discussion The rapid growth and increasing complexity of biomedical literature pose persistent challenges for organizing, synthesizing, and extracting actionable knowledge from large volumes of unstructured text.
+- We therefore adopt an abstracts-first strategy as a pragmatic and reproducible baseline, and plan PubMed Central (PMC) full-text integration as a staged extension requiring specialized parsers and provenance-aware evidence aggregation.
+- Nonetheless, further work on adversarial testing, model calibration, cross-model consensus, and external expert-annotated benchmarks remains necessary to improve reliability.
+- Demonstrating direct impact on clinical outcomes, however, will require multidisciplinary collaboration, institutional partnerships, and appropriate governance frameworks.
+- A small proportion of abstracts exceeded 500 words; for clarity, all abstracts longer than 500 words were aggregated into a single group, while a considerable number were shorter than 100 words.
+- Articles published before 1965 were rare and were aggregated for reference.
+- These identifiers facilitate downstream tasks such as entity disambiguation, merging, and retrieval—critical steps for accurate graph construction by the Constructor Agent.
+- The initial dataset displayed a long-tail distribution, with abstracts shorter than 100 words or longer than 500 words (aggregated for clarity) being infrequent and often containing uninformative content.
+- Records from before 1965 were sparse and aggregated, while data from 2024 were excluded due to incompleteness.
+
+=== BASELINE (7 sentences) ===
+- Pretrained on large-scale, heterogeneous corpora, LLMs support flexible, zero-shot information extraction with minimal supervision and can accommodate emerging relation types through prompt engineering without fixed schemas or retraining [36, 37].
+- Inspired by the self-consistency principle [44–46], the Extractor Agent uses samplingbased confidence estimation to assign an initial confidence score to each triple.
+- We therefore adopt an abstracts-first strategy as a pragmatic and reproducible baseline, and plan PubMed Central (PMC) full-text integration as a staged extension requiring specialized parsers and provenance-aware evidence aggregation.
+- To assign an initial confidence score to each extracted relational triple, the Extractor Agent employs a samplingbased confidence estimation strategy during LLM inference, inspired by the self-consistency principle [44–46,58].
+- Self-Consistency Improves Chain of Thought Reasoning in Language Models.
+- Confidence improves self-consistency in llms.
+- Universal Self-Consistency for Large Language Models.
+
+=== ABLATION (first 12 of 13 sentences) ===
+- As shown in Figure 1 b, for a given biomedical abstract (e.g., PubMed ID 10494624), the Extractor Agent first utilizes the PubTator3 tool [54] to identify entities across six categories: Gene, Disease, Chemical, Variant, Species, and CellLine.
+- As shown in Figure 2 a, the node distribution is predominantly dominated by Gene and Chemical nodes, with smaller proportions of other entities such as Disease, Variant, Species, and CellLine.
+- This module annotates six categories of biomedical entities—genes, diseases, chemicals, variants, species, and cell lines—producing an entity set E = {e1 , e2 , · · · } extracted from a given abstract A.
+- Exact Keywords list all textual variants of the entity within the abstract (standardized to lowercase and mapped to a single identifier), while Semantic Embedding represents the entity as a 768-dimensional vector generated using the BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext model [55].
+- Node distribution within the KG, with Gene and Chemical nodes predominating, and smaller proportions of Disease, Variant, Species, and CellLine.
+- Entity Type Terminology You will be given: Gene NCBI Gene Disease MeSH (Medical Subject Headings) Chemical MeSH (Medical Subject Headings) Variant dbSNP, otherwise HGNV format Species NCBI Taxonomy Cell Line Cellosaurus An abstract from a biomedical research paper.
+- Each entity is formatted as: "Entity Name (Alias1, Alias2) | Entity Type" - Entity Type is one of: Disease, Chemical, Gene, Species, Variant, CellLine - Some entities may have no aliases or several aliases (separated by ', ' within parentheses) c A list of allowed relationships, separated by ' ; ‘.
+- The Cause relationship typically occurs between Chemical and Disease, Variant and Disease, Disease and Variant.
+- The Inhibit typically occurs between Disease and Gene, Chemical and Variant.
+- The Interact relationship typically occurs between two Genes, Gene and Chemical, Chemical and Gene, two Chemicals, Chemical and Variant, Variant and Chemical.
+- The Prevent typically occurs between Disease and Variant, Variant and Disease.
+- The Stimulate relationship typically occurs between Disease and Gene, Chemical and Variant.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- A random subset comprising 1% of the abstracts (n = 34,725), resulting in 83,438 extracted triples, was selected for evaluation.
+- Specifically, for an extraction prompt, the agent performs N parallel stochastic inferences (with N =50), yielding 1 N N sets of candidate triples, denoted as {Tcandi , · · · , Tcandi }.
+
+=== COST (10 sentences) ===
+- Two PhD-level annotators with interdisciplinary expertise in medicine and computer science independently reviewed a subset of 1,000 abstracts, encompassing 2,767 extracted triples.
+- Finally, inter-rater agreement across all evaluators—including two human experts and two LLMs—was quantified using pairwise Cohen’s kappa coefficients computed on a shared evaluation subset (Figure 3 g) [56].
+- However, large-scale full-text ingestion presents substantial practical challenges, including legal and licensing constraints, heterogeneous document structures, the need for table and figure parsing (often involving OCR), increased noise and redundancy, and significantly higher computational and storage costs.
+- This setup significantly reduces costs compared to commercial LLM APIs, particularly given the large volume of abstracts processed, and provides greater flexibility for system optimization, including improved message queue throughput and processing speed.
+- For the remaining triples, the agent computes initial confidence scores based on their frequency of occurrence across the N inference runs.
+- We assessed the quality of relational triples extracted by the Extractor Agent through both automated and manual evaluations, leveraging two SOTA LLMs—GPT-4.1 [47] and DeepSeek-v3 [48]—as well as two PhDlevel annotators with interdisciplinary expertise in medicine and computer science.
+- The precision, recall, and F1 -score of the automatic evaluations were computed as: P recision = TP 2 × P recision × Recall TP , Recall = , F1 = , TP + FP TP + FN P recision + Recall (3) where TP, FP, and FN represent true positives, false positives, and false negatives, respectively.
+- The Kappa coefficient was computed as: p0 − pe , (4) κ= 1 − pe where p0 represents the observed agreement and pe denotes the expected agreement by chance.
+- Specifically, the embedding of the query entity is computed using the same model employed for generating node-level semantic representations (i.e., BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext [55]) and is compared against the Semantic Embedding of all nodes in the KG using cosine similarity.
+- International Journal of Computer Trends and Technology, 38(1):46–50, 2016.

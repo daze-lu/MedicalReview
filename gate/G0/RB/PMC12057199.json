@@ -1,0 +1,210 @@
+{
+  "study_key": "PMC12057199",
+  "title": "Performance of single-agent and multi-agent language models in Spanish language medical competency exams",
+  "coder": "RB",
+  "paper_type": "benchmark/comparison (evaluates existing MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "GPT-4o run in single-agent prompting configurations and in multi-agent configurations (simple voting, Borda count, weighted voting, MedAgents, MDAgents) on EUNACOM (Chile national medical licensing exam) Spanish MCQs; image-based/multimodal items excluded (Methods: 'EUNACOM as a Benchmark')."
+  },
+  "mas_arms": [
+    {
+      "name": "Simple voting (six independent GPT-4o agents, majority vote)",
+      "is_proposed": false,
+      "n_agents": 6,
+      "n_rounds": "1 (single independent response per agent; no interaction)",
+      "calls_per_question_reported": 6,
+      "calls_per_question_derivable": "yes: 6 agents x 1 call = 6 (matches mean API calls in Table 1)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "vote",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "parallel independent agents with no inter-agent communication; answers pooled by majority vote (topology 'other' = parallel + aggregator)"
+      ]
+    },
+    {
+      "name": "Borda count voting (GPT-4o agents, rank-based aggregation)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "1 (independent responses; no interaction)",
+      "calls_per_question_reported": 6,
+      "calls_per_question_derivable": "reported directly (6.00 mean API calls, Table 1); consistent with 6 agents x 1 call if the same six-agent pool as simple voting is used (agent count stated explicitly only for simple voting)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "rank",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": true,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "Borda count presented by the authors as a confidence-based weighting scheme 'to reflect agent certainty in the consensus' (Methods: Multiagent configuration)"
+      ]
+    },
+    {
+      "name": "Weighted voting (GPT-4o agents, confidence-weighted vote)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "1 (independent responses; no interaction)",
+      "calls_per_question_reported": 6,
+      "calls_per_question_derivable": "reported directly (6.00 mean API calls, Table 1); consistent with 6 agents x 1 call if the same six-agent pool as simple voting is used (agent count stated explicitly only for simple voting)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["voting only"],
+      "topology": "other",
+      "context_shared": "answer_only",
+      "roles": "none",
+      "heterogeneous_models": false,
+      "aggregation": "vote",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": true,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": false,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "confidence-based vote weighting (weighting scheme itself not specified in main text; details deferred to Appendix B)"
+      ]
+    },
+    {
+      "name": "MedAgents (existing framework, re-run by authors with GPT-4o)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR (Background describes 'iterative discussions')",
+      "calls_per_question_reported": 17,
+      "calls_per_question_derivable": "no: framework mechanics deferred to Appendix B (supplement, not in the full text); mean API calls reported directly (Table 1)",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion", "other: voting among specialized agents (from Background sentence, not detailed in Methods)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "vote",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "domain-specific specialist roles (e.g., cardiologist, pediatrician) mimicking interdisciplinary collaboration (Methods)",
+        "no adaptation described (Methods contrast: MDAgents 'further adapted' reasoning strategies to context), hence adaptive_routing = false",
+        "discussion + voting coded from the generic Background sentence ('iterative discussions and voting mechanisms among specialized agents'); implementation details in Appendix B, not available"
+      ]
+    },
+    {
+      "name": "MDAgents (existing framework, re-run by authors with GPT-4o)",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR (Background describes 'iterative discussions')",
+      "calls_per_question_reported": 21.14,
+      "calls_per_question_derivable": "no: adaptive structure not described in the main text (Appendix B, supplement); mean API calls reported directly (Table 1); non-integer mean implies the call count varies across questions and/or runs",
+      "tokens_or_usd_reported": "no",
+      "interaction": ["discussion", "other: voting among specialized agents (from Background sentence, not detailed in Methods)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "vote",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "'further adapted agent reasoning strategies to the diagnostic or therapeutic context' (Methods) - coded as adaptive; routing criterion not described",
+        "roles coded as medical specialist from 'specialized roles' / 'simulating interdisciplinary clinical reasoning' (Results/Discussion); not detailed in Methods",
+        "discussion + voting coded from the generic Background sentence; implementation details in Appendix B, not available"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Single-agent GPT-4o CoT + self-reflection (model reviews and refines its own response)",
+      "type": "other: single-agent self-reflection / refinement (multi-call)",
+      "k_or_samples": "NR (2.65 mean API calls per question reported, Table 1)"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "GPT-4o (OpenAI API via langchain; no snapshot/version string)",
+      "checkpoint_stated": false,
+      "open_weights": false,
+      "params_stated": "NR",
+      "moe": "unclear",
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "EUNACOM (National Single Examination of Medical Knowledge, Chile)",
+      "version_or_language": "Spanish; publicly available, previously administered MCQs; orthographic standardization; image-based/multimodal items excluded; answer-option order randomized each run; number of options NR",
+      "split": "NR (curated item set, no split)",
+      "subset": "text-only items",
+      "n_items": 1062,
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "few-shot", "CoT", "same backbone", "other: CoT + few-shot", "other: CoT + self-reflection", "other: MEDPROMPT (single API call in this study)"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": ["other: sampling temperature (0.3 / 0.6 / 1.3), applied to every single-agent and multi-agent strategy"],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": "unclear",
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "2 per temperature x 3 temperatures (6 runs per configuration)",
+    "sd_ci_or_test_reported": true
+  },
+  "availability": {
+    "code": "unclear",
+    "prompts": true,
+    "predictions": "unclear"
+  },
+  "notes": "Table 1 structure: rows = 6 single-agent strategies (zero-shot, few-shot, CoT, CoT + few-shot, self-reflection, MEDPROMPT) and 5 multi-agent strategies (MDAgents, MedAgents, voting, Borda count, weighted voting); columns = accuracy (mean +/- SD), API calls, time (s). Mean API calls and mean response time per query recorded (Methods: Evaluation metrics); calls coded above, response time not coded. Results text describes MDAgents calls/time as 'per experiment' whereas Methods say 'per query' (unit wording inconsistency). The three voting arms are parallel, non-interacting GPT-4o instances (structurally majority-vote/self-consistency-type ensembles) but are labelled 'multi-agent' by the authors, so coded as MAS arms; they differ only in aggregation rule. MedAgents/MDAgents internals (agent count, rounds, aggregation) are deferred to Appendix B (supplementary material, not in the full text); interaction/aggregation coded from the generic Background sentence and Methods. All arms share GPT-4o (base, no fine-tuning), langchain + OpenAI API, response limit 3,048 tokens. Few-shot example count NR. Results also broken down by medical specialty (Table 2, Appendix D) - topic, not difficulty. Statistics: Shapiro-Wilk, Kruskal-Wallis, Mann-Whitney U with Benjamini-Hochberg correction. Availability: prompts/configurations in Appendices A-B; R statistical code, 'subsets of the data' and p values in Appendix C (supplement) - no repository for the LLM pipeline stated, and it is unclear whether per-item predictions are included."
+}

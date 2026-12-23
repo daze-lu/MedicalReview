@@ -1,0 +1,112 @@
+=== FIRST PAGES (title, authors, abstract) ===
+ConU: Conformal Uncertainty in Large Language Models with Correctness
+Coverage Guarantees
+Zhiyuan Wang1 , Jinhao Duan2 , Lu Cheng3 , Yue Zhang2 , Qingni Wang1 ,
+Xiaoshuang Shi1 * , Kaidi Xu2 , Hengtao Shen1 , Xiaofeng Zhu1
+1
+
+School of Computer Science and Engineering, University of Electronic
+Science and Technology of China
+2
+Department of Computer Science, Drexel University
+3
+Department of Computer Science, University of Illinois Chicago
+
+arXiv:2407.00499v3 [cs.CL] 18 Nov 2024
+
+Abstract
+Uncertainty quantification (UQ) in natural language generation (NLG) tasks remains an open
+challenge, exacerbated by the closed-source nature of the latest large language models (LLMs).
+This study investigates applying conformal prediction (CP), which can transform any heuristic uncertainty notion into rigorous prediction
+sets, to black-box LLMs in open-ended NLG
+tasks. We introduce a novel uncertainty measure based on self-consistency theory, and then
+develop a conformal uncertainty criterion by integrating the uncertainty condition aligned with
+correctness into the CP algorithm. Empirical
+evaluations indicate that our uncertainty measure outperforms prior state-of-the-art methods.
+Furthermore, we achieve strict control over the
+correctness coverage rate utilizing 7 popular
+LLMs on 4 free-form NLG datasets, spanning
+general-purpose and medical scenarios. Additionally, the calibrated prediction sets with
+small size further highlights the efficiency of
+our method in providing trustworthy guarantees
+for practical open-ended NLG applications.
+
+1
+
+Introduction
+
+Despite advancements in various natural language
+generation (NLG) tasks (Katz et al., 2024; Touvron et al., 2023a; Chen et al., 2023; Duan et al.,
+2024b,c), large language models (LLMs) are
+proven to hallucinate facts and confidently generate
+textual information that is not correct or grounded
+in reality (Ji et al., 2023; Manakul et al., 2023). Factually incorrect answers can confuse and mislead
+users, resulting in erroneous conclusions and ultimately undermining the trustworthiness of LLMsbased high-stakes applications.
+Uncertainty quantification (UQ) provides valuable insights into the reliability of model responses,
+facilitating risk assessment and hallucination detection (Kadavath et al., 2022; Lin et al., 2022a).
+* Corresponding to: Xiaoshuang Shi <xsshi2013@gmail.com>
+
+However, it demands investigating black-box uncertainty measures with the proliferation of LLMs
+served via APIs (Achiam et al., 2023), which only
+allows textual inputs and outputs. Conformal prediction (CP) (Campos et al., 2024; Angelopoulos
+and Bates, 2021; Quach et al., 2024; Zhao et al.,
+2024) is known for providing a model-agnostic
+and statistically rigorous uncertainty estimation.
+CP was primarily employed in classification (Angelopoulos and Bates, 2021) and regression tasks
+(Wang et al., 2024a). For NLG tasks, CP is first
+adapted to the multiple-choice question-answering
+(MCQA) setting, where the acceptable response is
+selected from a fixed set of options (Kumar et al.,
+2023; Ye et al., 2024), limiting its applications in
+real-world open-ended NLG tasks. Conformal language modeling (Quach et al., 2024) relies on the
+model likelihoods and calibrates a stopping rule
+to sample prediction sets from the infinite output
+space until users are confident that the set covers
+at least one response satisfied. LofreeCP (Su et al.,
+2024) studies CP for API-only LLMs without logit
+access by leveraging uncertainty information from
+diverse
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | methods can encounter poor calibration and require | Method | data to develop the conformal uncertainty criterion | methods are in bold and the second-best one is underscored. | Dataset | Evaluations | datasets. The user-specified error rate α is set to 0.1. | Datasets. We evaluate the performance of ConU | datasets can be found in Appendix C.2. | Evaluation Metric. Following prior work (Duan | datasets in Figure 1. It is evident that we achieve | datasets utilizing 7 LLMs with various scales. As | Ablation Studies | Conclusion | Limitations | Methods in Natural Language Processing and the 9th | data, we construct a prediction set following Eq. (5). | Datasets | dataset collected from professional medical board
+
+=== BENCHMARK (8 sentences) ===
+- We evaluate the performance of ConU and verify the correctness coverage guarantees on 4 free-form NLG datasets, including CoQA (Reddy et al., 2019) for conversational QA task, TriviaQA (Joshi et al., 2017) for reading comprehension, MedQA (Jin et al., 2021) for solving medical problems, and MedMCQA (Pal et al., 2022) for medical entrance exam questions.
+- LLMs TriviaQA CoQA MedQA MedMCQA LLaMA-2-7B-Chat Mistral-7B-Instruct-v0.3 LLaMA-3-8B-Instruct LLaMA-2-13B-Chat Vicuna-13B-v1.5 LLaMA-3-70B-Instruct GPT-3.5-turbo 2.28 2.24 2.34 2.19 2.26 1.03 1.96 2.26 2.49 2.45 2.28 2.47 1.71 2.13 4.28 4.20 2.68 3.40 3.29 2.15 2.49 3.07 3.26 2.60 2.73 2.98 1.60 2.02 generation and reference answer and set a strict correctness threshold of 0.7.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- MedQA (Jin et al., 2021) is a medical MCQA dataset collected from professional medical board exams.
+- MedMCQA (Pal et al., 2022) is a largescale MCQA dataset for practical medical entrance exam questions.
+- For the verification of correctness coverage guarantees, we utilize the development set (7,983 questions) of CoQA and full validation sets of MedQA and MedMCQA.
+- For TriviaQA and MedMCQA, we randomly select 5 question-answer pairs as a fixed few-shot template and combine it with the current question.
+- For MedQA, we employ 3 question-answer pairs.
+
+=== ARCHITECTURE (1 sentences) ===
+- Towards collaborative neural-symbolic graph semantic parsing via uncertainty.
+
+=== BASELINE (first 12 of 16 sentences) ===
+- We introduce a novel uncertainty measure based on self-consistency theory, and then develop a conformal uncertainty criterion by integrating the uncertainty condition aligned with correctness into the CP algorithm.
+- In summary, our major contributions are listed as follows: • We propose a sampling-based black-box uncertainty measure, termed as ConU, utilizing self-consistency in open-ended NLG tasks, facilitating trustworthy decision-making.
+- Our study follows the sampling setting and proposes to employ the most frequent generation as the reference * Our code is available at https://github.com/ZhiyuanGG/Conformal-Uncertainty-Criterion/tree/main object to measure the overall uncertainty based on the self-consistency theory (Wang et al., 2022).
+- We first devise a black-box uncertainty measure grounded in self-consistency to provide the trustworthiness notion of model responses.
+- Recall n oM (test) the assumption that ŷm contains at least m=1 Table 1: Performance comparison (AUROC) of uncertainty quantification across our proposed method and 8 baseline approaches, evaluated on 5 instruction-tuned LLMs over 4 open-ended NLG datasets.
+- 4 Evaluations 4.1 Experimental Set-up Baselines.
+- More details of baseline methods can be found in Appendix C.1.
+- Generally, our method outperforms baseline methods in most of the settings.
+- For instance, our method consistently beat 8 baseline methods on the TriviaQA datasets.
+- Our method consistently surpasses 7 baseline methods.
+- As illustrated in Figure 3, our uncertainty measure consistently outperforms the baseline approaches, and its performance can be further boosted by incorporating more generations.
+- Chatcot: Tool-augmented chain-of-thought reasoning on chatbased large language models.
+
+=== ABLATION (1 sentences) ===
+- 4.4 Ablation Studies Considering that these sampling-based methods integrate multiple generations within the candidate set, We investigate the effects of the number of sampled generations (i.e., M ) on the performance of UQ.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- For the evaluation of UQ, we randomly select 3,000 samples from each dataset.
+- For the verification of correctness coverage guarantees, we utilize the development set (7,983 questions) of CoQA and full validation sets of MedQA and MedMCQA.
+- For TriviaQA, we utilize the same 3,000 samples in UQ evaluations.
+
+=== COST (4 sentences) ===
+- 2 Related Work 2.1 Uncertainty Quantification in LLMs Prior work on UQ in LLMs predominantly focuses on white-box information like token-likelihoods or embeddings (Da et al., 2024; Kuhn et al., 2023; Duan et al., 2024a; Wang et al., 2024b), internal state or activations (Yin et al., 2024; Chen et al., 2024), model fine-tuning (Tian et al., 2023).
+- For open-ended NLG, based on the output token sequence logits, the study (Quach et al., 2024) develops a stopping rule to sample generations until users are confident that a correct answer is covered in QA tasks, which can be impractical for API-only LLMs.
+- The max length of each generation is set to 128 tokens.
+- SAR solves the issue of generative inequality and allocates more attention to key tokens and sentences.

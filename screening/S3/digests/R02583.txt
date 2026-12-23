@@ -1,0 +1,105 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at ICLR 2026
+
+arXiv:2510.17509v3 [cs.CL] 4 Mar 2026
+
+A NNOTATION -E FFICIENT
+A LIGNMENT
+
+U NIVERSAL
+
+H ONESTY
+
+Shiyu Ni1,2,3
+Keping Bi1,2,3 ∗ Jiafeng Guo1,2,3 Minghao Tang1,2,3
+Jingtong Wu Zengxin Han Xueqi Cheng1,2,3
+1
+State Key Laboratory of AI Safety
+2
+Institute of Computing Technology, Chinese Academy of Sciences
+3
+University of Chinese Academy of Sciences
+{nishiyu23z, bikeping, guojiafeng, tangminghao25s, cxq}@ict.ac.cn
+wangzhenlingwu@163.com, zengxin.hanzx@gmail.com
+§ Code
+Datasets and Models
+
+A BSTRACT
+Honesty alignment—the ability of large language models (LLMs) to recognize
+their knowledge boundaries and express calibrated confidence—is essential for
+trustworthy deployment. Existing methods either rely on training-free confidence
+estimation (e.g., token probabilities, self-consistency) or training-based calibration with correctness annotations. While effective, achieving universal honesty
+alignment with training-based calibration requires costly, large-scale labeling. To
+support annotation-efficient training, we introduce Elicitation-Then-Calibration
+(EliCal), a two-stage framework that first elicits internal confidence using inexpensive self-consistency supervision, then calibrates this confidence with a small
+set of correctness annotations. To support a large-scale study, we release HonestyBench, a benchmark covering ten free-form QA datasets with 560k training
+and 70k evaluation instances annotated with correctness and self-consistency signals. Experiments show that EliCal achieves near-optimal alignment with only
+1k correctness annotations (∼0.18% of full supervision) and better alignment performance on unseen MMLU tasks than the calibration-only baseline, offering a
+scalable solution toward universal honesty alignment in LLMs.
+
+1
+
+I NTRODUCTION
+
+Honesty alignment—the ability of large language models (LLMs) (Brown et al., 2020; Ouyang et al.,
+2022; Achiam et al., 2023), to accurately recognize their knowledge boundaries (i.e., knowing what
+they know and what they do not) and faithfully express their confidence—is critical for trustworthy
+AI deployment. Honesty is one of the “HHH” criteria in alignment: helpful, harmless, and honest (Askell et al., 2021). Ideally, such self-assessment should occur before generation. This enables
+models to give the answer when confidence is high and to abstain or seek external assistance (e.g.,
+triggering retrieval-augmented generation) when uncertain.
+Existing research on honesty alignment falls into two categories: training-free and training-based
+methods. Training-free methods typically estimate confidence in three ways: 1) token-level generation probabilities (Guo et al., 2017; Jiang et al., 2021); 2) prompting models to verbally express
+confidence (Ni et al., 2024a; Yin et al., 2023); and 3) self-consistency, i.e., measuring semantic
+consistency across multiple responses (Manakul et al., 2023; Zhang et al., 2023). Among them,
+self-consistency achieves the strongest alignment with actual correctness (See Figure 4).
+By contrast, training-based methods leverage correctness annotations to calibrate model confidence (Lin et al., 2022; Zhang et al., 2024; Yang et al., 2023). While generally more effective,
+developing a universal model that performs reliably across diverse tasks demands substantial
+ground-truth answers, which are expensive to obtain. This raises a key question: Do LLMs truly
+require so many correctness annotations to achieve optimal honesty align
+
+=== SECTION HEADINGS ===
+Datasets and Models | Datasets | Methods | results are shown in Figure 4, indicating that: Consis-Sem | data is employed to calibrate this confidence. | result on each dataset.
+
+=== BENCHMARK (4 sentences) ===
+- Experiments show that EliCal achieves near-optimal alignment with only 1k correctness annotations (∼0.18% of full supervision) and better alignment performance on unseen MMLU tasks than the calibration-only baseline, offering a scalable solution toward universal honesty alignment in LLMs.
+- 3) EliCal trained on HonestyBench consistently yields significantly better alignment performance on MMLU (Hendrycks et al., 2020) tasks compared to Cal-Only, confirming its superior generalization capability.
+- To test more challenging cases, we evaluate on MMLU (Hendrycks et al., 2020), a multi-choice benchmark that differs substantially from the free-form questions used in training.
+- In the in-domain setting, Cal-Only is comparable to EliCal when a large amount of annotations is available, while in MMLU, EliCal consistently leads.
+
+=== ARCHITECTURE (1 sentences) ===
+- 1 I NTRODUCTION Honesty alignment—the ability of large language models (LLMs) (Brown et al., 2020; Ouyang et al., 2022; Achiam et al., 2023), to accurately recognize their knowledge boundaries (i.e., knowing what they know and what they do not) and faithfully express their confidence—is critical for trustworthy AI deployment.
+
+=== BASELINE (first 12 of 36 sentences) ===
+- Existing methods either rely on training-free confidence estimation (e.g., token probabilities, self-consistency) or training-based calibration with correctness annotations.
+- To support annotation-efficient training, we introduce Elicitation-Then-Calibration (EliCal), a two-stage framework that first elicits internal confidence using inexpensive self-consistency supervision, then calibrates this confidence with a small set of correctness annotations.
+- To support a large-scale study, we release HonestyBench, a benchmark covering ten free-form QA datasets with 560k training and 70k evaluation instances annotated with correctness and self-consistency signals.
+- Experiments show that EliCal achieves near-optimal alignment with only 1k correctness annotations (∼0.18% of full supervision) and better alignment performance on unseen MMLU tasks than the calibration-only baseline, offering a scalable solution toward universal honesty alignment in LLMs.
+- Training-free methods typically estimate confidence in three ways: 1) token-level generation probabilities (Guo et al., 2017; Jiang et al., 2021); 2) prompting models to verbally express confidence (Ni et al., 2024a; Yin et al., 2023); and 3) self-consistency, i.e., measuring semantic consistency across multiple responses (Manakul et al., 2023; Zhang et al., 2023).
+- Among them, self-consistency achieves the strongest alignment with actual correctness (See Figure 4).
+- be elicited from models using inexpensive supervision—e.g., self-consistency signals—then only a small amount of correctness-labeled data may be needed for calibration.
+- In Stage 1: Confidence Elicitation, the model learns to express internal confidence from self-consistency-based supervision.
+- Because self-consistency confidence aligns reasonably well with correctness and is inexpensive to collect at scale, this stage provides a solid foundation.
+- For each model–question pair, HonestyBench includes twenty sampled responses and one greedy-search response of three representative LLMs, annotated with both correctness and self-consistency confidence.
+- Extensive experiments on HonestyBench demonstrate three key findings: 1) Both EliCal and CalOnly achieve upper-bound alignment across ten QA tasks when trained with all 560k+ correctness annotations, outperforming the best training-free baseline by over 17%.
+- To address this, self-consistency-based methods measure confidence from the semantic consistency of multiple generations (Manakul et al., 2023), achieving the most reliable results among training-free methods.
+
+=== ABLATION (2 sentences) ===
+- Since more trainable paData Size for Confidence Elicitation (k) rameters require more data for a cold start, we conduct an ablation study using a lighter network.
+- An ablation study is conducted to investigate the effect of the number of samples k used to compute self-consistency–based confidence with Qwen2.5-7B-Instruct.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- For ParaRel, we randomly sample 3,000 instances as the test set and use the rest for training.
+
+=== COST (first 12 of 23 sentences) ===
+- Existing methods either rely on training-free confidence estimation (e.g., token probabilities, self-consistency) or training-based calibration with correctness annotations.
+- While effective, achieving universal honesty alignment with training-based calibration requires costly, large-scale labeling.
+- Training-free methods typically estimate confidence in three ways: 1) token-level generation probabilities (Guo et al., 2017; Jiang et al., 2021); 2) prompting models to verbally express confidence (Ni et al., 2024a; Yin et al., 2023); and 3) self-consistency, i.e., measuring semantic consistency across multiple responses (Manakul et al., 2023; Zhang et al., 2023).
+- 2.1 T RAINING - FREE C ONFIDENCE I NVESTIGATION Early works linked confidence to token probabilities (Guo et al., 2017; Desai & Durrett, 2020; Jiang et al., 2021), but these signals are often miscalibrated in free-form generation where probabilities can be dominated by semantically irrelevant tokens.
+- All these methods rely on correctness annotations, and achieving optimal performance requires high annotation costs.
+- Since it is infeasible to obtain all possible generations in practice, pπθ (r̃ | q) is computed via self-consistency based on a sampled set R̂ which consists of k responses sampled under the decoding policy π.
+- It samples multiple responses, clusters them into semantic groups (where responses with equivalent meanings are grouped together), and computes the entropy across these groups as the uncertainty metric.
+- However, this method requires costly semantic clustering and thus brings substantial computational overhead.
+- , qT ) containing T tokens, let ht ∈ Rd denote the internal state of token qt at layer ℓ ∈ {1, .
+- On top of the final layer, we attach a linear head fϕ : Rd → R (L) that maps the internal state of the last question token hT (θ, θLoRA ) into a confidence score: (L) (L) ĉ = fϕ (hT (θ, θLoRA )) = w⊤ hT (θ, θLoRA ) + b, (8) where ϕ = {w, b} are the parameters of the linear head.
+- It is computed as the area under the curve plotting the true positive rate against the false positive rate at varying confidence thresholds.
+- In addition, Prob and N-Prob compute response generation probabilities at the token level, whereas Consis-Lex measures token-level similarity, which is negatively affected by semantically irrelevant tokens.

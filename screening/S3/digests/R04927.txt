@@ -1,0 +1,96 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Enhancing the Reliability of Medical AI through
+Expert-guided Uncertainty Modeling
+Aleksei Khalin1,2*+ , Ekaterina Zaychenkova1,2+ , Aleksandr Yugay2,3 , Andrey Goncharov3 ,
+Sergey Korchagin1,2 , Alexey Zaytsev3,4 , and Egor Ershov2,5
+1 Kharkevich Institute for Information Transmission Problems of Russian Academy of Sciences, Moscow, Russia
+2 Moscow Insitute of Physics and Technology, Dolgoprudny, Russia
+3 Skolkovo Institute of Science and Technology, Moscow, Russia
+4 Sber, Moscow, Russia
+
+arXiv:2604.01898v1 [cs.LG] 2 Apr 2026
+
+5 Artificial Intelligence Research Institute, Moscow, Russia
+* Correspondence: khalin.av@color.iitp.ru
++ These authors contributed equally to this work
+
+ABSTRACT
+Artificial intelligence (AI) systems accelerate medical workflows and improve diagnostic accuracy in healthcare, serving as
+second-opinion systems. However, the unpredictability of AI errors poses a significant challenge, particularly in healthcare
+contexts, where mistakes can have severe consequences. A widely adopted safeguard is to pair predictions with uncertainty
+estimation, enabling human experts to focus on high-risk cases while streamlining routine verification. Current uncertainty
+estimation methods, however, remain limited, particularly in quantifying aleatoric uncertainty, which arises from data ambiguity
+and noise. To address this, we propose a novel approach that leverages disagreement in expert responses to generate
+targets for training machine learning models. These targets are used in conjunction with standard data labels to estimate
+two components of uncertainty separately, as given by the law of total variance, via a two-ensemble approach, as well as
+its lightweight variant. We validate our method on binary image classification, binary and multi-class image segmentation,
+and multiple-choice question answering. Our experiments demonstrate that incorporating expert knowledge can enhance
+uncertainty estimation quality by 9% to 50% depending on the task, making this source of information invaluable for the
+construction of risk-aware AI systems in healthcare applications.
+
+Introduction
+Computer-based systems, especially those that leverage artificial intelligence (AI), offer significant improvements in speed and
+quality in healthcare applications. AI can be used to accelerate analysis, provide diagnostic recommendations, mitigate humanfactor errors, highlight critical details and complex cases, and identify pathologies that may fall outside the primary diagnostic
+focus1 . By automating routine tasks, such as entering results into laboratory information systems, digital automation enables the
+reallocation of human expertise to tasks where it remains irreplaceable. This is especially crucial in large laboratories, where
+the volume of routine tests can lead to fatigue-related errors, and most reactions are sufficiently simple for automated analysis.
+The present problem is AI’s susceptibility to unpredictable errors, whereas reliability is paramount in medicine. Because
+errors in medical processes can result in severe health damage, including fatal outcomes, many countries legally mandate that
+only a human make the final decision, taking responsibility for the consequences2 . A standard approach to tackle this problem
+is to provide an AI-based opinion to a human expert. However, excessive revision is inefficient. Thus, a key challenge is to
+keep necessary oversight without over-reliance on AI.
+Uncertainty estimation (UE) is a common way to addre
+
+=== SECTION HEADINGS ===
+ABSTRACT | Introduction | Data (Aleatoric) | data part, % | method) while offering greater training and inference efficiency. | Related work | Methods: enriching uncertainty estimation with expert knowledge | approach in Supplementary Methods. | Data uncertainty | Evaluation | Data UE method | data | Results | method for different rejection rates. | approach with CAE. | Discussion | Data availability statement
+
+=== BENCHMARK (5 sentences) ===
+- Multiple choice question answering Ensemble models achieve an accuracy of 71.18% ± 0.85% on the PubMedQA dataset48 .
+- We validate this idea by prompting a large language model to provide a response to each question in the PubMedQA dataset and evaluating its confidence in the response (see Methods for specifics).
+- Accuracy-rejection curves compared between total variance methods using a base ensemble, an LLM as an oracle and experts on the PubMedQA dataset.
+- The difference is small for high-quality models and aligned expert labels, but for tasks with lower baseline accuracy, such as PubMedQA and LIDC, this gap is larger.
+- Pubmedqa: A dataset for biomedical research question answering.
+
+=== ARCHITECTURE (6 sentences) ===
+- AI can be used to accelerate analysis, provide diagnostic recommendations, mitigate humanfactor errors, highlight critical details and complex cases, and identify pathologies that may fall outside the primary diagnostic focus1 .
+- n=1 n=1 (4) n=1 Such aggregation may appear counterintuitive, as classes in multi-class segmentation are not independent of each other, and the summation of per-class uncertainties is not guaranteed to be mathematically meaningful.
+- Thus, an aggregation of expert responses could provide an approximation of p(x) better fitted for evaluating the aleatoric component given by equation (3).
+- All mentioned datasets contain multi-expert annotations, a feature that is crucial for the purposes of our paper.
+- Discussion Reliable uncertainty estimates are essential for the adoption of AI systems in medical decision-making, yet current approaches often fall short of clinical requirements.
+- One is the active learning strategy10 of collecting confidences, in which experts label ambiguous or clinically critical cases rather than random ones, thereby reducing the markup costs.
+
+=== BASELINE (first 12 of 22 sentences) ===
+- We demonstrate that it achieves a comparable performance (34% improvement over the baseline approach, versus 55% for the two-ensemble method) while offering greater training and inference efficiency.
+- For comparison, several baselines are introduced: 6/18 • Single model: use (1 − maximum confidence) predicted by the model for each sample; • Prediction variance: evaluate prediction variance of the base ensemble via (2); • Total variance, base: compute total variance estimates from solely the base ensemble predictions.
+- The first three baselines are weaker versions of our approach that lack certain components of it.
+- First, our solution is compared to various baselines and state-of-the-art methods as described in the previous section.
+- UE Method Single model Prediction variance Total variance, base Total variance, CAE Total variance, experts Entropy and MI49 MC Dropout16 MCMC18 Test-time augmentations23, 50 HUQ51 ABNN52 AAC, ×10−3 , ↓ Uses experts ✓, training ✓, inference Image class.
+- The value in the bracket shows improvement over the baseline single-model method.
+- Across all considered machine learning tasks, the proposed approach Total variance, experts outperforms other considered solutions and provides improvements of 13% to 78% over outputs generated by a single model.
+- Among the baseline methods, the highest performance was achieved by the approach that employs entropy for aleatoric uncertainty estimation and mutual information (MI) for epistemic one49 .
+- It demonstrates an approximately 22% improvement over the single model method.
+- Single net baseline is also slightly outperformed by HUQ51 and MCMC18 approaches, by 8% and 5% respectively.
+- Binary and multiclass segmentation Results for segmentation tasks are mostly similar, with ensemble-based solutions offering at least a 58% improvement over the baseline.
+- Potential utility of pseudo-ensembling approaches for segmentation tasks is showcased by MCMC providing better uncertainty estimates than single models with up to a 52% improvement.
+
+=== ABLATION (3 sentences) ===
+- These targets are used in conjunction with standard data labels to estimate two components of uncertainty separately, as given by the law of total variance, via a two-ensemble approach, as well as its lightweight variant.
+- Our work includes wide-ranging ablations and a sensitivity study.
+- development allowed for the creation of models that possess knowledge on a wide variety of topics without the need for any fine-tuning.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- This can be attributed to multiple factors, mainly a rather small training size of only 450 samples, as well as a general lack of variety in expert responses.
+
+=== COST (first 12 of 18 sentences) ===
+- Introduction Computer-based systems, especially those that leverage artificial intelligence (AI), offer significant improvements in speed and quality in healthcare applications.
+- To mitigate ensemble cost, we analyse the dependence of uncertainty quality on ensemble size.
+- 4/18 The use of such an estimate in practice, however, is often infeasible: cost and speed of producing expert confidence labels for a new sample remain, and even increase, when multiple persons are involved.
+- In practice, the integral (5) is computed numerically.
+- For comparison, several baselines are introduced: 6/18 • Single model: use (1 − maximum confidence) predicted by the model for each sample; • Prediction variance: evaluate prediction variance of the base ensemble via (2); • Total variance, base: compute total variance estimates from solely the base ensemble predictions.
+- Here both epistemic and aleatoric uncertainty are estimated using predictions from the base ensemble; • Total variance, experts: compute a total variance estimation where expert annotations are used directly in place of a CAE.
+- Experts, best stands for using the best k experts based on accuracy, and Experts, average is computed by averaging AAC for all possible sets of k experts.
+- For the first case, both the quality of k best experts (denoted Experts, best) and the average quality of all possible subgroups of k experts (denoted Experts, average) were computed for each k ∈ {1, .
+- Another thing to note is that the accuracy of an expert correlates strongly with the performance of the uncertainty estimates computed from their predictions, with experts achieving AAC values of 2.49, 3.93, 4.69, 4.86, 5.03 and 6.64 respectively for expert ID 0 through 5.
+- Furthermore, we introduce a single-ensemble surrogate that retains most of the improvement while substantially lowering computational cost, expanding the scenarios of the model usage.
+- At the same time, there exists a gap between model-based and expert-based uncertainty at the inference time.
+- One is the active learning strategy10 of collecting confidences, in which experts label ambiguous or clinically critical cases rather than random ones, thereby reducing the markup costs.

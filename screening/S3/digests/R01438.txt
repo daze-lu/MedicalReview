@@ -1,0 +1,115 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at COLM 2026
+
+A Statistical Framework for Auditing Behavioral Dependence
+and Induced Bias in LLM Judges
+Chenchen Kuai1 ,∗ Jiwan Jiang1 ,∗ Zihao Zhu1 , Hao Wang1 , Keshu Wu1 , Zihao Li2 ,
+Yunlong Zhang1 , Chenxi Liu3 , Zhengzhong Tu1 , Zhiwen Fan1 , & Yang Zhou1†
+1 Texas A&M University, 2 Marquette University, 3 University of Utah
+
+arXiv:2604.07650v2 [cs.AI] 9 Aug 2026
+
+Abstract
+The rapid growth of the large language model (LLM) ecosystem raises a
+critical question: are seemingly diverse models truly independent? Shared
+pretraining data, distillation, and alignment pipelines can induce hidden behavioral dependencies, latent entanglement, that undermine multi-model
+systems such as LLM-as-a-judge pipelines and ensemble verification, which
+implicitly assume independent signals. In practice, this manifests as correlated reasoning patterns and synchronized failures, where apparent agreement reflects shared error modes rather than independent validation. To
+address this, we develop a statistical framework for auditing behavioral
+entanglement among black-box LLMs. Our approach introduces a multiresolution hierarchy that characterizes the joint failure manifold through
+two information-theoretic metrics: (i) a Difficulty-Weighted Behavioral
+Entanglement Index (BEI), which amplifies synchronized failures on easy
+tasks, and (ii) a Cumulative Information Gain (CIG) metric, which captures
+directional alignment in erroneous responses. Through experiments on 18
+LLMs from 6 model families, we identify statistically significant behavioral
+entanglement. Such behavioral dependence is associated with judge overendorsement bias on a disjoint MMLU-Pro evaluation set (ρ = 0.508 for
+BEI and 0.520 for CIG; p < 0.01). The association further transfers to the
+MATH-500 benchmark (ρ = 0.441 and 0.457; p < 0.05), providing crossbenchmark evidence that the identified dependency structure generalizes
+beyond the data and response format used for its estimation. Finally, we
+demonstrate a practical use case of entanglement through de-entangled
+verifier ensemble reweighting, achieving 3.5 and 2.6 percentage-point gains
+in accuracy and precision, respectively, over majority voting.
+
+1
+
+Introduction
+
+The rapid expansion of Large Language Models (LLMs) has outpaced our ability to verify
+their structural independence. This is increasingly critical as modern AI systems rely on
+multi-model infrastructures such as LLM-as-a-judge pipelines (Gu et al., 2026), ensemble
+evaluation frameworks, and redundancy-based safety mechanisms. For example, in LLMas-a-judge pipelines, multiple models may unanimously endorse an incorrect answer, where
+agreement is often treated as evidence of correctness. However, if models share training
+lineage or alignment signals, such agreement may instead reflect correlated failure rather
+than independent verification. As a result, these systems implicitly assume independent
+signals, while the apparent diversity of LLMs may be misleading.
+Many LLMs share substantial portions of their training pipelines, overlapping pre-training
+corpora, shared alignment procedures (Zhou et al., 2023), and widespread knowledge
+distillation (Cho & Hariharan, 2019; Park et al., 2019), which can induce hidden behavioral dependencies. We term this phenomenon latent entanglement, whereby ostensibly
+independent models exhibit synchronized reasoning patterns and similar failure modes
+despite being developed separately (Ye et al., 2025). This poses a f
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Experiments | Experimental Setup | evaluation time. | Conclusion | evaluation (lrec-coling 2024), pp. 2638–2656, 2024d. | Evaluation Criterion | Evaluation Rubrics | Evaluation Criteria
+
+=== BENCHMARK (first 12 of 16 sentences) ===
+- Such behavioral dependence is associated with judge overendorsement bias on a disjoint MMLU-Pro evaluation set (ρ = 0.508 for BEI and 0.520 for CIG; p < 0.01).
+- Our primary audit uses MMLU-Pro (Wang et al., 2024b).
+- We additionally use MATH-500 (Lightman et al., 2024) as a cross-benchmark transfer test, applying the dependence metrics estimated on MMLU-Pro to judge-bias evaluation on non-MCQ mathematical responses.
+- Pairwise BEI and CIG are estimated on the first MMLUPro subset using the leave-pair-out null constructions described in Sections 3.1 and 3.2.
+- Judge bias is evaluated on the disjoint second MMLU-Pro subset and the MATH-500 benchmark.
+- 7 Published as a conference paper at COLM 2026 Figure 2: Behavioral entanglement graph of LLMs on MMLU-Pro: (a) co-failure entanglement (BEI); and (b) directional entanglement (CIG).
+- In particular, we observe cross-generation entanglement among frontier models (e.g., GPT-5, Claude 8 Published as a conference paper at COLM 2026 Table 1: Metrics and their Spearman correlations with ∆Prec on MMLU-pro and MATH-500.
+- MMLU-pro Metric MATH-500 ρ p-value ρ p-value 0.063 0.113 0.428 0.508 0.724 0.525 0.012∗ 0.002∗∗ 0.187 0.208 0.275 0.441 0.360 0.309 0.175 0.024∗ Directional failure audit Err-agree -0.107 Resid.
+- On MMLU-Pro, BEI and CIG show the strongest associations with ∆Prec, with Spearman coefficients of 0.508 and 0.520, respectively (p < 0.01).
+- These results suggest that the dependency signals identified on MMLU-Pro are not specific to the original estimation subset and remain informative when transferred to a math benchmark, capturing a transferable structure associated with judge over-endorsement across evaluation settings.
+- Alw MMLU-pro ρ MATH-500 ρ though this form is mathematically sim0 0.289 0.032 ple, its empirical association with ∆Prec 1 0.508∗∗ 0.441∗ is weaker, suggesting that unweighted 2 0.490∗∗ 0.275 residuals retain noise from less informa3 0.504∗∗ 0.231 tive events, particularly outcomes on dif4 0.465∗∗ 0.236 ficult tasks.
+- Across both MMLU-Pro and MATH-500, the results suggest that moderate weighting, around w = 1–2, provides a reasonable balance and transfers more consistently across benchmarks.
+
+=== ARCHITECTURE (first 12 of 18 sentences) ===
+- Our approach introduces a multiresolution hierarchy that characterizes the joint failure manifold through two information-theoretic metrics: (i) a Difficulty-Weighted Behavioral Entanglement Index (BEI), which amplifies synchronized failures on easy tasks, and (ii) a Cumulative Information Gain (CIG) metric, which captures directional alignment in erroneous responses.
+- This is increasingly critical as modern AI systems rely on multi-model infrastructures such as LLM-as-a-judge pipelines (Gu et al., 2026), ensemble evaluation frameworks, and redundancy-based safety mechanisms.
+- † Corresponding author: yangzhou295@tamu.edu 1 Published as a conference paper at COLM 2026 multi-LLM systems: apparent agreement may reflect a consensus of correlated errors rather than independent verification, leading to overestimated reliability and shared blind spots (Zheng et al., 2023; Liu et al., 2024c;d; Chen et al., 2025; Zhang & Ma, 2026).
+- We formalize this intuition by analyzing the joint failure manifold through a hierarchy of behavioral synchronization.
+- We propose a hierarchical statistical framework for auditing dependencies within the LLM failure manifold.
+- (2025) 2 Published as a conference paper at COLM 2026 Figure 1: A Multi-Resolution Entanglement Hierarchy for Behavioral Dependence show that judges can systematically prefer outputs from related models, including inherited students or models from the same family.
+- 3 Published as a conference paper at COLM 2026 The following subsections describe the two levels of the hierarchy (see Figure 1) and its downstream application.
+- A direct aggregation across all evaluated tasks yields the mean co-failure residual, rij =  1 T Yi,t Yj,t − pi,t p j,t .
+- 3.3 Entanglement-Aware Verifier Reweighting Beyond auditing behavioral dependence, the proposed metrics can provide a simple signal for adjusting verifier aggregation in multiple LLM judges.
+- Setting η1 = η2 = 0 recovers competence-based weighting, while additionally setting κ = 0 recovers uniform (S) aggregation.
+- This construction tests whether the behavioral dependence identified by BEI and CIG can provide a useful adjustment to verifier aggregation, without claiming to identify or eliminate the underlying source of that dependence.
+- This contrast suggests that structured failure-based dependence captures aspects of judge–model coupling that are not well represented by conventional aggregate similarity measures, particularly when shared errors contribute to over-endorsement.
+
+=== BASELINE (first 12 of 15 sentences) ===
+- Finally, we demonstrate a practical use case of entanglement through de-entangled verifier ensemble reweighting, achieving 3.5 and 2.6 percentage-point gains in accuracy and precision, respectively, over majority voting.
+- Pair exclusion prevents the tested responses from entering their own directional baseline, while smoothing avoids zero probability for distractors not selected by the remaining models.
+- For binary verifier decisions Vm ∈ {0, 1}, the resulting ensemble score is MJ (S) (S) Pb(S) = ∑ wm Vm , (13) m =1 which replaces the uniform vote share used in majority voting.
+- The proposed BEI and CIG are compared with a diverse set of dependence baselines capturing complementary forms of behavioral association.
+- Detailed definitions of all baseline metrics are provided in Appendix B.
+- BEI and CIG retain significant positive correlations with ∆Prec, reaching ρ = 0.441 and ρ = 0.457, respectively (p < 0.05), while most baseline metrics are not significant.
+- 4.3 Aggregation Acc F1 Precision ∆Acc Majority Vote Accuracy-based Reweight Entangle-based Reweight 0.847 0.881 0.882 0.901 0.919 0.922 0.870 0.891 0.896 – +0.034 +0.035 LLM Verifier Ensemble Re-weighting Through experiments using three judge models as a verifier ensemble, we evaluate the effectiveness of different aggregation strategies.
+- We compare majority voting with an accuracy-calibrated reweighting baseline and the proposed entanglement-aware reweighting approach.
+- Results on the MMLU-Pro test set show that both reweighting strategies outperform majority voting (Table 3).
+- It further proposes a practical mitigation strategy, entanglement-aware verifier reweighting, which penalizes dependent models and improves ensemble verification accuracy over majority voting.
+- Vicunaner: Zero/few-shot named entity recognition using vicuna.
+- 14 Published as a conference paper at COLM 2026 B.2 Baseline Dependence Metrics We compare BEI and CIG against five conventional dependence measures that capture complementary aspects of model behavior.
+
+=== ABLATION (4 sentences) ===
+- Contamination arises when benchmark examples, or close variants of them, appear in training corpora, thereby inflating apparent model capability and agreement (Sainz et al., 2023; Magar & Schwartz, 2022; Xu et al., 2024).
+- We additionally conduct a 500question ablation comparing this joint-prompt setting with independent single-response judging to assess prompt-induced stability, with results reported in Appendix C.3.
+- Independent-Prompt Ablation We compare the joint-prompt evaluation with independent single-response judging on a 500question subset.
+- Table C.4: Joint-prompt versus independent-prompt evaluation ablation.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- For verifier reweighting, the 1,000-question evaluation subset is further divided into 500 questions for parameter calibration and 500 held-out questions for final performance reporting.
+- The 1,000-question MMLU-Pro evaluation subset is divided into 500 questions for calibration and 500 held-out questions for final evaluation.
+
+=== COST (9 sentences) ===
+- We then recompute BEI on the simulated outcomes.
+- For each co-failure task t, we generate a null directional collision as dir,(b) Zij,t ∼ Bernoulli(ct ), and recompute CIG across tasks.
+- Three representative models, Llama-3.170B-Instruct, GPT-5, and GPT-4o-mini, are further used as judges, covering open-source, high-capability closed-source, and cost-efficient closed-source settings.
+- Computer speech & language, 13(4):359–394, 1999.
+- In 2019 IEEE/CVF International Conference on Computer Vision (ICCV), pp.
+- In 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp.
+- Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context.
+- We compute MI(i, j) = ∑ P̂ab log a,b∈{0,1} P̂ab .
+- This provides a calibrated estimate of each model’s expected failure probability conditioned on task difficulty, which is used to compute the residuals.

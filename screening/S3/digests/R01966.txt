@@ -1,0 +1,114 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Evaluating Large Language Models in Dynamic Clinical
+Decision-Making with Standardized Patient Cases
+Cheng Liang1,2, ∗ , Pengcheng Qiu1,2, ∗ , Ya Zhang1,2 ,
+Yanfeng Wang1,2,† , Chaoyi Wu1,† and Weidi Xie1,2,†
+1
+
+Shanghai Jiao Tong University, Shanghai, China
+Shanghai Artificial Intelligence Laboratory, Shanghai, China
+∗
+†
+Equal contributions
+Corresponding author
+Cheng Liang: liangcheng1026@sjtu.edu.cn; Pengcheng Qiu: henrychur@sjtu.edu.cn
+Chaoyi Wu: wtzxxxwcy02@sjtu.edu.cn; Weidi Xie: weidi@sjtu.edu.cn
+
+arXiv:2606.05112v1 [cs.CL] 3 Jun 2026
+
+2
+
+Large language models (LLMs) are increasingly proposed as clinical agents, yet static, single-turn
+benchmarks cannot capture how a model dynamically delivers care across an encounter: gathering
+information, planning treatment, and adapting longitudinal management across successive patient states.
+Medical education has long addressed an analogous challenge through standardized patients (SPs):
+trained actors who consistently portray clinical cases to enable learners to practice in safe simulations
+that closely mimic real-world clinical dynamics while supporting objective, quantifiable assessment
+through standardized scripts. Here we introduce MedSP1000, an SP-derived interactive benchmark for
+clinical-agent evaluation, including 1,638 SP cases with 24,602 trajectory-level peer-reviewed rubrics.
+MedSP1000 converts peer-reviewed SP teaching cases into executable scenarios with defined SP case
+scripts, clinical environment contexts, and human-validated structured rubric. In each simulation
+evaluation run, a clinical agent interacts in closed loop with a patient agent and an environment
+controller, and its behaviour is scored throughout the encounter against expert criteria specified in the
+original materials.
+Applying MedSP1000 to a range of general-purpose and medically specialized LLMs, we find that
+performance on static benchmarks does not reliably translate to such educational scenarios. The bestperforming model, GPT-5.5, completes only 60.4% of expert-defined rubric items, whereas the strongest
+medically specialized model reaches 40.0%; increasing test-time compute produces no measurable gain.
+These results suggest that current LLMs, including agentic systems tuned for medicine, are not yet
+reliable enough to be safely integrated into actual clinical practice. More broadly, MedSP1000 shows how
+process-level, SP-style evaluation can reveal clinically relevant failure modes that single-turn benchmarks
+miss.
+
+1 Introduction
+Large language models (LLMs) have achieved strong performance on medical examinations [1, 2, 3] and clinical
+decision-support benchmarks [4, 5, 6, 7]. However, most evaluations still focus on fixed medical question
+answering rather than the ability to function as interactive clinical agents, a capability critical to real-world
+practice [8, 9, 10, 11]. Clinical care unfolds over time: clinicians must gather incomplete information, choose
+examinations and tests, interpret evolving results, initiate interventions, monitor responses, communicate
+with patients and revise management plans as new evidence emerges. Strong performance on static questions
+therefore does not establish competence in the sequential reasoning and action required for real clinical
+encounters.
+Current evaluation paradigms capture only part of this process. These benchmarks rely heavily on single-turn
+question-answering datasets [12, 13, 14, 15, 16, 17, 18], which flatten clinical practice into isolated prompts a
+
+=== SECTION HEADINGS ===
+1 Introduction | Framework for AI Agents. | Evaluation | Data Source | Data Processing | Result | 2 Results | 2.1 Introduction of MedSP1000 | 2.2 Evaluation Results across Core Competencies | 2.4 Evaluation Results across Specialties | 3 Discussion | 4 Methods | 4.1 Data Curation | Results | results | 4.2 Evaluation Framework | 4.3 Evaluation Metrics | Data availability | results. | results, final diagnostic reasoning, etc.). | evaluation and destroy the discriminative value of scoring items. | results, imaging findings, etc.
+
+=== BENCHMARK (3 sentences) ===
+- Medmcqa: A large-scale multisubject multi-choice dataset for medical domain question answering.
+- PubMedQA: A dataset for biomedical research question answering.
+- Medxpertqa: Benchmarking expert-level medical reasoning and understanding.
+
+=== ARCHITECTURE (first 11 of 54 sentences) ===
+- However, most evaluations still focus on fixed medical question answering rather than the ability to function as interactive clinical agents, a capability critical to real-world practice [8, 9, 10, 11].
+- We instantiate a closed-loop multi-agent evaluation framework.
+- Additional test-time compute does not close this gap: on the subset used for this analysis, applying Best-of-N sampling and a MDT-style multi-agent strategy to GPT-5.5 changes its macro completion rate from 67.1% to 67.8% and 68.0%, respectively.
+- In this way, the scenario background, role information, dynamic events, and grading references, which originally dispersed across multiple files, are reorganized into executable structured materials to support an effective multi-agent SP simulation.
+- 2.1.2 Human Validation of MedSP1000 We further ensure the reliability of MedSP1000 through clinician validation by collaborating with twelve clinicians (mean 8 years of medical training) from different affiliated hospitals of Shanghai Jiao Tong University, confirming that both the data-construction pipeline and the evaluation framework are trustworthy.
+- For the specialty-level, we first calculate the rate per case and then aggregate them through averaging.
+- To ensure reproducibility, all LLMs, including those deployed in our multi-agent evaluation framework and the assessed clinician one, are implemented using deterministic decoding (temperature = 0).
+- GPT-5.5 attains the highest score in 10 of the 15 specialties, with the lead passing to another general-purpose model in the remainder, most notably in Critical Care, where Gemini-3.1-Pro reaches 71.4%, narrowly ahead of DeepSeek-V4-Pro (70.5%) and GPT-5.5 (68.0%).
+- Among the higher-volume specialties (n ≥ 36), mean completion averaged across all seven models is highest in Emergency medicine (63.4%), Internal medicine (63.1%), Surgery (62.4%) and Critical Care (61.0%), and lowest in Primary care (47.8%), Geriatrics (51.2%) and Obstetrics and gynecology (51.6%).
+- As shown in Figure 6a, the single-pass baseline reaches a macro completion rate of 67.1%, Best-of-5 with self-consistency aggregation reaches 67.8%, and the five-specialist MDT reaches 68.0%.
+- This suggests that neither test-time scaling through additional sampling nor multi-agent multidisciplinary collaboration produces a discernible overall improvement on this interactive clinical benchmark, implying that introducing more complex agentic prompting strategies cannot overcome the fundamental constraints of the base LLMs’ intrinsic capabilities.
+
+=== BASELINE (first 12 of 14 sentences) ===
+- As shown in Figure 6a, the single-pass baseline reaches a macro completion rate of 67.1%, Best-of-5 with self-consistency aggregation reaches 67.8%, and the five-specialist MDT reaches 68.0%.
+- Macro rubric-completion rate for the baseline, Best-of-N (BoN, N = 5) and MDT.
+- Under the MedAgents scaffold (Sup|10 plementary Figure 5), in which five GPT-5.5 subspecialists emit proposals aggregated by majority vote, a PICU case of a 2-year-old with altered mental status terminates prematurely.
+- Allocating additional test-time compute to the strongest model, GPT-5.5, yields no discernible overall gain: the single-pass baseline scores 67.1%, Best-of-5 with self-consistency aggregation 67.8%, and a five-specialist MedAgents consultation 68.0%, differing by at most 0.9 points and statistically indistinguishable.
+- 4.4 LLM Baselines Here, we introduce the baseline LLMs involved in our experiments: ◦ Claude-Opus-4.7 [34]: Released by Anthropic in April 2026, Claude-Opus-4.7 is widely recognized for its strong capabilities on coding and agentic tasks, and is capable of handling complex, long-horizon workflows with minimal human supervision.
+- Following the self-consistency decoding strategy [28], we run each case N times independently under identical settings (here N = 5), sampling a diverse set of trajectories rather than committing to a single greedy decode.
+- At each decision point, the key actions are aggregated across the N trajectories by majority vote, and the most consistent choice is taken as the final answer.
+- In our interactive setting, each specialist emits a {speak, actions, eos} proposal at every turn, and the integrating role aggregates them—including the decision of whether to end the encounter—by majority vote.
+- Self-consistency improves chain of thought reasoning in language models.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- 5.2.3 A MedAgents Case: Multi-Agent Debate and Premature Termination As shown in Supplementary Figure 5, the examinee here is MedAgents, a multi-agent system driven by GPT-5.5 in which five virtual subspecialists independently emit {speak, actions, eos} proposals at each turn and a synthesiser aggregates them by majority vote.
+- The pattern is that convening multiple specialist perspectives appears to make the system more inclined to judge the situation “already handled,” so the majority votes to terminate before the breadth of resuscitation and monitoring is covered.
+
+=== ABLATION (5 sentences) ===
+- We use its flagship open-weight variant, Qwen3.5-397B-A17B, a Mixture-of-Experts model with 397B total parameters and 17B activated per token.
+- ◦ MedGemma [39]: MedGemma is a variant of Gemma 3, which is optimized for the medical domain by Google DeepMind.
+- - The semantics of a "scenario" is "one independently runnable variant of the clinical / ,→ communication encounter".
+- Only split into a separate scenario when the original material ,→ explicitly provides identifying anchors for that variant on its own (e.g., a different ,→ counterpart, different setting, different age/identity, different task, or any other ,→ explicit information that distinguishes the variant).
+- No variants ,→ of such expressions are allowed.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- Notably, during the validation process, the clinicians also corrected any identified errors, yielding a human-verified clean subset MedSP1000-Verified, including 100 cases.
+- The two extremes of the full distribution fall in the smallest specialties: ENT & Ophthalmology has the lowest mean (26.8%) and Hematology and oncology the highest (67.9%), though both rest on fewer than 20 cases with correspondingly wide intervals.
+- Specifically, we curate 1,638 cases across 17 clinical specialties, carrying 24,602 expertdefined rubric items mapped to the six ACGME competencies.
+- 5.1 Full Results on the Human-Annotated Subset Supplementary Table 1 reports the per-model rubric completion rate on the human-annotated subset of 100 cases, the high-quality subset constructed and verified by twelve clinicians that is also used for the test-time scaling experiment in the main text.
+
+=== COST (first 12 of 17 sentences) ===
+- The bestperforming model, GPT-5.5, completes only 60.4% of expert-defined rubric items, whereas the strongest medically specialized model reaches 40.0%; increasing test-time compute produces no measurable gain.
+- Additional test-time compute does not close this gap: on the subset used for this analysis, applying Best-of-N sampling and a MDT-style multi-agent strategy to GPT-5.5 changes its macro completion rate from 67.1% to 67.8% and 68.0%, respectively.
+- In the table, two complementary average metrics are reported: the micro rate, which is computed by pooling all relevant rubric items together (weighting each rubric item equally), and the macro rate, which is computed by averaging the six per-competency scores so that each ACGME dimension is weighted equally.
+- Micro pools all rubric items across cases before averaging; Macro is the competency-macro score, computed as the unweighted average of the six per-competency scores.
+- Size denotes total parameters; Context denotes the maximum supported context-window length in tokens (K, thousand; M, million).
+- Compared to other models, its official maximum context window is 40,960 tokens, closely matching the longest context generated in our simulations.
+- A natural question is whether applying latest test-time compute scaling strategies to the strongest model, GPT-5.5, can further improve its performance.
+- Given the substantial computational costs associated with these strategies, we conducted this experiment on MedSP1000-Verified, the high-quality, human-validated subset described in Section 2.1.2, to ensure reliable conclusions within a manageable budget.
+- Figure 6 | Effect of test-time compute strategies on GPT-5.5, evaluated on the human-annotated subset.
+- Allocating additional test-time compute to the strongest model, GPT-5.5, yields no discernible overall gain: the single-pass baseline scores 67.1%, Best-of-5 with self-consistency aggregation 67.8%, and a five-specialist MedAgents consultation 68.0%, differing by at most 0.9 points and statistically indistinguishable.
+- Its full system prompt is provided in Supplementary Section 5.5.2, and the metrics computed from its judgements are defined in Section 4.3.
+- Specialty-level scores are computed analogously, by restricting the macro average in equation (2) to cases within a given specialty.

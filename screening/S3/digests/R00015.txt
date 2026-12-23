@@ -1,0 +1,84 @@
+=== FIRST PAGES (title, authors, abstract) ===
+The economics of accuracy for medical reasoning with large language models
+* E-mail: kiran.bhattacharyya@ska-labs.com (KB); sreeram.kamabattula@intusurg.com (SK)
+Kiran Bhattacharyya is employed at SKA Labs and Beacon Biosignals. Sreeram Kamabattula is employed by Intuitive Surgical, Inc.
+AbstractDeploying large language models (LLMs) in clinical settings is limited by security, reliability, latency, and accessibility concerns that favor smaller, on-device or on-premise models. However, these smaller models may struggle to meet accuracy requirements. While fine-tuning and retrieval-augmented generation (RAG) can improve domain-specific accuracy, these methods require additional labeled data, technical skill, and infrastructure. In contrast, test-time scaling—allocating extra token-budget during inference—offers a training-free alternative to increasing accuracy. However, the trade-offs between these strategies and their interaction with model size remain poorly understood for medical reasoning. To address this gap, we compare three approaches—test-time scaling, fine-tuning, and context grounding—using the Gemma and MedGemma family of LLMs (Gemma-3 1B, Gemma-3 4B, Gemma-3 27B, MedGemma-4B, and MedGemma 27B) and evaluate these systems across common biomedical question-answering (QA) datasets and a set of recently released medical exam questions with the performance of practicing clinicians available for comparison. We test baseline prompts (direct answer, Chain-of-Thought, and self-consistency) while introducing a new prompting method we call “prompt-chaining for continuous reflection” (PCCR) that forces inference time minimum token-generation budgets. We assess accuracy and tokens-generated, allowing us to investigate the accuracy–efficiency trade-offs across prompting, context-grounding, fine-tuning, and model scales. We discover equivalency point configurations where a smaller model’s accuracy falls within one 95% confidence interval of a larger model’s (typically within 1–4 percentage points) reached through increased reasoning budgets, context-grounding, or fine-tuning. Specific effects are apparent and statistically supported: the benefit of medical fine-tuning grew from +4.6 to +15.7 percentage points (non-overlapping 95% CIs) when paired with self-consistency, and enforced extended reasoning raised MedGemma 27B accuracy from 58.1% to 80.1% (p < 10-5) in the absence of context. We also identify an “overthinking” inflection: when high-quality context is available, extended reasoning beyond roughly 128–256 tokens degrades accuracy by 7–13 percentage points. Using these empirical results, we formulate a general framework with equations to balance cost-benefit trade-offs when engineering LLM-based systems for medical reasoning and QA. We recommend generalizable configurations, designs, and patterns to achieve accuracy and efficiency objectives for example use-cases relevant to healthcare organizations.
+Abstract
+Deploying large language models (LLMs) in clinical settings is limited by security, reliability, latency, and accessibility concerns that favor smaller, on-device or on-premise models. However, these smaller models may struggle to meet accuracy requirements. While fine-tuning and retrieval-augmented generation (RAG) can improve domain-specific accuracy, these methods require additional labeled data, technical skill, and infrastructure. In contrast, test-time scaling—allocating extra token-budget during inference—offers a training
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | 1 Methods | 1.2 Datasets | 1.4 Evaluation | 2 Results | Dataset | 3 Discussion | 3.6 Limitations | 4 Conclusion | Data Availability | Methods | Results | Discussion | Data Availability Statement
+
+=== BENCHMARK (first 12 of 28 sentences) ===
+- Introduction Large language models (LLMs) have demonstrated remarkable proficiency on medical exams and clinical reasoning tasks achieving scores exceeding 90% on the United States Medical Licensing Examination (USMLE) [1,2].
+- Third, MedGemma represents the current state of open-weight medical LLMs, with MedGemma 27B reporting 87.7% on MedQA which is comparable to frontier closed models at a fraction of the inference cost [15].
+- This dataset includes 1) 1,089 QA from MMLU-Med, 2) 1,273 QA from MedQA-US, 3) 4,183 QA from MedMCQA, 4) 500 QA from PubMedQA, and 5) 618 questions from BioASQ-Y/N.
+- We selected this dataset specifically for its data-contamination profile: because these are recent, non-US board examinations originally administered in a non-English setting, the questions are substantially less likely to appear in model pretraining corpora than widely-circulated USMLE-style items.
+- All analyses were performed on publicly available, de-identified benchmark datasets—MIRAGE [23], PubMedQA [24], and the medical licensing examination questions of Katz et al.
+- Bottom row: PubMedQA (N = 1,000) evaluated without context (C) and with oracle context (D).
+- Scale P0 P1 P2 PCCR-128 PCCR-256 PCCR-512 PCCR-768 PCCR-1024 27B +4.6 +3.3 +15.7 -4.0 +1.3 +10.9 +11.9 +13.3 4B +3.1 +6.4 +7.5 +2.5 +1.0 -1.6 +0.8 +1.5 2.2 Effect of context grounding on PubMedQA Table 4 presents accuracy on PubMedQA under two conditions: without context and with oracle context—providing the relevant PubMed abstract.
+- Consistent with findings on MIRAGE, P1 prompting without context for PubMedQA reduced accuracy compared to P0 for most models (Table 4).
+- A notable finding emerged from the P2 results for PubMedQA (Table 4): majority voting produced consistent accuracy improvements with oracle context across all models, including smaller ones that showed minimal P2 benefit on MIRAGE.
+- Self-consistency (P2) performance relative to other prompting strategies on PubMedQA with oracle context.
+- Optimal reasoning budget and “overthinking penalty” with oracle context on PubMedQA.
+- We propose that the medical-exam inversion and the related P1 collapse of MedGemma 4B on PubMedQA with context (Section 2.7) share a common mechanism consistent with our own data rather than an isolated anomaly.
+
+=== ARCHITECTURE (first 12 of 36 sentences) ===
+- Several critical questions lack empirical grounding: How does the benefit of chain-of-thought prompting vary with model scale?
+- The choice between investing in RAG infrastructure versus fine-tuning workflows versus simply purchasing more inference compute depends critically on understanding how these approaches interact across different clinical use cases—from real-time emergency department triage requiring sub-second responses to asynchronous rare disease consultation where sixty-second latencies are acceptable.
+- These are standard, literature-consistent choices: a low temperature yields near-deterministic single-pass generation, while self-consistency requires a non-trivial sampling temperature to produce the diverse reasoning chains it aggregates over [22].
+- This dataset comprises 7,663 multiple-choice questions aggregated from diverse biomedical question-answering sources [23].
+- Critically, we evaluated models on MIRAGE without providing any supporting context, requiring models to rely entirely on parametric knowledge.
+- Critically, the dataset is benchmarked against the official scores of 849 practicing physicians who sat the same Katz examinations, with an official passing threshold of 65% and specialty-level median physician scores of 70–80%, enabling direct comparison between model and human physician accuracy.
+- These rates ranged from 0.5%–2% and, critically, we use an LLM-as-judge (below) which adjudicates full-text answers rather than relying on strict label matching alone, so unstructured-but-correct responses are not automatically penalized.
+- The validity of using an LLM-as-judge is critical for the credibility of our results.
+- The physician performance figures used for comparison are aggregate, previously published statistics reported by Katz et al.
+- P2 (self-consistency) samples multiple independent reasoning chains and aggregates via voting, while PCCR accumulates reasoning within a single extended chain.
+- Number of continuation iterations required to reach PCCR token budgets.Mean ± SD number of prompting rounds (initial prompt plus continuations) required to meet each token budget threshold, aggregated across all datasets.
+- Mean ± SD number of prompting rounds (initial prompt plus continuations) required to meet each token budget threshold, aggregated across all datasets.
+
+=== BASELINE (first 12 of 73 sentences) ===
+- We test baseline prompts (direct answer, Chain-of-Thought, and self-consistency) while introducing a new prompting method we call “prompt-chaining for continuous reflection” (PCCR) that forces inference time minimum token-generation budgets.
+- Specific effects are apparent and statistically supported: the benefit of medical fine-tuning grew from +4.6 to +15.7 percentage points (non-overlapping 95% CIs) when paired with self-consistency, and enforced extended reasoning raised MedGemma 27B accuracy from 58.1% to 80.1% (p < 10-5) in the absence of context.
+- Throughout this work we use “small” to denote models with ≤4 billion parameters (the 1B and 4B variants, deployable on mobile devices or a single consumer GPU) and “large” to denote models with ≥27 billion parameters; this boundary is motivated by a chain-of-thought benefit threshold near ~8B parameters that our results later identify.
+- Several critical questions lack empirical grounding: How does the benefit of chain-of-thought prompting vary with model scale?
+- First, we demonstrate that chain-of-thought prompting has the expected effect on larger models (27B) but mixed performance for smaller models (1B-4B)–in some cases, showing a 6.9% decrease in accuracy when prompted to reason step-by-step compared to direct answering.
+- Third, we find that fine-tuning and sophisticated prompting exhibit strong positive interaction effects—the accuracy advantage of MedGemma over base Gemma grows from 4.6% with direct prompting to 15.7% percentage points with self-consistency voting—suggesting that the value of medical fine-tuning is substantially underestimated when evaluated only with simple prompting strategies.
+- We note that this focus is also a limitation: architecture-specific behaviors could influence our findings, and the chain-of-thought threshold, overthinking penalty, and equivalence points we report may not transfer to other families (e.g., Llama, Mistral, Qwen).
+- Temperature was set to 0.2 for more deterministic prompting conditions (P0, P1, PCCR) and 0.7 for self-consistency sampling (P2).
+- These are standard, literature-consistent choices: a low temperature yields near-deterministic single-pass generation, while self-consistency requires a non-trivial sampling temperature to produce the diverse reasoning chains it aggregates over [22].
+- The baseline condition in which models were prompted to select an answer without any reasoning.
+- Models were prompted to reason step-by-step before providing a final answer, following established chain-of-thought methodology [26,27].
+- P2: Self-Consistency with Majority Voting.
+
+=== ABLATION (9 sentences) ===
+- Throughout this work we use “small” to denote models with ≤4 billion parameters (the 1B and 4B variants, deployable on mobile devices or a single consumer GPU) and “large” to denote models with ≥27 billion parameters; this boundary is motivated by a chain-of-thought benefit threshold near ~8B parameters that our results later identify.
+- 1.1 Models We evaluated five models spanning three parameter scales, with matched pairs of base and medically fine-tuned variants at the 4B and 27B scales.
+- The medically fine-tuned variant of Gemma-3 27B, optimized for text-only medical reasoning tasks.
+- Second, and most importantly for our design, the base models (Gemma-3) and their medically fine-tuned variants (MedGemma) are derived from identical architectures and checkpoints; this shared lineage lets us measure the effect of medical fine-tuning directly, without confounding by architectural differences.
+- We did not perform a temperature sensitivity sweep; we note the absence of such an ablation as a limitation.
+- Nonetheless, we did not run a controlled ablation that varies the continuation-prompt phrasing while holding token budget fixed, so we cannot fully separate the contribution of the instruction’s content from that of extended reasoning.
+- A prompt-wording ablation is a direct next experiment that we prioritize in future work.
+- Acknowledge and ideally ablate the PCCR continuation prompt as a possible confound (the instruction explicitly directs the model to second-guess, which may partly cause the "overthinking" effect).
+- The temperature settings (0.2 for deterministic conditions, 0.7 for self-consistency) are stated without any ablation or sensitivity analysis.
+
+=== SAMPLE_SIZE (5 sentences) ===
+- This dataset includes 1) 1,089 QA from MMLU-Med, 2) 1,273 QA from MedQA-US, 3) 4,183 QA from MedMCQA, 4) 500 QA from PubMedQA, and 5) 618 questions from BioASQ-Y/N.
+- 2.1 Effects of prompting and model scale on MIRAGE Table 2 presents accuracy results across all model and prompting combinations on the MIRAGE dataset (N = 7,663 questions, no context provided).
+- N = 7,663 questions, no supporting context provided.
+- Top row: datasets without supporting context (MIRAGE, N = 7,663; Medical exam, N = 655).
+- N = 655 questions, no supporting context provided.
+
+=== COST (first 12 of 136 sentences) ===
+- AbstractDeploying large language models (LLMs) in clinical settings is limited by security, reliability, latency, and accessibility concerns that favor smaller, on-device or on-premise models.
+- In contrast, test-time scaling—allocating extra token-budget during inference—offers a training-free alternative to increasing accuracy.
+- We test baseline prompts (direct answer, Chain-of-Thought, and self-consistency) while introducing a new prompting method we call “prompt-chaining for continuous reflection” (PCCR) that forces inference time minimum token-generation budgets.
+- We assess accuracy and tokens-generated, allowing us to investigate the accuracy–efficiency trade-offs across prompting, context-grounding, fine-tuning, and model scales.
+- We discover equivalency point configurations where a smaller model’s accuracy falls within one 95% confidence interval of a larger model’s (typically within 1–4 percentage points) reached through increased reasoning budgets, context-grounding, or fine-tuning.
+- We also identify an “overthinking” inflection: when high-quality context is available, extended reasoning beyond roughly 128–256 tokens degrades accuracy by 7–13 percentage points.
+- Using these empirical results, we formulate a general framework with equations to balance cost-benefit trade-offs when engineering LLM-based systems for medical reasoning and QA.
+- Abstract Deploying large language models (LLMs) in clinical settings is limited by security, reliability, latency, and accessibility concerns that favor smaller, on-device or on-premise models.
+- We translated these findings into practical guidelines that can help choose AI configurations that balance accuracy, speed, and cost.
+- In this view, achieving improvements in clinical AI requires increasing parameter counts to hundreds of billions along with the corresponding massive computational infrastructure, implying acceptance of associated costs, network requirements, and latencies.
+- First, retrieval-augmented generation (RAG) enables models to access external knowledge at inference time, separating factual knowledge from parametric memory and reducing hallucination rates in medical question-answering (QA) tasks [7–9].
+- Popularized by models such as OpenAI’s o1 and frameworks such as the “m1” and “s1” [17,18], test-time scaling allocates additional computational budget during inference rather than training.

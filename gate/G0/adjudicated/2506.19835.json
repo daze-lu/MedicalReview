@@ -1,0 +1,448 @@
+{
+ "study_key": "2506.19835",
+ "title": "MAM: Modular Multi-Agent Framework for Multi-Modal Medical Diagnosis via Role-Specialized Collaboration",
+ "adjudicator": "ADJ-1",
+ "eligibility": {
+  "llm_mas": true,
+  "text_medical_exam_mcq": true,
+  "original_experiment": true,
+  "evidence": "Sec 4 and Alg. 1 (GP, Specialist Team, Radiologist, Medical Assistant and Director agents; discussion, synthesis and unanimous endorsement vote); Sec 5.1 (200 English four-option MedQA MCQs; 200 PubMedQA pairs)"
+ },
+ "arms": [
+  {
+   "name": "MAM (proposed): General Practitioner, Specialist Team, Radiologist, Medical Assistant, Director",
+   "arm_class": "mas_proposed",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": "dynamic",
+   "n_expert_agents": "dynamic",
+   "n_rounds": "until unanimous endorsement (max 3)",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "Pre-discussion: GP type classification (1) + role generation/referral (1) + Specialist Team decomposition/anonymization (1) + Medical Assistant search-results summary (1; query formulation possibly +1; the Google API search is not an LLM call) [+1 modality description for non-text inputs]. Per round r (R <= 3): n specialist opinions [+1 Radiologist for image inputs] + 1 Director summary + n endorsement votes. Final: 1 Director diagnosis. App. B review prompts ('Get Review', 'Get Overall Review') add up to n per round + 1, placement unspecified. n (specialist roles) is generated per case and not fixed for the main runs; illustration for text input with n = 3 (case study; Sec 5.6): about 12-37 calls.",
+    "evidence": "Sec 4.2; Alg. 1; Fig. 1; App. A-B; Sec 5.6; Sec 5.9"
+   },
+   "flags": {
+    "m_debate": true,
+    "m_hier": true,
+    "m_parallel": true,
+    "m_topology": "star",
+    "m_context": "summary",
+    "m_rag": true,
+    "m_rag_source": "web search via Google API on the decomposed and anonymized problem (stand-in for a hospital database); results summarized by the Medical Assistant",
+    "m_tool": false,
+    "m_memory": false,
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": "unclear",
+    "m_finetuned": false,
+    "m_agg": "synthesis",
+    "m_confidence": false,
+    "m_verify": true,
+    "m_selfrefine": false,
+    "m_abstain": false,
+    "m_early_stop": true,
+    "ctl_adaptive": true
+   },
+   "other_mechanisms": [
+    "expert_recruitment",
+    "moderator",
+    "problem_decomposition",
+    "anonymization",
+    "review_checks"
+   ]
+  },
+  {
+   "name": "Direct: the baseline LLM without role (Medichat-Llama3-8B for text)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Sec 3.1 Table 1; Sec 5.3 Table 7 'Direct'"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Assigned Roles: single LLM with a physician-role prompt",
+   "arm_class": "control",
+   "control_type": "single_llm_role_play",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Sec 3.1; Table 1; App. B"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Diagnostic discernment: single role-prompted LLM selects among its own 3 outputs (items pre-filtered to those with at least one correct output)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "3",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 4,
+    "min": 4,
+    "max": 4,
+    "formula": "3 role-prompted generations + 1 selection call",
+    "evidence": "Sec 3.2; Table 2"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Single-LLM comparators, Table 3: LLaMA-7B, DAPT-7B, MedAlpaca-7B, AdaptLLM-7B, LLaMA-3-8B, Medichat-Llama3-8B (prompting and run-vs-cited status not stated)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "prompting setup not described",
+    "evidence": "Sec 5.1; Table 3"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  }
+ ],
+ "backbones": [
+  {
+   "model": "Medichat-Llama3-8B (text backbone of MAM, inferred from Sec 3.1 and Sec 5.3; Direct baseline; Table 3)",
+   "closed": false,
+   "active_params_b": 8,
+   "total_params_b": 8,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "both"
+  },
+  {
+   "model": "LLaMA-7B (Table 3 only)",
+   "closed": false,
+   "active_params_b": 7,
+   "total_params_b": 7,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "DAPT-7B (Table 3 only; domain-adaptive pretraining, biomedical domain implied)",
+   "closed": false,
+   "active_params_b": 7,
+   "total_params_b": 7,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "MedAlpaca-7B (Table 3 only)",
+   "closed": false,
+   "active_params_b": 7,
+   "total_params_b": 7,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "AdaptLLM-7B (Table 3 only)",
+   "closed": false,
+   "active_params_b": 7,
+   "total_params_b": 7,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": true,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "LLaMA-3-8B (Table 3 only)",
+   "closed": false,
+   "active_params_b": 8,
+   "total_params_b": 8,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  }
+ ],
+ "benchmarks": [
+  {
+   "benchmark": "MedQA",
+   "variant": "English, four-option MCQ (exam version/source not stated)",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 200,
+   "text_mcq": true,
+   "evidence": "Sec 5.1 'Text-based Evaluation'; Sec 3.1 ('selected 200 English four-option multiple-choice questions'; method not stated)"
+  },
+  {
+   "benchmark": "PubMedQA",
+   "variant": "question-answer pairs (answer format not stated; dataset labels are yes/no/maybe)",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 200,
+   "text_mcq": true,
+   "evidence": "Sec 5.1 'Text-based Evaluation'; Sec 3.1 ('200 question-answer pairs')"
+  },
+  {
+   "benchmark": "PathVQA",
+   "variant": "pathology image VQA",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 200,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "PMC-VQA",
+   "variant": "biomedical image VQA",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 200,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "DeepLesion",
+   "variant": "CT lesion category label selection (9 categories)",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 225,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "NIH Chest X-rays (ChestX-ray8)",
+   "variant": "chest X-ray diagnosis",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 215,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "Brain Tumor (MRI classification)",
+   "variant": "brain MRI classification",
+   "split": "test",
+   "sampling": "full",
+   "n_items": 394,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "Heartbeat (PASCAL CHSC2011)",
+   "variant": "heart-sound audio classification (clinical trial data)",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 461,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "SoundDr",
+   "variant": "respiratory sound audio",
+   "split": "NR",
+   "sampling": "unspecified subsample",
+   "n_items": 240,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  },
+  {
+   "benchmark": "MedVidQA",
+   "variant": "medical instructional video, converted to yes/no questions",
+   "split": "Temporal Segment Prediction test set",
+   "sampling": "full",
+   "n_items": 284,
+   "text_mcq": false,
+   "evidence": "Sec 5.1; non-text input, out of scope"
+  }
+ ],
+ "ablation": {
+  "present": true,
+  "factors": [
+   "mechanism:roles",
+   "mechanism:discussion",
+   "mechanism:retrieval",
+   "n_rounds",
+   "n_agents"
+  ],
+  "ofat": "yes"
+ },
+ "difficulty": {
+  "stratified": false,
+  "evidence_level": "n/a",
+  "per_item_available": false
+ },
+ "uncertainty": {
+  "repeated_runs": "NR",
+  "sd_ci_or_test": false
+ },
+ "g1": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": false,
+  "evidence": {
+   "P1": "Sec 5.3/Table 7: 'Direct' = the baseline LLM used directly (Medichat-Llama3-8B for text per Sec 3.1) and MAM is built by adding functions to it; Sec 5.4/Table 8 pair Direct and MAM predictions on the same instances (200 selected MedQA items)",
+   "P2": "Sec 4.2, Alg. 1, App. B prompts: explicit formula in n and R <= 3 (MAS arm)",
+   "P3": "Table 7 (+Roles, +Discussion, +Retrieval); Fig. 2 (discussion rounds); Fig. 3 (number of roles)",
+   "P4": "No difficulty stratification or per-item release",
+   "P5": "No repeated runs, SD, CI or tests"
+  }
+ },
+ "resolved_disagreements": [
+  {
+   "indicator": "prop_calls_derivable",
+   "RA": "false",
+   "RB": "true",
+   "final": "true",
+   "basis": "RB",
+   "evidence": "Sec 4.2, Alg. 1 and App. B list every per-case LLM step (triage, role generation, decomposition, retrieval summary, n opinions + Director summary + n votes per round, R <= 3, final diagnosis); n and the placement of the review prompts are parameters, so an explicit formula (not a single number) is derivable."
+  },
+  {
+   "indicator": "baseline_same_items",
+   "RA": "yes",
+   "RB": "unclear",
+   "final": "yes",
+   "basis": "RA",
+   "evidence": "Sec 5.4/Table 8 compute per-instance agreement between Direct and MAM, which requires the same instances; Sec 3.1/5.1 fix 200 MedQA items. Remains unclear only for the Table 3 other-backbone comparators."
+  },
+  {
+   "indicator": "G1_P1_core3",
+   "RA": "true",
+   "RB": "false",
+   "final": "true",
+   "basis": "RA",
+   "evidence": "Direct baseline shares the MAM text backbone (Sec 3.1; Sec 5.3 'the baseline LLM directly', MAM built by adding functions to it) and the same items (Table 8)."
+  },
+  {
+   "indicator": "G1_P2_R_derivable",
+   "RA": "false",
+   "RB": "true",
+   "final": "true",
+   "basis": "RB",
+   "evidence": "As for prop_calls_derivable."
+  }
+ ],
+ "notes": "Multimodal paper; only MedQA (text MCQ; main EG) and PubMedQA (secondary EG) are in scope; image, audio and video benchmarks are recorded with text_mcq false. The paper never names the LLM powering MAM's agents in Sec 5; the text backbone (Medichat-Llama3-8B) is inferred from Sec 3.1 (Direct/Assigned Roles study) and the Sec 5.3 ablation that builds MAM up from Direct. Whether all roles share that model on text cases is not stated (m_hetero unclear). Modality models (HuatuoGPT-Vision-7B, Qwen-Audio-Chat, VideoLLaMA2-7B) and the image/video comparators serve only non-text tasks and are not listed as backbones. The number of specialist roles is generated per case and not fixed for the main runs (Sec 5.6 varies 1/3/5 roles; the case study shows 3); a leftover editorial remark in Sec 4.2 refers to 'n = 3'. Whether specialists see earlier opinions in later rounds is not stated (Fig. 1 labels the step 'Meeting/Debate'). The Table 7 ablation is cumulative (Direct -> +Roles -> +Discussion -> +Retrieval); '+Roles' is not specified as single- or multi-agent. The Sec 3 empirical study (Direct, Assigned Roles, diagnostic discernment on pre-filtered items) is coded as controls. Table 3 comparator provenance and item identity are not stated. Aggregation (Director synthesis gated by a unanimous endorsement vote, Director derives the answer) is structurally similar to the MedAgents report-vote-decide loop that both coders coded 'consensus' in 2311.10537; ARB may harmonize m_agg. ctl_adaptive true for GP case-type referral (not difficulty-based). Medichat-Llama3-8B is a third-party medical fine-tune (m_finetuned false). Web search coded as RAG, not tools. No decoding settings, seeds, run counts or cost figures. Code on GitHub; prompts in App. B."
+}

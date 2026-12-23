@@ -1,0 +1,115 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2606.01301v1 [cs.CL] 31 May 2026
+
+Med-HEAL: Analyzing and Mitigating Hallucinations in Medical
+LLMs with Hallucination-Aware In-Context Learning
+Yiming Liao∗
+
+Zeno Franco
+
+yliao1@umbc.edu
+University of Maryland,
+Baltimore County
+Baltimore, Maryland, USA
+
+zfranco@mcw.edu
+Medical College of
+Wisconsin
+Milwaukee, Wisconsin
+USA
+
+Jose Eduardo Lizarraga
+Mazaba
+jlizarraga@mcw.edu
+Medical College of
+Wisconsin
+Milwaukee, Wisconsin
+USA
+
+Keke Chen
+kekechen@umbc.edu
+University of Maryland,
+Baltimore County
+Baltimore, Maryland, USA
+
+Abstract
+
+1
+
+Hallucinations in medical large language models (LLMs) pose serious risks for clinical decision support, particularly when models
+must reason over complex electronic health records (EHRs). However, existing benchmarks often lack a realistic clinical context and
+provide limited insight into how hallucinations can be mitigated in
+practice. We introduce Med-HEAL, a framework for systematically
+identifying, analyzing, and mitigating hallucinations in medical
+LLMs using clinically grounded data. Building on the EHRNoteQA
+benchmark derived from MIMIC-IV discharge summaries, we construct a hallucination dataset by evaluating BioMistral-7B on openended clinical question answering tasks. Model outputs are labeled
+through a dual evaluation pipeline that combines LLM-as-a-Judge
+assessment (GPT-4o) with human auditing by medical student reviewers, producing correctness judgments and annotations of reasoning errors via a custom web-based evaluation system.
+We then leverage this dataset to investigate mitigation strategies:
+a self-critique pipeline, in which the test model reviews its own
+answers to detect potential errors and regenerates responses for
+flagged cases, and retrieval-augmented in-context learning (RAICL), which exposes the model to hallucinated and corrected examples. Experiments across five open-source LLMs—BioMistral, Llama3.1, DeepSeek, Qwen2.5, and Qwen3, show that the self-critique
+strategy improves accuracy for three of five models (𝑝 < 0.05)
+without requiring parameter updates.
+Med-HEAL provides both a reusable hallucination dataset and
+a practical framework for studying and mitigating hallucinations
+in medical LLMs, supporting safer deployment of AI systems in
+clinical environments. Our code and data are publicly available at
+https://github.com/yimingliao-blad/med-heal.git.
+
+The integration of large language models (LLMs) into healthcare
+has the potential to transform how clinicians interact with medical
+data. Modern healthcare systems generate vast amounts of information through electronic health records (EHRs), which contain
+rich but largely unstructured clinical narratives [41]. LLMs provide
+powerful capabilities for analyzing such data, enabling automated
+information extraction from clinical notes, summarization of patient histories, and assistance with clinical reasoning tasks [4]. By
+reducing the burden of navigating complex documentation, these
+systems may help alleviate the growing workload and information
+overload faced by healthcare professionals.
+Recent research has adapted general-purpose LLMs to the medical domain using domain-specific corpora [41], instruction tuning
+[4, 33, 44], and retrieval-augmented generation techniques [29, 51].
+The long-term vision is to deploy LLMs as on-demand clinical assistants that can analyze a patient’s medical history, answer clinicians’
+questions, and support diagnostic decision-making.
+Despite these promising capabilities, the deployment of LLMs in
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | framework for collecting realistic hallucination examples and using | Methods | Experiment Setup | 3 Results | evaluation pipeline, where GPT-4o performs the primary evaluation | approach suggested by the Rogan-Gladen estimator [39], which | Discussion | Results. | results. While models with stronger reasoning capabilities, such | Conclusion | evaluation and hallucination-aware prompting. Our experiments | approach to question answering. BMC bioinformatics 20, 1 (2019), 511. | framework, while datasets such as MedCaseReasoning, VeriFact,
+
+=== BENCHMARK (3 sentences) ===
+- Datasets such as MedHalu [3] and MedHallu [37] draw questions from structured knowledge bases including PubMedQA [22], LiveQA [6], USMLE [21], and MedicationQA [1].
+- Pubmedqa: A dataset for biomedical research question answering.
+- Proprietary models including Med-PaLM [41], MedPaLM 2 [42], and other large commercial models demonstrate strong performance on medical benchmarks such as USMLE-style examinations [21].
+
+=== ARCHITECTURE (4 sentences) ===
+- Flagged answers are regenerated with a concise prompt that includes the critic’s error diagnosis, and a retrieved correct example with the most similar discharge note.
+- Judge Reviewer A Reviewer B Reviewer C GPT-4o 4 Agreement 89.0% 87.0% 80.0% 94.0% Discussion This work introduces Med-HEAL, a framework for systematically collecting clinically realistic hallucination cases and mitigating them through a self-critique regeneration pipeline.
+- Our experiments across five open-source models on the EHRNoteQA benchmark (962 questions, 5-fold CV) reveal several critical patterns.
+- MIMIC-III, a freely accessible critical care database.
+
+=== BASELINE (first 12 of 44 sentences) ===
+- CCS Concepts • Computing methodologies → Few-shot learning; Natural language processing; • Applied computing → Bioinformatics.
+- Our experiments show that while RA-ICL alone provides limited benefits, the self-critique mechanism consistently improves performance over zero-shot answers across multiple models with statistical significance.
+- • Through experiments across five open-source LLMs, we demonstrate that self-critique consistently improves clinical question answering accuracy on EHRNoteQA, outperforming retrieval-based ICL and chain-of-thoughts prompting.
+- We employ a self-critique and retrieval framework to select contrastive few-shot cases that guide the downstream model in correcting its own reasoning, thereby producing a hallucination-free response.
+- Given a test case (𝐷𝑡 , 𝑞𝑡 ), the target model first generates a zero-shot answer 𝑎𝑡 .
+- Model: “Started after cultures returned.” Truth: “Empiric antibiotics initiated two days prior.” accept the zero-shot answer 𝑎𝑡 without any changes.
+- The error correction step uses the detected error 𝑒𝑡 to retrieve a contrastive few-shot case from the Med-HEAL lookup set.
+- If the self-verdict indicates that the correction leads to more errors than the zero-shot answer 𝑎𝑡 , the system rejects the revision and retains 𝑎𝑡 .
+- We compare hallucination-aware prompting with several baseline prompting strategies, including zero-shot prompting, positive retrieval (correct examples only), negative retrieval (hallucination examples with corrections), naive contrastive (one correct and one hallucination example) retrieval, and Chain-ofThought prompting.
+- 3 Results 3.1 Generated Med-HEAL Dataset To construct the Med-HEAL dataset, we first evaluate BioMistral-7B in a zero-shot setting on 962 open-ended questions from EHRNoteQA.
+- To mitigate this variance, we resolved conflicts via majority vote across a randomly sampled 100-item subset to establish a gold standard for comparison.
+- TPR − FPR (1) The calibrated results (Table 7) are more reliable and less biased, indicating true performance improvements between Med-HEAL and zero-shot across models.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- For this reason, we have limited the current human validation set to 100 samples.
+- In-context learning: We evaluate Qwen2.5-7B [50], Qwen3-8B, LLaMA-3-8B [12], and DeepSeek-R1-Distill-LLaMA-8B [10], served via vLLM (temperature=0.1, maxtokens=8,096), under 5-fold crossvalidation on 962 questions from EHRNoteQA.
+- GPT-4o Judge × Incorrect — “The model falsely claims that the patient’s hemoglobin levels did not improve, despite the data showing an increase from 9.0 to 11.6.” Table 4: BioMistral-7B zero-shot performance judged by GPT4o on EHRNoteQA (962 questions).
+- Our experiments across five open-source models on the EHRNoteQA benchmark (962 questions, 5-fold CV) reveal several critical patterns.
+
+=== COST (6 sentences) ===
+- To better understand and mitigate hallucinations in clinical reasoning tasks, we introduce Med-HEAL, a framework for collecting realistic hallucination examples and using them to improve model reliability at inference time.
+- Human-as-a-Judge to balance the judgment cost and accuracy.
+- All GPT-4o API calls for the dual-judge evaluation were made through the official OpenAI API.
+- In-context learning: We evaluate Qwen2.5-7B [50], Qwen3-8B, LLaMA-3-8B [12], and DeepSeek-R1-Distill-LLaMA-8B [10], served via vLLM (temperature=0.1, maxtokens=8,096), under 5-fold crossvalidation on 962 questions from EHRNoteQA.
+- First, BioMistral has a maximum context window of 4K tokens because its base model, Mistral-7BInstruct-v0.1, can largely exhaust lengthy discharge notes, leaving insufficient capacity for additional instructions and hallucination examples.
+- B.5 Per-item Runtime Cost Analysis Table 9 summarizes the average runtime per item for the zero-shot baseline compared to the Med-HEAL pipeline.

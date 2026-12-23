@@ -1,0 +1,105 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Agentic systems for breast cancer treatment
+recommendations
+Vinicius Anjos de Almeida ∗
+Nı́colas Henrique Borges †
+Leonardo Vicenzi ‡
+§
+¶
+Helena Kociolek
+Sarah Miriã de Castro Rocha
+Frederico Nassif Gomes ∥
+∗∗
+Júlia Cristina Ferreira Ribeiro
+Lucas Emanuel Silva e Oliveira ††
+
+arXiv:2607.12051v1 [cs.CL] 13 Jul 2026
+
+Abstract
+Large language models (LLMs) are increasingly being explored for clinical decision support, but their reliability in complex oncology treatment planning remains
+unclear. We evaluated agentic LLM systems for breast cancer treatment recommendation generation using 72 real clinical cases across stages I to IV and 1,147
+case-specific rubrics generated through Asymmetric Information Rubric Generation (AIRG), in which the rubric generator had access to real clinical decisions
+unavailable to the evaluated models. Seven pipelines were compared, including single-LLM baselines, tool-augmented systems, and multi-agent architectures
+with fact checking and autonomous subagent spawning. The best-performing configuration, Claude Opus 4.8 with the D&C+SA pipeline, achieved a global score of
+0.594 ± 0.025. Tool use and increased agent autonomy had mixed effects, improving performance in some settings but degrading it in others. Performance varied
+by clinical domain and disease stage, and oncologist-led error analysis revealed
+persistent clinically relevant failures, including incorrect or missing recommendations, flawed justifications, citation errors, outdated claims, and overconfidence.
+These findings suggest that agentic LLM systems can generate clinically relevant
+breast cancer recommendations, but remain insufficient for unsupervised clinical
+use.
+
+1
+
+Introduction
+
+Large language models (LLMs) have rapidly improved in biomedical and clinical tasks, achieving high performance on medical licensing examinations and other standardized benchmarks [1–3].
+Both general-purpose LLMs and specialized clinical AI systems have demonstrated substantial po∗ Vinicius Anjos de Almeida is with Spesia, Alameda Dom Pedro II, 574, 80420-060, Curitiba, Paraná, Brazil, and also
+with Faculdade de Medicina, Universidade de São Paulo, Av. Dr. Arnaldo, 455, 01246-903, São Paulo, São Paulo, Brazil
+(corresponding author, e-mail: vinicius.almeida@spesia.com.br).
+† Nı́colas Henrique Borges is with Spesia (e-mail: nicolas.borges@spesia.com.br).
+‡ Leonardo Vicenzi is with Spesia and also with the Laboratory of Artificial Intelligence Applied to Bioinformatics, SEPT,
+Universidade Federal do Paraná (UFPR), Rua Alcides Vieira Arcoverde, 1225, 81520-260, Curitiba, Paraná, Brazil (e-mail:
+leonardo.vicenzi@spesia.com.br).
+§ Helena Kociolek is with Spesia, Pontifı́cia Universidade Católica do Paraná (PUCPR), R. Imac. Conceição, 1155, 80215901, Curitiba, Paraná, Brazil, and Universidade Federal do Paraná (UFPR), Rua Alcides Vieira Arcoverde, 1225, 81520-260,
+Curitiba, Paraná, Brazil (e-mail: helenakociolek@hotmail.com).
+¶ Sarah Miriã de Castro Rocha is with Spesia and also with Pontifı́cia Universidade Católica do Paraná (PUCPR) (e-mail:
+sarah.miria@pucpr.edu.br).
+∥ Frederico Nassif Gomes is with Spesia and also with Pontifı́cia Universidade Católica do Paraná (PUCPR) (e-mail:
+frednassifgomes@gmail.com).
+∗∗ Júlia Cristina Ferreira Ribeiro is with Spesia and also with Pontifı́cia Universidade Católica do Paraná (PUCPR) (e-mail:
+f.cristina1@pucpr.edu.br).
+†† Lucas Emanuel Silva e Oliveira is with Spesia and also with Pontifı́cia Universidade Catól
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Results | Discussion | Conclusion
+
+=== BENCHMARK (2 sentences) ===
+- MedQA Leaderboard 2026 - Compare AI Model Scores — pricepertoken.com; 2026.
+- https://pricepertoken.com/leaderboards/ benchmark/medqa.
+
+=== ARCHITECTURE (first 12 of 25 sentences) ===
+- Seven pipelines were compared, including single-LLM baselines, tool-augmented systems, and multi-agent architectures with fact checking and autonomous subagent spawning.
+- Less is known about whether agentic systems, tool use, and multi-agent architectures improve treatment recommendation quality in oncology.
+- Similarly, multi-agent architectures may decompose complex clinical tasks into more manageable subtasks, such as systemic therapy, surgery, radiotherapy, and complementary exams.
+- RQ2: How do external 2 tools, multi-agent decomposition, fact checking, and increased agent autonomy affect recommendation quality, and do these effects vary across models?
+- First, we benchmark seven treatment recommendation pipelines, including single-LLM baselines, tool-augmented systems, and multi-agent architectures with increasing agent autonomy, using a curated dataset of 72 breast cancer cases spanning stages I to IV and 1,147 case-specific rubrics grounded in real oncologists’ decisions.
+- 4 Figure 1: The three multi-agent pipelines evaluated for generating treatment recommendations: divide and conquer, divide and conquer with fact checker, and divide and conquer with autonomously spawned subagents and a fact checker.
+- • Divide and conquer (D&C): a multi-agent architecture comprising one main orchestrator agent and four subagents dedicated to specific topics in breast cancer treatment recommendation generation: systemic therapy, radiotherapy, surgical treatment, and complementary exams.
+- The fact checker also has access to all tools but does not have access to previous tool outputs or reasoning traces from the orchestrator agent.
+- • Divide and conquer with fact checker and auto-spawning agents (D&C+SA): a multiagent architecture that, instead of using predefined subagents, can autonomously spawn subagents with customized instructions to generate treatment recommendations.
+- 5 Figure 2: The three multi-agent pipelines evaluated for generating treatment recommendations: divide and conquer, divide and conquer with fact checker, and divide and conquer with autonomously spawned subagents and a fact checker.
+- N i=1 This clipping step ensures that the final aggregate score remains bounded between 0 and 1, even though individual example-level scores may be negative when responses satisfy criteria with negative point values.
+- To estimate uncertainty around the aggregate score, we computed the standard deviation of S using nonparametric bootstrapping over examples.
+
+=== BASELINE (10 sentences) ===
+- Seven pipelines were compared, including single-LLM baselines, tool-augmented systems, and multi-agent architectures with fact checking and autonomous subagent spawning.
+- Most previous evaluations have focused on single-model prompting or direct comparisons between LLM-generated recommendations and expert decisions.
+- First, we benchmark seven treatment recommendation pipelines, including single-LLM baselines, tool-augmented systems, and multi-agent architectures with increasing agent autonomy, using a curated dataset of 72 breast cancer cases spanning stages I to IV and 1,147 case-specific rubrics grounded in real oncologists’ decisions.
+- They include: • Baseline: a single LLM with no tools, prompted to generate treatment recommendations from a case summary.
+- Due to cost constraints, experiments with OpenAI and Anthropic models were limited, but included at least the baseline and the best-performing pipeline identified using Google models.
+- In addition, one model from OpenAI was evaluated on baseline, web search, PubMed search and D&C+SA pipelines; and one from Anthropic was evaluated using the baseline and D&C+SA pipelines.
+- Pipeline-level performance relative to baseline is summarized in Figure 6.
+- Compared with the baseline single-LLM pipeline, the addition of external tools revealed mixed results.
+- 9 Figure 6: Performance gains relative to baseline per pipeline and model.
+- 10 Figure 7: Performance gains relative to baseline per pipeline and model.
+
+=== ABLATION (1 sentences) ===
+- Finally, the study did not systematically evaluate different reasoning-effort settings, prompt variants, tool configurations, or fact-checker designs.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- After sampling and EHR review, a total of 72 cases were selected to build the evaluation dataset.
+- 3 Results The final evaluation dataset included 72 breast cancer cases, with 18 cases from each clinical stage: stage I, stage II, stage III, and stage IV.
+
+=== COST (first 12 of 20 sentences) ===
+- Second, we introduce AIRG as a pragmatic workflow for generating evaluation rubrics in specialized clinical domains where expert input is scarce or costly.
+- For this study, the Parallel.ai search tool was selected because of its performance in several published benchmarks and its cost efficiency [37].
+- In practice, however, expert availability is often limited and costly, making rubric development a frequent bottleneck in healthcare evaluation tasks.
+- In practice, this approach may mitigate the cost of expert rubric creation by using other textual sources of reference information, provided that they are accessible only to the rubric generator.
+- Due to cost constraints, experiments with OpenAI and Anthropic models were limited, but included at least the baseline and the best-performing pipeline identified using Google models.
+- The score for example i is then computed as: Mi X Iij pij j=1 si = M Xi .
+- Finally, the overall score S is computed as the clipped mean of the example-level scores: S = clip !
+- To estimate uncertainty around the aggregate score, we computed the standard deviation of S using nonparametric bootstrapping over examples.
+- For category-specific scores, rubrics were first filtered by category name, and the score was then computed using only the rubrics assigned to that category.
+- The relationship between cost per task, global score, pipeline, and model is reported in Figure 4, and their relation with model release date in Figure 5.
+- The values used for cost estimation are available in the appendix as Table A.1.
+- Scores were computed using the aggregate rubric-based evaluation procedure, with uncertainty estimated by nonparametric bootstrapping over examples.

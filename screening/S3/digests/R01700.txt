@@ -1,0 +1,106 @@
+=== FIRST PAGES (title, authors, abstract) ===
+E IR : T HAI M EDICAL L ARGE L ANGUAGE M ODELS
+
+Yutthakorn Thiprak, Rungtam Ngodngamthaweesuk, Songtam Ngodngamtaweesuk, MD
+
+arXiv:2409.08523v2 [cs.CL] 16 Sep 2024
+
+Eir Team
+
+September 17, 2024
+
+A BSTRACT
+We present Eir-8B, a large language model with 8 billion parameters, specifically designed to enhance the accuracy of handling medical tasks in the Thai language. This model focuses on providing
+clear and easy-to-understand answers for both healthcare professionals and patients, thereby improving the efficiency of diagnosis and treatment processes. Human evaluation was conducted to ensure
+that the model adheres to care standards and provides unbiased answers.
+To prioritize data security, the model is deployed within the hospital’s internal network, ensuring
+both high security and faster processing speeds. The internal API connection is secured with encryption and strict authentication measures to prevent data leaks and unauthorized access.
+We evaluated several open-source large language models with 8 billion parameters on four medical benchmarks: MedQA, MedMCQA, PubMedQA, and the medical subset of MMLU. The bestperforming baselines were used to develop Eir-8B. Our evaluation employed multiple questioning
+strategies, including zero-shot, few-shot, chain-of-thought reasoning, and ensemble/self-consistency
+voting methods. Our model outperformed commercially available Thai-language large language
+models by more than 10%. In addition, we developed enhanced model testing tailored for clinical
+use in Thai across 18 clinical tasks, where our model exceeded GPT-4o performance by more than
+11%.
+
+1
+
+Introduction
+
+Recent advances in artificial intelligence (AI) and large language models (LLMs) have significantly enhanced the
+capabilities of various natural language processing (NLP) tasks. These advancements present new opportunities to
+automate functions traditionally performed by humans, such as customer service, language translation, and content
+generation. Within this context, the potential of AI to assist professionals in various fields, particularly healthcare, is
+especially noteworthy.
+This research aims to explore the application of LLMs in transforming Thailand’s healthcare sector by leveraging AI
+to extract valuable insights from unstructured medical data. These insights are vital for improving population health
+management, clinical trials, drug discovery, and, ultimately, patient outcomes and healthcare delivery.
+LLMs have the ability to identify key data points within electronic health records and digital medical datasets, aiding
+in the development of new drugs and treatment plans. A notable advantage of LLMs is their capacity for Zero-Shot
+Learning, which enables them to adapt to new tasks through simple instructions, even without prior exposure. Advanced techniques such as Chain-of-Thought (CoT) [37] enhance the model’s deep reasoning and decision-making
+capabilities, resulting in improved accuracy for complex problem-solving tasks. Additionally, Agent-Based Modeling facilitates the efficient management of intricate tasks by distributing subtasks among various subagents [23],
+optimizing data handling.
+Despite these advantages, the versatility of LLMs raises significant privacy concerns, particularly in the healthcare
+domain, where the confidentiality of patient information is paramount. Ensuring robust privacy protections while
+maintaining the reliability and usability of LLMs remains a critical challenge that must be addressed.
+
+A P
+
+=== SECTION HEADINGS ===
+Introduction | Related Work | Methodology | Dataset | Data Filter Pipeline | data access for healthcare providers. | Datasets | Evaluation | Conclusion
+
+=== BENCHMARK (first 12 of 15 sentences) ===
+- We evaluated several open-source large language models with 8 billion parameters on four medical benchmarks: MedQA, MedMCQA, PubMedQA, and the medical subset of MMLU.
+- 2.3 Medical Focused LLMs In the field of medical language models, such as those for Japanese and Chinese, their performance metrics (MedBench) are notable.
+- The datasets used include MedQA[17], MedMCQA[2], PubMedQA[17], MMLU medical-subset[11], which are related to medicine and biology.
+- MedQA dataset contains multiple-choice questions from the USMLE, assessing general medical knowledge and reasoning skills for US medical licensure.
+- • Answer: (A) Decreased compliance of the left ventricle (B) Myxomatous degeneration of the mitral valve (C) Inflammation of the pericardium (D) Dilation of the aortic root (E) Thickening of the mitral valve leaflet 3 A PREPRINT - S EPTEMBER 17, 2024 MedMCQA is a large QA dataset from Indian medical entrance exams (AIIMS/NEET), covering 2.4k healthcare topics and 21 medical subjects.
+- PubMedQA is a closed-domain QA dataset with 1,000 expert-labeled question-answer pairs, each linked to a PubMed abstract.
+- MMLU benchmark (Measuring Massive Multitask Language Understanding) includes multiple-choice questions across various domains.
+- These combined techniques have significantly improved performance on medical benchmarks, including MedQA, MedMCQA, PubMedQA, and the MMLU medical subset, leading to superior outcomes.
+- We compared these models with leading medical language models, including commercial LLMs used in Thailand, such as PubMedQA, MedMCQA, MMLU, and MedQA by using Language Model Evaluation Harness [7].
+- MMLU Medical Model Clinical KG Medical Genetics Anatomy Pro Medicine College Biology College Medicine MedQA PubMedQA MedMCQA Avg.
+- The scores, evaluated using the MMLU benchmark, reflect each model’s ability to answer medical questions in fields.
+- Medmcqa : A large-scale multi-subject multichoice dataset for medical domain question answering.
+
+=== ARCHITECTURE (4 sentences) ===
+- Ensuring robust privacy protections while maintaining the reliability and usability of LLMs remains a critical challenge that must be addressed.
+- Since these datasets are predominantly in English, a critical first step is employing the GPT-4o model to translate this data into Thai.
+- Keyword Extraction Extracts essential keywords from EHRs, facilitating quick access to critical information and improving efficiency in data retrieval.
+- The self-consistency ensembling technique employs stochastic methods to generate multiple outputs, which are then aggregated to form a majority decision.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- The bestperforming baselines were used to develop Eir-8B.
+- Our evaluation employed multiple questioning strategies, including zero-shot, few-shot, chain-of-thought reasoning, and ensemble/self-consistency voting methods.
+- A notable advantage of LLMs is their capacity for Zero-Shot Learning, which enables them to adapt to new tasks through simple instructions, even without prior exposure.
+- Advanced techniques such as Chain-of-Thought (CoT) [37] enhance the model’s deep reasoning and decision-making capabilities, resulting in improved accuracy for complex problem-solving tasks.
+- Medical Raw Document Embedding model Vector Store Index (DB) Question CoT Q + A LLM Answer Figure 2: Overview Medical Prompt Workflow for Document Processing and Querying Using Embedding Model We have augmented our medical synthetic data for instruction tuning by creating an additional 266,080 questionanswer pairs.
+- Few-shot prompting, in particular, has a substantial impact on model performance.
+- Chain of Thought (CoT) [37] prompting, which uses step-by-step reasoning in sample answers by breaking complex problems into smaller steps, enhances foundational model accuracy.
+- Integrating CoT reasoning steps into few-shot ICL prompts, as seen in Med-PaLM where medical experts crafted CoT prompts for complex medical challenges, improves outcomes.
+- We explored automatic CoT prompt generation using GPT-4 with paired question-answer training data, finding that GPT-4 can autonomously produce high-quality CoT prompts for even the most complex medical problems.
+- 9 A PREPRINT - S EPTEMBER 17, 2024 Ensembling [37], which combines results from multiple model runs to produce more accurate or stable outcomes, is achieved through methods such as averaging, voting, or majority voting.
+- The self-consistency ensembling technique employs stochastic methods to generate multiple outputs, which are then aggregated to form a majority decision.
+- By reordering or reconfiguring few-shot prompt components, ensembling mitigates order sensitivity in foundation models, thereby enhancing output stability.
+
+=== ABLATION (2 sentences) ===
+- Endoscopic therapy in the form of electrocautery to ablate bleeding sources was performed in 20 patients (30.3%), biopsy in 17 patients (25.8%) and dilation of Crohn’s-related small bowel strictures in 4 (6.1%).
+- 4 Evaluation To evaluate the potential of the Eir model, we developed two variants: Eir-8B model, specifically trained for reading Electronic Health Records (EHR) data, and Eir-8B-prob model, which focuses on question-answering tasks.
+
+=== SAMPLE_SIZE (11 sentences) ===
+- It includes 11,450 questions in the development set and 1,273 in the test set, with each question offering 4 or 5 answer choices.
+- It includes over 187,000 questions in the development set and 6,100 questions in the test set, each with 4 answer choices and an explanation.
+- The dataset is split into 500 questions for development and 500 for testing, assessing a model’s comprehension and reasoning over scientific biomedical literature.
+- 43 VCEs with pathology noted were performed prior to DBE, with findings endoscopically confirmed in 32 cases (74.4%).
+- For the Open Medical-LLM Leaderboard [28] [6], the relevant medical subsets are: • Clinical Knowledge: 265 questions on clinical knowledge and decision-making.
+- • Medical Genetics: 100 questions on medical genetics.
+- • Anatomy: 135 questions on human anatomy.
+- – Answer: * (A) Adrenal glands * (B) Hypothalamus * (C) Pancreas * (D) Thalamus • Professional Medicine: 272 questions on professional medical knowledge.
+- – Answer: * (A) Fibroadenoma * (B) Fibrocystic changes of the breast * (C) Infiltrating ductal carcinoma * (D) Intraductal papilloma • College Biology: 144 questions on college-level biology.
+- • College Medicine: 173 questions on college-level medical knowledge – Question: The main factors determining success in sport are: – Answer: * (A) a high energy diet and large appetite.
+- The training set consisted of 266,080 samples, and the text was tokenized using a vocabulary size of 2,048 tokens.
+
+=== COST (4 sentences) ===
+- Its tokenizer has been expanded by adding 24,554 additional Thai tokens to enhance text generation performance in the Thai language.
+- BioMistral[20], released in February 2024, has been continuously trained on medical documents (3 billion tokens) for 1.5 epochs using Mistral-7B, which has been fine-tuned with instructions.
+- The training set consisted of 266,080 samples, and the text was tokenized using a vocabulary size of 2,048 tokens.
+- Physical exam is notable for an absence of costovertebral angle tenderness and a gravid uterus.

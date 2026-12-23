@@ -1,0 +1,111 @@
+=== FIRST PAGES (title, authors, abstract) ===
+When Models Know When They Do Not Know
+Calibration, Cascading, and Cleaning
+
+arXiv:2601.07965v2 [cs.AI] 28 Jun 2026
+
+Chenjie Hao1 , Weyl Lu1 , Yuko Ishiwaka3 , Zengyi Li2 , Weier Wan2 , Yubei Chen1,2†
+1
+University of California, Davis, 2 Aizip
+3
+SoftBank Corp.
+
+Abstract
+When a model knows when it does not know, many possibilities emerge. The
+first question is how to enable a model to recognize that it does not know. A
+promising approach is to use confidence, computed from the model’s internal
+signals, to reflect its ignorance. Prior work in specific domains has shown that
+calibration can provide reliable confidence estimates. In this work, we propose
+a simple, effective, and universal training-free method that applies to both vision
+and language models, performing model calibration, cascading, and data cleaning
+to better exploit a model’s ability to recognize when it does not know. We first
+highlight two key empirical observations: higher confidence corresponds to higher
+accuracy within a single model, and models calibrated on the validation set remain
+calibrated on a held-out test set. These findings empirically establish the reliability
+and comparability of calibrated confidence. Building on this, we introduce two
+applications: 1. Model cascading with calibrated advantage routing and 2. Data
+cleaning based on model ensemble. Using the routing signal derived from the
+comparability of calibrated confidences, we cascade large and small models to
+improve efficiency with almost no compromise in accuracy, and we further cascade
+two models of comparable scale to achieve performance beyond either model
+alone. Leveraging multiple experts and their calibrated confidences, we design a
+simple yet effective data-cleaning method that balances precision and detection
+rate to identify mislabeled samples in ImageNet and Massive Multitask Language
+Understanding (MMLU) datasets. Our results demonstrate that enabling models to
+recognize when they do not know is a practical step toward more efficient, reliable,
+and trustworthy AI.
+
+1
+
+Introduction
+
+Modern deep neural networks have achieved remarkable success in both vision and language domains.
+However, models still frequently produce incorrect [32] in regions of ignorance. Confidence, computed from intrinsic model signals, offers a promising path to estimate such ignorance. Prior work
+[9, 17, 25, 28, 10] has shown in specific domains that model calibration can yield reliable confidence
+estimates. In this work, we first introduce a unified framework for model calibration that applies to
+both vision and language models across diverse tasks.
+We highlight two core observations about confidence and calibration: (1) For a single model, confidence functions defined as likelihoods from logits exhibit an approximate monotonic relation, where
+higher-confidence samples tend to have higher accuracy, even without calibration. (2) Confidence
+calibrated on a validation set remains calibrated on a held-out test set, consistent with previous
+findings [8]. Based on these observations, we empirically demonstrate the reliability and cross-model
+comparability of calibrated confidence.
+† Corresponding author.
+
+Building on calibrated confidence, we propose two applications that are broadly applicable to both
+vision and language models. The first application is model cascading. Prior works have introduced
+routers or gating modules to decide whether an input should be handled by a larger model, an external
+resource, or a human
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | methods in both accuracy and detection power. | Method | evaluation tasks, where the result can only be pass or fail. | 2.3 Data Cleaning with Model Ensemble | Experiments | Dataset | Data Cleaning | Limitations and Conclusion | Method 1: Top-1 Disagreement (Sec. 2.3.1). | Method 2: High-Confidence Disagreement (Sec. 2.3.2). | Method 3: CLEANLAB-inspired Averaging (Sec. 2.3.3).
+
+=== BENCHMARK (first 12 of 22 sentences) ===
+- Leveraging multiple experts and their calibrated confidences, we design a simple yet effective data-cleaning method that balances precision and detection rate to identify mislabeled samples in ImageNet and Massive Multitask Language Understanding (MMLU) datasets.
+- On tasks spanning image classification (ImageNet-1K [23]), code generation (Mostly Basic Python Problems (MBPP) [2], and BigCodeBench [33]), reasoning and math task(ARC-Challenage [4], GSM8K [5]) , and knowledge-intensive QA (MMLU) [13], we show that this method achieves an effective balance of accuracy and efficiency.
+- We apply it to ImageNet-1K and MMLU test sets, and through large-scale manual verification on ImageNet, we show that it outperforms prior methods in both accuracy and detection power.
+- For example, in classification tasks (e.g., image classification and multiple-choice benchmarks such as MMLU) where each input ∗ X has a corresponding ground-truth label Y ∗ , the verifier is defined as v(X, Y ) = 1Y =Y .
+- For example, in MMLU, one may only check whether the first generated token matches the correct label.
+- For example, in MMLU only the first token (subsequence) and the four options {A, B, C, D} (sub-token space) are relevant.
+- We demonstrate our approach on data cleaning for the ImageNet and MMLU datasets, which are known to contain mislabeled samples.
+- 1.0 0.8 0.8 0.6 0.6 Accuracy Accuracy 1.0 0.4 0.4 0.2 0.2 Val (No calib) Test (No calib) 0.0 0.0 0.2 0.4 0.6 Confidence Val (No calib) Test (No calib) Val (Calibrated) Test (Calibrated) 0.8 0.0 0.0 1.0 0.2 0.4 0.6 Val (Calibrated) Test (Calibrated) 0.8 1.0 Confidence (a) ImageNet-1K (vision domain) (b) MMLU (language domain) Figure 1: Reliability Diagrams Before and After Calibration.
+- Right: MMLU results from a LLama-8B-Instruct.
+- Results are reported for both the vision domain (ImageNet) and the language domain (MMLU).
+- Dataset ImageNet MMLU Validation ECE (↓) Test ECE (↓) Before After Before After 0.2617 0.1902 0.0271 0.0913 0.2624 0.1830 0.0296 0.0901 adopt equal-count binning to partition predictions, reporting bin-wise accuracy and confidence for both validation and test sets.
+- Specifically, we use calibrated confidence scores from LLaMA-8B-Instruct[7] and validate them on the MMLU benchmark.
+
+=== ARCHITECTURE (4 sentences) ===
+- Similarly, on the MMLU dataset, pairing Qwen-32B with LLaMA-70B yields further performance gains as show in figure 3(f), demonstrating that calibrated confidence not only guides efficient routing but also facilitates effective collaboration between high-capacity models.
+- However, it is essential to consider the model predictions, as comparing the different labels is often critical for making an accurate judgment.
+- • Hierarchical/Aspectual Labels: The model prediction(s) and the GT label describe the image at different levels of specificity or from different perspectives, but both are technically correct (e.g., “off-road vehicle” vs.
+- This includes cases where the label is too broad (super-class) or too specific (sub-class) compared to the true category, as well as sibling-class mismatches within the same hierarchy.
+
+=== BASELINE (first 12 of 14 sentences) ===
+- We first highlight two key empirical observations: higher confidence corresponds to higher accuracy within a single model, and models calibrated on the validation set remain calibrated on a held-out test set.
+- We highlight two core observations about confidence and calibration: (1) For a single model, confidence functions defined as likelihoods from logits exhibit an approximate monotonic relation, where higher-confidence samples tend to have higher accuracy, even without calibration.
+- Since even calibrated single models may still err, we introduce an ensemble approach for data cleaning, where calibrated confidence provides a tunable trade-off between precision and detection rate.
+- For evaluation, we consider the following baselines: 6 1.
+- Matrix Factorization Routing (MF) — We additionally compare with the matrix–factorization-based router implemented in RouteLLM [19], a widely used stateof-the-art baseline for preference-driven routing.
+- Implementation and experimental settings of this baseline are detailed in Appendix D.
+- As shown in Figure 2, we plot the accuracy curves of UC, CC, and a random-pick baseline as the proportion of small-model predictions increases.
+- As shown in figure 3, CC consistently outperform matrix factorization routing and the random-pick baseline across all datasets.
+- (2) 0 Under this normalization, the weak model corresponds to P̃ (c) = 0, the strong model corresponds to P̃ (c) = 1, and a random routing baseline corresponds to APGR = 0.5 (the diagonal in the cost–performance plane).
+- MMLU-Adversial 0.78 Accuracy 0.76 0.74 0.72 0.70 Calibrated Random baseline 0.68 0.0 0.2 0.4 0.6 0.8 1.0 Small model ratio Figure 6: OOD Evaluation on MMLU-Adversarial 13 As shown in the figures 5 and 6 , on vision tasks, even under the most severe corruption setting (severity = 5), the cascading approach(CC) still significantly outperforms the random baseline.
+- On language tasks, cascading performance is likewise substantially better than the random baseline, demonstrating the robustness and generalization ability of the CC method.
+- However, even at the most severe corruption level (severity = 5), the cascading performance remains well above the random baseline (0.5), demonstrating the robustness of the proposed cascading method.
+
+=== ABLATION (1 sentences) ===
+- Label: stopwatchTrue: digital watch Label: projectileTrue: warplane Label: water jugTrue: water bottle (2) Multi-Object: images containing multiple objects where only one was labeled, leading to incomplete annotations (e.g., “phone” without lamp, “screen” without desk, or “shovel” without the tent).
+
+=== COST (first 12 of 26 sentences) ===
+- A promising approach is to use confidence, computed from the model’s internal signals, to reflect its ignorance.
+- Confidence, computed from intrinsic model signals, offers a promising path to estimate such ignorance.
+- For image classification model, 2 X is input image, Y is a class, z is logits over the label set Y; for language model, X is prompt, Y is a possible answer sequence and z is logits over sequence and token space.
+- For example, in MMLU, one may only check whether the first generated token matches the correct label.
+- , Yi−1 ) computed via the softmax function can be used as confidence.
+- As noted above, verifier usually evaluates specific subsequences or restricted sub-token spaces.
+- For example, in MMLU only the first token (subsequence) and the four options {A, B, C, D} (sub-token space) are relevant.
+- Taking P (Y ) their values at the sampled tokens, ẑi = zi i , we use their arithmetic mean z̄ = n1 i ẑi as a logit estimate for the sequence.
+- Platt scaling then applies a sigmoid function to compute confidence: c = σ(az̄ + b), where a, b ∈ R are learned parameters and σ is the sigmoid function.
+- Random Cascading (RC) — Data instances are randomly assigned to the small model, and we report the theoretical accuracy computed as the average accuracy of the small model rather than running an explicit experiment.
+- Owing to the high cost of large-scale manual verification, we use responses generated by GPT-4o [1] in thinking mode as pseudo-labels for estimating precision and detection rate.
+- In Proceedings of the IEEE/CVF international conference on computer vision, pages 1134–1144, 2021.

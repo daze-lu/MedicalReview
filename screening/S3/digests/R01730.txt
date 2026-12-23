@@ -1,0 +1,133 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Journal of King Saud University Computer and Information Sciences (2025) 37:330
+https://doi.org/10.1007/s44443-025-00353-3
+
+ORIGINAL PAPER
+
+Adaptive heterogeneous multi-agent debate for enhanced
+educational and factual reasoning in large language models
+Yan Zhou1 · Yanguang Chen2
+Received: 14 August 2025 / Accepted: 18 October 2025 / Published online: 24 November 2025
+© The Author(s) 2025
+
+Abstract
+Large language models (LLMs) have achieved impressive results in complex reasoning and knowledge tasks, yet they often
+struggle with factual accuracy and logical consistency. Prior works have improved LLM performance using prompt-based
+techniques (e.g. chain-of-thought prompting and self-consistency) and post-hoc self-refinement, but these typically operate
+on a single model instance. Recently, multi-agent debate frameworks have emerged as a complementary approach, wherein
+multiple LLM agents propose answers and critique each other’s reasoning to reach consensus. Such a “society of minds”
+approach has been shown to significantly improve mathematical reasoning and reduce factual hallucinations. However, existing
+debate methods use homogeneous agents with simple majority voting, limiting their effectiveness. In this work, we propose
+Adaptive Heterogeneous Multi-Agent Debate (A-HMAD), a novel framework that extends multi-agent debate with (i) diverse
+specialized agents, (ii) dynamic debate routing, and (iii) a learned consensus mechanism. Each agent in A-HMAD is assigned
+a distinct role or expertise (e.g. logical reasoning, factual verification, strategic planning), enabling more comprehensive errorchecking and perspective diversity than identical agents. A coordination policy dynamically selects which agents contribute at
+each round based on the question’s domain and the evolving debate state. To aggregate viewpoints, we introduce a consensus
+optimizer that learns to weight each agent’s vote according to its reliability and the confidence of its arguments. On six
+challenging benchmarks – including arithmetic QA, grade-school math (GSM8K), multifact question answering (MMLU),
+factual biography generation, and chess strategy – our A-HMAD consistently outperforms prior single-model methods and
+the original multi-agent debate baseline. Notably, A-HMAD achieves 4–6% absolute accuracy gains over standard debate
+on these tasks, and reduces factual errors by over 30% in biography facts. We provide extensive ablations demonstrating the
+benefits of agent heterogeneity, additional debate rounds, and the learned consensus module. Our findings suggest that an
+adaptive, role-diverse debating ensemble can drive significant advances in LLM-based educational reasoning, paving the way
+for safer, more interpretable, and pedagogically reliable AI systems.
+Keywords Heterogeneous multi-agent systems · Large language models · Factuality enhancement · Causal contrastive
+learning · Adaptive attention routing
+
+1 Introduction
+Large-scale pre-trained language models have revolutionized
+NLP, demonstrating remarkable prowess in tasks requiring
+knowledge and reasoning (Brown et al. 2020; Srivastava et al.
+
+B Yanguang Chen
+
+2017212301@live.sufe.edu.cn
+
+1
+
+College of Mathematics and Informatics, South China
+Agricultural University, 510642 Guangdong, China
+
+2
+
+School of Information Management and Engineering,
+Shanghai University of Finance and Economics, 200433
+Shanghai, China
+
+2023). Models like GPT-3 and its successors exhibit strong
+few-shot learning abilities (Brown et al.
+
+=== SECTION HEADINGS ===
+Abstract | 1 Introduction | framework should allocate more opportunity for that agent to | results on all tasks for the base model used (Llama-2 | approach surpasses all of them significantly. | 2 Related work | framework by Yao et al. (2023), where an LLM interleaves | methods have the model critique its initial solution and then | approach: e.g. REALM (Guu et al. 2020) and RAG (Lewis | 3 Methodology | experiments (N = K ), except possibly duplicating a role if | experimental setup and results, demonstrating the impact of | 4 Experiments | 4.1 Datasets | 4.2 Evaluation metrics | 4.3 Experimental setup | method (Kojima et al. 2022) with 3 homogeneous agents | 4.5 Ablation study | approach. | Results are shown in Table 2. | dataset. Results: 0 rounds (i.e. just majority vote of initial | 5 Conclusions | methods by much larger margins. These gains come without | data, a more integrated approach could involve end-to-end
+
+=== BENCHMARK (first 12 of 17 sentences) ===
+- On six challenging benchmarks – including arithmetic QA, grade-school math (GSM8K), multifact question answering (MMLU), factual biography generation, and chess strategy – our A-HMAD consistently outperforms prior single-model methods and the original multi-agent debate baseline.
+- In their Multiagent Debate framework, three agents debated over two rounds and reached a final answer by consensus, outperforming single-agent chain-of-thought by 5–10% absolute on tasks like GSM8K math and MMLU knowledge questions (Du et al.
+- The consensus module is trained on 200 synthetic debate transcripts generated from a separate pool of prompts that are fully disjoint from all evaluation benchmarks (Arithmetic, GSM8K, MMLU, etc.), ensuring no data leakage.
+- • Massive Multi-Task Language Understanding (MMLU): a collection of 57 subjects testing world knowledge and reasoning, aggregated into a single accuracy score (Hendrycks et al.
+- We evaluate on the dev set of MMLU (which is standard for model comparisons) using 5-shot prompting for the single-agent baseline, as is common (Hendrycks et al.
+- Each result is averaged over a set of test queries (100 for arithmetic, the full 1319 GSM8K test, MMLU dev 5k questions, 50 chess puzzles each, and 50 biographies).
+- = Arithmetic (100 Q); GSM = GSM8K (Test); MMLU = MMLU (Dev); CMV = Chess Move Validity; CMO = Chess Move Optimality; Bio.
+- • On MMLU, A-HMAD hits 76.5%, which is 5.4 points above MAD’s 71.1%.
+- All ablations are on a subset of tasks (Arithmetic, GSM8K, MMLU) for computational efficiency, using 100 questions from each.
+- Results on GSM8K and MMLU showed that removing the Knowledge Guru decreased accuracy by 2.3–2.8%, while merging Solver and Checker caused a larger drop of 3.5–4.1%.
+- We see that heterogeneous debate outperforms homogeneous debate by about +5.7% on arithmetic, +6.2% on GSM8K, and +5.4% on MMLU (these numbers align with Table 1 differences).
+- If we hypothetically used majority vote for A-HMAD’s final answers, its GSM8K accuracy would drop from 90.2 to 88.5, and MMLU from 76.5 to 74.7, according to our logs.
+
+=== ARCHITECTURE (first 12 of 207 sentences) ===
+- Recently, multi-agent debate frameworks have emerged as a complementary approach, wherein multiple LLM agents propose answers and critique each other’s reasoning to reach consensus.
+- However, existing debate methods use homogeneous agents with simple majority voting, limiting their effectiveness.
+- In this work, we propose Adaptive Heterogeneous Multi-Agent Debate (A-HMAD), a novel framework that extends multi-agent debate with (i) diverse specialized agents, (ii) dynamic debate routing, and (iii) a learned consensus mechanism.
+- A coordination policy dynamically selects which agents contribute at each round based on the question’s domain and the evolving debate state.
+- To aggregate viewpoints, we introduce a consensus optimizer that learns to weight each agent’s vote according to its reliability and the confidence of its arguments.
+- On six challenging benchmarks – including arithmetic QA, grade-school math (GSM8K), multifact question answering (MMLU), factual biography generation, and chess strategy – our A-HMAD consistently outperforms prior single-model methods and the original multi-agent debate baseline.
+- Notably, A-HMAD achieves 4–6% absolute accuracy gains over standard debate on these tasks, and reduces factual errors by over 30% in biography facts.
+- We provide extensive ablations demonstrating the benefits of agent heterogeneity, additional debate rounds, and the learned consensus module.
+- Keywords Heterogeneous multi-agent systems · Large language models · Factuality enhancement · Causal contrastive learning · Adaptive attention routing 1 Introduction Large-scale pre-trained language models have revolutionized NLP, demonstrating remarkable prowess in tasks requiring knowledge and reasoning (Brown et al.
+- In contrast to single-model approaches, multi-agent frameworks draw inspiration from social or argumentative processes in which multiple experts collaborate or debate to reach a better answer (Michael et al.
+- (2024) proposed AI debate, where two agents argue for opposing answers and a judge (human or AI) decides which argument is more convincing.
+- The hope is that through adversarial debate, the truth would prevail because any false argument can be revealed by the opponent (Khan et al.
+
+=== BASELINE (first 12 of 77 sentences) ===
+- chain-of-thought prompting and self-consistency) and post-hoc self-refinement, but these typically operate on a single model instance.
+- However, existing debate methods use homogeneous agents with simple majority voting, limiting their effectiveness.
+- On six challenging benchmarks – including arithmetic QA, grade-school math (GSM8K), multifact question answering (MMLU), factual biography generation, and chess strategy – our A-HMAD consistently outperforms prior single-model methods and the original multi-agent debate baseline.
+- Models like GPT-3 and its successors exhibit strong few-shot learning abilities (Brown et al.
+- Prompting strategies such as providing step-by-step exemplars or eliciting a chain-of-thought (CoT) have led to notable improvements in arithmetic and commonsense reasoning (Kojima et al.
+- (2022) showed that CoT prompting enables models to break down problems into logical steps, and Kojima et al.
+- (2022) found that even zero-shot prompts (e.g.
+- Building on CoT, selfconsistency decoding samples multiple reasoning paths and selects the most common answer, which boosts correctness by averaging out reasoning variance (Wang et al.
+- Despite these advances, most techniques above involve a single model reasoning in isolation; the model may still overlook certain errors or fail to verify all facts due to its inherent biases or blind spots (Kadavath et al.
+- In contrast to single-model approaches, multi-agent frameworks draw inspiration from social or argumentative processes in which multiple experts collaborate or debate to reach a better answer (Michael et al.
+- This method, requiring only black-box access to the models’ outputs, was shown to significantly enhance performance on math word problems, strategic games, and factual QA, compared to single-agent baselines (Du et al.
+- Second, existing methods rely on a simple majority vote or unanimous agreement for the final answer (Du et al.
+
+=== ABLATION (first 12 of 14 sentences) ===
+- We provide extensive ablations demonstrating the benefits of agent heterogeneity, additional debate rounds, and the learned consensus module.
+- Through controlled ablations, we quantify the impact of each component of A-HMAD.
+- Subsequent variants have explored ranking or filtering generated reasoning chains by likelihood or other heuristics (Chen et al.
+- Then we present results for: (1) Main performance comparison on all tasks (A-HMAD vs baselines), (2) Ablation studies on heterogeneity and consensus weighting, (3) Effect of number of agents and debate rounds, (4) Case study examples illustrating how A-HMAD debates proceed.
+- 2022): A variant of debate where two agents with different prompts debate one round.
+- • No Debate, 3-Model Majority: As an ablation, we have 3 independent agents answer without debating and take majority vote.
+- 4.5 Ablation study We perform controlled experiments to isolate the contribution of each component: heterogeneity of agents and the learned consensus.
+- All ablations are on a subset of tasks (Arithmetic, GSM8K, MMLU) for computational efficiency, using 100 questions from each.
+- • Role-Variant Agents: 3 agents with distinct roles as in A-HMAD (Solver, Checker, Knowledge Guru).
+- 123 330 Page 14 of 19 Journal of King Saud University Computer and Information Sciences (2025) 37:330 • One-Agent per turn (no simultaneity): A variant where one agent (Solver) produces a solution, then a second agent (Checker) reviews and corrects it, then maybe a third (Guru) final check – this is more like a sequential pipeline, not simultaneous debate.
+- We considered three modified settings: (i) removing one role (e.g., without the Knowledge Guru), (ii) merging the Solver and Checker roles into a single “Solver-Checker” hybrid, and (iii) duplicating one role to create partial overlap (two Checkers).
+- We then compared what final Table 2 Impact of Agent Diversity (accuracy %) 123 • For agents, we tried N = 1, 3, 5, 7 (still using heterogeneity, so for N > 3 we introduced additional Solver variants or extra Checker agents to keep diversity).
+
+=== SAMPLE_SIZE (1 sentences) ===
+- All ablations are on a subset of tasks (Arithmetic, GSM8K, MMLU) for computational efficiency, using 100 questions from each.
+
+=== COST (first 12 of 38 sentences) ===
+- This is due in part to the noisy, unverified nature of web-scale training data and the lack of explicit reasoning verification in standard next-token prediction training (Ouyang et al.
+- 123 330 Page 2 of 19 Journal of King Saud University Computer and Information Sciences (2025) 37:330 A rich body of recent work has explored techniques to mitigate LLM reasoning and factual errors.
+- 2023), which suggests that introducing spe- Journal of King Saud University Computer and Information Sciences (2025) 37:330 cialized agents could further improve the debate outcome.
+- Chain-of-thought (CoT) prompting 123 330 Page 4 of 19 Journal of King Saud University Computer and Information Sciences (2025) 37:330 (Wei et al.
+- (2023), where an LLM interleaves reasoning with actions (like API calls) to fetch information, and Schick et al.
+- (2022) presented a simple two-agent debate where each agent gives an answer and then they exchange critiques; this was shown to increase answer Journal of King Saud University Computer and Information Sciences (2025) 37:330 diversity and sometimes quality, as each agent might bring up points the other missed.
+- An LLM with parameters θ defines a conditional probability Pθ (y, r | x) over answer y and a reasoning trace r (the sequence of tokens comprising its chain-of-thought reasoning).
+- 123 330 Page 6 of 19 Journal of King Saud University Computer and Information Sciences (2025) 37:330 • Round 0 (Initialization): For each i ∈ 1, .
+- Debate thus Journal of King Saud University Computer and Information Sciences (2025) 37:330 serves to cross-verify reasoning: agents correct each other’s errors and reinforce correct partial solutions.
+- For example: Agent i (Role = Checker) initial prompt: 123 330 Page 8 of 19 Journal of King Saud University Computer and Information Sciences (2025) 37:330 Fig.
+- Thus, Journal of King Saud University Computer and Information Sciences (2025) 37:330 Page 9 of 19 330 Fig.
+- 5 Prompt Templates for Conciliator Roles 123 330 Page 10 of 19 Journal of King Saud University Computer and Information Sciences (2025) 37:330 which builds the round-specific prompt with only active agents’ transcripts.

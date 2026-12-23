@@ -1,0 +1,111 @@
+{
+  "study_key": "2606.15419",
+  "title": "Let LLMs Judge Each Other: Multi-Agent Peer-Reviewed Reasoning for Medical Question Answering",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "2-5 heterogeneous LLM agents answer independently with CoT, then every agent scores every candidate's full reasoning and the top-scored answer is adopted (Methods 'Overview', 'Phase 1', 'Phase 2') = information exchange via peer judging (rules §1). Exam MCQ sets MedQA (USMLE) and HeadQA; PubMedQA also used (Table 1; 'MedQA task and datasets'). All arms run by the authors (Experiments)."
+  },
+  "arms": [
+    {
+      "name": "Multi-agent peer-reviewed reasoning (proposed): independent CoT generation + all-to-all peer scoring (0-5 rubric), highest aggregated score selected; all subsets of a 5-model pool",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 5,
+      "n_expert_agents": 5,
+      "n_rounds": "1 (one CoT generation stage + one peer-review stage; no revision)",
+      "calls_per_question": {
+        "source": "reported",
+        "typical": 30,
+        "min": 6,
+        "max": 30,
+        "formula": "N CoT generations + N x N peer-review judgments (each agent scores every chain incl. its own) = N + N^2; N = 2..5 over all 26 model subsets (6 / 12 / 20 / 30); self-excluded variant = N + N(N-1)",
+        "evidence": "Discussion (computational overhead paragraph, N = 5 stated); Methods 'Phase 2'; Results (combination sweep 2-5 models); Table 4 caption"
+      },
+      "flags": {
+        "m_debate": false, "m_hier": false, "m_parallel": true, "m_topology": "full", "m_context": "full",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": false, "m_role_type": "none", "m_hetero": true, "m_finetuned": false,
+        "m_agg": "rank", "m_confidence": false, "m_verify": true, "m_selfrefine": false,
+        "m_abstain": false, "m_early_stop": false, "ctl_adaptive": false
+      },
+      "other_mechanisms": ["peer_review_scoring_0_5_rubric", "self_review_included", "score_matrix_mean_or_median", "stable_sort_tie_break"]
+    },
+    {
+      "name": "Single-model CoT (each of the 5 pool models alone; same Phase-1 generations)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 1, "min": null, "max": null, "formula": "1 CoT generation ('1 computational unit')", "evidence": "Experiments (baseline 1); Discussion (cost units); Table 2 'Chain-of-thought' block"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "CoT-based majority voting over the same 2-5 model combinations (ties -> first answer in generation order)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "2-5 (one CoT answer per model)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 5, "min": 2, "max": 5, "formula": "N CoT generations (N = 5 in the cost statement)", "evidence": "Experiments (baseline 2); Methods 'Tie handling'; Discussion (cost units)"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Llama-3.1-8B (base vs Instruct not stated)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen2.5-7B (base vs Instruct not stated)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Phi-4", "closed": false, "active_params_b": 14, "total_params_b": 14, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "public", "used_in": "both"},
+    {"model": "DeepSeek-LLM-7B (base vs chat not stated)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "GPT-oss-20B (reasoning-effort setting NR)", "closed": false, "active_params_b": 3.6, "total_params_b": 21, "moe": true, "reasoning_model": true, "medical_ft": false, "param_source": "public", "used_in": "both"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "USMLE, EN; option count NR", "split": "test", "sampling": "full", "n_items": 1273, "text_mcq": true, "evidence": "Table 1; 'MedQA task and datasets'; Data Availability (jind11/MedQA)"},
+    {"benchmark": "HeadQA", "variant": "Spanish healthcare professional exams (medicine, nursing, psychology, pharmacy); item language and option count NR", "split": "test (as labelled in Table 1)", "sampling": "unspecified subsample", "n_items": 244, "text_mcq": true, "evidence": "Table 1 ('Testset'); 'MedQA task and datasets'; construction of the 244-item set not described (see notes)"},
+    {"benchmark": "PubMedQA", "variant": "yes/no/maybe research questions with abstract context (not exam-style)", "split": "test (as labelled in Table 1)", "sampling": "full", "n_items": 500, "text_mcq": false, "evidence": "Table 1; 'MedQA task and datasets'"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["n_agents (2-5 models, averaged over combinations; Fig 2)", "mechanism:judge_prompt (3 prompts; Table 3; MedQA-USMLE)", "mechanism:self_review_exclusion (answer-generating model removed from its judges; Table 4)", "other:model_composition (all 26 subsets; Table 2)"],
+    "ofat": "yes"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": false},
+  "uncertainty": {"repeated_runs": 1, "sd_ci_or_test": true},
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "Single-model CoT uses the same checkpoints as the MAS members and the same Phase-1 generations on the same test sets (Experiments: three decoupled stages; Table 1; Table 2 structure)",
+      "P2": "N + N^2 calls per question stated (Discussion, cost paragraph); CoT = 1 unit, majority vote = N units",
+      "P3": "Agent number varied (Fig 2), judge prompt varied (Table 3), self-review exclusion (Table 4)",
+      "P4": "No difficulty strata; no per-item outputs stated as released (Code Availability lists code only)",
+      "P5": "95% bootstrap CIs, 1000 resamples (Experiments, evaluation paragraph; Table 2 header)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "ctl_types", "RA": "majority_vote_no_interaction", "RB": "majority_vote_no_interaction|other", "final": "majority_vote_no_interaction|other", "basis": "RB", "evidence": "Single-model CoT is a run control arm (Experiments baseline 1; Table 2 'Chain-of-thought' rows); RA recorded it only under baselines, so the difference is where the arm was recorded, not its existence"}
+  ],
+  "notes": "Main configuration: the paper sweeps every subset of the 5-model pool (10 pairs, 10 triplets, 5 quadruplets, 1 quintuplet) and designates no single main configuration; n_agents = 5 follows the Discussion cost statement (N = 5); calls min/max give the N = 2..5 range. Each agent is both solver and judge (no division of labour), so m_role = false; score aggregation is algorithmic ('e.g., by mean or median' - which statistic produced the reported results is not stated), hence m_hier = false and m_agg = rank. The 3-stage decoupled pipeline means single-model CoT, majority vote and peer review share the same Phase-1 generations. Tables 2 and 4 present combinations 'selected and sorted' on the evaluation sets (no separate validation split). Fig 2 error bars = SD across combinations; Table 3 SD = across 3 judge prompts; single pass per configuration ('rather than through repeated sampling'), hence repeated_runs = 1. HeadQA: 244 items labelled 'Testset' without a construction description; the public HEAD-QA test split is much larger (general benchmark knowledge, not stated in the paper), so sampling is coded 'unspecified subsample' - both coders had 'NR'; ARB to confirm. Phi-4 size and GPT-oss-20B total/active parameters from public model facts (rules §3.3); the paper states only the 7B-20B range. Temperature 0.1, max 1,024 generated tokens, fixed seeds (values NR), local A100 inference. CoT and judge prompts are in Supplementary Material 1 (not in the extracted text); code on GitHub."
+}

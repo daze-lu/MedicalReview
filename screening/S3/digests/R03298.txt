@@ -1,0 +1,100 @@
+=== FIRST PAGES (title, authors, abstract) ===
+BioInsight: Multi-Agent Orchestration for
+Interactive Biomedical Knowledge Discovery
+Jieyi Wang1 , Bingxuan Li2,3 , Nanyi Jiang3 , Desong Meng1 , Zirui Fan3 ,
+Yuxin Guo4 , Jiayu Liu2 , Kunlun Zhu2 , Eddie Yang3 , Xiusi Chen2 , Pan Lu5 , Bingxin Zhao3 *
+1
+Peking University, 2 University of Illinois at Urbana-Champaign
+3
+University of Pennsylvania 4 Purdue University 5 Stanford University
+joysw@stu.pku.edu.cn, bxzhao@wharton.upenn.edu
+
+arXiv:2606.20997v2 [cs.AI] 2 Aug 2026
+
+Abstract
+Biomedical deep-research systems increasingly
+retrieve and synthesize scientific evidence, but
+their outputs typically collapse heterogeneous
+evidence into static text, making provenance
+difficult to inspect and reuse. We formulate
+evidence-centered biomedical knowledge discovery, where disease-associated protein signals are transformed into a structured evidence
+state connecting proteins, pathways, publications, interactions, claims, and uncertainty.
+We introduce B IO I NSIGHT, a provenancepreserving multi-agent orchestration framework built around typed artifact contracts and
+an independent Search Agent that decouples
+evidence acquisition from downstream mechanistic reasoning, supporting both the citationgrounded report and an interactive evidence
+workspace, without independently regenerating
+evidence for visualization. We evaluate BioInsight on standardized biomedical QA, challenging protein-function reasoning, and endto-end biomedical evidence synthesis. The results demonstrate that BioInsight achieves better traceability and ranking performance than
+standard search-augmented baselines, and suggest that biomedical AI systems should move
+toward provenance-preserving, interactive evidence artifacts.
+
+1
+
+Introduction
+
+Biomedical researchers increasingly use AIgenerated analyses and reports to support research
+interpretation and decision-making (Barabási et al.,
+2011; Wang et al., 2024; Zhang et al., 2024). In
+disease biology, this process often starts from
+protein-level signals, where cohort studies or experimental screens identify disease-associated proteins and researchers must decide which pathways,
+mechanisms, and follow-up hypotheses warrant
+further investigation. Such interpretation requires
+more than ranking proteins: protein signals must
+* Corresponding author.
+
+be contextualized with pathway annotations, protein–protein interaction networks, relevant literature, and drug–target evidence (Menche et al.,
+2015; Yildirim et al., 2007). Researchers therefore
+need to interrogate how a conclusion was produced,
+which evidence supports it, where competing interpretations remain plausible, and how claims link
+back to source proteins and papers (Gao et al.,
+2024; Gierend et al., 2024).
+Existing search-augmented LLMs and deep
+research agents can retrieve evidence, browse
+the literature, and generate citation-grounded answers (Jin et al., 2025; Li et al., 2026c; Liu et al.,
+2025b; Shao et al., 2025). Biomedical agents such
+as Biomni further demonstrate that language models can coordinate tools, databases, and code execution to perform complex biomedical tasks (Huang
+et al., 2025). However, their outputs are typically
+delivered as static textual reports, making it difficult for researchers to navigate the evidence underlying individual claims. To present in a form that
+researchers can actively inspect, interactive interfaces can make evidence, uncertainty, and provenance visible, but it’s harder to ensure the accuracy
+of the claim. For biomedical decision-making,
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Method | Experiments and Results | Conclusion | evaluation, the system improves exact answering, | Limitations | approach to human disease. Nature reviews genetics, | Experimental Setup Details | Evaluation setup. We evaluate system outputs | Evaluation value for BioInsight | evaluation. Dimension-specific scoring instructions are | discussion, or over-prioritized translational claims
+
+=== ARCHITECTURE (first 12 of 21 sentences) ===
+- We introduce B IO I NSIGHT, a provenancepreserving multi-agent orchestration framework built around typed artifact contracts and an independent Search Agent that decouples evidence acquisition from downstream mechanistic reasoning, supporting both the citationgrounded report and an interactive evidence workspace, without independently regenerating evidence for visualization.
+- BioInsight: Multi-Agent Harness One model searching and reasoning end-to-end Query Planning Hierarchy How should broad pathways be organized into specific disease mechanisms?
+- We propose BioInsight, a harness-centered multi-agent system that realizes this formulation (Fig.
+- • We propose BioInsight, a harness-centered multi-agent architecture that uses typed artifact contracts and an Independent Search Agent to decouple evidence acquisition from mechanistic reasoning while maintaining provenance across retrieval, reasoning, reporting, and visualization.
+- • We evaluate whether the proposed orchestration preserves biomedical capability while improving evidence synthesis and provenance.
+- The dashboard is a synchronized view of the same typed evidence state used to write the report, so interactivity inherits provenance from the orchestration layer rather than compensating for missing structure after generation.
+- 3 Method We present BioInsight, a harness-centered multiagent system for wide biomedical evidence synthesis in disease-centered protein interpretation.
+- 3.2 Multi-Agent Harness Design 3.2.1 Overview BioInsight has three layers.
+- 4 Experiments and Results We evaluate BioInsight along the properties introduced by artifact-centered orchestration.
+- Does artifact-centered orchestration improve evidence synthesis independently of the underlying foundation model?
+- For RQ4, we compare BioInsight dashboards with report-first GPT-5.5 pipelines under matched evidence access, including a typedinput-package control that receives the same retrieved evidence without BioInsight orchestration.
+- 4.2 Grounding Accuracy in Standardized Biomedical QA Before a multi-agent workflow can maintain a reusable evidence state, it must preserve exact biomedical answering, entity normalization, and evidence-supported item selection.
+
+=== BASELINE (7 sentences) ===
+- The results demonstrate that BioInsight achieves better traceability and ranking performance than standard search-augmented baselines, and suggest that biomedical AI systems should move toward provenance-preserving, interactive evidence artifacts.
+- 4.1 Baselines and Setup We use task-specific controls.
+- We additionally report external comparisons against strong search-enabled systems (GPT-5.5+Search, Gemini Deep Research) and open-weight baselines on five disease cases (Appendix B.4).
+- BioInsight obtains the highest mean score of 8.62, with answers concentrated in the high-score range, indicating more stable protein-centered reasoning and evidence ranking than general-purpose and openweight baselines.
+- BioInsight w/o ISA sits between the search-only baseline and full BioInsight, showing that freezing and normalizing evidence before reasoning contributes to the gain—not merely using a stronger model.
+- B.1 Baseline and Input Matching All systems receive the same disease names, protein association tables, and task instructions within each evaluation setting.
+- Search-enabled baselines are given the same evidence-seeking objective and a comparable retrieval budget when applicable.
+
+=== ABLATION (7 sentences) ===
+- Our evaluation combines standardized biomedical QA, the BioInsight-1k proteinfunction reasoning benchmark, controlled same-base-model and ablation comparisons, a dedicated faithfulness analysis of evidence preservation, and expert assessment of end-toend disease interpretation.
+- BioInsight (GPT5.5), and BioInsight without the Independent Search Agent (w/o ISA).
+- BioInsight w/o ISA sits between the search-only baseline and full BioInsight, showing that freezing and normalizing evidence before reasoning contributes to the gain—not merely using a stronger model.
+- BioInsight remains competitive on coverage and validity and strongest on automatic traceability and ranking; the separate w/o ISA rows show consistent drops when evidence acquisition is not decoupled.
+- Disease AD CKD MDD RA Models GPT5.5 + Web Gemini Deep Search DR-Tulu-8B Qwen3.5-9B BioInsight (w/o Search) GPT5.5 + Web Gemini Deep Search DR-Tulu-8B Qwen3.5-9B BioInsight (w/o Search) GPT5.5 + Web Gemini Deep Search DR-Tulu-8B Qwen3.5-9B BioInsight (w/o Search) GPT5.5 + Web Gemini Deep Search DR-Tulu-8B Qwen3.5-9B BioInsight (w/o Search) Cov.
+- Thus, typed artifacts primarily improve evidence preservation across stages, not merely hallucination reduction—exactly the property predicted by the shared evidence state and containment invariant.
+- The ablated BioInsight variant keeps the report-generation stage but removes the full explicit search and reasoning decomposition, allowing us to test the contribution of the harnessed evidence workflow.
+
+=== COST (5 sentences) ===
+- Additional model settings and retrieval budgets are in Appendix B.
+- In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 27229– 27238.
+- Osexpert: Computer-use agents learning professional skills via exploration.
+- Search-enabled baselines are given the same evidence-seeking objective and a comparable retrieval budget when applicable.
+- Automatic metrics are computed from raw model outputs without manual correction.

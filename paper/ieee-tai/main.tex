@@ -1,0 +1,80 @@
+%% main.tex -- IEEE Transactions on Artificial Intelligence (TAI), Original Research Review Manuscript.
+%% Format (cis.ieee.org TAI author instructions, read 2026-12-16): standard IEEE two-column format;
+%% review papers 15 pages without charge (21 with US$200 per extra page), counted as printed pages
+%% including references; title <= 15 words; running head <= 25 characters; abstract <= 250 words;
+%% Impact Statement of 100-150 words after the abstract; 3-6 keywords; double-anonymous review
+%% (no author names, affiliations, acknowledgements, funding or identifying links in the PDF).
+%% Class: IEEEtran (journal mode). If the TAI LaTeX package from template-selector.ieee.org is used
+%% instead, only the preamble and \IEEEImpStatement need to change.
+%%
+%% Numbers come only from generated macros:
+%%   shared/numbers.tex, shared/numbers_extra.tex  <- paper/npj-Digital-Medicine/emit_manuscript_numbers.py
+%%   shared/numbers_derived.tex (\Dv...)           <- paper/npj-Digital-Medicine/emit_derived_numbers.py
+%%   (build_tai.py copies the shared files, then builds)
+%% Build:  python3 paper/ieee-tai/build_tai.py
+
+\documentclass[journal]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+% Numeric macros end in \xspace; these tokens must not get a space in front of them.
+\xspaceaddexceptions{\% \ensuremath \_ \$ \{ \} \/ ]}
+
+\input{shared/numbers}
+\input{shared/numbers_extra}
+\input{shared/numbers_derived}
+
+\newcommand{\gradelevel}{\MakeLowercase{\GradeLevel}}
+\newcommand{\gradestart}{\MakeLowercase{\GradeStart}}
+\newcommand{\pp}{\,pp}
+% Table rows from a generated file: \input is not expandable inside a tabular, the primitive is.
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+
+% Anonymous version for double-anonymous review (TAI). Set \anonymousfalse for the final version.
+\newif\ifanonymous \anonymoustrue
+% Items only the authors can supply are marked in the draft and must be filled before submission.
+\newif\ifdraft \drafttrue
+\newcommand{\authortodo}[1]{\ifdraft\textcolor{red}{[#1]}\fi}
+
+% Impact Statement: TAI requires 100-150 words after the abstract, set like the abstract.
+\newenvironment{IEEEImpStatement}{\noindent\bfseries\small\textit{Impact Statement}---\ignorespaces}{\par}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{Do Multi-Agent Large Language Models Outperform Single Agents on Medical Examinations? A Systematic Review}
+
+\ifanonymous
+\author{Anonymous Authors}
+\else
+\author{\authortodo{Author names and affiliations}}
+\fi
+\markboth{IEEE Transactions on Artificial Intelligence}{Multi-Agent LLMs on Exams}
+
+\maketitle
+
+\input{sections/00_abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_methods}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+\input{sections/07_endmatter}
+
+\bibliographystyle{IEEEtran}
+\bibliography{tai_bstctl,shared/refs,shared/refs_included}
+
+\end{document}

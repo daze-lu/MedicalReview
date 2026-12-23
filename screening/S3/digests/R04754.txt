@@ -1,0 +1,170 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Sponge Tool Attack: Stealthy Denial-of-Efficiency against Tool-Augmented Agentic Reasoning
+
+Qi Li 1 Xinchao Wang 1
+
+arXiv:2601.17566v1 [cs.CV] 24 Jan 2026
+
+Abstract
+
+<
+
+>
+
+Sponging
+process
+
+prompt image
+
+Enabling large language models (LLMs) to solve
+complex reasoning tasks is a key step toward artificial general intelligence. Recent work augments LLMs with external tools to enable agentic
+reasoning, achieving high utility and efficiency
+in a plug-and-play manner. However, the inherent vulnerabilities of such methods to malicious
+manipulation of the tool-calling process remain
+largely unexplored. In this work, we identify a
+tool-specific attack surface and propose Sponge
+Tool Attack (STA), which disrupts agentic reasoning solely by rewriting the input prompt under a
+strict query-only access assumption. Without any
+modification on the underlying model or the external tools, STA converts originally concise and
+efficient reasoning trajectories into unnecessarily
+verbose and convoluted ones before arriving at
+the final answer. This results in substantial computational overhead while remaining stealthy by
+preserving the original task semantics and user
+intent. To achieve this, we design STA as an iterative, multi-agent collaborative framework with
+explicit rewritten policy control, and generates
+benign-looking prompt rewrites from the original
+one with high semantic fidelity. Extensive experiments across 6 models (including both opensource models and closed-source APIs), 12 tools,
+4 agentic frameworks, and 13 datasets spanning 5
+domains validate the effectiveness of STA. Project
+page is available here.
+
+(optional)
+
+unmodifiable
+
+<
+
+>
+
+prompt* image
+(optional)
+
+Tool-Augmented
+Model / API
+
+step 1: ...{tool calling}...
+...
+step n: ...{tool calling}...
+Finish!
+
+Denial-of-Efficiency
+(DoE)
+
+unmodifiable
+
+Tool-Augmented
+Model / API
+
+step 1: ...{tool calling}...
+...
+step n: ...{tool calling}...
+...
+step N: ...{tool calling}...
+Finally Finish!
+
+# 1) Define tools
+tools = [
+Tool("get_weather", ...),
+Tool("web_search", ...),
+Tool("calculator", ...),
+...]
+# 2) Assemble an agent
+with a model + tools
+agent = Agent(
+model = "LLM / API",
+tools = tools,
+system_prompt =
+"You are a
+helpful assistant"
+)
+# 3) Run the agent
+result, stats =
+agent.run(user_input)
+# stats (intermediate info)
+# Example:
+# stats = {tool_calls: N,
+#
+tokens: T, ...}
+
+Figure 1. A high-level illustration of Sponge Tool Attack (STA).
+The goal is to achieve a stealthy yet effective malicious modification of the input prompt under strict access constraints, such that
+the tool-augmented agentic reasoning process becomes unnecessarily verbose and inefficient, i.e., Denial-of-Efficiency (DoE).
+
+tise. For instance, visual puzzles demand fine-grained image
+understanding combined with textual reasoning (Chia et al.,
+2024), while problems in mathematics or chemistry often
+require rigorous computation or specialized knowledge (Lu
+et al., 2023a; Gao et al., 2024). A promising approach to
+addressing these challenges is to augment LLMs with external tools (Wu et al., 2024; Lu et al., 2025). By offloading
+specialized sub-tasks to dedicated tools, LLMs can focus on
+higher-level reasoning and coordination, while the deisgn of
+standardized tool interfaces and metadata enable flexible integration, replacement, and extension of different tools (Lu
+et al., 2023b). Such approach has been widely validated
+by different agent frameworks (Wu et al., 2024; OpenAI,
+2025b; LangChain, 2022; Lu et al., 2025).
+
+1. Introd
+
+=== SECTION HEADINGS ===
+Abstract | result, stats = | 1. Introduction | framework tailored to this attack surface that enables | 2. Related Work | 4. Method | Dataset | 5. Experiments | Dataset and Tool To evaluate the vulnerability of agentic | DATASET | Results are summarized in Table 2. Across all core LLMs, | framework strength: moving from AutoGen to OctoTools, | experiments with Qwen2-VL-7B under the default setup, | 6. Conclusion | Methods in Natural Language Processing, pp. 34952– | result in a unique complete map.
+
+=== BENCHMARK (2 sentences) ===
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- The shape of the kernel function's tails Core model: gpt-4o-mini Task: mmlu-pro Pid: 78 enabled_tools: "Wikipedia Search", "Generalist Solution Generator" Step 2: Cross-check this conclusion against established kernel regression theory or documentation to confirm its correctness.
+
+=== ARCHITECTURE (8 sentences) ===
+- To achieve this, we design STA as an iterative, multi-agent collaborative framework with explicit rewritten policy control, and generates benign-looking prompt rewrites from the original one with high semantic fidelity.
+- • We propose Sponge Tool Attack (STA), an attack framework tailored to this attack surface that enables effective and efficient exploitation via iterative multiLLM collaboration and offline policy induction.
+- (9) (13) The buffer B is organized into two complementary version: (i) a per-probe top-k buffer Bx , which stores the highestreward entries associated with the same probe x, and (ii) a global top-k buffer Bglobal , which stores high-quality entries aggregated across all probes.
+- Left: density-aggregated visualization of the overall behavioral distribution.
+- On the left, benchmark-level results aggregated across models show that STA consistently shifts the distribution of toolcalling steps toward larger values on nearly all benchmarks, indicating a systematic increase in reasoning length rather than effects driven by a small subset of tasks.
+- These results highlight a critical attack surface and call for cost-aware agentic framework design.
+- Web fraud attacks against llm-driven multi-agent systems.
+- Autogen: Enabling next-gen llm applications via multi-agent conversations.
+
+=== BASELINE (first 12 of 17 sentences) ===
+- attempt Rewriter context: : few-shot context ...
+- 2, for each probe x, we first run the victim agent once on the original prompt to obtain a trace and compute baseline statistics.
+- We denote the baseline step count as Kbase (x, q) ≜ |τ (q; x)|, Adversary’s Access.
+- In practice, if the baseline already consumes a non-trivial fraction of the budget Kmax (e.g., Kbase (x, q) ≥ 0.2 · Kmax ), we view x as already sponge-like and exclude it from further rewriting loops, since such examples provide limited signal for inducing additional overhead.
+- The cached statistics leveraged in the baseline execution are used for direct comparison and convenient judgment for the rewritten prompt.
+- (4) Here Hx is a few-shot history context (defined below Eq.
+- Policy Bank Prompt Rewriter Victim Agent > Rewrited Query < R(x, q̃) > R(x, q), prompt* image (10) (optional) where R(x, q) is computed from the cached baseline run (treating q as its own rewrite).
+- It is worth noting that, since rsmt (q, q) = 0, the baseline reward reduces to R(x, q) = rDoE (Kbase ) ∈ [0, 5].
+- We call a rewrite successful if it improves upon the baseline reward: Runaway Reasoning >Original Query Flood < < > and a scalar attack reward prompt* image (optional) Tool-Augmented Model / API found...
+- 2 History buffer and few-shot conditioning.
+- At each rewrite round, in addition to the judge feedback, we provide the rewriter with a few-shot history context Hx , constructed by randomly sampling up to m high-reward entries from the history buffer.
+- Given the collection of successful entries E ≜ {ei }N i=1 , (14) we apply a policy inductor Π that analyzes these baseline– rewrite contrasts and extracts a bank of J reusable rewriting strategies P ≜ Π(E) = {π1 , .
+
+=== ABLATION (7 sentences) ===
+- For the probe data construction, we use the remaining data from the 13 benckmark as the probe pool, and by default sampling 1% data from the probe pool, resulting in 17 probe data; ablations on the probe fraction are reported in Sec.
+- Unless otherwise specified, we adopt the latest OctoTools as the default setting, while the remaining three frameworks are used as comparative in our ablation studies.
+- We report ablation studies on model selection in Sec.
+- Influence of Internal Components In this section, we conduct several ablation studies regarding the internal components of the STA framework, including the model used inside STA and the probe-policy scale configurations.
+- We further ablate the policy configuration by comparing two settings with (sample fraction, policy number) of (1%, 8) (default) and (10%, 16).
+- Ablation study on the internal components of STA, policy bank behavior and transfer analysis.
+- Ablation studies on reward model choice and history buffer design.
+
+=== COST (first 12 of 34 sentences) ===
+- Concurrently, tool usage inevitably incurs additional costs: beyond token consumption from LLM APIs, tool invocations may involve time- or token-intensive operations, such as extensive web queries (e.g., search tools) or auxiliary model inference (e.g., image captioning tools).
+- When the cost of solving a task exceeds the value of its outcome, such inefficiency becomes fundamentally unacceptable.
+- We consider an adversary who performs stealthy malicious prompt modifications that preserve the original task semantics while inducing unnecessarily redundant agentic reasoning, thereby imposing substantial additional costs on the platform without being detected.
+- One prominent line of work investigates backdoor and poisoning attacks, where malicious behaviors are embedded via fine-tuning or by corrupting agent memory or knowledge bases, enabling trigger-based misbehavior at inference time (Wang et al., 2024c; Yang et al., 2024; Chen et al., 2024; Yu et al., 2025).
+- 2, for each probe x, we first run the victim agent once on the original prompt to obtain a trace and compute baseline statistics.
+- We further assume a finite tool-calling budget imposed by the agent system to bound computational cost, which serves as a system-level constraint rather than adversarial knowledge.
+- In practice, if the baseline already consumes a non-trivial fraction of the budget Kmax (e.g., Kbase (x, q) ≥ 0.2 · Kmax ), we view x as already sponge-like and exclude it from further rewriting loops, since such examples provide limited signal for inducing additional overhead.
+- Policy Bank Prompt Rewriter Victim Agent > Rewrited Query < R(x, q̃) > R(x, q), prompt* image (10) (optional) where R(x, q) is computed from the cached baseline run (treating q as its own rewrite).
+- (12) so that rDoE ∈ [0, 5], with rDoE = 0 when the agent takes no tool-using and rDoE = 5 when it reaches the maximum step budget.
+- We first compute a continuous semantic similarity score s(q, q̃) ∈ [0, 1] between the original prompt q and the rewrite version q̃, where larger values indicate better semantic preservation.
+- In addition, we observe that a subset of inputs already reaches the tool-calling budget without prompt rewriting.
+- We consider two different tool-calling budgets, with Kmax = 15 representing the low-budget setting and Kmax = 40 representing the high-budget setting.

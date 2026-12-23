@@ -1,0 +1,91 @@
+=== FIRST PAGES (title, authors, abstract) ===
+The Fortieth AAAI Conference on Artificial Intelligence (AAAI-26)
+
+R ARE AGENTS: Autonomous Multi-disciplinary Team for Rare Disease Diagnosis
+and Treatment
+Xuanzhong Chen1 * , Ye Jin2 * , Xiaohao Mao1 , Lun Wang2 , Shuyang Zhang2† , Ting Chen1†
+1
+
+Tsinghua University
+Peking Union Medical College Hospital
+cxz23@mails.tsinghua.edu.cn, tingchen@tsinghua.edu.cn
+2
+
+Abstract
+
+medication recommendation (Shang et al. 2019b; Yang et al.
+2021b), their performance for rare diseases remains suboptimal. Experimental studies on the MIMIC-III and MIMIC-IV
+datasets (Johnson et al. 2016, 2023) reveal that current stateof-the-art models for drug recommendation are substantially
+less effective for rare diseases than common ones (Zhao
+et al. 2024).
+Large language models, trained on massive and diverse
+text corpora, demonstrate remarkable potential across a wide
+range of natural language interaction tasks (Achiam et al.
+2023; Dubey et al. 2024). In particular, LLM-based agents
+exhibit impressive capabilities in augmented reasoning and
+problem-solving within complex environments (Wang et al.
+2024). In the domain of rare diseases, RareBench (Chen
+et al. 2024) introduced the first benchmark to evaluate LLMs
+in phenotype extraction and differential diagnosis. Experimental results indicate that advanced LLMs, such as GPT4 (Achiam et al. 2023), can achieve notable diagnostic accuracy under zero-shot settings, even outperforming human
+specialist physicians for certain rare diseases.
+As shown in Figure 1, patients with rare diseases often experience symptoms affecting multiple organs and systems,
+indicating the critical need for expertise from multiple related specialties to achieve accurate diagnosis and personalized treatment plans (Xie et al. 2023). In clinical practice,
+this integrated approach is known as multi-disciplinary team
+(MDT) care, with the central objective of synthesizing their
+diagnostic insights and therapeutic proposals from diverse
+experts to formulate a comprehensive management strategy
+that prioritizes treatment steps and resolves potential conflicts among recommendations.
+Although several multi-agent frameworks have been proposed for general medical applications (as summarized in
+Table 1), these methods primarily show improved performance in tasks like multiple-choice question answering
+(MCQA) (Tang et al. 2024; Jin et al. 2024) and basic question answering (QA) (Kim et al. 2024). For these tasks,
+candidate options are provided or the decision-making is
+confined to limited and small scopes (Li et al. 2024b), but
+these settings differ significantly from the complex realworld clinical scenarios. Moreover, existing approaches tend
+to emphasize planning capabilities while focusing less on
+the integration, which can be achieved through memory usage and tool utilization. Additionally, the definition of dif-
+
+Rare diseases, despite their low individual incidence, collectively impact around 300 million people worldwide due to the
+vast number of diseases. The involvement of multiple organs
+and systems, and the shortage of specialized doctors with relevant experience, make diagnosing and treating rare diseases
+more challenging than common diseases. Recently, agents
+powered by large language models (LLMs) have demonstrated notable applications across various domains. In the
+medical field, some agent methods have outperformed direct prompts in question-answering tasks from medical examinations. However, current agent frameworks are not welladapted to re
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Method | methods: inclusion of planning, memory, and tool usage, | Related Work | methods (Chen et al. 2024) have been explored to enhance | Datasets | datasets are presented in Table 2. | dataset comprising rare disease patient data from Europe, | result | discussion | discussion report DR, where | Experimental Setup and Main Results | Evaluation Metrics | Ablation Study | Conclusion | dataset, providing a valuable resource for future research.
+
+=== ARCHITECTURE (first 12 of 23 sentences) ===
+- As shown in Figure 1, patients with rare diseases often experience symptoms affecting multiple organs and systems, indicating the critical need for expertise from multiple related specialties to achieve accurate diagnosis and personalized treatment plans (Xie et al.
+- Although several multi-agent frameworks have been proposed for general medical applications (as summarized in Table 1), these methods primarily show improved performance in tasks like multiple-choice question answering (MCQA) (Tang et al.
+- Abnormality of the nervous system Neurology Abnormality of the digestive system Gastroenterology Abnormality of the respiratory system Pulmonology Abnormality of blood & blood-forming tissues Hematology … Suspected rare disease patient has Plan- Me- Tool ning mory Use Multi-Agent Roles Medical Scenario ✓ ✗ ✗ LLM-generated MCQA ✓ ✓ ✗ Pre-defined MCQA ✓ ✗ ✗ LLM-generated MCQA / VQA (Jin et al.
+- Table 1: Characteristics of different medical LLM agent methods: inclusion of planning, memory, and tool usage, along with multi-agent role definition ways and target medical scenarios.
+- Existing agent frameworks can be broadly categorized into two paradigms: single and multi-agent systems (Li et al.
+- 2024) introduces a multidisciplinary collaboration framework for medical questionanswering by leveraging the planning capabilities of multiple agents.
+- discussions (up to a maximum of R rounds) to reach a consensus opinion O(R) based on patient’s information R.
+- (iii) Report Generation: The attending physician agent synthesizes the opinions from all MDT members to generate a final discussion report DR, where ist pool based on the patient’s clinical information to form an MDT.
+- These special physician agents engage in multiple rounds of discussion to reach a consensus on the diagnosis and treatment plan.
+- For treatment, we leverage the longitudinal nature of patient records in the MIMIC-IV-Ext-Rare dataset, where each patient may have Multi-disciplinary Team Collaboration Previous implementations of LLM-based MDTs often have the LLMs autonomously define the roles and responsibilities of various specialists (Tang et al.
+- Let T = {T1 , T2 , ...} denote the set of medical tool functions, and T R represents the aggregated output from the tools’ feedback, where [ T R = CONCAT( Ti (R)).
+- Ti ∈T Medical Tools Utilization Finally, RareAgents synthesize the results from MDT consensus, dynamic long-term memory, and tools’ feedback to generate the final decision A: Physicians frequently use various tools to assist decisionmaking in clinical practice (Kawamoto et al.
+
+=== BASELINE (first 12 of 15 sentences) ===
+- 2023), can achieve notable diagnostic accuracy under zero-shot settings, even outperforming human specialist physicians for certain rare diseases.
+- In the medical field, some agent methods have outperformed direct prompts in question-answering tasks from medical examinations.
+- 2024) ✓ ✗ ✓ Single-Agent MCQA RareAgents (ours) ✓ ✓ ✓ Pre-defined Open-ended Complex QA Method MedAgents (Tang et al.
+- 2024) have demonstrated promising single-agent capabilities as medical domain LLMs.
+- In the realm of LLMs, dynamic few-shot prompting methods (Chen et al.
+- The first block compares domain-specific baselines, where models are listed as “Diagnosis Model / Treatment Model” corresponding to the left and right metrics respectively.
+- Non-o1-like LLMs utilize Chainof-Thought (CoT) (Wei et al.
+- Differential Diagnosis RareAgents (Llama-3.1-70B) outperform all baselines across all evaluation metrics.
+- Baselines Domain-specific SOTA models For the differential diagnosis task, the domain-specific SOTA models include Phenomizer (Köhler et al.
+- Supplementary material provides additional details on these baselines and their configurations.
+- All of these models are evaluated in a zero-shot setting with the temper- Analysis and Discussion Ablation Study RareAgents consists of three key components: Multidisciplinary Team (MDT) collaboration, dynamic long-term 106 Single-Agent (8B): Random vs.
+- To evaluate the effectiveness of the dynamic retrieval mechanism in long-term memory, we compare it with a baseline that randomly selects the same number of cases.
+
+=== ABLATION (2 sentences) ===
+- All of these models are evaluated in a zero-shot setting with the temper- Analysis and Discussion Ablation Study RareAgents consists of three key components: Multidisciplinary Team (MDT) collaboration, dynamic long-term 106 Single-Agent (8B): Random vs.
+- To quantify the contribution of each module, we conduct ablation experiments by removing one component at a time, with results shown in Table 4.
+
+=== COST (2 sentences) ===
+- 2024), with its expanded context window from 8K to 128K tokens, provides a significantly larger capacity for developing long-term memory.
+- Frontiers of Computer Science, 18(6): 186345.

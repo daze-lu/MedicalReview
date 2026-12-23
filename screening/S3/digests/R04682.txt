@@ -1,0 +1,120 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at COLM 2026
+
+StateBridge: Training-free Hidden-state Alignment for Latent
+Communication in LLM Multi-Agent Systems
+Yanwen Peng, Delvin Ce Zhang, Xi Wang, Nikolaos Aletras
+School of Computer Science, University of Sheffield
+Sheffield, United Kingdom
+{ypeng86,delvin.ce.zhang,xi.wang,n.aletras}@sheffield.ac.uk
+
+arXiv:2608.13317v1 [cs.AI] 13 Aug 2026
+
+Abstract
+Large language model based multi-agent systems usually communicate
+in text, i.e., using discrete tokens. However, text introduces a discrete
+bottleneck. Converting the sender’s continuous hidden states into discrete
+tokens discards information that token identities alone cannot capture.
+Recent work proposes latent communication as an alternative, where agents
+transmit hidden representations directly without converting them to text.
+However, existing latent methods either inject working memory layer
+by layer across the transformers, or require trained projectors that limit
+portability. We propose StateBridge, a training-free latent communication
+approach that aligns the sender’s final-layer hidden states to the receiver’s
+input space via a closed-form orthogonal transformation. Lightweight
+norm calibration and vocabulary anchoring ensure compatibility with the
+pretrained input distribution. The aligned states are prepended to the input
+of the receiver agent as a continuous prefix. We evaluate StateBridge on
+math reasoning, code generation, and question answering with four models
+from two families. StateBridge achieves the best or tied-best score on 22 out
+of 26 model–task pairs, consistently outperforming the strongest baseline.1
+
+1
+
+Introduction
+
+Modern Multi-Agent (MA) systems consist of Large Language Model (LLM) agents that collaborate for tackling complex tasks requiring planning, critique, and verification (Wu et al.,
+2024; Li et al., 2023). Yet their performance hinges on the communication channel between
+agents (Guo et al., 2024; Yan et al., 2026). Natural language remains the dominant medium,
+but text introduces a discrete bottleneck. The sender must transform its continuous internal
+state into tokens before transmission. This compression discards continuous information
+from the latent representation that discrete tokens alone do not capture (Zou et al., 2026; Du
+et al., 2026), impairing inter-agent coordination (Cemri et al., 2025). The receiver maps this
+token sequence back to vectors through its own embedding layer, recovering only token
+identities rather than the sender’s original hidden states. This results in information loss
+and motivates a fundamental question: can off-the-shelf LLM agents bypass natural language
+and effectively communicate through continuous representations?
+An intuitive strategy is to transmit hidden states directly. This is viable when all agents
+share the same pretrained LLM and thus the same hidden dimensionality (Zheng et al.,
+2025; Zou et al., 2026). However, matching dimensionality alone is not sufficient. Pretrained
+LLMs are trained to read token embeddings at the input layer, whereas decoder hidden
+states occupy a different region of the representation space. Passing hidden states directly
+therefore produces latent vectors with the right dimensionality to receivers but lacks the
+geometric alignment required for the model to interpret them, causing semantic mismatch
+during communication.
+Prior work addresses this mismatch in two ways. Key-value (KV)-cache transfer methods
+(Fu et al., 2026; Zou et al., 2026) avo
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related work | Method | Experimental setup | Results | Ablation study | Conclusion | Methods in Natural Language Processing, pp. 17889–17904, 2024. | Dataset descriptions | Evaluation protocol
+
+=== BENCHMARK (10 sentences) ===
+- We use eight benchmarks from three task categories: mathematical reasoning (GSM8K (Cobbe et al., 2021), AIME24 (Maxwell-Jia, 2024), and AIME25 (Zhang & Math-AI, 2025)), question answering (GPQA-Diamond (Rein et al., 2024), ARC-Challenge (Clark et al., 2018), and MedQA (Jin et al., 2021)), and code generation (MBPP+ and HumanEval+ (Liu et al., 2023)).
+- StateBridge helps most on the more challenging benchmarks, including MedQA, GPQA, AIME24/25, and the code generation tasks.
+- 7 Published as a conference paper at COLM 2026 ARC-C MedQA GSM8K MBPP+ HE+ Avg.
+- 6.2 Hyperparameter sensitivity For all experiments, we use the best hyperparameters (K =64, α=0.3) on MedQA obtained with Qwen3-4B and apply them without modification to all other datasets and models.
+- States are collected from 300 MedQA queries.
+- Table 4: Case study on a MedQA example (Qwen3-4B).
+- • MedQA (Jin et al., 2021) contains real medical licensing exam questions that assess biomedical knowledge, clinical reasoning, and diagnostic decision-making.
+- (2026), we set the maximum output length to 2,048 tokens for GSM8K and ARC-C, 4,096 tokens for MBPP+ and HumanEval+, 8,192 tokens for MedQA and GPQA, and 20,000 tokens for AIME24/25.
+- Multiple-choice QA (GPQA-Diamond, MedQA, ARC-Challenge).
+- 16 Published as a conference paper at COLM 2026 StateBridge Prompts for Multiple-Choice Tasks (ARC-C / GPQA / MedQA) System Prompt for All Agents: You are Qwen/Olmo.
+
+=== ARCHITECTURE (first 12 of 29 sentences) ===
+- StateBridge achieves the best or tied-best score on 22 out of 26 model–task pairs, consistently outperforming the strongest baseline.1 1 Introduction Modern Multi-Agent (MA) systems consist of Large Language Model (LLM) agents that collaborate for tackling complex tasks requiring planning, critique, and verification (Wu et al., 2024; Li et al., 2023).
+- LLM MA systems extend classical multi-agent coordination (Park et al., 2023; Yang et al., 2024) to modern language model settings, enabling autonomous agents to collaborate on reasoning, planning, and problem-solving (Tao et al., 2024; Wang et al., 2025; Zhao et al., 2025; Fang et al., 2025).
+- 3.2 Message extraction In autoregressive models, subsequent hidden states aggregate information from the preceding context.
+- All methods share the same four-agents (Planner, Critic, Refiner, Judger), identical hyperparameters, and the same evaluation protocol.
+- Suffix Tokens shows the last K decoded tokens; Critic Recovery shows the critic’s restatement from the aligned prefix alone.
+- Yet the critic recovers the diagnosis, the key clinical features, and the exclusion of alternative diagnoses.
+- At K =64, the recovered plan becomes more detailed, and the critic additionally identifies differential diagnoses.
+- At K =128, the critic copies only a truncated, incomplete plan.
+- Optima: Optimizing effectiveness and efficiency for llm-based multi-agent system.
+- Magentic-one: A generalist multiagent system for solving complex tasks.
+- Large language model based multi-agents: A survey of progress and challenges.
+- Encouraging divergent thinking in large language models through multi-agent debate.
+
+=== BASELINE (9 sentences) ===
+- StateBridge achieves the best or tied-best score on 22 out of 26 model–task pairs, consistently outperforming the strongest baseline.1 1 Introduction Modern Multi-Agent (MA) systems consist of Large Language Model (LLM) agents that collaborate for tackling complex tasks requiring planning, critique, and verification (Wu et al., 2024; Li et al., 2023).
+- (3) Across four models from two families, StateBridge outperforms both existing text-based and KV-cache transfer baselines.
+- For models like Qwen3 (Yang et al., 2025) that generate intermediate reasoning (e.g., chain-of-thought delimited by ⟨think⟩ and ⟨/think⟩ tokens before the response), we discard hidden states from this section and retain the segment intended for the receiver.
+- We compare StateBridge against three baselines: (i) Single, standard single-agent generation; (ii) TextMAS, text-based sequential communication (Zhang et al., 2024); and (iii) LatentMAS (Zou et al., 2026), which injects the sender’s KV cache into the receiver.
+- StateBridge achieves the best average score in all four model settings, improving over the best baseline by 2.4 to 2.9 points.
+- the best baseline (green = gain, red = loss).
+- On GSM8K for Qwen3 models, StateBridge trails the best baseline, likely because continuous prefixes affect output formatting under exact-match evaluation (Li & Liang, 2021; Tam et al., 2024).
+- Across four model settings and eight benchmarks, StateBridge consistently outperforms both text-based and KV-cache baselines.
+- Each problem must be decomposed into structured arithmetic steps, making it a standard testbed for chain-of-thought reasoning.
+
+=== ABLATION (8 sentences) ===
+- Ablations confirm that each component contributes, with geometry preservation providing the largest effect.
+- interface transforms message hidden We first remove the global offset of each set by cen- states S into the aligned prefix S̄ for receiver using reference embeddings tering: R.
+- Centering and whitening together remove the global offset and equalize the principal directions.
+- 6 Analysis 6.1 Ablation study Table 2 isolates the contribution of each StateBridge component.
+- 93.7 93.0 70.3 68.0 89.8 88.6 75.9 61.5 82.3 63.6 82.4 74.9 – ↓7.5 Random Noise w/o Norm Calib.
+- 32.2 90.9 91.7 30.7 68.0 66.7 84.5 87.1 88.9 48.2 71.7 73.0 48.2 79.9 80.5 48.8 79.5 80.2 ↓33.6 ↓2.9 ↓2.2 Variant Table 2: Ablation on Qwen3-4B.
+- Together with the ablations and case study, these results point to a key insight.
+- The combination of Propositions A.1 and A.3 provides a geometric rationale for the ablation results in Section 6: ridge regression distorts the pairwise structure of the sender’s representation during alignment, while the orthogonal Procrustes step preserves it.
+
+=== COST (first 12 of 49 sentences) ===
+- Converting the sender’s continuous hidden states into discrete tokens discards information that token identities alone cannot capture.
+- The sender must transform its continuous internal state into tokens before transmission.
+- This compression discards continuous information from the latent representation that discrete tokens alone do not capture (Zou et al., 2026; Du et al., 2026), impairing inter-agent coordination (Cemri et al., 2025).
+- The receiver maps this token sequence back to vectors through its own embedding layer, recovering only token identities rather than the sender’s original hidden states.
+- Pretrained LLMs are trained to read token embeddings at the input layer, whereas decoder hidden states occupy a different region of the representation space.
+- Receiver Agent Input The Tokens ans wer is Vocabulary Norm Anchoring Calibration Procrustes ...
+- Receiver Agent Embedding Layer Prefix Injection Token Embeddings Hidden Layers Hidden Layers (a) Text Communication (b) StateBridge (Ours) Figure 1: Overview of StateBridge.
+- Standard text communication (a) transforms the sender’s message to discrete token identities via sampling, which causes information loss, whereas StateBridge (b) extracts message hidden states from the sender, aligns them with the input embedding space, and prepends the resulting prefix to the receiver’s prompt.
+- A case study further confirms that the aligned prefix carries semantic information beyond the suffix tokens alone.
+- Early work such as CIPHER (Pham et al., 2024) transmits weighted average of vocabulary embeddings to avoid token sampling, but still projects onto the discrete vocabulary space rather than preserving hidden states.
+- M has vocabulary size V and embedding dimension d, with the token embedding matrix defined as Wemb ∈ RV ×d .
+- A message generated by the sender As is characterized by (1) the final-layer hidden states (S) and (2) the embeddings of the corresponding decoded tokens in the shared Wemb , which we term the reference embeddings R.

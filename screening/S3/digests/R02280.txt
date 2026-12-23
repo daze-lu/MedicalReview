@@ -1,0 +1,120 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Multi-Agent Reasoning with Consistency Verification
+                                        Improves Uncertainty Calibration in Medical MCQA
+
+
+                                                                              John Ray B. Martinez
+                                                                     Department of Data Science and Analytics
+                                                                  Harrisburg University of Science and Technology
+                                                                       jmartinez2@my.harrisburgu.edu
+
+
+
+
+arXiv:2603.24481v2 [cs.AI] 5 Jun 2026
+                                                                                     Abstract
+                                                 Miscalibrated confidence scores are a practical obstacle to deploying AI in clinical
+                                                 settings. A model that is always overconfident offers no useful signal for defer-
+                                                 ral. We present a multi-agent framework that combines domain-specific specialist
+                                                 agents with Two-Phase Verification [Wu et al., 2024] and S-Score Weighted Fusion
+                                                 to improve both calibration and discrimination in medical multiple-choice question
+                                                 answering. Four specialist agents (respiratory, cardiology, neurology, gastroenterol-
+                                                 ogy) generate independent diagnoses using Qwen2.5-7B-Instruct. Each diagnosis
+                                                 is then subjected to a two-phase self-verification process that measures internal
+                                                 consistency and produces a Specialist Confidence Score (S-score). The S-scores
+                                                 drive a weighted fusion strategy that selects the final answer and calibrates the re-
+                                                 ported confidence. We evaluate on high-disagreement subsets of MedQA-USMLE
+                                                 and MedMCQA, covering 100-question and 250-question settings. All reported
+                                                 results are specific to this filtered regime and should not be extrapolated to the
+                                                 full benchmark distributions. On MedQA-250, the primary evaluation, the full
+                                                 system achieves ECE = 0.091 (74.4% reduction over the single-specialist baseline)
+                                                 and AUROC = 0.630 (+0.056) at 59.2% accuracy. Calibration gains of 49–74%
+                                                 hold across all four settings, including MedMCQA where they persist even when
+                                                 absolute accuracy is constrained by knowledge-intensive recall demands. Ablation
+                                                 analysis reveals that calibration and discrimination respond to distinct components
+                                                 of the framework. Two-Phase Verification is the primary driver of ECE reduction
+                                                 while multi-agent reasoning drives AUROC improvement. This decomposition sug-
+
+=== SECTION HEADINGS ===
+Abstract | 1   Introduction | data is needed. | 2     Related Work | 3     Methodology | 3.5   Experimental Setup | 4     Results | 4.4   Ablation Summary | 5     Discussion | 5.5   Limitations | 7   Conclusion | Data and Code Availability | evaluation. | datasets and configurations (C1–C4).
+
+=== BENCHMARK (first 12 of 51 sentences) ===
+- We evaluate on high-disagreement subsets of MedQA-USMLE and MedMCQA, covering 100-question and 250-question settings.
+- On MedQA-250, the primary evaluation, the full system achieves ECE = 0.091 (74.4% reduction over the single-specialist baseline) and AUROC = 0.630 (+0.056) at 59.2% accuracy.
+- Calibration gains of 49–74% hold across all four settings, including MedMCQA where they persist even when absolute accuracy is constrained by knowledge-intensive recall demands.
+- A four- configuration ablation across four experimental settings (MedQA-100, MedQA-250, MedMCQA-100, MedMCQA-250) isolates Two-Phase Verification as the primary calibration driver and multi-agent reasoning as the primary accuracy driver.
+- The study also yields an empirical characterization of the knowledge-recall versus clinical-reasoning divide between MedMCQA and MedQA, with implications for how far verification-based calibration can reach in small LLMs.
+- 2.4 Medical QA Benchmarks MedQA-USMLE [Jin et al., 2021] contains about 12,700 US Medical Licensing Examination-style questions with clinical vignettes averaging 109 words, testing integrated clinical reasoning across 4 options.
+- MedMCQA [Pal et al., 2022] contains over 194,000 questions drawn from two Indian postgraduate medical entrance examinations, AIIMS PG and NEET-PG, with short stems averaging 12.8 tokens across 21 specialties.
+- GPT-4 clears the USMLE passing threshold by a wide margin [Nori et al., 2023] and recent frontier models exceed 90% on MedQA, but scores are markedly lower on MedMCQA, where specialised factual recall dominates [Pal et al., 2022, Singh et al., 2025].
+- MedQA-100 and MedQA-250 contain 100 and 250 questions sampled from the high-disagreement subset of MedQA-USMLE [Jin et al., 2021], with clinical vignettes averaging 109 words and four answer options.
+- MedMCQA-100 and MedMCQA-250 contain 100 and 250 questions from the high-disagreement subset of MedMCQA [Pal et al., 2022], spanning 21 specialties with short stems averaging 15 words.
+- The 250-question results (MedQA-250 and MedMCQA-250) constitute the primary evidence, as the larger sample size yields more stable metric estimates.
+- ECE estimates on the 100-question sets carry greater sampling variability, and the calibration improvement on MedMCQA-100 should be read as directional rather than statistically conclusive.
+
+=== ARCHITECTURE (first 12 of 46 sentences) ===
+- Multi-Agent Reasoning with Consistency Verification Improves Uncertainty Calibration in Medical MCQA John Ray B.
+- We present a multi-agent framework that combines domain-specific specialist agents with Two-Phase Verification [Wu et al., 2024] and S-Score Weighted Fusion to improve both calibration and discrimination in medical multiple-choice question answering.
+- Four specialist agents (respiratory, cardiology, neurology, gastroenterol- ogy) generate independent diagnoses using Qwen2.5-7B-Instruct.
+- Two-Phase Verification is the primary driver of ECE reduction while multi-agent reasoning drives AUROC improvement.
+- This decomposition sug- gests that inference-time consistency checking and ensemble aggregation address different failure modes of LLM uncertainty, a finding that may generalize beyond the medical QA setting studied here.
+- Separately, multi-agent LLM systems have shown accuracy gains by pooling diverse specialist perspectives [Wang et al., 2024b, Li et al., 2023], yet how aggregation affects confidence calibration has not been studied.
+- We propose MARC (Multi-Agent Reasoning with Consistency Verification), a framework with three components.
+- Domain-specific specialist agents provide diverse perspectives on each question.
+- S-Score Weighted Fusion then aggregates specialist votes weighted by verified confidence to select the final answer and calibrate the reported confidence.
+- The primary contribution is MARC itself, a multi-agent architecture that improves both calibration (ECE) and discrimination (AUROC) over single-agent baselines by using consistency-derived S- scores as fusion weights, replacing heuristic aggregation with an uncertainty-aware signal.
+- A four- configuration ablation across four experimental settings (MedQA-100, MedQA-250, MedMCQA-100, MedMCQA-250) isolates Two-Phase Verification as the primary calibration driver and multi-agent reasoning as the primary accuracy driver.
+- 2.3 Multi-Agent Systems for Medical QA Multi-agent LLM systems have demonstrated accuracy improvements on complex reasoning tasks by combining diverse agent perspectives [Wang et al., 2024b, Li et al., 2023, Liang et al., 2024].
+
+=== BASELINE (first 12 of 32 sentences) ===
+- On MedQA-250, the primary evaluation, the full system achieves ECE = 0.091 (74.4% reduction over the single-specialist baseline) and AUROC = 0.630 (+0.056) at 59.2% accuracy.
+- The primary contribution is MARC itself, a multi-agent architecture that improves both calibration (ECE) and discrimination (AUROC) over single-agent baselines by using consistency-derived S- scores as fusion weights, replacing heuristic aggregation with an uncertainty-aware signal.
+- Ensemble methods [Lakshminarayanan et al., 2017] and Monte Carlo dropout [Gal and Ghahramani, 2016] provide well-studied UQ baselines but require multiple forward passes or model modifications.
+- 2.2 LLM Self-Evaluation and Verification LLMs can assess their own outputs through self-consistency sampling [Wang et al., 2023], chain-of- thought verification [Wei et al., 2022b], and explicit self-critique [Madaan et al., 2023].
+- [2024a] showed that an LLM-based multi-specialist consultation framework improves automatic diagnosis accuracy over single-agent baselines.
+- Each agent is driven by a Qwen2.5-7B-Instruct model [Qwen Team, 2024] with a specialty-specific system prompt that instructs the agent to reason from their domain expertise using a five-step chain-of- thought (CoT) protocol: (1) clinical scenario analysis, (2) differential diagnosis, (3) systematic option evaluation, (4) option comparison, and (5) final decision with confidence score.
+- Config 1 is the single-specialist baseline, using the respiratory agent alone with no verification.
+- Two aspects of the baseline design deserve explicit attention.
+- 3) becomes confidence-weighted majority voting.
+- Config 3 therefore functions as the majority-vote baseline within the ablation, even though it is not labeled as such in Table 1.
+- Because this work targets the inference-only deployment setting where such labels are unavailable, these methods are not applicable baselines and are excluded from comparison.
+- ∆ columns show change relative to Config 1 baseline.
+
+=== ABLATION (12 sentences) ===
+- Ablation analysis reveals that calibration and discrimination respond to distinct components of the framework.
+- A four- configuration ablation across four experimental settings (MedQA-100, MedQA-250, MedMCQA-100, MedMCQA-250) isolates Two-Phase Verification as the primary calibration driver and multi-agent reasoning as the primary accuracy driver.
+- A weighted- (0) average variant Sk = αCk + (1 − α)(1 − Ik ) with α = 0.65 decouples the two signals additively but introduces a mixing parameter that requires a labeled validation set to tune.
+- A pure-consistency variant Sk = 1 − Ik discards initial confidence entirely, which degraded performance on questions where the specialist’s initial confidence was already well-calibrated.
+- Four configurations are compared in a factorial ablation design.
+- Config 3 therefore functions as the majority-vote baseline within the ablation, even though it is not labeled as such in Table 1.
+- 10 4.4 Ablation Summary Table 2 summarises the isolated contribution of each component on MedQA-250, the most reliable large-scale dataset.
+- Table 2: Ablation summary on MedQA-250 (n = 250).
+- Ablation analysis traces this improvement primarily to Two-Phase Verification, while multi-agent reasoning contributes most of the accuracy gains.
+- The full system requires both components, and the ablation confirms that neither alone reproduces the combined effect.
+- Be answerable independently (without the explanation) 3.
+- [Answer to fourth question] A.3 Bootstrap Confidence Intervals Table 3 reports 95% bootstrap confidence intervals (n=10,000 resamples, percentile method, fixed seed) for all three metrics, computed by resampling individual question outcomes, and covers the four ablation configurations (C1–C4).
+
+=== SAMPLE_SIZE (9 sentences) ===
+- MedMCQA [Pal et al., 2022] contains over 194,000 questions drawn from two Indian postgraduate medical entrance examinations, AIIMS PG and NEET-PG, with short stems averaging 12.8 tokens across 21 specialties.
+- MedQA-100 and MedQA-250 contain 100 and 250 questions sampled from the high-disagreement subset of MedQA-USMLE [Jin et al., 2021], with clinical vignettes averaging 109 words and four answer options.
+- MedMCQA-100 and MedMCQA-250 contain 100 and 250 questions from the high-disagreement subset of MedMCQA [Pal et al., 2022], spanning 21 specialties with short stems averaging 15 words.
+- At the smallest evaluation scale of n = 100 questions, five bins of width 0.2 each contain on average 20 observations, providing stable per-bin estimates.
+- Table 2: Ablation summary on MedQA-250 (n = 250).
+- A lightweight curation pass runs all four specialist agents on the full source datasets (approximately 10,000 questions for MedQA and 49,000 for MedMCQA).
+- [Answer to fourth question] A.3 Bootstrap Confidence Intervals Table 3 reports 95% bootstrap confidence intervals (n=10,000 resamples, percentile method, fixed seed) for all three metrics, computed by resampling individual question outcomes, and covers the four ablation configurations (C1–C4).
+- On MedMCQA-100 the ECE intervals partially overlap, which is unsurprising at n=100.
+- Table 3: Bootstrap confidence intervals (95%, n=10,000 resamples) for all metrics across all four datasets and configurations (C1–C4).
+
+=== COST (first 12 of 14 sentences) ===
+- Because it operates purely at inference time on the model’s own outputs, it is well-suited to deployment settings where labeled data are scarce.
+- Temperature scaling [Guo et al., 2017] is a simple post-hoc recalibration technique that rescales model logits, achieving good calibration at low cost but without improving discrimination.
+- [2023] showed that for RLHF fine-tuned models such as ChatGPT and GPT-4, verbalized confidence scores are better calibrated than token-level log-probabilities, reducing ECE by up to 50% on open-domain QA benchmarks.
+- MedMCQA [Pal et al., 2022] contains over 194,000 questions drawn from two Indian postgraduate medical entrance examinations, AIIMS PG and NEET-PG, with short stems averaging 12.8 tokens across 21 specialties.
+- Each pair (aind ref j , aj ) is compared using Jaccard similarity on stop-word-filtered tokens.
+- The Specialist Confidence Score (S-score) is then computed as: (0) Sk = Ck · (1 − Ik ) (2) This multiplicative formula penalizes initial confidence proportionally to measured inconsistency, so a perfectly consistent specialist (Ik = 0) retains its full confidence while a fully inconsistent one (Ik = 1) receives Sk = 0.
+- For each candidate answer a, we compute an aggregate score: score(a) = |{k : ak = a}| × S̄a (3) 1 P where S̄a = |{k:ak =a}| k:ak =a Sk is the mean S-score of specialists supporting answer a, and |{k : ak = a}| is their vote count.
+- Time = wall-clock inference time in minutes on a single NVIDIA RTX 5090 GPU.
+- On MedMCQA, Config 3 achieves the best accuracy at the cost of calibration, illustrating the knowledge-recall challenge for verification-based methods.
+- Computational cost is a practical concern for deployment.
+- At matched inference-time compute, it is not clear whether self-consistency or MARC’s verification approach yields better calibration.
+- A compute-controlled comparison would clarify whether the gains reported here reflect the multi-agent structure, the verification step, or primarily the additional inference budget.

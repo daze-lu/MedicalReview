@@ -1,0 +1,217 @@
+{
+  "study_key": "PMC12866169",
+  "title": "Model confrontation and collaboration: A debate intelligence framework for enhancing medical reasoning in large language models",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Three heterogeneous reasoning LLMs answer independently; if answers diverge, multi-round debate with critique and revision until consensus, majority vote after 3 rounds (Results 'Study overview'; STAR Methods 'Implementation of MCC framework on multiple-choice questions') = debate MAS (rules §1). Text MCQ: MedQA (USMLE-style), MMLU medical subsets, MedXpertQA Text, MetaMedQA, RABBITS; PubMedQA also used (STAR Methods 'Multiple-choice questions dataset')."
+  },
+  "arms": [
+    {
+      "name": "MCC (proposed): o1-mini + QwQ-32B + DeepSeek-R1; conditional multi-round debate (critique and revision), consensus or majority-vote fallback",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 3,
+      "n_expert_agents": 3,
+      "n_rounds": "until consensus (initial independent round + max 3 debate rounds; majority vote if unresolved)",
+      "calls_per_question": {
+        "source": "derived",
+        "typical": null,
+        "min": 3,
+        "max": null,
+        "formula": "3 initial calls + r debate rounds x 3 models x c calls per model per round (critique and revision; c = 1 or 2, not stated for MCQ); r = 0-3, debate only if initial answers diverge; consensus check and fallback vote are non-LLM -> 3 to 12 (c = 1) or 21 (c = 2)",
+        "evidence": "Results 'Study overview'; Fig 1A legend; STAR Methods MCQ implementation; 'Computational cost analysis' (tokens/runtime/USD per case in Table S2; calls per case not given in the main text)"
+      },
+      "flags": {
+        "m_debate": true, "m_hier": false, "m_parallel": true, "m_topology": "full", "m_context": "full",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": false, "m_role_type": "none", "m_hetero": true, "m_finetuned": false,
+        "m_agg": "consensus", "m_confidence": false, "m_verify": true, "m_selfrefine": false,
+        "m_abstain": false, "m_early_stop": true, "ctl_adaptive": false
+      },
+      "other_mechanisms": ["debate_only_if_divergent", "majority_vote_fallback", "full_dialog_context_preserved"]
+    },
+    {
+      "name": "MCC two-model configurations (o1-mini + QwQ-32B; o1-mini + DeepSeek-R1; QwQ-32B + DeepSeek-R1) - configuration experiment, MedQA only",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 2,
+      "n_expert_agents": 2,
+      "n_rounds": "until consensus (max 3 debate rounds; unresolved cases end as ties)",
+      "calls_per_question": {"source": "derived", "typical": null, "min": 2, "max": null, "formula": "2 initial calls + r x 2 models x c calls (c = 1-2 NR; r <= 3)", "evidence": "Results 'Configuration experiments'; STAR Methods 'Configuration experiments'"},
+      "flags": {
+        "m_debate": true, "m_hier": false, "m_parallel": true, "m_topology": "full", "m_context": "full",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": false, "m_role_type": "none", "m_hetero": true, "m_finetuned": false,
+        "m_agg": "consensus", "m_confidence": false, "m_verify": true, "m_selfrefine": false,
+        "m_abstain": false, "m_early_stop": true, "ctl_adaptive": false
+      },
+      "other_mechanisms": ["debate_only_if_divergent", "tie_if_unresolved"]
+    },
+    {
+      "name": "MCC three-replica homogeneous configurations (3 x o1-mini; 3 x QwQ-32B; 3 x DeepSeek-R1) - configuration experiment, MedQA only",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 3,
+      "n_expert_agents": 3,
+      "n_rounds": "until consensus (max 3 debate rounds)",
+      "calls_per_question": {"source": "derived", "typical": null, "min": 3, "max": null, "formula": "3 initial calls + r x 3 replicas x c calls (c = 1-2 NR; r <= 3)", "evidence": "Results 'Configuration experiments'; STAR Methods 'Configuration experiments'"},
+      "flags": {
+        "m_debate": true, "m_hier": false, "m_parallel": true, "m_topology": "full", "m_context": "full",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": false, "m_role_type": "none", "m_hetero": false, "m_finetuned": false,
+        "m_agg": "consensus", "m_confidence": false, "m_verify": true, "m_selfrefine": false,
+        "m_abstain": false, "m_early_stop": true, "ctl_adaptive": false
+      },
+      "other_mechanisms": ["debate_only_if_divergent"]
+    },
+    {
+      "name": "MCC four-model configuration (o1-mini + QwQ-32B + DeepSeek-R1 + Qwen3-30B-A3B-Thinking-2507) - configuration experiment, MedQA only",
+      "arm_class": "mas_comparator_run",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": 4,
+      "n_expert_agents": 4,
+      "n_rounds": "until consensus (max 3 debate rounds)",
+      "calls_per_question": {"source": "derived", "typical": null, "min": 4, "max": null, "formula": "4 initial calls + r x 4 models x c calls (c = 1-2 NR; r <= 3)", "evidence": "Results 'Configuration experiments'; STAR Methods 'Configuration experiments'"},
+      "flags": {
+        "m_debate": true, "m_hier": false, "m_parallel": true, "m_topology": "full", "m_context": "full",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": false,
+        "m_role": false, "m_role_type": "none", "m_hetero": true, "m_finetuned": false,
+        "m_agg": "consensus", "m_confidence": false, "m_verify": true, "m_selfrefine": false,
+        "m_abstain": false, "m_early_stop": true, "ctl_adaptive": false
+      },
+      "other_mechanisms": ["debate_only_if_divergent"]
+    },
+    {
+      "name": "MDTeamGPT (multi-agent method on gpt-4-turbo; value cited from prior work in the Table 1 prior-work column for PubMedQA, and for MedQA in the Discussion / Table S11)",
+      "arm_class": "mas_comparator_cited",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "NR",
+      "n_expert_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Table 1 footnote; Discussion (role-specialized frameworks)"},
+      "flags": {
+        "m_debate": "unclear", "m_hier": "unclear", "m_parallel": "unclear", "m_topology": "NR", "m_context": "NR",
+        "m_rag": "unclear", "m_rag_source": "NR", "m_tool": "unclear", "m_memory": "unclear",
+        "m_role": true, "m_role_type": "unclear", "m_hetero": false, "m_finetuned": "unclear",
+        "m_agg": "NR", "m_confidence": "unclear", "m_verify": "unclear", "m_selfrefine": "unclear",
+        "m_abstain": "unclear", "m_early_stop": "unclear", "ctl_adaptive": "unclear"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single reasoning LLM, zero-shot (o1-mini; QwQ-32B; DeepSeek-R1), run by the authors",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Table 1 columns; Tables S4-S6 (referenced); Results"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Direct majority vote over the three models' initial answers (no debate; derived from the MCC initial stage; also the cost-analysis comparator)",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "3",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 3, "min": null, "max": null, "formula": "3 initial calls", "evidence": "Fig 2B legend; Fig S2 (referenced); 'Computational cost analysis'"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": true, "m_finetuned": "n/a",
+        "m_agg": "vote", "m_confidence": false, "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": false
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single-model / prompting results cited from prior work: Med-Gemini, Medprompt (GPT-4), Med-PaLM 2 (Table 1); GPT-4o and LLaMA-3.3-70B from the original MedXpertQA / MetaMedQA studies",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "NR", "evidence": "Table 1 footnote ('point estimates from prior work'); Results MedXpertQA and MetaMedQA paragraphs"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": "n/a", "m_rag_source": "", "m_tool": "n/a", "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "o1-mini (called 'GPT-o1' by the authors; OpenAI API)", "closed": true, "active_params_b": null, "total_params_b": null, "moe": "unclear", "reasoning_model": true, "medical_ft": false, "param_source": "NR", "used_in": "both"},
+    {"model": "QwQ-32B (called 'Qwen-QwQ'; HF Qwen/QwQ-32B)", "closed": false, "active_params_b": 32, "total_params_b": 32, "moe": false, "reasoning_model": true, "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "DeepSeek-R1-671B (HF deepseek-ai/DeepSeek-R1; priced as 'deepseek-reasoner')", "closed": false, "active_params_b": 37, "total_params_b": 671, "moe": true, "reasoning_model": true, "medical_ft": false, "param_source": "public", "used_in": "both"},
+    {"model": "Qwen3-30B-A3B-Thinking-2507 (four-model configuration only)", "closed": false, "active_params_b": 3, "total_params_b": 30, "moe": true, "reasoning_model": true, "medical_ft": false, "param_source": "paper", "used_in": "mas"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "USMLE-style subset (MultiMedQA suite); language/options not stated", "split": "NR (1,273-question USMLE-style subset)", "sampling": "full", "n_items": 1273, "text_mcq": true, "evidence": "STAR Methods 'Multiple-choice questions dataset'; Results MedQA paragraph"},
+    {"benchmark": "MMLU", "variant": "medical subsets: clinical knowledge, medical genetics, anatomy, professional medicine, college biology, college medicine (reported separately)", "split": "NR", "sampling": "full", "n_items": "NR", "text_mcq": true, "evidence": "STAR Methods 'Multiple-choice questions dataset'; Table 1 rows; composition in Table S1 (not available)"},
+    {"benchmark": "MedXpertQA", "variant": "Text subset: Reasoning 1,861 + Understanding 589", "split": "NR", "sampling": "full", "n_items": 2450, "text_mcq": true, "evidence": "STAR Methods (MedXpertQA paragraph); Table S4 referenced"},
+    {"benchmark": "MetaMedQA", "variant": "adversarial MCQ derived from MedQA-USMLE (fictional, malformed and modified items)", "split": "NR", "sampling": "full", "n_items": 1373, "text_mcq": true, "evidence": "STAR Methods (MetaMedQA paragraph); Table S5 referenced"},
+    {"benchmark": "RABBITS", "variant": "MedQA-derived subset, original vs brand/generic drug-name-substituted", "split": "NR", "sampling": "full", "n_items": 378, "text_mcq": true, "evidence": "STAR Methods (RABBITS paragraph); Table S6 referenced"},
+    {"benchmark": "RABBITS", "variant": "MedMCQA-derived subset, original vs brand/generic drug-name-substituted", "split": "NR", "sampling": "full", "n_items": 348, "text_mcq": true, "evidence": "STAR Methods (RABBITS paragraph); Table S6 referenced"},
+    {"benchmark": "PubMedQA", "variant": "yes/no/uncertain, reasoning-required setting (answer from abstract only); not exam-style", "split": "NR", "sampling": "full", "n_items": 500, "text_mcq": false, "evidence": "STAR Methods 'Multiple-choice questions dataset'"},
+    {"benchmark": "MultiMedQA 140", "variant": "long-form (100 HealthSearchQA + 20 LiveQA + 20 MedicationQA), human-rated; not MCQ", "split": "NR", "sampling": "full", "n_items": 140, "text_mcq": false, "evidence": "STAR Methods 'Long-form medical questions dataset'"},
+    {"benchmark": "HealthBench", "variant": "Consensus subset, rubric-graded dialogues; not MCQ", "split": "NR", "sampling": "full", "n_items": 3671, "text_mcq": false, "evidence": "STAR Methods 'Long-form medical questions dataset'"},
+    {"benchmark": "HealthBench", "variant": "Hard subset, rubric-graded dialogues; not MCQ", "split": "NR", "sampling": "full", "n_items": 1000, "text_mcq": false, "evidence": "STAR Methods 'Long-form medical questions dataset'"},
+    {"benchmark": "OSCE-style diagnostic dialogue (UK scenario packs)", "variant": "16 simulated cases, students as simulated patients; not MCQ", "split": "n/a", "sampling": "full", "n_items": 16, "text_mcq": false, "evidence": "STAR Methods 'OSCE study design'"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["n_agents (2 / 3 / 4 models; MedQA)", "mechanism:model_heterogeneity (three replicas of one model vs three different models; MedQA)", "other:model_composition (which pair; adding Qwen3-30B-A3B-Thinking-2507)"],
+    "ofat": "no"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": true},
+  "uncertainty": {"repeated_runs": 10, "sd_ci_or_test": true},
+  "g1": {
+    "P1": true,
+    "P2": false,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "evidence": {
+      "P1": "Each constituent model run alone by the authors on the same MedQA / PubMedQA / MMLU items over matched runs (Table 1 structure and footnote; 'Quantification and statistical analysis')",
+      "P2": "Calls per question not reported; per-round LLM call structure for MCQ debates (critique and revision as one or two calls per model) not specified (STAR Methods MCQ implementation), so no explicit formula; cost reported as tokens/runtime/USD per case (Table S2)",
+      "P3": "Agent number (2/3/4) and heterogeneity (replicas) varied (Results and STAR Methods 'Configuration experiments'; Table S3)",
+      "P4": "Per-item stance records (Data S1) and debate logs deposited on GitHub; code on Zenodo/GitHub (Data and code availability)",
+      "P5": "10 independent runs per classical benchmark; mean with 95% CI and paired t-tests (Table 1 footnote; 'Quantification and statistical analysis')"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "n_mas_arms", "RA": "9", "RB": "4", "final": "5", "basis": "neither", "evidence": "Rules §1 'same architecture with different backbones = one arm': the three pairs form one 2-model arm and the three replicas one homogeneous 3-model arm (as RB); the 4-model configuration and the main MCC are separate arms; MDTeamGPT is added as mas_comparator_cited (prior-work value in Table 1; Table 1 footnote) as RA did. MedAgents/MDAgents are only named in the Discussion with a pointer to Table S11 (unavailable) and are not coded"},
+    {"indicator": "prop_calls_derivable", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "Both coders described calls as only 'partly' derivable; RA's indicator value came from the digit in 'Table S2' inside its 'NR' text (parse artefact). The MCQ protocol does not state how many LLM calls each model makes per debate round (STAR Methods MCQ implementation)"},
+    {"indicator": "difficulty_stratified", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "MedQA items split by the three models' initial agreement (Fig 2A-B) is endogenous to the same run; MedXpertQA Reasoning/Understanding are skill subsets (Table S4); HealthBench Hard is non-MCQ - none is a difficulty stratification of MCQ results"},
+    {"indicator": "G1_P2_R_derivable", "RA": "true", "RB": "false", "final": "false", "basis": "RB", "evidence": "As prop_calls_derivable (parse artefact in RA; per-round call structure unspecified)"},
+    {"indicator": "any_self_refine", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "All run MCC arms: peer-driven revision coded under m_debate (both coders false); RA's 'unclear' came only from the cited MDTeamGPT arm, which is excluded from mechanism frequencies (rules §1)"},
+    {"indicator": "any_confidence_or_uncertainty_mechanism", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "No confidence use in the MCQ protocol (consensus by option match, fallback vote; STAR Methods); 'unclear' came only from the cited MDTeamGPT arm"},
+    {"indicator": "any_tools", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "'MCC operates without task-specific training, external knowledge injection, or tool invocation' (Discussion); 'unclear' came only from the cited MDTeamGPT arm"},
+    {"indicator": "any_memory", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "No cross-question memory described for MCC arms (STAR Methods); 'unclear' came only from the cited MDTeamGPT arm"},
+    {"indicator": "any_adaptive_routing_or_difficulty_based", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "Debate triggered by answer divergence = early stop (rules §2), not routing by difficulty/type; moderator triage exists only in the dialogue task; 'unclear' came only from MDTeamGPT"},
+    {"indicator": "any_fine_tuned_agents", "RA": "unclear", "RB": "false", "final": "false", "basis": "RB", "evidence": "No training by the authors ('without task-specific training', Discussion); 'unclear' came only from the cited MDTeamGPT arm"}
+  ],
+  "notes": "MCQ protocol only (arms and flags above); long-form and dialogue tasks use adapted rules (peer scoring on accuracy/completeness/safety with SD-based consensus score, o1-mini moderator consolidation, moderator triage in dialogue) that are outside the MCQ scope and are not coded as arms. Peer critique followed by each model revising its own answer is coded m_debate = true and m_verify = true (explicit critique step), m_selfrefine = false (coders' agreed convention: peer-driven revision is debate). No aggregator agent for MCQ (consensus by option match, non-LLM majority fallback), so m_hier = false. 'Role-agnostic' peers with full dialog context (Discussion). Configuration experiments (Table S3) were run on MedQA only; run count not stated; agent number co-varies with model identity in the 2- and 4-model settings (ofat = no); 2-model ties are scored with a 0.5 weight by the authors. Cost analysis: one sequential pass over MedQA logging runtime, tokens and USD per call/per case for MCC vs majority voting and single-LLM baselines (Table S2; API prices listed). Model versions 'selected based on availability'; no access dates; decoding settings NR; Qwen3-30B-A3B size from the model ID, DeepSeek-R1 active parameters from public facts (rules §3.3); o1-mini closed (NR/unclear). Supplementary tables and Data S1-S17 are not in the full text. P3 true under both the literal and a MAS-only reading."
+}

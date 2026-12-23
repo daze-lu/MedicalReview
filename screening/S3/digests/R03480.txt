@@ -1,0 +1,187 @@
+=== FIRST PAGES (title, authors, abstract) ===
+CAREAgent: Clinical Agent with Structured Reasoning and
+Tool-Integrated for Order Generation
+Ruihui Hou♢ , Ziyue Huai♢ , Chennuo Zhang♢ , Ziyan Liu♢ , Siran Zhao♢ ,
+Yao Yu♣ , Jie Zhai♢ * , Tong Ruan♢ *
+♢
+East China University of Science and Technology, Shanghai, China,
+♣
+Zhongshan Hospital, Fudan University, Shanghai, China.
+
+Abstract
+
+Input
+
+arXiv:2606.01094v1 [cs.AI] 31 May 2026
+
+Clinical order generation serves as a critical
+bridge between clinical decision-making and
+real-world practice, translating medical decisions into concrete and executable orders. Existing agents mainly focus on coarse-grained
+decisions and overlook the fine-grained, executable information required for clinical orders.
+To address this gap, we propose CAREAgent,
+an agent for clinical order generation. To support its training, we introduce a two-stage agentic reasoning data construction method. First,
+we design an agent framework that constructs
+verifiable reasoning trajectories aligned with realistic clinical tool usage. Second, we filter reasoning trajectories by format compliance, order
+validity, and clinical plausibility. Building on
+the constructed data, the model is first trained
+via supervised fine-tuning to acquire fundamental reasoning formats and medical knowledge, and is subsequently optimized through
+reinforcement learning with multi-dimensional
+reward functions to enhance complex clinical
+reasoning capabilities. Experiments on multiple benchmarks demonstrate the effectiveness
+of CAREAgent. On ClinicalBench (unseen
+during training), CAREAgent improves the F1
+score by 5.05%, 2.09%, and 0.86% over the
+single-agent, multi-agent, and agentic reasoning methods, respectively.
+
+1
+
+Output of Prior Task
+
+Electronic Medical Record
+
+Treatment Plan (only order name)
+
+Recent Clinical Presentations
+
+Surgical Procedures
+
+Laboratory Test Results
+
+Medications
+
+Historical Medical Information
+Prior Clinical Orders
+Execution Feedback
+
+Examinations
+It is coarse-grained
+clinical guidance.
+
+Output of Clinical Order Generation
+Medication Order
+
+Non-Medication Order
+
+Order Name
+
+Order Name
+
+e.g., Aspirin
+
+Duration Days
+
+e.g., Routine electrocardiogram
+e.g., 7.0
+
+Frequency
+e.g., Once daily
+
+Drug Dosage e.g., 1 tablet
+Route of Administration
+
+Order Type
+e.g., Diagnostic test
+
+Duration Type e.g., one-time
+Frequency
+e.g., Immediately (STAT)
+
+e.g., Oral
+
+Rationale
+
+Rationale
+
+e.g., .. chest tightness .. palpitations; an electrocardiogram ..
+Priority e.g., P2
+
+e.g., .. coronary artery stent
+implantation .. requires
+antiplatelet therapy ..
+
+Priority
+
+e.g., P2
+
+It is concrete and
+executable.
+
+Figure 1: Comparison between clinical order generation
+and prior treatment recommendation tasks.
+
+2024). Clinical order generation serves as a critical interface between clinical decision-making and
+real-world clinical execution, and its correctness
+directly impacts treatment outcomes (Qiu et al.,
+2025; Musen et al., 2021).
+The clinical order generation task aims to produce a set of concrete and executable clinical
+orders, along with appropriate priority rankings,
+based on patients’ current clinical information (e.g.,
+symptoms and laboratory test results) as well as
+prior examinations, historical orders, and their execution feedback (Schwarz et al., 2024). Each order can be categorized as either a medication or a
+non-medication order, both of which contain finegrained attributes such as the order name, rationale,
+and frequency. In addition, medication orders specify attributes including duratio
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | methods primarily rely on template-based synthetic | data, which lack realistic clinical tool invocation | Related Work | Methodology | Data Filtering and Classification | framework enhances the model’s understanding of | Experiment | evaluation prompt is provided in Appendix A.12. | dataset from the emergency department of a Grade | method described in Appendix A.1. We then split | Evaluation Setup | evaluation of model generalization. Specifically, | method improves the F 1 score by 1.84%, 1.45%, | Ablation Study | data construction method, we further design two | Conclusion | data for SFT and RL. During training, the model is | Limitations and Future Work | approach across model scales. | methods for optimal treatment selection in network | results are summarized in Table 6. As shown in the | Dataset | dataset. We partition samples into three groups | framework to maintain stable reasoning even under | datasets with different sample sizes and input
+
+=== ARCHITECTURE (first 12 of 25 sentences) ===
+- Abstract Input arXiv:2606.01094v1 [cs.AI] 31 May 2026 Clinical order generation serves as a critical bridge between clinical decision-making and real-world practice, translating medical decisions into concrete and executable orders.
+- On ClinicalBench (unseen during training), CAREAgent improves the F1 score by 5.05%, 2.09%, and 0.86% over the single-agent, multi-agent, and agentic reasoning methods, respectively.
+- Clinical order generation serves as a critical interface between clinical decision-making and real-world clinical execution, and its correctness directly impacts treatment outcomes (Qiu et al., 2025; Musen et al., 2021).
+- Existing research on medical decision-making can be broadly categorized into three paradigms: single-agent, multi-agent, and agentic reasoning methods (Wang et al., 2025).
+- Multi-agent methods achieve collaborative decision-making through role decomposition and interaction (Yan et al., 2024; Tang et al., 2024), which facilitates task decomposition but often depends on manually designed role assignments and coordination protocols, thereby limiting generalization.
+- On ClinicalBench, which is unseen during training, CAREAgent improves the F1 score by 5.05%, 2.09%, and 0.86% over the strongest Single-Agent, Multi-Agent, and Agentic Reasoning baselines, respectively.
+- Medical Agent Reasoning Existing medical agent reasoning can be categorized into three types: single-agent, multi-agent, and agentic reasoning methods (Wang et al., 2025).
+- Multi-agent methods address medical tasks by coordinating multiple agents with distinct roles (e.g., surgeons, internists), which interact and collaborate to produce a final decision (Kim et al., 2024; Tang et al., 2024; Schmidgall et al., 2024).
+- This design enables the model to acquire fundamental tool-usage skills during cold-start SFT and progressively extend to more complex scenarios (e.g., multi-tool collaboration) during RL, thereby facilitating gradual learning and capability enhancement.
+- The policy πθ is then optimized by maximizing the clipped GRPO objective: Two-stage Agentic Post-training In this section, we propose a two-stage collaboration training framework.
+- 4.1 Training Datasets lines include ReAct (Yao et al., 2023) and ReflecTool (Liao et al., 2025), while the multiagent baselines include MedAgents (Tang et al., 2024), MDAgents (Kim et al., 2024), and AgentClinic (Schmidgall et al., 2024).
+- For the singleagent and multi-agent methods, we adopt Qwen2.57B-Instruct (Yang et al., 2024) as the base model.
+
+=== BASELINE (first 12 of 17 sentences) ===
+- On ClinicalBench (unseen during training), CAREAgent improves the F1 score by 5.05%, 2.09%, and 0.86% over the single-agent, multi-agent, and agentic reasoning methods, respectively.
+- Existing research on medical decision-making can be broadly categorized into three paradigms: single-agent, multi-agent, and agentic reasoning methods (Wang et al., 2025).
+- Single-agent approaches primarily rely on the medical knowledge and reasoning capabilities of LLMs (Wu et al., 2024; Chen et al., 2025b).
+- On ClinicalBench, which is unseen during training, CAREAgent improves the F1 score by 5.05%, 2.09%, and 0.86% over the strongest Single-Agent, Multi-Agent, and Agentic Reasoning baselines, respectively.
+- Medical Agent Reasoning Existing medical agent reasoning can be categorized into three types: single-agent, multi-agent, and agentic reasoning methods (Wang et al., 2025).
+- Single-agent methods primarily rely on the inherent medical knowledge and reasoning capabilities of LLMs, using prompt engineering or limited tool invocation to generate clinical diagnosis (Wu et al., 2024; Zhao et al., 2025; Chen et al., 2025b), treatment recommendations (Hsu et al., 2025; Liu et al., 2025b), or risk prediction (Jin et al., 2025; Zhu et al., 2025).
+- 4.1 Training Datasets lines include ReAct (Yao et al., 2023) and ReflecTool (Liao et al., 2025), while the multiagent baselines include MedAgents (Tang et al., 2024), MDAgents (Kim et al., 2024), and AgentClinic (Schmidgall et al., 2024).
+- The agentic reasoning baselines include Tongyi DeepResearch (Team et al., 2025) and MedResearcher-R1 (Yu et al., 2025).
+- Our baselines fall into three categories: single-agent, multi-agent, and agentic reasoning methods.
+- 4.3 4.4 Main Results To evaluate the effectiveness of the proposed model, we conduct systematic comparisons with all baseline methods across three benchmarks.
+- Specifically, on MedChain, our method improves the F 1 score by 1.84%, 1.45%, and 1.44% compared with the strongest SingleAgent, Multi-Agent, and Agentic Reasoning baselines, respectively.
+- On MedChain, the recall score increases by 12.77%, 6.55%, and 11.64% compared with the strongest Single-Agent, Multi-Agent, and Agentic Reasoning baselines, respectively.
+
+=== ABLATION (12 sentences) ===
+- 4.5 Ablation Study trained on template-based and full data, respectively.
+- To validate the effectiveness of the proposed agent framework, data construction method, and posttraining strategy, we conduct a series of ablation studies.
+- For the agent framework, we conduct ablation studies by removing the tool-use module, the four-stage reasoning process, and both components simultaneously, to assess their contributions to overall performance.
+- For the agentic reasoning data construction method, we further design two variants: (1) template-based synthetic trajectories and (2) a hybrid approach that combines templatebased synthetic trajectories with agent-based synthesized trajectories (denoted as Full Data).
+- In addition, we separately ablate SFT and RL to assess the contribution of each post-training component.
+- On MedChain, F 1 drops from 31.75 to 24.72 without the tool and to 25.57 without the reasoning stages, further declining to 24.86 when both are removed.
+- ClinicalBench F1 P R F1 Variant 1 25.67 47.99 30.36 22.37 35.54 22.74 28.76 34.60 27.86 Variant 2 24.65 48.17 29.57 22.56 37.00 22.93 28.34 34.38 27.69 Ours 26.78 51.73 31.75 22.92 39.81 23.75 32.52 40.01 31.86 Table 10: Training Performance of Agentic RL under Different Reward Weights.
+- In addition to the original weights (1:3:6), we considered two alternatives: Variant 1 (1:1:1) and Variant 2 (1:6:3).
+- The results show that Ours consistently outperforms both variants across all three datasets.
+- On MedChain, Private, and ClinicalBench, the F1 scores of Ours are 31.75, 23.75, and 31.86, representing improvements of 1.39, 1.01, and 4.00 over Variant 1, and 2.18, 0.82, and 4.17 over Variant 2, respectively.
+- Variant 1 distributes reward weights uniformly during RL, yet its effect is limited.
+- Variant 2 assigns more weight to the reasoning component but achieves suboptimal performance, indicating that for tasks where answer accuracy is the final metric, overemphasis on reasoning rewards can generate superficially coherent reasoning chains that undermine actual answer quality.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- To comprehensively evaluate model performance, we use the test splits of MedChain and the private dataset, containing 1,050 and 1,098 samples, respectively.
+- We randomly selected 100 samples and asked a clinician to evaluate them based on a unified set of criteria.
+- We randomly sampled 100 cases and asked experienced clinicians to independently annotate the data.
+- As shown in the table, the framework processes the ClinicalBench and MedChain datasets in 37 and 26 minutes, respectively, covering 2550 samples in total.
+
+=== COST (first 12 of 13 sentences) ===
+- Finally, the overall reward Ri is computed as: Ri = λ1 riFormat + λ2 riReason + λ3 riAnswer , (2) where λ1 = 0.1, λ2 = 0.3, and λ3 = 0.6 denote the weighting coefficients for the format, reason chain, and the answer, respectively.
+- Ai represents the relative advantage of the i-th response, which is computed as follows: Agentic Reinforcement Learning After completing SFT, the model is able to generate clinical reasoning trajectories that include tool calls.
+- Specifically, for the i-th sample, the metric riFormat computes the reward for format correctness, assigning −1 to invalid formats and +1 to valid formats.
+- All other attributes are evaluated using strict matching to compute Accuracy.
+- The maximum response length is 8,192 tokens.
+- The maximum generation length is 8,192 tokens.
+- Finally, due to limited computational resources and the high cost of multi-tool reasoning, this work primarily focuses on 7B-parameter models.
+- The priority score takes into account factors such as urgency, impact, safety buffer, and execution cost, enabling a more nuanced adjustment of priorities.
+- • EffortFactor: Represents the cost or effort required to execute the order, with a score range of 0-1.
+- A.6 Inference Time (min) F1 1500 1050 2056.68 1647.70 37 26 31.86 31.75 dataset.
+- Tokens Table 9: Inference efficiency and performance across different datasets.
+- # Courses Total Samples A.7 Analysis of Efficiency To analyze the efficiency of our framework, we evaluate inference time and performance on two datasets with different sample sizes and input lengths.

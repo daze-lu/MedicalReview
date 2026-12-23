@@ -1,0 +1,114 @@
+{
+  "study_key": "2603.24481",
+  "title": "Multi-Agent Reasoning with Consistency Verification Improves Uncertainty Calibration in Medical MCQA",
+  "adjudicator": "ADJ-2",
+  "eligibility": {
+    "llm_mas": false,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Sec 3.1-3.4 and Fig. 1: four specialist-persona calls on one Qwen2.5-7B-Instruct answer independently, each is self-verified (Two-Phase Verification on its own reasoning), and the answer is chosen by a formula (S-score-weighted vote, Eq. 3-4). No agent sees another agent's output before the final answer. Sec 3.5 says Config 2 isolates verification 'without any multi-agent contribution' and Config 3 'functions as the majority-vote baseline'; Sec 5.5 calls it self-verification. Under rules section 1 (voting/weighted merge without information exchange, whatever the paper calls it) no configuration is a MAS arm. Text exam MCQ: MedQA-USMLE and MedMCQA subsets (Sec 3.5; App. A.1); all configurations run by the author (Table 1)"
+  },
+  "arms": [
+    {
+      "name": "C4 MARC full system (proposed): 4 specialist personas (respiratory, cardiology, neurology, gastroenterology) + per-specialist Two-Phase self-verification + S-score-weighted vote",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "4 (one per specialist persona)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "reported", "typical": 16, "min": null, "max": null, "formula": "4 specialists x (1 answer + 3 verification sub-calls: question formulation, independent answering, reference answering); fusion is a formula, not an LLM call", "evidence": "Sec 5.5 (Config 4 needs about 16x the LLM calls of Config 1, 4 calls per specialist); Sec 3.3; App. A.2 prompts"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": [
+        "specialist_persona_ensemble",
+        "two_phase_self_verification",
+        "s_score_confidence_weighted_vote"
+      ]
+    },
+    {
+      "name": "C3 Multi + S-Score (No 2P): 4 specialist personas fused by confidence-weighted vote with raw verbalised confidence (paper: 'functions as the majority-vote baseline')",
+      "arm_class": "control",
+      "control_type": "majority_vote_no_interaction",
+      "k_or_samples": "4 (one per specialist persona)",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 4, "min": null, "max": null, "formula": "4 specialist answer calls; fusion is a formula", "evidence": "Sec 3.5 Ablation configurations; Table 1 rows"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": [
+        "specialist_persona_ensemble",
+        "confidence_weighted_vote"
+      ]
+    },
+    {
+      "name": "C2 Single specialist (respiratory) + Two-Phase self-verification (confidence adjustment only; answer unchanged)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 4, "min": null, "max": null, "formula": "1 answer + 3 verification sub-calls", "evidence": "Sec 3.3; Sec 3.5; Sec 5.5"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": [
+        "two_phase_self_verification"
+      ]
+    },
+    {
+      "name": "C1 Single specialist agent, no verification, no fusion (respiratory = Config 1; Table 4 also runs cardiology, neurology, gastroenterology personas alone; 'Avg. 4 Specialists' row is a post-hoc mean, not a configuration)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "single-agent baseline counted as 1 call (rules section 4, P2)", "evidence": "Sec 3.5; Table 1; App. A.4 Table 4"},
+      "flags": {"m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a", "m_rag": "n/a", "m_rag_source": "n/a", "m_tool": "n/a", "m_memory": "n/a", "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a", "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a", "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"},
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Qwen2.5-7B-Instruct (FP16, local checkpoint)", "closed": false, "active_params_b": 7, "total_params_b": 7, "moe": false, "reasoning_model": false, "medical_ft": false, "param_source": "paper", "used_in": "baseline"}
+  ],
+  "benchmarks": [
+    {"benchmark": "MedQA", "variant": "MedQA-USMLE, 4-option, English; 'MedQA-250' (primary) high-disagreement subset selected with the study's own 4 specialist agents plus seeded random agreement items", "split": "NR (curation pass over the source dataset; split not named)", "sampling": "seeded subsample", "n_items": 250, "text_mcq": true, "evidence": "Sec 3.5 Datasets; App. A.1 (criterion-based selection; seed value not given)"},
+    {"benchmark": "MedQA", "variant": "MedQA-USMLE, 4-option, English; 'MedQA-100' built by the same pipeline (nesting within MedQA-250 not stated)", "split": "NR", "sampling": "seeded subsample", "n_items": 100, "text_mcq": true, "evidence": "Sec 3.5 Datasets; App. A.1"},
+    {"benchmark": "MedMCQA", "variant": "AIIMS PG / NEET-PG, 4-option, English; 'MedMCQA-250' high-disagreement subset built by the same pipeline", "split": "NR (curation pass over the source dataset; split not named)", "sampling": "seeded subsample", "n_items": 250, "text_mcq": true, "evidence": "Sec 3.5 Datasets; App. A.1"},
+    {"benchmark": "MedMCQA", "variant": "AIIMS PG / NEET-PG, 4-option, English; 'MedMCQA-100' built by the same pipeline (nesting not stated)", "split": "NR", "sampling": "seeded subsample", "n_items": 100, "text_mcq": true, "evidence": "Sec 3.5 Datasets; App. A.1"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": [
+      "n_agents",
+      "mechanism:two_phase_self_verification"
+    ],
+    "ofat": "yes"
+  },
+  "difficulty": {
+    "stratified": false,
+    "evidence_level": "n/a",
+    "per_item_available": "unclear"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test": true
+  },
+  "g1": {
+    "P1": false,
+    "P2": false,
+    "P3": false,
+    "P4": false,
+    "P5": true,
+    "evidence": {
+      "P1": "No MAS arm under rules section 1 (see eligibility), so no MAS-matched baseline exists. If ARB keeps MARC as a MAS, C1 (same Qwen2.5-7B-Instruct checkpoint, same four evaluation sets; Sec 3.5, Table 1) would satisfy P1",
+      "P2": "No MAS arm. If ARB keeps MARC as a MAS, Sec 5.5 gives its calls: 4 specialists x 4 calls",
+      "P3": "The 2x2 factorial (Sec 3.5; Table 2) varies ensemble size (1 vs 4 personas) and self-verification, but no configuration has inter-agent exchange, so it is not a MAS-internal ablation. It would count as true if ARB keeps MARC as a MAS",
+      "P4": "Evaluation is only on high-disagreement subsets with no stratified reporting (Sec 3.5; rules section 4 excludes hard-subset-only evaluation). 'Result files' on GitHub (Data and Code Availability), but per-item granularity not stated",
+      "P5": "App. A.3 Table 3: bootstrap 95% CIs (10,000 resamples) for all configurations; single greedy run"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "ctl_types", "RA": "majority_vote_no_interaction|other", "RB": "majority_vote_no_interaction|other|single_llm_role_play", "final": "majority_vote_no_interaction|other", "basis": "RA", "evidence": "C1 and the Table 4 per-specialist runs each use one persona in its own calls. Rules section 1 single_llm_role_play means one LLM playing several roles in one call or context without independent state, which does not apply, so they are 'other'. With the rules section 1 reclassification, C4 joins C3 as majority_vote_no_interaction and C2 is 'other' (Sec 3.5; App. A.4)"}
+  ],
+  "notes": "Correction to both coders (rules section 1 overrides the coding convention): both coded MARC as a MAS arm while noting that agents never exchange messages. Under rules section 1 and plan section 3.1, MARC is an ensemble of four independent persona calls with a formula-based weighted vote. The Two-Phase Verification sub-calls read only the same specialist's own reasoning, and the paper treats them as single-agent self-verification (Sec 3.5 Config 2; Sec 5.5 contrasts it with a future dedicated verifier), so they are not inter-agent critique. Consequently llm_mas = false, all four configurations are control arms, and G1 P1-P3 are false for lack of a MAS arm. If ARB instead treats the verification calls as a separate reviewing agent and keeps MARC as a MAS, the structure supports P1 = P2 = P3 = true (see g1 evidence). For ARB, MARC would then carry m_verify, m_confidence and medical specialist roles, with m_agg = vote, answer-only fusion and no inter-agent rounds. Evaluation sets are selected by disagreement among the evaluated specialists themselves (App. A.1), which is system-dependent item selection (plan section 3.5 forbids defining difficulty from the evaluated system). Inconsistencies: Sec 3.5 says every item is high-disagreement, while App. A.1 mixes top-ranked high-disagreement items with seeded random agreement items, and the curation pass stops at 220 high-disagreement candidates; Sec 5.5 says both datasets were pre-filtered to four specialties, but App. A.1 has no specialty filter and MedMCQA items from uncovered specialties were evaluated. Whether the 100-item sets are nested in the 250-item sets is not stated. The specialist system prompt has an unexplained {knowledge_context} slot, and no retrieval is described (retrieval is future work, Sec 6). Decoding: greedy (T = 0) for specialist calls; verification sub-calls are sampled at fixed temperatures with deterministic seeds. A compute-matched self-consistency comparison was not run (Sec 6). Metrics include calibration (ECE, AUROC) besides accuracy, and wall-clock time per configuration is reported (no tokens/USD). Single RTX 5090 Laptop GPU, FP16. The curation pass also used letter-only calls of the same four agents. Code and 'result files' on GitHub."
+}

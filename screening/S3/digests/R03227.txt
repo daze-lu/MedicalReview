@@ -1,0 +1,108 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedEvoEval: Evaluating Continual Evolution of Doctor Agents
+through Simulated Clinical Episodes
+
+arXiv:2606.28900v1 [cs.AI] 27 Jun 2026
+
+Hui Zhang
+Beijing Institute of Technology (BIT), China
+Abstract
+Doctor agents are moving beyond single-turn answer generation toward evolving clinical
+decision systems. Within an outpatient episode, they acquire evidence, use examination and
+consultation resources, and decide when to finalize a diagnosis and management plan. Across
+episodes, their behavior may change through memory, retrieval, reflection, or other update
+mechanisms. Current evaluations only partially cover this setting. Fixed-input medical QA
+benchmarks score final answers from complete inputs, whereas many interactive benchmarks
+still focus on individual encounters or fixed runs, providing limited support for evaluating how
+episode-level decisions interact with cross-episode experience. We introduce MedEvoEval,
+an executable longitudinal evaluation framework based on action-gated simulated outpatient
+episodes. Each source case is converted into role-specific patient, examination, and manager
+views; evidence is revealed only through valid actions; and each episode records a structured
+trace that links observations, actions, final outputs, manager scores, and optional experience
+write-back. We release a runnable E&D artifact with 700 processed episodes, provenance notes,
+schemas, an episode runner, scoring scripts, configurations, example logs, analysis code, and
+trajectory- and step-level derivatives. Experiments show that episode traces expose process costs
+hidden by final-answer scoring, show how MDT-style consultation reallocates resources, and
+support longitudinal analyses of memory maturation, held-out transfer, update-stage response,
+and backward retention. Together, these results show that MedEvoEval provides a concrete
+basis for evaluating whether doctor agents improve through experience, transfer useful behavior,
+and retain earlier capabilities over time.
+
+1
+
+Introduction
+
+Doctor agents are increasingly evaluated as clinical decision systems rather than single-turn answer
+generators. In an outpatient episode, an agent must decide what to ask, which examinations to
+request, when to seek consultation, and when the available evidence is sufficient to support a
+diagnosis and management plan. When memory, retrieval, reflection, or other update mechanisms
+are enabled, later decisions may also depend on prior episodes. The evaluation target therefore
+shifts from a single medical answer to an evolving clinical decision process.
+Current evaluation practice only partially covers this target. Fixed-input medical QA benchmarks
+provide the complete clinical vignette upfront and score the final response against a reference
+answer [6, 17, 25]. This format remains useful for measuring medical knowledge, but it leaves
+evidence acquisition, action validity, and resource use outside the evaluation. Recent benchmarks
+have moved closer to clinical workflows by evaluating interactive reasoning, simulated consultations,
+tool use, and medical-agent environments [1, 5, 13, 16, 26]. Many of these settings, however, still
+evaluate individual encounters or fixed benchmark runs. Once prior episodes can affect later decisions
+through memory or other updates, evaluation must also measure experience-driven behavioral change
+across episodes.
+1
+
+This evaluation problem has two coupled layers. Within an episode, the evaluator must observe
+how the agent acquire
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Evaluation Protocol | Experiments | Discussion, Limitations, and Ethics | Conclusion | Methods in Natural Language Processing, pages 1751–1777, 2023. | Experiment configurations | data, check splits, validate the package, and inspect audit notes. | result.
+
+=== BENCHMARK (5 sentences) ===
+- Medical QA benchmarks such as MedQA and MedMCQA evaluate exam-style medical knowledge [6, 17], while medical LLM studies such as generalist foundation-model evaluations and Med-PaLM show progress toward expert-level medical question answering [15, 25].
+- 3.5 Released Artifact For the experiments, we use a 700-case processed episode corpus released in the accompanying artifact as Chinese MedEvoEval-MedQA-700.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- The artifact contains the src/medevoeval Python package, experiment configurations, six JSON schemas, the Chinese MedEvoEval-MedQA-700 dataset release, sanitized process trajectories and steplevel records, manifests, Croissant metadata, cached aggregate results, reproduction scripts, audit documentation, and example outputs.
+- Released component Purpose Chinese MedEvoEval- 700 release-safe Chinese MedQA-derived simulated clinical cases MedQA-700 with stable release IDs.
+
+=== ARCHITECTURE (first 12 of 15 sentences) ===
+- These components support inspection from processed episode fields to event traces and aggregate metrics.
+- General LLM-agent research has explored reasoning-action loops, tool use, modular tool routing, multi-agent communication, and simulated social behavior [8, 12, 19–21, 27, 31, 34].
+- MedAgents, MDAgents, MMedAgent, MedAide, AI Hospital, Agent Hospital, MedAgentBench, and MedAgentSim model collaboration, tool use, patients, examinations, EHR environments, or hospital-like interactions [1, 3, 5, 9, 11, 13, 26, 29].
+- MedAgentSim further studies self-evolving multi-agent clinical simulation with doctor, patient, and measurement agents plus experience buffers [1].
+- Biomedical model development also includes domain-specific architectures such as hierarchical multi-scale MRI feature fusion for multi-center major depressive disorder classification [2].
+- 6 Discussion, Limitations, and Ethics The experiments support evaluating doctor agents at both levels.
+- Medagentsim: Self-evolving multi-agent simulations for realistic clinical interactions.
+- Hierarchical multi-scale feature fusion network for multicenter major depressive disorder classification with T1-weighted MRI.
+- Ai hospital: Benchmarking large language models in a multi-agent medical interaction simulator.
+- Mdagents: An adaptive collaboration of llms for medical decision-making.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- MedAide: Towards an omni medical aide via specialized LLM-based multi-agent collaboration.
+
+=== BASELINE (2 sentences) ===
+- The controlled update event is a retention probe rather than a full robustness benchmark, and the baselines cover four API-accessible models rather than open-source families or broad scale sweeps.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ABLATION (8 sentences) ===
+- Recent LoRA variants study low-load sensitivity-based fine-tuning and faster rank allocation through hypernetworks [36, 37]; visual-token pruning methods reduce multimodal context cost in large vision-language models [39, 40]; and targeted prefill-decode pruning addresses serving efficiency during inference [38].
+- The results are organized by their role in the paper: model-comparison supplements, MDT consultation supplements, longitudinal memory and held-out transfer, update and retention diagnostics, and memory ablations.
+- D.6 Memory-Content and Retrieval-Scale Ablations This subsection reports mechanism-oriented ablations on a 100-case subset.
+- The memory-content ablation compares success-plus-failure memory with failure-only memory, and the retrieval-scale ablation varies Kret under the same success-and-failure memory setting.
+- Table 17: Memory-content ablation on the 100-case mechanism subset with Kret = 3.
+- Memory setting S U Pass Turns Tests Strict Success + failure Failure only 0.2627 0.2668 -0.0355 -0.0312 0.09 0.09 6.21 5.99 1.22 1.32 0.13 0.09 These ablations do not identify one setting that dominates every metric.
+- Figure 9: Memory ablations on the 100-case mechanism subset.
+- 30 Table 18: Retrieval-scale ablation on the 100-case mechanism subset with success and failure memories enabled.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- The paired deltas test whether differences relative to Qwen-Turbo remain visible on the same 80 cases; the confidenceinterval table adds uncertainty estimates; the full-vignette comparison provides a static completeinput supplement; and the full summary plus figure decompose outcome and process behavior.
+
+=== COST (first 12 of 33 sentences) ===
+- Experiments show that episode traces expose process costs hidden by final-answer scoring, show how MDT-style consultation reallocates resources, and support longitudinal analyses of memory maturation, held-out transfer, update-stage response, and backward retention.
+- The experiments show that traces expose hidden process costs, MDT-style consultation mainly shifts resource allocation, and the longitudinal setup supports analysis of memory maturation, held-out transfer, and backward retention under fixed execution rules.
+- Across studies of model comparison, MDT-style consultation, memory maturation, held-out transfer, and update stability, the protocol separates clinical output quality from process cost, resource use, memory maturity, external transfer, and backward-retention risk.
+- Recent LoRA variants study low-load sensitivity-based fine-tuning and faster rank allocation through hypernetworks [36, 37]; visual-token pruning methods reduce multimodal context cost in large vision-language models [39, 40]; and targeted prefill-decode pruning addresses serving efficiency during inference [38].
+- A useful protocol should also test whether experience reduces process cost, transfers to unseen cases, remains stable after updates, and avoids backward degradation.
+- These constraints allow different agents and conditions to be compared under the same visible state, action space, evidence-release rules, and resource budget.
+- Episode-level metrics evaluate clinical output quality and process cost within a single encounter.
+- The final output is used to score diagnosis, evidence, and management, while the event log is used to compute interaction turns, examination use, invalid actions, and memory exposure.
+- Process metrics are computed from event logs.
+- We summarize the outcome-cost trade-off with a fixed utility score: Ui = 0.6Si − 0.2(Ti /Tmax ) − 0.1(Ei /Emax ) − 0.1Ri .
+- Utility represents benchmark performance under a fixed outcome-cost weighting.
+- Positive transfer in outcome or utility indicates better held-out performance, while negative transfer in turns or examinations indicates lower process cost.

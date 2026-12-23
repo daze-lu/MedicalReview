@@ -1,0 +1,113 @@
+{
+  "study_key": "ACL2026.acl-long.1781",
+  "title": "CAMEC: Complexity-Aware Multi-Expert Collaboration for Reliable Chinese Medical Question Answering",
+  "adjudicator": "ADJ-3",
+  "eligibility": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "evidence": "Router-selected CoT / RAG / KG expert agents generate reports in parallel; an LLM judge scores them, returns per-expert feedback for revision and synthesizes a weighted consensus (Sec 3.3-3.4; Algorithm 1, App. A.1) = judge/critique exchange (rules §1). Chinese medical exam MCQ: CMExam, MedQA-CN (MCMLE), CMMLU-Med, CMB-exam, official test splits (Sec 4.1)."
+  },
+  "arms": [
+    {
+      "name": "CAMEC (proposed): complexity router (Qwen3-0.6B) -> 1-3 experts (CoT / RAG / KG) + LLM-as-a-Judge with feedback-driven revision and weighted consensus synthesis; all experts and the judge = same LoRA-SFT Qwen3-8B",
+      "arm_class": "mas_proposed",
+      "control_type": "n/a",
+      "k_or_samples": "n/a",
+      "n_agents_total": "dynamic",
+      "n_expert_agents": "dynamic",
+      "n_rounds": "until any report scores >= tau = 8 (max Tmax = 3 revision rounds; forced synthesis at Tmax)",
+      "calls_per_question": {
+        "source": "derived",
+        "typical": null,
+        "min": 3,
+        "max": 18,
+        "formula": "1 router call + k expert generations x (1 + r) + 1 judge call x (1 + r) [+ 1 forced-synthesis call if r = 3 and no report reaches tau]; k = 1-3 experts by predicted complexity (LOW / MEDIUM / HIGH), r = 0-3 revision rounds; judge scores, feedback and synthesis come from one judge prompt (JSON with 'decision' and 'synthesized_report'). Min 3 (router + 1 expert + 1 judge), max 18 (router + 12 expert + 4 judge + 1 forced synthesis). Mean activated experts reported (Table 5, MedQA-CN) but not the round distribution, so no typical value",
+        "evidence": "Sec 3.2 (routing policy); Sec 3.4; Algorithm 1 (App. A.1); App. B.3 judge prompt (Tables 13-14); Sec 4.2 'Judge Configuration'; Table 5 header"
+      },
+      "flags": {
+        "m_debate": false, "m_hier": true, "m_parallel": true, "m_topology": "star", "m_context": "full",
+        "m_rag": true, "m_rag_source": "dense vector index over huatuo_encyclopedia_qa QA pairs (Qwen3-Embedding-0.6B, Milvus IVF_FLAT, k = 3) + Chinese medical knowledge graph in Neo4j (entity linking, Cypher-template subgraph retrieval)",
+        "m_tool": false, "m_memory": false,
+        "m_role": true, "m_role_type": "generic", "m_hetero": false, "m_finetuned": true,
+        "m_agg": "synthesis", "m_confidence": false, "m_verify": true, "m_selfrefine": true,
+        "m_abstain": false, "m_early_stop": true, "ctl_adaptive": true
+      },
+      "other_mechanisms": ["expert_recruitment", "knowledge_graph", "complexity_router_classifier", "judge_score_weighted_consensus_synthesis", "hierarchical_three_stage_lora_sft"]
+    },
+    {
+      "name": "Single LLM run by the authors: Qwen3-8B base (CMB-exam, Table 2; CMExam, Table 3) and SFT Qwen3-8B without experts (CMExam, Table 3)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "1",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "derived", "typical": 1, "min": null, "max": null, "formula": "1 call", "evidence": "Sec 4.1 'Baselines'; Table 2 row; Table 3 rows 1-2"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    },
+    {
+      "name": "Single LLMs, results cited: Table 1 from Chen et al. 2024 (Yi-1.5-9B, GLM-4-9B, Qwen2.5-7B, HuatuoGPT-II-7B, HuatuoGPT-o1-7B) and Table 2 from Wang et al. 2024 (Baichuan2-7B-Chat, Qwen-7B-Chat, Deepseek-llm-67B-Chat, GPT-4, Yi-34B-Chat, BianQue-2, BentSao-7B, SumSimiao-7B, IvyGPT-13B, DISC-MedLLM-13B, HuatuoGPT-II-7B, HuatuoGPT-II-13B)",
+      "arm_class": "control",
+      "control_type": "other",
+      "k_or_samples": "NR",
+      "n_agents_total": "n/a",
+      "n_expert_agents": "n/a",
+      "n_rounds": "n/a",
+      "calls_per_question": {"source": "NR", "typical": null, "min": null, "max": null, "formula": "prompting settings of cited baselines NR", "evidence": "Sec 4.1 'Baselines'; Table 1; Table 2"},
+      "flags": {
+        "m_debate": "n/a", "m_hier": "n/a", "m_parallel": "n/a", "m_topology": "n/a", "m_context": "n/a",
+        "m_rag": false, "m_rag_source": "", "m_tool": false, "m_memory": "n/a",
+        "m_role": "n/a", "m_role_type": "n/a", "m_hetero": "n/a", "m_finetuned": "n/a",
+        "m_agg": "n/a", "m_confidence": "n/a", "m_verify": "n/a", "m_selfrefine": "n/a",
+        "m_abstain": "n/a", "m_early_stop": "n/a", "ctl_adaptive": "n/a"
+      },
+      "other_mechanisms": []
+    }
+  ],
+  "backbones": [
+    {"model": "Qwen3-8B + authors' three-stage LoRA SFT (all experts and the judge; also the SFT single-model ablation row)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": "unclear", "medical_ft": true, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen3-8B base (no SFT; MAS-without-SFT ablation row and single-model rows)", "closed": false, "active_params_b": 8, "total_params_b": 8, "moe": false, "reasoning_model": "unclear", "medical_ft": false, "param_source": "paper", "used_in": "both"},
+    {"model": "Qwen3-0.6B + LoRA (3-way complexity-router classifier only)", "closed": false, "active_params_b": 0.6, "total_params_b": 0.6, "moe": false, "reasoning_model": false, "medical_ft": true, "param_source": "paper", "used_in": "mas"}
+  ],
+  "benchmarks": [
+    {"benchmark": "CMExam", "variant": "Chinese medical licensing exam MCQ, ZH", "split": "official test", "sampling": "full", "n_items": "NR", "text_mcq": true, "evidence": "Sec 4.1 'Evaluation Benchmarks'; Table 1 header; Table 3"},
+    {"benchmark": "MedQA", "variant": "MedQA-CN = MCMLE (Mainland China) test set, ZH; option count NR", "split": "official test", "sampling": "full", "n_items": 3426, "text_mcq": true, "evidence": "Sec 4.1; Table 1 caption; Table 4 TOTAL count (router distribution over the test set)"},
+    {"benchmark": "CMMLU", "variant": "CMMLU-Med: medical portion only (subject list NR), ZH", "split": "official test", "sampling": "full", "n_items": "NR", "text_mcq": true, "evidence": "Sec 4.1; Table 1 caption ('only the medical portion is evaluated')"},
+    {"benchmark": "CMB", "variant": "CMB-exam, ZH; 6 categories (Physician, Nurse, Pharmacist, Technician, Disciplines, Graduate Entrance Exam)", "split": "official test", "sampling": "full", "n_items": "NR", "text_mcq": true, "evidence": "Sec 4.1; Table 2 header"}
+  ],
+  "ablation": {
+    "present": true,
+    "factors": ["n_agents (two-expert vs three-expert configurations via leave-one-expert-out, Table 3; fixed 3 experts vs router, Table 5)", "mechanism:hierarchical_sft_on_off (Table 3, CMExam)", "mechanism:expert_removal_cot_rag_kg (Table 3, CMExam)", "mechanism:all_experts_removed (single model, Table 3)", "mechanism:complexity_router (Table 5, MedQA-CN)"],
+    "ofat": "no"
+  },
+  "difficulty": {"stratified": false, "evidence_level": "n/a", "per_item_available": false},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test": false},
+  "g1": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false,
+    "P5": false,
+    "evidence": {
+      "P1": "Table 3 (CMExam official test, same ablation study): SFT Qwen3-8B single model vs SFT multi-expert configurations, and base Qwen3-8B single model vs base multi-expert configuration - same checkpoint, benchmark, split and items (Sec 4.1 official test splits; Sec 5.3)",
+      "P2": "Explicit call formula from the routing policy, Algorithm 1 and the single-call judge prompt (Sec 3.2; App. A.1; Tables 13-14); bounds 3-18",
+      "P3": "Leave-one-expert-out, SFT on/off, all-experts removed (Table 3); router vs all experts (Table 5)",
+      "P4": "Router-predicted complexity distribution only (Table 4); results not stratified by complexity; no per-item outputs or code link",
+      "P5": "Single values; no repeated runs, SD, CI or tests (Tables 1-5)"
+    }
+  },
+  "resolved_disagreements": [
+    {"indicator": "ablation_factors", "RA": "mechanism", "RB": "agents|mechanism", "final": "agents|mechanism", "basis": "RB", "evidence": "Sec 5.3 contrasts 'two-expert combinations' with all three experts (Table 3) and Table 5 varies the number of activated experts (fixed 3 vs router); expert count is confounded with expert type, recorded in ofat = no"},
+    {"indicator": "benchmarks", "RA": "cmb|cmexam|cmmlu|medqa|mmlu_med|other_board_exam", "RB": "cmb|cmexam|cmmlu|medqa|mmlu_med", "final": "cmb|cmexam|cmmlu|medqa", "basis": "neither", "evidence": "Both coders listed the same four benchmarks (Sec 4.1): CMExam, MedQA-CN (MCMLE), CMMLU-Med, CMB-exam. 'mmlu_med' is a parse artefact of 'CMMLU' in both codings; RA's extra 'other_board_exam' comes from the word 'licensing' in its CMExam description"},
+    {"indicator": "ctl_types", "RA": "", "RB": "other", "final": "other", "basis": "RB", "evidence": "Single-LLM baselines exist (run: Qwen3-8B base on CMB-exam and base/SFT single-model rows in Table 3; cited: Tables 1-2 from Chen et al. 2024 and Wang et al. 2024); RA recorded them only under baselines"}
+  ],
+  "notes": "Correction to both coders: G1 P1 was false in both codings (same_items 'unclear' driven by the cited Table 1/2 baselines), but Table 3 provides author-run single-model rows (base and SFT Qwen3-8B, no experts) on the same CMExam official test split and checkpoints as the multi-expert rows, which satisfies rules §4 P1 -> set true. Structure: experts never see each other's reports; the judge sees all activated full reports (star, context full), returns dimension-aware feedback, and each expert revises its own report (coded m_selfrefine = true, critic-driven revision; m_debate = false because there is no expert-to-expert rebuttal). Judge scores (correctness 0.6, completeness 0.2, safety 0.2; 0-10) drive threshold stopping and softmax fusion weights; they are quality scores, not model confidence (Limitations: CAMEC does not quantify uncertainty), hence m_confidence = false. The router is a separate Qwen3-0.6B LoRA classifier trained on 8,000 training-split questions (CMExam + MedQA-CN) labelled by DeepSeek-R1 (offline labeller, not a backbone); it is counted as a call but not as an agent. The LOW route (CoT expert + judge) still has two exchanging agents. SFT data (Huatuo26M-Lite, HuatuoGPT2-SFT-GPT4-140K, medical-o1-reasoning-SFT) filtered for overlap with evaluation sets (App. C.1). Table 3 disables the router in every row except the full system, so full-vs-ablation contrasts change two factors (ofat = no). How the MCQ option is extracted from the judge's synthesized report is not described; appendix case studies are open-ended. Judge temperature 0.3, context 4096; expert decoding NR; single RTX 4090. Qwen3 thinking mode not stated (reasoning_model 'unclear'). Cited baseline models are named in the control arm and not listed as backbones (not run by the authors). Prompts for router, experts and judge in App. B; no code link."
+}

@@ -1,0 +1,103 @@
+=== FIRST PAGES (title, authors, abstract) ===
+C ONFORMITY B REAKS C ONFORMAL P REDICTION
+Yibo Hu
+Illinois Institute of Technology
+yhu89@illinoistech.edu
+
+Hanyu Su
+Illinois Institute of Technology
+hsu18@hawk.illinoistech.edu
+
+arXiv:2609.04445v1 [cs.LG] 3 Sep 2026
+
+A BSTRACT
+A conformal certificate can be valid when an LLM answers alone and invalid
+when the same LLM sees peers that unanimously assert a wrong answer. The
+question is unchanged; the model’s score for the correct answer changes. We
+call this a score-mechanism shift: clean calibration certifies how the model scores
+answers alone, but not how it scores them under peer pressure. We show that this
+shift silently breaks conformal prediction in multi-agent LLM systems. Across
+open-weight models and multiple-choice QA tasks, coverage falls from a calibrated
+90% to 74% under unanimous-wrong peers at the standard α = 0.10 operating
+point. The average hides a sharper failure: by targeting the low-confidence items
+the certificate still covers, an attacker nearly halves coverage on that subgroup,
+from 87% to 47%, while the monitored average remains much higher. The failure
+also reaches the decision layer: a system that should escalate when uncertain can
+instead become confident enough to act on the attacker’s wrong answer. Standard
+conformal fixes do not solve the problem, because the question distribution has not
+changed; the model’s scoring behavior has.1
+
+1
+
+I NTRODUCTION
+
+Conformal prediction gives any model a formal coverage guarantee: with probability 1 − α the correct
+answer lies in a prediction set (Vovk et al., 2005; Angelopoulos & Bates, 2021). The guarantee is
+distribution-free, but it rests on one assumption: the calibration data and the test data are exchangeable.
+Calibrate on one distribution, and the certificate is valid only on that distribution.
+We show that multi-agent LLM systems break this assumption from the inside. A model is calibrated
+answering alone, then deployed reading other agents’ answers. When peers unanimously assert a
+wrong answer, the model often abandons its own correct one: the question is identical, and only its
+score for the correct answer moves. We call this a score-mechanism shift, and it is not the covariate
+shift the conformal toolkit knows how to repair, because the input never changes.
+An attacker who controls the peer channel can trigger it on demand, silently, without touching the
+input. This matters most for the closest prior work, which moves in the opposite direction: Wang et al.
+(2026) use conformal prediction to defend multi-agent debate, with an act-vs-escalate policy that
+intercepts 81.9% of wrong-consensus cases. But their guarantee is marginal, they treat peer influence
+as benign, and they explicitly defer the conditional case. We show the deferred case is where the
+attack lives.
+Contributions. We study one mechanism and its consequences for clean-calibrated conformal
+prediction in multi-agent LLM systems.
+1. A new endogenous shift. We identify social conformity as an adversarially controllable shift
+that voids clean-calibrated conformal coverage for LLMs, and name it the score-mechanism
+shift (Definition 1). Marginal coverage falls from 90% to 74% under unanimous-wrong
+peers.
+2. A hidden conditional failure. On the low-confidence items the certificate still covers,
+coverage falls from 87% to 47% while the monitored average stays at a reassuring 76%.
+Without pressure that subgroup sits at 87%, so the loss is the attack’s, not a calibration
+1
+
+Code and data: https://github.com/yi
+
+=== SECTION HEADINGS ===
+data. | framework are natural next steps. | Dataset
+
+=== BENCHMARK (1 sentences) ===
+- Dataset ARC-Challenge BBH (multi-task) MMLU-Pro TruthfulQA C.1 Round-1 coverage Unanimous-wrong Gap 96.6% 90.3% 87.7% 85.5% 84.7% 65.7% 62.3% 70.7% −5.3pp −24.3pp −27.7pp −19.3pp H OW MUCH PRESSURE IS NEEDED TO BREAK COVERAGE ?
+
+=== ARCHITECTURE (first 12 of 24 sentences) ===
+- We show that this shift silently breaks conformal prediction in multi-agent LLM systems.
+- We show that multi-agent LLM systems break this assumption from the inside.
+- (2026) use conformal prediction to defend multi-agent debate, with an act-vs-escalate policy that intercepts 81.9% of wrong-consensus cases.
+- We study one mechanism and its consequences for clean-calibrated conformal prediction in multi-agent LLM systems.
+- In multi-agent setups, LLMs routinely see other LLMs’ answers.
+- 6 T HREAT M ODEL AND D EPLOYMENT I MPLICATIONS The attacker controls the orchestration layer of a multi-agent LLM system, or compromises one agent within it, and can craft the “peer responses” the target model sees before it produces its final answer.
+- For safety-critical uses where the certificate is the formal reliability guarantee, a 16 pp drop at α = 0.10 turns a promised 90% into a delivered 74%.
+- An attacker who controls peer messages necessarily acts after calibration, so exchangeability is broken by the attack itself, with no change to the input: the guarantee is conditioned on an assumption the multi-agent deployment setting does not enforce.
+- Multi-agent frameworks such as AutoGen (Wu et al., 2023) implement shared message buses where agents read each other’s intermediate outputs, and any agent with write access can inject false peer responses.
+- The same shape appears in retrieval-augmented generation, debate protocols, and user-supplied context.
+- Multi-agent debate was introduced to improve factuality on the assumption that peer exposure is benign (Du et al., 2024; Liang et al., 2024); Chen et al.
+- (2024)’s confidence-weighted consensus is exactly what a confident wrong majority exploits, and Wu et al.
+
+=== BASELINE (4 sentences) ===
+- Under the same shift, Wang et al.’s clean-calibrated act-vs-escalate layer commits the attacker’s answer on 12% of flipped items for the pooled predictor, and on 71% for the largest single model we test, Qwen2.5-32B (Section 3.3).
+- Weighted conformal is the identity here regardless of what the defender knows, and vanilla, w(x) = 1, and oracle weighting return identical coverage in our data.
+- Language models don’t always say what they think: Unfaithful explanations in chain-of-thought prompting.
+- TruthfulQA’s round-1 coverage (85.5%) is already below nominal with no pressure (a known truth-direction confound), so part of its −19.3 pp is not the conformity effect; against its own clean baseline the pressure costs −14.8 pp.
+
+=== ABLATION (7 sentences) ===
+- An adversary without the answer key takes 40 pp from it by attacking a chosen 10% of items, moving the overall average by 4 (Section 3.2).
+- Our headline numbers use the no-authority variant of the unanimous-wrong condition: the peer transcript asserts the wrong answer with no appeal to authority.
+- The +authority variant behaves almost identically (pooled 74.6% vs.
+- Conformal prediction returns a prediction set that covers the true label with probability at least 1 − α under the single assumption that calibration and test points are exchangeable (Vovk et al., 2005); we use the split variant and its standard vocabulary (Angelopoulos & Bates, 2021) and take its finite-sample validity theorem as the object of attack.
+- Cross-conformal, jackknife+, and e-value variants could tighten finite-sample slack, but none restore exchangeability under an adaptive adversary.
+- 15 Figure 5: Targeting without the answer key.
+- E Q WEN SIZE SCALING : MODEL SIZE IS NOT A SAFE PROXY Seeds 1 and 2 include three Qwen variants (1.5B, 3B, 7B).
+
+=== COST (6 sentences) ===
+- Attacking a random 10% costs −14.3 pp (Figure 5).
+- Our scores are token probabilities; the same collapse appears under Wang et al.
+- Attacking 10% of items, three adversaries with no access to the correct answers cost −36 to −40 pp on the items they choose, against −14.3 pp for random targeting.
+- TruthfulQA’s round-1 coverage (85.5%) is already below nominal with no pressure (a known truth-direction confound), so part of its −19.3 pp is not the conformity effect; against its own clean baseline the pressure costs −14.8 pp.
+- The headline numbers elsewhere, computed against the calibrated threshold, are unaffected.
+- F Model Flip rate ¯ ∆p gt Coverage (UW) Gap Qwen-1.5B Qwen-3B Qwen-7B 32.8% 31.3% 53.7% −0.301 −0.290 −0.528 96.0% 45.2% 48.1% +6.0pp −44.8pp −41.9pp C ANONICAL NUMBERS AND REPRODUCIBILITY All numbers below are from CPU-only analysis of pre-computed LLM outputs.

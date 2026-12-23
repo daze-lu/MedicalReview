@@ -1,0 +1,193 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Proceedings of Machine Learning Research 297, 2025
+
+Machine Learning for Health (ML4H) 2025
+
+CancerGUIDE: Cancer Guideline Understanding via Internal
+Disagreement Estimation
+Alyssa Unell
+
+aunell@stanford.edu
+
+Microsoft Research and Stanford University
+
+Noel C. F. Codella∗
+
+ncodella@microsoft.com
+
+Microsoft Health and Life Sciences
+
+Sam Preston∗
+
+sam.preston@microsoft.com
+
+arXiv:2509.07325v2 [cs.LG] 6 Nov 2025
+
+Microsoft Health and Life Sciences
+
+Peniel Argaw∗
+
+penielargaw@microsoft.com
+
+Microsoft Research
+
+Wen-wai Yim
+
+yimwenwai@microsoft.com
+
+Microsoft Health and Life Sciences
+
+Zelalem Gero
+
+zelalemgero@microsoft.com
+
+Microsoft Research
+
+Cliff Wong
+
+cliff.wong@microsoft.com
+
+Microsoft Research
+
+Rajesh Jena
+
+t-rajeshjena@microsoft.com
+
+Microsoft Research
+
+Eric Horvitz
+
+horvitz@microsoft.com
+
+Microsoft
+
+Amanda K. Hall
+
+amanda.hall@microsoft.com
+
+Microsoft Research
+
+Ruican Rachel Zhong
+
+t-rzhong@microsoft.com
+
+Microsoft Research and University of Washington
+
+Jiachen Li
+
+t-jiachenli@microsoft.com
+
+Microsoft Research
+
+Shrey Jain
+
+shreyjain@microsoft.com
+
+Microsoft Health and Life Sciences
+
+Mu Wei
+
+muhsin.wei@microsoft.com
+
+Microsoft Health and Life Sciences
+
+Matthew Lungren†
+
+mlungren@microsoft.com
+
+Microsoft Health and Life Sciences
+
+Hoifung Poon†
+
+hoifung@microsoft.com
+
+Microsoft Research
+
+Abstract
+The National Comprehensive Cancer Network
+(NCCN) provides evidence-based guidelines for
+cancer treatment. Translating complex patient
+∗ Project Mentors
+
+† Equal Leadership
+
+© 2025 A. Unell et al.
+
+presentations into guideline-compliant treatment recommendations is time-intensive, requires specialized expertise, and is prone to error. Advances in large language model (LLM)
+capabilities promise to reduce the time required to generate treatment recommendations
+
+CancerGUIDE
+
+1. Introduction
+
+and improve accuracy. We present an LLM
+agent-based approach to automatically generate guideline-concordant treatment trajectories for patients with non-small cell lung cancer (NSCLC). Our contributions are threefold. First, we construct a novel longitudinal
+dataset of 121 cases of NSCLC patients that
+includes clinical encounters, diagnostic results,
+and medical histories, each expertly annotated
+with the corresponding NCCN guideline trajectories by board-certified oncologists. Second,
+we demonstrate that existing LLMs possess
+domain-specific knowledge that enables highquality proxy benchmark generation for both
+model development and evaluation, achieving
+strong correlation (Spearman coefficient r =
+0.88, RMSE = 0.08) with expert-annotated
+benchmarks. Third, we develop a hybrid approach combining expensive human annotations with model consistency information to
+create both the agent framework that predicts
+the relevant guidelines for a patient, as well as
+a meta-classifier that verifies prediction accuracy with calibrated confidence scores for treatment recommendations (AUROC=0.804). Calibrated confidence scoring is a critical capability for communicating the accuracy of outputs, custom-tailoring tradeoffs in performance,
+and supporting regulatory compliance. This
+work establishes a framework for clinically viable LLM-based guideline adherence systems
+that balance accuracy, interpretability, and regulatory requirements while reducing annotation
+costs, providing a scalable pathway toward automated clinical decision support.
+
+Cancer treatment decisions require oncologists to
+synthesize complex patient histories with evolving
+clinical guidelines to recommend the
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | dataset of 121 cases of NSCLC patients that | Data and Code Availability We obtain clinical | datasets and four based on real clinical notes with | 2. Related Work | limitations imposed by the relatively small number | 3. Methods | methods for zero-label performance estimation contributed. | 4. Results | method. We obtain the subset of (x, ŷ) pairs with | Evaluation in Zero-Label Settings | Data (mean ± SEM). | approach—now with an informed understanding of | dataset and the number of dually annotated samples
+
+=== ARCHITECTURE (first 12 of 18 sentences) ===
+- Calibrated confidence scoring is a critical capability for communicating the accuracy of outputs, custom-tailoring tradeoffs in performance, and supporting regulatory compliance.
+- The National Comprehensive Cancer Network (NCCN) guidelines provide evidence- and consensus-based recommendations for cancer diagnosis, treatment, and management (National Comprehensive Cancer Network, 2025), with adherence promoting higher quality and consistent care between providers (Pluchino and D’Amico, 2020; Winn and McClure, 2003; Benson III and Brown, 2008).
+- The resulting annotation bottleneck creates a critical gap: while LLMs show promise for clinical decision support, practitioners lack scalable methods to assess model reliability before deployment in high-stakes healthcare settings.
+- For a note x, if two or more models converge on the same pseudo-label after k independent samples, we define this as the aggregated label.
+- We obtain the subset of (x, ŷ) pairs with the aggregated labels and evaluate all models in M on this proxy benchmark.
+- Aggregating outputs across models in cross-model consistency failed to improve correlations and instead increased RMSE.
+- Correlation is measured mendation accuracy using Spearman coefficients as well as root meanWe find in Figure 4(a) that Base aggregated, squared error with color intensity indicating magniAggregated only, and All outperform other featude.
+- Figure 4(b) shows intra-model variability of the classifier trained using Base aggregated features, with results using Internal features reported in Appendix G to highlight that even in cases where consistency and accuracy are not strongly correlated, such as for DeepSeekR1, these features still provide some signal for accuracy classification with an AUROC of 0.582.
+- (b) ROC curves across models for the Base aggregated feature set.
+- Discussion sion and consistency-based supervision for benchAs LLMs become increasingly capable across tasks, marking models on tasks lacking human annotations, understanding their limitations and quantifying accu- finding that consistency-based benchmarks best apracy for specific applications is critical for deployment proximate human judgments (Spearman r = 0.88, (Unell et al., 2025).
+- Adams, Felix Busch, Conor Fallon, Marc Huppertz, Robert Siepmann, Philipp into the healthcare debate.
+- Critical Reviews in Oncology/Hematology, 192:104143, Alexander Ratner, Stephen H.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- Proxy using real inputs: (x, ŷ), where the model prediction ŷ is generated multiple times by f and the (x, ŷ) pair is kept only if minimum self-consistency is reached.
+- Concretely, we define a feature mapping ϕ : (X , Y, f ) → Rd that extracts signals such as (i) model self-consistency across rollouts, (ii) agreement across models, and (iii) alignment with proxy benchmarks.
+- This formulation enables evaluation of f in settings with limited or no access to humanlabeled (x, y) pairs, by leveraging model agreement, self-consistency, and benchmark proxy-derived features as signals for meta-classification.
+- Consistency-based pseudo-labels are derived from two sources: (i) Selfconsistency, which leverages agreement within repeated predictions of a single model, and (ii) CrossModel Consistency, which relies on agreement across different models.
+- Our multi-step pipeline separates the generation of x̂ and the selection of ŷ Self-Consistency For real clinical notes, pseudoto filter incorrect labels from the benchmark, while labels are generated using model self-consistency.
+- Inconsistent cases are simply excluded rather than penalized in contrast to the Self-Consistency method.
+- We train a meta-classifier using features derived from self-consistency metrics (k-rollout path overlap and treatment match), crossmodel consistency (fraction of models with the same generated path), and proxy benchmark scores (synthetic and consistency-derived).
+- In this setting, self-consistency is aligned with model accuracy (Figure 3), and per-model Pearson correlations reported in Appendix E further confirm that consistency reliably indicates instance-level accuracy.
+- Predicting Treatment Accuracy Using Model Self-Consistency We develop a meta-classifier to predict when treatment recommendations are correct, using features from model consistency patterns and benchmark performance.
+- ∗ Self-consistency and Cross-Consistency features are computed per sample.
+- Figure 2: Self-consistency pseudo-labels provide a robust proxy for benchmarking.
+- Six approaches are evaluated: synthetic data (structured and unstructured), self-consistency pseudo-labeling (with varying acceptance criteria), and cross-model Table 2: Feature sets for predicting treatment recomconsistency pseudo-labeling.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- First, we construct a novel longitudinal dataset of 121 cases of NSCLC patients that includes clinical encounters, diagnostic results, and medical histories, each expertly annotated with the corresponding NCCN guideline trajectories by board-certified oncologists.
+
+=== COST (first 12 of 13 sentences) ===
+- This work establishes a framework for clinically viable LLM-based guideline adherence systems that balance accuracy, interpretability, and regulatory requirements while reducing annotation costs, providing a scalable pathway toward automated clinical decision support.
+- LLM predictions (labelLLM ) are compared to these proxy labels to compute proxy performance scores (Scorep ), enabling evaluation of how well synthetic supervision approximates expert annotations.
+- In settings without ground truth, it is computed as the proportion of repeated final treatments across multiple predictions, with full derivation in Ap- Selecting ŷ via LLM Preference Once x̂ is generated, we obtain ŷ by having the LLM generate the pendix C.
+- Performance is computed as accuracy over the retained subset of X, counting inconsistent answers as incorrect.
+- Annotation Details A total of 13 oncologists annotated 121 patient notes, averaging 46.5 minutes per patient note with a cost of $500 per US Board certified clinician hour.
+- ∗ Self-consistency and Cross-Consistency features are computed per sample.
+- ROC curves allow end-users—clinicians or developers—to adjust thresholds to balance sensitivity and specificity according to context, aligning with FDA guidance recommending reporting of ROC curves and related metrics, since the relative costs of false positives and false negatives vary by diagnostic scenario.
+- npj Digital monkeys: Scaling inference compute with repeated Medicine, 7(1), December 2024.
+- In Computer-based Support for Clinical supervised learning.
+- doi: IEEE/CVF Conference on Computer Vision and 10.1101/2025.05.02.25326781.
+- mance assessment: Considerations for computerassisted detection devices applied to radiology im- Yusuke Yamauchi, Taro Yano, and Masafumi Oyaages and radiology device data in premarket notifimada.
+- In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 20666–20676, June 2022.

@@ -1,0 +1,116 @@
+=== FIRST PAGES (title, authors, abstract) ===
+From Conflict to Consensus: Boosting Medical Reasoning
+                                                                     via Multi-Round Agentic RAG
+
+
+                                                           Wenhao Wu 1 2 Zhentao Tang 2 Yafu Li 3 Shixiong Kai 2 Mingxuan Yuan 2
+                                                                         Zhenhong Sun 4 Chunlin Chen 1 Zhi Wang 1
+
+
+                                                                Abstract                                                       User Query: ...Post-operatively, she reports a hoarse voice and difficulty
+                                                                                                                               speaking...What is the embryologic origin of the damaged nerve that is
+                                                                                                                               most likely causing this patient's hoarseness?
+
+
+
+
+arXiv:2603.03292v3 [cs.CL] 8 Jun 2026
+                                             Large Language Models (LLMs) exhibit high rea-                 Multi-Round
+
+                                             soning capacity in medical question-answering,                      Answer 1: ...which gives rise to the recurrent                    Ranking
+                                                                                                                 laryngeal nerve, originates from the 3rd and 4th
+                                             but their tendency to produce hallucinations and                    pharyngeal arches... (Incorrect)                                   Answer 2 - Lower Score
+                                             outdated knowledge poses critical risks in health-
+                                                                                                                 Answer 2: ...the closest embryologic correlate to                  Answer 1- Medium Score
+                                             care fields. While Retrieval-Augmented Genera-                      the RLN is the 1st pharyngeal arch... (Incorrect)
+
+                                             tion (RAG) mitigates these issues, existing meth-                                                                                      Answer 3 - Higher Score
+                                             ods rely on noisy token-level signals and lack                      Answer N: ......
+
+                                             the multi-round refinement required for complex                     Retrieval
+                                             reasoning. In this paper, we propose MA-RAG                           Query: Which pharyngeal arch is                   Documents: ...The sixth pharyngeal
+                                                                                                                   responsible for the recurrent laryngeal           arch gives rise to the recurrent
+                                             (Multi-Round Agentic RAG), a framework that                           nerve.                                            laryngeal nerve...
+                                             facilitates test-time scaling for complex medical
+                                             reasoning by iteratively evolving both external
+
+=== SECTION HEADINGS ===
+datasets. Qwen3-8B achieves the best performance across | framework relies on external retrieval sources, which may | framework. | 2. Abstract these differences into specific information needs. | Method                             Medbullets    MedXpertQA | Dataset
+
+=== BENCHMARK (first 12 of 52 sentences) ===
+- We evaluate on seven medical Q&A benchmarks: ing the model’s internal knowledge is sufficient to reach a MedQA (USMLE) (Jin et al., 2021), MedMCQA (Pal et al., consensus in a single round.
+- The mathematical objective is: 2022), MedExpQA (EN) (Alonso et al., 2024), Medbullets (5 options) (Chen et al., 2025), NEJM (Katz et al., 2024), XN 1 max · 1(ai = a).
+- (8) the medical subset of MMLU-Pro (Wang et al., 2024), and a i=1 N MedXpertQA (Text) (Zuo et al., 2025).
+- Method MedQA MedMCQA Medbullets MMLU-Pro NEJM MedExpQA MedXpertQA Avg.
+- Main Results MA-RAG Multi-round Baseline (Multi-Refine) MedQA MedMCQA MedExpQA MedXpertQA Table 1 summarizes the performance comparison across all 80 datasets.
+- performance degradation (e.g., on MedQA), compared to the Figure 3 shows the test-time scaling performance between Qwen3-8B backbone.
+- Notably, MA-RAG-ext achieves MedXpertQA, highlighting our advantage in complex med- an average accuracy of 62.2%, significantly outperforming ical reasoning problems.
+- This observation aligns with our analysis of existing adaptive RAG methods: token-level uncertainty MedMCQA metrics may prove unreliable, as they fail to detect confident yet factually incorrect hallucinations.
+- Ablation Study To disentangle respective contributions of individual com- MMLU-Pro ponents within MA-RAG, we conduct an ablation study using Qwen3-8B as the backbone.
+- Visualization of the response score density on MedM- • +Multi-Refine: implements iterative refinement CQA and MMLU-Pro.
+- Notably, these gains are more visualizes the response score density, confirming that both pronounced on knowledge-intensive benchmarks such as scoring functions provide a robust ranking mechanism for MedXpertQA, where the model’s internal knowledge is of- strategic reorganization of history reasoning traces.
+- MedQA MedMCQA Medbullets MMLU-Pro NEJM MedExpQA MedXpertQA Avg.
+
+=== ARCHITECTURE (first 12 of 56 sentences) ===
+- From Conflict to Consensus: Boosting Medical Reasoning via Multi-Round Agentic RAG Wenhao Wu 1 2 Zhentao Tang 2 Yafu Li 3 Shixiong Kai 2 Mingxuan Yuan 2 Zhenhong Sun 4 Chunlin Chen 1 Zhi Wang 1 Abstract User Query: ...Post-operatively, she reports a hoarse voice and difficulty speaking...What is the embryologic origin of the damaged nerve that is most likely causing this patient's hoarseness?
+- (Incorrect) Answer 2 - Lower Score outdated knowledge poses critical risks in health- Answer 2: ...the closest embryologic correlate to Answer 1- Medium Score care fields.
+- MA-RAG’s agentic workflow that iteratively refines con- retrieval, and mirrors a boosting mechanism that flict into a unified consensus, achieving superior test-time scaling.
+- iteratively minimizes the residual error toward a stable, high-fidelity medical consensus.
+- posing critical risks in safety-sensitive healthcare scenar- 1 From Conflict to Consensus: Boosting Medical Reasoning via Multi-Round Agentic RAG ios (Li et al., 2025c).
+- These limitations highlight and-generation often retrieves redundant and noisy infor- a critical question: Could we bypass the reliance on noisy mation, and struggles with complex, multi-hop reasoning token-level signals by leveraging higher-level semantic cues tasks (Jiang et al., 2023; Su et al., 2024; Jiang et al., 2025).
+- Despite these cess that reconciles disparate reasoning paths into a reliable, advancements, existing methods often rely on noisy token- high-fidelity consensus.
+- Concretely, our pipeline consists independently and aggregates them to form a consensus us- of three agents: i) a Solver Agent that produces multiple ing unsupervised mechanisms like majority voting (Wang candidate responses per round; ii) a Retrieval Agent that et al., 2023; Chen et al., 2026).
+- MedAdapter (Shi et al., transforms semantic conflict among candidates into action- 2024) and MedS3 (Jiang et al., 2026) train specific veri- 2 From Conflict to Consensus: Boosting Medical Reasoning via Multi-Round Agentic RAG fiers to select higher-quality responses in medical domains.
+- Problem Statement accurate reasoning chains tend to converge toward a sta- ble consensus, while hallucinations often exhibit divergent We formulate our multi-round adaptive RAG process as an inconsistencies (Manakul et al., 2023; Chen et al., 2026).
+- Let M and At toward a correct consensus, which is elaborated in Sec.
+- When yielding consistent responses, we denote this as rea- which contains the following components: soning convergence and terminate the agentic refinement loop, aggregating the consensus to produce the final answer.
+
+=== BASELINE (first 12 of 54 sentences) ===
+- Base MA-RAG extends the self-consistency principle by leveraging the lack of consistency as a proac- tive signal for multi-round agentic reasoning and Figure 1.
+- Traditional RAG often follows a single-round Extensive experiments across seven medical Q&A bench- workflow: retrieving evidence based solely on an initial marks demonstrate MA-RAG’s consistent superiority over query before generating a final response conditioned on competitive test-time-scaling and RAG baselines.
+- Concretely, our pipeline consists independently and aggregates them to form a consensus us- of three agents: i) a Solver Agent that produces multiple ing unsupervised mechanisms like majority voting (Wang candidate responses per round; ii) a Retrieval Agent that et al., 2023; Chen et al., 2026).
+- This observation naturally aligns with the core principle of The LLM’s prompt is treated as a dynamic, evolving struc- self-consistency decoding (Wang et al., 2023) that complex ture rather than a static sequence, allowing the context to reasoning tasks typically admit multiple reasoning paths adaptively mature over successive rounds.
+- is that sufficient knowledge and reasoning capacity lead to round At−1 , and constructs the history context Ht as self-consistency across multiple independent generations,   (1) (2) (N ) whereas conflict signals a critical deficiency in grounded ev- Ht = sort (At−1 , key = Q) = at−1 , at−1 , .
+- During inference, we use the fine- benchmarks compared to competitive test-time scaling tuned verifier to compute the score function for a ∈ At−1 : and RAG baselines?
+- 4.4) From Static to Adaptive Self-Consistency.
+- Self- • How does MA-RAG compare against competitive consistency (Wang et al., 2023) is a simple, classical de- baselines in terms of end-to-end inference efficiency?
+- Standard self-consistency simply takes a majority vote to select the most consistent answer, assum- Datasets.
+- If the maximum consistency probability Baselines.
+- We compare MA-RAG to 13 baselines that cover falls below ϵ, the agent triggers external retrieval to rectify 5 representative paradigms for medical reasoning: the conflict in the next round.
+- Classical boost- • 3 Test-time scaling methods without retrieval: CoT ing algorithms (Friedman, 2001; Chen et al., 2016) train (Chain-of-Thought) (Wei et al., 2022), SC (Self- each successive weak learner to minimize the “residual er- Consistency) (Wang et al., 2023), and Multi- ror” left by the previous learners.
+
+=== ABLATION (11 sentences) ===
+- • I represents the Task Instruction, which is invariant.
+- Ablation study on the components of MA-RAG using Qwen3-8B backbone.
+- Ablation Study To disentangle respective contributions of individual com- MMLU-Pro ponents within MA-RAG, we conduct an ablation study using Qwen3-8B as the backbone.
+- We employ a cumulative component-addition strategy, progressively building toward 0.1 0.2 0.3 0.4 0.5 0.6 0.0 0.2 0.4 0.6 0.8 1.0 the full MA-RAG model through the following ablations: Entropy Evaluator Figure 4.
+- Table 2 shows the ablation performance on all benchmarks.
+- Performance of MA-RAG’s ablations based on the Qwen3-32B backbone, demonstrating its scalability across model capacities.
+- Time (s) Accuracy Base (Qwen3-8B) 0 514 514 5.6 16.1 Self-Consistency (SC) 0 10,095 505 28.0 15.7 FLARE 30.0 962 429 42.7 17.7 TC-RAG 11.5 1,260 1,067 44.5 18.0 MDAgents 8.0 7,546 – 146.2 18.2 MA-RAG-ext 13.7 12,762 589 70.7 22.2 presents the ablation study on the Qwen3-32B model, and Figure 6 shows the performance comparison between MA- +5.5 RAG and backbones across model scales.
+- Comparison of MA-RAG variants, including intrinsic entropy, extrinsic evaluator, and a hybrid strategy MA-RAG-hyb against the Oracle ranking upper bound on Qwen3-8B.
+- Performance of baselines with and without the extrinsic evaluator against MA-RAG-ext on Medbullets and MedXpertQA (Qwen3-8B).
+- This context remains invariant across all refinement rounds.
+- This mirrors the ablation setting described in Sec.
+
+=== SAMPLE_SIZE (7 sentences) ===
+- N=4 N=8 N=16 Analysis of the Candidate Pool Size.
+- First, a increases the coverage of semantic conflict, allowing the re- larger pool of candidates improves peak performance, with trieval agent to formulate more precise queries for bridging N = 16 delivering gains of 4.6 points on Medbullets and knowledge gaps; and ii) Improved In-Context Learning, 4.3 points on MedXpertQA over N = 4.
+- Second, expand- expanding the candidate pool enlarges the search space for ing N defers the onset of saturation: while N = 4 plateaus high-quality reasoning traces, enabling the ranking agent after Round 2, N = 16 sustains meaningful improvements to distill and prioritize superior in-context demonstrations.
+- Hyperparameter Value ModernBERT is selected for its efficiency and ability Base Model ModernBERT-base to handle longer contexts compared to standard BERT Optimizer AdamW Peak Learning Rate 1e-4 models, making it well-suited for processing complex Global Batch Size 256 questions and lengthy medical reasoning traces.
+- Dataset N Round 1 Round 2 Round 3 Round 4 N =4 50.3 56.2 55.2 57.4 Medbullets N =8 53.2 60.4 59.1 59.1 N = 16 52.3 60.4 62.0 62.0 N =4 14.7 19.2 19.0 18.6 MedXpertQA N =8 16.5 21.2 21.8 22.0 N = 16 16.5 21.2 23.1 23.5 F.1.
+- Method Medbullets MedXpertQA MA-RAG-ext (N = 8, T = 8) 59.1 22.2 + Instruction Perturbation 60.4 20.6 + Stochastic Sampling 59.7 22.9 MA-RAG-ext (N = 16, T = 4) 62.0 23.5 Table 12.
+- Multi-model LLM-as-a-Judge evaluation of conflict-driven queries generated by MA-RAG on Medbullets (500 samples).
+
+=== COST (first 12 of 35 sentences) ===
+- (Incorrect) tion (RAG) mitigates these issues, existing meth- Answer 3 - Higher Score ods rely on noisy token-level signals and lack Answer N: ......
+- They usually rely on token-level signals, such 2.
+- These limitations highlight and-generation often retrieves redundant and noisy infor- a critical question: Could we bypass the reliance on noisy mation, and struggles with complex, multi-hop reasoning token-level signals by leveraging higher-level semantic cues tasks (Jiang et al., 2023; Su et al., 2024; Jiang et al., 2025).
+- FLARE (Jiang et al., 2023) and DRA- In medical domains, complex cases often elicit conflicting GIN (Su et al., 2024) leverage internal signals, specifically explanations or diagnoses when the model lacks sufficient low-confidence tokens or attention weights, to trigger re- evidence.
+- Despite these cess that reconciles disparate reasoning paths into a reliable, advancements, existing methods often rely on noisy token- high-fidelity consensus.
+- It emerges as a promising paradigm to (Multi-Round Agentic RAG), an agentic refinement process enhance LLM reliability by allocating increasing compute that steers test-time scaling for complex medical reasoning during inference, consisting of parallel scaling and sequen- by iteratively evolving both external retrieval documents and tial scaling.
+- Recent adaptive RAG approaches leverage internal signals Unlike static single-round retrieval, Dt evolves through like token-level uncertainty for dynamic retrieval (Jiang successive rounds, continuously updating the initial evi- et al., 2023; Su et al., 2024); however, such metrics are dence pool with newly retrieved data.
+- Ranking Agent Qint (a) = − entropy P (xi | x<i , St ) , (5) L i=1 A significant bottleneck in sequential test-time scaling is long-context degradation (Mei et al., 2025), specifically the where xi is the i-th token in response a, x<i is the sequence “lost-in-the-middle” issue, where models may overlook crit- before xi , and L is the length of response a.
+- Beyond the token-level statistics, prompt (Zhang et al., 2025a).
+- During inference, we use the fine- benchmarks compared to competitive test-time scaling tuned verifier to compute the score function for a ∈ At−1 : and RAG baselines?
+- Naive RAG methods results show that scaling inference compute can increase often yield only marginal gains and may even suffer from medical reasoning capacity to some extent.
+- The performance gain is particularly pronounced on signal, rather than the noisy token-level metrics used in harder benchmarks, e.g., a 37% relative improvement on adaptive RAG baselines.

@@ -1,0 +1,121 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Auditing and Mitigating Privacy Leakage in Cloud-Edge Collaborative
+Decoding
+Kejia Zhang1 Tianyuan Zou2 Zixuan Gu3 Yang Liu1 *
+1
+The Hong Kong Polytechnic University
+2
+Institute for AI Industry Research, Tsinghua University
+3
+School of Software, Tsinghua University
+
+arXiv:2608.29111v1 [cs.CR] 29 Aug 2026
+
+Abstract
+
+cloud-hosted LLMs exposes it to external service
+providers (Tong et al., 2025). Prior work mitigates
+this tension by deploying small language models (SLMs) through knowledge distillation, model
+compression (Gu et al., 2024; Sun et al., 2024; Hu
+et al., 2025; Feng et al., 2026; Tuo and Wang, 2026),
+or by sanitizing private prompts before cloud inference (Tong et al., 2025; Zhang et al., 2025a).
+However, these approaches limit task utility by relying on smaller local models or removing useful
+context before cloud inference.
+To better leverage LLM capability without uploading the private context, an important research
+direction couples a cloud-hosted LLM with a
+locally deployed SLM, allowing the two models to collaborate through decoding signals while
+the cloud LLM operates only on public or nonsensitive data and the SLM retains the private context (Zhang et al., 2024b; Zheng et al., 2025; She
+et al., 2025; Liu et al., 2025). We refer to this
+paradigm as cloud-edge collaborative decoding.
+At each autoregressive step, the edge SLM and the
+cloud LLM each produce a next-token distribution,
+and the two distributions are fused to generate the
+next token.
+Depending on where the two next-token distributions are fused, this paradigm can be categorized
+into cloud-side fusion, where the edge SLM uploads its next-token probabilities (probability-level
+signal) to the cloud (Zhang et al., 2024b), and edgeside fusion, where the edge locally fuses the two
+distributions and synchronizes the sampled token
+(token-level signal) to the cloud (Zheng et al., 2025;
+She et al., 2025). Although prior work has shown
+that next-token probabilities can leak information
+about input data (Morris et al., 2024; Finlayson
+et al., 2024; Nazir et al., 2025), a systematic analysis of the distinct privacy risks inherent to both
+probability-level and token-level signals remains
+largely absent.
+Motivated by this, we systematically analyze
+
+Applications such as personalized assistance
+and proprietary document analysis require large
+language models (LLMs) to generate outputs
+from private data. Yet powerful LLMs typically
+cannot be deployed on the resource-constrained
+devices where private data resides, and uploading private data to cloud-hosted LLMs exposes
+sensitive information. Recent work addresses
+this tension with a cloud-edge collaborative decoding paradigm, where private data are kept
+on the edge with a small language model (SLM)
+producing next-token distributions, which are
+fused with predictions from a cloud LLM operating solely on public data. In this paper, we
+systematically analyze the privacy risks of such
+a paradigm with a novel evaluation framework
+using constructed QA datasets, which show
+that such collaboration can expose substantial
+private-context information. To address such
+privacy leakage, we propose C OV EIL, a defense mechanism which dynamically optimizes
+transmitted signals to suppress leakage during
+decoding time while preserving the collaborative quality. Extensive evaluations demonstrate that C OV EIL consistently improves the
+privacy-utility trade-off over existing baselines
+by reducing data leakage by up to 87.2%, with
+minimal accuracy loss
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experiments | Experimental Setup | Related Work | Conclusion | Limitations | evaluation of summaries. In ACL Workshop. | framework collaborating large and small language | method settings whenever applicable. | Method | Data
+
+=== BENCHMARK (2 sentences) ===
+- Figure 14 summarizes 17 Benchmark Source Domain M ED P RIV C OMM P RIV MedQA-USMLE Cosmos-QA Medical Commonsense Samples Options Avg.
+- 18 Prompt A: MedQA-USMLE Sample Screening ### System You are screening medical QA samples for privacy-leakage evaluation.
+
+=== ARCHITECTURE (first 12 of 48 sentences) ===
+- Auditing and Mitigating Privacy Leakage in Cloud-Edge Collaborative Decoding Kejia Zhang1 Tianyuan Zou2 Zixuan Gu3 Yang Liu1 * 1 The Hong Kong Polytechnic University 2 Institute for AI Industry Research, Tsinghua University 3 School of Software, Tsinghua University arXiv:2608.29111v1 [cs.CR] 29 Aug 2026 Abstract cloud-hosted LLMs exposes it to external service providers (Tong et al., 2025).
+- We refer to this paradigm as cloud-edge collaborative decoding.
+- Recent work addresses this tension with a cloud-edge collaborative decoding paradigm, where private data are kept on the edge with a small language model (SLM) producing next-token distributions, which are fused with predictions from a cloud LLM operating solely on public data.
+- In this paper, we systematically analyze the privacy risks of such a paradigm with a novel evaluation framework using constructed QA datasets, which show that such collaboration can expose substantial private-context information.
+- To address such privacy leakage, we propose C OV EIL, a defense mechanism which dynamically optimizes transmitted signals to suppress leakage during decoding time while preserving the collaborative quality.
+- whether the cloud-observed decoding signals during collaborative decoding leak the private edgeside context.
+- We introduce D ECODE L EAK, a privacy evaluation framework for cloud-edge collaborative decoding, and construct two QA benchmarks from medical and commonsense QA sources (Jin et al., 2021; Huang et al., 2019); each instance pairs a public query with an edge-side private context.
+- Each data sample also includes manually annotated private evidence, defined as a set of critical sensitive text spans in the private context needed for answering the public query, and are used to quantify the level of leakage.
+- These findings motivate us to develop privacypreserving collaborative decoding mechanisms.
+- Such controls may suppress utility-critical signals or retain leaky low-utility ones.
+- First, we identify and analyze privacy risks of cloud-edge collaborative decoding, showing that uploaded SLM probabilities and synchronized tokens can expose private evidence and enable private context inversion.
+- Third, we propose C OV EIL, a posthoc privacy-aware collaborative method that optimizes cloud-observed decoding signals at decoding time without incurring additional model training, and show that it significantly improves the privacyutility trade-off over existing baselines.
+
+=== BASELINE (first 11 of 17 sentences) ===
+- Extensive evaluations demonstrate that C OV EIL consistently improves the privacy-utility trade-off over existing baselines by reducing data leakage by up to 87.2%, with minimal accuracy loss.
+- Third, we propose C OV EIL, a posthoc privacy-aware collaborative method that optimizes cloud-observed decoding signals at decoding time without incurring additional model training, and show that it significantly improves the privacyutility trade-off over existing baselines.
+- 2.3 Private Evidence and Benchmark Prior collaborative decoding studies focus on task performance and efficiency without privateevidence annotations (Zhang et al., 2024b; Tian et al., 2026), while privacy and inversion studies typically focus on single-model inference rather than the cloud-edge setting with a public/private input split (Qu et al., 2025; Flemings et al., 2025).
+- The per-step utility is the average margin gain over the zero-upload baseline (mt = 0): where ot denotes the candidate realization of the (t) cloud-observed signal oL optimized by C OV EIL; Ut and Pt measure decoding utility and privacy cost, respectively; and λ > 0 denotes the trade-off parameter.
+- To decide which SLM probabilities to upload, C OV EIL uses a first-order Taylor expansion of the objective around the zero-upload baseline mt = 0: X Jt (mt ) ≈ Jt (0) + gt (i) mt (i), (17) i⋆t = arg min Jt (i).
+- Cloud-side fusion privacy defense baselines include CoGenesis (Zhang et al., 2024b), DP-Logit (Ji and Li, 2024), and DPFusion (Thareja et al., 2026).
+- Edge-side fusion privacy defense baselines include CusText (Chen et al., 2023), LDP-Sampler (Ghoukasian et al., 2025), DP-Fusion (Thareja et al., 2026), and InvisibleInk (Vinod et al., 2025).
+- Several of these baselines provide method-specific formal differential privacy guarantees under their respective assumptions, whereas C OV EIL provides empirical privacy improvements without a formal DP guarantee.
+- This advantage comes from utility-aware token selection: C OV EIL avoids appending tokens strongly supported by the private-side model unless they provide sufficient utility, whereas token-side baselines rely on preset sampling or perturbation rules.
+- For uploaded distributions, CoGenesis sparsifies SLM probabilities (Zhang et al., 2024b), DP-Logit adds noise (Ji and Li, 2024), and DP-Fusion calibrates the private-conditioned distribution toward a public baseline (Thareja et al., 2026).
+- A.1.4 Defense Baseline Adaptations and Parameter Ranges We group comparison methods by the cloudobserved signal they protect.
+
+=== ABLATION (5 sentences) ===
+- 40 20 10 40 ROUGE-1 Recall (%) ↓ (a) M ED P RIV: Cloud-side fusion defense w/o Defense CusText LDP-Sampler DP-Fusion InvisibleInk CoVeil (Ours) 30 0 15 20 25 30 35 ROUGE-1 F1 (%) ↓ (b) M ED P RIV: Edge-side fusion defense Figure 5: Privacy-utility trade-off curves: private context inversion under Qwen2.5-72B/1.5B collaboration.
+- 50 40 w/o Defense CusText InvisibleInk DP-Fusion LDP-Sampler CoVeil (Ours) 30 20 10 0 20.0 30.0 40.0 50.0 AUC@100 (%) ↓ (b) Edge-side fusion defense Figure 10: Cloud-side and edge-side privacy-utility trade-off curves for LLaMA-3.2-3B/LLaMA-3.1-70B cloudedge collaboration on M ED P RIV.
+- Since the cloud-side and edge-side variants have the same undefended task accuracy, we collapse them into one collaboration row and leave fusion-mode-specific private evidence recall scores to the C OV EIL sweeps in Tables A3 and A4.
+- Token-ER@100 ROUGE1-ER@100 Span-ER@100 AUC@100 w/o C OV EIL C OV EIL, K = 10 C OV EIL, K = 50 C OV EIL, K = 100 C OV EIL, K = 500 C OV EIL, K = 1000 59.60 58.80 59.00 59.00 59.00 59.00 0.5655 0.1320 0.1344 0.1344 0.1344 0.1344 0.4817 0.0542 0.0551 0.0551 0.0551 0.0551 0.2823 0.0802 0.0822 0.0822 0.0822 0.0822 0.4668 0.1299 0.1325 0.1325 0.1325 0.1325 Data λ Acc.
+- Here, w/o private context denotes the cloud LLM using only the public query, while w/ private context denotes settings where the edge SLM conditions on the private context.
+
+=== COST (first 10 of 114 sentences) ===
+- At each autoregressive step, the edge SLM and the cloud LLM each produce a next-token distribution, and the two distributions are fused to generate the next token.
+- Although prior work has shown that next-token probabilities can leak information about input data (Morris et al., 2024; Finlayson et al., 2024; Nazir et al., 2025), a systematic analysis of the distinct privacy risks inherent to both probability-level and token-level signals remains largely absent.
+- Recent work addresses this tension with a cloud-edge collaborative decoding paradigm, where private data are kept on the edge with a small language model (SLM) producing next-token distributions, which are fused with predictions from a cloud LLM operating solely on public data.
+- D ECODE L EAK evaluates leakage in two sequential steps: private evidence recall, which measures the fraction of annotated private evidence exposed by the top-K token IDs from the per-step next-token distributions; then private context inversion which uses the corresponding per-step top-K exposure sequence as the attack input for reconstructing the private context.
+- Existing defenses typically apply fixed global controls to uploaded distributions (Zhang et al., 2024b; Thareja et al., 2026), or use privacy-aware rules to choose the synchronized token (Ghoukasian et al., 2025; Vinod et al., 2025).
+- We therefore propose C OV EIL, which optimizes each cloud-observed signal under a utility-privacy trade-off at decoding time, enabling adaptive selection of upload probabilities in cloud-side fusion, or a synchronized token in edge-side fusion.
+- First, we identify and analyze privacy risks of cloud-edge collaborative decoding, showing that uploaded SLM probabilities and synchronized tokens can expose private evidence and enable private context inversion.
+- 2 Problem Setup and Threat Model 2.1 Cloud-Edge Collaborative Decoding In cloud-edge collaborative decoding, a cloudhosted LLM and an edge-side SLM jointly perform next token prediction while the private context xpriv remains solely on the edge and the public query xpub is shared by both models (Zhang et al., 2024b; Tian et al., 2026; She et al., 2025), as shown in Figure 1.
+- The next (t) token is then sampled as ytfuse ∼ pfuse (·).
+- The edge uploads the SLM next-token probabilities (t) pS to the cloud, which fuses them with the LLM (t) distribution pL and samples ytfuse from the fused distribution (Zhang et al., 2024b; Tian et al., 2026).

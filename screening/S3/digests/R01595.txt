@@ -1,0 +1,110 @@
+=== FIRST PAGES (title, authors, abstract) ===
+From Talking Words to Sharing Thoughts:
+                                               Scalable Multi-LLM Aggregation via Structured
+                                                              Message Passing
+
+
+                                                           Niloufar Mehrabi                        Sayed Pedram Haeri Boroujeni
+                                                          School of Computing                           School of Computing
+
+
+
+
+arXiv:2606.00405v1 [cs.GT] 29 May 2026
+                                                       Clemson University, SC, USA                  Clemson University, SC, USA
+                                                         nmehrab@clemson.edu                          shaerib@clemson.edu
+
+                                                                                    Abolfazl Razi
+                                                                                 School of Computing
+                                                                              Clemson University, SC, USA
+                                                                                 arazi@clemson.edu
+
+
+
+                                                                                        Abstract
+                                                     The emergence of specialized, domain-tuned Large Language Models (LLMs) has
+                                                     demonstrated that smaller models can achieve expert-level performance in specific
+                                                     tasks, while struggling in out-of-domain settings. Current ensemble methods to
+                                                     combine their complementary expertise primarily rely on iterative re-prompting or
+                                                     cross-model refinement. These approaches suffer from high computational costs
+                                                     and latency because they require repeated LLM inference calls. Furthermore, naive
+                                                     aggregation often leads to anchor corruption, in which noise propagated from
+                                                     weaker models degrades the performance of the most accurate expert. To address
+                                                     these challenges, we propose a framework that integrates model predictions at
+                                                     the semantic layer using a bipartite factor graph. In this architecture, individual
+                                                     LLMs are represented as variable nodes, while a set of check nodes assess their
+                                                     consistency based on diverse epistemic criteria. We develop a message-passing
+                                                     protocol inspired by error-recovery systems to resolve disagreements iteratively.
+                                                     Furthermore, we introduce an asymmetric damping mechanism that protects high-
+                                                     reliability anchor nodes from being overridden by the ensemble majority. Unlike
+                                                     existing methods, our approach operates on output distributions and requires no
+                                                     additional
+
+=== SECTION HEADINGS ===
+Abstract | 1    Introduction | 2   Related Works | 5     Experiment | 5.1   Experimental Setup | 5.4   Ablation Study | 6   Conclusion | Method                         GPQA
+
+=== BENCHMARK (first 12 of 15 sentences) ===
+- Evaluating on four benchmarks, including MMLU, MMLU-Pro, GPQA, and MedMCQA, our method demonstrates a 97% reduction in token usage and up to a 6× decrease in API calls, reducing inference time from several minutes to mere milliseconds while consistently out- performing leading multi-agent baselines.
+- For example, Med-PaLM 2 achieves 86.5% accuracy on MedQA, a USMLE-style medical benchmark, through medical domain adaptation Preprint.
+- However, this does not imply uniform superiority across broader reasoning domains, and prior analyses of MMLU show substantial variation across subjects such as formal logic and professional law [4].
+- 5.1 Experimental Setup We evaluate our framework across four diverse, reasoning-intensive benchmarks, including MMLU (57 subjects) [18], MMLU-Pro (10-choice format) [19], GPQA (graduate-level science) [20], and MedMCQA (specialized medical knowledge) [21].
+- Our method establishes a new state-of-the-art on all four datasets, achieving 79.80% on MMLU, 55.36% on MMLU-Pro, 43.64% on GPQA, and 62.83% on MedMCQA.
+- Naive aggregation strategies, such as majority voting, often degrade strong models due to the influence of weaker agents, as reflected by the drop to 73.51% on MMLU.
+- As shown in Table 3, we evaluate our framework against the leading ensemble baselines, MoA and GoA, across the MMLU-Pro and GPQA benchmarks.
+- Dataset Method Accuracy Calls Tokens(k) Time(s) MoA [6] 53.33 19 56.05 240.26 MMLU-Pro GoA-Max [5] 54.78 11 19.18 100.43 Ours 55.36 3 0.357 0.15 MoA [6] 32.83 19 56.87 245.65 GPQA GoA-Max [5] 39.98 11 17.32 88.15 Ours 43.64 3 0.663 0.20 5.4 Ablation Study We evaluate the individual contribution of each check node across all benchmarks.
+- Mmlu-pro: A more robust and challenging multi-task language understanding benchmark.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- 16 E Dataset Details We evaluate the robustness of our framework using four benchmarks that represent distinct challenges in large language model: MMLU (Massive Multitask Language Understanding): Covers 57 subjects across STEM, the humani- ties, and social sciences.
+- MMLU-Pro: A rigorous extension of MMLU that expands the candidate set to 10 choices.
+
+=== ARCHITECTURE (first 12 of 71 sentences) ===
+- Furthermore, naive aggregation often leads to anchor corruption, in which noise propagated from weaker models degrades the performance of the most accurate expert.
+- Evaluating on four benchmarks, including MMLU, MMLU-Pro, GPQA, and MedMCQA, our method demonstrates a 97% reduction in token usage and up to a 6× decrease in API calls, reducing inference time from several minutes to mere milliseconds while consistently out- performing leading multi-agent baselines.
+- These results suggest that graph-based belief propagation is a robust, high-speed, and scalable alternative to the current multi-agent LLM systems.
+- Figure 1: Overview of the proposed logit-level multi-LLM ensemble framework.
+- Left: Existing text-based multi-agent systems rely on iterative natural-language communication, requiring repeated LLM calls and causing high token usage, latency, and noisy reasoning propagation.
+- Middle: Our framework replaces text exchange with semantic-layer collaboration at the output logit level.
+- Consensus cases follow fast-path fusion, while disagreement cases activate a factor graph where variable nodes represent model beliefs and check nodes enforce calibration, domain, and agreement constraints through adaptive asymmetric belief propagation.
+- Right: This design eliminates additional LLM calls during refinement, enabling sub-millisecond aggregation, lower latency, and over 97% token reduction while matching or outperforming text-based multi-agent baselines.
+- Recent multi-agent frameworks [5, 6] have demonstrated that combining multiple LLMs can indeed improve accuracy over individual models.
+- It is noteworthy that this overhead is not inherent to ensemble integration, but arises from performing inter-model collaboration at the natural-language representation layer.
+- Specifically, we present a factor-graph framework for logit-level LLM ensemble aggregation.
+- Before iterating, our method classifies the ensemble’s joint epistemic state, based on inter-model agreement, confidence margins, and a 2 domain group mapped from the question’s subject, into one of two general regimes, consensus or disagreement.
+
+=== BASELINE (first 12 of 19 sentences) ===
+- Evaluating on four benchmarks, including MMLU, MMLU-Pro, GPQA, and MedMCQA, our method demonstrates a 97% reduction in token usage and up to a 6× decrease in API calls, reducing inference time from several minutes to mere milliseconds while consistently out- performing leading multi-agent baselines.
+- 1 Introduction The growing diversity of Large Language Models (LLMs) presents a fundamental opportunity for ensemble methods, since no single model excels across all domains and different models exhibit complementary strengths [1].
+- Right: This design eliminates additional LLM calls during refinement, enabling sub-millisecond aggregation, lower latency, and over 97% token reduction while matching or outperforming text-based multi-agent baselines.
+- This complementarity raises a natural question of can we systematically combine multiple LLMs to exceed the accuracy of any single model?
+- For instance, Self-consistency [14] samples multiple reasoning paths to select the most consistent answer, demonstrating that simple aggregation improves accuracy without additional training.
+- Under a majority voting scheme with conditionally independent errors, the ensemble accuracy pens is strictly less than pi∗ if: p pi∗ − pi∗ (1 − pi∗ ) pw < (2) 2pi∗ − 1 The detailed proof is provided in Appendix C.1.
+- In standardized benchmarks, this mapping utilizes existing dataset metadata at zero computational cost, while in zero-shot environments, the domain fingerprint can be dynamically inferred from the joint distribution shapes computed within the epistemic signature.
+- We compare our approach against state-of-the-art baselines, including single-agent experts and multi-agent generative frameworks such as Debate [9], Self-Consistency (SC) [14], Refine [28], ReConcile [29], MoA [6], Self-MoA [12], GOA_Max [5], and GOA_mean [5].
+- Naive aggregation strategies, such as majority voting, often degrade strong models due to the influence of weaker agents, as reflected by the drop to 73.51% on MMLU.
+- As shown in Table 3, we evaluate our framework against the leading ensemble baselines, MoA and GoA, across the MMLU-Pro and GPQA benchmarks.
+- Our relational aggregation framework achieves the highest accuracy on all benchmarks, outperforming both single-agent experts and leading text-based multi-agent baselines.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ABLATION (3 sentences) ===
+- 4 Proposed Method: 4.1 Architecture Overview Figure 1 provides an overview of the proposed framework, From Talking Words to Sharing Thoughts, a dynamic inference graph designed to aggregate multiple language models without the severe latency of iterative text generation.
+- Dataset Method Accuracy Calls Tokens(k) Time(s) MoA [6] 53.33 19 56.05 240.26 MMLU-Pro GoA-Max [5] 54.78 11 19.18 100.43 Ours 55.36 3 0.357 0.15 MoA [6] 32.83 19 56.87 245.65 GPQA GoA-Max [5] 39.98 11 17.32 88.15 Ours 43.64 3 0.663 0.20 5.4 Ablation Study We evaluate the individual contribution of each check node across all benchmarks.
+- Table 4: Ablation study across four benchmarks.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- Our analysis shows that accuracy remains robust as the ensemble size grows to N = 10.
+- To ensure statistical significance while maintaining computational efficiency, we employ stratified sampling of 50 questions per subject from the test split [18].
+- We use stratified sampling of 150 questions per category from the test split across 14 categories.
+
+=== COST (first 12 of 32 sentences) ===
+- These approaches suffer from high computational costs and latency because they require repeated LLM inference calls.
+- Evaluating on four benchmarks, including MMLU, MMLU-Pro, GPQA, and MedMCQA, our method demonstrates a 97% reduction in token usage and up to a 6× decrease in API calls, reducing inference time from several minutes to mere milliseconds while consistently out- performing leading multi-agent baselines.
+- Left: Existing text-based multi-agent systems rely on iterative natural-language communication, requiring repeated LLM calls and causing high token usage, latency, and noisy reasoning propagation.
+- Right: This design eliminates additional LLM calls during refinement, enabling sub-millisecond aggregation, lower latency, and over 97% token reduction while matching or outperforming text-based multi-agent baselines.
+- This incurs a token usage of O(LN d), where L is the number of communication rounds, N is the number of agents, and d is the token length.
+- Consequently, the system latency is dominated by O(LN ) sequential inference calls.
+- For instance, Mixture-of- Agents (MOA) [6] can require up to 19 API calls and 56k tokens per question, a roughly 50× increase in token overhead compared to a single-LLM counterpart.
+- Once an LLM converts its prediction into natural language, its uncertainty is compressed into a discrete token sequence, requiring other models to infer the underlying belief state from unstructured text.
+- This stands in direct contrast to the O(LN ) calls required by existing frameworks, effectively reducing the iterative generation overhead from O(LN d) to O(1) additional tokens beyond the initial inference.
+- Additionally, SELENE [13] introduced selective debate initiation with evidence-weighted judging, reducing token usage by nearly 50% while maintaining or improving accuracy and calibration.
+- This incurs an O(LN d) token cost and requires models to reconstruct each other’s belief states from unstructured text, a process that can introduce interpretation errors and compounding latency.
+- FusionRoute [16] explores token-level multi-LLM collaboration, using a lightweight router to select an expert at each decoding step and add complementary logits for next-token refinement.

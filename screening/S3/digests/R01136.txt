@@ -1,0 +1,130 @@
+=== FIRST PAGES (title, authors, abstract) ===
+medRxiv preprint doi: https://doi.org/10.64898/2026.03.13.26347597; this version posted March 15, 2026. The copyright holder for this
+preprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in
+perpetuity.
+It is made available under a CC-BY-NC 4.0 International license .
+
+Benchmarking Clinical Reasoning in Large Language
+Models: A Comparative Assessment Study
+Thomas Prade1
+
+Matthias Samwald1
+
+1 Medical University of Vienna, Institute for Artificial Intelligence
+
+{mail@thomasprade.com, matthias.samwald@meduniwien.ac.at}
+Abstract
+Evaluation of Large Language Models (LLMs) and their clinical competence has
+mainly focused on conventional multiple-choice (MCQ) formatted medical question
+answering exams, yielding benchmarks like MedQA-USMLE, where models have
+already exceeded expert-level performance. However, alternative assessment methods
+have recently been proposed, such as SCT-Bench based on Script Concordance Testing
+(SCT), which evaluates clinical reasoning and probabilistic thinking under uncertainty.
+Reasoning-optimized models have unexpectedly scored worse on SCT-Bench despite
+outperforming non-reasoning models on other medical benchmarks. This study
+compared performance metrics, uncertainty proxies and clinical reasoning qualities
+between MedQA-USMLE and the public subset of SCT-Bench using instructiontuned GPT-4.1, contrasting baseline and Chain-of-Thought (CoT) prompting across
+sampled responses. CoT prompts were designed to explicitly instruct the model to
+apply cognitive clinical reasoning strategies, with their usage subsequently evaluated
+across both benchmark formats. CoT prompting improved MedQA performance from
+86.4% to 93.0%, while SCT-Bench score showed a non-significant decline from 77.7%
+to 74.7%. GPT-4.1 systematically overestimated the impact of new information under
+CoT, leading to overconfidence and increased extreme ratings on SCT questions.
+Sample-based majority voting significantly improved MedQA scores under CoT but
+had no meaningful effect on SCT-Bench. Response entropy analysis showed that
+CoT increased overall answer variability, while simultaneously clustering correct
+responses on MedQA, an effect absent on SCT-Bench. Calibration and ROC were
+substantially poorer on SCT-Bench than on MedQA, though CoT improved both on
+either benchmark. Qualitative analysis confirmed GPT-4.1 could apply situationappropriate reasoning strategies and showed signs of metacognitive awareness about
+its own reasoning process, with expert rating patterns suggesting possible alignment
+with expert-like logic. These findings further corroborate limitations in elicited
+clinical reasoning for SCT-based benchmarking and suggest that reasoning-aware
+evaluation frameworks could contribute meaningfully to the medical AI benchmark
+landscape.
+
+1. Introduction
+Language models have since progressed to be more powerful and accurate, facilitating
+or taking over a range of tasks including in the biomedical domain [1]. The potential
+applications of LLMs in medicine are diverse, spanning direct patient care, medical education, and research [2]. Since these tasks require domain-specific competence, biomedical
+language models such as BioMedLM, BioGPT, Clinical Camel, and MedAlpaca have been
+introduced
+[1],reports
+andnew
+have
+shown
+enhanced
+performance
+on should
+clinical
+mining,
+biomediNOTE:
+This preprint
+research
+that has not
+been certified by
+peer review and
+not betext
+used to gu
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Methods | 3. Results | Dataset | 4. Discussion
+
+=== BENCHMARK (first 12 of 54 sentences) ===
+- This study compared performance metrics, uncertainty proxies and clinical reasoning qualities between MedQA-USMLE and the public subset of SCT-Bench using instructiontuned GPT-4.1, contrasting baseline and Chain-of-Thought (CoT) prompting across sampled responses.
+- CoT prompting improved MedQA performance from 86.4% to 93.0%, while SCT-Bench score showed a non-significant decline from 77.7% to 74.7%.
+- Sample-based majority voting significantly improved MedQA scores under CoT but had no meaningful effect on SCT-Bench.
+- Response entropy analysis showed that CoT increased overall answer variability, while simultaneously clustering correct responses on MedQA, an effect absent on SCT-Bench.
+- Calibration and ROC were substantially poorer on SCT-Bench than on MedQA, though CoT improved both on either benchmark.
+- Medical Benchmarking The evaluation of LLMs in medical contexts has been anchored in part by traditional medical licensing exams like the United States Medical Licensing Examination (USMLE) [2, 14, 22].
+- The most recent general purpose models have reached superhuman levels, with OpenAI’s reasoning model o1 currently leading the MedQA leaderboard at 96.5%, approaching the practical ceiling of the benchmark [23].
+- High scores on USMLE-style datasets likely reflect encoded knowledge and test-taking ability rather than genuine clinical reasoning [21].
+- Datasets The primary sources for medical test questions and case vignettes were two datasets: MedQA-USMLE [32], extensively used for benchmarking LLMs in biomedicine, and SCTBench introduced by McCoy et al.
+- MedQA-USMLE MedQA served as both the primary reference for conventional MCQ assessment and the comparison point for SCT.
+- A subset of 700 USMLE questions spanning steps 1 to 3 was used to evaluate GPT-4.1 [33].
+- Majority Vote The majority MedQA score at baseline prompting is 86.4%, while clinical CoT prompting achieved 93%, representing a statistically significant improvement of almost 7 percentage points (p < 0.05) (Figure 1a).
+
+=== ARCHITECTURE (first 12 of 14 sentences) ===
+- In clinical workflows, LLMs could reduce administrative burden, such as report writing, freeing physicians for patient care and interdisciplinary collaboration [2].
+- tion without lengthy analysis.” Red Flag / RuleOut Reasoning Prioritize identifying or excluding critical and time- sensitive conditions that would drastically change management, regardless of their probability.
+- The expert consensus is scored at 1.0, with other ratings weighted as fractions based on the proportion of experts selecting each option, and responses chosen by no expert receiving 0 points [21].
+- SCT Rating Distribution The SCT score measures agreement with expert consensus, where a perfect score of 1.0 implies full alignment.
+- However, deviating from consensus does not necessarily indicate clinical incompetence, as SCT inherently involves uncertainty and expert rating variability.
+- We define a rating disagreement parameter ∆r: ∆r = r′ − r0 (3) where r′ is any chosen rating and r0 is the consensus expert rating.
+- (a) GPT-4.1 baseline (b) GPT-4.1 CoT Figure 7: SCT-Bench rating disagreement distributions around the centered expert consensus rating at baseline and with CoT prompting.
+- Notably, CoT not only failed to boost scores but actively reduced alignment with expert consensus.
+- On SCT-Bench, CoT increased rating variability without producing clusters aligned with expert consensus.
+- Rating Behavior At baseline, model ratings aligned reasonably well with the expert distribution around consensus (Figure 7b).
+- Additionally, all expert ratings are treated as equally valid regardless of experience or competence, and the scoring paradigm structurally prevents reflecting hypothetical model superiority over expert consensus [21].
+- Fundamental difficulties with incomplete clinical information, a typical real-world condition, have been acknowledged and should be addressed in benchmarking [46], raising awareness about critical gaps in LLM clinical decision-making.
+
+=== BASELINE (first 12 of 87 sentences) ===
+- This study compared performance metrics, uncertainty proxies and clinical reasoning qualities between MedQA-USMLE and the public subset of SCT-Bench using instructiontuned GPT-4.1, contrasting baseline and Chain-of-Thought (CoT) prompting across sampled responses.
+- CoT prompts were designed to explicitly instruct the model to apply cognitive clinical reasoning strategies, with their usage subsequently evaluated across both benchmark formats.
+- CoT prompting improved MedQA performance from 86.4% to 93.0%, while SCT-Bench score showed a non-significant decline from 77.7% to 74.7%.
+- GPT-4.1 systematically overestimated the impact of new information under CoT, leading to overconfidence and increased extreme ratings on SCT questions.
+- Sample-based majority voting significantly improved MedQA scores under CoT but had no meaningful effect on SCT-Bench.
+- Response entropy analysis showed that CoT increased overall answer variability, while simultaneously clustering correct responses on MedQA, an effect absent on SCT-Bench.
+- Calibration and ROC were substantially poorer on SCT-Bench than on MedQA, though CoT improved both on either benchmark.
+- Chain-of-thought (CoT) prompting has shown how making reasoning processes explicit through intermediate steps can enhance LLM performance on complex tasks [20].
+- However, the effectiveness of CoT for medical problem solving varies depending on the task and context [15].
+- found that models such as Llama 2 were well calibrated on medical benchmarks when using 5-shot CoT prompting [30], and Steyvers et al.
+- Unlike reasoning-optimized models such as the o-series, GPT-4.1 lacks built-in CoT features and relies on explicit instructional prompting.
+- adherence to specified formats and multi-step procedures [33], making it a good candidate for studying the impact of CoT-inducing prompts compared to a zero-instruction baseline.
+
+=== ABLATION (3 sentences) ===
+- Clinical CoT significantly increased GPT-4.1’s response entropy compared to baseline (p < 0.05), but without the cluster formation around correct answers observed on MedQA.
+- - Surgical resection, ablation, or systemic therapy (sorafenib) are only considered *after* a definitive V medRxiv preprint doi: https://doi.org/10.64898/2026.03.13.26347597; this version posted March 15, 2026.
+- - C (ablation): Not without tissue diagnosis.
+
+=== SAMPLE_SIZE (5 sentences) ===
+- published SCT-Bench comprising 750 questions across 10 SCT datasets from diverse medical specialties originating in North America, Asia, and Australia [21].
+- Only a smaller public subset of 174 questions was used here, combining Open Medical SCT (University of Florida, 72 paediatrics questions) and Adelaide SCT (University of Adelaide, 102 multi-specialty questions).
+- Each question was sent 15 times (n = 15) to the model, a sample size at which consistency performance has generally reached a plateau [36].
+- (a) MedQA-USMLE (b) SCT-Bench Figure 2: Mean benchmark scores (N = 100) with vs.
+- Only the publicly accessible subset of SCT-Bench was used (174 questions versus approximately 700 in the full dataset), covering fewer medical specialties and limiting statistical power compared to MedQA.
+
+=== COST (4 sentences) ===
+- Especially important in emergency, triage, or risksensitive settings, whenever the cost of missing a diagnosis far exceeds the cost of over-investigating or over-treating.
+- This one-step confidence elicitation approach is not highly accurate, but was employed for its simplicity and negligible additional cost.
+- Calibration Metrics Calibration metrics were computed using both self-elicited confidence and sample consistency as described in subsection 2.3.
+- Especially important in emergency, triage, or risk-sensitive settings, whenever the cost of missing a diagnosis far exceeds the cost of over-investigating or over-treating.

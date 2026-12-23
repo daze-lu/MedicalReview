@@ -1,0 +1,123 @@
+=== FIRST PAGES (title, authors, abstract) ===
+AgentArk: Distilling Multi-Agent Intelligence
+into a Single LLM Agent
+Yinyi Luo1∗ , Yiqiao Jin3 , Weichen Yu1 , Mengqi Zhang2 , Srijan Kumar3 , Xiaoxiao Li5 ,
+Weijie Xu4† , Xin Chen4 , Jindong Wang2†
+1 Carnegie Mellon University
+
+arXiv:2602.03955v3 [cs.AI] 23 May 2026
+
+4 Amazon
+
+2 William & Mary
+
+3 Georgia Institute of Technology
+
+5 University of British Columbia
+
+While large language model (LLM) multi-agent systems achieve superior reasoning performance through
+iterative debate, practical deployment is limited by their high computational cost and error propagation.
+This paper proposes AgentArk, a novel framework to distill multi-agent dynamics into the weights of a
+single model, effectively transforming explicit test-time interactions into implicit model capabilities.
+This equips a single agent with the intelligence of multi-agent systems while remaining computationally
+efficient. Specifically, we investigate three hierarchical distillation strategies across various models, tasks,
+scaling, and scenarios: reasoning-enhanced fine-tuning; trajectory-based augmentation; and processaware distillation. By shifting the burden of computation from inference to training, the distilled models
+preserve the efficiency of one agent while exhibiting strong reasoning and self-correction performance
+of multiple agents. They further demonstrate enhanced robustness and generalization across diverse
+reasoning tasks. We hope this work can shed light on future research on efficient and robust multi-agent
+development. Our code is at https://github.com/AIFrontierLab/AgentArk.
+
+1
+
+Introduction
+
+Multi-agent Systems (MAS), where multiple models interact through debate [11, 13, 17], critique [25, 67],
+and consensus [4], have demonstrated remarkable success in complex reasoning tasks [14]. By structuring
+reasoning as a multi-turn and multi-role dialogue, MAS can explore diverse hypotheses, uncover logical
+errors [59], and iteratively refine solutions [51]. However, this collaborative power is a double-edged sword
+that introduces systemic risks including computational overhead and vulnerability amplification. First, the
+reliance on multi-role and multi-turn dialogue causes inference latency and computational overhead to grow
+rapidly [23, 58]. In densely connected networks, computation can grow quadratically with the number of
+agents, making MAS prohibitively expensive for real-time [19, 24]. Second, while MAS can correct errors,
+they can also escalate them. In high-density interactions, individual biases or hallucinations can propagate
+and amplify across the group, leading to collective failures in robustness and safety [16, 42].
+These challenges naturally raise a fundamental question: Can a single model internalize the reasoning
+benefits of MAS without their high inference-time cost and collaborative vulnerabilities?
+The collective power of MAS, i.e., inference-time compute, suggests that the gains can possibly be
+“shifted forward”—internalized by a single model during offline learning [7, 38, 54]. While prior work
+shows that single models can absorb certain MAS reasoning benefits [5, 28, 29, 76], they are often limited
+to imitating final answers [15] or exhibiting shallow interaction traces [27, 35], failing to reproduce the
+core iterative conflict-and-refinement dynamics that underlie MAS reasoning [30]. Notably, recent evidence
+suggests that the structural design of MAS may play a secondary role in observed gains. [24] demonstrate that
+removing or perturbing ex
+
+=== SECTION HEADINGS ===
+Introduction | Related Work | Data Augmentation | Method | Data Generation and Knowledge Extraction | Experiments | Experimental Setup | Discussion | Conclusion | frameworks. arXiv preprint arXiv:2410.12853, 2024. | Data Generation Methods and Pipeline | Methods | Ablation Studies on PAD | Dataset Overview | Data Selection for Distillation with Data Augmentation | Ablation: PPO Comparison | Dataset | Data Scaling | Results for our three proposed methods are listed in Tables 9 to 13.
+
+=== BENCHMARK (first 12 of 22 sentences) ===
+- 5 Qwen3-8B Llama3-8B Gemma-7B Qwen3-1.7B Qwen3-0.6B 30 30 Improvement (%) Improvement (%) In-domain Performance Out-of-Domain Performance 6 20 4 10 2 0 0 RSFT DA PAD 2 RSFT DA PAD (a) In-domain (left) vs OOD (right) Qwen3-8B Llama3-8B Gemma-7B Qwen3-1.7B Qwen3-0.6B RSFT DA PAD 20 10 0 5 4 3 2 1 0 GSM8K MedMCQA MetaMathQA Math 7 6 8 8 7 Q3- L3- G- Q3-1.
+- We adopt diverse benchmarks: (1) MATH [32] and GSM8K [8] for mathematical reasoning; (2) MedMCQA [43] for domain-specific knowledge; (3) MetaMathQA (MMQA) [66] for augmented math; and (4) QASPER [10], HotpotQA [65] and QMSum [74] for multi-hop and long-form reasoning.
+- Figure 2 show the results tested on GSM8K and MedMCQA, respectively.
+- MetaMathQA exhibits the largest improvements, followed by GSM8K, while Math shows moderate gains and MedMCQA benefits the least.
+- By contrast, Math, with more formulaic or domain-specific tasks, shows moderate improvement, and MedMCQA, which relies heavily on specialized medical factual knowledge, benefits the least, implying that distillation contributes less when reasoning is minimal.
+- For both RSFT and DA, performance exhibits high variance as data scale grows: moderate data sizes can yield gains, while further scaling often leads to stagnation or even degradation, particularly for GSM8K and MedMCQA.
+- 50 Across both benchmarks, PAD consistently achieves 40 the strongest or near-strongest performance, indiGSM8K MedMCQA GSM8K MedMCQA cating that distilling process-level reasoning signals generalizes better than RSFT and DA.
+- We distill from Qwen3-32B to Qwen3-8B using GSM8K as the training dataset, and evaluate on both GSM8K and MedMCQA.
+- Medmcqa: A large-scale multisubject multi-choice dataset for medical domain question answering.
+- • Domain-specific knowledge: MedMCQA, focusing on medical exam-style multiple-choice questions.
+- In contrast, assigning a larger one yields gains across the GSM8K and MedMCQA test sets, even when the target policy remains lightweight.
+- Test set C.2 PRM LLM GSM8K MATH MedMCQA MMQA Avg GSM8K 0.6B 0.6B 8B 0.6B 0.6B 8B 8B 8B 42.84 42.84 88.48 88.63 42.68 42.53 88.55 88.70 42.46 42.91 88.40 88.48 42.53 42.23 88.63 88.56 42.63 42.63 88.52 88.59 MedMCQA 0.6B 0.6B 8B 0.6B 0.6B 8B 8B 8B 32.39 32.49 59.50 59.77 32.58 32.56 59.74 59.81 32.36 32.35 59.74 59.86 32.54 32.20 59.65 59.77 32.47 32.40 59.66 59.80 PPO vs.
+
+=== ARCHITECTURE (first 12 of 99 sentences) ===
+- This paper proposes AgentArk, a novel framework to distill multi-agent dynamics into the weights of a single model, effectively transforming explicit test-time interactions into implicit model capabilities.
+- This equips a single agent with the intelligence of multi-agent systems while remaining computationally efficient.
+- Specifically, we investigate three hierarchical distillation strategies across various models, tasks, scaling, and scenarios: reasoning-enhanced fine-tuning; trajectory-based augmentation; and processaware distillation.
+- We hope this work can shed light on future research on efficient and robust multi-agent development.
+- 1 Introduction Multi-agent Systems (MAS), where multiple models interact through debate [11, 13, 17], critique [25, 67], and consensus [4], have demonstrated remarkable success in complex reasoning tasks [14].
+- However, this collaborative power is a double-edged sword that introduces systemic risks including computational overhead and vulnerability amplification.
+- These challenges naturally raise a fundamental question: Can a single model internalize the reasoning benefits of MAS without their high inference-time cost and collaborative vulnerabilities?
+- Similarly, [22] systematically studies orchestration strategies under controlled benchmarks, showing that performance is largely driven by induced reasoning behaviors rather than agent topologies or protocols.
+- In this paper, we present a comprehensive investigation of multi-agent distillation for reasoning tasks.
+- AgentArk enables a single agent to acquire multi-agent reasoning ability.
+- PRM capacity matters more than student model size, while student capacity bounds multi-agent gains.
+- Expert Models 𝑦∗ Multi-Agent Debate Standard SFT 𝑟!
+
+=== BASELINE (first 12 of 29 sentences) ===
+- This paper proposes AgentArk, a novel framework to distill multi-agent dynamics into the weights of a single model, effectively transforming explicit test-time interactions into implicit model capabilities.
+- This equips a single agent with the intelligence of multi-agent systems while remaining computationally efficient.
+- These challenges naturally raise a fundamental question: Can a single model internalize the reasoning benefits of MAS without their high inference-time cost and collaborative vulnerabilities?
+- The collective power of MAS, i.e., inference-time compute, suggests that the gains can possibly be “shifted forward”—internalized by a single model during offline learning [7, 38, 54].
+- While prior work shows that single models can absorb certain MAS reasoning benefits [5, 28, 29, 76], they are often limited to imitating final answers [15] or exhibiting shallow interaction traces [27, 35], failing to reproduce the core iterative conflict-and-refinement dynamics that underlie MAS reasoning [30].
+- Therefore, a single agent should learn to internalize the reasoning dynamics, allowing for generating, evaluating, and refinement with one forward pass.
+- AgentArk enables a single agent to acquire multi-agent reasoning ability.
+- Our extensive experiments show that all three reasoning-centric distillation methods can boost the performance of single agents.
+- To avoid the above issues, recent work has explored distilling multi-agent reasoning into a single model [36, 44, 53, 72].
+- We mainly compare three distillation methods in §3: RSFT, DA, and PAD, with single-agent and the vanilla multi-agent debate as baselines.
+- Overall speaking, AgentArk significantly improves the performance of a single agent by 4.8% and only slightly worse than the vanilla MAS.
+- The offline training cost is shown in Appendix D.3, which is mild and does not affect the inference efficiency of a single agent.
+
+=== ABLATION (10 sentences) ===
+- These challenges naturally raise a fundamental question: Can a single model internalize the reasoning benefits of MAS without their high inference-time cost and collaborative vulnerabilities?
+- When both teacher and student are drawn from the Qwen-3 family, distillation yields stable but relatively moderate improvements, with smaller variants (1.7B and 0.6B) consistently benefiting more than the 8B model, indicating that same-family distillation mainly alleviates capacity constraints rather than inducing substantial representational changes.
+- We further conduct detailed PRM ablation studies to analyze its effects (Appendix C).
+- This example demonstrates that the distilled single-agent model acquires the multi-agent reasoning patterns: its reasoning is more structured, logically coherent, and self-consistent, producing the correct answer without the repeated self-corrections seen in the baseline single-agent model.
+- Student Model Single RSFT Qwen3-1.7B Gemma-7B 69.14 51.10 DA PAD 69.67 69.63 69.69 52.95 53.77 53.21 in Table 2a, AgentArk consistently improves student performance across all MAS variants and distillation strategies, showing that our approach captures transferable reasoning patterns at the level of interaction dynamics, rather than overfitting to a particular multi-agent algorithm.
+- 16 Appendix Table of Contents A Data Generation Methods and Pipeline A.1 Dataset Overview A.2 Multi-Agent Data Generation A.3 Correctness Filtering A.4 Data Selection for Distillation with Data Augmentation B Methods B.1 Process Reward Model: Contrastive Loss Design B.2 Ablation: PPO Comparison C Ablation Studies on PAD C.1 PRM Modeling and Policy Separation C.2 PPO vs.
+- 19 B.2 Ablation: PPO Comparison In addition to GRPO, we also experimented with standard Proximal Policy Optimization (PPO) [46] to verify the benefits of group-wise relative updates.
+- The comparison between GRPO and PPO in our ablation (Table X) demonstrates that GRPO achieves more stable learning and higher final reasoning accuracy, validating the benefit of group-relative updates.
+- Â = C Ablation Studies on PAD C.1 PRM Modeling and Policy Separation We study the role of PRM by explicitly separating the model used to learn process rewards from the model used to train the final policy.
+- Table 4: Ablation on PRM and LLM role separation.
+
+=== COST (first 12 of 30 sentences) ===
+- First, the reliance on multi-role and multi-turn dialogue causes inference latency and computational overhead to grow rapidly [23, 58].
+- These challenges naturally raise a fundamental question: Can a single model internalize the reasoning benefits of MAS without their high inference-time cost and collaborative vulnerabilities?
+- The collective power of MAS, i.e., inference-time compute, suggests that the gains can possibly be “shifted forward”—internalized by a single model during offline learning [7, 38, 54].
+- coordination among multiple agents, which incurs substantial computational cost and latency [39, 48, 56, 57].
+- The offline training cost is shown in Appendix D.3, which is mild and does not affect the inference efficiency of a single agent.
+- We measure the perplexity ([2]; details in Appendix E.1) of distilled models on held-out samples from GSM8K, focusing on reasoning tokens using Qwen3-32B and 0.6B as the teacher and student models, respectively.
+- Perplexity measures how well a model predicts the next token in a sequence; lower values indicate the model’s reasoning steps are more predictable and coherent, aligning with our goal of producing structured reasoning trajectories.
+- (4) Implication for foundation models: Our study suggests that it is promising to leverage MAS to augment single LLMs, which will dramatically reduce cost with improved performance.
+- Moreover, the distillation on small models implies that small language models can be significantly enhanced by MAS, highlighting promise for lightweight and cost-effective deployment of foundation models.
+- The cost of dynamic reasoning: Demystifying ai agents and test-time scaling from an ai infrastructure perspective.
+- The social cost of intelligence: Emergence, propagation, and amplification of stereotypical bias in multi-agent systems.
+- Learning latency-aware orchestration for parallel multi-agent systems.

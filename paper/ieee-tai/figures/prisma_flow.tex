@@ -1,0 +1,89 @@
+% figures/prisma_flow.tex -- Fig. 1, PRISMA 2020 flow diagram (item 16a), full text width; every count
+% is a generated macro. Stages follow the PRISMA 2020 template (Identification, Screening, Included).
+% Main search: \FlowDecided full texts decided before extraction (S3_final.csv) and \DvLateScreened
+% screened in duplicate afterwards (S3_merged.csv minus S3_final.csv), drawn apart (dashed).
+% Records excluded at screening and reports not retrieved are given inside the flow boxes to save space
+% (stated in the caption).
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  stage/.style={font=\scriptsize\bfseries, anchor=west},
+  box/.style={draw, rounded corners=2pt, align=left, inner sep=3pt, anchor=north west},
+  arm/.style={box, text width=4.35cm},
+  excl/.style={box, text width=2.75cm, fill=black!6},
+  wait/.style={box, text width=2.75cm, dashed},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick}]
+
+\def\xm{1.55}\def\xe{6.45}\def\xs{9.55}\def\xf{14.45}
+
+% row 1: identification
+\node[arm] (m1) at (\xm,0) {\textbf{Main search} (25 September 2026). Databases, seven sources
+($n=\SrcMainDatabases$); citation search of nine benchmark papers ($n=\SrcCitations$); total
+$n=\FlowIdentified$};
+\node[excl] (e1) at (\xe,0) {Duplicates removed ($n=\FlowDuplicates$)};
+\node[arm] (s1) at (\xs,0) {\textbf{Supplementary search.} OpenAlex ($n=\SrcOpenAlex$); Embase, Scopus,
+Web of Science ($n=\SuppExportedTotal$); total $n=\SuppRouteIdentified$. Cochrane: $n=\SuppCochraneHits$,
+not exportable};
+\node[excl] (f1) at (\xf,0) {Already screened in the main search, or duplicates ($n=\SuppRouteRemoved$);
+a further \BacklogCarriedOver\ kept the decision of the record they duplicate};
+
+% row 2: screening of records
+\node[arm] (m2) at (\xm,-1.45) {Titles screened ($n=\FlowScreened$; excluded $\FlowSOneExcluded$);
+titles and abstracts screened ($n=\FlowSTwoScreened$; excluded $\FlowSTwoExcluded$)};
+\node[arm] (s2) at (\xs,-1.45) {New records ($n=\BacklogRecords$). Titles screened
+($n=\BacklogScreened$; excluded $\BacklogSOneExcluded$); titles and abstracts ($n=\BacklogSTwoScreened$;
+excluded $\BacklogSTwoExcluded$)};
+
+% row 3: reports
+\node[arm] (m3) at (\xm,-2.85) {Reports sought ($n=\FlowSought$); not retrieved ($n=\FlowNotRetrieved$);
+assessed for eligibility ($n=\FlowAssessed$), of which decided before extraction ($n=\FlowDecided$)};
+\node[excl] (e3) at (\xe,-2.85) {Excluded ($n=\FlowExcludedReports$): not a multi-agent system
+\FlowExclXOne; not an examination multiple-choice task \FlowExclXTwo; not original research
+\FlowExclXSeven; no extractable result \FlowExclXFive; no baseline \FlowExclXSix};
+\node[wait] (w3) at ([yshift=-0.2cm]e3.south west) {Screened after extraction ($n=\DvLateScreened$):
+excluded \DvLateExcluded; included \DvLateIncluded, not yet extracted; disagreement pending
+\DvLatePending};
+\node[arm] (s3) at (\xs,-2.85) {Reports sought ($n=\BacklogSought$); not retrieved
+($n=\BacklogNotRetrieved$); full texts obtained ($n=\BacklogAssessed$)};
+\node[excl] (f3) at (\xf,-2.85) {Excluded ($n=\BacklogExcludedReports$): not a multi-agent system
+\BacklogExclXOne; not an examination multiple-choice task \BacklogExclXTwo; not original research
+\BacklogExclXSeven; no extractable result \BacklogExclXFive; no baseline \BacklogExclXSix; reason not yet
+coded \BacklogExclUncoded};
+\node[wait] (v3) at ([yshift=-0.2cm]f3.south west) {Awaiting decision: full text not yet reviewed
+($n=\BacklogPendingDecisions$)};
+
+% row 4: included
+\node[arm] (m4) at (\xm,-6.1) {\textbf{Included}: \FlowIncludedStudies\ studies (\FlowIncludedReports\
+reports; by report, peer-reviewed \IncPublished, preprint \IncPreprint, not recorded \IncPubUnknown).
+Primary analysis: \MainK\ studies, \MainN\ comparisons; preprint-only and other studies not admitted:
+Table~S2};
+\node[arm] (s4) at (\xs,-6.1) {\textbf{Included}: \BacklogIncludedReports\ reports (peer-reviewed
+\BacklogIncPublished, preprint \BacklogIncPreprint); not yet grouped into studies or extracted};
+
+% arrows (horizontal arrows leave at the height of the target box)
+\draw[arr] (m1.south) -- (m2.north);
+\draw[arr] (m1.east |- e1.west) -- (e1.west);
+\draw[arr] (s1.south) -- (s2.north);
+\draw[arr] (s1.east |- f1.west) -- (f1.west);
+\draw[arr] (m2.south) -- (m3.north);
+\draw[arr] (s2.south) -- (s3.north);
+\draw[arr] (m3.south) -- (m4.north);
+\draw[arr] (m3.east |- e3.west) -- (e3.west);
+\draw[arr] (m3.east) -- ++(0.12,0) |- (w3.west);
+\draw[arr] (s3.south) -- (s4.north);
+\draw[arr] (s3.east |- f3.west) -- (f3.west);
+\draw[arr] (s3.east) -- ++(0.12,0) |- (v3.west);
+
+% stage labels (PRISMA 2020)
+\node[stage] at (0,-0.45) {Identification};
+\node[stage] at (0,-2.6) {Screening};
+\node[stage] at (0,-6.55) {Included};
+\end{tikzpicture}
+\caption{PRISMA 2020 flow of records. The main and supplementary searches were screened separately
+under the same rules; only the main search enters the analyses. Records excluded at screening and
+reports not retrieved are given within the flow boxes. Dashed boxes enter no synthesis. Preprint-only
+studies are counted as included; they enter only sensitivity analysis S8
+(Section~\ref{sec:methods-eligibility}).}
+\label{fig:prisma}
+\end{figure*}

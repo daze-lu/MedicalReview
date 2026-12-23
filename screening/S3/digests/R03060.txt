@@ -1,0 +1,123 @@
+=== FIRST PAGES (title, authors, abstract) ===
+HALO: Hierarchical Autonomous Logic-Oriented
+Orchestration for Multi-Agent LLM Systems
+
+arXiv:2505.13516v1 [cs.MA] 17 May 2025
+
+Zhipeng Hou∗
+Nanjing University of Posts and Telecommunications
+japhonehou@gmail.com
+Junyi Tang
+Nanjing University of Posts and Telecommunications
+b23012214@njupt.edu.cn
+
+Yipeng Wang
+Chongqing University
+yipengxw@gmail.com
+
+Abstract
+Recent advancements in Multi-Agent Systems (MAS) powered by Large Language
+Models (LLMs) have demonstrated tremendous potential in diverse task scenarios. Nonetheless, existing agentic systems typically rely on predefined agent-role
+design spaces and static communication structures, limiting their adaptability as
+well as flexibility in complex interaction environments and leading to subpar performance on highly specialized and expert-level tasks. To address these issues,
+we introduce HALO, a multi-agent collaboration framework based on a hierarchical reasoning architecture. Specifically, we incorporate a high-level planning
+agent for task decomposition, mid-level role-design agents for subtask-specific
+agent instantiation, and low-level inference agents for subtask execution. Particularly, subtask execution is reformulated as a structured workflow search problem,
+where Monte Carlo Tree Search (MCTS) systematically explores the agentic action
+space to construct optimal reasoning trajectories. Additionally, as the majority
+of users lack expertise in prompt engineering, we leverage an Adaptive Prompt
+Refinement module to transform raw queries into task-specific prompts. Empirical
+evaluations on Code Generation (HumanEval), General Reasoning (MMLU), and
+Arithmetic Reasoning (MATH) benchmark datasets highlight the effectiveness of
+HALO, yielding a 14.4% average improvement over state-of-the-art baselines.
+Notably, HALO achieves up to 13.3% performance gain on the Moral Scenarios
+subject in the MMLU benchmark and up to 19.6% performance gain on the Algebra subarea in the MATH benchmark, indicating its advanced proficiency in
+tackling highly specialized and expert-level tasks. The code repository is available
+at https://github.com/23japhone/HALO.
+
+1
+
+Introduction
+
+Large Language Models (LLMs), such as OpenAI o3 [1] and Deepseek R1 [2], have demonstrated
+remarkable capabilities in both language understanding and reasoning. These advancements unlock
+tremendous potential for LLM-based multi-agent systems to address a broad spectrum of downstream
+tasks, including code generation [3, 4], mobile device control [5, 6], video gaming [7] and opendomain question answering [8, 9]. Consequently, the formulation of effective agentic systems is
+crucial to fully harnessing the capabilities of LLMs across diverse downstream applications.
+∗
+
+First author and corresponding author, correspondence to japhonehou@gmail.com
+
+Preprint. Under review.
+
+User Query
+Which of the following is true about Cushing's Syndrome?
+A. It is due to a deficiency of cortisol hormone
+B. Enlarged extremities are commonly seen
+C. Osteoporosis is not a feature
+D. Moon face and buffalo hump are characteristic of the disease
+
+“To tackle this complex clinical question, I formulated the first subtask: evaluate the defining
+characteristics of the syndrome and determine which of the given options accurately reflects its
+clinical profile.
+This subtask requires a blend of literature-based inquiry, statistical insight, and domain-specific
+medical expertise. Consequently, I have decomposed the objective accordingly and prepared it for
+delegati
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related work | Method | Experiments | Experimental setup | Abstract Algebra | Ablation study | Conclusion | method or errors), return **"fail"**.
+
+=== BENCHMARK (first 12 of 14 sentences) ===
+- Empirical evaluations on Code Generation (HumanEval), General Reasoning (MMLU), and Arithmetic Reasoning (MATH) benchmark datasets highlight the effectiveness of HALO, yielding a 14.4% average improvement over state-of-the-art baselines.
+- Notably, HALO achieves up to 13.3% performance gain on the Moral Scenarios subject in the MMLU benchmark and up to 19.6% performance gain on the Algebra subarea in the MATH benchmark, indicating its advanced proficiency in tackling highly specialized and expert-level tasks.
+- Extensive experiments (detail in Section 4.2) demonstrate that HALO outperforms strong baselines across Code Generation (HumanEval) [14], General Reasoning (MMLU) [15], and Arithmetic 2 Reasoning (MATH) [16] benchmarks, yielding a 14.4% average improvement.
+- Metrics include pass@1 (%) for HumanEval, accuracy (%) for MMLU as well as MATH, and Avg.
+- We use the MMLU [15] dataset, which spans 57 subjects with 15,908 questions.
+- 7 Table 3: Performance comparison on five abstract subjects selected from the MMLU dataset.
+- Additionally, we present performances of executing five abstract subjects from the MMLU in Table 3 and three computationally intensive subareas from the MATH in Figure 3.
+- 69.1%), 24.0% in MMLU accuracy (81.6% vs.
+- To further evaluate the capability of HALO in solving professionally demanding tasks, we conduct fine-grained comparisons on difficult subdomains from MMLU and MATH datasets, as reported in Table 3 and Figure 3.
+- On the abstract MMLU subjects, HALO achieves substantial improvements over the strongest baseline (ADAS [44]), with an average accuracy of 70.8% compared to 56.4%, marking a 14.4% gain.
+- 73.3 70 54.1 50 50 78.6 75.4 73.5 44.7 HumanEval MMLU MATH Avg.
+- 4.3 Ablation study To evaluate the impact of HALO components, we conduct ablation studies by individually removing components to measure performances on HumanEval, MMLU, and MATH.
+
+=== ARCHITECTURE (first 12 of 48 sentences) ===
+- To address these issues, we introduce HALO, a multi-agent collaboration framework based on a hierarchical reasoning architecture.
+- These advancements unlock tremendous potential for LLM-based multi-agent systems to address a broad spectrum of downstream tasks, including code generation [3, 4], mobile device control [5, 6], video gaming [7] and opendomain question answering [8, 9].
+- Hierarchical Reasoning Stack The highest-scoring agent continues, iterating until task completion or depth limit.
+- Together, these challenges underscore two fundamental problems: (1) how can agentic systems self-organize and coordinate in unfamiliar environments with minimal manual intervention; and (2) how can user queries be refined to improve the overall efficiency and effectiveness of multi-agent collaboration?
+- In response, we introduce HALO, a Hierarchical Autonomous Logic-Oriented Orchestration framework focused on addressing complex interaction environments and expert-domain reasoning tasks.
+- This module comprises four collaborative agents responsible for different phase of prompt refinement, ranging from query parsing to final synthesis.
+- The second stage is Hierarchical Reasoning Stack (detail in Section 3.3), which employs a three-tier multi-agent collaboration architecture.
+- The third stage is Workflow Search Engine (detail in Section 3.4), which explores low-level inference agents collaboration and constructs optimal workflows.
+- The key contributions of this work are as follows: • We introduce a novel framework named HALO for task-oriented agent collaboration in three stages, marking a significant advancement beyond the limitations of expert insight and manually-designed policies.
+- CAMEL [12] integrates a task-planner agent that generates role prompts to guide multi-agent interactions through instruction-driven simulation.
+- 2.2 Role design in LLM-based architecture Role design has become a central theme in recent multi-agent architectures.
+- TPTU [20] and DyLAN [21] adopt hierarchical or layered structures where agents can delegate, transform, or refine responsibilities as collaboration progresses.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- Empirical evaluations on Code Generation (HumanEval), General Reasoning (MMLU), and Arithmetic Reasoning (MATH) benchmark datasets highlight the effectiveness of HALO, yielding a 14.4% average improvement over state-of-the-art baselines.
+- Extensive experiments (detail in Section 4.2) demonstrate that HALO outperforms strong baselines across Code Generation (HumanEval) [14], General Reasoning (MMLU) [15], and Arithmetic 2 Reasoning (MATH) [16] benchmarks, yielding a 14.4% average improvement.
+- • Experiments across three diverse tasks show that our method outperforms state-of-the-art baselines, confirming the effectiveness and adaptability of HALO across complex interaction environments and expert-domain reasoning tasks.
+- 6 Table 2: Performance comparison of HALO against competitive baselines across three benchmarks.
+- Baseline Type Method Benchmarks Structure Avg.
+- We compare HALO with six competitive baselines across three categories, including single-agent frameworks (ReAct [11]), static multi-agent systems (CAMEL [12], LLM-Debate [43]), and dynamic multi-agent orchestration methods (DyLAN [21], AgentVerse [33], ADAS [44]).
+- To ensure fair comparison, we use the same number of few-shot examples across all methods and merely equip HALO with the code interpreters as tools in the code generation task (detail in Appendix D).
+- 4.2 Main results We conduct extensive experiments to compare HALO against six baselines on three tasks and report the results based on GPT-4o in Table 2.
+- Unlike frameworks such as ReAct [11], which require a single agent to simultaneously manage planning, reasoning, and reflection, HALO distributes these responsibilities across the hierarchical reasoning architecture dedicated to task decomposition, role instantiation, and subtask inference.
+- 52.0%), highlighting the advantages of hierarchical reasoning architecture over monolithic single-agent reasoning.
+- As a result in Table 2, HALO outperforms the strongest baseline (ADAS) by 14.6% on average (78.6% vs.
+- HALO consistently outperforms all baselines on these challenging problems.
+
+=== ABLATION (3 sentences) ===
+- Figure 4: Ablation study of removing the Adaptive Prompt Refinement module and the highlevel planning agent on GPT-4o across three benchmarks.
+- 4.3 Ablation study To evaluate the impact of HALO components, we conduct ablation studies by individually removing components to measure performances on HumanEval, MMLU, and MATH.
+- We remove the high-level planning agent and treat the refined user query Q∗ as a single-step task without iterative decomposition.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- We use the MMLU [15] dataset, which spans 57 subjects with 15,908 questions.
+
+=== COST (3 sentences) ===
+- The scoring agent (j) computes a quality score value ṽk ∈ [0, 1] to reflect the effectiveness of the generated output (detail in Appendix B).
+- The updated value of a node ak is computed as follows: P (i) (i) (j † ) (j) vk · nk + λ(ℓ̃k ) + ṽk (i)∗ vk (j) = (i) ãk ∈Child(ak ) (i) (11) (i) nk + |Child(ak )| (j † ) (j † ) where ℓ̃k denotes the terminal status label of the simulated leaf node agent ãk (i) trajectory and Child(ak ) refers to the set of its simulated children.
+- We implement HALO and conduct these experiments by using GPT-4o [45], with the random seed of 10, temperature setting of 0.8, and max tokens limit of 2048.

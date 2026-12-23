@@ -1,0 +1,74 @@
+=== FIRST PAGES (title, authors, abstract) ===
+LLM-based multi-agent system for neuro-ophthalmic diagnosis and personalized treatment planning
+Edited by: Pengjie Qin, Chinese Academy of Sciences (CAS), China
+Reviewed by: Xingcheng Pu, Chongqing University of Posts and Telecommunications, China
+Hao Zhang, Chongqing Technology and Business University, China
+*Correspondence: Wenmiao Wang e1351718@u.nus.edu
+AbstractIntroductionOphthalmic findings can non-invasively reflect nervous-system status. We present an LLM-based multi-agent framework that preserves diagnostic uncertainty to support neuro-ophthalmic screening and referral.MethodsHeterogeneous inputs (clinical text/PDFs and optional fundus/OCT images) are normalized by an Information Collection Agent. A Diagnosis Agent ensembles multiple LLMs and, when available, a CNN image branch; outputs are aggregated with an uncertainty-aware fusion.ResultsAcross a curated ophthalmic corpus, the multi-agent framework improves robustness over single-model baselines and produces multi-candidate distributions suitable for downstream triage and monitoring.DiscussionUncertainty-aware, multi-candidate predictions align with clinical decision-making under ambiguity and suggest future work on calibration and knowledge-layer fusion.Keywords: neuro-ophthalmology, multi-agent systems, large language models (LLMs), retinal neurodegeneration, glaucoma, age-related macular degeneration (AMD), multimodal integration, uncertainty-aware diagnosis
+Abstract
+Introduction
+Ophthalmic findings can non-invasively reflect nervous-system status. We present an LLM-based multi-agent framework that preserves diagnostic uncertainty to support neuro-ophthalmic screening and referral.
+Methods
+Heterogeneous inputs (clinical text/PDFs and optional fundus/OCT images) are normalized by an Information Collection Agent. A Diagnosis Agent ensembles multiple LLMs and, when available, a CNN image branch; outputs are aggregated with an uncertainty-aware fusion.
+Results
+Across a curated ophthalmic corpus, the multi-agent framework improves robustness over single-model baselines and produces multi-candidate distributions suitable for downstream triage and monitoring.
+Discussion
+Uncertainty-aware, multi-candidate predictions align with clinical decision-making under ambiguity and suggest future work on calibration and knowledge-layer fusion.
+Keywords: neuro-ophthalmology, multi-agent systems, large language models (LLMs), retinal neurodegeneration, glaucoma, age-related macular degeneration (AMD), multimodal integration, uncertainty-aware diagnosis
+Received 2025 Aug 19; Accepted 2025 Sep 16; Collection date 2025.
+1 Introduction
+1.1 Background and motivation
+The retina is an accessible extension of the central nervous system, making ocular findings informative for brain health and neurodegeneration. Prior research has identified shared mechanisms between age-related macular degeneration (AMD) and neurodegenerative disorders, as well as links between AMD and cognitive decline (Marchesi et al., 2021; Strafella et al., 2021; Baker et al., 2009). Recent multimodal studies further support retinal imaging traits as potential biomarkers for brain abnormalities and neurological disease trajectories (Zhao et al., 2024).
+Beyond AMD, neuro-ocular interactions appear in other conditions. Sleep and circadian disruption have been associated with increased glaucoma risk, consistent with the circadian physiology of intraocular pressure and sleep-wake dysregulation (Ciulla et al., 2020; Sun, 2022). Neuroc
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Results | Discussion | 1 Introduction | 3 Methods | 4 Experiments and results | 4.2 Dataset | 4.4 Evaluation protocol | Method | 4.6 Results | 5 Discussion | 5.6 Limitations | 6 Conclusion | Data availability statement | Data Availability Statement
+
+=== ARCHITECTURE (first 12 of 39 sentences) ===
+- We present an LLM-based multi-agent framework that preserves diagnostic uncertainty to support neuro-ophthalmic screening and referral.MethodsHeterogeneous inputs (clinical text/PDFs and optional fundus/OCT images) are normalized by an Information Collection Agent.
+- A Diagnosis Agent ensembles multiple LLMs and, when available, a CNN image branch; outputs are aggregated with an uncertainty-aware fusion.
+- Results Across a curated ophthalmic corpus, the multi-agent framework improves robustness over single-model baselines and produces multi-candidate distributions suitable for downstream triage and monitoring.
+- Discussion Uncertainty-aware, multi-candidate predictions align with clinical decision-making under ambiguity and suggest future work on calibration and knowledge-layer fusion.
+- Keywords: neuro-ophthalmology, multi-agent systems, large language models (LLMs), retinal neurodegeneration, glaucoma, age-related macular degeneration (AMD), multimodal integration, uncertainty-aware diagnosis Received 2025 Aug 19; Accepted 2025 Sep 16; Collection date 2025.
+- 1.2 Problem statement and approach We address these needs with an LLM-based multi-agent framework focused on ophthalmic data yet designed for neuroscience-oriented screening and referral.
+- A multi-LLM ensemble—optionally combined with a CNN image classifier—produces probability distributions over common retinal conditions; fusion strategies include a rank-based baseline and a reliability-plus-entropy aggregator.
+- Implementation details build on multi-agent principles described in prior research (Li et al., 2024).
+- 2 Related research Recent progress in large language models (LLMs) and multi-agent collaboration has accelerated the development of medical automation.
+- 2.1 Task decomposition in medical scenarios A core strategy in multi-agent systems is task decomposition: specialized agents tackle subtasks (evidence retrieval, classification, and decision aggregation) and exchange intermediate outputs.
+- demonstrate a clinically oriented multi-agent pipeline for medical necessity justification, showing modular scalability and maintainability that map naturally to our information collection and diagnosis agents (Pandey et al., 2024).
+- 2.3 Bottom-up aggregation and collaborative reasoning Clinical checklists or hierarchical decision trees benefit from bottom-up aggregation: leaf-level assessments are reconciled at higher-level nodes by an integrating agent.
+
+=== BASELINE (first 12 of 25 sentences) ===
+- Results Across a curated ophthalmic corpus, the multi-agent framework improves robustness over single-model baselines and produces multi-candidate distributions suitable for downstream triage and monitoring.
+- Single-model pipelines that output a single label are often ill-suited to comorbidity and incomplete information.
+- A multi-LLM ensemble—optionally combined with a CNN image classifier—produces probability distributions over common retinal conditions; fusion strategies include a rank-based baseline and a reliability-plus-entropy aggregator.
+- 2.2 Retrieval-augmented generation and chain of thought Retrieval-Augmented Generation (RAG) reduces hallucinations by grounding LLM outputs in retrieved evidence, and Chain-of-Thought (CoT) improves interpretability by externalizing intermediate reasoning.
+- Fusion includes a rank-based baseline and a reliability-plus-entropy aggregator calibrated on a small subset of training data.
+- 3.3.2 Rationale for LLM-based multi-agent inference over conventional CNN baselines The present task primarily requires reasoning over clinical narratives and PDF reports and only secondarily over ocular images; the majority of records in our corpus are text-only, with retinal/OCT images available for a minority subset.
+- LLM ensembles naturally expose calibrated distributions over hypotheses via fusion and can be coupled with retrieval and chain-of-thought methods to surface supporting evidence and rationale.
+- In contrast, a simple CNN baseline—even if available—would neither address text-heavy cases nor provide a unified mechanism for cross-modal evidence integration.
+- With substantially larger image cohorts, we plan to benchmark dedicated CNN/ViT baselines under the same fusion interface.
+- 3.3.8 Fusion strategies: rank-based baseline (1/r) For each submodel, diseases are ranked by descending probability.
+- This baseline ignores submodel quality but provides a transparent reference (Barabucci et al., 2024).
+- Final evaluation proceeds on the held-out test cases: (i) per-LLM single-model top-1 accuracy; (ii) the rank-based fusion accuracy; and (iii) the reliability-plus-entropy fusion accuracy.
+
+=== ABLATION (3 sentences) ===
+- Provenance metadata (time, source, and processing versions) persisted with every artifact to facilitate audits and ablation analyses.
+- We screened augmented texts to remove exact or near-duplicate variants of evaluation items and audited prompt templates to ensure no label names were embedded.
+- 4.3 Models and conditions Six LLM variants were evaluated, yielding per-case five-way distributions.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- 4.2 Dataset A total of 200 cases were assembled from publicly accessible ophthalmic sources and educational repositories (Review of Ophthalmology, 2025; Yiu, 2025; Digital Journal of Ophthalmology, 2025; University of Iowa Department of Ophthalmology and Visual Sciences, 2025), with controlled text augmentation guided by clinical priors.
+- Reliability on the calibration subset (20 cases).
+- First, the dataset is modest (200 cases in total, with ~60 held out for testing), and it includes a portion of model-augmented records; small-sample variance can therefore affect calibration estimates and submodel ranking.
+
+=== COST (9 sentences) ===
+- The objective is to preserve uncertainty while harmonizing entities, measurements, and image-derived descriptors so that downstream modules can compute multi-candidate hypotheses without additional data collection.
+- In practice, robust biomedical NLP resources (e.g., scispaCy) provide tokenization, biomedical NER, and linkers that reduce variance across lay and professional phrasing (Neumann et al., 2019).
+- Visual features are computed using established convolutional backbones (e.g., residual networks) to encode disease-relevant patterns while remaining model-agnostic for subsequent classifiers (He et al., 2016).
+- The split uses a fixed random seed to ensure reproducibility, and the calibration subset size matches the reliability-estimation budget described below.
+- This design preserves the original experiments (including the calibration budget and candidate set) while improving robustness.
+- 3.3.10 Calibration and evaluation protocol Calibration uses a small, fixed subset drawn from the training portion to compute αi for each submodel; these values are not tuned on the test set.
+- The per-case runtime is dominated by parallel API calls to a small set of LLMs; when present, the image branch performs a single forward pass of a lightweight CNN.
+- Hence, latency is primarily governed by API round-trip time rather than local compute.
+- 4.2.2 Augmentation safeguards and leakage controls To avoid leakage, augmentation prompts never exposed gold labels verbatim and used neutral descriptors rather than label tokens.

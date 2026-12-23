@@ -1,0 +1,98 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Exploring the Inquiry-Diagnosis Relationship with Advanced Patient
+Simulators
+Zhaocheng Liu, Quan Tu† , Wen Ye, Yu Xiao, Zhishou Zhang,
+Hengfu Cui, Yalun Zhu, Qiang Ju, Shizheng Li, Jian Xie
+Baichuan Inc.
+†
+Gaoling School of Artificial Intelligence, Renmin University of China
+lio.h.zen@gmail.com, quantu@ruc.edu.cn,
+{yewen, xiaoyu, zhangzhishou, cuihengfu}@baichuan-inc.com
+{zhuyalun, liulifeng, lishizheng, richard}@baichuan-inc.com
+Correspondence: liulifeng@baichuan-inc.com
+
+Abstract
+
+arXiv:2501.09484v2 [cs.CL] 11 Mar 2025
+
+Recently, large language models have shown
+great potential to transform online medical consultation. Despite this, most research targets
+improving diagnostic accuracy with ample information, often overlooking the inquiry phase.
+Some studies try to evaluate or refine doctor
+models by using prompt-engineered patient
+agents. However, prompt engineering alone
+falls short in accurately simulating real patients. We need to explore new paradigms for
+patient simulation. Furthermore, the relationship between inquiry and diagnosis remains
+unexplored. This paper extracts dialogue strategies from real doctor-patient conversations to
+guide the training of a patient simulator. Our
+simulator shows higher anthropomorphism and
+lower hallucination rates, using dynamic dialogue strategies. This innovation offers a more
+accurate evaluation of diagnostic models and
+generates realistic synthetic data. We conduct
+extensive experiments on the relationship between inquiry and diagnosis, showing they adhere to Liebig’s law: poor inquiry limits diagnosis effectiveness, regardless of diagnostic
+skill, and vice versa. The experiments also
+reveal substantial differences in inquiry performance among models. To delve into this phenomenon, the inquiry process is categorized
+into four distinct types. Analyzing the distribution of inquiries across these types helps explain the performance differences. The weights
+of our patient simulator are available here.
+
+1
+
+Introduction
+
+Online medical consultation (OMC) (Al-Mahdi
+et al., 2015; Kessler, 2023), emerges as a revolutionary medical service that significantly improves
+the accessibility of healthcare, particularly in areas lacking adequate medical resources. However,
+compared to traditional face-to-face consultations,
+online consultations present notable limitations.
+The absence of direct physical examinations and
+auxiliary diagnostic tools requires physicians to
+
+depend entirely on inquiries to collect necessary
+information. This reliance limits a comprehensive
+evaluation of the patient’s health condition and substantially complicates the diagnostic process.
+In recent years, large language models (LLMs)
+have demonstrated remarkable capabilities across
+various domains and tasks. Notably, models such
+as OpenAI’s o1 (OpenAI, 2024b) have introduced
+groundbreaking reasoning abilities by employing techniques akin to an internalized chain-ofthought (Wei et al., 2022) process. Building on the
+core strengths of general-purpose LLMs, domainspecific models (Tian et al., 2023; Saab et al., 2024;
+Chen et al., 2024; Zhang et al., 2024; Singhal et al.,
+2025) tailored for healthcare have also emerged.
+In the field of clinical medicine, numerous studies (Jin et al., 2021, 2019; Xie et al., 2024; Tu
+et al., 2024; Schmidgall et al., 2024; Liu et al.,
+2024b) have validated the performance of these
+models, suggesting their potential for transformative applications in medical practice. For instance,
+on the MedQA (USMLE) benc
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluation, our patient simulator shows a notable | Methods | Evaluation Results | Experimental Setup | results is challenging even with strong diagnostic | Related Works | Conclusion | Limitations | data are in Chinese, we chose to synthesize only | methods in natural language processing (EMNLP), | evaluations remains below 1%.
+
+=== BENCHMARK (7 sentences) ===
+- For instance, on the MedQA (USMLE) benchmark (Jin et al., 2021), models like GPT-4 (Achiam et al., 2023) with MedPrompt (Nori et al., 2023), Med-GeminiL 1.0 (Saab et al., 2024), and o1-preview (Xie et al., 2024) have achieved performance levels surpassing those of human experts.
+- This synthesis relies on two types of inputs: (1) patient records (similar to context in MedQA), and (2) our curated dialogue strategy set.
+- The patient side uses our patient simulator and medical records from AgentClinic’s MedQA-Extend.
+- The MedQA (Jin et al., 2021) dataset contains question-answer pairs derived from the US, Mainland China, and Taiwan Medical Licensing Exams.
+- And similar multiple-choice formats are employed by PubMedQA (Jin et al., 2019), MedMCQA (Pal et al., 2022), MMLU clinical topics (Hendrycks et al., 2020), and MultiMedQA (Singhal et al., 2023).
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (4 sentences) ===
+- Dynamic benchmarks assess the performance of doctor models through role-playing scenarios involving doctors and patients, utilizing LLMs.
+- Interactive agents: Simulating counselor-client psychological counseling via role-playing llm-to-llm interactions.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- D The Discussion of Inquiry Type The detailed discussion of four inquiry types is presented below.
+
+=== BASELINE (10 sentences) ===
+- • Baselines tend to provide more comprehensive symptom descriptions, reducing the need for inquiries, which does not align with actual scenarios, as highlighted in red.
+- Figure 1: Our patient simulator (right) is compared to the baseline simulator (prompt engineering with GPT-4o, left) using identical patient records and doctor model.
+- And there is a significant improvement in anthropomorphism, with our simulator scoring 0.87, outperforming the strongest baseline of 0.31.
+- Although our simulator exhibits a higher rate of unrelated responses at 4.79%, compared to the best baseline of 0.93%, this does not necessarily indicate inferior model performance.
+- The experimental results presented in Table 1 demonstrate that our patient simulator significantly outperforms all baselines regarding Hallucination Rate.
+- In contrast, baseline approaches depend solely on prompt engineering.
+- Lastly, with respect to AS, our model outperforms all baselines by a significant margin, confirming that our training paradigm is capable of successfully guiding the model to emulate a realistic dialogue strategy flow, resembling real patients.
+- This observation suggests that when developing medical AI models, if a single model struggles to excel in both inquiry and diagnostic abilities, dividing the tasks into two specialized models could serve as a viable solution.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== COST (1 sentences) ===
+- Subsequently, these records are diagnosed by five different doctor models, as shown in Table 2, and the diagnostic accuracy (y-axis) is computed.

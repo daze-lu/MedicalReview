@@ -1,0 +1,94 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2508.10022v1 [cs.CL] 7 Aug 2025
+
+C ONFORMAL P-VALUE IN M ULTIPLE -C HOICE Q UESTION
+A NSWERING TASKS WITH P ROVABLE R ISK C ONTROL
+
+Yuanchang Ye
+School of Data Sciences
+Zhejiang University of Finance & Economics
+HangZhou, China
+yuanchang0213@zufe.edu.cn
+
+August 15, 2025
+
+A BSTRACT
+This study introduces a significance testing-enhanced conformal prediction (CP) framework to
+improve trustworthiness of large language models (LLMs) in multiple-choice question answering
+(MCQA). While LLMs have been increasingly deployed in disciplinary QA scenarios, hallucination
+and nonfactual generation substantially compromise response reliability. Although CP provides
+statistically rigorous marginal coverage guarantees for prediction sets, and significance testing offers
+established statistical rigor, their synergistic integration remains unexplored. To mitigate hallucination
+and factual inaccuracies, our framework integrates p-value computation with conformity scoring
+through self-consistency resampling of MCQA responses. This approach calculates option frequencies
+to address LLMs’ black-box nature, subsequently constructing prediction sets via null hypothesis
+testing (H0 ) with empirically derived p-values. Evaluations on MMLU and MMLU-Pro benchmarks
+using off-the-shelf LLMs demonstrate: (1) The enhanced CP achieves user-specified empirical
+miscoverage rates; (2) Test-set average prediction set size (APSS) decreases monotonically with
+increasing risk levels (α), validating APSS as an effective uncertainty metric. This work establishes a
+principled statistical framework for trustworthy LLM deployment in high-stakes QA applications.
+Keywords Large Language Models ; Conformal Prediction ; Significance Test ; Multiple Choice Questions Answering
+; Average Prediction Set Size
+
+1
+
+Introduction
+
+The rapid advancement of large language models (LLMs) has enabled their widespread deployment in domains including
+AI-powered customer service, content generation, and knowledge QA [3, 4, 5, 18]. Nevertheless, despite continuous
+improvements in natural language generation capabilities, studies indicate that LLMs persistently exhibit factual
+hallucinations, confidently producing erroneous or non-factual text. Such outputs often demonstrate logical coherence,
+authoritative presentation, and high persuasiveness while containing factual deviations or fictitious content. Direct
+utilization of hallucinated content risks erroneous decision-making, user misinformation, and ultimate compromise
+of trustworthiness in high-stakes applications [2, 6, 9]. Consequently, developing efficient, automated hallucination
+detection frameworks constitutes a critical challenge for ensuring LLM reliability and application safety [8].
+Uncertainty quantification (UQ) is essential for assessing model reliability, risk management, and hallucination identification [12, 15, 14]. Since LLMs primarily provide text-based interfaces, prevailing confidence assessment methods include
+calibration-based techniques, verbalized uncertainty expressions, and heuristic approaches. However, these heuristic
+methods cannot offer task-specific performance guarantees, limiting their reliability. While conformal prediction (CP)
+offers model-agnostic, statistically rigorous uncertainty estimation, its application to natural language generation (NLG)
+remains challenging. To address this, we adapt statistical significance testing methodologies, formulating rigorous
+mathematical constructs that ensure performance gua
+
+=== SECTION HEADINGS ===
+Introduction | Related Work | Method | Experiments | Datasets | Dataset | method. | Conclusion
+
+=== BENCHMARK (first 12 of 14 sentences) ===
+- Evaluations on MMLU and MMLU-Pro benchmarks using off-the-shelf LLMs demonstrate: (1) The enhanced CP achieves user-specified empirical miscoverage rates; (2) Test-set average prediction set size (APSS) decreases monotonically with increasing risk levels (α), validating APSS as an effective uncertainty metric.
+- We evaluate our approach using MCQA datasets MMLU and MMLU_PRO, testing four LLM variants: Qwen2.53BInstruct, Llama3.23BInstruct, Meta-Llama-3-8B-Instruct, and Vicuna7Bv1.5.
+- For example, on the MMLU_PRO biology benchmark with elevated risk tolerance (α = 0.5), Vicuna7Bv1.5 maintains an average empirical error rate below α = 0.5.
+- 4 Experiments 4.1 Experimental Settings 4.1.1 Datasets Our experiments utilize MMLU and its augmented variant MMLU-Pro as primary multiple-choice question answering (MCQA) benchmarks.
+- MMLU-Pro serves as an advanceddifficulty benchmark containing 12,032 questions, with 5,222 questions curated from three high-quality sources (STEM websites/TheoremQA/SciBench) to augment coverage in nine core disciplines—notably physics (+888), chemistry (+954), and engineering (+902).
+- The benchmark’s innovative ten-option design (versus MMLU’s four options) significantly elevates discriminative difficulty.
+- Subsequent coverage evaluation on test data yields the MMLU and MMLU-Pro results depicted in Figures 2-4.
+- Error rate distributions across confidence levels are analyzed for eight minimal-IQR MMLU subtasks in Figure 2.
+- Box plots depicting error rate distributions for eight high-dispersion MMLU subjects reveal trends in empirical error rates similar to those observed in minimal-IQR cases.
+- Given high inter-model result similarity in MMLU-Pro, six representative subjects are presented.
+- 7 A PREPRINT - AUGUST 15, 2025 Figure 4: Comparative Curves of Individual Subject and Average Prediction Set Sizes in MMLU Tabular data confirm that increasing confidence threshold α monotonically reduces the Average Prediction Set Size (APSS) across all models, consistent with selective prediction theory.
+- The variation in prediction set size across the entire MMLU dataset and individual subjects (Fig.
+
+=== ARCHITECTURE (7 sentences) ===
+- Consequently, developing efficient, automated hallucination detection frameworks constitutes a critical challenge for ensuring LLM reliability and application safety [8].
+- A critical component in the CP framework is the non-conformity score S : X × Y → R, which heuristically measures the compatibility between inputs and candidate labels.
+- For MCQA problems with multiple valid answers, fˆ(y|x) corresponds to the aggregate frequency of all correct options.
+- Finally, we aggregated and averaged the accuracy of all subjects, and extended the scope to models with more parameters.
+- Llama’s exceptional compression reflects precise confidence calibration, ideal for efficiency-critical applications.
+- At α = 0.4, most models converge to prediction sets of cardinality 1, establishing this threshold as a critical balance point between efficiency and accuracy for practical α configuration.
+- Significant behavioral differences among models are observed: Vicuna-7B-v1.5 maintains larger initial set sizes with near-linear reduction at low α (α < 0.2), indicating conservative behavior suited for high-accuracy-critical applications, whereas other models undergo rapid set size reduction between α = 0.1 and α = 0.2 followed by stabilized decay rates, favoring efficiency-sensitive scenarios.
+
+=== BASELINE (3 sentences) ===
+- To mitigate hallucination and factual inaccuracies, our framework integrates p-value computation with conformity scoring through self-consistency resampling of MCQA responses.
+- In more challenging benchmarks, all models produce prediction sets exceeding baseline sizes by factors >3.
+- Cot-kinetics: A theoretical modeling assessing lrm reasoning process.
+
+=== ABLATION (4 sentences) ===
+- We evaluate our approach using MCQA datasets MMLU and MMLU_PRO, testing four LLM variants: Qwen2.53BInstruct, Llama3.23BInstruct, Meta-Llama-3-8B-Instruct, and Vicuna7Bv1.5.
+- 4 Experiments 4.1 Experimental Settings 4.1.1 Datasets Our experiments utilize MMLU and its augmented variant MMLU-Pro as primary multiple-choice question answering (MCQA) benchmarks.
+- Architecturespecific comparative analysis is performed across parameter variants.
+- Each subtask visualization plots the confidence parameter against error rate, depicting four LLM variants through box plots that represent interquartile ranges, medians, and data ranges.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- MMLU-Pro serves as an advanceddifficulty benchmark containing 12,032 questions, with 5,222 questions curated from three high-quality sources (STEM websites/TheoremQA/SciBench) to augment coverage in nine core disciplines—notably physics (+888), chemistry (+954), and engineering (+902).
+
+=== COST (2 sentences) ===
+- Following multiple resampling iterations of question responses, we compute p-values using statistical significance tests.
+- In Proceedings of the Computer Vision and Pattern Recognition Conference, 2025.

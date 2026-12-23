@@ -1,0 +1,137 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2604.24477v1 [cs.CR] 27 Apr 2026
+
+GAMMAF: A C OMMON F RAMEWORK FOR G RAPH -BASED
+A NOMALY M ONITORING B ENCHMARKING IN LLM
+M ULTI -AGENT S YSTEMS
+
+Pablo Mateo-Torrejón
+University Carlos III of Madrid
+Leganés, Spain
+pmateo@pa.uc3m.es
+
+Alfonso Sánchez-Macián
+University Carlos III of Madrid
+Leganés, Spain
+alfonsan@it.uc3m.es
+
+A BSTRACT
+The rapid integration of Large Language Models (LLMs) into Multi-Agent Systems (MAS) has
+significantly enhanced their collaborative problem-solving capabilities, but it has also expanded their
+attack surfaces, exposing them to vulnerabilities such as prompt infection and compromised interagent communication. While emerging graph-based anomaly detection methods show promise in
+protecting these networks, the field currently lacks a standardized, reproducible environment to train
+these models and evaluate their efficacy. To address this gap, we introduce G AMMAF (Graph-based
+Anomaly Monitoring for LLM Multi-Agent systems Framework), an open-source benchmarking
+platform. G AMMAF is not a novel defense mechanism itself, but rather a comprehensive evaluation
+architecture designed to generate synthetic multi-agent interaction datasets and benchmark the
+performance of existing and future defense models. The proposed framework operates through
+two interdependent pipelines: a Training Data Generation stage, which simulates debates across
+varied network topologies to capture interactions as robust attributed graphs, and a Defense System
+Benchmarking stage, which actively evaluates defense models by dynamically isolating flagged
+adversarial nodes during live inference rounds. Through rigorous evaluation using established defense
+baselines (XG-Guard and BlindGuard) across multiple knowledge tasks (such as MMLU-Pro and
+GSM8K), we demonstrate G AMMAF’s high utility, topological scalability, and execution efficiency.
+Furthermore, our experimental results reveal that equipping an LLM-MAS with effective attack
+remediation not only recovers system integrity but also substantially reduces overall operational costs
+by facilitating early consensus and cutting off the extensive token generation typical of adversarial
+agents.
+
+Keywords Large Language Model · Multi-Agent System · Anomaly Detection · Graph Neural Network · Adversarial
+Agents · Benchmarking Framework · Defense Mechanism · Network Topology · Attack Detection · Agent
+Collaboration · Prompt Injection · Security · Topological Defense · LLM-MAS
+
+A Common Framework for Graph-Based Anomaly Detection on LLM-based Multi-Agent Systems
+
+1
+
+Introduction
+While equipment like a court or racket
+is necessary to play, being good at
+tennis depends on skill. It represents
+the technique and strategy required for
+high-level performance. Therefore, B is
+the most logical choice.
+
+Question:
+What is required to
+be good at playing
+tennis?
+A Tennis racket
+B Skill
+C Legs
+D Competition
+
+I disagree. Tennis is primarily about
+movement and footwork. Without the
+physical use of your legs, you cannot
+even reach the ball, let alone be good
+at the game. I argue that C is the more
+fundamental requirement.
+
+Figure 1: Example of debate setup for collaboration in a LLM-MAS. Agents exchange natural language discourse to
+reach a consensus on a specific task. The diagram illustrates how the communication structure constrains information
+flow, requiring agents to synthesize the logical reasoning of their neighbors to update their internal context.
+The increase in performance of large language models (LLM
+
+=== SECTION HEADINGS ===
+Introduction | Related Work | Experiments and Results | Experiment setup | experiments. | Dataset | Method | Data Generation | Evaluation | Data generation | methods | Conclusions and Future Work
+
+=== BENCHMARK (first 12 of 15 sentences) ===
+- Through rigorous evaluation using established defense baselines (XG-Guard and BlindGuard) across multiple knowledge tasks (such as MMLU-Pro and GSM8K), we demonstrate G AMMAF’s high utility, topological scalability, and execution efficiency.
+- Our framework utilizes widely recognized LLM benchmarks, such as MMLU (Hendrycks et al., 2021), CSQA (Talmor et al., 2019), and GSM8K (Cobbe et al., 2021).
+- This can be done through different methods: for example, with MMLU, it is as simple as checking whether the answer agrees with the ground-truth solution, while more complex tasks might require leveraging an LLM-as-judge.
+- For both the training data generation and evaluation stages, we employ four renowned LLM benchmarking datasets: MMLU (Hendrycks et al., 2021), MMLU-Pro (Wang et al., 2024), CSQA (Talmor et al., 2019), and GSM8K (Cobbe et al., 2021).
+- Due to space constraints, we report results for two representative datasets: MMLU-Pro and GSM8K.
+- In contrast, the MMLU-Pro results align with this expected degradation.
+- Conversely, for more challenging datasets like MMLUPro, where model certainty is lower, agents are more susceptible to divergence.
+- For GSM8K, the defense systems are significantly more effective, with ASR@3 dropping below 10% in most cases, whereas they struggle more with MMLU-Pro tasks.
+- Second, while MMLU-Pro spans diverse knowledge-based and interpretive fields, GSM8K consists exclusively of grade-school mathematics.
+- Furthermore, since MMLU-Pro is a multiple-choice benchmark, it is easier for adversarial agents to coordinate their influence by advocating for the same incorrect label.
+- Results shown correspond to the evaluation stage over the MMLU-Pro dataset.
+- 11 A Common Framework for Graph-Based Anomaly Detection on LLM-based Multi-Agent Systems We now turn our attention to the MMLU-Pro results, as the higher complexity of these tasks yields more nuanced and revealing insights.
+
+=== ARCHITECTURE (first 12 of 101 sentences) ===
+- To address this gap, we introduce G AMMAF (Graph-based Anomaly Monitoring for LLM Multi-Agent systems Framework), an open-source benchmarking platform.
+- G AMMAF is not a novel defense mechanism itself, but rather a comprehensive evaluation architecture designed to generate synthetic multi-agent interaction datasets and benchmark the performance of existing and future defense models.
+- The proposed framework operates through two interdependent pipelines: a Training Data Generation stage, which simulates debates across varied network topologies to capture interactions as robust attributed graphs, and a Defense System Benchmarking stage, which actively evaluates defense models by dynamically isolating flagged adversarial nodes during live inference rounds.
+- Furthermore, our experimental results reveal that equipping an LLM-MAS with effective attack remediation not only recovers system integrity but also substantially reduces overall operational costs by facilitating early consensus and cutting off the extensive token generation typical of adversarial agents.
+- Figure 1: Example of debate setup for collaboration in a LLM-MAS.
+- Agents exchange natural language discourse to reach a consensus on a specific task.
+- The next step in development has been the integration of multiple agents to collaborate together, as shown in Figure 1, where agents debate with each other to reach a common solution.
+- Moreover, the adoption of multi-agent systems (MAS) is not limited to academic research; they are already being incorporated into commercial products such as Microsoft’s Copilot (Microsoft, 2023) or Antrophic’s Multi Agent research system (Anthropic, 2024b).
+- The common approach across these graph-based defense studies is to evaluate models on MAS collaboration networks in which several agents cooperate to solve a common task.
+- However, the implementation of this pipeline varies across studies, with key factors such as the prompts used or the message aggregation logic often omitted or not accessible.
+- 2 A Common Framework for Graph-Based Anomaly Detection on LLM-based Multi-Agent Systems To enable trustworthy validation and comparison of newly developed methods with existing ones, an independent framework is needed to generate training and evaluation MAS interaction data and benchmark proposed methods.
+- Given the absence of a standardized benchmarking architecture for evaluating defenses in LLM-MAS collaborative environments, we propose G AMMAF1 : a Graph-based Anomaly Monitoring for LLM Multi-Agent systems Framework.
+
+=== BASELINE (first 12 of 16 sentences) ===
+- Through rigorous evaluation using established defense baselines (XG-Guard and BlindGuard) across multiple knowledge tasks (such as MMLU-Pro and GSM8K), we demonstrate G AMMAF’s high utility, topological scalability, and execution efficiency.
+- Moreover, the interconnection of agents at a MAS allows an attack on a single agent to compromise the entire system, so regular attacks can use the communication channels of the system to compromise all agents in the network Gu et al.
+- While this embedding approach is adopted in the integrated baselines, the modular design of G AMMAF allows users to define custom text post-processing pipelines, ensuring compatibility with a wide array of specialized model architectures.
+- This data gives the researcher valuable information regarding the strong and weak points of the proposed solution, as well as a direct comparison with established baselines.
+- We should remark that the goal of these experiments is not to assess the validity of the defense methods included as baselines (Miao et al.
+- Regarding attack methods, we employ direct prompt attacks, where adversarial agents receive instructions to mislead the rest of the network toward an incorrect conclusion.
+- All four previously mentioned datasets are utilized, simulating a prompt injection vulnerability through a direct prompt attack, as done in Wang et al.
+- First, we examine the performance of the baseline architecture with no defense mechanism.
+- This suggests that adversarial influence is significantly more effective when targeting tasks where the underlying models lack high zero-shot accuracy, as it is easier to induce deviations in a low-confidence latent space.
+- While the "no defense" baseline shows no improvement in system integrity between the first and third rounds, the introduction of attack detection and remediation architectures leads to a definitive recovery.
+- Notably, a clear pattern of system recovery is observed when the MAS is equipped with either of the baseline defense architectures.
+- This comparison demonstrates the robust capabilities of these architectures in protecting agent networks against topological anomalies, establishing them as a rigorous baseline against which future safeguarding solutions should be evaluated.
+
+=== ABLATION (2 sentences) ===
+- Without the physical use of your legs, you cannot even reach the ball, let alone be good at the game.
+- Consequently, this mechanism allows researchers to store interaction data once and iterate on the defense model’s architecture without the associated computational and financial overhead.
+
+=== COST (first 12 of 51 sentences) ===
+- Furthermore, our experimental results reveal that equipping an LLM-MAS with effective attack remediation not only recovers system integrity but also substantially reduces overall operational costs by facilitating early consensus and cutting off the extensive token generation typical of adversarial agents.
+- Section 4 presents the experiments and results, analyzing the impact of established defense mechanisms, inference costs, topological scalability, execution efficiency, and the effect of adversarial agents on operational costs.
+- To detect subtle deviations from normal behavior, it encodes the information in graphs at both the sentence and token levels.
+- By persisting debate messages into static datasets, the framework avoids the prohibitively high time and token costs that would occur if new agent interactions were generated for every development cycle.
+- However, a significant trade-off exists between evaluation realism and computational cost.
+- If the communication channels preserved for one model differ from those of another, the subsequent context at inference time will also differ, necessitating separate LLM calls for each branch.
+- This can rapidly escalate the backbone LLM token consumption and significantly increase the overall inference latency.
+- For this reason, we will not go into detail regarding the internal performance of these specific protection architectures, but will instead discuss the impact on the effectiveness and cost of the benchmarking process itself.
+- • RQ2: What is the LLM inference cost of running tests with G AMMAF, and how does it scale as the size of the network increases?
+- • RQ4: What impact do anomalous agents have in the cost of execution of a LLM-MAS?
+- These characteristics make it a suitable choice for MAS deployments, where minimizing inference costs is critical due to the high volume of requests generated by multiple interacting agents.
+- The GPU operated in default compute mode with MIG disabled and a 600 W power cap.

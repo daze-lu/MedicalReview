@@ -1,0 +1,127 @@
+=== FIRST PAGES (title, authors, abstract) ===
+DynamiCare: A Dynamic Multi-Agent Framework for Interactive and
+Open-Ended Medical Decision-Making
+Tianqi Shang1 , Weiqing He1 , Charles Zheng1 , Lingyao Li2 ,
+Li Shen1 , Bingxin Zhao1,*
+1
+
+University of Pennsylvania, 2 University of South Florida
+
+tianqi.shang@pennmedicine.upenn.edu, weiqingh@sas.upenn.edu, czbw@seas.upenn.edu
+lingyaol@usf.edu, li.shen@pennmedicine.upenn.edu, bxzhao@wharton.upenn.edu
+*
+
+Corresponding Author
+
+arXiv:2507.02616v1 [cs.AI] 3 Jul 2025
+
+Abstract
+
+However, most current AI agents focus on singleturn question-answering tasks (Kim et al., 2024a;
+Li et al., 2023; Wu et al., 2023; Du et al., 2023;
+Wang et al., 2022; Tang et al., 2023; Chen et al.,
+2023). In these scenarios, an LLM-based agent
+often receives a complete description of an illness
+at the beginning of the study and is expected to
+immediately provide a diagnosis. This approach
+deviates from real clinical practice in two significant ways. First, the “question” data does not
+reflect the real diagnostic process, where patients
+rarely present complete conditions at the start. Second,medical diagnosis involves interactive and
+iterative exchanges, where healthcare providers
+progressively elicit relevant details (e.g., symptoms, history, and lab test results) through multiple
+rounds of interactions.
+While some recent studies (Li et al., 2024b;
+Hu et al., 2024; Schmidgall et al., 2024) have explored interactive diagnostic frameworks with incomplete initial information, they often lack true
+dynamism—the ability to adapt the composition
+and behavior of the agent team based on newly
+acquired information. In contrast, real clinical environments necessitate continuous, context-aware
+adjustments, including modifications to the healthcare team structure in response to evolving patient
+needs and clinical complexity.
+To address these limitations, we propose
+MIMIC-Patient (the left part of Figure 1), a
+patient-level dataset that compiles diverse medical
+information for each patient based on the MIMICIII Clinical database (Johnson et al., 2016), and
+DynamiCare (the right part of Figure 1), a dynamic, interactive framework for simulating clinical decision-making. DynamiCare consists of a
+Patient System and a Doctor System, operating
+in a six-step loop: 1) Initialization: create a visit
+log using basic patient information from MIMICPatient; 2) Team Formation: a central agent recruits
+specialist agents based on the visit log; 3) Special-
+
+The rise of Large Language Models (LLMs)
+has enabled the development of specialized
+AI agents with domain-specific reasoning and
+interaction capabilities, particularly in healthcare. While recent frameworks simulate medical decision-making, they largely focus on
+single-turn tasks where a doctor agent receives
+full case information upfront—diverging from
+the real-world diagnostic process, which is inherently uncertain, interactive, and iterative.
+In this paper, we introduce MIMIC-Patient,
+a structured dataset built from the MIMICIII electronic health records (EHRs), designed
+to support dynamic, patient-level simulations.
+Building on this, we propose DynamiCare, a
+novel dynamic multi-agent framework that
+models clinical diagnosis as a multi-round, interactive loop, where a team of specialist agents
+iteratively queries the patient system, integrates
+new information, and dynamically adapts its
+composition and strategy. We demonstrate the
+feasibility and effectiveness of DynamiCare
+through extensive experiments, establishing the
+first benchmark f
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluations. | Related Works | Data Type | results. | dataset called MIMIC-Patient. | data and a discharge summary, to ensure that | results—based on a predefined keyword-to-section | Experiments and Results | Experimental Setup | experiments use GPT-4.1. As shown in Table 3, our | Dataset | Limitations | Discussion
+
+=== BENCHMARK (9 sentences) ===
+- Notable examples include MedQA (Jin et al., 2021), PubMedQA (Jin et al., 2019), and MedMCQA (Pal et al., 2022), which feature question-answer pairs derived from medical licensing exams or biomedical literature.
+- However, the construction is based on MedQA and Craft-MD (Johri et al., 2024), which lacks the complexity of realworld clinical scenarios.
+- For comparison with external baselines, we test our model on the MEDIQ benchmark(Li et al., 2024b), using all 140 samples from iCraftMD and 200 randomly selected cases from iMedQA, following MEDIQ’s interactive multiplechoice setting and using GPT-4.1 for all runs.
+- 5.3 Cross Comparison with MEDIQ To further validate the effectiveness of our dynamic multi-agent setting, we conduct additional evaluations on the MEDIQ interactive benchmark(Li et al., 2024b), which includes two interactive QA tasks: iMedQA and iCraftMD.
+- For evaluation, we use the full iCraftMD dataset (140 samples) and randomly select 200 cases from iMedQA.
+- Agent Dataset Accuracy MedIQ iMedQA iCraftMD 67.0 72.1 DynamiCare iMedQA iCraftMD 92.0 96.4 question, also using a 3-point scale: 0 = irrelevant, 1 = somewhat related, 2 = highly relevant.
+- Table 3: Accuracy comparison on multiple-choice question answering tasks from the MEDIQ benchmark, across two datasets (iMedQA and iCraftMD).
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (first 12 of 31 sentences) ===
+- Building on this, we propose DynamiCare, a novel dynamic multi-agent framework that models clinical diagnosis as a multi-round, interactive loop, where a team of specialist agents iteratively queries the patient system, integrates new information, and dynamically adapts its composition and strategy.
+- • We introduce DynamiCare, a novel multiagent framework to model clinical reasoning as a dynamic, interactive process that can adapt its structure and strategy based on newly acquired patient information.
+- Notable paradigms include role-playing (Li et al., 2023; Wu et al., 2023), debate (Du et al., 2023; Liang et al., 2023), voting (Wang et al., 2022), multi-disciplinary collaboration (Tang et al., 2023), and group discussion (Chen et al., 2023).
+- However, MDAgents can fall short of capturing the dynamic nature of realworld clinical workflows, where the composition and involvement of specialist agents should evolve over the course of multi-turn interactions between clinicians and patients.
+- MIMIC-III is a large, publicly available dataset containing de-identified clinical data from over 40,000 patients admitted to critical care units at the Beth Israel Deaconess Medical Center between 2001 and 2012.
+- 4 4.2 Previous studies (Kim et al., 2024a; Gilboy et al., 2012; Christ et al., 2010; Wuerz et al., 2000) have shown that flexible adaptation of specialist teams to varying patient conditions is both effective and promising for multi-agent system design.
+- 4.1 Doctor System Dynamic Specialist Team In DynamiCare, the Doctor System (the yellow section of Figure 1) incorporates a Central Agent that acts as a senior medical coordinator, dynamically managing a Specialist Team based on the evolving context of each patient case.
+- get consensus collab agree propose question 2 Q1: When was your acute subdural ...?
+- get consensus collab recruitment central agent Update Q&A ...
+- Collaborative Decision Protocols For simpler cases, the Central Agent may assign a single specialist, while more complex scenarios may involve multiple specialists with complementary expertise.
+- If no consensus is reached, the response with the highest confidence is selected.
+- From Table 2, we observe that the proposed dynamic multi-agent system consistently outperforms the single-agent variant across all metrics and LLM models.
+
+=== BASELINE (11 sentences) ===
+- From Table 2, we observe that the proposed dynamic multi-agent system consistently outperforms the single-agent variant across all metrics and LLM models.
+- 5 Experiments and Results 5.1 Experimental Setup We evaluate both of our proposed Doctor System and its single-agent variant in DynamiCare on the MIMIC-Patient dataset (500 patient records) using GPT-4.1 and GPT-4o-mini.
+- In the single-agent setting, the multi-agent specialist team is disabled and only one agent performs diagnostics per round.
+- For comparison with external baselines, we test our model on the MEDIQ benchmark(Li et al., 2024b), using all 140 samples from iCraftMD and 200 randomly selected cases from iMedQA, following MEDIQ’s interactive multiplechoice setting and using GPT-4.1 for all runs.
+- 5.2 Experimental Results Table 2 presents the performance of our proposed Doctor System, including its multi- and singleagent variants (with the specialist team fixed to the single-agent version).
+- As shown in Table 3, our Doctor System significantly outperforms the best MEDIQ baseline in both datasets, further demonstrating the capability of our model.
+- 6 Agent GPT Version Hit@5 Hit@10 Rec@5 Rec@10 Ave-Q Multi GPT-4.1 GPT-4o-mini 63.4 51.4 71.6 58.6 43.2 30.2 58.8 43.2 7.55 2.78 Single GPT-4.1 GPT-4o-mini 58.0 47.8 63.2 54.8 31.0 24.9 41.7 31.8 3.83 0.74 Table 2: Performance comparison between the proposed multi-agent Doctor System and a single-agent variant across two LLMs (GPT-4.1 and GPT-4o-mini).
+- Our dynamic multi-agent system (DyamiCare) outperforms the MedIQ baseline under the same GPT-4.1 setup.
+- Experiments on the MIMICderived open-ended diagnosis benchmark demonstrate that our model consistently outperforms a single-agent variant, particularly when reasoning over complex and ambiguous cases.
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ABLATION (7 sentences) ===
+- Although valuable for assessing the factual medical knowledge of LLMs, these datasets only include predefined questions and answers without the ability to support the dynamic, interactive modeling of real clinical encounters.
+- From Table 2, we observe that the proposed dynamic multi-agent system consistently outperforms the single-agent variant across all metrics and LLM models.
+- 5 Experiments and Results 5.1 Experimental Setup We evaluate both of our proposed Doctor System and its single-agent variant in DynamiCare on the MIMIC-Patient dataset (500 patient records) using GPT-4.1 and GPT-4o-mini.
+- 5.2 Experimental Results Table 2 presents the performance of our proposed Doctor System, including its multi- and singleagent variants (with the specialist team fixed to the single-agent version).
+- The results demonstrate the effectiveness of the dynamic multi-agent setting across multiple metrics and model variants.
+- 6 Agent GPT Version Hit@5 Hit@10 Rec@5 Rec@10 Ave-Q Multi GPT-4.1 GPT-4o-mini 63.4 51.4 71.6 58.6 43.2 30.2 58.8 43.2 7.55 2.78 Single GPT-4.1 GPT-4o-mini 58.0 47.8 63.2 54.8 31.0 24.9 41.7 31.8 3.83 0.74 Table 2: Performance comparison between the proposed multi-agent Doctor System and a single-agent variant across two LLMs (GPT-4.1 and GPT-4o-mini).
+- Experiments on the MIMICderived open-ended diagnosis benchmark demonstrate that our model consistently outperforms a single-agent variant, particularly when reasoning over complex and ambiguous cases.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- For comparison with external baselines, we test our model on the MEDIQ benchmark(Li et al., 2024b), using all 140 samples from iCraftMD and 200 randomly selected cases from iMedQA, following MEDIQ’s interactive multiplechoice setting and using GPT-4.1 for all runs.
+- For evaluation, we use the full iCraftMD dataset (140 samples) and randomly select 200 cases from iMedQA.
+
+=== COST (3 sentences) ===
+- For each query, the Patient System first extracts relevant keywords using regular expression-based tokenization.
+- Frontiers of Computer Science, 18(6):186345.
+- No xanthalesma.", "Neck": "Supple with JVP below clavicle at 90 degrees.", "Cardiac": "PMI located in 5th intercostal space, midclavicular line.

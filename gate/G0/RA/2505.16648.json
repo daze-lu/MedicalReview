@@ -1,0 +1,71 @@
+{
+  "study_key": "2505.16648",
+  "title": "Collaboration among Multiple Large Language Models for Medical Question Answering",
+  "coder": "RA",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Proposes the Iterative Collaboration Framework (ICF) with three heterogeneous open LLMs on USMLE sample-exam MCQs (filtered to text-only items). Outcomes are reported per member LLM before vs after collaboration; there is no single team answer."
+  },
+  "mas_arms": [
+    {
+      "name": "Iterative Collaboration Framework, ICF (proposed)",
+      "is_proposed": true,
+      "n_agents": "3 heterogeneous member LLMs (Med42-70B-v1, ClinicalCamel-70B, Mixtral 8x7B) + 1 external summarizer (separate Mixtral instance)",
+      "n_rounds": "until consensus threshold: collaboration loop repeats on still-disagreed questions until the dataset-level consensus rate P_con >= 80% (2 loops executed in this study); loop only triggered if initial P_con < 80%",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes: initial ZS-CoT-SC per member = 10 samples x 2 prompts (reasoning, answer) + 1 summarizer call = 21; x 3 members = 63 per question. Each collaboration loop, for each still-disagreed question: per member 10 samples x 1 review prompt + 1 summarizer call = 11; x 3 = 33. Total = 63 + 33 x L for a question re-circulated in L loops (63 if initial consensus; L <= 2 here).",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "critique/review",
+        "other: members re-decide after reviewing all members' majority answers and summarized reasoning (simultaneous update; paper stresses no back-and-forth dialogue)"
+      ],
+      "topology": "full",
+      "context_shared": "summary",
+      "roles": "none (members share a generic 'expert medical professional' system prompt; summarizer is a functional helper)",
+      "heterogeneous_models": true,
+      "aggregation": "other: no team-level aggregation; each member's post-collaboration answer is evaluated separately (within-member majority vote over 10 samples)",
+      "verifier_or_critic": false,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "within-member self-consistency: zero-shot CoT sampled n=10, majority vote (ZS-CoT-SC)",
+        "external summarizer LLM condenses each member's majority-vote reasonings into one paragraph before sharing",
+        "only questions without cross-member agreement are re-circulated; termination on a dataset-level consensus rate (P_con >= 80%) rather than per question",
+        "prompt format tailored per model, selected on 30 randomly selected sample questions",
+        "post-hoc 'confidence' (insist vs concede) and 'consistency' (majority-vote count) are analysis measures, not decision inputs"
+      ]
+    }
+  ],
+  "control_arms": [
+    {"name": "ZS-CoT-SC per member model (the framework's initial pre-collaboration stage)", "type": "self_consistency", "k_or_samples": "10"}
+  ],
+  "backbones": [
+    {"model": "Med42-70B-v1 (Llama-2-70B-based medical fine-tune; int8, local)", "checkpoint_stated": true, "open_weights": true, "params_stated": "70B", "moe": false, "medical_finetuned": true, "reasoning_model": false, "api_date_stated": false},
+    {"model": "ClinicalCamel-70B (Llama-2-70B-based, QLoRA medical fine-tune; int8, local)", "checkpoint_stated": true, "open_weights": true, "params_stated": "70B", "moe": false, "medical_finetuned": true, "reasoning_model": false, "api_date_stated": false},
+    {"model": "Mixtral 8x7B (team member and separate summarizer instance; int8, local; base vs instruct variant not stated)", "checkpoint_stated": false, "open_weights": true, "params_stated": "46.7B", "moe": true, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": false}
+  ],
+  "benchmarks": [
+    {"name": "USMLE sample exam questions (Steps 1-3)", "version_or_language": "official USMLE sample exams, English MCQ; text-only filter (items with tables, charts, text-based patient records or pictures removed, following Lucas et al. [12])", "split": "NR (sample exams; no train/test split)", "subset": "Step 1: 87, Step 2: 100, Step 3: 118 (results reported per Step)", "n_items": "305", "sampling": "full", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["CoT", "self-consistency", "same backbone"],
+    "same_checkpoint_as_mas": "yes",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {"present": false, "factors_varied": [], "one_factor_at_a_time": "NR"},
+  "difficulty": {"stratified_results": false, "per_item_results_available": false, "difficulty_source": "NR"},
+  "uncertainty": {"repeated_runs": "NR", "sd_ci_or_test_reported": false},
+  "availability": {"code": false, "prompts": true, "predictions": false},
+  "notes": "Baseline = each member's own ZS-CoT-SC answer before collaboration (the MAS's first stage) on the same 305 items; no external single-agent, other-MAS or non-interacting ensemble comparators. No team-level answer: accuracy reported per member model per USMLE Step, plus the cross-member consensus rate. Temperature 1, other parameters default; int8 quantization on NVIDIA A40 GPUs. Prompt templates shown for Med42 (Fig. 2) and the summarizer (Fig. 3); per-model prompt tailoring selected on 30 randomly selected sample questions whose relation to the 305 evaluation items is not stated (possible overlap). A Spearman rank correlation test (n=3 models) between confidence and accuracy improvement is reported; no SD/CI or test for accuracy changes. 'Confidence' = insist rate on disagreed questions with/without teammate support (post hoc). Results split by USMLE Step (dataset partition, not difficulty stratification). No code link."
+}

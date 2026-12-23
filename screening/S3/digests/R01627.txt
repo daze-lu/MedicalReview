@@ -1,0 +1,200 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2604.20090v1 [cs.CL] 22 Apr 2026
+
+Less Languages, Less Tokens: An Efficient Unified Logic Cross-lingual
+Chain-of-Thought Reasoning Framework
+Chenyuan Zhang1,6 * Qiguang Chen2 * Xie Chen5,6 Zhuotao Tian1 Bowen Xing4
+Meishan Zhang1 Libo Qin1,2,3† Baotian Hu1 Min Zhang1
+1
+Harbin Institute of Technology, Shenzhen
+2
+Central South University
+3
+Text Computing and Cognitive Intelligence Ministry of
+Education Engineering Research Center, Guizhou University
+4
+University of Science and Technology Beijing
+5
+Shanghai Jiao Tong University
+6
+Shanghai Innovation Institute
+qinlibo@hit.edu.cn
+cyzhang@stu.hit.edu.cn, charleschen2333@gmail.com
+Abstract
+Cross-lingual chain-of-thought (XCoT) with
+self-consistency markedly enhances multilingual reasoning, yet existing methods remain
+costly due to extensive sampling of full trajectories across languages. Moreover, multilingual LLM representations vary strongly by
+language, hindering direct feature comparisons
+and effective pruning. Motivated by this, we
+introduce UL-XCoT, the first efficient unified
+logic cross-lingual reasoning framework that
+minimizes redundancy in token usage and latency, yielding the greatest efficiency under limited sampling budgets during inference. Specifically, UL-XCoT (1) achieves less languages by
+selecting, per query, a small candidate language
+set in a language-invariant unified logic space,
+(2) enables less tokens by monitoring logicspace trajectory dynamics during decoding to
+prune low-quality reasoning paths, and (3) aggregates the remaining high-quality trajectories
+via voting. Experiments on PolyMath across
+18 languages and MMLU-ProX-Lite across 29
+languages with DeepSeek-R1-Distill-Qwen-7B
+demonstrate that UL-XCoT achieves competitive accuracy while sharply cutting over 50%
+decoding token cost versus prior sampling baselines. UL-XCoT also delivers more stable gains
+on low-resource languages, underscoring consistently superior robustness where standard
+XCoT self-consistency method fails.
+
+1
+
+Introduction
+
+Multilingual large language models (MLLMs) have
+shown strong reasoning and generalization abilities (Qin et al., 2025; Chen et al., 2024a; Lai
+et al., 2023; Resck et al., 2025), which Crosslingual chain-of-thought (XCoT) can further op* Equal contribution.
+†
+
+Corresponding author.
+
+Traditional XCoT
+Query
+
+Zh
+
+67
+
+En
+
+68
+
+De
+
+67
+
+Fr
+
+65
+
+Th
+
+66
+
+Tokens
+6623
+
+Latency
+43s
+
+(a) Traditional Cross-lingual Chain-of-Thought (XCoT) Sampling Framework.
+
+UL-XCoT
+
+Zh
+
+67
+
+Query
+
+En
+
+68
+
+Unified Logic Space
+
+De
+
+67
+
+Fr
+
+Dynamic
+CoT Pruning
+
+Th
+
+Tokens
+3824
+
+Latency
+28s
+
+Candidate
+Language Selection
+
+(b) Unified Logic XCoT (UL-XCoT) Efficient Sampling Framework.
+
+Figure 1: Traditional XCoT Sampling framework (a)
+generates complete reasoning trajectories with all languages (e.g., Chinese, English, German, French, and
+Thai). In contrast, Unified Logic XCoT (UL-XCoT) Efficient Sampling framework (b) uses the Unified Logic
+Mechanism for efficient language selection and selective trajectories generation.
+
+timize. Specifically, XCoT is a reasoning paradigm
+where inputs and intermediate steps use different
+languages (Qin et al., 2023; Zhang et al., 2024;
+Huang et al., 2026; Tran et al., 2025b), effectively
+activating their core reasoning capabilities (Ahuja
+et al., 2025; Chen et al., 2024b; Huang et al., 2023).
+As multilingual reasoning research advances,
+XCoT has attracted growing interest for test-time
+scaling via self-consistency, which samples multiple complete trajectories and aggregat
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Experiments on PolyMath across 18 languages | Method | Experiments | Results for UL-XCoT | Related Work | Conclusion | Limitations | data less tokens: Multilingual unification learning for | framework for autoregressive language models with
+
+=== BENCHMARK (8 sentences) ===
+- Experiments on PolyMath across 18 languages and MMLU-ProX-Lite across 29 languages with DeepSeek-R1-Distill-Qwen-7B demonstrate that UL-XCoT achieves competitive accuracy while sharply cutting over 50% decoding token cost versus prior sampling baselines.
+- Experiments on PolyMath across 18 languages and on MMLU-ProX-Lite across 29 languages show that UL-XCoT performs an obvious accuracyefficiency trade-off with DeepSeek-R1-DistillQwen-7B.
+- Beyond mathematical reasoning, UL-XCoT also generalizes well to MMLU-ProX-Lite, where it improves average accuracy while retaining clear efficiency advantages in both token usage and latency.
+- To test generalization, we further select a complementary benchmark on MMLU-ProXLite (Xuan et al., 2025), a multilingual multiplechoice benchmark spanning broader knowledge and reasoning categories.
+- To complement the main PolyMath evaluation, we compare UL-XCoT and CLSP on MMLU-ProXLite (Xuan et al., 2025) under the same evaluation protocol.
+- UL-XCoT retains its efficiency advantage on Table 3: Additional benchmark results on MMLU-ProX-Lite across 29 languages.
+- Experiments on PolyMath and MMLU-ProXLite show competitive accuracy with significantly higher efficiency and stable gains on a data-driven low-resource subset.
+- MMLU-ProX: A multilingual benchmark for advanced large language model evaluation.
+
+=== ARCHITECTURE (11 sentences) ===
+- Specifically, UL-XCoT (1) achieves less languages by selecting, per query, a small candidate language set in a language-invariant unified logic space, (2) enables less tokens by monitoring logicspace trajectory dynamics during decoding to prune low-quality reasoning paths, and (3) aggregates the remaining high-quality trajectories via voting.
+- As multilingual reasoning research advances, XCoT has attracted growing interest for test-time scaling via self-consistency, which samples multiple complete trajectories and aggregates outputs (Tran et al., 2025a; Khairi et al., 2025; Ghosh et al., 2025; Zhang et al., 2025b).
+- (2024) optimize instructions to select matching languages and assign language-specific voting weights during aggregation.
+- • Finally, we extract an answer aℓ from each surviving trajectory and aggregate them via a voting operator V : â = V ({aℓ : ℓ ∈ S(x)}) .
+- By enabling direct cross-lingual comparison in the unified logic space, this pre-filtering step is query-adaptive and reduces redundant tokens generated while preserving effective cross-lingual collaboration during inference.
+- Remaining paths terminate early, while retained paths continue decoding and aggregate via voting.
+- To separate the effect of multilingual collaboration from the gain brought by pruning, we further introduce a monolingual control variant, UL-CoT.
+- This variant keeps the same unified logic representation and dynamic pruning signals as ULXCoT, but samples and aggregates reasoning traces only within the query language.
+- Cross-lingual Tree-of-Thoughts performs multilingual search with branching reasoning and aggregation (Ranaldi et al., 2024).
+- Best-of-L ranks multilingual candidates with a cross-lingual reward model for math reasoning (Rajaee et al., 2025) and Multidimensional Consistency aggregates signals across input perturbations to improve robustness (Lai et al., 2025).
+- Different from Table 1 that reports accuracy separately for each difficulty level, DW-ACC aggregates performance over the four levels into a single difficulty-aware score, enabling a compact comparison of overall effectiveness across languages.
+
+=== BASELINE (first 12 of 40 sentences) ===
+- Experiments on PolyMath across 18 languages and MMLU-ProX-Lite across 29 languages with DeepSeek-R1-Distill-Qwen-7B demonstrate that UL-XCoT achieves competitive accuracy while sharply cutting over 50% decoding token cost versus prior sampling baselines.
+- UL-XCoT also delivers more stable gains on low-resource languages, underscoring consistently superior robustness where standard XCoT self-consistency method fails.
+- 1 Introduction Multilingual large language models (MLLMs) have shown strong reasoning and generalization abilities (Qin et al., 2025; Chen et al., 2024a; Lai et al., 2023; Resck et al., 2025), which Crosslingual chain-of-thought (XCoT) can further op* Equal contribution.
+- Traditional XCoT Query Zh 67 En 68 De 67 Fr 65 Th 66 Tokens 6623 Latency 43s (a) Traditional Cross-lingual Chain-of-Thought (XCoT) Sampling Framework.
+- UL-XCoT Zh 67 Query En 68 Unified Logic Space De 67 Fr Dynamic CoT Pruning Th Tokens 3824 Latency 28s Candidate Language Selection (b) Unified Logic XCoT (UL-XCoT) Efficient Sampling Framework.
+- As multilingual reasoning research advances, XCoT has attracted growing interest for test-time scaling via self-consistency, which samples multiple complete trajectories and aggregates outputs (Tran et al., 2025a; Khairi et al., 2025; Ghosh et al., 2025; Zhang et al., 2025b).
+- Motivated by this, we propose the Unified Logic Cross-lingual Chain-of-Thought (ULXCoT) self-consistency framework, which enhances XCoT efficiency via two modules: Candidate Language Selection (CLS) and Dynamic CoT Pruning (DCP).
+- Next, during reasoning, DCP tracks each language’s CoT evolution and dynamically prunes redundant paths (less tokens) that are logically inconsistent.
+- • We introduce UL-XCoT, an efficient XCoT self-consistency framework improving inference efficiency from two dimensions: (1) less languages through efficient language selection, and (2) less tokens through dynamic pruning with early stopping during reasoning.
+- (𝑚) 𝑃𝑠ℎ𝑎𝑟𝑒𝑑 Characterize Language Center Language Projection Unified Logic Representation (§2.2) Unified Logic Mechanism Low Quality Path Pruning (§2.4) Dynamic Chain-of-thought Pruning (§2.3) Candidate Language Selection Figure 2: Overall framework of UL-XCoT, containing (i) The Unified Logic Mechanism, (ii) Candidate Language Selection, (iii) Dynamic Chain-of-Thought Pruning modules.
+- 2.4 Dynamic Chain-of-Thought Pruning Dynamic Chain-of-Thought Pruning (DCP) monitors reasoning during XCoT decoding within the unified logic space and prunes low-quality paths online.
+- For prompting, we use a concisereasoning template2 for our method and baseline.
+
+=== ABLATION (9 sentences) ===
+- Specifically, UL-XCoT (1) achieves less languages by selecting, per query, a small candidate language set in a language-invariant unified logic space, (2) enables less tokens by monitoring logicspace trajectory dynamics during decoding to prune low-quality reasoning paths, and (3) aggregates the remaining high-quality trajectories via voting.
+- Latency (s) Tokens (#) UL-XCoT w/o CLS UL-XCoT w/o DCP UL-XCoT w/o ULM UL-XCoT w/o all modules UL-XCoT 84.4 81.4 79.8 85.2 83.8 36.2 30.7 25.4 35.9 24.6 5560 3893 3098 7518 3092 fall below their mean DW-ACC across all languages.
+- To separate the effect of multilingual collaboration from the gain brought by pruning, we further introduce a monolingual control variant, UL-CoT.
+- This variant keeps the same unified logic representation and dynamic pruning signals as ULXCoT, but samples and aggregates reasoning traces only within the query language.
+- 3.3 3.3.1 Analysis Effectiveness of Each Module To quantify the contribution of each module, we carry out ablation studies on PolyMath-Low by removing one module at a time 6 in Table 2.
+- A key observation from Table 2 is that UL-XCoT and UL-XCoT w/o ULM operate under nearly identical compute budgets (24.6s/3092 tokens vs.
+- CLS mainly improves efficiency by proactively shrinking the candidate language set to a few logically relevant participants, 6 Variants without CLS or DCP may implicitly use more compute, which can inflate accuracy; hence accuracy should be read together with compute.
+- Figure 6 shows that ULM of UL-XCoT disentangles surface-form variation, producing comparable, language-invariant representations across languages.
+- parallel reading comprehension dataset in 122 language variants.
+
+=== COST (first 12 of 66 sentences) ===
+- Motivated by this, we introduce UL-XCoT, the first efficient unified logic cross-lingual reasoning framework that minimizes redundancy in token usage and latency, yielding the greatest efficiency under limited sampling budgets during inference.
+- Specifically, UL-XCoT (1) achieves less languages by selecting, per query, a small candidate language set in a language-invariant unified logic space, (2) enables less tokens by monitoring logicspace trajectory dynamics during decoding to prune low-quality reasoning paths, and (3) aggregates the remaining high-quality trajectories via voting.
+- Experiments on PolyMath across 18 languages and MMLU-ProX-Lite across 29 languages with DeepSeek-R1-Distill-Qwen-7B demonstrate that UL-XCoT achieves competitive accuracy while sharply cutting over 50% decoding token cost versus prior sampling baselines.
+- Traditional XCoT Query Zh 67 En 68 De 67 Fr 65 Th 66 Tokens 6623 Latency 43s (a) Traditional Cross-lingual Chain-of-Thought (XCoT) Sampling Framework.
+- UL-XCoT Zh 67 Query En 68 Unified Logic Space De 67 Fr Dynamic CoT Pruning Th Tokens 3824 Latency 28s Candidate Language Selection (b) Unified Logic XCoT (UL-XCoT) Efficient Sampling Framework.
+- These issues cause redundant computation on ineffective languages or similar reasoning trajectories, leading inference costs to grow linearly with the number of languages and producing substantial redundant tokens.
+- Next, during reasoning, DCP tracks each language’s CoT evolution and dynamically prunes redundant paths (less tokens) that are logically inconsistent.
+- Finally, voting on the remaining high-quality cross-lingual reasoning paths cuts costs while preserving reasoning quality.
+- On PolyMath, it attains competitive difficulty-weighted accuracy while consistently requiring the fewest generated tokens and the lowest latency across languages, reducing the average token count by more than 50% relative to AUTOCAP and by more than 65% relative to SC.
+- Beyond mathematical reasoning, UL-XCoT also generalizes well to MMLU-ProX-Lite, where it improves average accuracy while retaining clear efficiency advantages in both token usage and latency.
+- • We introduce UL-XCoT, an efficient XCoT self-consistency framework improving inference efficiency from two dimensions: (1) less languages through efficient language selection, and (2) less tokens through dynamic pruning with early stopping during reasoning.
+- • Experimental results show that UL-XCoT significantly reduces inference cost while preserving accuracy, and yields particularly strong gains in low-resource languages.

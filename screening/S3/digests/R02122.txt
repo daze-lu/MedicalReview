@@ -1,0 +1,151 @@
+=== FIRST PAGES (title, authors, abstract) ===
+C LINICAL MC: A Benchmark for Multi-Course Clinical Decision-Making
+with Large Language Models
+Ruihui Hou♢ , Siyi Zhu♢ , Ziyue Huai♢ , Guangya Yu♢ , Yongqi Fan♢ ,
+Chunming Wang♣ , Tong Ruan♢ *
+♢
+East China University of Science and Technology, Shanghai, China,
+♣
+Renji Hospital Affiliated to Shanghai Jiaotong University
+School of Medicine, Shanghai, China.
+Abstract
+
+Single Course
+Admission
+
+arXiv:2606.03157v1 [cs.AI] 2 Jun 2026
+
+Large language models (LLMs) have been
+widely adopted in healthcare, yet they still encounter significant challenges in complex clinical decision-making scenarios. Existing benchmarks primarily assess LLM performance in
+single-course settings and lack systematic evaluation in multi-course scenarios, where a patient’s condition evolves over time. To address
+this gap, we propose ClinicalMC, a benchmark for multi-course clinical decision-making.
+It includes 1,275 Chinese and 5,804 English
+samples across four stages from admission to
+discharge. These stages cover triage, firstcourse examination/diagnosis/treatment, subsequent multi-course examination/assessment/treatment, and final diagnosis. In ClinicalMC,
+patients in the English dataset undergo an average of 5.11 clinical courses, whereas those
+in the Chinese dataset undergo 3.42. To assess LLM performance, we construct a multiagent evaluation framework that includes patient, examiner, and doctor agents. Based on
+the benchmark and framework, we design two
+experimental settings—a single-turn static setting and a multi-turn dynamic setting—and assess three categories of LLMs: 1) closed-source
+LLMs like GPT5-mini; 2) open-source LLMs
+like DeepSeek-V3.2, and 3) medical LLMs like
+HuatuoGPT-o1. Through extensive evaluation,
+we aim to better understand LLM performance
+in the medical domain and support its effective
+deployment in healthcare.1
+
+1
+
+Introduction
+
+Large language models (LLMs) have shown strong
+performance in various medical NLP tasks, including information extraction (Zhan et al., 2025), text
+generation (Lin et al., 2023) and question answering (Jin et al., 2021). However, their reliability remains limited in complex clinical decision-making
+*
+
+Corresponding Authors.
+Data and code are available at the URL https://github.
+com/hzyuezh/ClinicalMPD.
+1
+
+Triage
+
+First Course Decision
+
+Discharge
+
+Multi Course
+Admission
+
+Triage
+
+First Course Decision not Daily Course Decision
+improve
+
+Discharge
+
+Final Diagnosis
+
+improve
+
+…
+
+Daily Course Decision
+
+First Course Decision
+
+Examination Recommendation
+
+Clinical Diagnosis
+
+Treatment Planning
+
+Assessment
+
+Treatment Planning
+
+Daily Course Decision
+
+Examination Recommendation
+
+Figure 1: The solid boxes highlight the distinctions
+between our clinical decision-making tasks and previous
+benchmarks. Both “First Course Decision” and “Daily
+Course Decision” consist of three subtasks each, while
+the dashed boxes provide their detailed descriptions.
+
+scenarios (Hager et al., 2024), which require the
+continuous integration of heterogeneous data (e.g.,
+vital signs, laboratory results) and real-time reasoning under evolving patient conditions (Sutton et al.,
+2020). This limitation highlights the necessity of
+systematically evaluating the LLM applications in
+multi-course2 clinical decision-making.
+Clinical decision-making is a multi-stage, iterative process that often spans several treatment
+courses (Hager et al., 2024). Upon admission, clinicians first determine the most suitable department
+for each patient based on their primary presenti
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Data and code are available at the URL https://github. | Dataset | Data Source | evaluation with a range of doctor agents, including | Data Collection and Processing | data source. To obtain strictly anonymized and | data, we use 167,034 anonymized case reports | Data Statistics and Analysis | Evaluation Framework | ablation study of the patient and examiner models | Experiments | Experimental Setup | Evaluation Metrics. For the triage task, we | dataset, it performs poorly on the English subset of | Related Work | Conclusion | framework involving patient, examiner, and doctor | Limitations | framework for clinical use of large language models | Datasets and Benchmarks Track. | Data Annotation | data yields 72.471, while the GPT-4o-converted | evaluations for each model on each benchmark and | results show that DeepSeek-V3 performs the best | evaluation in Appendix A.3. Specifically, on the | Evaluation in Multi-turn Dynamic | data size. Specifically, for the Chinese data, we | results shown in Fig. 7. The experimental results
+
+=== BENCHMARK (5 sentences) ===
+- Language # EHRs PMC-patients Grade 3A Hospital MIMIC-IV Medical Website Medical Website MedQA MIMIC-IV Smart Hospital MIMIC-IV 10 24 1 19 6 12 9 12 5 × ✓ × ✓ × × × × × × × × × × × × × × × × × × × × × × × en zh en zh zh en en zh en 1,453 1,500 2,400 12,163 506 2,000 51,274 4,960 511 MedEureka, PMC-patients 16, 24 ✓ ✓ ✓ zh, en 1,275(zh), 5,804(en) overall process is illustrated in Fig.
+- Exam-based benchmarks, such as MedQA (Jin et al., 2021), MedMCQA (Pal et al., 2022), PubMedQA (Jin et al., 2019), and MMLU (Hendrycks et al., 2021), primarily consist of Q&A pairs extracted from medical books and literature, aiming to evaluate the domain knowledge of LLMs.
+- Exam-based benchmarks include datasets such as MedQA (Jin et al., 2021), MedMCQA (Pal et al., 2022), PubMedQA (Jin et al., 2019), and MMLU (Hendrycks et al., 2021), primarily consist of Q&A pairs extracted from medical books and literature.
+- Pubmedqa: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (first 12 of 15 sentences) ===
+- To assess LLM performance, we construct a multiagent evaluation framework that includes patient, examiner, and doctor agents.
+- To facilitate systematic evaluation on ClinicalMC, we develop a multi-agent evaluation framework comprising a patient agent, an examiner agent, and a doctor agent.
+- This metric emphasizes the coverage of critical clinical actions rather than surface-level wording, and is denoted as CA_IoU and CT _IoU , respectively.
+- (b) Failure to Detect Subtle but Critical Changes (FDSC): The model fails to recognize subtle yet clinically significant changes in a patient’s condition—such as slight fluctuations in laboratory results—which may lead to delayed or inappropriate adjustments in diagnosis or treatment plans.
+- Research on intelligent agents for medical decision-making can be divided into single-agent (Li et al., 2024a; Chen et al., 2024; Hou et al., 2026) and multiagent (Tang et al., 2024; Li et al., 2024b) methods.
+- In multi-agent research, medical decision-making problems are typically tackled through a multi-agent task division and collaboration paradigm, such as in frameworks like MDAgents (Kim et al., 2024), MedAgents (Tang et al., 2024), and Agent Hospital (Li et al., 2024b).
+- MDAgents is a multi-agent framework that utilizes adaptive decision-making mechanisms to tackle medical decision-making challenges.
+- To evaluate model performance in multi-course clinical decision-making, we develop a multi-agent framework involving patient, examiner, and doctor agents.
+- Map: Evaluation and multi-agent enhancement of large language models for inpatient pathways.
+- AI hospital: Benchmarking large language models in a multi-agent medical interaction simulator.
+- Mimic-iii, a freely accessible critical care database.
+- MDAgents: An adaptive collaboration of LLMs for medical decision-making.
+
+=== BASELINE (9 sentences) ===
+- 5.2 Main Results We systematically evaluate all baseline LLMs on the ClinicalMC under the single-turn setting.
+- Research on intelligent agents for medical decision-making can be divided into single-agent (Li et al., 2024a; Chen et al., 2024; Hou et al., 2026) and multiagent (Tang et al., 2024; Li et al., 2024b) methods.
+- In single-agent research, CoD (Chen et al., 2024) assesses potential candidate diseases by planning to inquire about the patient’s latent symptoms and generates a diagnostic chain from symptoms to possible diseases.
+- MedAgents: Large language models as collaborators for zero-shot medical reasoning.
+- Model Apollo2-7B HuatuoGPT2-7B HuatuoGPT2-13B HuatuoGPT2-34B MedGemma HuatuoGPT-o1-7B Baichuan-M2 A.2 Implementation Details In this paper, we adopt two experimental settings, with all experiments conducted under a zero-shot setting.
+- During the experiments, we keep the prompt templates and EHR strictly unchanged, and re-evaluate the baselines of various doctor models under this setting.
+- Table 11: Evaluation results of baseline models on English data assessed by Qwen3-Next-80B-A3B as the examiner model.
+- Table 13: Evaluation results of baseline models on Chinese data assessed by Qwen3-Next-80B-A3B as the examiner model.
+- Table 14: Evaluation results of baseline models on Chinese data assessed by DeepSeek-V3.2 as the examiner model.
+
+=== ABLATION (2 sentences) ===
+- We also conduct an ablation study of the patient and examiner models in Appendix A.7.
+- Specifically, the 7B and 13B variants achieve Avg of only 12.58% and 12.61%, respectively.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- For this assessment, we randomly sample 3,000 cases from the English dataset (51.68%) and 1,000 cases from the Chinese dataset (78.43%).
+- We randomly select 100 samples and invite a medical student who does not participate in the data annotation process to answer the questions.
+- Furthermore, 1.30 1.55 1.95 3.00 3.25 3.00 due to the inherent uncertainty in disease progression within dynamic settings—resulting in unpredictable task sequence lengths—we randomly sample 100 cases for experimentation.
+
+=== COST (1 sentences) ===
+- We then compute the Table 4: Experimental results on Chinese data (%).

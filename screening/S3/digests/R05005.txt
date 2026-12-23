@@ -1,0 +1,136 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Recursive Multi-Agent Systems
+Jiaru Zou1 † , Rui Pan2 , Ruizhong Qiu2 , Pan Lu1 , Shizhe Diao3 , Jindong Jiang3 , Hanghang Tong2 , Tong Zhang2 ,
+Markus J. Buehler4 , Jingrui He2 B , James Zou1 B
+1 Stanford University 2 University of Illinois Urbana-Champaign 3 NVIDIA 4 MIT
+† Project Lead B Corresponding Authors
+
+Recursive or looped language models have recently emerged as a new scaling axis by iteratively refining
+the same model computation over latent states to deepen reasoning. We extend such scaling principle
+from a single model to multi-agent systems, and ask: Can agent collaboration itself be scaled through
+recursion? To this end, we introduce RecursiveMAS, a recursive multi-agent framework that casts the
+entire system as a unified latent-space recursive computation. RecursiveMAS connects heterogeneous
+agents as a collaboration loop through the lightweight RecursiveLink module, enabling in-distribution
+latent thoughts generation and cross-agent latent state transfer. To optimize our framework, we develop
+an inner-outer loop learning algorithm for iterative whole-system co-optimization through shared
+gradient-based credit assignment across recursion rounds. Theoretical analyses of runtime complexity
+and learning dynamics establish that RecursiveMAS is more efficient than standard text-based MAS and
+maintains stable gradients during recursive training. Empirically, we instantiate RecursiveMAS under 4
+representative agent collaboration patterns and evaluate across 9 benchmarks spanning mathematics,
+science, medicine, search, and code generation. In comparison with advanced single/multi-agent and
+recursive computation baselines, RecursiveMAS consistently delivers an average accuracy improvement
+of 8.3%, together with 1.2×–2.4× end-to-end inference speedup, and 34.6%–75.6% token usage reduction.
+
+RecursiveMAS Scaling Law
+Sequential-Style (Light)
+
+Accuracy (%)
+
+Inference Recursion Round
+
+arXiv:2604.25917v2 [cs.AI] 13 Jul 2026
+
+Project Page: https://recursivemas.github.io
+
+Training Recursion Round
+
+Training Recursion Round
+
+Training Recursion Round
+
+Training Recursion Round
+
+Collaboration Patterns
+Speed-up
+1.6×
+
+1.5×
+1.5×
+
+1.5×
+
+1.4×
+
+Figure 1 | Performance Landscape of RecursiveMAS across Training/Inference Recursion Depths
+(Top): The lightweight RecursiveMAS with sub-1.5B agents shows a clean scaling trend as recursion
+deepens. Generalization across Common Collaboration Patterns (Bottom): The Scaled RecursiveMAS with stronger LLM agents (5-10B) seamlessly adapts to diverse multi-agent system structures.
+Contact: jiaru@stanford.edu
+
+Recursive Multi-Agent Systems
+
+1. Introduction
+To tackle complex tasks, a single language model often falls short due to limited capacity, myopic
+generation, or inefficient exploration of the solution space (Li et al., 2025b; Shojaee et al., 2025;
+Song et al., 2026). Once intelligence reaches a threshold, a natural direction is to treat individual
+models as specialized agents and organize them as a collaborative system (Tran et al., 2025; Xu et al.,
+2025). A multi-agent system (MAS) (Wang et al., 2025b; Wu et al., 2024) can scale performance by
+enabling individuals to work together and contribute complementary strengths. Consider a set of
+heterogeneous agents, each assigned a distinct role and expertise. The system can either arrange
+agents into a sequential pipeline (Gu et al., 2025; Qian et al., 2024) to progressively decompose and
+solve a problem, or engage and integrate multiple domain-specialized agents
+
+=== SECTION HEADINGS ===
+1. Introduction | Method | Methods | ablation suggests that RecursiveMAS enables effective | 7. Related Works | 8. Conclusion | Method (Mixture-Style) AIME2026 GPQA-Diamond LiveCodeBench MedQA | Method (Deliberation-Style) AIME2026 GPQA-Diamond HotpotQA Bamboogle
+
+=== BENCHMARK (7 sentences) ===
+- Time Token Math500 AIME2025 AIME2026 GPQA-D MedQA Code Gen.
+- Llm-medqa: Enhancing medical question answering through case studies in large language models.
+- • MedQA (Yang et al., 2024a) contains medical licensing-style questions that assess biomedical knowledge, clinical reasoning, and diagnostic decision-making.
+- During inference, the maximum generation length is set for 2000 tokens for MATH500, 4000 tokens for MedQA, GPQA-Diamond, LiveCodeBench, and MBPP Plus, and 16000 tokens for AIME2025/2026.
+- • For multiple-choice questions (GPQA-Diamond MedQA), we directly compare the predicted choice with the ground truth letter, where an exact option match is counted as correct.
+- Method (Distillation-Style) Metric AIME2026 GPQA-D LiveCodeBench MBPP+ MedQA Expert Model Acc.
+- Method (Mixture-Style) AIME2026 GPQA-Diamond LiveCodeBench MedQA Math Specialist Code Specialist Science Specialist 43.3 13.3 10.0 37.4 26.2 27.0 18.9 21.5 7.6 29.0 43.3 48.1 RecursiveMAS 46.7 43.0 23.8 61.7 Table 8 | Comparison of RecursiveMAS in Deliberation-Style Multi-agent System.
+
+=== ARCHITECTURE (first 12 of 116 sentences) ===
+- Recursive Multi-Agent Systems Jiaru Zou1 † , Rui Pan2 , Ruizhong Qiu2 , Pan Lu1 , Shizhe Diao3 , Jindong Jiang3 , Hanghang Tong2 , Tong Zhang2 , Markus J.
+- We extend such scaling principle from a single model to multi-agent systems, and ask: Can agent collaboration itself be scaled through recursion?
+- To this end, we introduce RecursiveMAS, a recursive multi-agent framework that casts the entire system as a unified latent-space recursive computation.
+- RecursiveMAS connects heterogeneous agents as a collaboration loop through the lightweight RecursiveLink module, enabling in-distribution latent thoughts generation and cross-agent latent state transfer.
+- Empirically, we instantiate RecursiveMAS under 4 representative agent collaboration patterns and evaluate across 9 benchmarks spanning mathematics, science, medicine, search, and code generation.
+- In comparison with advanced single/multi-agent and recursive computation baselines, RecursiveMAS consistently delivers an average accuracy improvement of 8.3%, together with 1.2×–2.4× end-to-end inference speedup, and 34.6%–75.6% token usage reduction.
+- Generalization across Common Collaboration Patterns (Bottom): The Scaled RecursiveMAS with stronger LLM agents (5-10B) seamlessly adapts to diverse multi-agent system structures.
+- Contact: jiaru@stanford.edu Recursive Multi-Agent Systems 1.
+- Once intelligence reaches a threshold, a natural direction is to treat individual models as specialized agents and organize them as a collaborative system (Tran et al., 2025; Xu et al., 2025).
+- A multi-agent system (MAS) (Wang et al., 2025b; Wu et al., 2024) can scale performance by enabling individuals to work together and contribute complementary strengths.
+- We recast agent collaboration through the lens of recursive language models (RLMs) (Jolicoeur-Martineau, 2025; Zhang et al., 2025a; Zhu et al., 2025), where a shared set of layers is iteratively applied and optimized within a continuous latent space.
+- In this view, the entire multi-agent system can be treated as a recursive computation, where each agent acts like an RLM layer, iteratively passing latent representations to the next and forming a looped interaction process.
+
+=== BASELINE (first 12 of 21 sentences) ===
+- We extend such scaling principle from a single model to multi-agent systems, and ask: Can agent collaboration itself be scaled through recursion?
+- In comparison with advanced single/multi-agent and recursive computation baselines, RecursiveMAS consistently delivers an average accuracy improvement of 8.3%, together with 1.2×–2.4× end-to-end inference speedup, and 34.6%–75.6% token usage reduction.
+- As illustrated in Figure 1, compared with advanced recursive language models and MAS baselines, RecursiveMAS achieves an average accuracy improvement of 8.3%, while delivering 1.2×–2.4× inference speedup and reducing token usage by 34.6%–75.6%.
+- For baseline comparisons, we evaluate RecursiveMAS against (i) Single Advanced Agents, where individual LLM agents from each collaboration pattern are isolated as standalone models to solve problems, such as the final agent in Sequential Style and each domain specialist in Mixture Style.
+- For fair comparison, we provide full supervised and LoRA fine-tuning (Schulman and Lab, 2025) for single models on the same training set.
+- Detailed baseline implementations are provided in Appendix B.2.
+- We also include a text-based recursive baseline for reference.
+- Under the same training budget and model setups, RecursiveMAS consistently outperforms advanced single-agent methods, alternative MAS frameworks, and recursive computation baselines.
+- When compared with the text-based recursion, RecursiveMAS consistently improves over the baseline by an average of 8.1% at 𝑟 = 1, 19.6% at 𝑟 = 2, and 20.2% at 𝑟 = 3, with performance advantage more pronounced as the recursion deepens.
+- Broader Comparison with Alternative Architectures and Training Frameworks Table 3 compares RecursiveMAS at the whole-system level against a broader set of baselines, including single fine-tuned agents, representative multi-agent frameworks, and alternative recursive methods.
+- Overall, RecursiveMAS delivers a consistent whole-system advantage, achieving an average performance improvement of 8.3% over the strongest baseline on each benchmark.
+- Within the comparison, we find that the baseline method suffers from rapidly growing token overhead as recursion round increases, while RecursiveMAS reduces the token usage by 34.6% for the first recursion round, and the reduction scales to 75.6% at 𝑟 = 3.
+
+=== ABLATION (6 sentences) ===
+- To validate the effectiveness of RecursiveLink, we compare our 2-layer residual design against three alternatives: (i) a 1-layer network, (ii) a 1-layer network with the residual connection, and (iii) a 2-layer network without the residual connection.
+- We next study and ablate the latent thoughts length 𝑚 to examine how much of each agent’s internal reasoning is sufficient to support effective collaboration.
+- The ablation suggests that RecursiveMAS enables effective agent reasoning and interaction with only a modest latent-thought budget, in sharp contrast to text-based collaboration that typically requires longer CoT and costly token generation.
+- 26 D.2 Ablations on Latent Thoughts Lengths .
+- Ablations on Latent Thoughts Lengths Table 9 | Ablation Study on Length of Latent Thoughts 𝑚 transferred across agents on RecursiveMAS.
+- Latent Steps 0 16 32 48 64 80 96 112 128 Math500 83.3 84.9 85.2 85.6 86.8 86.8 86.5 86.9 86.7 GPQA-D 61.4 62.0 62.8 63.6 64.1 64.2 64.5 64.3 64.4 LiveCodeBench 38.1 40.3 40.7 41.4 42.0 42.5 42.2 42.6 42.6 We provide detailed ablation results on the length of latent thoughts 𝑚 in Table 9, corresponding to the plot in Figure 8.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- We run RecursiveMAS at recursion rounds 𝑟 = 1, 2, 3 to generate final answers for all these 500 questions, map the generated answers into embeddings using the same input embedding layer, and visualize both the ground-truth reference ("purple") and newly generated distributions ("orange") via PCA projection.
+- We visualize the semantic distribution of the final answers generated by RecursiveMAS and the corresponding ground-truth across 500 questions.
+
+=== COST (first 12 of 42 sentences) ===
+- In comparison with advanced single/multi-agent and recursive computation baselines, RecursiveMAS consistently delivers an average accuracy improvement of 8.3%, together with 1.2×–2.4× end-to-end inference speedup, and 34.6%–75.6% token usage reduction.
+- However, training entire agents inside the system is hard, as updating all model parameters is non-trivial (Hu et al., 2025), and the sequential dependency in text-based interactions introduces substantial latency when agents must wait for others to complete generation.
+- As illustrated in Figure 1, compared with advanced recursive language models and MAS baselines, RecursiveMAS achieves an average accuracy improvement of 8.3%, while delivering 1.2×–2.4× inference speedup and reducing token usage by 34.6%–75.6%.
+- Our additional detailed analyses of scaling laws with deeper recursion, RecursiveLink architectures, semantic distributions across recursions, and training cost further validate the efficiency and performance scalability of the RecursiveMAS.
+- , 𝑒𝑡 ] ∈ ℝ𝑡 × 𝑑ℎ , the model computes the last-layer hidden state ℎ𝑡 through the forward pass.
+- In standard auto-regressive decoding, ℎ𝑡 is projected to the vocabulary space to predict the next token.
+- , 𝑒𝑡 ] for the question and the agent-specific instructions, the first agent 𝐴1 passes 𝐸 𝐴1 through the Transformer and computes the last-layer hidden representation ℎ𝑡 at step 𝑡 .
+- Since 𝑑ℎ ≪ |𝑉 | in practice, RecursiveMAS replaces the expensive per-step vocabularyspace decoding cost 𝑚 |𝑉 | 𝑑ℎ with a much more efficient latent-space transformation 𝑚𝑑ℎ2 .
+- We report the accuracy (%, “Acc.”), end-to-end runtime (s, “Time”), and overall token usage (“Token”) across domains.
+- The average standard deviation of RecursiveMAS across 5 runs is ±0.0041 for accuracy, ±26 for runtime, and ±33 for tokens.
+- We compare with all methods under the same MAS framework structure and recursion budgets.
+- Time Token Math500 AIME2025 AIME2026 GPQA-D MedQA Code Gen.

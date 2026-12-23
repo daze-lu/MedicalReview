@@ -1,0 +1,113 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Graph of States: Solving Abductive Tasks with Large Language Models
+
+Yu Luo 1 Rongchen Gao 1 Lu Teng 2 Xidao Wen 3 Jiamin Jiang 1 Qingliang Zhang 1 Yongqian Sun * 1
+Shenglin Zhang 1 Jiasong Feng 4 Tong Liu 4 Wenjie Zhang 4 Dan Pei 5
+
+arXiv:2603.21250v2 [cs.AI] 14 May 2026
+
+Abstract
+
+abductive reasoning infers the most probable hypotheses
+from incomplete observations. In the era of LLMs, induction is an inherent capability established through extensive
+pre-training (Olsson et al., 2022). Meanwhile, deductive
+tasks (e.g., mathmatics, game of 24) has been substantially
+advanced by general reasoning frameworks such as Chainof-Thought (CoT) (Wei et al., 2022) and Tree-of-Thought
+(ToT) (Yao et al., 2023), with strong performance already
+reported on representative deductive benchmarks. For example, GPT-5.1 with standard CoT achieves 99.1% on
+MATH500 (Lightman et al., 2023), 95.7% on AIME2025,
+and 87.3% on GPQA (Rein et al., 2024). In contrast, the domain of abductive reasoning remains underexplored. Given
+that abduction serves as the bedrock for decision-making
+in high-stakes, real-world scenarios (e.g., medical diagnosis, criminal investigation, failure diagnosis in distributed
+systems), this neglect represents a critical gap. Therefore,
+we aim to establish a general-purpose reasoning framework
+tailored for the dynamic and non-monotonic nature of abductive tasks.
+
+Logical reasoning encompasses deduction, induction, and abduction. However, while Large
+Language Models (LLMs) have effectively mastered the former two, abductive reasoning remains
+significantly underexplored. Existing frameworks, predominantly designed for static deductive tasks, fail to generalize to abductive reasoning due to unstructured state representation
+and lack of explicit state control. Consequently,
+they are inevitably prone to Evidence Fabrication, Context Drift, Failed Backtracking, and
+Early Stopping. To bridge this gap, we introduce Graph of States (GoS), a general-purpose
+neuro-symbolic framework tailored for abductive tasks. GoS grounds multi-agent collaboration in a structured belief states, utilizing a
+causal graph to explicitly encode logical dependencies and a state machine to govern the valid
+transitions of the reasoning process. By dynamically aligning the reasoning focus with these
+symbolic constraints, our approach transforms
+aimless, unconstrained exploration into a convergent, directed search. Extensive evaluations
+on two real-world datasets demonstrate that GoS
+significantly outperforms all baselines, providing a robust solution for complex abductive tasks.
+Code repo and all prompts: https://github.
+com/gaorch85/Graph-of-States.
+
+As abductive tasks are characterized by incomplete initial
+information, requiring dynamic evidence investigation to
+progressively converge the hypothesis space and infer the
+most plausible cause, directly transposing existing deductive frameworks to these scenarios proves ineffective. To
+empirically validate this gap, we applied four deductive
+frameworks (i.e., CoT, ToT, GoT (Besta et al., 2024), FoT
+(Bi et al., 2025)) to abductive scenarios and conducted a
+granular analysis of their reasoning trajectories (detailed
+in Appendix D). As visualized in Figure 1, we identified
+four deficiencies: (1) Evidence Fabrication: In an attempt
+to maintain logical consistency, the model tends to hallucinate non-existent evidence to support biased hypotheses,
+corrupting the ground truth. (2) Context Drift (Dongre
+et al., 2025): The model tends
+
+=== SECTION HEADINGS ===
+Abstract | frameworks (i.e., CoT, ToT, GoT (Besta et al., 2024), FoT | 1. Introduction | 2. Related Work | Data Preprocessing: Conversely, approaches like TrioXpert | 3. Methodology | Evaluation. To rigorously assess diagnostic performance, | 4. Experiments | Datasets. For medical diagnosis, we utilize DiagnosisArena | Ablation Study. As presented in Table 2, every component | Methods | evaluation mechanisms. However, extending the topology | Results. As detailed in Table 3, GoS establishes a new | framework that fills a critical blank regarding the absence | 5. Conclusion | approach for logical reasoning by combining language
+
+=== BENCHMARK (2 sentences) ===
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- Benchmarks derived from medical licensing examinations, such as MedQA (Jin et al., 2021) and MedMCQA (Pal et al., 2022), primarily focus on evaluating the retention of standardized medical knowledge rather than the reasoning capabilities required for diagnosis.
+
+=== ARCHITECTURE (first 12 of 44 sentences) ===
+- Given that abduction serves as the bedrock for decision-making in high-stakes, real-world scenarios (e.g., medical diagnosis, criminal investigation, failure diagnosis in distributed systems), this neglect represents a critical gap.
+- GoS grounds multi-agent collaboration in a structured belief states, utilizing a causal graph to explicitly encode logical dependencies and a state machine to govern the valid transitions of the reasoning process.
+- Our approach employs a dual-layer neuro-symbolic architecture to unify human-aligned collaboration with rigorous logic.
+- In the cognitive layer, we implement a role-based collaborative framework, orchestrating agents aligned with real-world professional roles to ensure a coherent division of labor.
+- Our contributions are summarized below: (1) We propose GoS, and to the best of our knowledge, GoS is the first general-purpose multi-agent reasoning framework tailored for abductive reasoning tasks.
+- Related Work Disk) to perform collaborative cross-reviews.
+- Finally, Section 3.3 details the state conversions, governing the hierarchical backtracking and drill-down of the inference process.
+- Current approaches for specialized abductive tasks mainly employ four categories of domain-specific adaptations designed to mitigate intrinsic reasoning deficiencies and thereby enhance performance: (1) Multi-Agent Customization: Frameworks often design specific topological structures to mimic human workflows.
+- No Yes Step 5: Output prediction and report State Machine (S): To capture the hierarchical nature of abductive reasoning, we assign a distinct level L(vhyp ) to each hypothesis node, representing its semantic granularity.
+- The Cognitive Layer (Lcog ): This layer functions as the domain-adaptive execution interface of GoS, orchestrating a multi-agent system aligned with realworld professional roles to ground the universal reasoning logic into concrete, domain-specific actions.
+- We define the agent system as A = {Acentral } ∪ Aexperts , where one central agent Acentral acts as orchestrator and several expert agents Aexperts act as executors.
+- Acting on this directive, the cognitive layer orchestrates agents to gather evidence and updates the causal graph Gt in symbolic layer with new findings (Step 3).
+
+=== BASELINE (first 12 of 41 sentences) ===
+- Meanwhile, deductive tasks (e.g., mathmatics, game of 24) has been substantially advanced by general reasoning frameworks such as Chainof-Thought (CoT) (Wei et al., 2022) and Tree-of-Thought (ToT) (Yao et al., 2023), with strong performance already reported on representative deductive benchmarks.
+- For example, GPT-5.1 with standard CoT achieves 99.1% on MATH500 (Lightman et al., 2023), 95.7% on AIME2025, and 87.3% on GPQA (Rein et al., 2024).
+- Extensive evaluations on two real-world datasets demonstrate that GoS significantly outperforms all baselines, providing a robust solution for complex abductive tasks.
+- To empirically validate this gap, we applied four deductive frameworks (i.e., CoT, ToT, GoT (Besta et al., 2024), FoT (Bi et al., 2025)) to abductive scenarios and conducted a granular analysis of their reasoning trajectories (detailed in Appendix D).
+- However, these systems fundamentally rely on conventional deductive reasoning frameworks (e.g., CoT, ToT), attributing their performance gains primarily to heavy domain engineering rather than intrinsic reasoning capabilities.
+- (3) We conduct extensive evaluations on two realworld datasets, demonstrating that GoS significantly outperforms existing baselines.
+- The foundational CoT (Wei et al., 2022) paradigm decomposes complex problems into sequential intermediate steps, where each step forms a coherent natural language sequence contributing to the final solution.
+- Building upon this, subsequent studies have introduced refinements to enhance reliability, including Self-Consistency with CoT (CoT-SC) (Wang et al., 2023), VerifyCoT (Zhao et al., 2023), and Chain of Continuous Thought (Coconut) (Hao et al., 2024).
+- Unlike XoT frameworks (e.g., CoT, ToT, GoT, FoT), where reasoning states are represented as disordered thought nodes, our symbolic layer explicitly maintains a structured causal graph Gt and identifies a reasoning focus h∗t .
+- Given the absence of established frameworks tailored for general abductive reasoning, we synthesize eight baselines derived from the intersection of two dimensions: agent architecture (Single-Agent vs.
+- Multi-Agent) and reasoning topology (CoT (Wei et al., 2022) vs.
+- To ensure a fair comparison, we standardize the atomic reasoning unit across all baselines by adopting the ReAct (Yao et al., 2022) paradigm, wherein each node encapsulates an interleaved triplet of thought, action, and observation.
+
+=== ABLATION (4 sentences) ===
+- We reframe the task as a dynamic investigation process: Initially provided only with surface symptoms (i.e., chief complaints and physical examinations), the model must explicitly issue auxiliary examination to re6 Graph of States: Solving Abductive Tasks with Large Language Models Ablation Study.
+- We additionally compare GoS with a simpler structured state management variant that maintains hypotheses, evidence, and their support/refute status in structured text, but without an explicit causal graph.
+- While this organized external state improves over w/o causal graph (Match: 18.12% vs.
+- Ablation Study of Medical Diagnosis (%) Methods LLM-as-a-Judge Match Relevant $/case GoS w/o reasoning focus w/ structured state management w/o causal graph w/o state machine 31.88 19.57 18.12 12.32 12.32 0.12 0.14 0.15 0.12 0.17 74.64 67.39 59.42 48.55 50.00 Sensitivity Analysis.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- Specifically, we utilized 150 cases, excluding 12 cases for containing factual errors or logical flaws that make the ground truth unreachable (detailed in Ap- Task Setup.
+- Following manual verification, we excluded 12 cases containing critical information gaps or logical contradictions that render the labeled diagnosis impossible to derive from the provided evidence.
+
+=== COST (first 12 of 26 sentences) ===
+- Let O = {o1 , o2 , ..., on } denote the set of observations, which consists of easily accessible surface symptoms Osurf (e.g., chest pain) and costly-to-acquire deep evidence Odeep (e.g., CT scans, ECGs).
+- h∗t = arg max P (h | Gt ) (2) h∈Vhyp , L(h)=St This formulation enforces a depth-first investigation strategy on the most promising trajectory, thereby facilitating either rapid confirmation or early backtracking to minimize overall investigative costs.
+- We impose strict retrieval budgets: each expert agent in GoS and the Multi-Agent baselines is limited to 3 retrieval actions, while the Single-Agent baselines are capped at 5.
+- As presented in Table 2, every component of GoS is essential, with their removal leading to performance degradation and higher cost.
+- Initially, removing the reasoning focus h∗t results in a decline in the Match (31.88% → 19.57%) alongside a slightly cost increase.
+- Notably, we observe a cost spike when removing the state machine ($0.17/case).
+- We attribute this increase to the absence of valid state transition protocols, as without a mechanism to explicitly manage the reasoning lifecycle and termination, the system tends to exhaust the full reasoning budget before forcing a conclusion, thereby incurring unnecessary computational overhead.
+- Yet, this comes at a steep price: Multi/FoT incurs the highest cost ($0.73/case), whereas GoS achieves superior accuracy at a fraction of the cost ($0.12), validating the efficiency of our directed search.
+- Regarding reasoning budget (Upper-Left/Right), increasing both interaction iterations and retrieval steps generally enhances performance.
+- Notably, comparisons with the best-performing baseline (dashed line) reveal that GoS achieves superior efficiency, surpassing the baseline’s peak performance even with a restricted budget.
+- Notably, among baselines, Multi/CoT yields the highest Match score (34.00%), whereas Multi/FoT attains the highest Relevant score (86.67%) but incurs the highest cost ($0.94/case).
+- Regarding cost, GoS delivers superior accuracy at a fraction of Multi/FoT’s expense ($0.10 vs.

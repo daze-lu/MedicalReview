@@ -1,0 +1,78 @@
+%% main.tex — npj Digital Medicine draft (systematic review)
+%% Class per paper/npj_template/README.md: \documentclass[pdflatex,sn-nature]{sn-jnl} (npj journals
+%% submit through eJP, which needs the pdflatex option).
+%% Body text lives in parts/*.tex; numbers come only from generated macros:
+%%   numbers.tex, numbers_extra.tex   <- emit_manuscript_numbers.py (regenerate after any pipeline change)
+%%   numbers_derived.tex (\Dv...)    <- emit_derived_numbers.py (run after emit_manuscript_numbers.py)
+%% Springer Nature asks for a single .tex file at final submission; \input is used for this working
+%% draft and the parts will be inlined before submission.
+
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+% Numeric macros end in \xspace; these tokens must not get a space in front of them.
+\xspaceaddexceptions{\% \ensuremath \_ \$ \{ \} \/}
+
+\raggedbottom
+
+\input{numbers}
+\input{numbers_extra}
+\input{numbers_derived}
+\input{numbers_rq}
+\input{numbers_recheck}
+\input{parts/01_title_abstract}% defines \paperTitle, \paperShortTitle, \paperKeywords, \paperAbstract, \paperAbstractShort
+
+% Lower-case forms of generated words used mid-sentence.
+\newcommand{\gradelevel}{\MakeLowercase{\GradeLevel}}
+\newcommand{\gradestart}{\MakeLowercase{\GradeStart}}
+\newcommand{\pp}{\,pp}
+% \input that works inside tabular (generated table rows).
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+
+% Author-only placeholders in red (working draft only; \draftfalse hides them).
+\newif\ifdraft \drafttrue
+\newcommand{\authortodo}[1]{\ifdraft\textcolor{red}{[#1]}\fi}
+
+\begin{document}
+
+\title[\paperShortTitle]{\paperTitle}
+
+% Author details: to be completed by the authors.
+\author*[1]{\fnm{[Given name]} \sur{[Family name]}}\email{[corresponding author e-mail]}
+\affil*[1]{\orgdiv{[Department]}, \orgname{[Institution]}, \orgaddress{\city{[City]}, \country{[Country]}}}
+
+\abstract{\paperAbstract}
+
+\keywords{\paperKeywords}
+
+\maketitle
+
+
+\input{parts/02_introduction}
+\input{parts/03_results}
+\input{parts/04_discussion}
+\input{parts/05_methods}
+
+\backmatter
+
+\input{parts/06_declarations}
+
+\bmhead{Supplementary information}
+Supplementary Notes~1 and~2 (search strategies and additional results), Supplementary Figures~1--3, Supplementary Tables~1--8, and Supplementary
+Data~1 (search queries exactly as run).
+
+\bibliography{refs,refs_included}
+
+\end{document}

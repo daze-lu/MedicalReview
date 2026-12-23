@@ -1,0 +1,167 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MDTeamGPT: Mitigating Context Collapse and Enabling Self-Evolution in
+Medical Multi-Agent Reasoning
+Kai Chen⋆ Xinfeng Li♠ Tianpei Yang⋆, † Hewei Wang♦
+Guang Yang⋆ Jing Huo⋆ Yang Gao⋆
+⋆
+
+♠
+Nanjing University
+Nanyang Technological University
+♦
+Carnegie Mellon University
+
+Abstract
+
+A previously healthy 36-year-old man
+presents with yellow skin discoloration
+and dark urine for 2 weeks …
+examination confirms jaundice … labs
+show elevated ALT and AST … PASstained liver biopsy performed … What
+is the most likely additional finding?
+
+Large language models (LLMs) have shown
+great potential in multi-disciplinary team
+(MDT) medical consultations. However, long,
+multi-round, multi-role interaction trajectories inevitably lead to severe information dilution and context window overload, triggering context collapse which destabilizes reasoning. Furthermore, prior systems typically
+rely on unstructured trajectory history storage without structurally distilling key information or reflecting on errors, severely limiting continuous learning capabilities. We propose MDTeamGPT, a context-resilient and
+self-evolving multi-agent framework. Mechanistically, we introduce a specialized Lead
+Physician mechanism combined with a Residual Context architecture to compress and reorganize multi-round consensus, effectively mitigating context overload and reducing computational costs. For memory, we design a Dual
+Knowledge Base system comprising a CorrectKB for verified trajectories and a ChainKB for
+reflective error analysis, enabling self-evolution
+via retrieval from both successes and failures.
+We evaluated our framework on standard text
+datasets (MedQA, PubMedQA), multimodal
+benchmarks (VQA-RAD, SLAKE), and collected more complex clinical problems. Experimental results show that MDTeamGPT substantially outperforms existing baselines across
+both text-based and multimodal tasks, while
+also demonstrating superior diagnostic performance and stability in complex clinical scenarios. Our code is available at GitHub repository.
+
+1
+
+Tools Usage
+Tool feedback {labs,
+imaging, guidelines}
+
+When diagnosing and treating complex diseases,
+a single-specialty medical perspective frequently
+proves insufficient to address patients’ comprehensive and precise healthcare needs, thereby necessitating the implementation of a Multi-Disciplinary
+Corresponding author: tianpei.yang@nju.edu.cn
+
+Retrieved 5 similar cases
+{CorrectKB, ChainKB}
+
+Consistency
+
+Conflict
+
+Independence
+
+Integration
+
+... All experts back bullous
+lung-base changes,
+showing strong consistency
+in their reasoning...
+
+...The neurologist instead
+stresses myocardial iron
+deposition, creating a clear
+conflict with the prevailing
+view...
+
+... The pathologist
+independently proposes α-1
+antitrypsin deficiency, adding
+an independent perspective...
+
+... Balancing consistency,
+conflict, and independence,
+the team endorses bullous
+lung-base changes and
+notes the pathologist’s insight
+for follow-up...
+
+Figure 1: The Lead Physician consolidates agent outputs into four dialectical categories: consistency, conflict, independence, and integration, with supporting
+references (tools usage and long-term memory), to ensure a comprehensive and structured diagnostic context.
+
+Introduction
+
+†
+
+Long-Term Memory
+Context Engineering
+
+Team (MDT) and diversified clinical perspectives (Macken et al., 2022; Zhou and Xu, 2023).
+MDT facilitates the development of more accurate
+and holistic therapeutic strategies through systematic integration of expertise
+
+=== SECTION HEADINGS ===
+Abstract | datasets (MedQA, PubMedQA), multimodal | Introduction | Related Work | results, then generate natural-language feedback on | Method | Conclusion: {D…} | Conclusion: {A…} | Conclusion: {C…} | Conclusion": ⟨·⟩, "Error Reflection": ⟨·⟩ } | Experiments | Datasets | 4.3 Ablation Studies | Discussion Round | framework effectively compensates for inherent | results provide compelling evidence of the model- | Experiment 1), MDTeamGPT reduces the average | Conclusion | approach effectively mitigates context collapse in | Limitations | evaluation.} | Conclusion: | discussion is sufficient or why it | discussion. Request CT scan | results) to systemic manifestations, specifically | Evaluation covers two medical VQA benchmarks. | results confirm that our self-evolving mechanism | datasets (see Figure 9). Specifically, K = 5 | Evaluation Criterion | Evaluation Metrics
+
+=== BENCHMARK (first 12 of 28 sentences) ===
+- We evaluated our framework on standard text datasets (MedQA, PubMedQA), multimodal benchmarks (VQA-RAD, SLAKE), and collected more complex clinical problems.
+- • Experimental results show that, with 900 rounds of accumulated consultation experience, the framework achieves leading accuracies of 90.9% on MedQA and 84.4% on PubMedQA, while also demonstrating superior performance and stability across multimodal benchmarks and self-collected complex clinical cases.
+- If the F is accurate, the Chain-of-Thought Reviewer (CoT Reviewer) summarizes and organizes the patient’s C, medical problem (Q), and the structured statements from the final consultation round We utilize the MedQA (Jin et al., 2021) and PubMedQA (Jin et al., 2019) datasets to validate our framework.
+- The MedQA dataset consists of USMLE-style questions, each offering four or five possible answers, designed to assess medical knowledge and practical skills.
+- PubMedQA, based on research paper abstracts, presents questions with Yes/No/Maybe answers, aiming to evaluate the performance of natural language processing models in academic question answering.
+- Compared with MDAgents, which achieves the second-best performance on MedQA, MDTeamGPT improves accuracy and F1 score by 1.2% and 2.1%, while surpassing Medprompt on PubMedQA by 2.9% and 2.4%.
+- Relative to SeM-Agents, which is limited to voting over correct experiences and lacks an aggregation mechanism, MDTeamGPT further achieves gains of 1.7% and 2.2% on MedQA and 1.3% and 1.8% on PubMedQA in terms of accuracy and F1 score, respectively, resulting in a 1.5% advantage in average accuracy.
+- proves accuracy by 5.8% on MedQA and 3.6% on PubMedQA.
+- Relative to the noknowledge-base baseline in Experiment 4, introducing CorrectKB alone in Experiment 5 yields the most pronounced improvement, with accuracy gains of 4.6% and 6.2% on MedQA and PubMedQA, respectively, outperforming the gains from introducing ChainKB alone in Experiment 6, which are 1.5% and 1.0%.
+- We utilized a mixed dataset comprising MedQA and PubMedQA, removed consensus-based early stopping, and enforced a free-form discussion ranging from 1 to 15 rounds, with the final determination made by the Reflector.
+- As illustrated in Figure 4(a–b), with the continuous injection of historical consultation cases, all models exhibit a consistent upward trend in diagnostic accuracy on both MedQA and PubMedQA, eventually achieving stable convergence after accumulating approximately 600 cases.
+- (a-b) Accuracy trajectories on MedQA and PubMedQA.
+
+=== ARCHITECTURE (first 12 of 87 sentences) ===
+- We propose MDTeamGPT, a context-resilient and self-evolving multi-agent framework.
+- Mechanistically, we introduce a specialized Lead Physician mechanism combined with a Residual Context architecture to compress and reorganize multi-round consensus, effectively mitigating context overload and reducing computational costs.
+- Consequently, Multi-Agent frameworks have emerged as a promising alternative (Liu et al., 2023; Du et al., 2023), which elicit latent medical knowledge and mitigate individual model hallucinations through collaborative debate.
+- Existing works have explored role configuration (Tang et al., 2023; Long et al., 2024), subtask decomposition (Pandey et al., 2024), and clinical simulation (Schmidgall et al., 2024) to optimize these collaborative processes.
+- Despite these advancements, current multi-agent MDT systems still face two critical bottlenecks.
+- As trajectory tokens rapidly accumulate due to multi-expert interactions, the system is often forced to compress historical context for subsequent turns.
+- This process frequently leads to coarse summarization, causing the sudden loss of fine-grained details and critical patient information, thereby destabilizing reasoning efficiency and accuracy (Maharana et al., 2024; Zhang et al., 2025).
+- In this paper, we propose MDTeamGPT, a selfevolving LLM-based multi-agent framework for multi-disciplinary team (MDT) medical consultation.
+- A “patient” role enters the system with specific background information and medical questions, and the Primary Care Doctor assigns the case to the most appropriate specialist agents based on the patient’s condition.
+- The specialist agents then conduct multi-round case discussions and share contextual information.
+- In subsequent rounds, agents follow a residual discussion scheme and only reference the compressed information stored in the Residual Context.
+- Once consensus is reached after multiple rounds of deliberation, the final consultation outcome is reviewed by a Reflector, who checks for safety and consistency and then produces the final conclusions and recommendations.
+
+=== BASELINE (first 12 of 34 sentences) ===
+- Experimental results show that MDTeamGPT substantially outperforms existing baselines across both text-based and multimodal tasks, while also demonstrating superior diagnostic performance and stability in complex clinical scenarios.
+- Large Language Models (LLMs), leveraging their massive parameter scales and extensive training on vast knowledge bases across diverse domains, have demonstrated excellent reasoning abilities and zero-shot generalization capabilities (Achiam et al., 2023; Touvron et al., 2023; Sun et al., 2025).
+- While these natural-language feedback approaches offer flexibility, they primarily focus on optimizing single-agent reasoning trajectories, lacking structured context management mechanisms specifically designed to handle the complex viewpoint conflicts and consensus building inherent in multi-agent collaboration.
+- The framework specifies two role sets: specialist agents S (General Internal Medicine Doctor, General Surgeon, Pediatrician, Obstetrician and Gynecologist, Radiologist, Neurologist, Pathologist, Pharmacist) and auxiliary agents A (Primary Care Doctor, Lead Physician, Chain-of-Thought Reviewer, Reflector).
+- i+2 Chain of Thought Knowledge Base Summary: {…} (i >= 2) Summary Answer Input Figure 2: Overview of the MDTeamGPT framework.
+- Before finalizing, it outputs a natural-language justification Reasons for each choice, guided by a small set of curated few-shot exemplars that keep the output structured and interpretable.
+- During framework configuration, we curate representative cases as few-shot exemplars so that the Primary Care Doctor Agent produces structured outputs with transparent reasoning and specialist selection.
+- The storage format is as follows: CorrectKB: For correct cases, the CoT Reviewer stores a JSON record { "Question": ⟨·⟩, "Answer": 6 ": ⟨·⟩ } ⟨·⟩, "Summary of Sfinal Conversely, if the consultation outcome is incorrect, the CoT Reviewer generates an abstract summary of the session.
+- The summary is then stored in the Chain-of-Thought Knowledge Base (ChainKB).
+- For closed-ended questions, a rulebased majority vote is employed.
+- If the F is accurate, the Chain-of-Thought Reviewer (CoT Reviewer) summarizes and organizes the patient’s C, medical problem (Q), and the structured statements from the final consultation round We utilize the MedQA (Jin et al., 2021) and PubMedQA (Jin et al., 2019) datasets to validate our framework.
+- We compare MDTeamGPT against standard baselines (SingleAgent, CoT, ReAct) and representative single- and multi-agent frameworks.
+
+=== ABLATION (6 sentences) ===
+- The final results are based on the test sets of each dataset, with the CorrectKB and ChainKB containing only experiences https://developers.openai.com/api/docs/ guides/embeddings 28582 4.2 Main Results 4.3 Ablation Studies To quantify the contribution of each core component in MDTeamGPT, we conduct ablation experiments using gpt-4-turbo as the backbone model, as summarized in Table 2.
+- C.6 Multimodal Ablation As shown in Table 7, the ablation results on the VQA-RAD and SLAKE datasets are highly consistent with the conclusions drawn in Section 4.3.
+- Specifically, introducing Residual Context alone without the Lead Physician yields only limited performance gains, indicating that the discussion mechanism requires a strong guiding role to fully realize its effectiveness.
+- GPT-5 Claude-4 GPT-4o Qwen-vl-plus Accuracy 0.6 0.4 0.2 0.0 Imaging text only Image only Imaging text + image (a) MDTeamGPT (Full System) Accuracy 0.6 0.4 0.2 0.0 Imaging text only Image only Imaging text + image (b) MDTeamGPT (w/o Knowledge Base) Figure 11: Modality Ablation Study.
+- (b) Performance of MDTeamGPT without the Knowledge Base (KB) module.
+- C.11.2 Modality Ablation Study This subsection aims to examine the impact of different modalities on the accuracy of MDTeamGPT.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- As illustrated in Figure 4(a–b), with the continuous injection of historical consultation cases, all models exhibit a consistent upward trend in diagnostic accuracy on both MedQA and PubMedQA, eventually achieving stable convergence after accumulating approximately 600 cases.
+- All 140 cases are standardized into a unified format comprising images, clinical text, and structured fields.
+
+=== COST (first 12 of 20 sentences) ===
+- Mechanistically, we introduce a specialized Lead Physician mechanism combined with a Residual Context architecture to compress and reorganize multi-round consensus, effectively mitigating context overload and reducing computational costs.
+- As trajectory tokens rapidly accumulate due to multi-expert interactions, the system is often forced to compress historical context for subsequent turns.
+- Tokens in Context from the training sets.
+- Specifically, by round 4, the token count plummeted from 4,746 to 1,584, exhibiting early signs of collapse.
+- Although the token count recovered, reaching a peak of ∼14,423 and a maximum accuracy of 81.6% in round 9, a devastating and typical context collapse (highlighted by the red circle) reoccurred in round 12.
+- Triggered by forced compression due to contextual overload, the token count plunged to 1,263, thereby causing a precipitous drop in accuracy to 73.8%.
+- Benefiting from its mechanism, the system successfully maintained token consumption at approximately 10,000 without experiencing severe collapse.
+- Notably, compared with the Simple Voting baseline (Table 2, Experiment 1), MDTeamGPT reduces the average runtime per consultation by 15% (dropping from 236 s to 201 s) and sharply decreases token consumption by 23% (from 15,203 to 11,701).
+- Consequently, by substantially reducing resource overhead while maintaining high performance, MDTeamGPT offers a highly cost-effective solution for scalable real-world deployment.
+- In addition, although the multi-agent architecture substantially improves diagnostic accuracy, the resulting inference latency poses challenges for direct deployment in time-critical scenarios such as emergency care.
+- Conclusion: Hospital or 28591 admission for antibiotics, corticosteroids, and fetal monitoring.
+- The token-level recall is defined as: N o Ti⋆ ∩ Ti 1 X Recall = .

@@ -1,0 +1,117 @@
+=== FIRST PAGES (title, authors, abstract) ===
+bioRxiv preprint doi: https://doi.org/10.64898/2025.12.22.696019; this version posted December 24, 2025. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+available under a CC-BY-NC-ND 4.0 International license.
+
+Queryome: Orchestrating Retrieval, Reasoning, and
+Synthesis across Biomedical Literature
+Pranav Punuru1, Nabil Ibtehaz2, Swagarika Giri2, Harsha Srirangam2 , Emilia Tugolukova1, and
+Daisuke Kihara1,2,*
+1 Department of Biological Sciences, Purdue University, West Lafayette, IN 47906, USA
+2 Department of Computer Science, Purdue University, West Lafayette, IN 47906, USA
+
+* Corresponding Author
+Email: dkihara@purdue.edu
+
+1
+
+bioRxiv preprint doi: https://doi.org/10.64898/2025.12.22.696019; this version posted December 24, 2025. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+available under a CC-BY-NC-ND 4.0 International license.
+
+Abstract
+The rapid expansion of biomedical literature has made comprehensive manual synthesis
+increasingly difficult to perform effectively, creating a pressing need for AI systems capable of
+reasoning across verified evidence rather than merely retrieving it. However, existing retrievalaugmented generation (RAG) methods often fall short when faced with complex biomedical
+questions that require iterative reasoning and multi-step synthesis. Here, we developed
+Queryome, a deep research system consisting of specialized large language model (LLM)
+agents that can adapt their orchestration dynamically to a wide range of queries. Using a
+hybrid semantic–lexical retrieval engine spanning 28.3 million PubMed abstracts, it performs
+iterative, evidence-grounded synthesis. On the MIRAGE benchmark, Queryome achieved
+88.98 % accuracy, surpassing prior systems by up to 14 points, and improved reasoning
+accuracy on the biomedical Human’s Last Exam (HLE) subset from 15.8% to 19.3%.
+Moreover, in a task for constructing a review article, it earned the highest composite score in
+comparison with Deep Research from OpenAI, Google, Perplexity, and Scite.AI, reflecting its
+strong literature retrieval and synthesis capabilities.
+
+Introduction
+The rapid expansion of biomedical literature presents a major challenge for researchers,
+clinicians, and scientists. The number of publications indexed in databases such as PubMed
+[1] has grown exponentially, making it practically impossible for individuals to remain current
+with all relevant findings in their field [2]. This deluge of information necessitates the
+development of advanced computational tools capable of not only retrieving but also
+synthesizing knowledge at scale.
+Large Language Models (LLMs) have emerged as powerful tools for processing and
+generating natural language, offering the potential to automate aspects of literature review [3–
+5]. However, their application in biomedicine is constrained by several domain-specific
+limitations. The scarcity and fragmentation of high-quality biomedical training data present
+significant challenges, as medical data is frequently siloed across different institutions and
+stored in various formats [6]. Consequently, LLMs demonstrate a limited grasp of biomedical
+language [7]. General-domain LLMs often lack specialized medical knowledge because they
+are primarily trained
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Methods | Dataset Construction | Results | Method | Ablation Studies | Discussion and Conclusion | method based on large language models. Natl Sci Rev 12:nwaf169. | Data and Code Availability
+
+=== BENCHMARK (first 12 of 24 sentences) ===
+- We also examined Queryome's instruction-following ability through its performance on PubMedQA [28], where we evaluated whether the system could adapt its evidence synthesis strategy based on taskspecific requirements.
+- questions from Indian medical entrance exams, PubMedQA [28], which is biomedical research questions with yes/no/maybe answers, and BioASQ-Y/N [32], which includes 618 yes/no questions from biomedical research spanning 2019-2023.
+- On MMLU-Med, Queryome 11 bioRxiv preprint doi: https://doi.org/10.64898/2025.12.22.696019; this version posted December 24, 2025.
+- scored 95.84% ± 0.31%, and on MedQA-US, we achieved 93.50% ± 0.48%.
+- This strength is evident across the biomedical research tasks as well: on BioASQ-Y/N, Queryome scored 92.39% ± 0.24%, on PubMedQA we attained 81.67% ± 0.23% using our modified instruction-following approach, and on MedMCQA, Queryome reached 81.48% ± 0.23%.
+- Remarks on PubMedQA and Instruction Following The agentic paradigm of Queryome facilitates the exploration and integration of diverse, complementary, and even contradictory concepts across the RAG database.
+- Interestingly, we noticed that this broader scope led to a divergence from the ground-truth labels provided in PubmedQA.
+- While examining “failed” cases, we found that a different answer from the “ground-truth” was yielded by the Queryome system's adherence to the broader scientific consensus retrieved from multiple papers, which seemed to be more correct, compared to the “ground-truth” answers generated from a rather simplistic protocol used in PubmedQA to generate an answer from the abstract of a single paper.
+- However, the PubMedQA benchmark labeled the correct answer as “yes,” because it relies on an older manikin simulation study by Stone and Thomas 1994 [35] whose findings are contradicted by later field data.
+- 2002; van Exel et al., 2004) [36–38] and answered “no.” Yet PubMedQA marked “yes” as correct, based on the single earlier study by Wilkinson et al.
+- Further investigation of the PubMedQA benchmark clarified the source of this discrepancy.
+- To reflect the way questions and answers are crafted in PubMedQA, we ran the experiment with a modified instruction prompt (Supplementary Information 2).
+
+=== ARCHITECTURE (first 12 of 44 sentences) ===
+- Here, we developed Queryome, a deep research system consisting of specialized large language model (LLM) agents that can adapt their orchestration dynamically to a wide range of queries.
+- They may lack access to curated, comprehensive biomedical corpora and often perform a high-level synthesis without reasoning deeply over the full context of every single retrieved document, potentially missing critical details or conflicting evidence.
+- To bridge this gap, we introduce Queryome, a multi-agent deep research system designed specifically for end-to-end biomedical literature analysis.
+- Queryome orchestrates a hierarchy of collaborating AI agents that perform iterative, multi-faceted searches against a curated, comprehensive search engine covering the entirety of PubMed [1].
+- By combining a specialized hybrid search system with a multi-agent reasoning architecture, Queryome aims to provide a robust, transparent, and powerful tool for navigating the vast biomedical literary landscape.
+- The PI orchestrates the process by delegating subtasks to specialized sub-agent teams, each consisting of a planner and a critic agent.
+- The planner sub-agent strategically retrieves information from the database by integrating both semantic and lexical signals for comprehensive coverage, while the critic subagent evaluates the relevance and sufficiency of the retrieved evidence.
+- Through iterative refinement, the sub-agents collaboratively generate detailed responses supported by evidence, which are then analyzed by the PI.
+- Retrieval engine and agentic orchestration.
+- A Principal Investigator (PI) delegates to planner–critic sub-teams that iteratively search, score relevance, and refine 5 bioRxiv preprint doi: https://doi.org/10.64898/2025.12.22.696019; this version posted December 24, 2025.
+- Comparative questions trigger multiple planner–critic loops that search in parallel and return a nuanced synthesis.
+- Agent roles: PI (GPT-o3) for reasoning, planner and critic (GPT-4o) for retrieval and evaluation, and synthesizer (GPT-o4-mini) for final assembly.
+
+=== BASELINE (10 sentences) ===
+- The authors of BiomedRAG report a 9.95% improvement on average on their dataset, and even outperform baseline LLMs by 4.97% [12].
+- Dataset Construction We constructed a comprehensive biomedical literature database by processing the complete PubMed [1] Baseline collection distributed as XML files from the National Library of Medicine.
+- Simple factual questions may be resolved by a single agent executing a limited retrieval cycle, whereas open-ended biomedical inquiries can trigger the autonomous creation of multiple planner–critic teams operating in parallel.
+- We compared Queryome with five other approaches reported as state-of-the-art methods in the MIRAGE paper: GPT-4 + MedRAG, Llama-3 + MedRAG, Llama-3 + CoT, SimRAG-8B, and SimRAG-27B [13].
+- To contextualize Queryome’s performance, we constructed baselines using state-ofthe-art reasoning models evaluated without access to our specialized paper retrieval pipeline.
+- The o3 model, which serves as the reasoning core for Queryome's PI agent, had a baseline accuracy of 14.6 ± 2.3% with a calibration error of 53.8%.
+- Among the baseline systems, OpenAI Deep Research and Perplexity Deep Research came the second (≈ 50 ± 1–4), and Gemini Deep Research followed closely (48.1 ± 2.9).
+- Standard models can perform multi-step tasks but are not explicitly trained to improve chain-of-thought reasoning.
+- empirically it turns out that these noises influenced the inherent memorization of our PI model, as without the literature grounding the PI model, i.e., the vanilla o3 model could answer them correctly.
+- Rather than overloading a single model with raw text, it distributes analysis into smaller, well-defined reasoning tasks under critic supervision.
+
+=== ABLATION (6 sentences) ===
+- While these substantial improvements on medical licensing examination questions may be attributable to the enhanced reasoning capabilities of the o3 model underlying our Primary Investigator agent, the gains extend beyond pure reasoning ability as we discuss later in the Ablation studies section.
+- Ablation Studies We conducted ablations on MIRAGE to evaluate how model choice affects performance (Fig.
+- Additionally, we included Queryome and its two variants.
+- For the ablated variants, GPT-4 Queryome and GPT-4o-mini Queryome, all agents use the specified model.
+- empirically it turns out that these noises influenced the inherent memorization of our PI model, as without the literature grounding the PI model, i.e., the vanilla o3 model could answer them correctly.
+- Particularly, NI analyzed and wrote the Ablation studies section.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- First, we tested Queryome on MIRAGE (Medical Information RetrievalAugmented Generation Evaluation), a large-scale biomedical question-answering benchmark comprising 7,663 questions from five established datasets [13].
+- This resulted in a benchmark consisting of 222 questions.
+
+=== COST (9 sentences) ===
+- key and maps each embedding to its corresponding paper, enabling retrieval of full article metadata at inference time when the system identifies relevant documents.
+- Dense vector representations were computed for all 28.3 million articles to enable semantic retrieval.
+- Given 28.3 million 4,096-dimensional embeddings, exact nearest-neighbor search would require computing distances to all vectors for each query, resulting in prohibitive computational costs.
+- This training sample was collected by randomly sampling 1 million of the 28.3 million embeddings, yielding sufficient coverage of the vector space while remaining within our memory budget.
+- This configuration balances retrieval quality with query latency, enabling sub-second search across the entire corpus.
+- This randomness comes from sampling the predicted token probability distribution during generation.
+- By retrieving literature on post-infectious glomerulonephritis in immunocompromised adults (PMID 2006561, PMID 23691638), the system recognized that the three-week latency between the throat infection and renal decline was characteristic of a superimposed streptococcal infection rather than a lupus flare, demonstrating the value of precise, context-aware retrieval.
+- van Exel NJA, Scholte op Reimer WJM, Koopmanschap MA (2004) Assessment of post-stroke quality of life in cost-effectiveness studies: the usefulness of the Barthel Index and the EuroQoL-5D.
+- NI computed embeddings provided technical guidance.

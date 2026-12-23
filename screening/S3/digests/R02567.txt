@@ -1,0 +1,135 @@
+=== FIRST PAGES (title, authors, abstract) ===
+DERA: Enhancing Large Language Model Completions
+with Dialog-Enabled Resolving Agents
+Varun Nair∗ Elliot Schumacher∗
+Geoffrey Tso Anitha Kannan
+{varun, elliot, geoff, anitha}@curai.com
+Curai Health
+
+Abstract
+
+arXiv:2303.17071v1 [cs.CL] 30 Mar 2023
+
+Large language models (LLMs) have emerged
+as valuable tools for many natural language
+understanding tasks. In safety-critical applications such as healthcare, the utility of these
+models is governed by their ability to generate outputs that are factually accurate and
+complete. In this work, we present dialogenabled resolving agents (DERA). DERA is
+a paradigm made possible by the increased
+conversational abilities of LLMs, namely GPT4. It provides a simple, interpretable forum
+for models to communicate feedback and iteratively improve output. We frame our dialog as a discussion between two agent types –
+a Researcher, who processes information and
+identifies crucial problem components, and a
+Decider, who has the autonomy to integrate
+the Researcher’s information and makes judgments on the final output.
+We test DERA against three clinically-focused
+tasks. For medical conversation summarization and care plan generation, DERA shows
+significant improvement over the base GPT4 performance in both human expert preference evaluations and quantitative metrics. In
+a new finding, we also show that GPT-4’s performance (70%) on an open-ended version of
+the MedQA question-answering (QA) dataset
+(Jin et al. (2021), USMLE) is well above the
+passing level (60%), with DERA showing similar performance. We release the open-ended
+MEDQA dataset at https://github.com/
+curai/curai-research/tree/main/DERA.
+
+1
+
+Introduction
+
+Large language models (LLMs; Brown et al.
+(2020); Lewis et al. (2020)) are deep-learning models that have been trained to predict natural language text conditioned on an input. The use of
+these models has led to advances in natural language performance far beyond just language mod∗
+
+The first two authors contributed equally to this work.
+
+eling tasks. Within the realm of medicine, LLMpowered methods have shown improvements in
+medical tasks such as question answering (Singhal
+et al., 2022; Liévin et al., 2022), information extraction (Agrawal et al., 2022), and summarization
+(Chintagunta et al., 2021).
+LLM-powered methods use natural language instructions called prompts. These instruction sets
+often include a task definition, rules the predictions
+must follow, and optionally some examples of the
+task input and output (Reynolds and McDonell,
+2021; Brown et al., 2020). The ability of generative language models to create output based on
+natural language instructions (or prompts) removes
+the need for task-specific training (Min et al., 2022)
+and allows non-experts to build upon this technology.
+While many tasks can be formulated as a single prompt, later work has shown that breaking
+down single tasks into sub-tasks (called chaining) has benefits in terms of task performance and
+interpretability (Wu et al., 2022). Examples of
+chaining strategies include chain-of-thought (Wei
+et al., 2022) and other task-specific approaches (e.g,
+Agrawal et al. (2022)). Chain-of-thought strategies
+prompt the model to think through a problem as
+an expert might approach it, leading to improvements in some tasks (Liévin et al., 2022; Wang
+et al., 2022; Tafjord et al., 2022).
+All of these approaches attempt to coerce the
+correct generation from the base language model.
+However, one fundamental limitation of this strategy is th
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | evaluation. Physicians notably choose the summary | evaluations are both limited in number and drawn | results achieved passing results, recent GPT-4 is | dataset to be open-ended to evaluate the model in a | Datasets We evaluate our approach using two | dataset (Jin et al., 2021) and New England Journal | Discussion and Conclusion | datasets. As stated in Section 3, our evaluations | Limitations | results from all of the studies on this topic’ | data. | evaluation of the output.
+
+=== BENCHMARK (first 12 of 23 sentences) ===
+- In a new finding, we also show that GPT-4’s performance (70%) on an open-ended version of the MedQA question-answering (QA) dataset (Jin et al.
+- (2021), USMLE) is well above the passing level (60%), with DERA showing similar performance.
+- We release the open-ended MEDQA dataset at https://github.com/ curai/curai-research/tree/main/DERA.
+- • We will work to release a new open-ended medical question-answering task based on MedQA, which consists of United States Medical Licensing Exam (USMLE) practice questions1 .
+- A commonly used dataset for this task is MedQA (Jin et al., 2021) which consists of USMLE-style practice multiple-choice questions.
+- To mimic this setting, we extend the MedQA dataset to be open-ended to evaluate the model in a more realistic and harder setting.
+- Datasets We evaluate our approach using two Medical Question answering datasets - MedQA US dataset (Jin et al., 2021) and New England Journal of Medicine Test Questions (NEJM).
+- Both datasets consist of questions taken from practice or real medical exams (United States Medical Licensing for MedQA, and continuing education questions for NEJM).
+- We also release the full MedQA openended dataset at https://github.com/curai/ curai-research/tree/main/DERA.
+- For MedQA, we sample a portion of the training set (1178 questions) as a development set and maintain the integrity of the test set (1273 questions) as formulated by the authors.
+- DERA answer: Von Willebrand Disease Figure 5: We provide several examples of chats between the Decider and Researcher agents taken from our MedQA development set (more shown in Appendix Section A.1).
+- Table 2: Results on the multiple-choice (4-option) version of MedQA.
+
+=== ARCHITECTURE (first 12 of 17 sentences) ===
+- In safety-critical applications such as healthcare, the utility of these models is governed by their ability to generate outputs that are factually accurate and complete.
+- We frame our dialog as a discussion between two agent types – a Researcher, who processes information and identifies crucial problem components, and a Decider, who has the autonomy to integrate the Researcher’s information and makes judgments on the final output.
+- 6 Discussion and Conclusion We introduce a framework for agent-agent dialog called DERA.
+- The ability of DERA to identify and correct these hallucinations and omissions is critical when applying these models to real-world scenarios.
+- Conversely, the chat-based format allows for discussions that are granular and could be verified by an end user for mistakes.
+- In the future, this setup could be altered to include human input in the discussion.
+- Overall, we believe that while LLM-based tools are critical in increasing the quality of natural language performance, additional research is required to ensure they are consistent and auditable.
+- 23 This is the summary discussion so far : - Summary Discussion 26 { discussion } 27 - Summary Discussion 24 25 28 Question : What do you say next ?
+- 32 This is the summary discussion with Person A so far : - Summary Discussion 35 { discussion } 36 - Summary Discussion 33 34 37 Question : What do you say next ?
+- 18 19 23 The dialogue you will use to write a care plan about is a medical encounter between a { age } and { sex } patient and a doctor done over chat : 25 ---26 Dialogue 27 ---28 { chat } 29 ---30 Care Plan 31 ---24 Prompt 8: Prompt for generating initial care plan --You ( Person A) are a very good writer of care plans for patients following their discussion with a physician .
+- 18 19 31 This is the care plan discussion so far : --34 Care Plan Discussion 35 --36 { discussion } 37 --38 Question : What do you say next ?
+- --You are a primary care physician and very good editor of care plans for patients following their discussion with a physician .
+
+=== BASELINE (first 12 of 14 sentences) ===
+- Examples of chaining strategies include chain-of-thought (Wei et al., 2022) and other task-specific approaches (e.g, Agrawal et al.
+- Chain-of-thought strategies prompt the model to think through a problem as an expert might approach it, leading to improvements in some tasks (Liévin et al., 2022; Wang et al., 2022; Tafjord et al., 2022).
+- In approaches like chain-of-thought, these roles are generally performed jointly.
+- The experts were provided with the encounter and the two careplans – the baseline GPT-4 generated summary and the DERA generated summary starting from GPT-4 generated summary.
+- We use a single-shot prompt to ensure a consistent output, 3 Reproductive, Gastrointestinal, Neurologic/Psychogenic, Special Sensory, Endocrine, Musculoskeletal, and Maternity Care which we were unable to achieve with a zero-shot prompt.
+- Earlier work (Singhal et al., 2022) has shown that using a self-consistency strategy provides stronger results.
+- We adopt this approach by running 5 completions of our single-shot prompt and selecting the answer with the most votes as the single-shot answer, and consider this as our baseline4 .
+- As discussed in Section 5, DERA produced little to no improvement over a GPT-4 baseline.
+- Even though LLMs such as GPT-4 may achieve high performance in zero-shot or one-shot settings, generating long-form explanations does not provide a granular forum for understanding resulting generations.
+- Large language models are zero-shot clinical information extractors.
+- Prompt programming for large language models: Beyond the few-shot paradigm.
+- Iteratively prompt pre-trained language models for chain of thought.
+
+=== ABLATION (3 sentences) ===
+- Quantitative Evaluation We also perform a more large-scale study without the need for human annotation.
+- Overall, without the inclusion of a specific set of options, it is difficult for GPT-4 to generate an answer at a correct level of specificity (e.g, a specific treatment instead of a general approach) and a correct length (e.g, answering in short answer format instead of long sentences).
+- Remove the patient being unsure about their condition from Pertinent Unknowns section.
+
+=== SAMPLE_SIZE (2 sentences) ===
+- For MedQA, we sample a portion of the training set (1178 questions) as a development set and maintain the integrity of the test set (1273 questions) as formulated by the authors.
+- For NEJM, we split the datasets by area, reserving 7 areas 3 as a development set (consisting of 639 questions), with the remainder serving as a test set (1112 questions).
+
+=== COST (11 sentences) ===
+- Conversations contain 27 dialog turns on average (min of 9 turns, max of 82 turns) and average 646 unigram tokens per encounter (min 42 tokens, max 2031 tokens).
+- We sampled a smaller, random subset due to the high labeling cost induced by using expert physicians.
+- To compute GPT-F1, we compute the harmonic mean of two sub-metrics: GPT-Recall and GPT-Precision.
+- GPT-Recall: To compute, we first extract medical entities from both the predicted text and ground- truth text2 of the same summary section (using Prompt 6) and use a verification prompt (Prompt 7) to infer if the entities extracted from the groundtruth section are also present in the predicted text, This produces tpgt and fn values, which is used to tpgt calculate GPT-Recall = tpgt +f .
+- n GPT-Precision: To compute, we also first extract medical entities from the corresponding predicted and ground-truth summary sections and verify concepts extracted from the predicted section are also present in the ground-truth text, either as exact matches or re-phrasings.
+- Due to the costs involved with running the experiments, we only report single runs.
+- 1 1 1 1 1 0 0 1 1 1 1 max_tokens 512 512 512 512 512 200 200 512 512 512 512 top_p 1 1 1 1 1 1 1 1 1 1 1 freq.
+- For each prompt, we include the Temperature, Maximum Number of Tokens for Generation, Top-P, the Frequency Penalty, and the Number of Turns for the prompt(s) (where applicable).
+- 0.7 0 0.3 0 0 max_tokens 50 400 250 100 100 top_p 1 1 1 1 1 num comp.
+- 25 26 27 Medical Concepts : [< concept_1 >, < concept_2 >] --- Example 4--- 28 29 Here is the example to extract medical concepts from : 30 31 { section_heading }: { section_value } 32 33 Medical Concepts : Prompt 6: Prompt for extracting medical concepts from the summary used to compute the GPT-F1 metric.
+- 16 snippet : { snippet } list_a : { list_a } 19 list_b : { list_b } 17 18 20 21 found_b : Prompt 7: Prompt for verifying medical concepts from a summary section used to compute the GPT-F1 metric.

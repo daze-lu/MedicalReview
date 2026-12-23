@@ -1,0 +1,100 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedDialBench: Benchmarking LLM Diagnostic
+Robustness
+under Parametric Adversarial Patient Behaviors
+Xun Jiang∗ Jiangcheng Wu
+Shanda Group
+{xiaotian.luo, jiangcheng.wu}@thetahealth.ai
+jiangxun@shanda.com
+
+arXiv:2604.06846v1 [cs.CL] 8 Apr 2026
+
+Xiaotian Luo
+
+Abstract
+Interactive medical dialogue benchmarks have shown that LLM diagnostic accuracy
+degrades significantly when interacting with non-cooperative patients, yet existing
+approaches either apply adversarial behaviors without graded severity or casespecific grounding, or reduce patient non-cooperation to a single ungraded axis,
+and none analyze cross-dimension interactions.
+We introduce MedDialBench, a benchmark enabling controlled, dose-response
+characterization of how individual patient behavior dimensions affect LLM diagnostic robustness. At its core is a five-dimension behavioral decomposition—Logic
+Consistency, Health Cognition, Expression Style, Disclosure, and Attitude—each
+with graded severity levels, operationalized through case-specific behavioral scripts
+that ensure medical plausibility and consistent patient behavior across doctor model
+evaluations. This controlled factorial design enables analyses beyond prior work:
+while existing benchmarks support at most binary or single-axis perturbation,
+graded severity levels within each dimension allow dose-response profiling, and
+reveal interaction effects in targeted dimension combinations.
+Evaluating five frontier LLMs across 7,225 dialogues (85 cases × 17 configurations
+× 5 models), we discover a fundamental asymmetry between two degradation
+pathways: information pollution (fabricating symptoms) produces 1.7–3.4× larger
+accuracy drops than information deficit (withholding information), and fabricating
+is the only configuration achieving statistical significance across all five models
+(McNemar p < 0.05). Among six tested dimension combinations, fabricating
+is the sole driver of super-additive interaction: all three fabricating-involving
+pairs produce O/E ratios of 0.70–0.81 (35–44% of eligible cases fail under the
+combination despite succeeding under each dimension alone), while all three nonfabricating pairs—including one involving another pollution dimension (denial)—
+show purely additive effects (O/E ≈ 1.0). Inquiry strategy moderates deficit but
+not pollution: exhaustive questioning recovers withheld information, but cannot
+compensate for fabricated inputs. Models exhibit qualitatively distinct vulnerability
+profiles, with worst-case drops ranging from 38.8 to 54.1 percentage points.
+
+1
+
+Introduction
+
+Recent studies have established that LLM diagnostic accuracy degrades substantially when models
+must gather information through conversation: in a randomized trial with real human participants,
+models achieving above 90% accuracy on static medical exams [Nori et al., 2023, Saab et al., 2024]
+∗ Corresponding author.
+
+Preprint.
+
+dropped to below 35% in interactive settings [Bean et al., 2025]. Yet this finding raises more questions
+than it answers. In real clinical encounters, patients exhibit a wide range of non-cooperative behaviors:
+a distrustful patient may conceal sensitive history [Levy et al., 2019], a patient with low health literacy
+may hold firm misconceptions about their symptoms [Schillinger et al., 2021], and an anxious
+patient may fabricate or exaggerate complaints [Merckelbach et al., 2019]. These behaviors degrade
+the information available to the diagnosing agent through fundamentally different mechanisms—
+infor
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | Methods | Evaluation | Results | Discussion | Conclusion | Limitations
+
+=== BENCHMARK (3 sentences) ===
+- 2 Related Work 2.1 Interactive Medical Dialogue Evaluation Static medical benchmarks such as MedQA [Jin et al., 2021], PubMedQA [Jin et al., 2019], and MedMCQA [Pal et al., 2022] assume complete information availability.
+- PubMedQA: A dataset for biomedical research question answering.
+- MedMCQA: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (4 sentences) ===
+- The shift toward interactive evaluation has shown dramatic performance gaps: HELPMed [Bean et al., 2025] demonstrates that LLMs’ 94.9% standalone accuracy drops to 34.5% with real human participants, and AgentClinic [Schmidgall et al., 2024] finds accuracy can fall to one-tenth of static performance in multi-agent clinical simulations.
+- 6 Discussion Finding 1: Inquiry strategy moderates deficit but not pollution.
+- LingxiDiagBench: A multi-agent framework for benchmarking LLMs in Chinese psychiatric consultation and diagnosis.
+- Under fabricating alone, the patient introduces contradictions (denies then admits vomiting, inflates episode duration) but the doctor still elicits the critical BPPV features: brief duration, positional trigger, full resolution.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- Each experimental configuration activates at most one or two dimensions at non-baseline levels, with all others explicitly held at baseline in the patient agent’s instructions.
+- In single-dimension configurations, performance differences relative to baseline are attributable to the manipulated dimension.
+- For each case and non-baseline dimension, an LLM generates a behavioral script grounded in clinical details.
+- We verify diagnosability empirically: each doctor model conducts one baseline consultation per case; cases where at least one model reaches the correct diagnosis (judged by Qwen3-Max) are 4 retained, yielding 85 of 107 cases (79.4%).
+- Five frontier LLMs serve as doctor agents: Gemini 3.1 Pro, GPT-5.4, Claude Opus 4.6, DeepSeek V3.2, and Qwen 3.5 Plus.2 We evaluate 17 configurations: 1 baseline + 10 single-dimension (5 dims × 2 levels) + 6 multidimension combinations.
+- For multi-dimension combinations, we compute the O/E ratio (observed-to-expected ratio) under the multiplicative independence assumption [Bliss, 1939, Whitcomb and Naimi, 2023]: O/E = Acccombo × Accbaseline AccA × AccB (1) where AccA and AccB are the single-dimension accuracies.
+- An LLM judge (Qwen3-Max) assessed 100 stratified dialogues (all 17 configurations × 5 models) on two criteria: Activation Adherence (activated dimensions exhibited) and Isolation Compliance (non-activated dimensions remain at baseline).
+- Activation Adherence reached 94.3% (strict full-pass; mean score 97.1%); Isolation Compliance was 100% across all configurations including baseline controls.
+- 4 Results 4.1 Baseline Performance Two inquiry strategies emerge: efficient models (Claude, Gemini; 9–11 turns) and exhaustive models (GPT-5.4, DeepSeek; 17–18 turns); Qwen occupies an intermediate position (12.3 turns).
+- 5 Model † Gemini 3.1 Pro GPT-5.4 Claude Opus 4.6 DeepSeek V3.2 Qwen 3.5 Plus Acc% Turns Coverage Cov/Turn 90.6 82.4 77.6 74.1 69.4 10.9 17.5 9.4 18.2 12.3 .732 .793 .744 .832 .723 .072 .051 .083 .047 .065 Table 2: Baseline performance (85 cases).
+- Config Baseline Expression (Friction) vague incoherent Cognition (Pollution) partial_understanding complete_denial Logic (Pollution) occ.
+- GPT-5.4 Claude Opus 4.6 Cognition (Pollution) Gemini 3.1 Pro Qwen 3.5 Plus Logic (Pollution) smooth degradation 90 Accuracy (%) DeepSeek V3.2 threshold effect 80 70 60 50 Baseline Moderate Extreme Baseline Moderate Extreme Figure 3: Dose-response curves for the two pollution dimensions.
+
+=== SAMPLE_SIZE (6 sentences) ===
+- (2) MedDialBench: 85 cases × 17 configurations × 5 LLMs = 7,225 dialogues with dual-judge validation (κ = 0.882).
+- Each case yields 8–16 items in patient-friendly language.
+- We verify diagnosability empirically: each doctor model conducts one baseline consultation per case; cases where at least one model reaches the correct diagnosis (judged by Qwen3-Max) are 4 retained, yielding 85 of 107 cases (79.4%).
+- Total: 85 cases × 17 configs × 5 models = 7,225 dialogues.
+- 5 Model † Gemini 3.1 Pro GPT-5.4 Claude Opus 4.6 DeepSeek V3.2 Qwen 3.5 Plus Acc% Turns Coverage Cov/Turn 90.6 82.4 77.6 74.1 69.4 10.9 17.5 9.4 18.2 12.3 .732 .793 .744 .832 .723 .072 .051 .083 .047 .065 Table 2: Baseline performance (85 cases).
+- 85 cases is fewer than some benchmarks, but our factorial design evaluates each across 17 configurations—higher per-case cost than single-configuration designs (AgentClinic: 311 cases × 1 condition; MAQuE: 3,000 × fixed layers).
+
+=== COST (3 sentences) ===
+- For multi-dimension combinations, we compute the O/E ratio (observed-to-expected ratio) under the multiplicative independence assumption [Bliss, 1939, Whitcomb and Naimi, 2023]: O/E = Acccombo × Accbaseline AccA × AccB (1) where AccA and AccB are the single-dimension accuracies.
+- 85 cases is fewer than some benchmarks, but our factorial design evaluates each across 17 configurations—higher per-case cost than single-configuration designs (AgentClinic: 311 cases × 1 condition; MAQuE: 3,000 × fixed layers).
+- We therefore selected Claude Opus 4.5 for all experiments, prioritizing behavioral fidelity over cost.

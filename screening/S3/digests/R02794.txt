@@ -1,0 +1,105 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MA-RAG: M ULTI -AGENT R ETRIEVAL -AUGMENTED
+                                         G ENERATION VIA C OLLABORATIVE C HAIN - OF -
+                                         T HOUGHT R EASONING
+                                          Thang Nguyen & Peter Chin & Yu-Wing Tai
+                                          Dartmouth College
+                                          {thangnv.th, peter.chin, yu-wing.tai}@dartmouth.edu
+
+
+
+                                                                                       A BSTRACT
+
+
+
+
+arXiv:2505.20096v2 [cs.CL] 11 Oct 2025
+                                                     We present MA-RAG, a Multi-Agent framework for Retrieval-Augmented Gener-
+                                                     ation (RAG) that addresses the inherent ambiguities and reasoning challenges in
+                                                     complex information-seeking tasks. Unlike conventional RAG methods that rely
+                                                     on end-to-end fine-tuning or isolated component enhancements, MA-RAG orches-
+                                                     trates a collaborative set of specialized AI agents: Planner, Step Definer, Extrac-
+                                                     tor, and QA Agents, each responsible for a distinct stage of the RAG pipeline.
+                                                     By decomposing tasks into subtasks such as query disambiguation, evidence ex-
+                                                     traction, and answer synthesis, and enabling agents to communicate intermedi-
+                                                     ate reasoning via chain-of-thought prompting, MA-RAG progressively refines re-
+                                                     trieval and synthesis while maintaining modular interpretability. Extensive exper-
+                                                     iments on multi-hop and ambiguous QA benchmarks, including NQ, HotpotQA,
+                                                     2WikimQA, and TriviaQA, demonstrate that MA-RAG significantly outperforms
+                                                     standalone LLMs and existing RAG methods across all model scales. Notably,
+                                                     even a small LLaMA3-8B model equipped with MA-RAG surpasses larger stan-
+                                                     dalone LLMs, while larger variants (LLaMA3-70B and GPT-4o-mini) set new
+                                                     state-of-the-art results on challenging multi-hop datasets. Ablation studies reveal
+                                                     that both the planner and extractor agents are critical for multi-hop reasoning,
+                                                     and that high-capacity models are especially important for the QA agent to syn-
+                                                     thesize answers effectively. Beyond general-domain QA, MA-RAG generalizes
+                                                     to specialized domains such as medical QA, achieving competitive performance
+                                                     against domain-specific models without any domain-specific fine-tuning. Our re-
+                                                     sults highlight the effectiveness of collaborative, modular reasoning in retrieval-
+
+=== SECTION HEADINGS ===
+Method                   PubmedQA    MedMCQA | evaluation. | Method                             SimpleQA (%) | Results of finished steps:
+
+=== BENCHMARK (6 sentences) ===
+- We collect uate MA-RAG on medical benchmark datasets, results for baselines from public reports (Xiong including PubmedQA and MedMCQA.
+- (2024), using Med- Method PubmedQA MedMCQA CPT (Jin et al., 2023) as the retrieval model and deploying MedCorp (Xiong et al., 2024) as the Mixtral 8*7B (2024) 67.6 56.4 Llama2 70B (2023b) 50.4 43.1 corpus.
+- PubMedQA: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multi-subject multi-choice dataset for medical domain question answering.
+- • MedMCQA (Pal et al., 2022) is a multiple-choice QA dataset based on Indian medical entrance exams.
+- • PubmedQA (Jin et al., 2019) is a biomedical QA dataset of 1,000 yes/no/maybe questions derived from PubMed abstracts.
+
+=== ARCHITECTURE (first 11 of 46 sentences) ===
+- Unlike conventional RAG methods that rely on end-to-end fine-tuning or isolated component enhancements, MA-RAG orches- trates a collaborative set of specialized AI agents: Planner, Step Definer, Extrac- tor, and QA Agents, each responsible for a distinct stage of the RAG pipeline.
+- Ablation studies reveal that both the planner and extractor agents are critical for multi-hop reasoning, and that high-capacity models are especially important for the QA agent to syn- thesize answers effectively.
+- Our re- sults highlight the effectiveness of collaborative, modular reasoning in retrieval- augmented systems: MA-RAG not only improves answer accuracy and robustness but also provides interpretable intermediate reasoning steps, establishing a new paradigm for efficient and reliable multi-agent RAG1 .
+- d) In contrast, MA-RAG adopts a collaborative multi-agent architecture where specialized agents handle distinct stages of the RAG pipeline, such as query disambiguation, targeted evidence extraction, and answer synthesis, using chain-of-thought reasoning.
+- To address these challenges, we propose MA-RAG, a modular, training-free Multi-Agent frame- work that performs step-by-step reasoning across the entire RAG pipeline (Figure 1(d)).
+- MA-RAG views the RAG process as a collaborative effort among specialized agents, each responsible for a specific subtask such as query disambiguation and task decomposition (Planner), document re- trieval (Step Definer and Retrieval Tool), evidence extraction (Extractor), and answer synthesis (QA Agent).
+- This multi-agent design not only improves robustness to ambiguous and multi-hop questions, but also provides fine-grained control over the information flow in RAG, all without requiring model fine-tuning.
+- These results highlight the effectiveness and flexibility of our multi-agent framework in tackling complex QA tasks without additional supervision or domain- specific training.
+- Our key contributions are as follows: • We introduce MA-RAG, a modular multi-agent framework that performs reasoning-driven RAG via structured collaboration between agents, enabling fine-grained handling of ambiguity and complex queries.
+- Commu- nication follows cooperative, competitive, or debate-based paradigms through centralized or decen- 3 Where was the only which year did Jupp Heynkes European Cup Final in play in the European Cup Final?
+- MA-RAG is a training-free, multi-agent RAG framework that decomposes complex queries into interpretable steps through collaborative reasoning.
+
+=== BASELINE (first 12 of 26 sentences) ===
+- By decomposing tasks into subtasks such as query disambiguation, evidence ex- traction, and answer synthesis, and enabling agents to communicate intermedi- ate reasoning via chain-of-thought prompting, MA-RAG progressively refines re- trieval and synthesis while maintaining modular interpretability.
+- Answer CoT Answer Sub-Query Sub-Answer CoT Answer CoT Docs Docs Post-process Docs CoT Docs Notes Answer Notes b) RAG with post- c) RAG with interleaving a) Vanilla RAG d) MA-RAG processing retrieved docs retrieval and thoughts Figure 1: Architectural Comparison of MA-RAG and Prior RAG Methods.
+- d) In contrast, MA-RAG adopts a collaborative multi-agent architecture where specialized agents handle distinct stages of the RAG pipeline, such as query disambiguation, targeted evidence extraction, and answer synthesis, using chain-of-thought reasoning.
+- Each agent is guided by chain-of-thought prompting, enabling explicit intermediate reasoning that improves in- terpretability and task alignment.
+- Empirically, MA-RAG achieves new state-of-the-art performance on multiple open- domain QA benchmarks, including NQ, HotpotQA, TriviaQA, and 2WikimQA, consistently out- performing both standalone LLMs and strong RAG baselines across model scales.
+- • MA-RAG operates entirely without model fine-tuning, offering a general and adaptable solution that outperforms or matches strong baselines across multiple QA datasets and LLM backends.
+- • Through agent-specific chain-of-thought reasoning, MA-RAG provides interpretable interme- diate steps and demonstrates strong generalization to specialized domains, such as biomedical QA, without requiring domain-specific fine-tuning.
+- MA-RAG differs by employing lightweight, specialized agents that collaborate through chain-of-thought rea- soning, improving transparency and performance in complex QA settings without fine-tuning.
+- The Planner is guided by chain-of-thought prompting with few-shot examples, ensuring interpretable step-wise decomposition that supports grounded reasoning in downstream modules.
+- Model Size Model Size Model Size (a) NQ (b) HotpotQA (c) 2WikimQA Figure 3: Exact Match (EM) performance of MA-RAG and baseline methods on NQ, HotpotQA, and 2WikimQA.
+- Across all datasets, MA-RAG consistently outperforms baseline methods using the same model size, demon- strating the effectiveness of our multi-agent reasoning approach.
+- For question-answering, we consider baseline LLMs without RAG include GPT-3.5- turbo (OpenAI, 2022), GPT-4 (OpenAI, 2024), Llama3-Instruct 8B (Meta, 2024), and Llama3- Instruct 70B (Meta, 2024).
+
+=== ABLATION (12 sentences) ===
+- Notably, even a small LLaMA3-8B model equipped with MA-RAG surpasses larger stan- dalone LLMs, while larger variants (LLaMA3-70B and GPT-4o-mini) set new state-of-the-art results on challenging multi-hop datasets.
+- Ablation studies reveal that both the planner and extractor agents are critical for multi-hop reasoning, and that high-capacity models are especially important for the QA agent to syn- thesize answers effectively.
+- Ablation studies further reveal the importance of the modular architecture: the planner agent is essential for multi-hop reasoning, while the extractor agent significantly improves grounding by filtering irrelevant content.
+- 6 Table 1: Ablation study with MA-RAG using 70B LLM: evaluating the impact of planner and extractor agents on MA-RAG performance across single-hop and multi-hop QA benchmarks.
+- Task NQ TriviaQA HotpotQA 2WikimQA FEVER MA-RAG (Llama3-70B) 58.1 85.4 50.7 43.1 93.1 - w/o Extractor 53.4 82.1 43.4 38.2 89.2 - w/o Planer 57.9 80.3 36.2 26.4 91.3 4.1 R ESULTS Figure 3 provides a visual comparison between MA-RAG and several baseline models across mul- tiple datasets.
+- To understand each agent’s contribution, we conduct an ablation study by re- moving either the Extractor or Planner from MA-RAG.
+- Without the Extractor, retrieved documents are fed directly into the prompt, leading to consistent performance drops and highlighting its role in refining input and grounding responses.
+- 7 Table 2: Ablation study on LLMs’ size: evaluating the impact of replacing individual agents with LLama3-8B in a 70B-based MA-RAG system on multi-hop QA.
+- To assess the effect of model size on different agents in our multi-agent sys- tem, we conduct an ablation study where each agent is individually replaced with an LLaMA3-8B model while keeping the others as LLaMA3-70B.
+- These results underscore the generalizability of MA-RAG to specialized domains through modular reasoning and chain-of-thought coordination, without the need for domain-specific fine-tuning.
+- Our ablation study also shows that not all agents require large models, suggesting that assigning resource-efficient agents to different subtasks is a promising direction.
+- Ablation studies confirm the importance of the planner and extractor: the former decomposes complex queries, while the latter improves retrieval precision.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- We use 2837 questions from the development set in the KILT benchmark (Petroni et al., 2021) for evaluation.
+- We use 5359 questions from the development set in the KILT benchmark (Petroni et al., 2021) for evaluation.
+- We use 5600 questions from the development set in the KILT benchmark (Petroni et al., 2021) for evaluation.
+- We use 10444 questions from the development set in the KILT benchmark (Petroni et al., 2021) for evaluation.
+
+=== COST (7 sentences) ===
+- Augmentation methods often rely on post-retrieval processing such as re-ranking or docu- ment summarization (Chen et al., 2020; Glass et al., 2022; Ma et al., 2024) (Figure 1(b)) to improve input quality for the LLM, but add latency and may still fail to filter irrelevant or misleading evi- dence.
+- Early methods incorporate retrieval into next-token prediction (Khandelwal et al., 2020; Ram et al., 2023; Liu et al., 2024b) or use end- to-end pipelines (Guu et al., 2020; Borgeaud et al., 2022; Izacard et al., 2023; Zhang et al., 2024a), while others study knowledge representation and retrieval robustness (Xu et al., 2024; Sarthi et al., 2024).
+- 3.1 M ULTI -AGENT S YSTEM FOR R ETRIEVAL -AUGMENTED G ENERATION (MA-RAG) While advances in long-context LLMs (Liu et al., 2025) suggest potential to bypass retrieval alto- gether, practical limitations remain: effective context utilization is still far below advertised limits (Modarressi et al., 2025), and processing long sequences significantly increases inference cost and 4 latency.
+- MA-RAG’s multi-agent design, while improving reasoning and interpretability, in- troduces additional runtime and token overhead.
+- Each agent invocation involves separate prompts and responses, which can increase latency and inference cost, especially for complex queries re- quiring multiple reasoning steps.
+- We believe this latency remains acceptable for real-world use, especially given the significant per- formance gains achieved.
+- Improving language models by retrieving from trillions of tokens.

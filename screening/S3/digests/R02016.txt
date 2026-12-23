@@ -1,0 +1,100 @@
+=== FIRST PAGES (title, authors, abstract) ===
+MedLA: A Logic-Driven Multi-Agent Framework
+                                                         for Complex Medical Reasoning with Large Language Models
+                                                                          Siqi Ma1 * , Jiajie Huang1∗ , Fan Zhang3 , Yue Shen2∗ ,
+                                                                        Jinlin Wu3 , Guohui Fan4 , Zhu Zhang4 , Zelin Zang1,2,3†
+                                                                                                    1
+                                                                                               Westlake University
+                                                                                                  2
+                                                                                                    Ant Group
+                                                                       3
+                                                                         CAIR, Hong Kong Institute of Science and Innovation (HKISI), CAS
+                                                                                      4
+                                                                                        China-Japan Friendship Hospital
+
+                                                                    Abstract                                 et al. 2024; Tang et al. 2024). In clinical use, however, they
+
+
+
+
+arXiv:2509.23725v3 [cs.AI] 3 Mar 2026
+                                                                                                             may hallucinate drug dosages, misapply guidelines, or draw
+                                          Answering complex medical questions requires not only
+                                                                                                             invalid causal links, reducing diagnostic reliability (Liu, Li
+                                          domain expertise and patient-specific information, but also
+                                          structured and multi-perspective reasoning. Existing multi-        et al. 2023).
+                                          agent approaches often rely on fixed roles or shallow interac-        LLM-based medical reasoning follows two main
+                                          tion prompts, limiting their ability to detect and resolve fine-   paradigms. (a) Knowledge fine-tuning (Singhal et al.
+                                          grained logical inconsistencies. To address this, we propose       2023; Wang et al. 2025) retrains models on large medical
+                                          M ED LA, a logic-driven multi-agent framework built on large       corpora, improving accuracy at the cost of data, compute,
+                                          language models. Each agent organizes its reasoning process        and deployment agility. (b) Reasoning stimulation (Liévin
+                                          into an explicit logical tree based on syllogistic triads (major   et al. 2024) has been tried using multi-agent role-playing
+                                          premise, minor premise, and conclusion), enabling transpar-        to accomplish tasks through discussion and cooperation,
+                                          ent inference and premise-level alignment. Agents engage in
+
+=== SECTION HEADINGS ===
+conclusion. By concatenating or parallelizing multiple | Methods                                    Appendix. | Methods | Method                                              Total | Conclusion | Datasets                      Size     QA | Dataset Name         Sample | Dataset Sample | Experimental Setup | Method                      Reference     MMLU-Med MedQA-US BioASQ-Y/N
+
+=== BENCHMARK (first 12 of 15 sentences) ===
+- A suite combining (5) MMLU-Med, MedQA-US, and BioASQ-Y/N to test gen- where OC-Agent (·) is the function of C-Agent, eral medical knowledge.
+- 2025).To assess expert-level reasoning, where i is the index of the syllogism node vi in the logical we use MedXpertQA, a challenging and comprehensive tree TM (j) .
+- To ensure the objectivity of the compar- fective Under New Challenges:On a newly introduced test ison, we directly refer to the baseline results reported in (Su set,MedXpertQA, MedLA’s performance remains outstand- et al.
+- 2.2 pp on MedQA-US and roughly 1.8 pp on both MedDDx tiers, confirming that structured peer feedback yields tangi- References ble gains.
+- Im- (-4.5 pp on MedQA-US, -4.3 pp on MedDDx-Expert).
+- Medmcqa: A large-scale multi-subject multi-choice dataset Jiang, C.; and Yang, X.
+- Medxpertqa: Bench- Language Models as Collaborators for Zero-shot Medical marking expert-level medical reasoning and understanding.
+- Datasets Size QA MMLU-Med 1,089 A/B/C/D MedQA-US 1,273 A/B/C/D BioASQ-Y/N 618 Yes/No MedDDx-Basic 245 A/B/C/D MedDDx-Intermediate 1,041 A/B/C/D MedDDx-Expert 483 A/B/C/D Medxpert(random samples) 60 A/B/C/D/...
+- Dataset Sample Name MMLU- Which of the following best describes the Med structure that collects urine in the body?
+- A: Bladder B: Kidney C: Ureter D: Urethra MedQA- A microbiologist is studying the US emergence of a virulent strain of the virus.
+- Details of the multi-choice medical QA benchmarks In this work, we use four well-known multi-choice medical QA datasets to evaluate the model performance, including two med- ical examination QA datasets (MMLU-Med, MedQA-US) and two biomedical research QA datasets (PubMedQA*, BioASQ- Y/N).
+- Details of the MedXpertQA MedXpertQA is a newly introduced, highly challenging, and comprehensive benchmark designed to evaluate expert-level med- ical knowledge and advanced reasoning.
+
+=== ARCHITECTURE (first 12 of 55 sentences) ===
+- MedLA: A Logic-Driven Multi-Agent Framework for Complex Medical Reasoning with Large Language Models Siqi Ma1 * , Jiajie Huang1∗ , Fan Zhang3 , Yue Shen2∗ , Jinlin Wu3 , Guohui Fan4 , Zhu Zhang4 , Zelin Zang1,2,3† 1 Westlake University 2 Ant Group 3 CAIR, Hong Kong Institute of Science and Innovation (HKISI), CAS 4 China-Japan Friendship Hospital Abstract et al.
+- 2025) retrains models on large medical M ED LA, a logic-driven multi-agent framework built on large corpora, improving accuracy at the cost of data, compute, language models.
+- 2024) has been tried using multi-agent role-playing premise, minor premise, and conclusion), enabling transpar- to accomplish tasks through discussion and cooperation, ent inference and premise-level alignment.
+- Agents engage in which is considered a flexible and low-cost solution (Moor, a multi-round, graph-guided discussion to compare and itera- tively refine their logic trees, achieving consensus through er- Huang et al.
+- We demonstrate most current multi-agent systems only engage in positional that M ED LA consistently outperforms both static role-based discussions based on their rulings and cannot argue about systems and single-agent baselines on challenging bench- logical details in depth.
+- Embedding this explicit structure into a ing complex medical questions with large language mod- multi-agent framework provides an easily auditable logical els (LLMs) remains difficult.
+- Recent general-purpose and domain-adapted multi-agent framework (termed M ED LA) that enables models achieve strong open-benchmark scores (Kim, Wang multi-agent collaboration and discussion through a logic * equal contribution tree structure (in Fig.
+- We design premise agents to extract the Figure 1: (a) Comparison between traditional role-based agent discussions and our proposed logic-based framework.
+- (a-Left) Traditional systems (e.g., MedAgent) assign agents fixed roles and aggregate their conclusions, leading to superficial discussions and difficulty identifying the root of dis- agreement.
+- Based on the logical tree, a multi-round discussion and Sankarasubbu 2022).
+- A min- erated based on the logical tree and the discussion results.
+- (b) We develop V = {v1 , v2 , · · · , vi , · · · , vNK }, a multi-round, graph-guided discussion mechanism in which where T denotes the syllogism-based logical tree, V is the agents iteratively compare and revise their logical trees, set of syllogism nodes,vi is defined in Eq.
+
+=== BASELINE (first 12 of 26 sentences) ===
+- We demonstrate most current multi-agent systems only engage in positional that M ED LA consistently outperforms both static role-based discussions based on their rulings and cannot argue about systems and single-agent baselines on challenging bench- logical details in depth.
+- Based on the above agent designs, we propose a three-stage Baselines.
+- Next, the D-Agent recursively splits Q out explicit logic trees—Majority Voting, DyLAN (Liu into atomic sub-questions {q1 , q2 , .
+- Each M- we also report their chain-of-thought (CoT) variants.
+- Nodes labeled as low confidence are these baselines span parametric, retrieval-augmented, flagged and retained as discussion material for the next graph-grounded, and naı̈ve multi-agent strategies, furnish- phase; all medium-high confidence nodes are locked into ing a comprehensive backdrop against which to gauge the local tree to preserve core reasoning structure.
+- OB means OpenBioLLM, MV means Majority Voting, and AVE means averaged accuracy.
+- The results of the baselines are taken from (Su et al.
+- More performs multi-agent baselines, indicating that its logic tree details can be found in the Appendix.
+- (d) outperforms baselines under open-source LLM settings.
+- To ensure the objectivity of the compar- fective Under New Challenges:On a newly introduced test ison, we directly refer to the baseline results reported in (Su set,MedXpertQA, MedLA’s performance remains outstand- et al.
+- eralizable, rather than merely an optimization for known Analysis: (a) MedLA outperforms all baselines on both tasks, and is capable of effectively tackling new medical standard and challenging benchmarks, achieving state-of- challenges.
+- (b) MedLA Beyond CoT and language models, where MedLA had already shown promis- Baselines: MedLA surpasses both base and CoT-enhanced ing results across various medical reasoning tasks.
+
+=== ABLATION (6 sentences) ===
+- Each M- we also report their chain-of-thought (CoT) variants.
+- MV 54.8±0.4 37.5±0.9 30.2±0.8 Table 4: Step-wise ablation of M ED LA.
+- bone, we compare its gains over both the 8-bit and 70- bit variants of LLaMA-3.1 on the MedDDx-Expert tier (in Fig.
+- We [Ablation Study] Each MedLA module contributes ad- also thank the Funding from the ROOTCLOUD TECH- ditively to final accuracy.
+- Make sure to follow the format below: <Eliminate>Answer: option</Eliminate> Reason: *** (don’t forget the <Eliminate> </Eliminate> tags.) Purpose: Remove the most unlikely answer from multiple choices based on logic down to the last option.
+- Under the Balanced Correction Assumption, the consensus center is invariant, C̄t+1 = C̄t .
+
+=== SAMPLE_SIZE (1 sentences) ===
+- It comprises 4,460 questions spanning 17 medical specialties and 11 body systems.
+
+=== COST (9 sentences) ===
+- 2025) retrains models on large medical M ED LA, a logic-driven multi-agent framework built on large corpora, improving accuracy at the cost of data, compute, language models.
+- Agents engage in which is considered a flexible and low-cost solution (Moor, a multi-round, graph-guided discussion to compare and itera- tively refine their logic trees, achieving consensus through er- Huang et al.
+- To assess MedLA’s benefits beyond a single back- Component time (sec.) tify the latency of the different methods in a real inference Method Total FT RT GBT IFT(sec.) process, we recorded the wall-clock time on the B IOASQ- Y/N dataset.
+- FT = extra fine-tuning, RT = re- cially reported 10 k-second training time to the total cost.
+- Analysis: Most baselines perform forward inference only once, with latency linearly proportional to model size; KGAREVION performs rapid inference but requires sev- eral additional hours of fine-tuning and has the highest over- all cost.
+- ACM transactions with a moderate increase in token consumption and is re- on intelligent systems and technology, 15(3): 1–45.
+- E.; Parisien, C.; Compas, C.; Martin, C.; Costa, A.
+- 2025a) also computes the standard deviation of semantic similarity between the correct answer and the other three candidates.
+- All LLMs use their original checkpoint and are served using vLLM (v0.7.2) for consistent inference latency and batching behavior.

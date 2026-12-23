@@ -1,0 +1,131 @@
+=== FIRST PAGES (title, authors, abstract) ===
+LLM-TOPLA: Efficient LLM Ensemble by Maximising Diversity
+Selim Furkan Tekin, Fatih Ilhan, Tiansheng Huang, Sihao Hu, Ling Liu
+Georgia Institute of Technology, USA
+{stekin6,filhan3,thuang374,shu335,ll72}@gatech.edu
+
+Abstract
+
+arXiv:2410.03953v1 [cs.CL] 4 Oct 2024
+
+Combining large language models during training or at inference time has shown substantial performance gain over component LLMs.
+This paper presents LLM-TOPLA, a diversityoptimized LLM ensemble method with three
+unique properties: (i) We introduce the focal diversity metric to capture the diversityperformance correlation among component
+LLMs of an ensemble. (ii) We develop a
+diversity-optimized ensemble pruning algorithm to select the top-k sub-ensembles from a
+pool of N base LLMs. Our pruning method recommends top-performing LLM subensembles
+of size S, often much smaller than N . (iii) We
+generate new output for each prompt query by
+utilizing a learn-to-ensemble approach, which
+learns to detect and resolve the output inconsistency among all component LLMs of an
+ensemble. Extensive evaluation on four different benchmarks shows good performance
+gain over the best LLM ensemble methods:
+(i) In constrained solution set problems, LLMTOPLA outperforms the best-performing ensemble (Mixtral) by 2.2% in accuracy on
+MMLU and the best-performing LLM ensemble (MoreAgent) on GSM8k by 2.1%. (ii) In
+generative tasks, LLM-TOPLA outperforms
+the top-2 performers (Llama70b/Mixtral) on
+SearchQA by 3.9x in F1, and on XSum by
+more than 38 in ROUGE-1. Our code and
+dataset, which contains outputs of 8 modern
+LLMs on 4 benchmarks is available at https:
+//github.com/git-disl/llm-topla
+
+1
+
+Introduction
+
+Modern Large Language Models (Achiam et al.,
+2023; Jiang et al., 2024; Touvron et al., 2023; Team
+et al., 2024) are characterized by architectures with
+billions of parameters, massive training datasets,
+and remarkable performance across many zero and
+one-shot tasks. Recently, there has been a myriad of open-sourced models, aiming for improving
+generalizability in a subset of tasks e.g., question
+
+answering, code generation, multi-agent, and summarization, with smaller sizes (1b to 70b), and yet
+performing equally or better compared to larger
+sizes on that particular task (Zhao et al., 2023; Hassid et al., 2024; Mei et al., 2024; Hu et al., 2024).
+This enables LLM consumers to access many opensource LLMs of various sizes and choose to run
+them locally or via an API from an LLM inference service provider. A widely recognized challenge is how to select among the large collection
+of open/close-sourced LLMs the best model combination, and how to combine possibly conflicting
+output answers from multiple LLMs to reach the
+best generative output for the target learning task.
+We argue that a practical LLM ensemble method
+should provide an efficient solution approach to answer both of the above questions. To this end, first,
+we introduce LLM-TOPLA, a diversity-optimized
+LLM ensemble method with three unique properties: (i) a focal diversity metric to capture the error
+diversity and the diversity-performance correlation
+among component LLMs of an ensemble; (ii) a
+diversity-optimized ensemble pruning algorithm to
+identify and select the top-k sub-ensembles from a
+pool of N base LLMs, which shows equal or better performance compared to the ensemble of N
+models; (iii) a learn-to-combine approach, which
+learns to detect and resolve the output inconsistency
+among all component LLMs of an ensemble, and
+generate the LLM-T
+
+=== SECTION HEADINGS ===
+Abstract | dataset, which contains outputs of 8 modern | Introduction | Related Work | method by either assigning weights (Yao et al., | framework outputs LLM-TOPLA model which can | Experiments | datasets, where we compare scores of each base | conclusion, however, this effect is minimized by | method as a baseline to our approach. | Method | methods of XSum, (Zhao et al., 2022) and (Liu et al., | dataset. Using the top 3 candidates, LLMBlender | Method-finetuned | Experiments on BBH and ARC | datasets, as shown in Table 7. Big-Bench Hard | datasets. | Ablation Studies | Conclusion | dataset serves as a valuable resource for evaluating | Limitations | evaluation. | Datasets and Solution Spaces. | Dataset
+
+=== BENCHMARK (first 12 of 13 sentences) ===
+- Extensive evaluation on four different benchmarks shows good performance gain over the best LLM ensemble methods: (i) In constrained solution set problems, LLMTOPLA outperforms the best-performing ensemble (Mixtral) by 2.2% in accuracy on MMLU and the best-performing LLM ensemble (MoreAgent) on GSM8k by 2.1%.
+- We extensively evaluate on multiple-choice, open-ended, and generative question benchmarks to show that the proposed LLM-TOPLA outperforms the best LLM ensemble methods on MMLU, GSM8k, SearchQA and XSum.
+- 7.1 Performance of LLM-TOPLA Table 2 shows experiments on MMLU and GSM8k datasets, where we compare scores of each base model in the pool with the ensemble learners TOPLA-Weighted and Summary.
+- In the MMLU dataset, TOPLA-Weighted reaches the best performance by surpassing the best-performing model Mixtral-8x7b by 2%.
+- Time (s)↓ MMLU GSM8k 1.29 0.72 0.82 1.44 0.87 4.82 1.58 0.87 2.11 12.46 2.80 7.74 3.15 1.25 1.55 13.76 4.21 12.46 4.05 GSM8k† (Acc %) ↑ K=1 K = 10 51.09 65.93 9.92 19.56 53.50 70.63 8.08 10.87 40.22 54.02 13.73 19.02 49.04 56.52 60.83 71.16 65.40 75.57 66.82 79.01 Table 2: LLMTopla performance in MMLU and GSM8k dataset.
+- We create the ensemble sets using focal-diversity on * MMLU and † GSM8k Model Name Model ID Gemma-7b Mistral-7b Llama-13b Llama-70b Mixtral-8x7b LLM-TOPLA-Summary 3 5 6 7 8 378* | 3678 † Inf.
+- Method More Agents More Agents LLM-Blender Majority Voting Mixtral-8x7b LLM-TOPLA Model ID 6 7 12345678 12345678 8 378* |138† MMLU (Acc%) * 51.09 60.05 44.01 68.06 70.53 72.77 GSM8k (Acc%) † 61.00 77.00 40.41 72.31 71.16 79.01 Table 4: We compare our approach with the other ensemble methods in the literature.
+- As shown in the first two figures, pruning improves the TOPLA-Weighted and -Summary in MMLU and GSM8k tasks and keeps the performance in SearchQA and XSum tasks.
+- Additionally, we provide a benchmark dataset that includes answers to MMLU, GSM8k, SearchQA, and Xsum, generated by the most popular large language models.
+- Figure 6: For MMLU and SearchQA tasks, we show all ensemble teams with their focal diversity scores and their performance metrics.
+- For y (1) , we use MMLU (Hendrycks et al., 2020) which contains MCQs covering 57 subjects from STEM to social sciences with varying difficulties and total 14,042 samples.
+- We use accuracy to evaluate MMLU and GSM8k datasets.
+
+=== ARCHITECTURE (7 sentences) ===
+- Recently, there has been a myriad of open-sourced models, aiming for improving generalizability in a subset of tasks e.g., question answering, code generation, multi-agent, and summarization, with smaller sizes (1b to 70b), and yet performing equally or better compared to larger sizes on that particular task (Zhao et al., 2023; Hassid et al., 2024; Mei et al., 2024; Hu et al., 2024).
+- Compared to math problems or multiple-choice problems, consensus-based approaches like weighted majority voting may do poorly for generative queries.
+- Another is to enhance the BLEU score-based answer combination method by either assigning weights (Yao et al., 2024) or by creating a debate environment (Wan et al., 2024).
+- We aggregate the probabilities of the tokens creating the whole choice to compute the probability of an answer.
+- This allows the ensemble learner to learn to make the correct choice even in the absence of consensus, instead of blindly relying on consensus voting algorithms, such as majority or plurality voting.
+- More Agents is the previous SOTA and it uses a majority voting consensus method to combine multiple pre-trained LLMs, therefore, there is no training time.
+- However, this aggregates the communication latency to the whole system.
+
+=== BASELINE (first 12 of 13 sentences) ===
+- In unsupervised methods, prompt engineering, exemplified by Chain of Thought (CoT) (Wang et al., 2022), generates multiple solution passes, with majority voting used to ensemble the final output.
+- The downside of majority voting is the definition of equality between divergent answers.
+- Compared to math problems or multiple-choice problems, consensus-based approaches like weighted majority voting may do poorly for generative queries.
+- Recently, two threads of research to further improve CoT.
+- Inspired by the Chain-of-Thought (CoT) prompting (Wang et al., 2022), we consider two scenarios: (i) If a model is certain of its answer, multiple passes of the same query would result in the same reasoning paths with the same answers.
+- To address both problems, we iterate the input query K times with CoT prompting and count the occurrences of answers and divide by K indicating the probability distribution of the model for that query.
+- We also add the majority voting method as a baseline to our approach.
+- More Agents is the previous SOTA and it uses a majority voting consensus method to combine multiple pre-trained LLMs, therefore, there is no training time.
+- Method More Agents More Agents LLM-Blender Majority Voting Mixtral-8x7b LLM-TOPLA Model ID 6 7 12345678 12345678 8 378* |138† MMLU (Acc%) * 51.09 60.05 44.01 68.06 70.53 72.77 GSM8k (Acc%) † 61.00 77.00 40.41 72.31 71.16 79.01 Table 4: We compare our approach with the other ensemble methods in the literature.
+- A framework for few-shot language model evaluation.
+- Challenging big-bench tasks and whether chain-of-thought can solve them.
+- Self-consistency improves chain of thought reasoning in language models.
+
+=== ABLATION (3 sentences) ===
+- 7.5 Ablation Studies To further observe the effect of the pruning and attention mechanisms, we execute two ablation studies in Figure 4.
+- We remove the contexts and performed closed-book prompting (see Appendix for examples and prompts).
+- In each task, we remove the outputs of each base LLM from the input sequence of the Seq2seq ensemble learner, Longformer-Encoder-Decoder model.
+
+=== SAMPLE_SIZE (5 sentences) ===
+- For N = 20, we need to compute the focal diversity score for all 1, 048, 555 candidate ensemble teams.
+- For a pool of N = 15 base models, we complete the focal diversity-based ensemble pruning in under a minute, achieving 5 orders of magnitude speed up (see Appendix C for further illustration and details).
+- For y (1) , we use MMLU (Hendrycks et al., 2020) which contains MCQs covering 57 subjects from STEM to social sciences with varying difficulties and total 14,042 samples.
+- We used only 20,000 samples from train dataset to train our models and all the test samples to measure performance.
+- We used only 40,000 samples from train dataset to train our models and all the test samples to measure performance.
+
+=== COST (first 12 of 37 sentences) ===
+- LLM-TOPLA: Efficient LLM Ensemble by Maximising Diversity Selim Furkan Tekin, Fatih Ilhan, Tiansheng Huang, Sihao Hu, Ling Liu Georgia Institute of Technology, USA {stekin6,filhan3,thuang374,shu335,ll72}@gatech.edu Abstract arXiv:2410.03953v1 [cs.CL] 4 Oct 2024 Combining large language models during training or at inference time has shown substantial performance gain over component LLMs.
+- Yet, the proposed ranking model requires pairwise comparison of models in the pool and the ensemble method has a limited context window with the high cost of training.
+- Alternatively, a distillation strategy is proposed in (Wan et al., 2024) by performing a token alignment on the probability distributions of the models.
+- In addition to the high computational cost, this paper only ensembles LLama-2 architectures.
+- Regarding the model selection, (Chen et al., 2023) reduced the cost of inference by performing prompt adaptation, caching, and model tuning to choose the strongest model in the pool.
+- The second method, TOPLAS UMMARY, applies to all three types at a higher cost of complexity.
+- 4.1 LLM-TOPLA-Weighted An autoregressive language model predicts the next token, wt , based on the probability mass conditioned on the input query, x, and the formerly generated tokens, w<t , i.e.
+- For an MC question, as proposed in (Hendrycks et al., 2020), the probabilities assigned to choices are obtained by calculating the probability of the choice’s token using equation 1.
+- We aggregate the probabilities of the tokens creating the whole choice to compute the probability of an answer.
+- Generalizing the formulation for y (2) : Considering the size of the solution set for y (2) can be large, concatenating probabilities for each token is impractical, especially since an answer may comprise a long sequence of tokens.
+- Next, we compute the probability distribution for the final solution set generated by each model.
+- In response to these limitations, we implement sparse attention and global attention such that we can increase the context length up to 16396 tokens with 149 million parameters, and utilize a small training dataset.

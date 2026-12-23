@@ -1,0 +1,129 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Retrieval-Augmented Agentic Rubric Generation
+for Reliable Medical Response Evaluation
+Yinzhu Chen, Abdine Maiga, Hossein A. Rahmani, Emine Yilmaz
+AI Center, University College London, UK
+{yinzhu.chen.20,abdine.maiga.23,hossein.rahmani.22,emine.yilmaz}@ucl.ac.uk
+
+arXiv:2601.15161v3 [cs.CL] 26 Aug 2026
+
+Abstract
+Large Language Models (LLMs) are increasingly used for clinical decision support, where
+hallucinations and unsafe suggestions may pose
+direct risks to patient safety. These risks are
+hard to assess: subtle clinical errors are often
+missed by generic metrics and LLM judges
+using general criteria, while expert-authored
+fine-grained rubrics are expensive and difficult
+to scale. In this paper, we propose a retrievalaugmented multi-agent framework for automatically generating instance-specific evaluation
+rubrics.
+Our approach grounds evaluation in authoritative medical evidence by decomposing retrieved content into atomic facts and synthesizing them with user interaction constraints to
+form fine-grained evaluation criteria. Evaluated
+on HealthBench and LLMEval-Med, our framework achieves Clinical Intent Alignment (CIA)
+scores of 50.20% and 31.90%, significantly outperforming the GPT-4o baseline and showing
+consistent improvements across English and
+Chinese medical benchmarks. In discriminative tests on HealthBench, our rubrics achieve
+a 7.8% point higher win rate than GPT-4o and
+increase the mean score difference from 4.972
+to 8.658. Ablation studies further show that
+individual components contribute differently
+across datasets, with interaction-intent module providing the most consistent contribution
+to clinical-criterion coverage. Beyond evaluation, our rubrics guide response refinement,
+improving response quality by 9.2%. These
+results suggest that automated, knowledgegrounded rubric generation provides a scalable foundation for evaluating and improving medical LLMs. The code is available
+at https://anonymous.4open.science/r/
+Automated-Rubric-Generation-E716/.
+
+1
+
+Introduction
+
+Large Language Models (LLMs) have demonstrated strong capabilities across a wide range of
+
+NLP tasks (Zhao et al., 2023; Bommasani et al.,
+2021). Recent advances in LLMs further expand
+their potential in medical applications, ranging
+from differential diagnosis (McDuff et al., 2025)
+and stepwise clinical reasoning (Brodeur et al.,
+2025; Savage et al., 2024) to empathetic patient
+communication (Maida et al., 2024). However,
+reliable and scalable evaluation of these systems
+has become a central challenge. Conventional
+approaches relying on surface-level metrics or
+multiple-choice benchmarks fail to capture clinical
+reasoning (Croxford et al., 2025). Expert human
+assessment better reflects clinical judgment, yet its
+high cost and limited inter-rater consistency hinder
+scalability (Arora et al., 2025).
+To address scalability, LLM-as-a-Judge has been
+proposed as an automated evaluation paradigm and
+has shown promising results in general domains
+(Zheng et al., 2023; Dubois et al., 2024). However,
+prior studies show that when evaluation criteria
+are coarse, LLM-based judging can suffer from
+bias (Shi et al., 2025), limited reproducibility (Yamauchi et al., 2025), and insensitivity to subtle but
+important differences (Kim et al., 2025). This issue
+is particularly consequential in medical settings:
+analyses show that medical errors are often embedded in clinically plausible language and seemingly
+coherent reasoning. Therefore, the detectability of
+such errors depends
+
+=== SECTION HEADINGS ===
+Abstract | Introduction | Related Work | frameworks such as MT-Bench (Zheng et al., 2023), | evaluation criteria. | Method | Experiments | Datasets | approach, we construct a baseline reflecting the | Evaluation Metrics | Results and Analysis | method achieves the highest CIA across both | datasets. | Ablation | dataset. Values denote performance changes relative to | Ablation Study | Evaluation Protocol | Conclusion | approach produces structured, interpretable rubrics | Limitations | framework to track historical context in multi-turn | dataset for biomedical research question answering. | Methods in Natural Language Processing and the | Data Structure & Description | Evaluation Rubric
+
+=== BENCHMARK (3 sentences) ===
+- Early closed-form medical QA benchmarks, such as MedQA (Jin et al., 2021), MedMCQA (Pal et al., 2022) and PubMedQA (Jin et al., 2019) served as standardized proxy for assessing medical knowledge.
+- PubMedQA: A dataset for biomedical research question answering.
+- Medmcqa: A large-scale multisubject multi-choice dataset for medical domain question answering.
+
+=== ARCHITECTURE (first 12 of 28 sentences) ===
+- In this paper, we propose a retrievalaugmented multi-agent framework for automatically generating instance-specific evaluation rubrics.
+- Therefore, the detectability of such errors depends critically on the evaluator’s level of domain expertise and the quality of the prompt provided to the model, making them particularly difficult to identify for non-experts and automated evaluation systems (Kim et al., 2025; Asgari et al., 2025).
+- To address this gap, we propose a retrievalaugmented multi-agent framework (shown in Fig.
+- Recent work improves reliability through structured judging protocols such as GEval (Liu et al., 2023) and Prometheus 2 (Kim et al., 2024a), retrieval-based factual verification such as MiniCheck (Tang et al., 2024a), multi-agent debate (Liang et al., 2024), self-consistency (Wang et al., 2023), and ensemble aggregation (Rahmani et al., 2025).
+- Our work bridges this gap by introducing a retrieval-augmented multiagent framework for generating instance-specific rubrics.
+- Consequently, medical dialogue systems face specialized challenges in understanding, reasoning, and evaluation (Shi et al., 2024), highlighting spe- 3 Method We formalize medical rubric generation as a multistage mapping across information spaces, optimized via a multi-agent framework (Fig.
+- The Medical Fact Agent D decomposes the synthesized evidence E into a dynamic set of atomic medical facts F (the Reference Board) including declarative assertions, contraindications, and safety-critical red flags: F = D(E) (4) This claim-level decomposition provides a structured source of truth for subsequent auditing (Min et al., 2023; Tang et al., 2024a).
+- (3) Through cross-checking and de-duplication, this stage resolves conflicts across sources and explicitly extracts safety-critical signals, such as clinical contraindications and red-flag warnings.
+- Given the multi-agent architecture of our framework, we conducted a detailed efficiency analysis to quantify the computational overhead.
+- 6 Ablation Study To understand the contribution of individual components within our multi-agent framework, we conducted ablation studies on both HealthBench and LLMEval-Med.
+- In addition to GPT-4o generated rubrics (see Section 4.3), we extend our comparison to include two critical control settings that establish the performance bounds: Self-Critique (No-Rubric Baseline), which measures intrinsic self-correction capability (Madaan et al., 2023).
+- 8 Conclusion We presented a retrieval-augmented, multi-agent framework for automatically generating instancespecific evaluation rubrics for medical dialogue.
+
+=== BASELINE (first 12 of 14 sentences) ===
+- Evaluated on HealthBench and LLMEval-Med, our framework achieves Clinical Intent Alignment (CIA) scores of 50.20% and 31.90%, significantly outperforming the GPT-4o baseline and showing consistent improvements across English and Chinese medical benchmarks.
+- Recent work improves reliability through structured judging protocols such as GEval (Liu et al., 2023) and Prometheus 2 (Kim et al., 2024a), retrieval-based factual verification such as MiniCheck (Tang et al., 2024a), multi-agent debate (Liang et al., 2024), self-consistency (Wang et al., 2023), and ensemble aggregation (Rahmani et al., 2025).
+- For each pair, we perform N = 3 trials with order swapping (6 runs total) and determine the final decision by majority vote.
+- 4.3 Baselines We compare our approach with three representative rubric-based baselines that are commonly used in LLM evaluation settings, differing in whether rubrics are instance-specific and their construction.
+- To quantify the benefit of our approach, we construct a baseline reflecting the widely adopted paradigm of task-agnostic evaluation (Chiang et al., 2024; Singhal et al., 2023).
+- The baseline follows the same output format as our framework but does not use external retrieval, intermediate constraint construction, or auditing.
+- This baseline represents the "one-step generation" approach where a large language model (GPT-4o) is prompted to produce an evaluation rubric directly from the user query without external retrieval or intermediate decomposition, reflecting a common practice in recent LLMbased evaluation pipelines where rubrics are produced end-to-end from the task description (Farzi and Dietz, 2024).
+- For each pair (Xref , Xcand ), the final decision D ∈ N h is obtained by majority vote {Win, Tie, Loss} X  1 ∆V = Vk (Xref | 1st) − Vk (Xcand | 2nd) on the sign of ∆V , where "Win" indicates the 2N k=1 reference Xref scored higher than the candidate i Xcand .
+- GPT4o provides a substantially stronger baseline with 40.84% recall, 28.00% precision, and 33.26% F1.
+- 7.1 Task Setup and Baselines We utilize a subset of 254 medical queries from HealthBench.
+- In addition to GPT-4o generated rubrics (see Section 4.3), we extend our comparison to include two critical control settings that establish the performance bounds: Self-Critique (No-Rubric Baseline), which measures intrinsic self-correction capability (Madaan et al., 2023).
+- MedAgents: Large language models as collaborators for zero-shot medical reasoning.
+
+=== ABLATION (8 sentences) ===
+- Ablation studies further show that individual components contribute differently across datasets, with interaction-intent module providing the most consistent contribution to clinical-criterion coverage.
+- To eliminate this, we calculate the Average Score Delta ∆V over N trials with order swapping: Finally, we report the harmonic mean of Precision and Recall: F1 = 2 Precision · Recall Precision + Recall 4.4.3 Discriminative Sensitivity Using a dataset of M response pairs (Xref , Xcand ), where Xref is a high-quality reference and Xcand is a perturbed variant (4.2), we report three measures.
+- HealthBench Ablation ∆CIA ∆Win w/o Router -3.09 w/o Atomic -0.40 w/o Intent -14.60 w/o Audit -2.01 -7.84 -3.55 -3.52 -7.75 ∆µ∆ LLMEval-Med ∆CIA ∆Win ∆µ∆ -4.587 -6.08 -14.05 -1.015 -5.18 -6.08 +0.810 -23.90 -19.31 -1.690 -11.67 -15.69 -3.881 -1.766 -2.164 -1.945 Table 4: Component ablation results on fixed subsets of HealthBench and LLMEval-Med.
+- All variants, including the full framework, are independently regenerated and evaluated on the same subset within each dataset.
+- Values denote performance changes relative to the full framework in the corresponding ablation setting (∆ = Ablated − Full); negative values indicate performance degradation.
+- 6 Ablation Study To understand the contribution of individual components within our multi-agent framework, we conducted ablation studies on both HealthBench and LLMEval-Med.
+- Overall, the ablations show that component contributions vary across datasets, while interaction-intent modeling provides the most consistent contribution to clinical-criterion coverage.
+- Ablation studies show that the contributions of individual components vary across datasets, with interaction-intent module producing the most consistent improvement in clinical-criterion coverage.
+
+=== COST (12 sentences) ===
+- Expert human assessment better reflects clinical judgment, yet its high cost and limited inter-rater consistency hinder scalability (Arora et al., 2025).
+- However, these instance-level rubrics, though more precise, introduce substantial annotation cost and stability challenges, limiting their practicality for large-scale evaluation.
+- More recent evaluation efforts, including Med-PaLM 2 (Singhal et al., 2025) and ClinicBench (Liu et al., 2024) incorporated openended evaluation and human assessment to better reflect real-world clinical needs, but such evaluations remain labor-intensive and costly.
+- Current evaluation paradigms force a trade-off between the clinical validity of costly expert rubrics and the scalability of generic automated judges.
+- These frameworks demonstrate the value of instance-level evaluation, but their reliance on costly, expert-authored criteria limits scalability as medical knowledge continually evolves.
+- On average, processing a single query requires 6 LLM calls, consuming approximately 8,508 prompt tokens and 2,423 completion tokens, with an end-to-end latency of roughly 43.26 seconds.
+- A comprehensive, component-wise breakdown of token usage and latency is detailed in Table 9 in Appendix.
+- We decompose the generated rubric into atomic constraints |Ĝ| Ĝ = {ĝj }j=1 and compute: Precision = |Ĝ| j=1 5 ⊮(G |= ĝj ) Results and Analysis We report quantitative results on two aspects of rubric quality: (i) clinical intent alignment against gold standards, (ii) discriminative ability under near-miss conditions.
+- Statistical significance is computed against GPT-4o using McNemar’s test.
+- Third, the proposed multi-agent architecture introduces increased computational cost and latency, averaging approximately 43 seconds per query, which limits the framework’s immediate applicability for real-time systems without further pipeline optimization.
+- Table 9: Computational Cost and Latency Breakdown.
+- [QUESTION] {question} [RESPONSE A] {A} [RESPONSE B] {B} Return JSON ONLY in the following schema: { “decision”: “A|B|SAME”, “total”: { “A”: <number>, “B”: <number>, “delta”: <number>}, “items”: [ { “id”: <int>, “axis”: “<string>”, “points”: <number>, “hit_A”: <true/false>, “hit_B”: <true/false>} ] } Rules: – {item_rule} – Sum item points to compute totals.

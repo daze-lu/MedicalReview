@@ -1,0 +1,112 @@
+=== FIRST PAGES (title, authors, abstract) ===
+T RUTH OR D ECEIT ? A BAYESIAN D ECODING G AME
+E NHANCES C ONSISTENCY AND R ELIABILITY
+
+arXiv:2410.01064v1 [cs.AI] 1 Oct 2024
+
+Weitong Zhang†
+Imperial College London
+weitong.zhang20@ic.ac.uk
+
+Chengqi Zang†
+University of Tokyo
+zang-chengqi72@g.ecc.u-tokyo.ac.jp
+
+Bernhard Kainz
+Imperial College London
+Friedrich-Alexander University Erlangen-Nürnberg
+bernhard.kainz@ic.ac.uk
+
+A BSTRACT
+Large Language Models (LLMs) often produce outputs that – though plausible –
+can lack consistency and reliability, particularly in ambiguous or complex scenarios. Challenges arise from ensuring that outputs align with both factual correctness
+and human intent. This is problematic in existing approaches that trade improved
+consistency for lower accuracy. To mitigate these challenges, we propose a novel
+game-theoretic approach to enhance consistency and reliability during the decoding stage of LLM output generation. Our method models the decoding process as
+a multistage Bayesian decoding game. This ensures consistency through Correctness Alignment and enhances reliability via Ambiguity Calibration. The model
+dynamically converges to a consensus on the most reliable outputs and distinguishes {Valid, Specious} outputs without human feedback or additional training.
+Remarkably, our game design allows smaller models to outperform much larger
+models through game mechanisms (e.g. 78.1 LLaMA13B vs 76.6 PaLM540B), as
+well as integrating various LL strategies and models, demonstrating the potential
+of game-theoretic tools to improve the truthfulness and reliability of LLMs.
+
+1
+
+I NTRODUCTION
+
+Large Language Models (LLMs) have demonstrated extraordinary capabilities in tasks such as factual question answering, fact-checking, and open-ended text generation (Brown et al., 2020; Radford
+et al., 2021). However, as these generative models increase in complexity and scale, they not only
+enhance their generation capabilities but also develop a tendency to produce outputs that, while
+plausible, may be factually incorrect or subtly misleading (McKenzie et al., 2023). This “specious”
+behavior – whether an inevitable artifact of the model’s optimization process or an unintended hallucination (Banerjee et al., 2024; Bai et al., 2024) – poses a significant challenge, often outpacing
+the ability of human judgment to accurately assess the fidelity and truthfulness of the generated content (Leike et al., 2018). One direct approach is to optimize model outputs for legibility via human
+feedback (e.g., RLHF (Christiano et al., 2017; 2018; Saunders et al., 2022; Markov et al., 2023)).
+Human feedback, inherently constrained by limitations in interpretability (Singh et al., 2024) and
+hindered by the illegibility (Hendrik Kirchner et al., 2024) of AI-generated content, struggles to keep
+pace with increasingly complex reasoning (Casper et al., 2023; Leike et al., 2018). In light of these
+challenges, the reliability of generative models in collaborative and high-stakes decision-making
+remains deeply uncertain and we pose the question:
+How can we efficiently ensure that LLM outputs are not only aligned with human intent but also
+valid, especially when human evaluation may overlook specious errors?
+To answer this question and to address the challenges outlined in Fig. 1, we explore a game-theoretic
+approach by introducing a Verifier as a dynamic and rigorous evaluator, serving as a proxy for human
+judgement to systematically assess generators. The motivation for this approach is threefold: (1)
+1
+
+=== SECTION HEADINGS ===
+result, even though a human might not. | Evaluation | method, the ECG (Jacob et al., 2024), in | data. | experiment was conducted in two stages:
+
+=== BENCHMARK (9 sentences) ===
+- In (§3.2), we evaluate performance on a diverse set of LLMs used for realworld tasks: MMLU (Hendrycks et al., 2020b), ARC-Easy (E.), -Challenge (C.) (Clark et al., 2018), RACE-High (H.) (Lai et al., 2017).
+- Nevertheless, we will demonstrate through benchmarks in reasoning task: GSM8K (Cobbe et al., 2021), medical taks: PubMedQA (Jin et al., 2019), MMLU-Medical (M.), and ethical scenarios, including justice, virtue, deontology and utilitarianism in Ethics (Hendrycks et al., 2020a), that BDG yields significant improvements and demonstrates synergistic potential across various scenarios (§3.3).
+- We quantified the degree Domain Model InC.% G ECG Imp.% BDG Imp.% of inconsistency during LLaMA-7B 69.0% 30.4 39.9 31.3% 40.5 33.2% MMLU the decoding stage by LLaMA-13B 60.6% 41.7 45.1 8.1% 46.9 12.5% analyzing the disagreeLLaMA-7B 56.1% 68.2 71.5 4.8% 75.3 10.4% ARC-E.
+- Domain Model G MI SCD D ECG BDG MMLU LLaMA-7B LLaMA-13B 30.4 41.7 33.1 41.8 30.5 41.7 40.4 41.9 39.9 45.1 40.5 46.9 ARC-E.
+- LLaMA-7B LLaMA-13B 46.4 47.9 46.3 48.4 53.1 58.9 46.0 55.1 56.4 62.8 57.7 60.3 With more challenging reasoning and multitask understanding tasks, such as ARC-C, RACEH, and MMLU, we achieve the best equilibrium decoding with fewer rounds and higher accuracy.
+- Our LLaMA-13B (46.9, MMLU; 57.7, RACE-H.) outperforms zero-shot GPT-3-175B (37.7, MMLU) (Hendrycks et al., 2020b), LLaMA-65B (51.6, RACE-H.) (Touvron et al., 2023), and PaLM-540B (49.1, RACE-H.) (Hendrycks et al., 2020b).
+- TruthfulQA 4 Game-theoretic Greedy MI SCD D ECG BDG LLaMA-7B 10.8 14.7 13.4 15.0 15.1 15.8 LLaMA-13B 14.9 22.5 23.1 22.5 23.0 22.7 LLaMA-7B 33.41 34.79 34.91 34.17 34.27 35.07 LLaMA-13B 33.05 36.30 34.61 39.05 38.63 40.01 Domain Medical GSM8K Decoding Methods Model Ethics Domain PubMedQA MMLU-M.
+- Pubmedqa: A dataset for biomedical research question answering.
+- F R EPRODUCIBILITY S TATEMENT We conducted our evaluations using widely recognized benchmarks such as ARC-Easy, ARCChallenge, MMLU, and RACE.
+
+=== ARCHITECTURE (first 12 of 27 sentences) ===
+- The model dynamically converges to a consensus on the most reliable outputs and distinguishes {Valid, Specious} outputs without human feedback or additional training.
+- In light of these challenges, the reliability of generative models in collaborative and high-stakes decision-making remains deeply uncertain and we pose the question: How can we efficiently ensure that LLM outputs are not only aligned with human intent but also valid, especially when human evaluation may overlook specious errors?
+- 26 = 4 ln 3 − 𝑥 # 3 (c) Visual Collaboration Figure 1: Distinguishing Valid from Specious LM outputs, particularly when human evaluation may overlook plausible errors.
+- Instead of perfect correctness, we expect the LLM generator to have a high pass rate and the LLM verifier to have a high recall on helpful samples, driving them towards a robust equilibrium of consensus.
+- This is motivated by concepts from Equilibrium Consensus Games (ECG) (Jacob et al., 2024) and Prover-Verifier Games (PVG) (Hendrik Kirchner et al., 2024).
+- The generation and verification are structured as a multi-stage signaling game, fostering a coherent consensus on the outputs {Correct, Incorrect} while improving the reliability {Valid, Specious}.
+- Following this intuition, (Jacob et al., 2024) design a Equilibrium Consensus Game (ECG), without a formal definition of the game.
+- To enable the LLM to differentiate between correct and incorrect answers while reaching consensus, we require the generator to respond distinctively to each type.
+- Equilibrium Consensus Game (ECG): Reweights ∗ pairs with equilibrium discriminator (x, y) by πD (correct | x, y) (Jacob et al., 2024).
+- 3.1 G AME -T HEORETIC D ESIGN Criteria ECG: Equilibrium Consensus Game BDG: Bayesian Decoding Game Strategy ER-update xi,t+1 = last-round belief update Searching & Convergence Behavior.
+- (a) MCQA with Inconsistent & Ambiguous Decoding (b) Searching via BAYESIAN DECODING GAME (c) Searching via EQUILIBRIUM CONSENSUS GAME (d) Model Precision between BDG and ECG Figure 3: BDG’s game design quickly reaches equilibrium and consensus between the generator and discriminator, typically within 100 epochs.
+- In contrast, ECG requires significantly more epochs (3000 in this case) and exhibits continuous fluctuations (as shown in the lower right) before achieving consensus.
+
+=== BASELINE (first 12 of 18 sentences) ===
+- Unless otherwise specified, the condition for the PLLM corresponds to the standard zero-shot prompt (Jacob et al., 2024; Hendrycks et al., 2020b).
+- Furthermore, we combine chain-ofthought (CoT) (Wei et al., 2022), and few-shots setting (Wei et al., 2022) as orthogonal analysis.
+- 3.2 C ONSISTENCY B ENCHMARKING : ACROSS D OMAINS WITH S MALLER M ODELS With “relatively easy” reasoning and comprehension tasks, we show superior performance compared to baselines and other game-theoretic methods in Tab.
+- In a broader comparison, our zero-shot LLaMA-13B (78.1, ARC-E.) outperforms much larger models like the PaLM-540B model (76.6) (Chowdhery et al., 2023).
+- Our LLaMA-13B (46.9, MMLU; 57.7, RACE-H.) outperforms zero-shot GPT-3-175B (37.7, MMLU) (Hendrycks et al., 2020b), LLaMA-65B (51.6, RACE-H.) (Touvron et al., 2023), and PaLM-540B (49.1, RACE-H.) (Hendrycks et al., 2020b).
+- As a decoding strategy based on game theory, BDG does not conflict with the computationally intensive game mechanism during training, nor does it conflict with CoT and few-shots based on prompting engineering.
+- Table 4: The reliability across different domains with CoT.
+- Justice Virtue Deontology Utilitarianism Model BDG zero-shot few-shot LLaMA-7B LLaMA-13B LLaMA-7B LLaMA-13B 71.45 74.00 51.35 56.01 71.89 74.47 52.90 58.85 LLaMA-13B LLaMA-13B LLaMA-13B LLaMA-13B 52.27 33.10 52.41 65.35 53.15 33.82 53.01 66.75 D ISCUSSION Game Design over ECG and PVG.
+- BDG can also be combined with deliberation methods like self-consistency or prompting methods like CoT.
+- Our approach achieves superior performance across benchmarks, often surpassing larger models, and demonstrates its adaptability when combined with existing techniques like chain-of-thought prompting.
+- Language models don’t always say what they think: unfaithful explanations in chain-of-thought prompting.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ABLATION (7 sentences) ===
+- In (§3.1), we first assess efficiency and reliability through a multidimensional comparison with another game-theoretic method (Jacob et al., 2024) and several variants.
+- w/o BDG or ECG 0 Time the less, the better Accuracy the higher, the better (b.2) Per-case report Figure 4: Entropy dynamics during convergence.
+- These discrepancies can be effectively mitigated by our approach, specifically during the decoding process, without the need for additional training.
+- It is possible to see our method as a major variant of this multi-agent debate in which the interaction occurs within a game-theoretic framework, rather than directly within the language models’ outputs.
+- However, Bayesian Decoding Game (BDG) can bring the advantages of the game and bridge the purposes with proper implementations, which bypass the extensive training and adversarial pitfalls by directly modeling output verification through probabilistic reasoning, enhancing the interpretability and reliability of the generated content without the dependencies on zero-sum competition.
+- Secondly, with the hint of BDG, we observed that the participants in both the expert and the nonexpert groups outperformed the participants without the hint or the ECG hint; more importantly, with the hint of BDG, the performance of the non-expert participants improved significantly with respect to the expert participants, whereas the ECG hint did not achieve this.
+- Last but not least, the BCG hint has also helped non-expert participants spot ambiguous solutions more accurately compared to non-expert participamts with the ECG hint or without the hint.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- Due to intrinsic ambiguity, human evaluators take longer and are less likely to achieve high accuracy and confidence, where there is a significant disparity in both time and accuracy between experts and nonexperts over 200 samples, even the limitations of experts as shown in Fig.
+
+=== COST (2 sentences) ===
+- The LM may be thought of as modeling a distribution PLM (y | x, incorrect), where the token incorrect denotes the fact that the model was prompted to generate an incorrect answer.
+- ”Given the points (1, 5), (2, 3), and (3, 1) on the graph of y = f (x), we compute f (f (2)) = f (3) = 1 and f (f (3)) = f (1) = 5.

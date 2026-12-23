@@ -1,0 +1,338 @@
+{
+  "study_key": "2506.19835",
+  "title": "MAM: Modular Multi-Agent Framework for Multi-Modal Medical Diagnosis via Role-Specialized Collaboration",
+  "coder": "RB",
+  "paper_type": "method (proposes a MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Multimodal (text/image/audio/video) diagnosis MAS. Text medical-exam MCQ component = MedQA, 200 English four-option MCQs (Sec 5.1 'Text-based Evaluation'); PubMedQA is the other text benchmark. The remaining 8 benchmarks are image, audio or video tasks."
+  },
+  "mas_arms": [
+    {
+      "name": "MAM (proposed)",
+      "is_proposed": true,
+      "n_agents": "dynamic",
+      "n_rounds": "until consensus (max 3)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "yes, approximate upper bound only (specialist count n and realised rounds R vary per case): 1 GP type classification + 1 role generation/referral + 1 Specialist-Team problem decomposition/anonymization + ~2 Medical Assistant calls (query formulation, search-result summary) [+1 multimodal description for non-text input] + R x (n specialist opinions [+1 Radiologist] + 1 Director synthesis + n endorsement votes) + 1 Director final diagnosis, R <= 3; review prompts listed in App. B add an unspecified number of calls",
+      "tokens_or_usd_reported": "no",
+      "interaction": [
+        "discussion",
+        "hierarchical aggregation",
+        "sequential pipeline",
+        "critique/review",
+        "other: unanimous specialist endorsement vote (yes/no) on the Director's synthesized report"
+      ],
+      "topology": "star",
+      "context_shared": "summary",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": "unclear",
+      "aggregation": "synthesis",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {
+        "used": true,
+        "source": "web search via Google API (Medical Assistant agent retrieves with queries built from the decomposed/anonymized problem, then summarizes results)"
+      },
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "GP triage: disease/modality type classification then referral to a case-specific Specialist Team (routing by case type, not by difficulty)",
+        "dynamic specialist role generation per case (Role Generation Prompt, App. B)",
+        "problem decomposition and anonymization by Specialist Team before retrieval",
+        "modality-specific description step for image/audio/video inputs (Get Multimodal Description Prompt)",
+        "Director of Review role; separate yes/no review prompts for reasoning errors and answer reasonableness (App. B)"
+      ]
+    }
+  ],
+  "control_arms": [
+    {
+      "name": "Assigned Roles prompting: single LLM given a physician role prompt (empirical study Sec 3.1, Table 1; same datasets and item counts)",
+      "type": "single_llm_role_play",
+      "k_or_samples": "1"
+    },
+    {
+      "name": "Diagnostic discernment: LLM selects one diagnosis from 3 role-prompted outputs, vs random-selection expectation (Sec 3.2, Table 2; instances pre-filtered to those where at least one of the 3 outputs is correct)",
+      "type": "other",
+      "k_or_samples": "3"
+    }
+  ],
+  "backbones": [
+    {
+      "model": "Medichat-Llama3-8B [text-task model; stated for text tasks in empirical study Sec 3.1; used as MAM text backbone by inference from ablation 'Direct' baseline, not explicitly stated for MAM; also a Table 3 baseline]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "HuatuoGPT-Vision-7B [image-task model; same inference as above; also a Table 4 baseline]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen-Audio-Chat [audio-task model; same inference as above; also the Table 5 baseline]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "NR",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "VideoLLaMA2-7B [video-task model; same inference as above; also a Table 6 baseline]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA-7B [baseline only, text]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "DAPT-7B [baseline only, text]",
+      "checkpoint_stated": "unclear",
+      "open_weights": "unclear",
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": "unclear",
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "MedAlpaca-7B [baseline only, text]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "AdaptLLM-7B [baseline only, text]",
+      "checkpoint_stated": "unclear",
+      "open_weights": "unclear",
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": "unclear",
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaMA-3-8B [baseline only, text]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "8B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaVA-7B [baseline only, image]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qwen2-VL-7B [baseline only, image and video]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaVA-Med-7B [baseline only, image]",
+      "checkpoint_stated": false,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "Qilin-Med-VL-13B [baseline only, image]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "13B",
+      "moe": false,
+      "medical_finetuned": true,
+      "reasoning_model": false,
+      "api_date_stated": false
+    },
+    {
+      "model": "LLaVA-Next-Video-7B [baseline only, video]",
+      "checkpoint_stated": true,
+      "open_weights": true,
+      "params_stated": "7B",
+      "moe": false,
+      "medical_finetuned": false,
+      "reasoning_model": false,
+      "api_date_stated": false
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "MedQA",
+      "version_or_language": "English, four-option MCQ (exam source/version not stated)",
+      "split": "NR",
+      "subset": "200 selected questions (same count in empirical study Sec 3.1)",
+      "n_items": "200",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "PubMedQA",
+      "version_or_language": "English, question-answer pairs (label format not stated)",
+      "split": "NR",
+      "subset": "200 selected QA pairs",
+      "n_items": "200",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "PathVQA",
+      "version_or_language": "pathology image VQA",
+      "split": "NR",
+      "subset": "200 cases",
+      "n_items": "200",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "PMC-VQA",
+      "version_or_language": "biomedical image VQA",
+      "split": "NR",
+      "subset": "200 pairs",
+      "n_items": "200",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "DeepLesion",
+      "version_or_language": "CT lesion category classification posed as label selection",
+      "split": "NR",
+      "subset": "225 cases from 9 categories",
+      "n_items": "225",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "NIH Chest X-rays (ChestX-ray8)",
+      "version_or_language": "chest X-ray diagnosis",
+      "split": "NR",
+      "subset": "215 cases",
+      "n_items": "215",
+      "sampling": "unspecified subsample",
+      "seed_stated": false
+    },
+    {
+      "name": "Brain Tumor (MRI classification)",
+      "version_or_language": "brain MRI classification",
+      "split": "test",
+      "subset": "test set",
+      "n_items": "394",
+      "sampling": "full",
+      "seed_stated": false
+    },
+    {
+      "name": "Heartbeat (PASCAL Classifying Heart Sounds Challenge 2011)",
+      "version_or_language": "heart-sound audio classification",
+      "split": "NR",
+      "subset": "clinical trial data",
+      "n_items": "461",
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "SoundDr",
+      "version_or_language": "respiratory sound audio",
+      "split": "NR",
+      "subset": "",
+      "n_items": "240",
+      "sampling": "NR",
+      "seed_stated": false
+    },
+    {
+      "name": "MedVidQA",
+      "version_or_language": "medical instructional video; Temporal Segment Prediction test set preprocessed into yes/no questions using original vs alternative segments",
+      "split": "test",
+      "subset": "Temporal Segment Prediction test set",
+      "n_items": "284",
+      "sampling": "full",
+      "seed_stated": false
+    }
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": [
+      "zero-shot",
+      "same backbone",
+      "different backbone",
+      "other: single LLM with assigned physician role (Sec 3.1 'Assigned Roles'; ablation '+Roles')"
+    ],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "unclear",
+    "baseline_numbers_run_by_authors_or_cited": "unclear"
+  },
+  "ablations": {
+    "present": true,
+    "factors_varied": [
+      "mechanism component: role assignment (+Roles)",
+      "mechanism component: inter-agent discussion (+Discussion)",
+      "mechanism component: retrieval via Medical Assistant (+Retrieval = full MAM)",
+      "number of rounds (discussion times up to 3, Fig. 2)",
+      "number of agents (number of roles; text mentions 1 = Direct, 3 and 5; Fig. 3)"
+    ],
+    "one_factor_at_a_time": "yes"
+  },
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "NR"
+  },
+  "uncertainty": {
+    "repeated_runs": "NR",
+    "sd_ci_or_test_reported": false
+  },
+  "availability": {
+    "code": true,
+    "prompts": true,
+    "predictions": false
+  },
+  "notes": "Workflow (Sec 4, Fig. 1, Alg. 1): GP classifies disease type and refers to a Specialist Team; team decomposes/anonymizes the problem; Medical Assistant retrieves (Google API) and summarizes; specialists and Radiologist generate opinions independently (Eqs. 6-7); Director synthesizes a report; specialists vote yes/no; loop repeats until unanimous endorsement (V = n), Fig. 1 states max 3 rounds; Director gives final diagnosis. Sec 4.2 text contains a leftover editorial remark about 'n = 3' in the consensus rule. Specialist count is generated per case (case study Sec 5.9 / App. A: three expert roles, up to three rounds); default count for main experiments not explicitly stated; Sec 5.6 varies the number of roles. The paper never explicitly names the LLM(s) powering the MAM agents; only Sec 3.1 assigns modality-specific models (Medichat-Llama3-8B text, HuatuoGPT-Vision-7B image, Qwen-Audio-Chat audio, VideoLLaMA2-7B video), and the ablation 'Direct' baseline ('the baseline LLM directly') ties MAM to these models; whether different roles use different models is not stated, hence heterogeneous_models = unclear. Comparators (Tables 3-6) are different single models per modality; the paper does not say whether their numbers were run or cited, nor that they used the identical items. Ablation (Table 7) is cumulative incremental addition Direct -> +Roles -> +Discussion -> +Retrieval; '+Roles' is not specified as single-agent or multi-agent without discussion. Additional non-ablation analyses: prediction consistency vs Direct (Table 8), retrieval recall and conditional correctness (Table 9). adaptive_routing coded true only because of GP case-type referral; there is no difficulty-based routing. Web search is coded under rag, not tools. Code at github.com/yczhou001/MAM; prompts in App. B. No repeated runs, seeds, variance, cost or token reporting. Model properties the paper does not state (open weights, MoE, medical tuning) are coded from the named model's public identity. checkpoint_stated = false where the name leaves base vs instruct or the version ambiguous (LLaMA-3-8B, LLaVA-7B, Qwen2-VL-7B, LLaVA-Med-7B); DAPT-7B and AdaptLLM-7B remain unclear because the checkpoint identity is not given."
+}

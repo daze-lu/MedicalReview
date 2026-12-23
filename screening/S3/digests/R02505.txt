@@ -1,0 +1,104 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Reliable Fusion of Conflicting Experts
+Pranuthi Tenali1 , Sahil Sidheekh1 , Saurabh Mathur3 , Vijayalakshmi
+Saravanan2 , Erik Blasch4 , Kristian Kersting3 , and Sriraam Natarajan1
+The University of Texas at Dallas
+{pranuthi.tenali, sahil.sidheekh, sriraam.natarajan}@utdallas.edu
+2
+The University of Texas at Tyler
+vsaravanan@uttyler.edu
+3
+TU Darmstadt
+saurabh.mathur@tu-darmstadt.de, kersting@cs.tu-darmstadt.de
+4
+Air Force Research Lab
+erik.blasch.1@us.af.mil
+
+arXiv:2609.27913v1 [cs.LG] 21 Aug 2026
+
+1
+
+Abstract. We study the problem of aggregating opinions from multiple
+black-box experts in noisy, conflict-prone settings where expert reliability
+varies across inputs. Static aggregation methods, such as majority voting,
+fail to capture this variability and often yield unreliable outcomes under
+disagreement. We propose a tractable, probabilistic-circuit-based fusion
+framework that dynamically combines expert responses using contextspecific credibility estimates, enabling principled and reliable reasoning.
+The framework is agnostic to the underlying experts and does not require
+access to their internal representations or any retraining. We empirically
+validate our approach on multiple-choice question answering tasks using multiple LLMs as experts, comparing against individual models and
+static ensemble baselines. Our method consistently improves predictive
+performance and produces more reliable decisions under conflict, highlighting the effectiveness of context-aware credibility modeling for robust
+multi-expert fusion.
+Keywords: Multi-Expert Fusion · Credibility · Large Language Models
+
+1
+
+Introduction
+
+Aggregating information from multiple sources is a foundational challenge in Artificial Intelligence and Dynamic Data-Driven Application Systems (DDDAS) [3,4].
+Agents operating in complex environments, such as medicine, rarely pursue a single monolithic objective; instead, they must balance multiple conflicting criteria
+whose relative importance and relevance shift dynamically based on the current
+situation [7]. For instance, a clinical decision-support agent must dynamically
+shift its objective from identifying rare pathologies to optimizing patient stabilization when vitals begin to deteriorate rapidly. To navigate this variability, the
+agent must rely on diverse streams of information, including distributed sensor
+arrays, specialized knowledge bases, and, more generally, a panel of experts. In
+an ideal setting, combining judgments from a panel of experts would yield results
+
+2
+
+Tenali et al.
+
+Fig. 1. Our framework dynamically aggregates opinions from an ensemble of black-box
+experts with distinct, varying specializations. Given an input query x, the context is
+broadcast to an ensemble of N black-box experts with distinct specializations, each
+producing a response yi . A probabilistic circuit receives all expert responses alongside
+the input context and computes context-specific credibility weights (π1 , . . . , πN ). The
+weighted combination yields a fused decision Ŷfinal .
+
+better than any single source. However, real-world experts rarely possess uniform
+knowledge; instead, their reliability varies drastically across different regions of
+the problem space [1].
+When these specialized experts inevitably disagree, simple fusion methods
+such as statically weighted averaging prove inadequate, because they make the
+highly restrictive assumption that each expert possesses a fixed, global reliability across the entire problem space. This rigid
+
+=== SECTION HEADINGS ===
+Abstract. We study the problem of aggregating opinions from multiple | Introduction | dataset of N query-answer pairs. | Experiment Accuracy | Methods We evaluate the two C2 MF-based fusion functions - C2 DPC and | Conclusion
+
+=== BENCHMARK (2 sentences) ===
+- (2) We demonstrate on the MMLU question answering benchmark that our framework consistently outperforms static ensembles, accurately resolving expert disagreement under intense conflict.
+- Mean Test Performance on MMLU across individual subject experts (Medical, CS, Physics), the Single-Oracle Expert (SOE) skyline, the Random Expert Selection (RE) baseline, and fusion methods, averaged over 3 trials.
+
+=== ARCHITECTURE (first 12 of 20 sentences) ===
+- We study the problem of aggregating opinions from multiple black-box experts in noisy, conflict-prone settings where expert reliability varies across inputs.
+- Static aggregation methods, such as majority voting, fail to capture this variability and often yield unreliable outcomes under disagreement.
+- Our method consistently improves predictive performance and produces more reliable decisions under conflict, highlighting the effectiveness of context-aware credibility modeling for robust multi-expert fusion.
+- Keywords: Multi-Expert Fusion · Credibility · Large Language Models 1 Introduction Aggregating information from multiple sources is a foundational challenge in Artificial Intelligence and Dynamic Data-Driven Application Systems (DDDAS) [3,4].
+- Our framework dynamically aggregates opinions from an ensemble of black-box experts with distinct, varying specializations.
+- This aggregation problem has become particularly relevant with the rise of large language models (LLMs) deployed as multi-agent systems and specialized prompt ensembles [17,5].
+- Modern AI pipelines frequently orchestrate networks of proprietary black-box models acting under targeted personas, such as specialized agents for medicine, physics, and computer science.
+- We address this challenge by introducing a lightweight expert fusion framework that dynamically aggregates conflicting black-box expert opinions using probabilistic circuits.
+- We make the following key contributions: (1) We propose a lightweight framework using probabilistic circuits to dynamically aggregate conflicting black-box expert opinions based on input-specific credibility estimates.
+- 2.1 Expert fusion The problem of aggregating predictions from a panel of N heterogeneous experts is formalized by treating each expert as a distinct information source that provides a localized opinion or prediction vector yi for a given query x.
+- The fusion system must reason about these individual predictions to construct a single, unified consensus decision Yagg .
+- We adopt C2 MF as the foundation of our approach and extend it to the black-box multi-LLM setting in Section 3.
+
+=== BASELINE (6 sentences) ===
+- Static aggregation methods, such as majority voting, fail to capture this variability and often yield unreliable outcomes under disagreement.
+- We empirically validate our approach on multiple-choice question answering tasks using multiple LLMs as experts, comparing against individual models and static ensemble baselines.
+- Mean Test Performance on MMLU across individual subject experts (Medical, CS, Physics), the Single-Oracle Expert (SOE) skyline, the Random Expert Selection (RE) baseline, and fusion methods, averaged over 3 trials.
+- In addition, we consider the 4 context-agnostic baselines.
+- In addition to the individual subject expert and the fusion functions, we consider two additional baselines.
+- Random Expert Selection (RE) is a baseline in which one expert is sampled uniformly at random, and its prediction is used as the final prediction.
+
+=== COST (9 sentences) ===
+- A probabilistic circuit receives all expert responses alongside the input context and computes context-specific credibility weights (π1 , .
+- Modern AI pipelines frequently orchestrate networks of proprietary black-box models acting under targeted personas, such as specialized agents for medicine, physics, and computer science.
+- The credibility of source i under context z is then computed by the same marginalization procedure as in CMF, but now conditioned on z: ci (p, z) = DKL (P (Y | p, z) ∥ P (Y | p \ pi , z)) , yielding context-specific information credibility (CSIC) scores ci (p, z) that reflect each source’s situational reliability given both its prediction and the current input context.
+- At inference time, the context-specific credibility of each expert is computed via the CPC’s tractable marginalization routines: ck (p, z) = DKL (P (Y | p, z) ∥ P (Y | p \ pk , z)) .
+- In this work, we choose a subset of 10 tasks and cluster them into 3 expert domains: Medicine, Physics, and Computer Science.
+- C2 WM combines the expert predictions as a weighted average using the context-specific credibility scores computed from a CPC as weights.
+- Credibility Weighted Mean (CWM) uses credibility scores derived from the CMF framework as weights to compute a weighted average of expert outputs.
+- Calibration To more rigorously assess the calibration of the models, we compute the Expected Calibration Error (ECE), which measures the average gap across the model’s predicted confidence and observed accuracy.
+- BM , and computed as M X |Bi | |acc(Bi ) − conf(Bi )| ECE = N i=1 where |Bi | indicates the number of predictions in the i-th bin, acc(Bi ) is the empirical accuracy of predictions within that bin, and conf(Bi ) is the mean predicted confidence of the bin.

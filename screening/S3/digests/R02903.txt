@@ -1,0 +1,122 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Skill-Based Mixture-of-Experts:
+Adaptive Routing for Heterogeneous Reasoning via Inferred Skills
+
+Justin Chih-Yao Chen * 1 Sukwon Yun * 1 Elias Stengel-Eskin * 2 Tianlong Chen 1 Mohit Bansal 1
+
+Abstract
+
+experts to contribute specialized knowledge towards solving
+a problem. Like humans, large language models (LLMs)
+often have differing skills and strengths, derived from differences in their architectures and training regimens. For
+instance, math-specific models like MetaMath (Yu et al.,
+2023) or QwenMath (Yang et al., 2024) are post-trained
+with mathematical reasoning data, making them particularly
+adept at math tasks – often at the cost of performance on
+out-of-distribution tasks (Kumar et al., 2022; Chu et al.,
+2025) like commonsense or medical reasoning (Lobo et al.,
+2024). Even within specialized domains, differences in
+pre-training data can lead to nuanced variations in expertise: one math-focused model may excel at algebra, while
+another is better suited for geometry. This motivates our
+development of a skill-based framework designed to identify and select the most suitable set of expert models for
+each problem. Indeed, combining multiple “expert” models
+via Mixture-of-Experts (MoE) is well-studied (Jacobs et al.,
+1991; Eigen et al., 2013) and has been applied widely for
+large pre-trained models, enabling better performance at a
+lower computational cost (Shazeer et al., 2017a; Fedus et al.,
+2022; Riquelme et al., 2021). However, in the conventional
+MoE settings, experts are typically sub-models, i.e., subsets
+of parameters within a larger model, where at test time, they
+are combined in the model’s parameter space. This generally requires end-to-end training from scratch, which is
+often computationally expensive and precludes the re-use of
+the vast pool of already-trained LLMs. Building on recent
+efforts in combining a fixed set of models through multiagent discussions (Chen et al., 2024b; Du et al., 2023; Liang
+et al., 2023; Wang et al., 2024a), we propose exploring a new
+training-free paradigm for large-scale MoEs: a skill-based
+mixture of experts (S KILL -M O E). Rather than using information encoded in the model’s hidden state, S KILL -M O E
+uses symbolic structures in two ways: First, S KILL -M O E
+infers a set of discrete skills needed to solve a problem,
+measuring the abilities of each model in a pool of candidate expert models. It then uses skill-based performance
+as a “router” to recruit a sparse subset of experts for each
+problem. Secondly, S KILL -M O E combines pre-trained experts through a symbolic channel, i.e., language, which is a
+common protocol already shared by all LLMs. To take advantage of the diverse set of expert LLMs, we must address
+
+arXiv:2503.05641v4 [cs.CL] 30 May 2026
+
+Combining existing pre-trained LLMs is a promising approach for diverse reasoning tasks. However, task-level expert selection is often too coarsegrained, since different instances may require
+different expertise. To address this, we propose S KILL -M O E, a symbolic, skill-based, and
+gradient-free Mixture-of-Experts framework for
+instance-level expert selection. S KILL -M O E infers skills (e.g., algebra in mathematics) from
+each query, selects experts based on skill relevance, and lets each expert generate its own reasoning. The resulting k outputs are then synthesized by an aggregator chosen for its ability to
+integrate diverse responses. While instance-level
+selection substantially improves performance,
+naively implementing it incurs h
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | results in | method eliminates the need to evaluate and compare a large | discussion while requiring substantially less compute. | 2. Related Work | frameworks, where agents interact to refine arguments and | 3. Methodology | 4. Experimental Setup | setup. This includes Mixture-of-Agents (MoA) (Wang | Method | 5. Results and Analysis | approach, experts are fixed as the best-performing models | frameworks, which need to be trained end-to-end from | limitations. IEEE Transactions on Image Processing, 29: | 6. Conclusion | Methods in Natural Language Processing. Association | data, 2024. URL https://openreview.net/for | Datasets and Benchmarks Track, November 2024c. | results ← results ∪ e.G ENERATE(qe ) {Batched inference per expert}
+
+=== BENCHMARK (first 12 of 31 sentences) ===
+- Across diverse benchmarks (MMLU-Pro, GPQA, AIME, and MedMCQA), S KILL -M O E achieves an average absolute improvement of 8.15% over the best baseline.
+- First, we consider MMLU-Pro (Wang et al., 2024c), which is a harder version of MMLU (Hendrycks et al., 2021), containing a variety of questions across 14 college-level subjects.
+- Finally, we include MedMCQA (Pal et al., 2022), which covers questions sourced from medical entrance exams across 21 medical subjects.
+- Category Method Model AIME MMLU-Pro MedMCQA GPQA Avg.
+- Pro, it struggles on AIME; ReConcile excels in MedMCQA but fails to generalize to GPQA.
+- Moreover, while SC with the taskbest model is the most competitive setting on AIME and GPQA, it falls short on MMLU-Pro and MedMCQA, where multi-agent baselines perform better.
+- This discrepancy may stem from the broader subject diversity in MMLU-Pro and MedMCQA, whereas AIME is more math-focused, and the task-best model, QwenR1 (DeepSeek-AI et al., 2025), delivers strong solo performance already.
+- While QwenR1 demonstrates exceptional math and code reasoning capabilities (55.93% on AIME), leading to strong Self-Consistency performance (67.78%), it struggles to generalize to other domains such as MedMCQA, highlighting the need for a robust and flexible framework like S KILL -M O E to generalize across diverse tasks.
+- S KILL -M O E outperforms the most competitive multi-agent baseline, SelfMoA, by 8.15% (absolute) on average, with consistent improvements across domains (e.g., 8.28% gain on MMLUPro, 13.45% on AIME, 4.92% on GPQA, 6.08% on MedMCQA).
+- To ensure a fair comparison, we include a strong thinking model, QwenR1 32B (DeepSeek-AI et al., 2025), which performs competitively on math- and science-heavy benchmarks such as AIME, MMLU-Pro, and GPQA, but exhibits markedly weaker performance on MedMCQA (24.70%).
+- For instance, while MoA performs well on MMLU- 6 Skill-Based Mixture-of-Experts Table 2.
+- Accuracy on OmniMATH, with the model profiles from MMLU-Pro and AIME.
+
+=== ARCHITECTURE (first 12 of 110 sentences) ===
+- Building on recent efforts in combining a fixed set of models through multiagent discussions (Chen et al., 2024b; Du et al., 2023; Liang et al., 2023; Wang et al., 2024a), we propose exploring a new training-free paradigm for large-scale MoEs: a skill-based mixture of experts (S KILL -M O E).
+- The resulting k outputs are then synthesized by an aggregator chosen for its ability to integrate diverse responses.
+- As a result, S KILL -M O E integrates 16 expert models on a single GPU with runtime comparable to prior multi-agent baselines using 4 GPUs.
+- It also generalizes well to unseen tasks and outperforms discussion-based methods without requiring expensive multi-round interactions.1 1.
+- $ Skill: “Algebra” CoT CoT Router “Probability” Experts for Q2 (a) Existing Multi-Agent Work A2.
+- CoT CoT Skill: “Probability” CoT Aggregator Large LLM Pool (e.g., 16) Instance-Level Recruitment Resource Intensive Aggregator Let’s break down...Flipping the coin twice results in ..
+- By generating only a single round of responses with an aggregator to synthesize the final output, our approach is both more performant and more efficient.
+- We show that our automated skill-based recruiting yields an average accuracy improvement of 8.15% over the best multi-agent baseline.
+- Finally, our analysis shows that S KILL -M O E generalizes well to unseen tasks (up to +14.81% compared to the strongest baseline), and selecting a task-specific aggregator achieves performance comparable to multi-round discussion while requiring substantially less compute.
+- Even at the task level, manual selection can be labor-intensive, and the performance of multi-agent frameworks can be sensitive to the agents chosen for a task (Chen et al., 2024b; Liang et al., 2023; Wang et al., 2024b).
+- Router-R1 formulates routing and aggregation as a sequential decision process (Zhang et al., 2025).
+- This approach requires multiple rounds of generation and aggregation before producing a final answer.
+
+=== BASELINE (first 12 of 68 sentences) ===
+- As a result, S KILL -M O E integrates 16 expert models on a single GPU with runtime comparable to prior multi-agent baselines using 4 GPUs.
+- Across diverse benchmarks (MMLU-Pro, GPQA, AIME, and MedMCQA), S KILL -M O E achieves an average absolute improvement of 8.15% over the best baseline.
+- CoT CoT CoT CoT CoT Task-Level Recruitment … A1.
+- CoT Let’s break down...The quadratic function can be written as ...
+- … CoT Limited Number of Agents (e.g., 3) MATH Q2.
+- $ Skill: “Algebra” CoT CoT Router “Probability” Experts for Q2 (a) Existing Multi-Agent Work A2.
+- CoT CoT Skill: “Probability” CoT Aggregator Large LLM Pool (e.g., 16) Instance-Level Recruitment Resource Intensive Aggregator Let’s break down...Flipping the coin twice results in ..
+- We show that our automated skill-based recruiting yields an average accuracy improvement of 8.15% over the best multi-agent baseline.
+- Moreover, S KILL -M O E consistently surpasses all baselines, whereas the strongest baseline changes across tasks.
+- Therefore, our method eliminates the need to evaluate and compare a large number of baselines for each task.
+- Notably, using a single GPU, S KILL -M O E has 44% less inference run-time than a mixture-of-agents baseline (Wang et al., 2024a); when four GPUs are available for both methods, we obtain an almost 2× speedup.
+- Finally, our analysis shows that S KILL -M O E generalizes well to unseen tasks (up to +14.81% compared to the strongest baseline), and selecting a task-specific aggregator achieves performance comparable to multi-round discussion while requiring substantially less compute.
+
+=== ABLATION (3 sentences) ===
+- These include general-purpose instructiontuned models, domain-specific fine-tuned variants on math and biology, and models distilled from DeepSeek R1’s trajectories (DeepSeek-AI et al., 2025).
+- Ablations on different aggregators in our full setting.
+- In this work, we propose an inference-time method, S KILL M O E, which operates without the need for additional training or fine-tuning.
+
+=== SAMPLE_SIZE (4 sentences) ===
+- For example, given a test set with 100 samples, where 3 experts are recruited per sample (totaling 300 selections), any expert appearing fewer than 300 × 5% = 6 times is discarded and resampled from the remaining higher-frequency experts.
+- Given its large test set of 12,000 samples and the computational cost of evaluating proprietary models, we employ stratified sampling to create a subset of 2,100 samples, ensuring each category contains 150 samples.
+- For each dataset, we sample around 350 samples as • Single-model multi-agent baselines: To isolate the impact of S KILL -M O E’s recruitment strategy, we compare against methods where multiple instances of the same model collaborate.
+- We use the 299 samples from the official validation set.
+
+=== COST (first 11 of 28 sentences) ===
+- For instance, math-specific models like MetaMath (Yu et al., 2023) or QwenMath (Yang et al., 2024) are post-trained with mathematical reasoning data, making them particularly adept at math tasks – often at the cost of performance on out-of-distribution tasks (Kumar et al., 2022; Chu et al., 2025) like commonsense or medical reasoning (Lobo et al., 2024).
+- Indeed, combining multiple “expert” models via Mixture-of-Experts (MoE) is well-studied (Jacobs et al., 1991; Eigen et al., 2013) and has been applied widely for large pre-trained models, enabling better performance at a lower computational cost (Shazeer et al., 2017a; Fedus et al., 2022; Riquelme et al., 2021).
+- Finally, our analysis shows that S KILL -M O E generalizes well to unseen tasks (up to +14.81% compared to the strongest baseline), and selecting a task-specific aggregator achieves performance comparable to multi-round discussion while requiring substantially less compute.
+- Our work differs from past routing work and test-time mixture like MoA and SelfMoA by introducing adaptive, instance-level, skill-based routing while avoiding costly multi-model discussions in favor of streamlined aggregation.
+- S KILL - BASED R ECRUITING At inference time (see Figure 2 (b)), we follow the same keyword annotation procedure as in Appendix 3.2.1 to generate relevant keywords for the test sample.
+- For each model Mi , its local suitability score for a test sample q, S(Mi , q) is computed as the sum of its skill scores over the set of keywords needed for q (denoted as Kq ).
+- A naive implementation of this approach can lead to high latency, particularly when the required models change frequently.
+- Specifically, for a given set of instances, we precompute (using inferred skills) which LLMs will be called for each instance.
+- • Advanced single-model baselines with inference-time compute: We evaluate methods that enhance inferencetime reasoning, specifically Self-Refine (SR) (Madaan et al., 2023) and Self-Consistency (SC) (Wang et al., 2023b).
+- Given its large test set of 12,000 samples and the computational cost of evaluating proprietary models, we employ stratified sampling to create a subset of 2,100 samples, ensuring each category contains 150 samples.
+- This indicates that if the task-best model is known, scaling test-time compute is a simple yet effective way to improve performance, but adaptively selecting suitable experts at an instance level leads to even further improvements.

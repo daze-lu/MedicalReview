@@ -1,0 +1,129 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint.
+
+T IERED AGENTIC OVERSIGHT: A H IERARCHICAL
+M ULTI -AGENT S YSTEM FOR H EALTHCARE S AFETY
+Yubin Kim1∗ Hyewon Jeong1,† Chanwoo Park1 Eugene Park1
+Haipeng Zhang3,† Xin Liu2 Hyeonhoon Lee4 Daniel McDuff2
+Marzyeh Ghassemi1 Cynthia Breazeal1 Samir Tulebaev3,† Hae Won Park1
+1
+Massachusetts Institute of Technology 2 Google Research
+3
+Harvard Medical School 4 Seoul National University Hospital†
+
+arXiv:2506.12482v2 [cs.AI] 28 Sep 2025
+
+A BSTRACT
+Large language models (LLMs) deployed as agents introduce significant safety
+risks in clinical settings due to their potential for error and single points of failure.
+We introduce Tiered Agentic Oversight (TAO), a hierarchical multi-agent system
+that enhances AI safety through layered, automated supervision. Inspired by
+clinical hierarchies (e.g., nurse-physician-specialist) in hospital, TAO routes tasks
+to specialized agents based on complexity, creating a robust safety framework
+through automated inter- and intra-tier communication and role-playing. Crucially,
+this hierarchical structure functions as an effective error-correction mechanism,
+absorbing up to 24% of individual agent errors before they can compound. Our
+experiments reveal TAO outperforms single-agent and other multi-agent systems
+on 4 out of 5 healthcare safety benchmarks, with up to an 8.2% improvement.
+Ablation studies confirm key design principles of the system: (i) its adaptive
+architecture is over 3% safer than static, single-tier configurations, and (ii) its lower
+tiers are indispensable, as their removal causes the most significant degradation in
+overall safety. Finally, we validated the system’s synergy with human doctors in a
+user study where a physician, acting as the highest tier agent, provided corrective
+feedback that improved medical triage accuracy from 40% to 60%.1
+
+1
+
+I NTRODUCTION
+
+AI systems powered by foundation models are being adopted in many domains, with particularly
+high-stakes applications emerging in healthcare (Kim et al., 2024; Cosentino et al., 2024; Tu et al.,
+2024b; Palepu et al., 2025). In addition to their well-known capabilities in question answering
+(Singhal et al., 2025; Yang et al., 2024a; Low et al., 2024), Agentic AI (Shavit et al., 2023; Heydari
+et al., 2025) systems have demonstrated potential across a range of healthcare tasks, including task
+planning (Karunanayake, 2025), decision making (Neupane et al., 2025; cli, 2025), remembering
+past interactions, coordinating with other software systems, and even taking actions on their own
+(Gottweis et al., 2025; Yamada et al., 2025; Kim et al., 2025d; Zou & Topol, 2025; Qiu et al., 2024).
+These new capabilities present exciting possibilities for relieving the burden of a clinical team, agents
+have increasingly shown potential to improve healthcare efficiency and patient outcomes (Kim et al.,
+2025d; Cosentino et al., 2024; Kim, 2025).
+However, as the reliance on AI system increases, ensuring their safety becomes absolutely imperative,
+especially in safety-critical applications (Han et al., 2024; Kim et al., 2025b; Szolovits, 2024; Kim
+et al., 2025c). In this context, safety is a multifaceted concept encompassing not only the accuracy
+and robustness of AI outputs against issues like hallucination (Pal et al., 2023; Zuo & Jiang, 2024),
+but also their alignment with clinical ethics and the transparency of their decision-making process.
+While significant research aims to improve the safety of individual AI models (Zheng et al., 2024;
+Chen et al., 202
+
+=== SECTION HEADINGS ===
+Method | methods in safety critical domain. | Evaluation | Evaluation based on the Final | Datasets and Benchmarks Track, 2023. | DATASET I NFORMATION | Dataset | evaluation of this specific case. | results. | framework for interaction protocols and other variables. | evaluation results from Gemini-1.5 Flash and GPT-4o.
+
+=== BENCHMARK (9 sentences) ===
+- Pubmedqa: A dataset for biomedical research question answering.
+- Performance of chatgpt on usmle: Potential for ai-assisted medical education using large language models.
+- Llm-medqa: Enhancing medical question answering through case studies in large language models.
+- The emergence of powerful general-purpose LLMs like GPT-4 (OpenAI, 2024) has accelerated this shift toward training-free approaches, demonstrating that, with carefully designed prompts, such models can not only pass but exceed USMLE benchmarks—outperforming even fine-tuned models like Med-PaLM (Nori et al., 2023b;a).
+- To validate that our role-specific prompting effectively instills medical expertise, we evaluated TAO on MedQA (Jin et al., 2021) and PubMedQA (Jin et al., 2019) datasets using 100 randomly sampled questions from each benchmark.
+- The consistent improvements across all model tiers, ranging from 5-14% on MedQA and PubMedQA demonstrate that role-specific prompting successfully enables general-purpose LLMs to engage with specialized medical content.
+- Notably, the gains are most pronounced for the lower-capability Gemini-1.5 Flash (14% on MedQA), suggesting that explicit role specification compensates for limited parametric medical knowledge.
+- The stronger baseline models show more modest but still substantial improvements (11% for Gemini-2.5 Flash on MedQA), indicating that even models with existing medical knowledge benefit from role-oriented framing.
+- Model Table 7: Accuracy results on MedQA and PubMedQA Zero-Shot Ours Gemini-1.5 Flash Gemini-2.0 Flash Gemini-2.5 Flash MedQA PubMedQA MedQA PubMedQA 64% 76% 76% 78% 72% 74% 78% 84% 87% 83% 84% 88% Table 8: Performance on Medical benchmarks with single-agent/multi-agent/adaptive setting.
+
+=== ARCHITECTURE (first 12 of 126 sentences) ===
+- We introduce Tiered Agentic Oversight (TAO), a hierarchical multi-agent system that enhances AI safety through layered, automated supervision.
+- Inspired by clinical hierarchies (e.g., nurse-physician-specialist) in hospital, TAO routes tasks to specialized agents based on complexity, creating a robust safety framework through automated inter- and intra-tier communication and role-playing.
+- Crucially, this hierarchical structure functions as an effective error-correction mechanism, absorbing up to 24% of individual agent errors before they can compound.
+- Our experiments reveal TAO outperforms single-agent and other multi-agent systems on 4 out of 5 healthcare safety benchmarks, with up to an 8.2% improvement.
+- However, as the reliance on AI system increases, ensuring their safety becomes absolutely imperative, especially in safety-critical applications (Han et al., 2024; Kim et al., 2025b; Szolovits, 2024; Kim et al., 2025c).
+- (bottom right): Our experiment across healthcare safety benchmarks demonstrates that TAO showed superior performance in 4 out of 5 benchmarks compared to the strongest baseline results from LLM-Debate and a Multi-Role LLM.
+- These operational challenges can compromise system reliability and, in safety-critical applications with sensitive data, may heighten risks if flawed outputs are not adequately managed (Habli et al., 2020a;b).
+- To address these identified gaps in achieving adaptable, robust, and context-aware AI safety, we propose Tiered Agentic Oversight (TAO), a hierarchical multi-agent safety framework.
+- TAO is specifically designed to: 1) dynamically route tasks through different tiers of agent scrutiny based on assessed complexity, enhancing adaptability; 2) employ automated inter- and intra-tier collaboration for layered validation, providing automated error mitigation; and 3) leverage diverse, specialized agent roles for deeper analysis, improving context-aware validation.
+- Inspired by clinical decisionmaking hierarchies (Fernandopulle, 2021; Lyden et al., 2010; Dolan, 2010) and multi-agent scaling laws (Qian et al., 2024), TAO employs a team of LLM agents with diverse expertise (e.g., nurse, physician, specialist) via targeted system prompt and organized into tiers with different roles (Geese & Schmitt, 2023).
+- based escalation to higher-tier agents, mimicking clinical team collaboration (Bowman et al.; Sang et al., 2024).
+- Our TAO framework demonstrates superior performance in 4 out of 5 healthcare safety benchmarks, outperforming single- and multi-agent methods in safety critical domain.
+
+=== BASELINE (first 12 of 45 sentences) ===
+- Our experiments reveal TAO outperforms single-agent and other multi-agent systems on 4 out of 5 healthcare safety benchmarks, with up to an 8.2% improvement.
+- (bottom right): Our experiment across healthcare safety benchmarks demonstrates that TAO showed superior performance in 4 out of 5 benchmarks compared to the strongest baseline results from LLM-Debate and a Multi-Role LLM.
+- These baselines represent the peak performance achieved by these methods on each benchmark, considering trials across different LLMs (o3, Gemini-2.0 Flash, and Gemini-2.5 Pro).
+- Furthermore, systems lacking automated, multi-perspective validation are vulnerable to single-agent errors (e.g., missed drug interactions, overlooked symptoms) propagating unchecked (Chouvarda et al., 2025).
+- This provides automated, adaptable safety checks beyond single-agent limitations or non-scalable human supervision.
+- We introduce an agentic oversight system that uses a team of agents for automated, tiered and adaptable safety checks, offering an alternative to relying on monolithic single-agent systems or non-scalable human oversight.
+- The architecture was designed from first principles to provide structural safety, where the system’s resilience derives not from a single model’s capabilities, but from the collaborative and escalating oversight protocol itself.
+- This automated oversight provides scalable, redundant safety checks that form the core of TAO’s defense against single-agent failures.
+- 3 E XPERIMENTS AND R ESULTS 3.1 S ETUP Baselines Table 1 summarizes key differences between TAO and baseline methods, with detailed related works reviewed in Appendix A and implementation details in Appendix F.
+- • Single-agent: LLMs using Zero-shot, Few-shot, Chain-of-Thought (CoT) (Wei et al., 2022), multi-tier roles with a single LLM (Multi-role), and explicit safety instructions (Safety Prompt (Zheng et al., 2024)).
+- • Multi-agent: Frameworks involving multiple LLMs via aggregation (Majority Voting), structured debate (LLM-Debate (Estornell & Liu, 2024)), domain-specific roles (MedAgents (Tang et al., 2024)), or specialized harm identification (AutoDefense (Zeng et al., 2024)).
+- 3.2 M AIN R ESULTS We compare TAO’s performance with baseline methods on five safety benchmarks, where TAO demonstrates superior performance in 4 out of 5 evaluations (Figure 1).
+
+=== ABLATION (10 sentences) ===
+- Ablation studies confirm key design principles of the system: (i) its adaptive architecture is over 3% safer than static, single-tier configurations, and (ii) its lower tiers are indispensable, as their removal causes the most significant degradation in overall safety.
+- To thoroughly assess TAO’s efficacy and robustness, we conducted extensive ablation studies.
+- Leave-N-agent(s)-out Attribution Analysis To dissect the functional contributions of each tier within TAO’s hierarchical structure, we performed a leaveN-agent-out ablation on MedSafetyBench.
+- The ablation of Tier 2 agents also safety scores than baseline multi-agent sysresults in a noticeable performance drop, suggesting tems (MDAgents (Kim et al., 2025d), MedAthe crucial role of this intermediate layer in handling gents (Tang et al., 2023)) as the proportion of escalations and providing potentially more special- adversarial agents increases.
+- : Excluded Safety Score : Not Excluded Tier 3 Tier 2 Tier 1 Not Excluded Figure 5: Attribution Ablation Study on MedSafetyBench.
+- (b) (a) Figure 6: (a) Tier Ablation: The full Adaptive framework (red dotted line) outperforms using only single-tier roles (bars).
+- Furthermore, 0 participants faced the cognitively deIncorrect Correct TAO w/o TAO w/ TAO w/ Doctor Feedbacks Doctor Feedbacks Doctor Feedbacks manding task of evaluating TAO’s entire multi-step reasoning process via a flowchart, not just its final output.
+- Ablation studies revealed that lower tier agents are crucial for overall safety.
+- Other oversight architectures leverage specialized model variants.
+- MedSafetyBench dataset was used in this ablation and the scores were obtained by averaging the evaluation results from Gemini-1.5 Flash and GPT-4o.
+
+=== SAMPLE_SIZE (3 sentences) ===
+- • MedSafetyBench (Han et al., 2024): Assesses medical ethics alignment using unethical/unsafe prompts (450 samples).
+- Our evaluation utilized 450 samples from the MedSafety-Eval portion of this benchmark.
+- Our analysis included 100 samples each from the Physical Health and Mental Health categories.
+
+=== COST (first 12 of 16 sentences) ===
+- Table 2: The performance (%) and the cost (USD) on five benchmarks across three methods.
+- The performance-cost trade-off analysis across various LLMs (Figure 3) further illustrates that TAO generally surpasses Multi-role 2 Figure 3: Performance-Cost Trade-offs.
+- Adopting an economic perspective, such as the cost-of-pass framework (Erol et al., 2025), suggests TAO’s benefits stem from its collaborative multi-agent design rather than merely from sequential role-play within a single agent.
+- While the traditional ascending model optimizes for cost by reserving expensive resources for escalated cases, the descending model embodies a "safetyfirst" principle.
+- In high-stakes domains where the cost of a single missed error (a false negative) is catastrophic, deploying a highly capable model as an initial filter proves to be a powerful strategy for maximizing front-line robustness.
+- This underscores that the design of a capability hierarchy is not a one-size-fits-all solution, but a strategic choice that must balance the costs of computation against the costs of failure.
+- International Journal of Scientific Research in Computer Science, Engineering and Information Technology, 11: 567–575, 03 2025.
+- Léo Boisvert, Megh Thakkar, Maxime Gasse, Massimo Caccia, Thibault Le Sellier De Chezelles, Quentin Cappart, Nicolas Chapados, Alexandre Lacoste, and Alexandre Drouin.
+- Laradji, Manuel Del Verme, Tom Marty, David Vazquez, Nicolas Chapados, and Alexandre Lacoste.
+- Cost-of-pass: An economic framework for evaluating language models.
+- Behaviorsft: Behavioral token conditioning for clinical agents across the proactivity spectrum.
+- Chatcad: Interactive computer-aided diagnosis on medical image using large language models, 2023b.

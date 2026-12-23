@@ -1,0 +1,147 @@
+{
+  "study_key": "2503.07459",
+  "title": "MedicalAgentsBench for Complex Medical Reasoning: Comparing Internalized Reasoning Models versus Externalized Agent-based Frameworks",
+  "coder": "RB",
+  "paper_type": "benchmark/comparison (evaluates existing MAS)",
+  "eligible_signals": {
+    "llm_mas": true,
+    "text_medical_exam_mcq": true,
+    "original_experiment": true,
+    "notes": "Introduces MedicalAgentsBench: 862 hard text MCQ items drawn from 8 source datasets, split into 9 evaluation subsets. Evaluates existing MAS (MedAgents and MDAgents, both reimplemented) alongside prompting and workflow-optimization methods on 4 OpenAI backbones. No new MAS is proposed. Coded from arXiv v3 (16 Jun 2026; earlier versions had a different title)."
+  },
+  "mas_arms": [
+    {
+      "name": "MedAgents (Tang et al.; reimplemented)",
+      "is_proposed": false,
+      "n_agents": "unclear — Methods say multi-agent approaches use 'three distinct agent roles', but the Table S8 example shows 5 domain-expert analyses, 6 voting experts and a synthesizer",
+      "n_rounds": "2 — standardized two-round inference protocol for multi-round agent methods; a revision round runs only when experts disagree (Table S8)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no — the internal call structure is not specified beyond the two-round protocol",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["sequential pipeline", "discussion", "critique/review", "hierarchical aggregation"],
+      "topology": "star — experts interact through a synthesized report (Table S8)",
+      "context_shared": "summary — synthesized report (Table S8)",
+      "roles": "medical specialist roles",
+      "heterogeneous_models": false,
+      "aggregation": "consensus — experts vote yes/no on a synthesized report, it is revised on dissent, and the final answer comes from the revised report (Table S8)",
+      "verifier_or_critic": true,
+      "self_refine": false,
+      "confidence_or_uncertainty_mechanism": false,
+      "rag": {"used": false, "source": ""},
+      "tools": false,
+      "memory": false,
+      "adaptive_routing_or_difficulty_based": false,
+      "early_stopping_or_consensus_threshold": true,
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "reimplemented 'to ensure accurate parsing of multiple-choice responses'",
+        "run separately on GPT-4o-mini, GPT-4o, o1-mini and o3-mini (one backbone per run)"
+      ]
+    },
+    {
+      "name": "MDAgents (Kim et al.; reimplemented)",
+      "is_proposed": false,
+      "n_agents": "3 — 'Multi-agent approaches (e.g., MDAgents) consistently employ three distinct agent roles for all evaluations'",
+      "n_rounds": "NR (the two-round protocol is stated for multi-round methods 'e.g., MedAgents'; unclear whether it applies to MDAgents)",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["discussion", "other: interaction mode adapted to task complexity (Table 1)"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "unclear — described only as 'multiple specialized agents'",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": true,
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "'Dynamically adapts multi-agent interactions based on task complexity' (Table 1)",
+        "reimplemented for multiple-choice answer parsing",
+        "run separately on GPT-4o-mini, GPT-4o, o1-mini and o3-mini"
+      ]
+    },
+    {
+      "name": "AFlow (automated agentic-workflow search) [borderline MAS: workflow structure not reported]",
+      "is_proposed": false,
+      "n_agents": "NR",
+      "n_rounds": "NR",
+      "calls_per_question_reported": "NR",
+      "calls_per_question_derivable": "no — the searched workflow is not reported",
+      "tokens_or_usd_reported": "yes",
+      "interaction": ["other: automatically searched agentic workflow; structure not reported"],
+      "topology": "NR",
+      "context_shared": "NR",
+      "roles": "unclear",
+      "heterogeneous_models": false,
+      "aggregation": "NR",
+      "verifier_or_critic": "unclear",
+      "self_refine": "unclear",
+      "confidence_or_uncertainty_mechanism": "unclear",
+      "rag": {"used": "unclear", "source": ""},
+      "tools": "unclear",
+      "memory": "unclear",
+      "adaptive_routing_or_difficulty_based": "unclear",
+      "early_stopping_or_consensus_threshold": "unclear",
+      "fine_tuned_agents": false,
+      "other_mechanisms": [
+        "workflow found by search before evaluation, using 'search strategies consistent with the original setting'; the data/items used for the search are not reported",
+        "evaluated only with GPT-4o-mini and GPT-4o"
+      ]
+    }
+  ],
+  "control_arms": [
+    {"name": "Zero-shot base model (all 10 models; Table 3 Full and Hard sets)", "type": "other", "k_or_samples": "1"},
+    {"name": "CoT", "type": "other", "k_or_samples": "1"},
+    {"name": "CoT-SC (majority vote over sampled chains)", "type": "self_consistency", "k_or_samples": "NR"},
+    {"name": "MultiPersona, 'distinct personas within a single model' (Table 1); Tables S5/S7 show 3 personas (MD student, medical professor, medical researcher) over 2 rounds plus a final synthesis [borderline: could be recoded as MAS]", "type": "single_llm_role_play", "k_or_samples": "3 personas x 2 rounds + final synthesis (per examples)"},
+    {"name": "Self-Refine (iterative self-feedback, single model)", "type": "other", "k_or_samples": "NR (Table S5 example shows 3 rounds)"},
+    {"name": "MedPrompt (multi-round prompting with ensemble-based answer aggregation, single model)", "type": "other", "k_or_samples": "NR"},
+    {"name": "SPO (self-supervised prompt optimization; GPT-4o-mini and GPT-4o only)", "type": "other", "k_or_samples": "NR"}
+  ],
+  "backbones": [
+    {"model": "gpt-4o-mini-2024-07-18 (MAS arms incl. AFlow + baselines)", "checkpoint_stated": true, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "gpt-4o-2024-08-06 (MAS arms incl. AFlow + baselines)", "checkpoint_stated": true, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "o1-mini-2024-09-12 (MedAgents, MDAgents + baselines; no SPO/AFlow)", "checkpoint_stated": true, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": true, "api_date_stated": true},
+    {"model": "o3-mini-2025-01-31 (MedAgents, MDAgents + baselines; no SPO/AFlow)", "checkpoint_stated": true, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": true, "api_date_stated": true},
+    {"model": "claude-3-5-sonnet-20241022 (zero-shot baseline only)", "checkpoint_stated": true, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "claude-3-5-haiku-20241022 (zero-shot baseline only)", "checkpoint_stated": true, "open_weights": false, "params_stated": "NR", "moe": "unclear", "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "deepseek-ai/DeepSeek-V3 via Together AI (zero-shot baseline only; the host has since updated it to V3.1)", "checkpoint_stated": "unclear", "open_weights": true, "params_stated": "NR", "moe": true, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "deepseek-ai/DeepSeek-R1 via Together AI (zero-shot baseline only)", "checkpoint_stated": "unclear", "open_weights": true, "params_stated": "NR", "moe": true, "medical_finetuned": false, "reasoning_model": true, "api_date_stated": true},
+    {"model": "meta-llama/Llama-3.3-70B-Instruct-Turbo via Together AI (zero-shot baseline only)", "checkpoint_stated": true, "open_weights": true, "params_stated": "70B", "moe": false, "medical_finetuned": false, "reasoning_model": false, "api_date_stated": true},
+    {"model": "Qwen/QwQ-32B-Preview via Together AI (zero-shot baseline only; since retired)", "checkpoint_stated": true, "open_weights": true, "params_stated": "32B", "moe": false, "medical_finetuned": false, "reasoning_model": "unclear", "api_date_stated": true}
+  ],
+  "benchmarks": [
+    {"name": "MedQA (MedicalAgentsBench Hard subset)", "version_or_language": "USMLE-style, English, 4-option (Table 2); source pool 1,273", "split": "NR (source pool of 1,273 questions)", "subset": "Hard: <50% of evaluated models correct, per-dataset cap, human validity review, MELD contamination screening", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "PubMedQA (Hard subset)", "version_or_language": "expert-annotated yes/no/maybe with abstract, 3 options; source pool 500", "split": "NR", "subset": "Hard (as above)", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MedMCQA (Hard subset)", "version_or_language": "AIIMS/NEET PG, English, 4-option; source pool 2,816 'sampled from MedMCQA'", "split": "NR", "subset": "Hard (as above)", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MedBullets (Hard subset)", "version_or_language": "USMLE Step 2/3-style case questions, 5-option; source pool 308", "split": "NR", "subset": "Hard (as above)", "n_items": "89", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MMLU medical subsets (Hard subset)", "version_or_language": "6 medical subjects (Med-PaLM setting), 4-option; source pool 1,089", "split": "NR", "subset": "Hard (as above)", "n_items": "73", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MMLU-Pro health subjects (Hard subset)", "version_or_language": "8 health-category subjects, 3-10 options; source pool 818", "split": "NR", "subset": "Hard (as above)", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MedExQA (Hard subset)", "version_or_language": "5 specialties (audiology, nutrition, occupational therapy, physical therapy, speech-language pathology), 4-option; source pool 935", "split": "NR", "subset": "Hard (as above)", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MedXpertQA-R, Reasoning, text-only (Hard subset)", "version_or_language": "10-option; source pool 1,861 (Fig. 7)", "split": "NR", "subset": "Hard (as above)", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false},
+    {"name": "MedXpertQA-U, Understanding, text-only (Hard subset)", "version_or_language": "10-option; source pool 589 (Fig. 7)", "split": "NR", "subset": "Hard (as above)", "n_items": "100", "sampling": "unspecified subsample", "seed_stated": false}
+  ],
+  "baselines": {
+    "single_agent_baseline_present": true,
+    "types": ["zero-shot", "CoT", "self-consistency", "same backbone", "different backbone", "other: Self-Refine, MedPrompt, SPO prompt optimization, MultiPersona single-model role-play"],
+    "same_checkpoint_as_mas": "mixed",
+    "same_benchmark_split_and_items_as_mas": "yes",
+    "baseline_numbers_run_by_authors_or_cited": "run"
+  },
+  "ablations": {"present": false, "factors_varied": [], "one_factor_at_a_time": "NR"},
+  "difficulty": {
+    "stratified_results": false,
+    "per_item_results_available": false,
+    "difficulty_source": "IRT/pass rate — the Hard subset is defined by the share of evaluated models answering correctly (<50%); an author-defined 5-level reasoning-depth rubric was also annotated on a 180-item sample"
+  },
+  "uncertainty": {"repeated_runs": "3", "sd_ci_or_test_reported": true},
+  "availability": {"code": true, "prompts": "unclear", "predictions": false},
+  "notes": "All method comparisons use the Hard set (862 items, 9 subsets; Table 4). The full source sets are used only for single-call base-model evaluation (Table 3). Design is methods x backbones. GPT-4o-mini and GPT-4o get 9 methods; o1-mini and o3-mini get 7 (no SPO/AFlow). Each backbone runs separately, so all MAS arms are homogeneous. Tables 3 and 4 report mean +/- std over 3 runs. Classification is inconsistent in the paper. The Methods text puts Multi-Persona, Self-Refine and MedPrompt under advanced prompting, and MedAgents, MDAgents, SPO and AFlow under agent-based frameworks. Table 1, however, lists MedPrompt under discussion-based agent frameworks. The Summary counts all nine methods as 'externalized agent-based methods'. Coding choices: MedAgents, MDAgents and AFlow are MAS arms (AFlow borderline); MultiPersona is a single_llm_role_play control (borderline); SPO, Self-Refine and MedPrompt are single-model controls. Standardization per Methods: a two-round protocol for multi-round agent methods and 'three distinct agent roles' for multi-agent approaches. MedAgents and MDAgents were reimplemented for MCQ parsing. SPO/AFlow search settings follow the original setting; the search data is not reported. Hard-subset selection used the correctness of the very models later compared, and the paper acknowledges this circularity. Four clinical-year medical students annotated reasoning depth (20 items per subset: 10 Full, 10 Hard) and removed 21 items for validity. Contamination was screened with MELD, and primary method comparisons are restricted to OpenAI models on those grounds. Cost is reported as per-sample USD (token usage x published prices; Together AI rates for open models) plus wall-clock time per sample (Figs. 4-5). No call counts are given. Temperature/decoding settings and the SC sample count are NR. The Fig. 1 caption lists AfrimedQA among ten evaluation subsets, but it is described nowhere else. Coder convention: open-weights status follows the paper's 'open-source' list. MoE status is not stated in the paper and is coded from general model knowledge where unambiguous, otherwise 'unclear'. QwQ-32B-Preview's reasoning status is 'unclear' because the Summary counts only DeepSeek-R1, o1-mini and o3-mini as reasoning models."
+}

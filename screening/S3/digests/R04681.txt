@@ -1,0 +1,126 @@
+=== FIRST PAGES (title, authors, abstract) ===
+A decodability criterion predicts when hidden-state
+selection beats majority voting in large language models
+Zhixiang Wanga , Ziliang Honga , Ulas Bagcia,∗
+
+arXiv:2608.17124v1 [cs.AI] 17 Aug 2026
+
+a Northwestern University, Chicago, United States
+
+Abstract
+Combining the answers a large language model (LLM) samples for a question
+into one decision is a test-time information fusion problem, usually solved by
+majority voting. Voting is unreliable on difficult questions, where the sampled answers share correlated errors, so the wrong answer can win and drawing
+more samples makes the decision worse. Selecting a candidate by reading a correctness signal from the model’s hidden states is a alternative, but its accuracy
+varies across models and tasks, and no measure indicates when it can be trusted.
+Therefore, we propose CASE (Correctness-Axis SElection), a dynamic selection
+combiner that trains a linear gate on the answer-token hidden state and selects
+the highest-scoring candidate. Its main contribution is decodability, a leakagefree measure of how well the gate ranks a question’s correct candidates above
+its incorrect ones, which predicts whether hidden-state selection will outperform
+voting. A conventional probe appears accurate only because of question-identity
+leakage, which vanishes under question-grouped evaluation. On held-out data,
+decodability predicts the accuracy gain of selection over voting with a Pearson
+correlation r = 0.75 and a decision threshold near AUC = 0.60. Across general
+and medical LLMs, CASE improves over voting by up to 19 points on mediumdifficulty questions and 16.8 points on hard questions. Decodability depends on
+the aligned knowledge a model must recall, not on its scale, and its prediction
+transfers to an unseen scientific domain within 3.8 points. It thus provides a
+practical criterion, measurable in advance, for choosing between learned selection and majority voting.
+Keywords: information fusion, dynamic ensemble selection, large language
+models, answer selection, test-time compute, hidden-state probing, uncertainty
+estimation
+1. Introduction
+Large language models (LLMs) are used where a wrong answer is costly. The
+standard way to improve reliability at test time is to sample several candidate
+∗ Corresponding author.
+
+Email address: ulas.bagci@northwestern.edu (Ulas Bagci)
+
+answers and fuse them into one decision. For LLMs that fusion rule is almost
+always majority voting over sampled chains of thought (self-consistency [1]):
+draw N candidates, return the answer that appears most often. It is trainingfree, it costs nothing beyond the samples, and it works whenever the correct
+answer is the plurality of the pool.
+That condition fails where reliability matters most. On hard questions the
+model is wrong more often than right, so the correct answer is a minority of the
+pool and voting returns the dominant wrong option. The failure is structural,
+not sampling noise. All candidates come from one model and one knowledge
+state, so their errors are correlated, and a wrong answer accumulates into a
+stable consensus. This is the Byzantine regime of consensus fusion [2], and it
+worsens with scale: drawing more samples [8, 9] puts more mass on the modal
+answer, so more compute buys a more confident error. Escaping it requires
+a fusion rule that ranks candidates by something other than how often they
+appear.
+Existing alternatives improve the combiner but do not resolve this tension. One line of work reweights candidates
+
+=== SECTION HEADINGS ===
+Abstract | 1. Introduction | 2. Related work | 3. Method | 5. Experimental setup | 6. Results | Method | 8. Discussion | 9. Conclusion | Data availability
+
+=== BENCHMARK (first 9 of 23 sentences) ===
+- The open-/closedbook pair on identical PubMedQA questions is the single-variable control that isolates latent-knowledge recall.
+- In contrast, internal fusion underperforms voting for general models (Qwen-7B −4.4, Qwen-14B −0.4; Llama-3-8B −4.2 on MedQA, −1.9 on MedMCQA) and for the weakly aligned medical models (meditron-7B −7.5 and MMed-Llama-3-8B −5.5 to −6.4); we show in Section 6.7 that these general models can nonetheless succeed on domains where their latent knowledge runs deep, such as graduate physics.
+- Power stroke — 4×·g 0.29 (gold) A D To make the mechanism concrete, Table 2 shows three real cases from this regime (OpenBioLLM, MedQA): the correct answer is sampled by only a minority of candidates, so majority voting selects the wrong option, whereas the gate assigns the highest internal correctness score to the rare correct candidate and recovers it.
+- On one fixed question set—the 71 closed-book-medium PubMedQA questions scored in both conditions at the same late layer (gold answers align 600/600)—removing the abstract, which forces parametric recall, yields +26.1 over voting while providing it (open-book reading) yields only −1.1 (+27.3 vs.
+- As shown in Section 6.2, the specialist setting gives +11.9 on MedQA, whereas the general setting gives −4.4.
+- First, the three-seed regenerations of the two strongest settings, scored on the law’s own medium-bin AUC axis (rather than a pooled AUC), fall within its ±6 pp prediction interval—for example MedQA seed 2, AUC 0.810, predicts +23 and gains +22.2 (Supplementary Table S4); the seed spread is thus an independent validation of the law, not a perturbation of it.
+- Second, we audited the late-half layer restriction on the settings that define the success boundary: for Med42 the unconstrained per-layer argmax lies inside the late half on MedQA but one layer below the boundary on MedMCQA (L14, pooled AUC 0.668 vs.
+- Med42-8B MedMCQA −0.1 just above threshold, meditron-7B +0.2 just below) and is clearly positive only well above threshold, so the diagnostic predicts the sign of the deployable gain away from the boundary.
+- Model / benchmark OpenBioLLM-8B MedMCQA OpenBioLLM-8B MedQA OpenBioLLM-70B MedQA OpenBioLLM-8B PubMedQA-cb OpenBioLLM-8B PubMedQA-ob BioMistral-7B MedQA Med42-8B MedMCQA Med42-8B MedQA Qwen-14B MedQA MMed-8B MedMCQA Llama-3-8B MedMCQA MMed-8B MedQA meditron-7B MedQA Qwen-7B MedQA Llama-3-8B MedQA within-Q AUC vote % CASE % medium (pp) uncond.
+
+=== ARCHITECTURE (first 12 of 13 sentences) ===
+- All candidates come from one model and one knowledge state, so their errors are correlated, and a wrong answer accumulates into a stable consensus.
+- This is the Byzantine regime of consensus fusion [2], and it worsens with scale: drawing more samples [8, 9] puts more mass on the modal answer, so more compute buys a more confident error.
+- The practical value of “sample more and aggregate” therefore hinges on a property one would like to measure before paying for the samples—which, we show, one can.
+- Section 2 situates the problem within decision fusion, test-time compute aggregation, verifiers, and internalstate probing.
+- Section 7 translates the law into a deployment recipe, and Sections 8–9 provide the discussion and conclusion.
+- The within-question decodability is then precisely an estimate of that per-item competence, and the law states when the estimate is good enough for selection to beat consensus—a leakage-free, a-priori-measurable instance of the classical condition under which a trainable combiner beats a fixed consensus rule.
+- Several refinements reweight or filter candidates, including weighted self-consistency, answer clustering, Borda-count ranked voting over self-certainty scores [36], and confidence-weighted aggregation, but their weights are still derived from the output distribution.
+- This differs from grouped cross-validation accuracy, which still aggregates performance across questions.
+- By Proposition 2, the internal combiner CASE outperforms majority voting on a given (model, domain) exactly when its within-question decodability exceeds the threshold a∗ set by V − A; below it, consensus fusion is preferable.
+- The decodability AUC therefore plays a role analogous to the classical accuracy–diversity condition, giving a per-(model, domain) test for when a trainable combiner beats consensus fusion (Section 8).
+- This is the behavior expected from hidden-state selection where the internal signal is available: it converts additional candidates into improved reliability, whereas voting can convert the same candidates into stronger wrong consensus.
+- Discussion Our findings reconcile optimistic claims that LLMs ‘know when they are right’ with the practical fragility of hidden-state selection.
+
+=== BASELINE (first 11 of 38 sentences) ===
+- It thus provides a practical criterion, measurable in advance, for choosing between learned selection and majority voting.
+- For LLMs that fusion rule is almost always majority voting over sampled chains of thought (self-consistency [1]): draw N candidates, return the answer that appears most often.
+- When we evaluate the same approach with leakage-free, question-grouped splits, the selection signal collapses to chance-level performance: within-question AUC is 0.502 on LogiQA [21], with only a +0.2-point gain over a single agent (p = 0.66).
+- Drawing more samples helps precisely when this internal signal exists—additional candidates then convert into reliability—and hurts when it does not, because the samples of a single model share one knowledge state, so without an independent correctness estimate more of them only reinforce the same correlated error.
+- The results center on a single predictive relationship: a measurable, leakage-free quantity— the within-question decodability of correctness—forecasts, before deployment, whether hidden-state selection will beat majority voting.
+- When the signal is present, hidden-state fusion addresses a failure mode that majority voting cannot: as the number of candidates increases, voting can deteriorate when the dominant answer is wrong, whereas hidden-state selection continues to improve, yielding a +16.8-point advantage at N = 16 on hard questions, rising to +41.3 on the subset where the correct answer is a minority.
+- For a given model and domain, this provides an estimate 3 of whether internal fusion is likely to outperform majority voting, and by approximately how much, rather than revealing its failure only after deployment.
+- For LLM answer fusion, the base decisions are samples from a single model, so their errors are correlated through the model’s knowledge state, and the natural quality estimate is the model’s own, often miscalibrated, confidence.
+- Decision fusion of stochastic LLM outputs Self-consistency [1] fuses multiple chains of thought by majority vote and is the standard test-time fusion baseline for LLMs.
+- Several refinements reweight or filter candidates, including weighted self-consistency, answer clustering, Borda-count ranked voting over self-certainty scores [36], and confidence-weighted aggregation, but their weights are still derived from the output distribution.
+- Generative verifiers [12] in particular recast verification as next-token prediction and provide a competitive, training-light baseline.
+
+=== ABLATION (3 sentences) ===
+- As the most stringent form of this test, we drop the entire OpenBioLLM family at once—all five settings of the 8B and 70B variants, a third of the panel and its five largest gains: the correlation remains r = 0.90 (p < 0.001, n = 10), with the fitted slope (91 vs.
+- Across four steering variants (weak fixed-norm, strong norm-scaled, multilayer, and a medium-difficulty-targeted sweep), adding the correctness direction to the residual stream during generation does not raise accuracy—it slightly lowers it (Fig.
+- Decodability does not imply steerability: across four intervention variants, adding the correctness direction to the residual stream during generation does not raise accuracy and can lower it.
+
+=== SAMPLE_SIZE (first 12 of 14 sentences) ===
+- When the signal is present, hidden-state fusion addresses a failure mode that majority voting cannot: as the number of candidates increases, voting can deteriorate when the dominant answer is wrong, whereas hidden-state selection continues to improve, yielding a +16.8-point advantage at N = 16 on hard questions, rising to +41.3 on the subset where the correct answer is a minority.
+- • Where the signal is present, CASE improves with the candidate count while voting collapses (+16.8 pp on hard questions at N = 16).
+- (a) On LogiQA (Qwen2.5-7B, 651 questions), the naive random-split cross-validation looks informative (0.610), but grouping folds by question drops it to 0.542 and the selection-relevant withinquestion ranking AUC is at chance (0.502).
+- As the most stringent form of this test, we drop the entire OpenBioLLM family at once—all five settings of the 8B and 70B variants, a third of the panel and its five largest gains: the correlation remains r = 0.90 (p < 0.001, n = 10), with the fitted slope (91 vs.
+- In the Byzantine regime, fusion improves with N while voting collapses On the subset where the correct answer is a minority (OpenBioLLM, MedQA; 131 questions), the two fusion rules diverge as the candidate count N increases (Table 4, Fig.
+- The advantage reaches +41.3 points at N = 16.
+- Table 4: Byzantine N -scaling (OpenBioLLM × MedQA, minority-correct subset, 131 questions).
+- On the medium bin the correct answer is closer to a plurality, so voting instead recovers with N and overtakes CASE by N = 16; the Byzantine N -scaling advantage is thus specific to the hard regime.
+- (b) Resolved by difficulty, the CASE-minus-vote gain diverges on the minority-correct and hard bins (+41.3 and +16.8 pp at N = 16) but reverses on the medium bin (−2.0), where voting recovers—the advantage is specific to the Byzantine hard regime.
+- This is a match only in the single setting tested: the difference is 1.0 pp on n = 48 medium questions, without a paired equivalence test, so it establishes “competitive at far lower inference cost,” not general parity.
+- 11), with medium/hard n = 17/233 (Qwen2.5-7B) and 27/236 (Qwen2.5-Math-7B).
+- GSM8K is too ceiling-limited for the medium-bin axis (only 7 and 4 medium questions), so it is reported off-axis: pooled within-question AUC (†) and hard-bin gain over n = 15 and 18.
+
+=== COST (first 12 of 54 sentences) ===
+- Therefore, we propose CASE (Correctness-Axis SElection), a dynamic selection combiner that trains a linear gate on the answer-token hidden state and selects the highest-scoring candidate.
+- Keywords: information fusion, dynamic ensemble selection, large language models, answer selection, test-time compute, hidden-state probing, uncertainty estimation 1.
+- Introduction Large language models (LLMs) are used where a wrong answer is costly.
+- It is trainingfree, it costs nothing beyond the samples, and it works whenever the correct answer is the plurality of the pool.
+- This is the Byzantine regime of consensus fusion [2], and it worsens with scale: drawing more samples [8, 9] puts more mass on the modal answer, so more compute buys a more confident error.
+- While effective, these approaches require additional supervision and typically incur extra inference cost.
+- Because these activations are already computed during generation, such an internal fusion rule would be almost free, provided it can be made reliable.
+- Hidden-state selection also matches the performance of a generative verifier, in the setting tested, at negligible added cost, reusing activations already computed during generation.
+- The usable signal lives in the answer-token representation at late layers.
+- It matches a generative verifier at negligible cost.
+- Section 2 situates the problem within decision fusion, test-time compute aggregation, verifiers, and internalstate probing.
+- Section 6 presents the main results: the leakage diagnosis (6.1), when internal fusion beats voting (6.2–6.3), the decodability law (6.4), Byzantine N -scaling (6.5), the mechanism (6.6), cost and cross-domain generality (6.7), and a comparison against near-free outputspace selectors (6.8).

@@ -1,0 +1,155 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Published as a conference paper at ICLR 2026
+
+CARD: T OWARDS C ONDITIONAL D ESIGN OF M ULTI - AGENT
+T OPOLOGICAL S TRUCTURES
+Tongtong Wu1,∗,† , Yanming Li2,∗ , Ziye Tang2 , Chen Jiang2 , Linhao Luo1 , Guilin Qi2 , Shirui Pan3 ,
+Gholamreza Haffari1
+1
+Monash University 2 Southeast University 3 Griffith University
+
+arXiv:2603.01089v1 [cs.CL] 1 Mar 2026
+
+A BSTRACT
+Large language model (LLM)-based multi-agent systems have shown strong capabilities
+in tasks such as code generation and collaborative reasoning. However, the effectiveness
+and robustness of these systems critically depend on their communication topology, which
+is often fixed or statically learned, ignoring real-world dynamics such as model upgrades,
+tool changes, or knowledge source variability. To address this limitation, we propose
+CARD (Conditional Agentic Graph Designer), a conditional graph-generation framework
+that instantiates AMACP, a protocol for adaptive multi-agent communication. CARD
+explicitly incorporates dynamic environmental signals into graph construction, enabling
+topology adaptation at both training and runtime. Through a conditional variational graph
+encoder and environment-aware optimization, CARD produces communication structures
+that are both effective and resilient to shifts in model capability or resource availability.
+Empirical results on HumanEval, MATH, and MMLU demonstrate that CARD consistently
+outperforms static and prompt-based baselines, achieving higher accuracy and robustness
+across diverse conditions. The source code is available at: https://github.com/
+Warma10032/CARD.
+
+1
+
+I NTRODUCTION
+
+Multi-agent systems (Liu et al., 2025; Li et al., 2026) powered by large language models (LLMs) (OpenAI,
+2024a; Chen, 2024) have recently demonstrated remarkable capabilities across a wide range of complex tasks,
+from code synthesis (Chen et al., 2023) to collaborative reasoning (Liu et al., 2023). By integrating each
+model’s internal knowledge, natural language generation, and inference abilities with external tools (Zhang
+et al., 2024a;b) or peer LLMs, these systems effectively decompose problems (Yao et al., 2023), coordinate subgoals (Liang et al., 2024), and integrate diverse information sources (Lee et al., 2023; Min et al.,
+2025). However, the communication topology, which specifies how agents are interconnected, significantly
+influences performance, affecting both solution quality and robustness to evolving conditions such as model
+upgrades (Wu et al., 2024a), API modifications (Wu et al., 2026; 2024b), and fluctuating data sources (Min
+et al., 2025).
+Current topology design approaches typically fall into two categories (Bei et al., 2025; Liu et al., 2025). Many
+systems depend on manually crafted pipelines (Hong et al., 2024) or predefined agent sequences (Wu et al.,
+2023), which perform effectively in stable, well-understood scenarios but lack adaptability. Conversely, recent
+methods automatically learn communication structures by backpropagating through "text gradients" (Zhuge
+et al., 2024) or parameterizing inter-agent connections via differentiable modules (Zhang et al., 2025a).
+1∗
+2†
+
+These authors contributed equally to this work.
+Corresponding author: tongtong.wu@monash.edu.
+
+1
+
+Published as a conference paper at ICLR 2026
+
+Agent Attributes
+Role
+
+Historian
+
+Manager
+
+Topology Variations Under Different Configurations
+
+Multi Agent System with different configurations
+
+Configuration I
+Programmer
+
+Configuration II
+
+Topology I
+
+A
+
+A
+
+B
+
+B
+
+C
+
+C
+
+D
+
+=== SECTION HEADINGS ===
+Method | results across {content_scope}. '
+
+=== BENCHMARK (first 12 of 14 sentences) ===
+- Empirical results on HumanEval, MATH, and MMLU demonstrate that CARD consistently outperforms static and prompt-based baselines, achieving higher accuracy and robustness across diverse conditions.
+- Empirically, on H UMAN E VAL, MATH, and MMLU with simulated environmental changes (model upgrades, tool availability, data-source perturbations), CARD yields substantial gains over static and prompt-only or naively learned topologies while remaining competitive in static regimes.
+- We assess CARD on three standard benchmarks: programming code generation (HumanEval)(Chen et al., 2021), mathematical reasoning (MATH)(Hendrycks et al., 2021b), and general reasoning and language understanding (MMLU)(Hendrycks et al., 2021a).
+- 5.1 M AIN R ESULTS Table 1: Evaluation of multi-agent and topology design methods on HumanEval, MATH, and MMLU.
+- With 90.50% on HumanEval, 74.50% on MATH, and 86.67% on MMLU, remarkably, CARD attains or ties for the top score in 13 out of 15 model–benchmark combinations, demonstrating strong robustness across different LLM bases.
+- 7 Published as a conference paper at ICLR 2026 Figure 3: Performance and gains of w/o Cond., w/ Cond.p, and CARD on HumanEval, MATH, and MMLU across LLM bases (M1–M5, same to Table 1).
+- Each variant is evaluated in HumanEval, MATH, and MMLU on five LLM bases, reporting absolute precision and ∆ precision relative to the unconditioned baseline.
+- While simple prompt conditioning can backfire, causing up to a –12.50 % drop on MATH with base M5 and –2.00 % on MMLU with base M1.
+- CARD consistently yields positive improvements on every model–benchmark pair (e.g., +0.83 % to +3.34 % on MATH, +0.66 % to +2.62 % on MMLU, and +2.50 % to +23.33 % on HumanEval), proving structured topology adaptation far more reliable than prompt-only methods.
+- Experiments on HumanEval, MATH, and MMLU under simulated shifts (model upgrades, tool changes, and data perturbations) show CARD outperforms static and prompt-based designs by up to three percentage points in accuracy while remaining cost-effective.
+- All experiments are based on publicly available benchmarks (HumanEval, MATH, MMLU) and open-source or API-accessible LLMs, with full implementation details, model configurations, and hyperparameters documented in Appendices C–F.
+- As shown in Figure 7, CARD consistently achieves higher MMLU scores as the number of agents increases, with particularly pronounced gains in the out-of-domain setting (up to +1.99 pp over G-Designer at 10 agents).
+
+=== ARCHITECTURE (first 12 of 61 sentences) ===
+- However, the effectiveness and robustness of these systems critically depend on their communication topology, which is often fixed or statically learned, ignoring real-world dynamics such as model upgrades, tool changes, or knowledge source variability.
+- To address this limitation, we propose CARD (Conditional Agentic Graph Designer), a conditional graph-generation framework that instantiates AMACP, a protocol for adaptive multi-agent communication.
+- 1 I NTRODUCTION Multi-agent systems (Liu et al., 2025; Li et al., 2026) powered by large language models (LLMs) (OpenAI, 2024a; Chen, 2024) have recently demonstrated remarkable capabilities across a wide range of complex tasks, from code synthesis (Chen et al., 2023) to collaborative reasoning (Liu et al., 2023).
+- Adaptive LLM-based Multi-agent Communication Protocol (AMACP): Given a task/query q, an optimal communication topology for q should satisfy the following protocol logics: Effectiveness: The communication structure must effectively produce a qualified solution for the given task q.
+- We address this gap by formalizing the Adaptive Multi-Agent Communication Protocol (AMACP) and instantiating it via the Conditional Agentic gRaph Designer (CARD).
+- Our primary contributions are: • Formalization of AMACP, a protocol enabling adaptive multi-agent communication under dynamic external conditions.
+- • Detailed analyses of topology adaptations, elucidating how environmental state conditioning enhances the efficiency and robustness of multi-agent coordination.
+- 2 R ELATED W ORK Collaborative LLM Agents.
+- Early work on LLM-based multi-agent communication has relied on manually defined coordination pipelines, with ranging from non-interactive queries and chain-of-thought prompting to debate frameworks and fixed tree- or graph-based structures (Wei et al., 2022; Yao et al., 2023; Besta et al., 2024).
+- To bridge this gap, we introduce the Conditional Agentic Graph Designer, which explicitly conditions graph generation on external signals (e.g., model version, tool performance, data-source fidelity) to produce adaptive, robust multi-agent topologies .
+- 3 P ROBLEM F ORMULATION We begin by formalizing the topology and protocol design space for LLM-based multi-agent systems (MAS), grounding the CARD framework (Figure 2) in well-defined constructs.
+- Topological Structure of LLM-based Multi-Agent Systems.
+
+=== BASELINE (12 sentences) ===
+- Empirical results on HumanEval, MATH, and MMLU demonstrate that CARD consistently outperforms static and prompt-based baselines, achieving higher accuracy and robustness across diverse conditions.
+- 2 Published as a conference paper at ICLR 2026 • Comprehensive empirical validation demonstrating that CARD consistently outperforms existing fixed and learned topology baselines under dynamic conditions.
+- Early work on LLM-based multi-agent communication has relied on manually defined coordination pipelines, with ranging from non-interactive queries and chain-of-thought prompting to debate frameworks and fixed tree- or graph-based structures (Wei et al., 2022; Yao et al., 2023; Besta et al., 2024).
+- Single-agent methods (Vanilla, CoT) establish a competitive baseline but lack collaboration.
+- We compare an unconditioned baseline (w/o Cond.), a naive prompt-level injection (w/ Cond.p) that appends condition descriptors to the system prompt, and our CARD approach which embeds conditions directly within the graph-generation module.
+- Each variant is evaluated in HumanEval, MATH, and MMLU on five LLM bases, reporting absolute precision and ∆ precision relative to the unconditioned baseline.
+- CARD compensates for weaker baseline models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+- However, on simple benchmarks with a capable model (Figure 5 Right), vanilla single-agent slightly outperforms multi-agent due to redundant communication.
+- Across source and tool variations, CARD consistently outperforms baselines and exhibits smaller performance drops under weaker conditions.
+- In local perturbation tests, changing the condition for only one node, either the root or an intermediate node, preserves most performance at 88.3% and 85.0% respectively, substantially surpassing baselines.
+- In the in-domain case, both methods improve over Vanilla, but CARD shows a steeper upward 16 Published as a conference paper at ICLR 2026 Figure 7: MMLU performance of CARD vs G-Designer across varying agent counts.
+
+=== ABLATION (6 sentences) ===
+- 7 Published as a conference paper at ICLR 2026 Figure 3: Performance and gains of w/o Cond., w/ Cond.p, and CARD on HumanEval, MATH, and MMLU across LLM bases (M1–M5, same to Table 1).
+- Bottom: ∆ accuracy (%) over the w/o Cond.
+- Figure 3 reports an ablation study on different ways to inject environmental conditions into the generation of multi-agent topologies.
+- We compare an unconditioned baseline (w/o Cond.), a naive prompt-level injection (w/ Cond.p) that appends condition descriptors to the system prompt, and our CARD approach which embeds conditions directly within the graph-generation module.
+- Each variant is evaluated in HumanEval, MATH, and MMLU on five LLM bases, reporting absolute precision and ∆ precision relative to the unconditioned baseline.
+- (2024) as well as the distilled variant qwen-distill-r1-7bDeepSeek-AI et al.
+
+=== COST (first 12 of 23 sentences) ===
+- Cost-efficiency: The communication structure should minimize the overall resource consumption (e.g., model usage, API calls, token cost) required to solve q under the given condition.
+- The objective balances task utility and condition-aware communication cost, enforcing effectiveness, cost-efficiency, and adaptiveness required by AMACP.
+- Cost-efficiency: Minimize conditioned financial cost w(G; C); 3.
+- These objectives are jointly encoded in the following optimization problem: min LAMACP (G; Q, C) = −u(G(Q | C)) + β · w(G; C), G∈G (6) where u(·) denotes the task-specific utility function, w(·) is the conditioned communication cost, and β ∈ R+ is a tunable trade-off hyperparameter.
+- Secondly, a condition vector Ci = Tc (Ci ), describing runtime environment status for vi , such as model availability, token cost, or API reliability.
+- equation 6):   (11) LCARD (Q, C; Θp , Θc , Θd ) = − u α(K) + β w(Gcom ; C) , | {z } | {z } task utility condition-aware cost where u(·) is a task-specific utility (e.g., accuracy/probability of correctness), w(·) measures the conditioned communication cost, and β > 0 balances utility and cost.
+- Let Costij ≥ 0 denote the expected token-level inference cost on edge (i, j) (a function of the base model(s) and the number of exchanged tokens).
+- The condition-aware regularizer is:   X min w Gecom , C = Costij pij , (12) ecom ∈G G ecom (i,j)∈G where G is the space of admissible (soft) directed graphs over V.
+- This one-pass recomputation preserves robust, cost-efficient collaboration under real-time shifts.
+- Scalability under varying agent counts is detailed in Appendix B.3, and robustness under targeted attacks and accuracy–cost trade-offs are summarized in Appendix B.4.
+- Experiments on HumanEval, MATH, and MMLU under simulated shifts (model upgrades, tool changes, and data perturbations) show CARD outperforms static and prompt-based designs by up to three percentage points in accuracy while remaining cost-effective.
+- Gpt-4o mini: advancing cost-efficient intelligence, 2024b.

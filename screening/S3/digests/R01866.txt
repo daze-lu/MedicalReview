@@ -1,0 +1,184 @@
+=== FIRST PAGES (title, authors, abstract) ===
+BLACK-BOX RELIABILITY CERTIFICATION FOR AI AGENTS VIA
+SELF-CONSISTENCY SAMPLING AND CONFORMAL CALIBRATION
+CHARAFEDDINE MOUZOUNI
+
+arXiv:2602.21368v1 [cs.LG] 24 Feb 2026
+
+OPIT – Open Institute of Technology, and Cohorte AI, Paris, France.
+charafeddine@cohorte.co
+A BSTRACT. Given a black-box AI system and a task, at what confidence level can a practitioner trust the system’s output? We answer with a reliability level—a single number
+per system–task pair, derived from self-consistency sampling and conformal calibration, that
+serves as a black-box deployment gate with exact, finite-sample, distribution-free guarantees.
+Self-consistency sampling reduces uncertainty exponentially; conformal calibration guarantees correctness within 1/(n+1) of the target level, regardless of the system’s errors—
+made transparently visible through larger answer sets for harder questions. Weaker models
+earn lower reliability levels (not accuracy—see Definition 2.4): GPT-4.1 earns 94.6% on
+GSM8K and 96.8% on TruthfulQA, while GPT-4.1-nano earns 89.8% on GSM8K and 66.5%
+on MMLU. We validate across five benchmarks, five models from three families, and both
+synthetic and real data. Conditional coverage on solvable items exceeds 0.93 across all
+configurations; sequential stopping reduces API costs by ∼50%.
+
+1. I NTRODUCTION
+You have an AI system and a task—say, answering math questions or triaging support
+tickets. Before you deploy it, you need to know: how much can I trust this system? Not
+a vague intuition, but a concrete number with a guarantee attached. That is what this
+paper provides.
+The idea is simple (Figure 1). For each test question, ask the AI system the same question K times (say, K=10). Group the answers that say the same thing and rank them by
+frequency: the most popular answer might appear 8 out of 10 times, the runner-up 2
+out of 10. This frequency ranking is the raw signal—it captures how “sure” the system
+is without ever looking inside its weights. Then, a human spot-checks a small random
+batch—just 50−100 items. Each check takes seconds: the human sees the question and the
+system’s top-ranked answer, and marks it right or wrong. From these quick judgments,
+the framework computes a single number: the reliability level. For instance, GPT-4.1 earns
+94.6% reliability on grade-school math.
+The reliability level comes with a formal guarantee: it is a valid coverage bound that
+holds regardless of the AI system’s systematic errors, and it requires no assumptions
+about the data distribution. Crucially, the human is verifying, not labeling: the AI generates and ranks the answers; the human just confirms or rejects the top pick. There is no
+need to build a gold-standard dataset—fifty quick judgments are the entire human effort.
+A weaker system earns a lower number, not a misleading score; the framework makes
+trustworthiness transparent.
+Date: February 26, 2026.
+Key words and phrases. reliability certification, conformal prediction, self-consistency, LLM evaluation,
+deployment gating, uncertainty quantification.
+1
+
+2
+
+CHARAFEDDINE MOUZOUNI
+
+1. Sample
+
+2. Rank
+
+3. Calibrate
+
+AI System
+
+Group & count
+
+Human checks n≈50
+items
+
+Question → K=10 calls
+
+“42” → 8 / 10
+
+42
+
+42
+
+42
+
+37
+
+42
+
+“37” → 2 / 10
+
+37
+
+42
+
+42
+
+42
+
+42
+
+Ask the same question
+K times
+
+✓ item 1: top 1 correct
+✓ item 2: top 1 correct
+× item 3: need top 2
+
+Ranked by frequency
+
+−→ 94.6 %
+
+Sort identical answers
+by frequency
+
+Small batch →
+reliability level
+
+F IGURE 1. Pipeline overview. Step 1: ask the
+
+=== SECTION HEADINGS ===
+Related Work. | Method | data, not on i.i.d. agent samples, and is therefore unaffected. | evaluation method provides such a clear signal. | Dataset | evaluation bias while achieving comparable or superior coverage. | results are qualitatively identical and omitted for space.
+
+=== BENCHMARK (first 12 of 41 sentences) ===
+- Weaker models earn lower reliability levels (not accuracy—see Definition 2.4): GPT-4.1 earns 94.6% on GSM8K and 96.8% on TruthfulQA, while GPT-4.1-nano earns 89.8% on GSM8K and 66.5% on MMLU.
+- Concretely, GPT-4.1 achieves 94.6% reliability on GSM8K and 96.8% on TruthfulQA; GPT-4.1-nano achieves 89.8% on GSM8K and 66.5% on MMLU.
+- Open-weight models (Llama 4 Maverick, Mistral Small 24B) range from 66.7% (MMLU) to 95.4% (GSM8K) across three benchmarks (Table 10).
+- On structured tasks with unambiguous answers (e.g., GSM8K, MMLU), judge accuracy can exceed conformal coverage (Table 2), implying smaller effective bias and a correspondingly larger crossover point.
+- (5) MMLU (multiple-choice knowledge, 1000 items sampled from the full test set).
+- • GPT-4.1-mini (mid-tier): evaluated on GSM8K and MMLU, the two benchmarks with largest calibration sets (ncal = 500).
+- • GPT-4.1-nano (weak): evaluated on GSM8K and MMLU.
+- To test cross-family generalizability, we evaluate two open-weight models via Together AI on GSM8K, MMLU, and TruthfulQA: • Llama 4 Maverick 17B (meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8): a mid-tier mixture-of-experts model from Meta.
+- Capability gaps: HumanEval 26.8%, BigBench 20.8%, MMLU 15.2%, GSM8K 2.4%, TruthfulQA 0.5%.
+- Two benchmarks (GSM8K and TruthfulQA) exceed the 90% target with M⋆ = 1; three fall below: MMLU (0.838), BigBench (0.792), and HumanEval (0.707).
+- Top: GPT-4.1 capability ladder on GSM8K and MMLU.
+- Bottom: Openweight cross-family validation on GSM8K, MMLU, and TruthfulQA.
+
+=== ARCHITECTURE (first 12 of 38 sentences) ===
+- Self-consistency sampling reduces variance exponentially via aggregation (Theorem 4.4).
+- (2) A black-box nonconformity score from ranked canonical consensus (Sections 4–6): the technical construction enabling the reliability level—conformal scores from the rank of the acceptable answer in the self-consistency ordering, leveraging the variance reduction of aggregation while inheriting the distribution-free validity of conformal prediction.
+- We repurpose self-consistency for evaluation: the ranked consensus provides raw material for conformal calibration.
+- Our score is constructed entirely from external ranked consensus over multiple samples, requiring no access to model internals.
+- a∈A⋆ (x) The aggregate accuracy of the agent over a query distribution µ on X is (2.2) p̄ := EX∼µ [p⋆ (X)].
+- The critical flaw of LLM-as-judge is that the bias term Ea [bJ (x, a)] does not decrease with more judge calls or more agent samples.
+- Since the quality of the consensus vote depends directly on the quality of Canon, we treat canonicalization as a first-class algorithmic component.
+- For instance, the judge might systematically group incorrect answers into a “correct” cluster due to self-preference or verbosity bias, corrupting the consensus vote.
+- Variance reduction via consensus aggregation.
+- Theorem 4.4 (Exponential variance reduction via consensus).
+- Canonicalization does more than enable aggregation—it provably reduces the variance of the consensus by consolidating fragmented probability mass.
+- Proposition 4.6 (Canonicalization amplifies consensus).
+
+=== BASELINE (first 12 of 43 sentences) ===
+- BLACK-BOX RELIABILITY CERTIFICATION FOR AI AGENTS VIA SELF-CONSISTENCY SAMPLING AND CONFORMAL CALIBRATION CHARAFEDDINE MOUZOUNI arXiv:2602.21368v1 [cs.LG] 24 Feb 2026 OPIT – Open Institute of Technology, and Cohorte AI, Paris, France.
+- We answer with a reliability level—a single number per system–task pair, derived from self-consistency sampling and conformal calibration, that serves as a black-box deployment gate with exact, finite-sample, distribution-free guarantees.
+- Self-consistency sampling reduces uncertainty exponentially; conformal calibration guarantees correctness within 1/(n+1) of the target level, regardless of the system’s errors— made transparently visible through larger answer sets for harder questions.
+- reliability certification, conformal prediction, self-consistency, LLM evaluation, deployment gating, uncertainty quantification.
+- Naive self-consistency (mode selection) reduces variance but can amplify bias: when the agent’s most frequent answer is wrong, more samples make the wrong answer look more certain.
+- Self-consistency sampling reduces variance exponentially via aggregation (Theorem 4.4).
+- Self-consistency sampling [1] and conformal prediction [2, 3] are individually known.
+- (2) A black-box nonconformity score from ranked canonical consensus (Sections 4–6): the technical construction enabling the reliability level—conformal scores from the rank of the acceptable answer in the self-consistency ordering, leveraging the variance reduction of aggregation while inheriting the distribution-free validity of conformal prediction.
+- (4) Bias–variance anatomy of LLM evaluation (Section 3): the motivating analysis—a formal decomposition showing that single-sample evaluation suffers from variance, LLM-as-judge from irreducible bias, and naive self-consistency from bias amplification.
+- [1] introduced self-consistency as an inferencetime strategy: sample multiple reasoning traces and select the most frequent final answer.
+- We repurpose self-consistency for evaluation: the ranked consensus provides raw material for conformal calibration.
+- , sn are calibration nonconformity scores (formally defined in Section 6; intuitively, si is the rank of the correct answer among the model’s self-consistency candidates for item i).
+
+=== ABLATION (4 sentences) ===
+- , Zn+1 are exchangeable if their joint distribution is invariant under all permutations σ: d (Z1 , .
+- The adaptive score variant (Section 6.5) is deferred to future work.
+- Canonicalization ablation: average prediction set size with and without canonicalization (α = 0.10, GPT-4.1).
+- We simulate fragmented distributions where 6 raw answer variants (total mass p = 0.60) map to a single canonical class.
+
+=== SAMPLE_SIZE (first 12 of 14 sentences) ===
+- Then, a human spot-checks a small random batch—just 50−100 items.
+- Calibrate AI System Group & count Human checks n≈50 items Question → K=10 calls “42” → 8 / 10 42 42 42 37 42 “37” → 2 / 10 37 42 42 42 42 Ask the same question K times ✓ item 1: top 1 correct ✓ item 2: top 1 correct × item 3: need top 2 Ranked by frequency −→ 94.6 % Sort identical answers by frequency Small batch → reliability level F IGURE 1.
+- The gap between the reliability level and empirical test coverage is at most 1/(n+1) (e.g., ⩽0.002 for n=500).
+- We select five benchmarks representing distinct task families and canonicalization strategies: (1) HumanEval (code generation, 164 items).
+- (2) TruthfulQA (open-ended QA, 817 items).
+- (3) BigBench MovieRec (multiple-choice, 500 items; hereafter “BigBench”).
+- (4) GSM8K (mathematical reasoning, 1319 items) [11].
+- (5) MMLU (multiple-choice knowledge, 1000 items sampled from the full test set).
+- The calibration/test split uses up to ncal = ntest = 500 items per dataset (or half the dataset if smaller, e.g., HumanEval uses 82/82).
+- Items with H(x) = 0 (all K=10 samples agree) receive singleton prediction sets (|S| = 1), while items with H(x) > 0 (the model disagrees across samples) receive larger sets.
+- We compare our rank-based score (Definition 6.2) against two standard scores from the conformal classification literature [7, 17], all computed from the same cached K=10 samples at zero additional cost: (1) Least Ambiguous set-valued Classifier (LAC): sLAC = 1 − P̂(c⋆ ), where P̂(c) = i count(c)/K.
+- “Full” = Kmax = 20 samples per item; “Sequential” = adaptive stopping; “Single” = 1 sample; “Judge” = 1 judge call per test item.
+
+=== COST (first 12 of 47 sentences) ===
+- Conditional coverage on solvable items exceeds 0.93 across all configurations; sequential stopping reduces API costs by ∼50%.
+- From these quick judgments, the framework computes a single number: the reliability level.
+- (5) Sequential sampling with certified early stopping (Section 9): a Hoeffding-based stopping rule that reduces API cost by ∼50% with no loss in coverage.
+- [10] construct conformal sets over token sequences for language generation; Kumar et al.
+- Our contribution is generality: the framework applies to any blackbox agent accessible only through sampling—commercial APIs, tool-using agents, multistep pipelines—and to any task where canonicalization is feasible, including open-ended generation where token-level conformal methods do not apply.
+- Semantic entropy [18] clusters generations and computes entropy over semantic classes.
+- ConU [16] applies conformal prediction using token-level probabilities.
+- Although some APIs expose logprobs, ConU’s conformal guarantee requires calibrated token-level probabilities—a condition that is unverifiable for proprietary systems and unreliable even when logprobs are nominally available.
+- This is well-justified when each sample is an independent, stateless API call to a fixed model at temperature T > 0 with deterministic canonicalization (e.g., code execution, string normalization).
+- We develop sequential procedures that stop early when consensus is clear, reducing cost without sacrificing coverage.
+- Proposition 9.2 (Variance–cost trade-off of sequential stopping).
+- Let Kmax be the maximum sample budget and τ the stopping time from (9.1).

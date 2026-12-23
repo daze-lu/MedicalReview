@@ -1,0 +1,102 @@
+% Discussion: RQ1, RQ2, RQ3, RQ4, effective design, conditions, limitations, closing (npj: no subheadings, no Limitations or Conclusion section).
+\section{Discussion}\label{sec:discussion}
+
+The main finding is that the reported advantage of multi-agent systems depends on what they are compared
+with (RQ1). The gain over the matched baseline, \MainMedian\pp, agrees in direction with the previous
+meta-analysis, which reported an odds ratio of 2.22 for medical question answering \citep{zhu2026landscape}.
+Against the strongest single agent reported by the same study it fell to \SensSixMedian\pp, with an interval that
+includes both zero and the MID, so the evidence neither establishes nor excludes a useful advantage. The
+likely reason is that the usual baseline is one zero-shot prompt, whereas the strongest single agents
+often used better prompting, sometimes with repeated sampling, which need no collaboration. This would also explain why the two
+benchmarking studies that disagree \citep{st063,st065} both report smaller or negative gains against
+strong single agents: they appear to differ in the comparator they emphasize. Neither comparator is
+neutral. The matched baseline favors the multi-agent system, which usually has more prompts, samples, and
+sometimes models; the strongest single agent is the best of several noisy results and is therefore
+favored by chance, possibly by as much as the advantage that remained (Supplementary Note~2.1). It is also only the strongest that a study chose to
+report, so a better-prompted agent could lower the gain further. The gain was also small where the baseline was already accurate,
+although limited room for improvement explains part of that pattern. Finally, baselines for the same model and benchmark differed between studies by more than the
+median gain. A baseline copied from another paper therefore cannot support a claim of improvement, and
+differences in gain between studies that are smaller than this spread should not be interpreted.
+
+On the number of agents (RQ2), the evidence points to small teams rather than to adding agents by default; a general law of diminishing returns is not established. The studies that tested several agent counts show why the
+number must fit the system:
+accuracy fell with more initial experts in one system \citep{st074}, varied with the configuration in another
+\citep{st129}, peaked at two to five agents or experts and then fell in three more \citep{st041,st057,st001}, although one of these also rose steadily with four to six experts of one specialty \citep{st041}, and rose by shrinking steps in one not yet part of the analysis \citep{st069}. These
+systems differ in what an added agent does, and an agent that contributes an independent opinion may
+behave differently from one that joins an ongoing discussion; this is a possible explanation, not a
+tested one. Agents built on the same model also tend to share its errors, so adding copies may add little information. The direction reported by a study may also reflect which agent count its authors chose to
+present. The number of agents in a design is not always the number used: adaptive systems can settle a question with one
+agent, and one of them used 1.28 experts per question on average \citep{st074}. Cost rose with every added agent in the only admitted study that reported
+it. The cost evidence is otherwise weak: ratios were available for a third of the primary studies, our
+selection rule favored baselines close in cost, and counts of calls omit the internal reasoning tokens of
+reasoning models. The available ratios therefore probably understate the price of a gain.
+
+On item difficulty (RQ3), the result depends first on how difficulty is defined. We distinguished two
+levels. Within one dataset, items can be ranked by difficulty labels or by an item-response-theory (IRT)
+score. Where items carry no such information, the whole dataset is the unit, and a lower average accuracy
+marks a harder dataset. The first level separates difficulty from topic and format but needs per-item
+results, which only \StudPredPublic\ primary studies were recorded as releasing; the second needs only published averages
+but mixes difficulty with every other property of a dataset, and requires a reference model other than
+the baseline, whose accuracy also enters the gain. Collaboration helped most on medium questions rather than on hard ones: in the one study with results at all levels, the largest gain over zero-shot prompting was on medium items, as expected if easy items leave no room
+for improvement and hard items exceed what the model knows. Against an agent that reasoned step by step, collaboration was
+clearly worse on hard items. The difference came from the reasoning prompt, not from repeated sampling, which without step-by-step reasoning did not
+help. The systems therefore did not recover what one well-prompted call already achieved; whether their own prompts asked for the same reasoning is a possible explanation that we did not test. This result rests on one model, one run, and \RqIrtNHard\ hard items, and the difficulty score was
+not validated for these studies, so it is a hypothesis to test. Studies outside medicine also disagree on where additional
+inference helps \citep{snell2024testtime,wunderlich2605}.
+
+On mechanisms (RQ4), the uniformity of the results is a reason for caution. All \RqMechPairs\ admitted contrasts
+favored the reported system, while \RqMechOutNeg\ of \RqMechOutPairs\ contrasts outside the admission rules did not. This is what would be seen if every component helped, but also if authors
+kept only the components that helped on the test questions, or did not report the others. Ablations show
+that a finished system depends on its parts; they do not show that a part would improve a well-configured
+single agent. The mechanisms most often presented as reasons to use several agents are also the least
+isolated: debate was ablated in two studies, with very different sizes, and retrieval and the use of
+different models in none. The few reported costs suggest that when a mechanism is used matters as much as
+which one. Debating only on selected questions kept the accuracy of full debate at about a third of its
+tokens on one model \citep{st121}, and a system that adapts its collaboration to the question was more accurate than a fixed group of
+five agents at fewer than half its calls \citep{st057}. This saving is relative to full collaboration, not to a single
+agent: in the second study, CoT-SC used fewer calls still (\RqSoloCalls\ against \RqAdaptiveCalls). That debate is not needed on every question fits work outside medicine in which voting, rather than discussion,
+accounted for most of the gain credited to debate \citep{choi2025debatevote}.
+
+What, then, makes a multi-agent framework effective? The evidence supports four requirements. First, the
+framework beats strong single agents (chain-of-thought, few-shot prompting, CoT-SC, and its own
+best member model) on the same questions. Second, it reports calls, tokens, and money per question for
+every arm, and each added agent improves accuracy enough to justify its cost. Third, its gain is shown by
+difficulty level, against a strong baseline. Fourth, each mechanism is ablated at a reported cost,
+including those that did not help. Table~\ref{tab:standard} turns these requirements into a minimum
+standard that extends general advice on agent evaluation \citep{kapoor2024agents} and on reporting LLM
+studies \citep{gallifant2025tripodllm}. 
+
+Which design meets these requirements depends on the condition (Table~\ref{tab:design}). The pattern has a plausible reason: a moderately accurate agent makes errors that others
+can correct, an accurate one leaves little to correct, and on hard questions agents built on the same model may share the same error. The patterns are exploratory and come mostly from differences
+between studies, so the next step is to test them within studies. The most specific design to test is selective collaboration: sample one strong agent several
+times with step-by-step reasoning, stop if its answers agree, and call further agents only if they
+disagree. The evidence supports its first half, and the full design remains to be tested. In the
+released results of ST063, the five answers of one agent agreed on \RqSampAgreeN\ of 200 questions and were then
+\RqSampAgreeAcc\% accurate, so stopping there loses little. On the \RqSampSplitN\ questions where they disagreed, however, the majority vote
+was \RqSampSplitAcc\% accurate and the three multi-agent systems only \RqSampSplitMas\%. Agreement may therefore show when to stop; whether further agents help when it is absent is the next question to test. The
+finding that calls most for caution is that the advantage over strong single agents was found mainly for systems tested by
+their own authors, so any design needs testing by an independent team. For clinical readers, the result of a tool matters more than its number of agents. A hospital or developer can ask whether it was
+compared with one well-prompted agent of the same model, and what it adds in cost and waiting time per question. Meeting the standard proposed here makes a
+benchmark comparison fair; it does not show clinical benefit, which must be evaluated on the clinical
+task itself, with the clinicians who would use the tool.
+
+These findings have limits. The review is interim: of \FlowIncludedStudies\ included studies, \MainK\ entered the primary analysis, and those that await extraction may
+change the estimates. The evidence is at high risk of bias in \RobPrimaryHigh\ of \MainK\ studies, and
+selective reporting may inflate it, since preprint-only studies reported smaller gains. The estimate against the strongest single agent
+moved when single studies were left out (\RqSixLooMin\ to \RqSixLooMax\pp), and two studies report
+identical values whose origin is unresolved. The evidence for RQ2 to RQ4 comes
+from few studies and was not graded. Contamination of the benchmarks was almost never checked, and results are tied to the model versions of
+their time. The review process carries its
+own risks. AI agents did the screening, extraction, and risk-of-bias assessment; both agents of a pair used the same
+model, and no human has checked the screening decisions or the extracted values. A blinded re-check, also by AI agents, found wrong accuracies in
+\RcRowErr\ of \RcRowErrN\ primary rows, all from one study and now corrected. It also judged \RcFullDisputed\ of \RcFullDisputedN\ disputed exclusions eligible and
+differed on the overall risk of bias in \RcRobDiffer\ of \RcRobN\ studies; these await a human decision. Its two checkers often disagreed, and its adjudicator
+came from the same model family as one checker, so errors may remain. The protocol was frozen after a pilot whose results had been seen, registration is
+retrospective, and several analyses are post hoc (Supplementary Table~5). \FlowNotRetrieved\ reports could not be retrieved.
+
+Future studies should test whether collaboration beats chain-of-thought, with and without self-consistency, at the same budget; how accuracy and cost change
+over at least three agent counts; how both differ between easy, medium, and hard
+questions; and what each mechanism contributes when only that one is
+changed. Releasing per-item predictions and costs would let one study serve several of these questions. In summary, multi-agent systems outperformed matched
+single agents, but most of this advantage disappeared against the strongest reported single agents. The effective design depends on the condition: a small team of three or four agents, used selectively, where a single agent is
+moderately accurate, and one agent reasoning step by step where it is already accurate or the questions are hard. In practice, start with a well-prompted single agent and adopt a multi-agent system where it wins at equal cost.

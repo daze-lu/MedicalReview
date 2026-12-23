@@ -1,0 +1,162 @@
+=== FIRST PAGES (title, authors, abstract) ===
+arXiv:2403.13313v1 [cs.AI] 20 Mar 2024
+
+Polaris: A Safety-focused LLM Constellation
+Architecture for Healthcare
+Subhabrata Mukherjee∗
+Paul Gamble
+Markel Sanz Ausin
+Neel Kant
+Kriti Aggarwal
+Neha Manjunath
+Debajyoti Datta
+Zhengliang Liu
+Jiayuan Ding
+Sophia Busacca
+Cezanne Bianco
+Swapnil Sharma
+Rae Lasko
+Michelle Voisard
+Sanchay Harneja
+Darya Filippova
+Gerry Meixiong
+Kevin Cha
+Amir Youssefi
+Meyhaa Buvanesh
+Howard Weingram
+Sebastian Bierman-Lytle
+Harpreet Singh Mangat
+Kim Parikh
+Saad Godil
+Alex Miller
+Hippocratic AI
+
+Abstract
+We develop Polaris 2 , the first safety-focused Large Language Model (LLM)
+constellation for real-time patient-AI healthcare conversations. Unlike prior
+LLM works in healthcare, which focus on tasks like question answering,
+our work specifically focuses on long multi-turn voice conversations. Our
+one-trillion parameter constellation system is composed of several multibillion parameter LLMs as co-operative agents: a stateful primary agent
+that focuses on driving an engaging patient-friendly conversation and several
+specialist support agents focused on healthcare tasks performed by nurses,
+social workers, and nutritionists to increase safety and reduce hallucinations.
+We develop a sophisticated training protocol for iterative co-training of the
+agents that optimize for diverse objectives.
+We train our models on proprietary data, clinical care plans, healthcare
+regulatory documents, medical manuals, and other medical reasoning documents. We further align our models to speak like medical professionals,
+using organic healthcare conversations and simulated ones between patient
+actors and experienced care-management nurses. This allows our system to
+express unique capabilities such as rapport building, trust building, empathy
+and bedside manner augmented with advanced medical reasoning.
+Finally, we present the first comprehensive clinician evaluation of an LLM
+system for healthcare. We recruited over 1100 U.S. licensed nurses and
+over 130 U.S. licensed physicians to perform end-to-end conversational
+evaluations of our system by posing as patients and rating the system on
+several fine-grained measures. We demonstrate Polaris performs on par
+with human nurses on aggregate across dimensions such as medical safety,
+clinical readiness, patient education, conversational quality, and bedside
+manner. Additionally, we conduct a challenging task-based evaluation of the
+individual specialist support agents, where we demonstrate our LLM agents
+significantly outperform a much larger general-purpose LLM (GPT-4) as
+well as one from its own medium-size class (LLaMA-2 70B).
+
+∗
+
+Correspondence to research-team@hippocraticai.com.
+Safety is our North Star. We name our system after Polaris, a star in the northern circumpolar
+constellation of Ursa Minor, currently designated as the North Star.
+2
+
+Contents
+1 Introduction
+
+4
+
+2 System Overview
+
+6
+
+2.1
+
+Objectives and Use Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+6
+
+2.2
+
+Constellation Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+
+2.3
+
+Orchestration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+9
+
+2.4
+
+LLM Details
+
+9
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+3 Conversational Alignment
+3.1
+
+10
+
+Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.1.1
+
+Foundation Model Training Data . . . . . . . . . . . . . . . . . . . . . 11
+
+3.1.2
+
+Simulated Conversati
+
+=== SECTION HEADINGS ===
+Abstract | 1 Introduction | 5 Evaluation | 6 Related Work | 8 Conclusions | Introduction | Data | Data Source | results. Do you have any questions or concerns about them? | Evaluation | results for this section. | results of human expert review. | Related Work | Conclusions | Data Mining, pages 3505–3506, 2020.
+
+=== BENCHMARK (2 sentences) ===
+- While systems like MedPALM [7] and GPT-4 have shown impressive results in general medical benchmarks like USMLE, recent work shows significant error rate for more specialized use-cases like pediatrics [8].
+- General purpose language models like GPT-4 without specialized prompt crafting exceeded the passing score of USMLE by 20 points [50] and outperformed models specifically fine-tuned for medical knowledge (Med-PaLM [7] and prompt-tuned version of Flan-PaLM 540B [51]).
+
+=== ARCHITECTURE (first 12 of 47 sentences) ===
+- We demonstrate Polaris performs on par with human nurses on aggregate across dimensions such as medical safety, clinical readiness, patient education, conversational quality, and bedside manner.
+- (b) Conversation snippet between Polaris and a simulated Patient, emphasizing empathy and rapport building as part of good bedside manner, while providing accurate medical information using lab specialist agent’s assistance.
+- While non-diagnostic, these conversations must still be medically accurate, and critically, must build rapport and trust with the patient to make them feel safe, supported, and confident in their care, while communicating with empathy and bedside manner.
+- Exacerbated by burnout, stress and financial conditions, 16.7% of hospitals anticipated a critical staffing shortage in 2023 according to the Department of Health and Human Service [15].
+- Our solution is a multi-agent system with highly specialized healthcare LLMs.
+- We develop a unique multi-agent LLM constellation architecture optimized for real-time healthcare conversation.
+- The specialist agents provide the relevant context to the primary agent in a message-passing framework, which drives the main conversation.
+- It also includes the supporting system which orchestrates control flow, inter-model message passing and maintains conversation state.
+- For instance, the agent must be able to answer any question the patients may have, address their concerns, and otherwise handle tangential discussions in the conversation.
+- 2.2 Constellation Architecture The core part of Polaris is the multi-agent LLM constellation.
+- Each safety-critical task is performed by co-operation between the primary model and the corresponding specialist agents.
+- This redundancy ensures that if the primary model fails or misses a task for any reason, the specialist agent ensures that the system continues to operate correctly and safely.
+
+=== BASELINE (5 sentences) ===
+- 24 Factors include inherent patient characteristics such as gender and age, which are known to affect the baseline values of many lab tests.
+- We observe the rewritten query to serve as a chain of thought, which helps to improve the detection accuracy.
+- This comparison provides a subjective baseline that establishes the core conversational competence of our system.
+- Our baseline models rely on exactly the same infrastructure as our model for ASR, TTS (including the same synthetic voice) and telephony.
+- Further, multimodal chain-of-thought and retrieval infrastructure can enhance our system.
+
+=== ABLATION (1 sentences) ===
+- It is a cost-effective approach to improving LLM output without the need to retrain or fine tune the model.
+
+=== COST (first 12 of 27 sentences) ===
+- This is beneficial in settings like ours to optimize for tasks with competing objectives, while keeping the latency low for a real-time application.
+- Real-time conversations are especially sensitive to system latency including ASR, LLMs and TTS.
+- The LLM constellation architecture also helps reduce end-toend latency by allowing all the agents in Polaris to run concurrently, including the primary agent.
+- The synchronous setting is used when the primary agent’s response must be conditioned on the context provided by the support agent, for instance, in the case a retrieval agent detects the need for a database lookup to provide relevant information for the query – resulting in a higher latency.
+- However, the average latency is lower since the support agents need not be invoked for every user utterance.
+- From a systems perspective the constellation paradigm is extremely helpful for keeping latency low while still achieving robust multifaceted reasoning.
+- While 8 this system allows for efficiency through sparse activation of agents and a reduction of average latency, it also creates additional challenges.
+- Different models use different tokenizers depending on the use case and the need for specialized medical terminologies (such as drug names), with vocabulary sizes ranging from 30,000 to 200,000 tokens.
+- The maximum context window varies from model to model, ranging from 4,096 to 32,768 tokens.
+- During inference, we deploy some of our models in bf16 precision and others in int8 precision (using weight-only quantization), depending on the latency and accuracy requirements.
+- We apply a standard cross-entropy next-token loss objective for this supervised training.
+- This approach has the benefit of increased training compute efficiency when compared to splitting up all of the turns into individual training data points as we do.

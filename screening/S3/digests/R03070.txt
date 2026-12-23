@@ -1,0 +1,135 @@
+=== FIRST PAGES (title, authors, abstract) ===
+Preprint
+
+C OLLATOR : C OMPOSITIONAL M ULTI -AGENT O RCHES TRATION WITH C OUNTERFACTUAL R EINFORCEMENT
+L EARNING
+Xudong Chen
+
+Yixin Liu1
+
+Hua Wei2
+
+Kaize Ding3
+
+1
+
+Griffith University
+Arizona State University
+3
+Northwestern University
+
+arXiv:2605.14483v2 [cs.AI] 29 Sep 2026
+
+2
+
+A BSTRACT
+Large language models (LLMs) provide a flexible foundation for multi-agent
+systems, but their effectiveness and computational cost depend critically on orchestration design. Across different tasks, role design, capacity assignment, and
+dependency construction jointly affect both solution quality and execution efficiency. Existing approaches automate parts of this design process, yet they
+often optimize these decisions partially or sequentially, and rely on executionlevel feedback that provides limited credit assignment for local orchestration
+decisions. We propose C OLLATOR (Compositional Multi-Agent Orchestration
+with Counterfactual Reinforcement Learning), an LLM-based orchestrator that
+learns to design efficient multi-agent orchestration. Given a task, C OLLATOR
+designs a unified orchestration specification that composes customized agent duties, capacity levels, and dependency relations. To train the orchestrator, we
+augment the orchestration-level Group Relative Policy Optimization (GRPO) objective with a localized counterfactual credit signal that edits role, capacity, or
+dependency fields and applies the resulting reward contrast only to the edited
+spans. Experiments on six reasoning and coding benchmarks, including MMLU,
+GSM8K, AQuA, MultiArith, SVAMP, and HumanEval, show that C OLLATOR
+achieves the best average performance among evaluated multi-agent orchestration
+methods while improving the accuracy–token trade-off. Our code is available at
+https://anonymous.4open.science/r/LEMON-B23C.
+
+1
+
+I NTRODUCTION
+
+Recent advances in large language models (LLMs) have driven growing interest in LLM-based
+multi-agent systems (MAS) Wu et al. (2024); Li et al. (2023); Hong et al. (2023). By coordinating
+multiple agents, these systems can leverage tool use, decomposition, verification, and collaborative
+reasoning to tackle tasks that are difficult for a single agent. Yao et al. (2022); Shinn et al. (2023)
+However, their effectiveness depends not only on the capability of individual agents but also on how
+the system is orchestrated Guo et al. (2024). In particular, role specialization, capacity assignment,
+and information flow jointly determine how well the agents collaborate. Zhuge et al. (2024); Zhang
+et al. (2024a) A fixed orchestration design is hard to reuse across tasks: the same design can waste
+computation on simple queries, be too weak for harder ones, and become mismatched when the
+required information flow changes Du et al. (2024); Yao et al. (2023). Together, these constraints
+make hand-designed, task-specific orchestration difficult to scale, and point to the need for automatic
+methods that adapt orchestration to each task.
+Recent work has begun to move MAS orchestration beyond fixed manual designs by adapting
+different parts of the orchestration. Topology-learning methods Zhuge et al. (2024); Zhang et al.
+(2024b;a) optimize information-flow structures, but usually over a specified set of agents or role
+profiles. Workflow-orchestration methods learn executable procedures for decomposing tasks, invoking workers, and routing intermediate context Zhang et al. (2024c); Nielsen et al. (2025); Fan et al.
+(2024), while largely inheriting worker definition
+
+=== SECTION HEADINGS ===
+methods that adapt orchestration to each task. | methods often optimize only part (a) | Method | Ablation Study. Table 2 examines the | Dataset | Evaluation size
+
+=== BENCHMARK (first 12 of 20 sentences) ===
+- Experiments on six reasoning and coding benchmarks, including MMLU, GSM8K, AQuA, MultiArith, SVAMP, and HumanEval, show that C OLLATOR achieves the best average performance among evaluated multi-agent orchestration methods while improving the accuracy–token trade-off.
+- The expectation is over valid sampled specifications and their feasible 6 Preprint Vanilla CoT SC-CoT MMLU Accuracy (%) AFlow G-Designer ARG-Designer GSM8K 95.0 85 OFA-MAS Ours AQuA Pareto Frontier SVAMP 95 80 75 92.5 80 90.0 70 0.2 0.4 0.6 4 0.8 Avg.
+- (2017) for mathematical reasoning; MMLU Hendrycks et al.
+- It ranks first on five benchmarks and second on MMLU, where it trails ARG-Designer by only 0.98 points.
+- On MMLU, it achieves competitive accuracy using 7 Preprint Table 1: Performance comparison (%) across six benchmarks.
+- We report answer-option accuracy for MMLU and AQuA, exact-match accuracy for GSM8K, MultiArith, and SVAMP, and pass@1 for HumanEval.
+- MMLU† GSM8K AQuA MultiArith SVAMP HumanEval‡ Avg.
+- training stages and orchestration design components on MMLU, GSM8K, and Method MMLU GSM8K AQuA AQuA.
+- Dependency construction has the largest effect on MMLU (-3.46 points), while role design contributes most on AQuA (-3.15 points), highlighting the task-dependent importance of information flow and specialized duties.
+- Inspector Tasks(MMLU) Question: Which of the following diagnostic techniques is of no value for the diagnosis of neural tube defects (Ntd)?
+- Historian Knowledgeable Expert Figure 4: Case studies on GSM8K and MMLU.
+- Figure 4 provides qualitative w/o CF w/ CF (a) Reward (b) Worker tokens (k) examples on GSM8K and MMLU.
+
+=== ARCHITECTURE (first 12 of 148 sentences) ===
+- Existing approaches automate parts of this design process, yet they often optimize these decisions partially or sequentially, and rely on executionlevel feedback that provides limited credit assignment for local orchestration decisions.
+- We propose C OLLATOR (Compositional Multi-Agent Orchestration with Counterfactual Reinforcement Learning), an LLM-based orchestrator that learns to design efficient multi-agent orchestration.
+- Given a task, C OLLATOR designs a unified orchestration specification that composes customized agent duties, capacity levels, and dependency relations.
+- To train the orchestrator, we augment the orchestration-level Group Relative Policy Optimization (GRPO) objective with a localized counterfactual credit signal that edits role, capacity, or dependency fields and applies the resulting reward contrast only to the edited spans.
+- Experiments on six reasoning and coding benchmarks, including MMLU, GSM8K, AQuA, MultiArith, SVAMP, and HumanEval, show that C OLLATOR achieves the best average performance among evaluated multi-agent orchestration methods while improving the accuracy–token trade-off.
+- 1 I NTRODUCTION Recent advances in large language models (LLMs) have driven growing interest in LLM-based multi-agent systems (MAS) Wu et al.
+- By coordinating multiple agents, these systems can leverage tool use, decomposition, verification, and collaborative reasoning to tackle tasks that are difficult for a single agent.
+- (2023) However, their effectiveness depends not only on the capability of individual agents but also on how the system is orchestrated Guo et al.
+- In particular, role specialization, capacity assignment, and information flow jointly determine how well the agents collaborate.
+- (2024a) A fixed orchestration design is hard to reuse across tasks: the same design can waste computation on simple queries, be too weak for harder ones, and become mismatched when the required information flow changes Du et al.
+- Together, these constraints make hand-designed, task-specific orchestration difficult to scale, and point to the need for automatic methods that adapt orchestration to each task.
+- Recent work has begun to move MAS orchestration beyond fixed manual designs by adapting different parts of the orchestration.
+
+=== BASELINE (first 12 of 14 sentences) ===
+- By coordinating multiple agents, these systems can leverage tool use, decomposition, verification, and collaborative reasoning to tackle tasks that are difficult for a single agent.
+- Experiments across reasoning and coding benchmarks show that C OLLATOR improves over single-agent, fixed-structure MAS, topology-design, and adaptive workflow baselines, with ablations validating both compositional orchestration design and localized counterfactual supervision.
+- The expectation is over valid sampled specifications and their feasible 6 Preprint Vanilla CoT SC-CoT MMLU Accuracy (%) AFlow G-Designer ARG-Designer GSM8K 95.0 85 OFA-MAS Ours AQuA Pareto Frontier SVAMP 95 80 75 92.5 80 90.0 70 0.2 0.4 0.6 4 0.8 Avg.
+- We compare task performance against single-agent prompting, fixed-structure MAS, topology-design, and adaptive workflow baselines, and further analyze the accuracy–token trade-off of the learned orchestration.
+- We compare against four groups of baselines: single-agent prompting with Vanilla, CoT Wei et al.
+- C OLLATOR achieves the highest average score of 90.72, outperforming SC-CoT, Tree-MAS, AgentPrune, and AFlow by 3.96, 2.19, 2.59, and 5.39 percentage points, respectively.
+- approximately 0.2 × 104 worker tokens, compared with 0.3 × 104 for ARG-Designer and more than 0.6 × 104 for several topology-design baselines.
+- On GSM8K, AQuA, and SVAMP, it achieves the highest accuracy while using fewer worker tokens than several topology-design baselines.
+- Tok.↓ ification validity, but SFT only remains 72.89 1950.51 81.65 1564.01 79.53 1421.90 below the strongest single-agent result on SFT only + GRPO 83.08 2543.21 93.40 3742.59 85.43 3012.54 each task (Appendix D.1).
+- Experiments across reasoning and coding benchmarks demonstrate strong task performance and token efficiency compared with single-agent prompting and existing multi-agent orchestration methods.
+- Self-consistency improves chain of thought reasoning in language models.
+- Chain-of-thought prompting elicits reasoning in large language models.
+
+=== ABLATION (first 12 of 21 sentences) ===
+- Experiments across reasoning and coding benchmarks show that C OLLATOR improves over single-agent, fixed-structure MAS, topology-design, and adaptive workflow baselines, with ablations validating both compositional orchestration design and localized counterfactual supervision.
+- We also ablate supervised initialization, orchestration-level GRPO, role–capacity–dependency design components, and localized counterfactual mutation families, followed by case studies.
+- Table 2 examines the Table 2: Ablation studies on representative benchmarks.
+- Starting from SFT Ours 84.32 2148.00 94.32 3362.00 86.22 2056.10 the same SFT checkpoint, orchestrationw/o Role Design 82.43 2496.77 92.72 3734.76 83.07 2829.91 level GRPO improves accuracy by 10.19 w/o Cap.
+- Construction 80.86 2347.71 93.33 3991.04 83.86 3296.94 ized counterfactual credit assignment adds w/o Dep.
+- CF 83.54 2516.13 93.78 3797.33 85.43 3303.37 83.67 2484.87 93.93 3553.81 85.83 2680.48 a further 1.24 / 0.92 / 0.79 points while re- w/o Role CF 84.00 2663.06 94.09 4362.87 85.83 3589.65 ducing worker tokens by 15.5% / 10.2% / w/o Cap.
+- These results show that supervised w/o SFT initialization provides a foundation for executable generation, while execution-based RL learns more effective orchestration and counterfactual supervision further improves both accuracy and efficiency.
+- Figure 4 provides qualitative w/o CF w/ CF (a) Reward (b) Worker tokens (k) examples on GSM8K and MMLU.
+- Ablations and training-dynamics analyses further highlight the complementary roles of the orchestration design components and the benefits of localized counterfactual credit assignment.
+- Orchestrator User Prompt Template Task type: [TASK_TYPE] Difficulty: [DIFFICULTY] Role pool variant: [ROLE_POOL_VARIANT] Allowed base roles: [ALLOWED_BASE_ROLES] Allowed final base roles: [FINAL_BASE_ROLES] Problem: [TASK] Generate one complete YAML that decides custom agent names, base-role inheritance, topology wiring, and runtime model capacity_levels in one pass.
+- Task type: [TASK_TYPE] Difficulty: [DIFFICULTY] Role pool variant: [ROLE_POOL_VARIANT] Allowed base roles: [ALLOWED_BASE_ROLES] Allowed final base roles: [FINAL_BASE_ROLES] Problem: [TASK] Repair contract: - Return exactly one fenced YAML block: ‘‘‘yaml ...
+- The SFT-only, SFT + GRPO, and full variants start from the same supervised checkpoint, isolating the gains from orchestration-level GRPO and localized counterfactual credit assignment.
+
+=== COST (first 12 of 76 sentences) ===
+- Experiments on six reasoning and coding benchmarks, including MMLU, GSM8K, AQuA, MultiArith, SVAMP, and HumanEval, show that C OLLATOR achieves the best average performance among evaluated multi-agent orchestration methods while improving the accuracy–token trade-off.
+- tions from a single specification-level design process, even though these choices interact during execution and jointly determine the resulting solution quality and computational cost.
+- Introducing more agents or dependencies can improve robustness, but it also raises two coupled costs: higher worker-token usage from running more agents, and higher structural cost, i.e., the overhead of a more complex orchestration structure Qian et al.
+- In particular, denser dependencies increase inter-agent communication, so more intermediate outputs are passed as context and even more worker tokens are consumed Zhang et al.
+- Our approach obtains a field-specific training signal by comparing specifications that differ in one duty, capacity, or dependency field, and applying the resulting reward contrast to the corresponding token spans.
+- Training combines an orchestration-level reward computed after executing the generated specification with a localized counterfactual comparison over a locally edited specification.
+- Let out nin denote the input- and output-token counts of worker v, respectively.
+- We use the same v and nv capacity-weighted worker-token cost for reward computation and evaluation: X  out C(x, y) = ωcap (cv ) nin , (6) v + nv v∈Vy where ωcap (cv ) weights both input and output tokens by the assigned worker capacity.
+- For a generated specification y, we define the orchestration reward as ( Rtask (x, ây ) + λtok Btok (x, y) − λstr Ωstr (Gy ), Valid(y) = 1, Rorch (x, y) = (7) rinvalid , Valid(y) = 0, where Rtask measures task success, Btok is the token-efficiency bonus, Ωstr is the structural cost, and rinvalid < 0 penalizes invalid specifications.
+- The coefficients λtok and λstr control the contributions of the efficiency bonus and structural cost, respectively.
+- We define the structural cost as Ωstr (Gy ) = ωV |Vy | + ωE |Ey | + ωH h(Gy ), (8) where h(Gy ) is the depth of the orchestration graph, and ωV , ωE , and ωH weight the costs of agents, dependencies, and graph depth.
+- To compute the token-efficiency bonus, we map the capacity-weighted worker-token cost C(x, y) using task-specific lower and upper bounds, τx− and τx+ , with τx− < τx+ .

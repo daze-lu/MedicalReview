@@ -1,0 +1,677 @@
+{
+ "study_key": "2503.07459",
+ "title": "MedicalAgentsBench for Complex Medical Reasoning: Comparing Internalized Reasoning Models versus Externalized Agent-based Frameworks",
+ "adjudicator": "ADJ-1",
+ "eligibility": {
+  "llm_mas": true,
+  "text_medical_exam_mcq": true,
+  "original_experiment": true,
+  "evidence": "Methods 'Reasoning methods' (MedAgents and MDAgents reimplemented, AFlow run) and 'Standardized evaluation'; Table 2 (MedQA, MedMCQA, MMLU medical and other text MCQ sources); Tables 3-4 headers (methods x backbones, 3 runs)"
+ },
+ "arms": [
+  {
+   "name": "MedAgents (Tang et al.; reimplemented by the authors)",
+   "arm_class": "mas_comparator_run",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": "NR",
+   "n_expert_agents": "NR",
+   "n_rounds": "max 2 (standardized two-round protocol; revision round only when specialists dissent)",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "not derivable: agent count unclear (Methods: 'three distinct agent roles' for multi-agent approaches vs five expert analyses and six voting specialties in the Table S8 example) and per-stage calls not specified; sequence per Table S8: expert analyses -> synthesized report -> yes/no votes -> revision on dissent -> final answer",
+    "evidence": "Methods 'Standardized evaluation'; Supplemental Note S1; Table S8"
+   },
+   "flags": {
+    "m_debate": true,
+    "m_hier": true,
+    "m_parallel": true,
+    "m_topology": "star",
+    "m_context": "summary",
+    "m_rag": false,
+    "m_rag_source": "none",
+    "m_tool": false,
+    "m_memory": false,
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "consensus",
+    "m_confidence": false,
+    "m_verify": true,
+    "m_selfrefine": false,
+    "m_abstain": false,
+    "m_early_stop": true,
+    "ctl_adaptive": false
+   },
+   "other_mechanisms": [
+    "summarizer"
+   ]
+  },
+  {
+   "name": "MDAgents (Kim et al.; reimplemented by the authors)",
+   "arm_class": "mas_comparator_run",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": 3,
+   "n_expert_agents": "NR",
+   "n_rounds": "NR (two-round protocol is stated for multi-round methods, e.g. MedAgents; application to MDAgents not stated)",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "not derivable: only 'three distinct agent roles' stated; interaction and aggregation not described",
+    "evidence": "Methods 'Reasoning methods' and 'Standardized evaluation'; Table 1; Table 4"
+   },
+   "flags": {
+    "m_debate": "unclear",
+    "m_hier": "unclear",
+    "m_parallel": "unclear",
+    "m_topology": "dynamic",
+    "m_context": "NR",
+    "m_rag": "unclear",
+    "m_rag_source": "unclear",
+    "m_tool": "unclear",
+    "m_memory": "unclear",
+    "m_role": true,
+    "m_role_type": "unclear",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "NR",
+    "m_confidence": "unclear",
+    "m_verify": true,
+    "m_selfrefine": "unclear",
+    "m_abstain": "unclear",
+    "m_early_stop": "unclear",
+    "ctl_adaptive": true
+   },
+   "other_mechanisms": [
+    "complexity_adaptive_interaction"
+   ]
+  },
+  {
+   "name": "AFlow (automated agentic-workflow search; searched workflow not reported)",
+   "arm_class": "mas_comparator_run",
+   "control_type": "n/a",
+   "k_or_samples": "n/a",
+   "n_agents_total": "NR",
+   "n_expert_agents": "NR",
+   "n_rounds": "NR",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "not derivable: searched workflow structure not reported",
+    "evidence": "Methods 'Reasoning methods' and 'Standardized evaluation'; Table 1; Table 4"
+   },
+   "flags": {
+    "m_debate": "unclear",
+    "m_hier": "unclear",
+    "m_parallel": "unclear",
+    "m_topology": "NR",
+    "m_context": "NR",
+    "m_rag": "unclear",
+    "m_rag_source": "unclear",
+    "m_tool": "unclear",
+    "m_memory": "unclear",
+    "m_role": "unclear",
+    "m_role_type": "unclear",
+    "m_hetero": false,
+    "m_finetuned": false,
+    "m_agg": "NR",
+    "m_confidence": "unclear",
+    "m_verify": "unclear",
+    "m_selfrefine": "unclear",
+    "m_abstain": "unclear",
+    "m_early_stop": "unclear",
+    "ctl_adaptive": "unclear"
+   },
+   "other_mechanisms": [
+    "search_over_architectures"
+   ]
+  },
+  {
+   "name": "Zero-shot base model (10 models; Table 3 Full and Hard sets)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Table 3; Methods 'Large language models'"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "CoT (each of the 4 OpenAI backbones)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "1",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": 1,
+    "min": 1,
+    "max": 1,
+    "formula": "single LLM call",
+    "evidence": "Table 1; Methods 'Reasoning methods'; Table 4 rows"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "CoT-SC (majority vote over sampled chains)",
+   "arm_class": "control",
+   "control_type": "self_consistency",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "derived",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "k sampled chains + majority vote; k not stated",
+    "evidence": "Table 1; Methods 'Reasoning methods'; Table 4 rows"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "vote",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Multi-Persona (personas 'within a single model', Table 1; Tables S5/S7 show 3 personas x 2 rounds + final synthesis) [borderline]",
+   "arm_class": "control",
+   "control_type": "single_llm_role_play",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "number of calls not stated",
+    "evidence": "Table 1; Supplemental Note S1; Tables S5, S7"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": true,
+    "m_role_type": "medical",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "Self-Refine (iterative self-feedback, single model)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "iteration count not stated (Table S5 example shows 3 rounds)",
+    "evidence": "Table 1; Methods 'Reasoning methods'; Table 4 rows; Table S5"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": true,
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "MedPrompt (structured multi-round prompting with ensemble-based answer aggregation; no inter-agent exchange described)",
+   "arm_class": "control",
+   "control_type": "majority_vote_no_interaction",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "ensemble size not stated",
+    "evidence": "Table 1; Methods 'Reasoning methods'; Table 4 rows"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "vote",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  },
+  {
+   "name": "SPO (self-supervised prompt optimization; GPT-4o-mini and GPT-4o only)",
+   "arm_class": "control",
+   "control_type": "other",
+   "k_or_samples": "NR",
+   "n_agents_total": 1,
+   "n_expert_agents": "n/a",
+   "n_rounds": "n/a",
+   "calls_per_question": {
+    "source": "NR",
+    "typical": null,
+    "min": null,
+    "max": null,
+    "formula": "inference calls not stated",
+    "evidence": "Table 1; Methods 'Reasoning methods'; Table 4 rows; Results 'Data contamination analysis'"
+   },
+   "flags": {
+    "m_debate": "n/a",
+    "m_hier": "n/a",
+    "m_parallel": "n/a",
+    "m_topology": "n/a",
+    "m_context": "n/a",
+    "m_rag": "n/a",
+    "m_rag_source": "n/a",
+    "m_tool": "n/a",
+    "m_memory": "n/a",
+    "m_role": "n/a",
+    "m_role_type": "n/a",
+    "m_hetero": "n/a",
+    "m_finetuned": "n/a",
+    "m_agg": "n/a",
+    "m_confidence": "n/a",
+    "m_verify": "n/a",
+    "m_selfrefine": "n/a",
+    "m_abstain": "n/a",
+    "m_early_stop": "n/a",
+    "ctl_adaptive": "n/a"
+   },
+   "other_mechanisms": []
+  }
+ ],
+ "backbones": [
+  {
+   "model": "gpt-4o-mini-2024-07-18",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "gpt-4o-2024-08-06",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "o1-mini-2024-09-12",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": true,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "o3-mini-2025-01-31",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": true,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "both"
+  },
+  {
+   "model": "claude-3-5-sonnet-20241022 (zero-shot only)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "baseline"
+  },
+  {
+   "model": "claude-3-5-haiku-20241022 (zero-shot only)",
+   "closed": true,
+   "active_params_b": null,
+   "total_params_b": null,
+   "moe": "unclear",
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "NR",
+   "used_in": "baseline"
+  },
+  {
+   "model": "deepseek-ai/DeepSeek-V3 via Together AI (zero-shot only)",
+   "closed": false,
+   "active_params_b": 37,
+   "total_params_b": 671,
+   "moe": true,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "public",
+   "used_in": "baseline"
+  },
+  {
+   "model": "deepseek-ai/DeepSeek-R1 via Together AI (zero-shot only)",
+   "closed": false,
+   "active_params_b": 37,
+   "total_params_b": 671,
+   "moe": true,
+   "reasoning_model": true,
+   "medical_ft": false,
+   "param_source": "public",
+   "used_in": "baseline"
+  },
+  {
+   "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo via Together AI (zero-shot only)",
+   "closed": false,
+   "active_params_b": 70,
+   "total_params_b": 70,
+   "moe": false,
+   "reasoning_model": false,
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  },
+  {
+   "model": "Qwen/QwQ-32B-Preview via Together AI (zero-shot only)",
+   "closed": false,
+   "active_params_b": 32,
+   "total_params_b": 32,
+   "moe": false,
+   "reasoning_model": "unclear",
+   "medical_ft": false,
+   "param_source": "paper",
+   "used_in": "baseline"
+  }
+ ],
+ "benchmarks": [
+  {
+   "benchmark": "MedQA",
+   "variant": "MedicalAgentsBench Hard subset; USMLE-style, English, 4-option",
+   "split": "Hard subset of the 1,273-item pool (Table 3 'Full Test Set')",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "PubMedQA",
+   "variant": "MedicalAgentsBench Hard subset; expert-annotated yes/no/maybe with abstract (3 options)",
+   "split": "Hard subset of the 500-item pool",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MedMCQA",
+   "variant": "MedicalAgentsBench Hard subset; AIIMS/NEET PG, 4-option",
+   "split": "Hard subset of a 2,816-question pool sampled from MedMCQA (source split NR)",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MedBullets",
+   "variant": "MedicalAgentsBench Hard subset; USMLE Step 2/3-style case questions, 5-option",
+   "split": "Hard subset of the 308-item pool",
+   "sampling": "unspecified subsample",
+   "n_items": 89,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MMLU (medical subsets)",
+   "variant": "MedicalAgentsBench Hard subset; six medical subjects (Med-PaLM setting), 4-option",
+   "split": "Hard subset of the 1,089-item pool",
+   "sampling": "unspecified subsample",
+   "n_items": 73,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MMLU-Pro (health)",
+   "variant": "MedicalAgentsBench Hard subset; eight health-category subjects, 3-10 options",
+   "split": "Hard subset of the 818-item pool",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MedExQA",
+   "variant": "MedicalAgentsBench Hard subset; five specialties (audiology, nutrition, OT, PT, SLP), 4-option",
+   "split": "Hard subset of the 935-item pool",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MedXpertQA (text, Reasoning subset)",
+   "variant": "MedicalAgentsBench Hard subset; MedXpertQA-R, 10-option",
+   "split": "Hard subset of the reasoning-labelled text pool (Fig. 7)",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  },
+  {
+   "benchmark": "MedXpertQA (text, Understanding subset)",
+   "variant": "MedicalAgentsBench Hard subset; MedXpertQA-U, 10-option",
+   "split": "Hard subset of the understanding-labelled text pool (Fig. 7)",
+   "sampling": "unspecified subsample",
+   "n_items": 100,
+   "text_mcq": true,
+   "evidence": "Methods 'Benchmark construction' and 'Dataset sampling strategy'; Table 2; Fig. 6-7; Table 4 header"
+  }
+ ],
+ "ablation": {
+  "present": false,
+  "factors": [],
+  "ofat": "n/a"
+ },
+ "difficulty": {
+  "stratified": false,
+  "evidence_level": "n/a",
+  "per_item_available": false
+ },
+ "uncertainty": {
+  "repeated_runs": 3,
+  "sd_ci_or_test": true
+ },
+ "g1": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": true,
+  "evidence": {
+   "P1": "Table 4 caption/header: each backbone evaluated separately with all methods on the same 862-item Hard set (CoT, CoT-SC, Self-Refine etc. with the same OpenAI checkpoints as MedAgents/MDAgents/AFlow); Table 3 Hard-set zero-shot rows",
+   "P2": "No per-question call counts; MAS agent counts and per-stage calls not specified (Methods 'Standardized evaluation'); only per-sample USD cost and wall-clock time are reported (Methods 'Cost analysis'; Figs. 4-5)",
+   "P3": "No agent-count or component ablation; design is methods x backbones (Table 4)",
+   "P4": "MAS evaluated only on the Hard subset (Table 4); Full vs Hard exists only for zero-shot base models (Table 3); per-item predictions not stated as released",
+   "P5": "Tables 3-4 captions: mean ± std over 3 runs"
+  }
+ },
+ "resolved_disagreements": [
+  {
+   "indicator": "n_mas_arms",
+   "RA": "4",
+   "RB": "3",
+   "final": "3",
+   "basis": "RB",
+   "evidence": "Table 1 and Methods 'Reasoning methods' classify Multi-Persona as advanced prompting that assigns 'distinct personas within a single model' (Introduction: 'within a single model instance'; ref. 53 is multi-persona self-collaboration); coded single_llm_role_play control per rules §1, although Supplemental Note S1 calls the personas 'independent agents' (borderline, flagged in notes). MAS arms: MedAgents, MDAgents, AFlow."
+  },
+  {
+   "indicator": "baseline_same_ckpt",
+   "RA": "yes",
+   "RB": "mixed",
+   "final": "mixed",
+   "basis": "RB",
+   "evidence": "Table 4: single-model baselines use the same OpenAI checkpoints as the MAS; Table 3 adds six zero-shot base models (Claude, DeepSeek, Llama, QwQ) never used in a MAS."
+  },
+  {
+   "indicator": "any_heterogeneous_models",
+   "RA": "unclear",
+   "RB": "false",
+   "final": "false",
+   "basis": "RB",
+   "evidence": "Table 4 caption: 'Each model is evaluated separately with all applicable methods', so every MAS run, including AFlow, uses one backbone; the model used during AFlow's workflow search is not reported (search time only)."
+  },
+  {
+   "indicator": "ctl_types",
+   "RA": "majority_vote_no_interaction|other|self_consistency",
+   "RB": "other|self_consistency|single_llm_role_play",
+   "final": "majority_vote_no_interaction|other|self_consistency|single_llm_role_play",
+   "basis": "neither",
+   "evidence": "Table 1 and Methods: zero-shot and CoT (other); CoT-SC (self_consistency); Multi-Persona within a single model (single_llm_role_play); MedPrompt 'ensemble-based answer aggregation' without inter-agent exchange (majority_vote_no_interaction per rules §1); Self-Refine and SPO (other)."
+  }
+ ],
+ "notes": "Benchmark/comparison paper; no proposed MAS. MAS arms: MedAgents and MDAgents (reimplemented 'to ensure accurate parsing of multiple-choice responses') and AFlow (workflow search 'consistent with the original setting'; searched structure and search data not reported; GPT-4o-mini and GPT-4o only). Borderline calls for ARB: (i) Multi-Persona coded single_llm_role_play although Supplemental Note S1 describes 'three independent agents' with two rounds and a final synthesis (Tables S5, S7); if ARB treats it as MAS it becomes a fourth mas_comparator_run; (ii) MedPrompt appears under 'discussion-based agent frameworks' in Table 1 but under advanced prompting in Methods; coded majority_vote_no_interaction (no exchange described); (iii) AFlow kept as MAS (paper: automates 'agent interaction structures') with most flags unclear. MDAgents m_verify coded true from the Introduction ('explicit discussion, consultation, and cross-verification', attributed to MedAgents and MDAgents). Standardization: two-round protocol for multi-round agent methods (e.g., MedAgents) and 'three distinct agent roles' for multi-agent approaches (e.g., MDAgents); whether the latter applies to MedAgents is unclear (Table S8 shows five expert analyses and six voting specialties plus a synthesized report). All method comparisons use only the 862-item Hard set (Table 4); the Full sets are used only for single-call base-model evaluation (Table 3). Backbone variation (four OpenAI models, reasoning vs non-reasoning) is the main evaluation design rather than an MAS ablation, so no backbone_scale factor is coded (same convention as 2311.10537 and 2508.14063). Hard subset = items answered correctly by fewer than half of the evaluated base models, capped per source dataset, plus reasoning-depth rubric (medical students, 180-item sample), MELD contamination screening and removal of invalid items; the paper acknowledges the circularity. Cost is reported as per-sample USD (token usage x published prices; Together AI rates for open models) and wall-clock time (Figs. 4-5): usable for a USD-based R (plan §3.6) but not for the call-count P2 definition. Temperature/decoding and the SC sample count are NR. GPT-3.5 and GPT-4 appear only in the MELD contamination analysis (Fig. 3), not in accuracy experiments, so they are not listed as backbones. QwQ-32B-Preview reasoning status unclear: the Summary counts only DeepSeek-R1, o1-mini and o3-mini as reasoning models. Fig. 1 caption lists AfrimedQA, not described elsewhere. Dataset (Zenodo/Hugging Face) and code (GitHub/Zenodo) released; predictions not stated."
+}

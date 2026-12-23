@@ -1,0 +1,104 @@
+=== FIRST PAGES (title, authors, abstract) ===
+medRxiv preprint doi: https://doi.org/10.64898/2026.02.17.26346501; this version posted February 18, 2026. The copyright holder for this
+preprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in
+perpetuity.
+It is made available under a CC-BY-NC 4.0 International license .
+
+ED-T RIAGE -AGENT: A F RAMEWORK FOR H UMAN -AI
+C OLLABORATIVE E MERGENCY T RIAGE
+
+Karthick Sharma
+Queensland University of Technology
+Brisbane, Australia
+thivagarasarma.kaarthick@hdr.qut.edu.au
+
+Harikrishnan Sivadas
+Centre for Advancement of Translational AI in Medicine
+New York, USA
+harikrishnansivadasan@gmail.com
+
+Sandeep Reddy→
+Queensland University of Technology
+Brisbane, Australia
+sandeep.reddy@qut.edu.au
+
+A BSTRACT
+Emergency Department triage is a critical decision-making process in which clinicians must rapidly
+assess patient acuity under high cognitive load and time pressure. We present ED-Triage-Agent (ETA),
+a multi-agent AI framework designed to augment clinical decision-making in Emergency Severity
+Index (ESI) classification through human-AI collaboration. The system operates in two phases:
+(1) autonomous patient intake via a conversational agent that collects structured symptom histories
+and (2) collaborative acuity assessment in which specialized agents prioritize patients for vital sign
+collection and generate ESI classifications with explicit clinical reasoning. Unlike monolithic AI
+prediction systems, ETA mirrors clinical workflow by supporting decisions at each triage stage while
+preserving clinician autonomy. We describe the system architecture, agent design principles, and
+a preliminary evaluation methodology using the ESI Implementation Handbook case studies (60
+standardized cases). This work proposes a model for deploying multi-agent AI systems in time-critical
+clinical environments where explainability and human oversight are essential. Code and the evaluation
+framework are available at https://github.com/Karthick47v2/ED-Triage-Agent.
+Keywords Multi-Agent Systems · Emergency Department Triage · Human-AI Collaboration · Large Language Models
+
+1
+
+Introduction
+
+Emergency department (ED) triage, the rapid assessment and prioritization of patients by acuity, represents one of the
+most consequential yet resource-constrained decision points in acute care. Effective triage determines which patients
+receive immediate attention and which can safely wait, but it occurs precisely when cognitive resources are most limited:
+during high patient volumes, staff shortages, and time pressure. In the United States alone, annual ED visits exceed 143
+million [1], with global overcrowding contributing to preventable adverse events and increased mortality [2, 3].
+The Emergency Severity Index (ESI), the dominant triage framework in North America, categorizes patients into five
+acuity levels based on clinical presentation and anticipated resource needs [4]. Despite widespread adoption, ESI
+based triage faces three fundamental challenges. First, single-clinician assessment creates bottlenecks and introduces
+substantial inter-rater variability, with clinicians achieving correct classification in only 59% of cases [5]. Systematic
+biases emerge across experience levels. Experienced clinicians undertriage (risking delayed critical care), while novice
+staff overtriage (misallocating resources) [6]. Second, triage operates as a single-point assessment that cannot adapt as
+patient conditions evolve during
+
+=== SECTION HEADINGS ===
+Introduction | Methodology | Evaluation | Evaluation Methodology | Results | Evaluation Limitations | Discussion | Limitations and Future Work | Conclusion
+
+=== ARCHITECTURE (first 12 of 53 sentences) ===
+- We present ED-Triage-Agent (ETA), a multi-agent AI framework designed to augment clinical decision-making in Emergency Severity Index (ESI) classification through human-AI collaboration.
+- The system operates in two phases: (1) autonomous patient intake via a conversational agent that collects structured symptom histories and (2) collaborative acuity assessment in which specialized agents prioritize patients for vital sign collection and generate ESI classifications with explicit clinical reasoning.
+- This work proposes a model for deploying multi-agent AI systems in time-critical clinical environments where explainability and human oversight are essential.
+- Keywords Multi-Agent Systems · Emergency Department Triage · Human-AI Collaboration · Large Language Models 1 Introduction Emergency department (ED) triage, the rapid assessment and prioritization of patients by acuity, represents one of the most consequential yet resource-constrained decision points in acute care.
+- Experienced clinicians undertriage (risking delayed critical care), while novice staff overtriage (misallocating resources) [6].
+- Third, the brief registration data available before vital sign collection provides limited information to guide prioritization, potentially leaving critical patients waiting in crowded queues while → Corresponding author.
+- Existing AI triage systems exhibit critical limitations that hinder real-world deployment: most operate as end-to-end predictors that attempt to replace rather than augment clinician expertise, offering limited transparency into their reasoning and consequently undermining clinical trust [13].
+- More broadly, the gap between AI’s demonstrated potential and its actual clinical integration reflects challenges spanning data quality, workflow alignment, and accountability within safety-critical settings [14].
+- Critically, prevailing approaches assume the availability of complete clinical data such as vital signs before generating predictions, failing to accommodate triage’s inherently sequential, information-gathering nature in which prioritization decisions must often precede comprehensive assessment.
+- Multi-agent architectures offer a promising alternative paradigm.
+- Unlike monolithic AI systems, multi-agent frameworks decompose complex workflows into specialized, collaborative components that mirror clinical team function.
+- This enables transparent reasoning through explicit agent deliberation, preserves human oversight at critical decision points, and naturally accommodates distributed, sequential decision making.
+
+=== BASELINE (3 sentences) ===
+- GPT-4 approaches resident physician-level performance on triage vignettes [11], while chainof-thought prompting, few-shot learning and retrieval augmented generation improve reliability [7, 12, 18].
+- Medagents: Large language models as collaborators for zero-shot medical reasoning.
+- Configuration ω ε ϑ Accuracy (%) Undertriage Baseline Vital-heavy Symptom-heavy Guideline-heavy Balanced 0.50 0.60 0.25 0.25 0.33 0.30 0.25 0.60 0.25 0.33 0.20 0.15 0.15 0.50 0.34 80.00 81.67 78.33 80.00 78.33 0 0 0 0 0 3.34 pp 0 Variation range Note: Accuracy = Phase 2 exact-match ESI classification.
+
+=== ABLATION (3 sentences) ===
+- For the patient-facing conversational agent (IIA), we utilize GPT-4.1-nano, the most lightweight variant optimized for lowlatency responses essential for natural patient interaction.
+- Exact-match accuracy varied by only 3.34 percentage points, while high-acuity sensitivity remained invariant at 92.31% across all configurations.
+- High-acuity sensitivity was invariant at 92.31%.
+
+=== SAMPLE_SIZE (5 sentences) ===
+- The first 30 cases serve as practice cases designed for initial ESI training and familiarization with the decision algorithm.
+- The second 30 cases function as competency assessment cases intended to evaluate clinician proficiency after training completion.
+- Given the limited sample size (n = 60), all performance metrics were estimated using non-parametric bootstrap resampling at the case level.
+- From a clinical safety perspective, the system demonstrated excellent safety profile with 0.00% (95% CI: 0.00%-0.00%) undertriage rate (no cases misclassified ↓ 2 levels below ground truth) and minimal 1.67% (95% CI: 0.00%-3.33%) overtriage rate (1/60 cases ↓ 2 levels above).
+- ESI-5 demonstrated lower accuracy (63.64% (95% CI: 36.36%-90.91%)), with 4/11 cases over-triaged to ESI-4, likely reflecting conservative system bias toward predicting resource utilization in ambiguous non-urgent presentations.
+
+=== COST (first 12 of 17 sentences) ===
+- Unlike monolithic models, multi-agent architectures enable separation of concerns, specialized agent optimization for distinct subtasks, modular extensibility through agent addition, and concurrent execution for reduced latency [20].
+- Additionally, multi-round deliberation architectures incur substantial computational costs through numerous API calls, increasing latency and operational expenses for time-critical applications.
+- This deterministic orchestration pattern offers advantages over debate based architectures such as predictable workflow execution aligned with clinical stages, reduced latency through sequential processing rather than iterative deliberation, and clear accountability with traceable agent contributions.
+- Within this family, we deploy GPT-4.1-mini for agents requiring clinical reasoning (CRA, PAA, TCA, OA), as it provides strong analytical capabilities for medical knowledge synthesis, risk assessment, and structured decision-making while maintaining reasonable latency and cost profiles.
+- For the patient-facing conversational agent (IIA), we utilize GPT-4.1-nano, the most lightweight variant optimized for lowlatency responses essential for natural patient interaction.
+- This agent primarily performs information extraction from conversational exchanges rather than complex clinical inference, making the reduced capability acceptable while significantly decreasing response time and API costs.
+- Uses GPT-4.1-nano for reduced patient-facing latency.
+- The final confidence score, Cfinal , is computed as: Cfinal = ω · Cvital + ε · Csymptom + ϑ · Cguideline (1) where Cvital represents confidence derived from physiologic stability based on vital signs, Csymptom captures confidence associated with symptom severity assessment, and Cguideline reflects alignment with Emergency Severity Index (ESI) handbook criteria.
+- We also measured processing latency (mean, median, 95th percentile) for both phases and end-to-end operation.
+- We generated 1000 bootstrap samples by sampling with replacement from the original case set and recomputed all evaluation metrics for each sample.
+- This near-zero error rate for clinically dangerous misclassifications, combined with conservative bias favoring overtriage, aligns with clinical practice where the cost of missing critical cases far exceeds unnecessary resource utilization.
+- Mean end-to-end latency of 48.95 seconds comprises 36.14 seconds for Phase 1 (pre-vital assessment) and 13.70 seconds for Phase 2 (post-vital classification).

@@ -1,0 +1,132 @@
+=== FIRST PAGES (title, authors, abstract) ===
+TR-ICRL: Test-Time Rethinking for In-Context Reinforcement Learning
+Wenxuan Jiang1,2 * † , Yuxin Zuo3 * , Zijian Zhang2 , Xuecheng Wu4 , Zining Fan5 ,
+Wenxuan Liu3 , Li Chen6 , Xiaoyu Li2 , Xuezhi Cao2 , Xiaolong Jin3‡ , Ninghao Liu1‡ ,
+1
+The Hong Kong Polytechnic University 2 Meituan-M17
+3
+Institute of Computing Technology, Chinese Academy of Sciences
+4
+Xi’an Jiaotong University 5 East China Normal University 6 Northeastern University
+pangxuan022@gmail.com, {zuoyuxin24s, jinxiaolong}@ict.ac.cn, ninghliu@polyu.edu.hk
+
+Abstract
+
+range of domains. Recently, OpenAI’s o1 (Jaech
+et al., 2024) and Deepseek-R1 (Guo et al., 2025)
+have shown that Test-Time Scaling (TTS) (Zhang
+et al., 2025b; Balachandran et al., 2025) can significantly enhance the reasoning capabilities of LLMs
+by leveraging additional computational resources
+during inference.
+Following the breakthrough of in-context supervised learning (Brown et al., 2020), there is growing interest in formalizing In-Context Reinforcement Learning (ICRL) (Moeini et al., 2025; Monea
+et al., 2024; Ye et al., 2026). While early theoretical instantiations were predominantly confined
+to simulated environments such as multi-armed
+bandits (Krishnamurthy et al., 2024), ICRL has
+rapidly evolved into a versatile paradigm for sophisticated reasoning. Recent empirical evidence (Song
+et al., 2025) demonstrates that in-context reinforcement learners exhibit a powerful emergent capability to autonomously refine their strategies across
+diverse, high-stakes domains. These applications
+now range from orchestrating complex scientific
+experiments and open-ended creative writing to
+solving olympiadlevel mathematics. By bypassing
+the need for explicit gradient updates (Brown et al.,
+2020), ICRL enables LLMs to adapt to the nuances
+of these knowledge-intensive tasks in real-time,
+purely through contextual interaction.
+Despite these advancements, this raises a fundamental question: how can Test-Time Scaling be
+optimally interleaved with in-context reinforcement learning to facilitate autonomous strategy
+refinement? A primary bottleneck in deploying
+ICRL within open-ended environments is its traditional dependence labeled data. In the absence
+of external supervision, a fundamental challenge
+arises: how to derive robust reward signals during test time to facilitate self-improvement without
+access to ground-truth labels.
+To mitigate these challenges, we introduce
+Test-Time Rethinking for In-Context Reinforce-
+
+arXiv:2604.00438v1 [cs.CL] 1 Apr 2026
+
+In-Context Reinforcement Learning (ICRL) enables Large Language Models (LLMs) to learn
+online from external rewards directly within
+the context window. However, a central challenge in ICRL is reward estimation, as models
+typically lack access to ground-truths during
+inference. To address this limitation, we propose Test-Time Rethinking for In-Context
+Reinforcement Learning (TR-ICRL), a novel
+ICRL framework designed for both reasoning
+and knowledge-intensive tasks. TR-ICRL operates by first retrieving the most relevant instances from an unlabeled evaluation set for
+a given query. During each ICRL iteration,
+LLM generates a set of candidate answers for
+every retrieved instance. Next, a pseudo-label
+is derived from this set through majority voting. This label then serves as a proxy to give
+reward messages and generate formative feedbacks, guiding LLM through iterative refinement. In the end, this synthesized contextual information is integrated with the original
+query to form a c
+
+=== SECTION HEADINGS ===
+Abstract | experiments and open-ended creative writing to | Introduction | conclusion, our main contributions are three-fold: | Related Work | evaluation set serve as the primary substrate for | Experiments | Experimental Setup | Ablation study | Conclusion | method for ICRL. | Limitations | Dataset | Data Statistics | Evaluation Metrics | result = random.choice(candidates)
+
+=== BENCHMARK (first 12 of 17 sentences) ===
+- Remarkably, TR-ICRL improves Qwen2.5-7B by 21.23% on average on MedQA and even 137.59% on AIME2024.
+- provement of 21.22% on MedQA and a significant 36.68% increase on MedXpertQA.
+- On the MedQA, LLaMA3.1-8B equipped with TRICRL outperform their respective backbones by 26.43%.
+- On more challenging medical benchmark MedXpertQA, Llama3.1-8B with TR-ICRL surpasses the backbone by 36.68% (from 13.20 to 18.04).
+- To assess performance on knowledge-intensive tasks, we evaluate TR-ICRL using MedQA (Jin et al., 2021), a standard medical benchmark.
+- Furthermore, we extend our evaluation to MedXpertQA3 , a challenging medical knowledge benchmark.
+- 0.82 0.80 AMC MedQA 0.85 0.9 0.80 0.8 0.7 0.75 0 2 4 6 Steps 8 10 0 2 4 6 Steps 8 10 Figure 3: The evolution of LRM performance.
+- Furthermore, this approach extends effectively to the medical domain; on the MedQA benchmark, the same model yields a significant 15.28% increase in accuracy, underscoring the robustness of the proposed method across diverse reasoning tasks.
+- For instance, we utilize MedQA 5.2 Why TR-ICRL work in challenging benchmarks?
+- 0.71 0.70 0.69 0.18 0.525 0.68 MedQA 0.71 0.20 0.550 0.69 AIME2024 0.22 0.625 0.68 0.67 0.16 0.500 0.66 0.14 0.67 0.475 0.66 0.450 0.12 0.64 0.60 0.450 0.16 0.76 0.425 0.14 0.74 0.400 0.12 0.72 0.375 0.10 0.70 Llama3.1-8B Acc.
+- MedQA 0.65 Upper Random Descending 0.72 0.70 0.68 0.67 0.50 0.68 Upper Random Descending 0.70 0.69 0.55 0.69 0.71 0.66 0.45 0.67 2 3 4 5 6 Steps 7 8 9 10 0.65 2 3 4 5 6 Steps 7 8 9 10 2 3 4 5 6 Steps 7 8 9 10 0.730 0.16 0.15 0.14 0.13 0.12 0.11 0.10 Reward Accuracy Label Accuracy AIME2024 Figure 5: Performance impact of contextual sequence ordering across diverse benchmarks.
+- As shown in Figure 7, we observe a consistent performance gap between TR-ICRL and the spuri7 Math500 MedQA Real Reward Spurious Reward 0.72 Accuracy 0.71 0.70 0.69 0.68 0.67 1 2 3 4 5 6 Steps 7 8 9 10 0.72 0.71 0.70 0.69 0.68 0.67 0.66 0.65 0.64 Table 1: Comparison of TR-ICRL with BoN, SelfRefine and Reflexion.
+
+=== ARCHITECTURE (11 sentences) ===
+- These applications now range from orchestrating complex scientific experiments and open-ended creative writing to solving olympiadlevel mathematics.
+- For each retrieved instance, the model executes K parallel rollouts to establish a pseudo-label via majority consensus.
+- Finally, a self-consistent aggregation phase compiles all candidate answers, using majority voting to determine the final output.
+- (3) Self-Consistent Aggregation: The reasoning outputs from all contexts are aggregated, and the final answer is determined by majority voting (Section 3.3).
+- Self-Consistent Aggregation The original question is appended to the context messages, and the combined messages are presented to the model.
+- Your answer is correct.’)." While existing studies (Dai et al., 2022) establishes a theoretical duality between in-context learning and fine-tuning, a critical functional discrepancy remains: fine-tuning explicitly computes 4 Experiments 4.1 Experimental Setup Models To evaluate the generality of TR-ICRL across different backbones, we conduct experi4 AMC MATH500 0.75 Acc.
+- This performance drop underscores the critical role of context relevance in ICRL.
+- These findings demonstrate that for TR-ICRL, prioritizing the proximity of relevant information to the final reasoning step is a critical design choice for maximizing performance.
+- These results highlight the critical role of reward message correctness.
+- When rewards aligned with the majority consensus, the model is encouraged to consolidate reliable reasoning trajectories.
+- We use a majority voting strategy to select the consensus answer.
+
+=== BASELINE (first 12 of 37 sentences) ===
+- Next, a pseudo-label is derived from this set through majority voting.
+- In the end, this synthesized contextual information is integrated with the original query to form a comprehensive prompt, with the answer determining through a final round of majority voting.
+- † 1 Test-Time Rethinking for In-Context Reinforcement Learning (TR-ICRL) : Majority voting Retrieval Q Q : Original question qk : k-step retrieval question Test data q2 q1 LLM Y11 R(Y11, Y1*) Y21 R(Y21, Y2*) Y12 R(Y12,Y1*) Y22 R(Y22,Y2*) ...
+- Finally, a self-consistent aggregation phase compiles all candidate answers, using majority voting to determine the final output.
+- (3) Self-Consistent Aggregation: The reasoning outputs from all contexts are aggregated, and the final answer is determined by majority voting (Section 3.3).
+- A foundational technique is CoT (Wei et al., 2022), which encourages models to “think step by step” (Lightman et al., 2023), significantly improving performance on complex tasks.
+- These methods generate multiple candidate solutions, often applying majority voting (Stiennon et al., 2020), PRM (Yuan et al., 2024) as verifier, or LLM-as-a-judge (Zheng et al., 2023) for greater accuracy.
+- 3 Context Retrieval 3.2 Test-Time Iterative Rethinking Inspired by self-consistency with CoT (Wang et al., 2022), which shows that correct answers tend to form dense and consistent clusters among multiple model outputs, we generate multiple predictions for the retrieved questions and then apply majority voting to get the pseudo-labels.
+- Initial trajectories are evaluated against pseudo-labels derived via majority Rollout Given the retrieved questions from the context retrieval stage, LLM generates the multiple predictions, in the format of zero-shot CoT reasoning (Kojima et al., 2022).
+- , â∗ } ← Parallel(πθ (p) for p ∈ P) (k) 12: y ∗ ← Vote({Extract(â∗ )}K k=1 ) ∗ 13: return y where i represents the i-th step, and [Z] represents zero shot trigger (Guo et al., 2025).
+- During the reward process, we use majority voting to get a pseudo-label y ∗ , i.e., 3.3 ∗ y = arg max c∈C i X 1{yi = c}.
+- The final answer A∗ is determined by majority voting, selecting the candidate that appears most frequently.
+
+=== ABLATION (9 sentences) ===
+- Extensive ablation studies and analyses further validate the effectiveness and robustness of our approach.
+- Furthermore, we conducted ablation studies to evaluate the retrieval quality and the ranking of the selected questions.
+- Building upon 2 this foundation, In-Context Reinforcement Learning (Moeini et al., 2025) has been formalized to describe models that adapt their behavior dynamically without the need for gradient updates.
+- These instances provide the necessary contextual foundation for the model to autonomously refine its policy behavior without the need for ground-truths.
+- 4.3 5 Ablation study To evaluate the specific impact of the retrieved question distribution, we conduct ablation studies using three alternative selection strategies: (1) Random: We select questions by randomly sampling from the unlabeled evaluation set, rather than relying on contextual similarity.
+- 0.55 0.50 0.45 0.65 0.350 0.40 0.08 0.68 0.325 0.35 0.06 0.300 0.66 0.04 0.30 0.275 0.64 0.02 1 2 3 4 5 6 Steps 7 8 9 0.250 10 1 2 3 4 5 6 Steps TR-ICRL 7 8 9 0.62 10 Random 1 2 3 4 Min-Similarity 5 6 Steps 7 8 9 10 1 2 3 4 5 6 Steps 7 8 9 10 Cross-Domain Figure 4: Ablation study of retrieved question distribution in TR-ICRL.
+- The ablation study reveals a significant performance gap when the quality of the retrieved context is compromised.
+- Tokens per Response B A Detail ablation study (5) By fixing the computational budget, we demonstrate that TR-ICRL enhanced small models not only outperform larger models but do so with high In ablation analysis, we selected MATH500, AMC and AIME2024 as the reasoning benchmarks, and 12 Model Params Avg.
+- For Large reasoning Models, we follow the corresponding recommended prompting guidelines to remove the system prompt.
+
+=== SAMPLE_SIZE (1 sentences) ===
+- Real Reward Spurious Reward Setting 1 2 3 4 5 6 Steps 7 8 9 TR-ICRL (Step 1) BoN (N=16) Self-Refine (Iteration=8) Reflexion 10 Acc.(MATH) Acc.(AMC) 71.00 69.60 61.20 66.60 53.01 43.37 42.17 55.42 Figure 7: Results of spurious rewards on Qwen2.5-7B.
+
+=== COST (first 12 of 15 sentences) ===
+- We then compute the cosine similarity between the target question and the unlabeled set to retrieve the most semantically similar instances.
+- This allows the model to systematically identify reasoning flaws and develop a more comprehensive understanding of the problem at inference time.
+- Your answer is correct.’)." While existing studies (Dai et al., 2022) establishes a theoretical duality between in-context learning and fine-tuning, a critical functional discrepancy remains: fine-tuning explicitly computes 4 Experiments 4.1 Experimental Setup Models To evaluate the generality of TR-ICRL across different backbones, we conduct experi4 AMC MATH500 0.75 Acc.
+- During inference, we sample responses using a temperature of 0.6 and top_p = 0.8, with the maximum number of generated tokens to 8192.
+- Large language monkeys: Scaling inference compute with repeated sampling.
+- Run, don’t walk: chasing higher flops for faster neural networks.
+- In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 12021–12031.
+- Scaling llm test-time compute optimally can be more effective than scaling model parameters.
+- C TR-ICRL Is comparable to or Outperforms Large Parameter LLMs To ensure a fair and rigorous comparison between the performance of smaller models (7B) empowered by TR-ICRL and larger baseline models (72B), we conducted a controlled-variable analysis focusing on total computational overhead (FLOPs) (Chen et al., 2023).
+- For a single forward pass, the total FLOPs can be approximated as C ≈ 2 · P · Ntokens , where P is the parameter count and Ntokens is the sequence length.
+- We define the Relative Compute Cost (RCC) as: Your answer is When the prediction is wrong: User: Unfortunately, your answer is wrong!
+- Tokens per Response B A Detail ablation study (5) By fixing the computational budget, we demonstrate that TR-ICRL enhanced small models not only outperform larger models but do so with high In ablation analysis, we selected MATH500, AMC and AIME2024 as the reasoning benchmarks, and 12 Model Params Avg.
