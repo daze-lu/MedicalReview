@@ -1,0 +1,3 @@
+# Matched baseline
+
+One single-agent baseline was chosen for each multi-agent arm, on the same model and items, without regard to accuracy, in this order: (1) closest in cost, where costs were known; (2) designated as main by the authors; (3) equal prompting and number of examples; and (4) the more standard configuration, that is, zero-shot prompting, then chain-of-thought, then self-consistency. Baselines still tied entered with their median. For a system built from different models, each member model was a candidate. We call an extracted comparison a row, and the unit after tied baselines are reduced a comparison.

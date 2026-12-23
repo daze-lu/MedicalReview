@@ -1,6 +1,6 @@
 # author1 执行计划：独立筛选与提取
 
-Dec 22, 2026 · @Daze Lu
+Dec 22, 2026 · @Daze Lu · 同日修订：E1 改到第二阶段，加 baseline\_arm 列；E2 允许并列基线
 
 > 说明：author1 是 AI 代理的角色名，不是论文作者。本计划产生的结果是 AI 核查，不是人工核查。
 
@@ -8,18 +8,20 @@ Dec 22, 2026 · @Daze Lu
 
 ## 你拿到的文件
 
-你只读 agent\_check/shared/，只写 agent\_check/author1/。
+你只读 agent\_check/shared/ 和你自己的 agent\_check/author1/，只写 agent\_check/author1/。
+
+任务分两个阶段。第一阶段做 S1、S2、S3、ROB、E2；第二阶段只做 E1。E1 的条目文件一开始不在你的文件夹里，因为它写明了每个比较用的是哪个基线，先看到它，E2 的基线选择就不独立了。
 
 | 路径 | 内容 |
 | --- | --- |
-| shared/criteria/ | 判定说明：reviewer\_instructions\_v2.md、fulltext\_instructions\_v2.md、schema\_v1.6.json、codebook\_v1.0.md、row\_grain\_ruling\_v1.md、rob\_instrument\_v3\_4.md、matched\_baseline.md |
+| shared/criteria/ | 判定说明：reviewer\_instructions\_v2.md、fulltext\_instructions\_v2.md、schema\_v1.6.json、codebook\_v1.0.md、row\_grain\_ruling\_v1.md、rob\_rules\_consolidated.md（完整 ROB 规则）、rob\_instrument\_v3\_4.md、matched\_baseline.md |
 | shared/items/S1\_items.csv | 191 条标题：item\_id（T001…）、title、year、venue |
 | shared/items/S2\_items.csv | 275 条摘要：item\_id（A001…）、title、abstract、year、venue |
 | shared/items/S3\_items.csv | 160 份全文：item\_id（F001…）、title、year、fulltext\_file |
-| shared/items/E1\_items.csv | 405 行比较：item\_id（V001…）、study\_label、fulltext\_file、mas\_arm、backbone、benchmark、version、split、condition、baseline\_config |
-| shared/items/E2\_items.csv | 比较组：item\_id（G001…）、study\_label、fulltext\_file、mas\_arm、backbone、benchmark、version、split、condition |
+| shared/items/E2\_items.csv | 201 个比较组：item\_id（G001…）、study\_label、fulltext\_file、mas\_arm、backbone、benchmark、version、split、subset、condition |
 | shared/items/ROB\_items.csv | 10 项研究：item\_id（B01…）、study\_label、fulltext\_file |
-| shared/fulltext/ | 按条目编码命名的全文 |
+| shared/fulltext/ | 按文献编码（D001…）命名的全文，与 fulltext\_file 列对应；分号隔开的是同一研究的多份报告 |
+| author1/E1\_items.csv | **第二阶段才会出现**。405 行比较：item\_id（V001…）、study\_label、fulltext\_file、mas\_arm、backbone、benchmark、version、split、subset、condition、baseline\_config、baseline\_arm |
 
 ## 不能看的东西
 
@@ -60,9 +62,13 @@ Dec 22, 2026 · @Daze Lu
 | X10 | 全文无法获取 |
 | X11 | 仅预印本，找不到同行评审版本 |
 
-**E1 和 E2**：行的定义和字段含义见 schema\_v1.6.json、codebook\_v1.0.md、row\_grain\_ruling\_v1.md。配对基线的选法见 matched\_baseline.md：在同一模型、同一批题目上，按 ① 成本最接近 ② 作者指定为主基线 ③ 提示方式和示例数相同 ④ 更常规的配置（零样本 → 思维链 → 自洽性）的顺序选，不看准确率高低。
+**E1 和 E2**：行的定义和字段含义见 schema\_v1.6.json、codebook\_v1.0.md、row\_grain\_ruling\_v1.md。配对基线的选法见 matched\_baseline.md：在同一模型、同一批题目上，按 ① 成本最接近 ② 作者指定为主基线 ③ 提示方式和示例数相同 ④ 更常规的配置（零样本 → 思维链 → 自洽性）的顺序选，不看准确率高低。四级都分不出时不要硬选一个：把并列的基线全部列出，selection\_level 填 tied（schema\_v1.6.json 的 tied\_baseline\_rule）。
 
-**ROB**：按 rob\_instrument\_v3\_4.md 评 D1–D6 和总体判断，用其中规定的等级用词。
+- **baseline\_config** 是基线的类型，只用 schema\_v1.6.json 里 baseline\_controlled\_vocabulary 的取值，不要自造写法。E1 里填 NA 的行没有指定基线：acc\_baseline 填 NR，原文也没有多代理的结果时 row\_found 填 no。
+- **baseline\_arm**（E1）是具体哪一个基线的代号，由系统名、模型名或表格行名缩写而成，例如 cot\_2 是第 2 个 CoT 条目，medgemma\_4b\_\_cot 是 MedGemma-4B 加 CoT。同一类型的基线可能有好几个，要按这个代号找。
+- **baseline\_name**（E2）是你照原文写的基线名称，例如表格的行名。
+
+**ROB**：按 rob\_rules\_consolidated.md 评 D1–D6 和总体判断，等级只用 low / some concerns / high。rob\_instrument\_v3\_4.md 只是修订说明，两者不一致时以前者为准。
 
 ## 步骤
 
@@ -70,12 +76,13 @@ Dec 22, 2026 · @Daze Lu
 2. **登记**：写 author1/run\_info.json：角色、模型名称和版本、开始时间、读过的判定文件。
 3. **S1**：逐条判定 S1\_items.csv。
 4. **S2**：逐条判定 S2\_items.csv。
-5. **S3**：逐份阅读全文，主要看方法和结果表。先不看增益数值，只判断能不能提取。
-6. **E1**：对每行，在原文中找到由 mas\_arm、backbone、benchmark、version、split、condition、baseline\_config 确定的那一对结果，填两臂准确率、题目数和成本。找不到或有多个候选，在 row\_found 如实写。
+5. **S3**：逐份阅读全文，主要看方法和结果表。先不看增益数值，只判断能不能提取。做完 S3 之前不要打开 ROB\_items.csv 和 E2\_items.csv：里面的研究都是已纳入的，会提示 S3 的答案。
+6. **ROB**：逐项评估，每个领域写一句理由和出处。
 7. **E2**：对每组，先列出原文中同一模型、同一批题目上的全部单代理配置，再按四级顺序选出配对基线，并找出准确率最高的单代理。选配对基线时不看准确率。
-8. **ROB**：逐项评估，每个领域写一句理由和出处。
-9. **自查**：每个输出文件的行数和 item\_id 与对应 items 文件一致，取值都在允许范围内，没有空格。
-10. **结束**：写结束时间到 run\_info.json，再写一个空文件 author1/DONE，之后不再修改任何文件。
+8. **第一阶段结束**：自查 S1、S2、S3、ROB、E2 的输出，写空文件 author1/STAGE1\_DONE，告诉用户第一阶段已完成，然后停下。之后不再修改这五项的任何输出文件。
+9. **E1**：author1/E1\_items.csv 出现后才开始。对每行，在原文中找到由 mas\_arm、backbone、benchmark、version、split、subset、condition、baseline\_config、baseline\_arm 确定的那一对结果，填两臂准确率、题目数和成本。找不到填 no；仍有多个候选填 ambiguous，并在 notes 列出候选。
+10. **自查**：每个输出文件的行数和 item\_id 与对应 items 文件一致，取值都在允许范围内，没有空格。
+11. **结束**：写结束时间到 run\_info.json，再写一个空文件 author1/DONE，之后不再修改任何文件。
 
 ## 输出文件与字段
 
@@ -85,14 +92,14 @@ Dec 22, 2026 · @Daze Lu
 | S2\_decisions.csv | item\_id, decision, reason\_code, notes | reason\_code: N1–N6，仅 no 时填，否则 NA |
 | S3\_decisions.csv | item\_id, decision, reason\_code, in1\_arm, peer\_review\_status, evidence\_location, notes | decision: include / exclude；reason\_code: X1–X11，include 时 NA；peer\_review\_status: published / preprint\_only / unclear |
 | E1\_values.csv | item\_id, row\_found, acc\_mas, acc\_baseline, acc\_unit, n\_items, n\_options, acc\_location, from\_figure, calls\_mas, calls\_base, tokens\_mas, tokens\_base, usd\_mas, usd\_base, cost\_location, notes | row\_found: yes / no / ambiguous；acc\_unit: percent / fraction；from\_figure: yes / no |
-| E2\_baselines.csv | item\_id, baseline\_config, prompt\_strategy, n\_shots, designated\_main, cost\_value, cost\_unit, accuracy, location | 每组每个单代理配置一行；designated\_main: yes / no |
-| E2\_choice.csv | item\_id, matched\_baseline\_config, selection\_level, strongest\_sa\_config, strongest\_sa\_acc, notes | selection\_level: 1 / 2 / 3 / 4 |
-| ROB.csv | item\_id, D1–D6, D1\_note–D6\_note, overall, notes | 按 rob\_instrument 的等级用词 |
+| E2\_baselines.csv | item\_id, baseline\_config, baseline\_name, prompt\_strategy, n\_shots, designated\_main, cost\_value, cost\_unit, accuracy, location | 每组每个单代理配置一行；designated\_main: yes / no |
+| E2\_choice.csv | item\_id, matched\_baseline\_config, matched\_baseline\_name, selection\_level, strongest\_sa\_config, strongest\_sa\_name, strongest\_sa\_acc, notes | 每组一行；selection\_level: 1 / 2 / 3 / 4 / tied；并列的多个基线用分号隔开，两列顺序一致 |
+| ROB.csv | item\_id, D1–D6, D1\_note–D6\_note, overall, notes | low / some concerns / high |
 
 ## 填写约定
 
-- UTF-8 CSV，每个条目一行，不能漏行。
+- UTF-8 CSV，每个条目一行，不能漏行（E2\_baselines.csv 例外，每组可有多行）。
 - 原文没有报告的写 NR，不推算、不留空。
 - 每个数值和每个排除都写出处（页码、表号或图号）；从图上读的数值 from\_figure 填 yes。
-- 一个任务完成后不再回头改；发现早先的错误，在当行 notes 说明。
+- 一个任务完成后不再回头改；第一阶段内发现早先的错误，在当行 notes 说明；做 E1 时发现的，写进 E1 当行的 notes。
 - 不和任何其他核查者交流，也不猜测它的判断。

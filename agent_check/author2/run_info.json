@@ -1,0 +1,88 @@
+{
+  "role": "author2",
+  "role_note": "AI 代理的角色名，不是论文作者。本核查产生的结果是 AI 核查，不是人工核查。",
+  "model": "qwen4",
+  "started": "2026-12-22T13:42:14Z",
+  "finished": "2026-12-23T03:21:22Z",
+  "criteria_files_read": [
+    "shared/criteria/reviewer_instructions_v2.md",
+    "shared/criteria/fulltext_instructions_v2.md",
+    "shared/criteria/schema_v1.6.json",
+    "shared/criteria/codebook_v1.0.md",
+    "shared/criteria/row_grain_ruling_v1.md",
+    "shared/criteria/rob_instrument_v3_4.md",
+    "shared/criteria/matched_baseline.md",
+    "protocol/rob_instrument_v1.md (worktree medical-review-sr, 补齐 D1-D6 域定义)",
+    "protocol/rob_instrument_v2.md (worktree medical-review-sr, D4 重锚定/D1 分层/D5 D6 扩展/总体规则)",
+    "protocol/rob_instrument_v3.md (worktree medical-review-sr, low 定义/判档原则/臂轴触发)",
+    "protocol/rob_instrument_v3_2.md (worktree medical-review-sr, D6 三条件/D3 中高档划界/D4 死条文删除)",
+    "protocol/rob_instrument_v3_3.md (worktree medical-review-sr, 题目轴/超参 argmax/D6 第三条件)",
+    "verification/author2 执行计划：独立筛选与提取.md",
+    "verification/第 0 步：盲化数据包生成方案.md"
+  ],
+  "scope_rules": [
+    "只读 agent_check/shared/ 和 agent_check/author2/，只写 agent_check/author2/",
+    "不看其他核查者文件夹和 key/",
+    "不看 MedicalReview 仓库（/Volumes/samsung/PycharmProjects/MedicalReview）的稿件、表格、补充材料",
+    "联网只用于查预印本是否有同行评审版本",
+    "S3 做完之前不打开 ROB_items.csv 和 E2_items.csv 的研究标签"
+  ],
+  "interpretations": {
+    "in1_arm": "S3_decisions.csv 的 in1_arm 列填满足 IN1 的多代理系统/臂名称；无法识别时填 NR",
+    "rob_grades": "ROB 等级用词 low / some concerns / high（rob_instrument 链规定）；总体按 v1 规则：关键域(D1,D5,D6)任一 high -> high；关键域全 low 且非关键域无 high -> low；其余 some concerns",
+    "e2_baselines_scope": "E2_baselines.csv 列同一模型、同一批题目上的全部单代理配置；作者引用他文的数值不入列，但在 notes 中说明"
+  },
+  "stage2_registration": {
+    "e1_items_file": "author2/E1_items.csv",
+    "e1_items_rows": 405,
+    "e1_items_sha256": "cebbc88f1290be9c7c654a5de3ac2163b761b85ef14ba455a6440c898ff67df2",
+    "sha256_prefix_verified": "cebbc88f",
+    "stage2_started": "2026-12-23T00:24:36Z",
+    "scope": "E1 value extraction only (405 rows); S1/S2/S3/ROB/E2 outputs frozen",
+    "e1_columns": [
+      "item_id",
+      "row_found",
+      "acc_mas",
+      "acc_baseline",
+      "acc_unit",
+      "n_items",
+      "n_options",
+      "acc_location",
+      "from_figure",
+      "calls_mas",
+      "calls_base",
+      "tokens_mas",
+      "tokens_base",
+      "usd_mas",
+      "usd_base",
+      "cost_location",
+      "notes"
+    ],
+    "e1_value_rules": [
+      "read values from shared/fulltext/ only; E2-recorded values not substituted",
+      "every value carries page/table/figure location in acc_location or cost_location",
+      "from_figure=yes when the value is read from a figure",
+      "row_found=no when the pair is not locatable; ambiguous when >1 candidate remains (candidates listed in notes)",
+      "NR for unreported values (never infer, never leave blank)",
+      "baseline_config=NA rows: acc_baseline=NR"
+    ],
+    "e1_values_file": "author2/E1_values.csv",
+    "e1_values_rows": 405,
+    "e1_values_sha256": "8d973dbb6db52e5be19bdc7491c24c16985c848fb77969e269348e8cf85b4926",
+    "stage2_finished": "2026-12-23T03:21:22Z",
+    "e1_values_summary": {
+      "row_found": {
+        "yes": 360,
+        "no": 5,
+        "ambiguous": 40
+      },
+      "acc_unit": {
+        "percent": 329,
+        "fraction": 75,
+        "NR": 1
+      },
+      "from_figure_all_no": true,
+      "self_checks": "row count 405; item_id set equals E1_items.csv; enums valid; no blanks; baseline_config=NA -> acc_baseline=NR; value formats numeric|NR (ranges/commas allowed)"
+    }
+  }
+}
