@@ -1208,7 +1208,9 @@ def compute_conditions() -> None:
     put("RqCondMidRerunK", K(midr), src); put("RqCondMidRerunMedian", sgn(round(med(midr, "s6"), 6)), src + " same, systems re-run by others")
     fewr = [c for c in res[("Number of agents", "3 or 4")] if c["r"].raw["arm_class"] == "mas_comparator_run"]
     put("RqCondAgentsFewRerunK", K(fewr), src); put("RqCondAgentsFewRerunMedian", sgn(round(med(fewr, "s6"), 6)), src + " same, systems re-run by others")
-    assert lo > 0 and med(fewr, "s6") > 0, "design by condition: moderate baseline and small teams no longer favorable"
+    # A-014 moved the lower limit from +0.1 to 0.0; the Results and Table 10 say that the interval reaches zero.
+    assert round(lo, 1) == 0 and med(mid, "s6") > 0, "design by condition: 'an interval that reaches zero' no longer true"
+    assert med(fewr, "s6") > 0, "design by condition: small teams no longer favorable"
     put("RqCondStrongK", K(strong), src + " (studies, baseline 85% or above)")
     combo = []
     for b_ in ("Below 70\\%", "70 to below 85\\%", "85\\% or above"):

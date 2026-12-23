@@ -4,7 +4,7 @@
     python3 paper/npj-Digital-Medicine/emit_manuscript_numbers.py   # after any pipeline change
     python3 paper/npj-Digital-Medicine/build_npj.py [--no-pdf]
 
-Steps: (1) emit_derived_numbers.py and emit_rq_numbers.py (numbers_derived.tex, numbers_rq.tex; each
+Steps: (1) emit_derived_numbers.py, emit_rq_numbers.py and emit_recheck_numbers.py (numbers_*.tex; each
 stops if a sentence that compares numbers would become false); (2) checks the Article rules of the journal's content-types page (read
 2026-12-16): title at most 15 words and free of punctuation, abstract at most 150 words (a macro
 counts as one word), no subsections in the Introduction or Discussion, Methods last with a
@@ -80,6 +80,7 @@ def check_format() -> None:
 if __name__ == "__main__":
     subprocess.run([sys.executable, str(HERE / "emit_derived_numbers.py")], check=True)
     subprocess.run([sys.executable, str(HERE / "emit_rq_numbers.py")], check=True)
+    subprocess.run([sys.executable, str(HERE / "emit_recheck_numbers.py")], check=True)
     check_format()
     if "--no-pdf" not in sys.argv:
         env = {"PATH": f"{TEX_BIN}:{os.environ.get('PATH', '/usr/bin:/bin')}", "TZ": "UTC"}

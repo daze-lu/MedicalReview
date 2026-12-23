@@ -95,7 +95,7 @@ models, each member model was a candidate. We call an extracted comparison a row
 
 \emph{Strongest reported single agent.} Sensitivity analysis S6 used the most accurate single-agent result
 that the study reported on the same benchmark and on the model or models of the system. A study that reported one baseline supplies that
-baseline. Errors in these values were corrected after S6 had first been computed, twice (Supplementary Table~5).
+baseline. Errors in these values were corrected after S6 had first been computed, three times (Supplementary Table~5).
 
 \emph{Within-study ablations.} These compared a system with the same system after exactly one factor was
 removed or changed: the number of agents, the number of rounds, or a collaboration component. Rows that changed several factors were
@@ -150,6 +150,20 @@ Supplementary Table~4 gives the ratings.
 
 One study (ST022 \citep{st022}) was co-authored by a member of the review team; it could not be rated low on a
 critical domain and is left out in sensitivity analysis S7. Another report from the same research group was excluded at full-text screening by both agents.
+
+\subsection{Blinded AI re-check}\label{sec:methods-recheck}
+
+After the results were known, AI agents re-checked samples of the review data (amendment A-014, Supplementary Table~5). Two checkers worked
+separately under the original written criteria, blind to each other and to the original decisions. The samples, drawn with a fixed seed (20261222),
+were \RcTitleAdvN\ excluded titles and \RcAbstractAdvN\ excluded abstracts, set aside earlier for the review lead's check and each mixed with 20 records that
+had advanced; \RcNFull\ full texts, namely all 80 not settled by agreement of the original agents, \RcFullAgreedN\ agreed exclusions, and \RcIncludedN\ agreed inclusions; all
+\RcRowsPrimary\ primary rows and \RcRowsOther\ other extracted rows; the choice of baselines for all \RcBaseN\ comparisons; and the risk of bias of \RcRobN\ primary studies.
+A third agent settled each disagreement against the source, seeing the two answers in random order and without their origin.
+
+The settled answers were then compared with the original data. An accuracy counted as an error if it differed by more than 0.1\pp. Errors confirmed in the source were corrected in
+every row of the study they affected; differences of judgment, on eligibility, baseline choice, or risk of bias, were reported but not applied. There were three departures from the
+plan. The first checker changed model partway. The second also read earlier versions of the risk-of-bias instrument. For ST080, the checkers received the preprint
+instead of the published version that the review had used, so \RcRowsNotComparable\ primary rows that did not match were left out of the error rate.
 
 \subsection{Synthesis}\label{sec:methods-synthesis}
 
@@ -212,6 +226,9 @@ assumes neither normality nor equal variances, suits small samples, and treats e
 strongest single agent (post hoc), and to whether weaker models gained more within studies (post hoc). The protocol set no significance level, so we give exact $P$ values and call no result significant. Neither $P$ values nor intervals are adjusted for
 multiple testing, and some intervals will exclude zero by chance. The protocol's sign tests of H1 to H4 were not run, because at most five studies supplied each contrast, too few for a two-sided $P<0.05$.
 
+\emph{Re-check.} Agreement between the two checkers is given as Cohen's $\kappa$ (for screening, exclusion against any other decision) or as a percentage. The rates found by the re-check have
+exact (Clopper--Pearson) 95\% intervals. These treat records and rows as independent; because the extraction errors came from one study, their interval is probably too narrow.
+
 \emph{Reproducibility.} Scripts generate every synthesis result, table, and figure from the
 review data and stop if a checked statement no longer holds (Code availability).
 
@@ -221,4 +238,6 @@ AI agents built on LLMs were used as tools, under written instructions, to run t
 data, rate risk of bias and certainty, write the analysis code, and draft and polish the text. The agents that drafted the text had access to the outcome data. The three authors set the research questions,
 search keywords, and platforms, checked the text, and are responsible for the whole work (Author contributions); the review lead
 authorized the agents' decisions. Paired agents ran on the same model, so their agreement shows consistency, not
-correctness, and a human check of the screening decisions and extracted values has not been completed. \authortodo{Models and versions of all agents; confirm that each pair shared one model}
+correctness. In the blinded re-check, the first checker ran on GPT-6.1 Sol (OpenAI) for screening and, after a usage limit, on Claude Opus~5.5 (Anthropic) for the other tasks; the
+second ran on Qwen4 (Alibaba); and the adjudicator ran on Claude Opus~5.6 (Anthropic). The re-check does not replace a human check of the screening decisions and extracted
+values, which has not been completed. \authortodo{Models and versions of the original agents, which the project records do not name; confirm that each pair shared one model; exact Qwen4 version}

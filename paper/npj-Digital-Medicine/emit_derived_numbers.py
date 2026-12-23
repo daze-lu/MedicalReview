@@ -348,14 +348,16 @@ def compute() -> None:
     # Claims in the text that compare macro values; fail loudly if new data make them false. All values
     # are the printed (one-decimal) ones, so a comparison that rounding turns into a tie is caught here.
     grouped = [round(abs(mval(f"Sens{t}Median") - main_med), 1) for t in ("One", "Three", "FourCorr", "Seven", "Nine")]
-    assert max(grouped) == round(abs(mval("SensNineMedian") - main_med), 1), \
-        "04_results: 'moved it by at most \\DvShiftNineAbs' no longer true"
+    # Not a claim of the npj text (which gives the shifts in a table only); reported for the TAI draft.
+    if max(grouped) != round(abs(mval("SensNineMedian") - main_med), 1):
+        warn("TAI 04_results: 'moved it by at most \\DvShiftNineAbs' no longer true")
     assert mval("MainCIlo") > 0, "04_results IV-J: 'the interval excludes zero' no longer true"
     assert mval("SensSixCIlo") < 0 < mval("SensSixCIhi") and mval("SensSixCIhi") > MIDV, \
         "04_results: 'S6 interval includes both zero and the MID' no longer true"
     assert mval("SensSixMedian") < MIDV, "abstract: 'below the MID' no longer true"
-    for t in ("Five", "Eight", "Nine"):
-        assert mval(f"Sens{t}Median") < main_med, f"04_results: 'lowered it' (S{t}) no longer true"
+    for t in ("Five", "Eight", "Nine"):  # as above: a sentence of the TAI draft only
+        if not mval(f"Sens{t}Median") < main_med:
+            warn(f"TAI 04_results: 'lowered it' (S{t}) no longer true")
     assert mval("SensSixCIlo") < 0, "05_discussion: 'neither establishes nor excludes' no longer true"
     assert mval("SensSixCIhi") < main_med, "IV-E: 'upper limit below the primary median' no longer true"
     for t in ("One", "Three", "FourCorr", "Five", "Seven", "Eight", "Nine"):

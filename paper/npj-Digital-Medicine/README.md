@@ -15,7 +15,7 @@ python3 analysis/grade.py --source reconciled           # 上游 2：GRADE -> an
 python3 analysis/exclusion_decomposition.py             # 上游 3：排除原因分解 -> analysis/outputs/exclusion_decomposition.csv
 cd paper/npj-Digital-Medicine
 python3 emit_manuscript_numbers.py   # numbers.tex、numbers_extra.tex 及生成表（Table 1 表体、Fig. 2 数据、si_*.csv）
-python3 build_npj.py                 # 依次跑 emit_derived_numbers.py、emit_rq_numbers.py、emit_included_refs.py，
+python3 build_npj.py                 # 依次跑 emit_derived_numbers.py、emit_rq_numbers.py、emit_recheck_numbers.py、emit_included_refs.py，
                                      # 检查题目/摘要字数和全部断言，再 latexmk -> main.pdf
 python3 build_supplementary.py       # 生成 supplementary.tex
 TZ=UTC latexmk -xelatex -interaction=nonstopmode supplementary.tex   # 含中文检索式，须用 XeLaTeX
@@ -41,6 +41,7 @@ pp / $\Delta$ / $R$ / NR / S1--S9 / RQ1--RQ4 的约定，以及一行一条的 C
 | `numbers_extra.tex` | `emit_manuscript_numbers.py` | 调和后主分析 `\Main*`、敏感性 `\Sens*`、亚组 `\Subg*`、补检流程、κ、成本（按指标分开）、报告实践 | `numbers_extra_manifest.json` |
 | `numbers_derived.tex` | `emit_derived_numbers.py` | 派生量 `\Dv*`（逐行位移、近等预算窗、best-of-k 上界等），带断言 | `numbers_derived_manifest.json` |
 | `numbers_rq.tex` | `emit_rq_numbers.py` | RQ1–RQ4 `\Rq*`（配对差距、同类基线离散度、同源去重、自洽性、消融、难度、答案解析），带守卫断言；另写补充表 6–7 的数据 `tables/si_rq_*.csv` | `numbers_rq_manifest.json` |
+| `numbers_recheck.tex` | `emit_recheck_numbers.py` | 盲法 AI 复核（A-014）`\Rc*`：核查者间 κ、误排率与提取错误率（精确区间）、更正前估计，带断言 | `numbers_recheck_manifest.json` |
 
 ## 文件（2026-12-18，RQ1–RQ4 版）
 
@@ -79,6 +80,8 @@ archive/                    旧稿（draft_2026-12-17_pre-RQ/ 为改 RQ 前的�
 - 研究分组与共享基线：`screening/S3/study_groups.csv`、`screening/S3/shared_baseline_sources.csv`
 - 偏倚风险工具与判断：`protocol/rob_instrument_v3_4.md`、`protocol/rob_final_batch0*.csv`
 - 证据确定性框架与评级：`protocol/grade_framework_v1.md`、`analysis/outputs/grade_reconciled.json`
+- 盲法 AI 复核（A-014）：计划与抽样、裁定脚本 `verification/`；抽样条目与标准 `agent_check/shared/items/`、`agent_check/shared/criteria/`；
+  两名核查代理与裁定代理的结果 `agent_check/author1/`、`author2/`、`author3/`；原判定（答案键）`agent_check_key/`
 - 生成的补充数据表：`paper/npj-Digital-Medicine/tables/si_*.csv`；数字溯源清单：`numbers*_manifest.json`
 - 纳入文献全文受版权保护，不随仓库分发
 
